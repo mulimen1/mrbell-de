@@ -228,6 +228,8 @@ export default async function middleware(req, ctx) {
     else if (p === '/app') z = '/grundschulmax/index-en.html';
     else if (p === '/nl') z = '/grundschulmax/mi/nl.html'; /* Tipps-E-Mails bestätigen oder abbestellen */
     else if (p === '/robots.txt' || p === '/sitemap.xml') z = '/grundschulmax/mi/en' + p;
+    else if (p === '/guides') z = '/grundschulmax/mi/en/guides/index.html'; /* Eltern-Ratgeber USA (SEO) */
+    else if (/^\/guides\/[a-z0-9-]{3,60}$/.test(p)) z = '/grundschulmax/mi/en/guides/' + p.slice(8) + '.html';
     else if (p === '/favicon.ico') z = '/grundschulmax/mi/favicon.png';
     else if (!/^\/grundschulmax\//.test(url.pathname)) return Response.redirect('https://getmissioninternet.com/' + url.search, 302);
     if (z) return new Response(null, { headers: { 'x-middleware-rewrite': new URL(z, url).toString() } });
