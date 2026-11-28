@@ -5,6 +5,7 @@ import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
 import { PAL } from './views/me.js';
+import * as XP from './xp.js';
 
 const AUTO = ['blau', 'lila', 'orange', 'petrol', 'pink', 'indigo', 'gruen', 'rot'];
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
@@ -115,7 +116,7 @@ export function oeffnen({ fach = '' } = {}) {
       const P = FP.planFuer(f);
       tr('Start-Assistent', P ? 'plan' : 'ohne-plan');
       const warte = Math.max(0, 1100 - (Date.now() - t0));   // kurz „bauen“ lassen – fühlt sich nach Arbeit an, nicht nach Formular
-      setTimeout(() => { if (!bg.isConnected) return; box.replaceChildren(P ? ergebnis(f, P) : ohnePlan(f)); dotsAn(4); }, reduce() ? 0 : warte);
+      setTimeout(() => { if (!bg.isConnected) return; box.replaceChildren(P ? ergebnis(f, P) : ohnePlan(f)); dotsAn(4); if (P) setTimeout(() => XP.gib('plan', XP.PUNKTE.plan, { einmalig: true, el: box.querySelector('.stw-badge') }), 500); }, reduce() ? 0 : warte);
     })();
     return box;
   }

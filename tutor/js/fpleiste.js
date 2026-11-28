@@ -86,6 +86,9 @@ export function mount() {
     place();
     setInterval(place, 700);   // Raum und Tafel bauen sich nach dem Laden auf, Tafel kann auf- und zugehen   // Raum baut sich nach dem Laden auf
     addEventListener('hashchange', () => setTimeout(place, 150));
-    M.onMe(() => { if (el && el.isConnected) redraw(); });
+    // nur neu zeichnen, wenn sich am Fahrplan dieses Fachs etwas geändert hat (nicht bei XP o. Ä.)
+    const sig = () => { const f = (M.getMe().faecher || []).find(x => x.id === fid); return JSON.stringify(f && f.fp && [f.fp.done, f.fp.tag]); };
+    let alt = sig();
+    M.onMe(() => { const n = sig(); if (n === alt) return; alt = n; if (el && el.isConnected) redraw(); });
   });
 }

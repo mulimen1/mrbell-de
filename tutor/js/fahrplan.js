@@ -3,6 +3,7 @@
 // Erledigtes steht am Fach (f.fp.done), damit es mit dem Konto auf jedes Gerät mitwandert.
 import * as M from './me.js';
 import { landingTopic } from './themen.js';
+import * as XP from './xp.js';
 
 let DATA = null, LOADING = null;
 export function ladeThemen() {
@@ -98,9 +99,15 @@ export function markiere(f, slug, an = true) {
   if (P && !(fp.tag && fp.tag.d === dkey())) fp.tag = { d: dkey(), s: P.heute.map(t => t.s) };
   if (P && P.iso && !(fp.s && fp.s.k === f.klausur)) fp.s = { d: dkey(), k: f.klausur, n: P.offen.length, t: P.lernTage || 1 };
   const s = new Set(fp.done || []);
+  const neu = an && !s.has(slug);
   if (an) s.add(slug); else s.delete(slug);
   fp.done = [...s]; fp.at = Date.now();
   M.saveFach(f);
+  if (neu) {
+    XP.gib('thema:' + slug, XP.PUNKTE.thema, { einmalig: true });
+    const P2 = planFuer(f);
+    if (P2 && P2.heute.length && !P2.heuteOffen.length) XP.gib('paket:' + f.id, XP.PUNKTE.paket);
+  }
 }
 
 // Heute schon alles geschafft: das nächste Thema in das heutige Paket vorziehen

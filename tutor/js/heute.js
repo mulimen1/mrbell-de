@@ -65,7 +65,7 @@ function startKarte() {
     h('div', { class: 'hk-mid' }, h('b', { class: 'hk-t' }, L(`Wann ist ${ohneTermin.name}?`, `When is ${ohneTermin.name}?`)), h('small', { class: 'hk-s' }, L('Termin rein – dann steht dein Fahrplan in Sekunden.', 'Add the date – your plan is ready in seconds.'))),
     h('div', { class: 'hk-act' }, h('button', { class: 'hk-go', type: 'button', onclick: () => auf(ohneTermin.name) }, L('Termin eintragen', 'Add date'), h('span', { html: ico('right') }))));
   return h('section', { class: 'hk hk-start hk-pick', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' } },
-    h('div', { class: 'hk-mid' }, h('span', { class: 'hk-eye' }, L('In 20 Sekunden zu deinem Fahrplan', 'Your plan in 20 seconds')), h('b', { class: 'hk-t' }, L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?'))),
-    h('div', { class: 'hk-chips' }, FP.FACH_CHIPS.slice(0, 5).map(([n, , ic]) => h('button', { class: 'hk-chip', type: 'button', onclick: () => auf(n) }, h('span', { html: ico(ic) }), n)),
-      h('button', { class: 'hk-chip mehr', type: 'button', onclick: () => auf('') }, L('Anderes Fach', 'Other subject'), h('span', { html: ico('right') }))));
+    h('div', { class: 'hk-ph' }, h('div', { class: 'hk-mid' }, h('span', { class: 'hk-eye' }, L('Erste Mission', 'First mission')), h('b', { class: 'hk-t' }, L('Schalte deinen Klausur-Fahrplan frei', 'Unlock your exam plan')), h('small', { class: 'hk-s' }, L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?'))), h('span', { class: 'hk-xp' }, '+100 XP')),
+    h('div', { class: 'hk-chips' }, FP.FACH_CHIPS.slice(0, 7).map(([n, , ic], i) => h('button', { class: 'hk-chip', type: 'button', style: { '--i': String(i) }, onclick: () => auf(n) }, h('span', { class: 'hk-ci', html: ico(ic) }), h('span', {}, n))),
+      h('button', { class: 'hk-chip mehr', type: 'button', onclick: () => auf('') }, h('span', { class: 'hk-ci', html: ico('plus') }), h('span', {}, L('Anderes Fach', 'Other subject')))));
 }
