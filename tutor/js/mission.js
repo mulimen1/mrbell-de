@@ -120,3 +120,28 @@ export function lerntools() {
     h('div', { class: 'hs-ltg' }, T.map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hs-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => import('./views/tools.js').then(m => m.openStudio(sk)) },
       h('span', { class: 'hs-ti', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))));
 }
+
+// Ohne Konto: Willkommensseite im selben Look – kurz erklärt, ein großer Knopf, kein Chatfeld
+export function gastSeite({ frage, tour }) {
+  const box = h('div', { class: 'hs hs-gast' });
+  const konto = (why) => import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), registerSub: L('Mit Google in zwei Klicks. Danach lädst du dein Skript hoch und Max baut dir alles für die Klausur.', 'Two clicks with Google. Then upload your slides and Max builds everything for your exam.'), why: why || 'Willkommen' }));
+  const SCHRITTE = [
+    ['upload', L('Skript reinziehen', 'Drop your slides'), L('Folien, Skript, Altklausur oder Foto – egal welches Fach.', 'Slides, notes, past exam or a photo – any subject.')],
+    ['spark', L('Max baut dir alles', 'Max builds everything'), L('Tafel-Erklärungen, Lernzettel, Karteikarten, Quiz und Podcast – nur aus deinem Stoff.', 'Board explanations, sheets, flashcards, quiz and podcast – only from your material.')],
+    ['klausur', L('Plan bis zur Klausur', 'Plan to the exam'), L('Termin rein – du siehst jeden Tag, was dran ist, und ob du im Plan bist.', 'Add the date – every day you see what’s next and whether you’re on track.')]
+  ];
+  box.append(
+    h('header', { class: 'hs-top' },
+      h('span', { class: 'hs-max gast' }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 64, height: 64 })),
+      h('div', { class: 'hs-ht' }, h('h1', {}, L('Willkommen bei BWL Max.', 'Welcome to BWL Max.')), h('p', { class: 'hs-sp' }, L('Du gibst mir dein Skript, ich mach dir daraus alles für die Klausur. Kostenlos.', 'Give me your slides, I turn them into everything you need for the exam. Free.'))),
+      h('div', { class: 'hx-cw' },
+        h('button', { class: 'hx-cta', type: 'button', onclick: () => konto('Los geht’s') }, h('span', { class: 'hx-ct' }, h('b', {}, L('Los geht’s', 'Let’s go')), h('small', {}, L('Kostenlos · mit Google in 2 Klicks', 'Free · two clicks with Google'))), h('span', { class: 'hx-cp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' })),
+        tour ? h('button', { class: 'hx-alt', type: 'button', onclick: tour }, L('Erst kurz rumführen lassen', 'Show me around first')) : h('button', { class: 'hx-alt', type: 'button', onclick: () => import('./account.js').then(m => m.openAuth({})) }, L('Ich hab schon ein Konto', 'I already have an account')))),
+    h('section', { class: 'hs-sk hs-how' },
+      h('div', { class: 'hw-h' }, h('span', { class: 'sk-eye' }, L('So funktioniert’s', 'How it works')), h('b', {}, L('In drei Schritten zur Klausur', 'Three steps to your exam'))),
+      h('ol', { class: 'hw-s' }, SCHRITTE.map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'hw-n' }, String(i + 1)), h('span', { class: 'hw-i', html: ico(ic) }), h('b', {}, t), h('small', {}, s))))),
+    h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, frage), h('aside', { class: 'hs-side' }, lerntools())));
+  // Lerntools ohne Konto: erst das kostenlose Konto (danach mit dem eigenen Skript)
+  box.querySelectorAll('.hs-t').forEach(b => { b.onclick = null; const n = b.cloneNode(true); n.addEventListener('click', () => konto('Lerntool')); b.replaceWith(n); });
+  return box;
+}

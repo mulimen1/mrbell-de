@@ -1,0 +1,1 @@
+import{a}from"./c-4YIP4DT2.js";import"./c-XNHCKDIG.js";import"./c-UPR7APXE.js";import"./c-NFX6TAXH.js";import"./c-6TUQ2DH2.js";import"./c-JD6CM34W.js";import"./c-RHLJFAUR.js";import"./c-AFP2TE2I.js";export{a as linkMitschriften};

@@ -28,7 +28,7 @@ import { entryTools } from '../entrycards.js';
 import { vertrauenBtn } from '../vertrauen.js';
 import { heuteKarte } from '../heute.js';
 import { frageDesTages } from '../fdt.js';
-import { heuteSeite } from '../mission.js';
+import { heuteSeite, gastSeite } from '../mission.js';
 
 // Skript, das bei leerem Kontingent kam: Begrüßung bleibt für diese Sitzung stehen, auch wenn der Raum neu zeichnet
 let waitGreet = null;
@@ -160,7 +160,7 @@ export function render(root, ctx = {}) {
   const room = h('div', { class: 'room home' + (toolsMode ? ' rm-tools-mode' : '') }, stage, right);
   // Mit Konto ist die Startseite die „Mission“: kein großes Chatfeld mehr (frei chatten kostet am meisten und lädt zum ChatGPT-Vergleich ein),
   // stattdessen Level, Tagesmission, Fahrplan und Tagesfrage. Nachfragen bleibt beim Lernen möglich (Tafel, Quiz, Max-Knopf).
-  function mission() { return !!getAccount() && !toolsMode && !topicHead && !!document.documentElement.dataset.nv; }
+  function mission() { return !toolsMode && !topicHead && !!document.documentElement.dataset.nv && !adsLanding() && !/[?&]q=/.test(location.search); }
   room.classList.toggle('rm-mission', mission());
   // Laptop mit Tafel: Eingabe nur unter dem Gespräch (links) – die Tafel reicht rechts bis ganz nach unten
   const placeDock = () => {
@@ -328,7 +328,10 @@ export function render(root, ctx = {}) {
   // Ohne Skript: hochladen oder Thema nennen – danach entsteht genau dieses Werkzeug (keine Übersicht, keine Tafel).
   const HAS = { karten: d => (d.decks || []).some(x => x.cards?.length), podcast: d => (d.podcasts || []).length > 0, zettel: d => !!d.summary };
   const tool = tab => () => { const d = workDoc(); if (!d) return import('../app.js').then(m => m.tryFeature(tab)); location.hash = `#/app/${d.id}/${tab}${HAS[tab] && !HAS[tab](d) ? '/auto' : ''}`; };
+  let missionFuer = null;
   function drawTeaser() {
+    // „Heute“/Willkommen aktualisieren sich selbst – nur neu bauen, wenn sich Konto-Status ändert (sonst starten Animationen bei jeder Änderung neu)
+    if (mission()) { const k = getAccount() ? 'konto' : 'gast'; if (missionFuer === k && skills.querySelector('.hs')) { askSlot.replaceChildren(); return; } missionFuer = k; } else missionFuer = null;
     const ds = focusDocs();
     const SK = [
       ['board', L('An der Tafel erklären', 'Explain on the board'), L('Schritt für Schritt – ich zeig dir mit dem Cursor, warum', 'Step by step – I point out the why with my cursor'),
@@ -425,7 +428,7 @@ export function render(root, ctx = {}) {
         h('span', { class: 'rm-tkc', html: ico('down') }));
       const setTk = v => { tkOpen = v; tkb.setAttribute('aria-expanded', String(v)); tk.classList.toggle('open', v); tkb.classList.toggle('open', v); try { sessionStorage.setItem('tutor.tkOpen', v ? '1' : '0'); } catch (e) {} };
       tkb.addEventListener('click', () => { setTk(!tkOpen); if (tkOpen) setTimeout(() => tk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }); setTk(tkOpen);
-      skills.replaceChildren(h('div', { class: 'rm-tools2' }, ...(mission() ? [heuteSeite({ heute: heuteKarte(), frage: frageDesTages() })] : [getAccount() ? heuteKarte() : null, getAccount() ? frageDesTages() : null]), h('div', { class: 'vt-row' }, vertrauenBtn('max')), mission() ? null : tkb, mission() ? null : tk));
+      skills.replaceChildren(h('div', { class: 'rm-tools2' }, ...(mission() ? [getAccount() ? heuteSeite({ heute: heuteKarte(), frage: frageDesTages() }) : gastSeite({ frage: frageDesTages(), tour: goMode() ? () => goTour() : null })] : [getAccount() ? heuteKarte() : null, getAccount() ? frageDesTages() : null]), h('div', { class: 'vt-row' }, vertrauenBtn('max')), mission() ? null : tkb, mission() ? null : tk));
       drawPickers();
       if (getAccount()) import('../startwiz.js').then(m => m.vielleichtStarten()).catch(() => {});
       // Aus „Lernen“ gekommen (Tafel, Lernzettel, Karteikarten, Podcast, Lernpfad): Werkzeug direkt starten
@@ -701,7 +704,7 @@ export function render(root, ctx = {}) {
   if (homeBeta()) window.__bmStage = fs => { if (!room.isConnected) return false; stageRoom(fs); return true; };
   const off1 = M.onMe(() => { drawRails(); if (mode === 'home') { drawTeaser(); drawSugg(); } drawFocus(); });
   const off2 = onChange(() => { drawRails(); drawFocus(); drawPickers(); });
-  const off3 = onAccount(() => { if (mode === 'home') speak(speechText()); });
+  const off3 = onAccount(() => { if (mode === 'home') { speak(speechText()); if (mission()) drawTeaser(); } });
   const onCfg = () => { if (SES.on) planPause(); tick(); };
   addEventListener('maxcfg:change', onCfg);
   const onMq = () => { drawFocus(); api && api.relayout(400); };
