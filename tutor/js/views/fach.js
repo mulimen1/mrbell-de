@@ -90,7 +90,7 @@ export function render(root, { id } = {}) {
     const fpR = !rf.hasData && P;   // ohne Skript-Daten zeigt der Ring den Fahrplan-Fortschritt
     const ring = h('div', { class: 'fsx-ring' + (fpR ? ' fp-r' : ''), style: { '--p': (rf.hasData ? rf.score : fpR ? P.anteil : 0) + '' }, title: fpR ? L('Fahrplan geschafft', 'Plan done') : L('Prüfungsreife', 'Exam readiness') },
       h('div', {}, h('b', {}, rf.hasData ? rf.score + ' %' : fpR ? P.anteil + ' %' : '–'), h('small', {}, fpR ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness'))));
-    return h('section', { class: 'fsx-hero' },
+    return h('section', { class: 'fsx-hero' + (P && !ds.length ? ' has-fp' : '') },
       h('div', { class: 'fsx-top' },
         h('a', { class: 'fsx-back', href: document.documentElement.dataset.nv ? '#/app/klausuren' : '#/app/faecher' }, h('span', { html: ico('left') }), document.documentElement.dataset.nv ? L('Meine Klausuren', 'My exams') : L('Alle Fächer', 'All subjects')),
         h('button', { class: 'fsx-edit', type: 'button', onclick: () => editFach(f) }, h('span', { html: ico('tune') }), L('Fach bearbeiten', 'Edit subject'))),
@@ -99,7 +99,7 @@ export function render(root, { id } = {}) {
         h('div', { class: 'fsx-tt' }, h('h1', {}, f.name),
           h('p', {}, [ds.length ? L(`${ds.length} ${ds.length === 1 ? 'Skript' : 'Skripte'}`, `${ds.length} ${ds.length === 1 ? 'set of slides' : 'sets of slides'}`) : P ? L(`Fahrplan aus ${P.themen.length} Lernthemen`, `Plan from ${P.themen.length} topics`) : L('Noch keine Skripte', 'No slides yet'), f.ects ? f.ects + ' ECTS' : null, rf.themen ? L(`${rf.fest} von ${rf.themen} Themen sitzen`, `${rf.fest} of ${rf.themen} topics secure`) : null].filter(Boolean).join(' · '))),
         ring),
-      h('div', { class: 'fsx-exam' }, count, h('label', { class: 'fsx-dl' }, h('span', {}, iso ? L('ändern', 'change') : L('Datum', 'Date')), dateIn)));
+      h('div', { class: 'fsx-exam', onclick: e => { if (!e.target.closest('label') && matchMedia('(max-width: 760px)').matches) { try { dateIn.showPicker(); } catch (x) { dateIn.focus(); } } } }, count, h('label', { class: 'fsx-dl' }, h('span', {}, iso ? L('ändern', 'change') : L('Datum', 'Date')), dateIn)));
   }
 
   // ---------- Jetzt dran + Lernpfad (Hauptteil) ----------
@@ -130,13 +130,14 @@ export function render(root, { id } = {}) {
   }
 
   // ---------- Klausur-Fahrplan ohne Skript (aus den BWL-Max-Themen) ----------
+  let feierFach = null;
   function fahrplan(f, P) {
     const fertig = !P.offen.length;
     const tag = d => { const t = new Date(d + 'T00:00'), heute = new Date(dkey() + 'T00:00'); const n = Math.round((t - heute) / DAY); return n === 0 ? L('Heute', 'Today') : n === 1 ? L('Morgen', 'Tomorrow') : t.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' }); };
-    const go = (t) => h('a', { class: 'fp-go', href: FP.themaHref(t), onclick: () => FP.markiere(f, t.s) }, L('An der Tafel lernen', 'Learn on the board'), h('span', { html: ico('right') }));
-    const tick = (t) => { const an = P.done.has(t.s); return h('button', { class: 'fp-tick' + (an ? ' on' : ''), type: 'button', 'aria-pressed': String(an), title: an ? L('Doch noch nicht sicher', 'Not sure yet') : L('Sitzt schon', 'Already know it'), onclick: () => { FP.markiere(f, t.s, !an); draw(); }, html: ico('check') }); };
+    const go = (t) => h('a', { class: 'fp-go', href: FP.themaHref(t, f), onclick: () => FP.fixiere(f) }, L('An der Tafel lernen', 'Learn on the board'), h('span', { html: ico('right') }));
+    const tick = (t) => { const an = P.done.has(t.s); return h('button', { class: 'fp-tick' + (an ? ' on' : ''), type: 'button', 'aria-pressed': String(an), title: an ? L('Doch noch nicht sicher', 'Not sure yet') : L('Sitzt schon', 'Already know it'), onclick: () => { const vor = P.heuteOffen.length; FP.markiere(f, t.s, !an); if (!an && vor === 1 && P.heuteOffen[0] === t) feierFach = f.id; draw(); }, html: ico('check') }); };
     const head1 = h('div', { class: 'fp-h' },
-      h('div', {}, h('span', { class: 'fp-eye' }, L('Dein Klausur-Fahrplan', 'Your exam plan')),
+      h('div', {}, h('div', { class: 'fp-eyer' }, h('span', { class: 'fp-eye' }, L('Dein Klausur-Fahrplan', 'Your exam plan')), (() => { const tt = FP.tempoText(P, L); return tt && !fertig ? h('span', { class: 'fp-tempo', 'data-k': tt.k }, h('i'), tt.t) : null; })()),
         h('h2', {}, fertig ? L('Alle Themen durch. Jetzt Generalprobe.', 'All topics done. Time for the dress rehearsal.') : P.iso ? L(`${P.offen.length} Themen bis zu${f.klausurArt === 'test' ? 'm Test' : 'r Klausur'} – heute ${P.heute.length}.`, `${P.offen.length} topics to go – ${P.heute.length} today.`) : L(`${P.offen.length} Themen – trag den Termin ein, dann takte ich sie dir.`, `${P.offen.length} topics – add the date and I’ll pace them.`)),
         h('p', {}, L(`${P.themen.length - P.offen.length} von ${P.themen.length} Themen aus ${P.bereiche.join(' & ')} erledigt${P.iso ? ' · der letzte Tag bleibt für die Generalprobe' : ''}.`, `${P.themen.length - P.offen.length} of ${P.themen.length} topics from ${P.bereiche.join(' & ')} done${P.iso ? ' · the last day is for the dress rehearsal' : ''}.`))));
     const knapp = P.iso && P.passt < P.offen.length ? h('p', { class: 'fp-knapp' }, h('span', { html: ico('clock') }), L(`Knapp: In ${P.lernTage} ${P.lernTage === 1 ? 'Lerntag passen' : 'Lerntagen passen'} ${P.passt} von ${P.offen.length} offenen Themen. Hak ab, was schon sitzt – dann rückt der Rest nach.`, `Tight: ${P.passt} of ${P.offen.length} open topics fit into ${P.lernTage} study days. Tick off what you already know and the rest moves up.`)) : null;
@@ -144,18 +145,22 @@ export function render(root, { id } = {}) {
     const heuteFertig = !fertig && !P.heuteOffen.length;
     const erster = P.heuteOffen[0];
     const heute = fertig
-      ? h('div', { class: 'fp-today done' }, h('b', {}, L('Stark. Teste dich jetzt mit Klausurfragen.', 'Strong. Now test yourself with exam questions.')), h('a', { class: 'btn primary lg fsx-cta', href: FP.themaHref(P.themen[0]).replace(/&utm/, '&ziel=quiz&utm') }, L('Klausurfragen starten', 'Start exam questions'), h('span', { html: ico('right') })))
+      ? h('div', { class: 'fp-today done' }, h('b', {}, L('Stark. Teste dich jetzt mit Klausurfragen.', 'Strong. Now test yourself with exam questions.')), h('a', { class: 'btn primary lg fsx-cta', href: FP.themaHref(P.themen[0], f).replace(/&utm/, '&ziel=quiz&utm') }, L('Klausurfragen starten', 'Start exam questions'), h('span', { html: ico('right') })))
       : h('div', { class: 'fp-today' + (heuteFertig ? ' geschafft' : '') },
         h('div', { class: 'fp-tl' }, h('span', {}, heuteFertig ? L('Für heute geschafft', 'Done for today') : L('Heute dran', 'Today')), h('small', {}, heuteFertig ? L(`${P.heute.length} von ${P.heute.length} abgehakt`, `${P.heute.length} of ${P.heute.length} ticked off`) : L(`ca. ${P.minuten} Min.`, `about ${P.minuten} min`))),
         h('ol', { class: 'fp-list' }, P.heute.map(t => h('li', { class: P.done.has(t.s) ? 'done' : '' }, tick(t), h('span', { class: 'fp-n' }, t.n), t === erster ? null : go(t)))),
         heuteFertig
           ? h('div', { class: 'fp-row' },
             h('button', { class: 'btn primary lg fsx-cta fp-main', type: 'button', onclick: () => { const n = FP.vorziehen(f); if (n) { draw(); toast(L(`„${n.n}“ vorgezogen.`, `Pulled forward: ${n.n}`)); } } }, L('Ein Thema vorziehen', 'Pull one topic forward'), h('span', { html: ico('right') })),
-            h('a', { class: 'fsx-link', href: FP.themaHref(P.heute[0]).replace(/&utm/, '&ziel=quiz&utm') }, L('Mit Klausurfragen festigen', 'Lock it in with exam questions')))
-          : h('a', { class: 'btn primary lg fsx-cta fp-main', href: FP.themaHref(erster), onclick: () => FP.markiere(f, erster.s) }, L(`Los geht’s: ${erster.n}`, `Let’s go: ${erster.n}`), h('span', { html: ico('right') })));
+            h('a', { class: 'fsx-link', href: FP.themaHref(P.heute[0], f).replace(/&utm/, '&ziel=quiz&utm') }, L('Mit Klausurfragen festigen', 'Lock it in with exam questions')))
+          : h('a', { class: 'btn primary lg fsx-cta fp-main', href: FP.themaHref(erster, f), onclick: () => FP.fixiere(f) }, L(`Los geht’s: ${erster.n}`, `Let’s go: ${erster.n}`), h('span', { html: ico('right') })));
     const bald = P.tagePlan.slice(1, 4).filter(d => d.themen.length).map(d => h('div', { class: 'fp-day' }, h('b', {}, tag(d.datum)), h('span', {}, d.themen.map(t => t.n).join(' · '))));
     const alle = h('details', { class: 'fp-all' }, h('summary', {}, L(`Alle ${P.themen.length} Themen`, `All ${P.themen.length} topics`)),
       h('ol', { class: 'fp-list all' }, P.themen.map(t => h('li', { class: P.done.has(t.s) ? 'done' : '' }, tick(t), h('span', { class: 'fp-n' }, t.n), go(t)))));
+    // Tagespaket gerade voll geworden: kurzer Abschluss-Moment (einmal)
+    let feiern = false; try { if (feierFach === f.id || sessionStorage.getItem('bm.fpFeier') === f.id) { feiern = heuteFertig; feierFach = null; sessionStorage.removeItem('bm.fpFeier'); } } catch (e) {}
+    if (feiern && !matchMedia('(prefers-reduced-motion: reduce)').matches) { heute.classList.add('fp-party'); heute.prepend(h('div', { class: 'fp-burst', 'aria-hidden': 'true' }, ...Array.from({ length: 14 }, (_, i) => h('i', { style: { '--a': (i * 360 / 14) + 'deg', '--d': (60 + (i % 3) * 22) + 'px' } })))); setTimeout(() => heute.classList.remove('fp-party'), 2600); }
+    if (feiern) setTimeout(() => toast(L('Tagespaket geschafft. Morgen geht’s entspannt weiter.', 'Today’s set done. Tomorrow continues relaxed.')), 300);
     return h('section', { class: 'fsx-card fp' }, head1, bar, knapp, heute, bald.length ? h('div', { class: 'fp-next' }, ...bald) : null, alle);
   }
 

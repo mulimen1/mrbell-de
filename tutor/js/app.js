@@ -44,6 +44,8 @@ let current = { key: '', cleanup: null };
 // Vorherige Seite (für „Zurück“ auf Seiten ohne Reiter)
 let prevHash = '', curHash = location.hash;
 addEventListener('hashchange', () => { prevHash = curHash; curHash = location.hash; });
+// Aus dem Klausur-Fahrplan an die Tafel: Leiste „Sitzt – weiter“ (fpleiste.js)
+if (/[?&]fp=/.test(location.search)) import('./fpleiste.js').then(m => m.mount()).catch(() => {});
 let asstMod = null;   // schwebender Max (für den Kopf-Flug zwischen Tutor-Raum und unten rechts)
 
 // Alles, was „mit Max reden“ heißt, läuft über den schwebenden Max (wenn er nicht ausgeblendet ist)

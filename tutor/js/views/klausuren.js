@@ -57,7 +57,11 @@ function examOf(f, t, today) {
     const st = !fp.offen.length ? { k: 'fertig', t: L('Alle Themen durch', 'All topics done'), go: L('Klausurfragen üben', 'Practise exam questions') }
       : !n ? { k: 'fertig', t: L('Heute geschafft', 'Done for today'), go: L('Weiterlernen', 'Keep going') }
       : { k: 'kurs', t: L(`Heute ${n} ${n === 1 ? 'Thema' : 'Themen'} · ca. ${fp.minuten} Min.`, `${n} ${n === 1 ? 'topic' : 'topics'} today · ~${fp.minuten} min`), go: L('Jetzt lernen', 'Study now') };
-    return { f, t, ds, days, rf, done: erl, total: fp.themen.length, einheit: L('Themen', 'topics'), fp, st, href: '#/app/faecher/' + f.id };
+    const start = n ? fp.heuteOffen[0] : null;   // „Jetzt lernen“ startet direkt das heutige Thema
+    if (start) st.go = L('Los: ', 'Go: ') + (start.n.length > 26 ? start.n.slice(0, 25) + '…' : start.n);
+    const tt = FP.tempoText(fp, L); if (tt && st.k === 'kurs' && tt.k === 'hinten') st.k = 'hinten';
+    if (tt && n) st.t += ' · ' + tt.t;
+    return { f, t, ds, days, rf, done: erl, total: fp.themen.length, einheit: L('Themen', 'topics'), fp, st, href: '#/app/faecher/' + f.id, start: start ? FP.themaHref(start, f) : null };
   }
   const st = !ds.length ? { k: 'stoff', t: L('Unterlagen fehlen', 'Material missing'), go: L('Skripte hinzufügen', 'Add slides') }
     : !planned.length || !total ? { k: 'plan', t: L('Noch kein Lernplan', 'No study plan yet'), go: L('Lernplan erstellen', 'Create study plan') }
@@ -152,7 +156,7 @@ function hero(x, isDemo) {
       h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t),
       x.total ? h('div', { class: 'kl-prog' }, h('div', { class: 'kl-bar' }, h('i', { style: { width: Math.round(100 * x.done / x.total) + '%' } })), h('small', {}, x.einheit ? L(`${x.done} von ${x.total} Themen im Fahrplan`, `${x.done} of ${x.total} topics in the plan`) : L(`${x.done} von ${x.total} Einheiten`, `${x.done} of ${x.total} units`))) : null,
       sub.length ? h('p', { class: 'kl-meta' }, sub.join(' · ')) : null,
-      h('button', { class: 'kl-go', type: 'button', onclick: () => go(x, isDemo) }, x.st.go, h('span', { html: ico('right') }))),
+      h('button', { class: 'kl-go', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') }))),
     ring(x.rf, true, x.fp));
 }
 
@@ -179,7 +183,7 @@ function card(x, isDemo) {
     h('h3', {}, x.f.name),
     h('p', { class: 'kl-when' }, M.artName(x.t.art) + ' · ' + fmt(x.t.datum, { weekday: 'short', day: 'numeric', month: 'short' }) + (x.t.zeit ? ' · ' + x.t.zeit : '') + (x.f.zielnote ? L(` · Ziel ${x.f.zielnote}`, ` · goal ${x.f.zielnote}`) : '')),
     (() => { const fpv = !x.rf.hasData && x.fp; const v = x.rf.hasData ? x.rf.score : fpv ? x.fp.anteil : 0; return h('div', { class: 'kl-rf' }, h('div', { class: 'kl-rft' }, h('span', {}, fpv ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness')), h('b', {}, x.rf.hasData || fpv ? v + ' %' : '–')), h('div', { class: 'kl-bar' }, h('i', { style: { width: v + '%' } }))); })(),
-    h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => go(x, isDemo) }, x.st.go, h('span', { html: ico('right') }))));
+    h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') }))));
 }
 
 function addCard() {

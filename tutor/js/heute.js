@@ -32,16 +32,17 @@ export function heuteKarte() {
       btn = h('a', { class: 'hk-go', href: fachHref }, L('Weiterlernen', 'Continue'), h('span', { html: ico('right') }));
     } else if (!P.offen.length) {
       titel = L(`${f.name}: alle Themen durch`, `${f.name}: all topics done`); sub = wann + L(' · jetzt Klausurfragen', ' · now exam questions');
-      btn = h('a', { class: 'hk-go', href: FP.themaHref(P.themen[0]).replace(/&utm/, '&ziel=quiz&utm') }, L('Klausurfragen üben', 'Practise exam questions'), h('span', { html: ico('right') }));
+      btn = h('a', { class: 'hk-go', href: FP.themaHref(P.themen[0], f).replace(/&utm/, '&ziel=quiz&utm') }, L('Klausurfragen üben', 'Practise exam questions'), h('span', { html: ico('right') }));
     } else if (!P.heuteOffen.length) {
       titel = L(`Für heute geschafft in ${f.name}`, `Done for today in ${f.name}`); sub = wann + ' · ' + L(`${P.anteil} % vom Fahrplan`, `${P.anteil}% of the plan`);
       btn = h('a', { class: 'hk-go ghost', href: fachHref }, L('Ein Thema vorziehen', 'Pull one forward'), h('span', { html: ico('right') }));
     } else {
       const t = P.heuteOffen[0], n = P.heuteOffen.length;
       titel = L(`Heute für ${f.name}: ${n} ${n === 1 ? 'Thema' : 'Themen'}`, `Today for ${f.name}: ${n} ${n === 1 ? 'topic' : 'topics'}`);
-      sub = wann + ' · ' + L(`ca. ${P.minuten} Min.`, `about ${P.minuten} min`) + (P.anteil ? ' · ' + L(`${P.anteil} % geschafft`, `${P.anteil}% done`) : '');
+      const tt = FP.tempoText(P, L);
+      sub = wann + ' · ' + L(`ca. ${P.minuten} Min.`, `about ${P.minuten} min`) + (tt ? ' · ' + tt.t : P.anteil ? ' · ' + L(`${P.anteil} % geschafft`, `${P.anteil}% done`) : '');
       erst = h('span', { class: 'hk-n' }, h('em', {}, L('Als Erstes', 'First up')), t.n);
-      btn = h('a', { class: 'hk-go', href: FP.themaHref(t), onclick: () => FP.markiere(f, t.s) }, L('Los geht’s', 'Let’s go'), h('span', { html: ico('right') }));
+      btn = h('a', { class: 'hk-go', href: FP.themaHref(t, f), onclick: () => FP.fixiere(f) }, L('Los geht’s', 'Let’s go'), h('span', { html: ico('right') }));
     }
     slot.replaceChildren(h('section', { class: 'hk', style: { '--c1': c1, '--c2': c2 } },
       h('a', { class: 'hk-cd', href: fachHref, 'aria-label': f.name }, h('b', {}, String(tage)), h('small', {}, tage === 1 ? L('Tag', 'day') : L('Tage', 'days'))),
