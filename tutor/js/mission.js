@@ -25,13 +25,14 @@ function gruss() {
   return g + (nick ? ', ' + nick : '') + '.';
 }
 
+const schoen = n => String(n || '').replace(/\.(pdf|pptx?|docx?|txt|key|odp)$/i, '').replace(/[{}\[\]]/g, '').replace(/[_]+/g, ' ').replace(/\s+/g, ' ').trim();
 // Weitermachen: nächstes Fahrplan-Thema, sonst das zuletzt benutzte Skript – sonst „Los geht’s“ (Auswahl im Start-Fenster)
 function weiter(nx) {
   const np = nx.mitPlan;
   if (np && np.P.heuteOffen.length) { const t = np.P.heuteOffen[0]; return { titel: L('Weiter geht’s', 'Keep going'), sub: t.n, go: () => { FP.fixiere(np.f); location.href = FP.themaHref(t, np.f); } }; }
   try {
     const own = (S && S.list || []).filter(d => !d.sample).sort((a, b) => (b.used || 0) - (a.used || 0));
-    if (own[0] && own[0].used && Date.now() - own[0].used < 14 * 864e5) return { titel: L('Fortsetzen', 'Continue'), sub: own[0].name, go: () => { location.hash = '#/app/' + own[0].id + '/hub'; } };
+    if (own[0] && own[0].used && Date.now() - own[0].used < 14 * 864e5) return { titel: L('Fortsetzen', 'Continue'), sub: schoen(own[0].name), go: () => { location.hash = '#/app/' + own[0].id + '/hub'; } };
   } catch (e) {}
   return null;
 }
@@ -40,7 +41,7 @@ export function heuteSeite({ heute, frage }) {
   const box = h('div', { class: 'hs' });
   let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
   const top = h('header', { class: 'hs-top' });
-  const serie = h('section', { class: 'hs-serie' });
+  const serie = h('section', { class: 'hs-sk' });
   box.append(top, serie, h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, heute, frage), h('aside', { class: 'hs-side' }, lerntools())));
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   let anim = true;
@@ -50,10 +51,11 @@ export function heuteSeite({ heute, frage }) {
     top.replaceChildren(
       h('button', { class: 'hs-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: ev => { try { spruch = nextSpruch(); } catch (x) {} const b = top.querySelector('.hs-sp'); if (b) { b.textContent = spruch; b.animate([{ transform: 'scale(.92)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.4,.4,1)' }); } ev.currentTarget.animate([{ transform: 'rotate(-10deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], { duration: 420 }); } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 64, height: 64 })),
       h('div', { class: 'hs-ht' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'hs-sp' }, spruch + (cdS ? ' ' + cdS : '')) : null),
-      h('div', { class: 'hs-cta' },
-        w ? h('button', { class: 'hs-los weiter', type: 'button', onclick: w.go }, h('span', { class: 'hs-lbt' }, h('b', {}, w.titel), h('small', {}, w.sub)), h('span', { class: 'hs-lp', html: ico('play') }))
-          : h('button', { class: 'hs-los', type: 'button', onclick: los }, h('span', { class: 'hs-lbt' }, h('b', {}, L('Los geht’s', 'Let’s go')), h('small', {}, L('Stoff reinziehen, Fach wählen, loslegen', 'Drop your material, pick a subject, go'))), h('span', { class: 'hs-lp', html: ico('play') })),
-        w ? h('button', { class: 'hs-anders', type: 'button', onclick: los }, L('oder etwas anderes', 'or something else')) : null));
+      h('div', { class: 'hx-cw' },
+        h('button', { class: 'hx-cta' + (w ? ' w' : ''), type: 'button', onclick: w ? w.go : los },
+          h('span', { class: 'hx-ct' }, h('b', {}, w ? w.titel : L('Los geht’s', 'Let’s go')), h('small', {}, w ? w.sub : L('Stoff reinziehen, Fach wählen, loslegen', 'Drop your material, pick a subject, go'))),
+          h('span', { class: 'hx-cp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' })),
+        w ? h('button', { class: 'hx-alt', type: 'button', onclick: los }, L('oder etwas anderes', 'or something else')) : null));
     zeichneSerie(e);
   };
   // Serie-Karte: Flamme + Wochenstreifen, Verlauf der letzten 7 Tage, daneben Lernzeit, Karten, Trefferquote
@@ -62,24 +64,44 @@ export function heuteSeite({ heute, frage }) {
       const { p, items } = F.kennzahlen();
       const by = k => items.find(x => x.k === k);
       const tage = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); const k = M.dayKey(d); return { k, m: p.days[k] || 0, lab: d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', ''), heute: i === 6 }; });
-      const max = Math.max(30, ...tage.map(x => x.m));
-      const W = 560, H = 140, X = i => 20 + i * ((W - 40) / 6), Y = m => H - 22 - (m / max) * (H - 46);
+      const max = Math.max(20, ...tage.map(x => x.m)) * 1.18;
+      const W = 720, H = 230, L0 = 14, R0 = 14, T0 = 34, B0 = 34;
+      const X = i => L0 + i * ((W - L0 - R0) / 6), Y = m => T0 + (H - T0 - B0) * (1 - m / max);
       const pts = tage.map((x, i) => [X(i), Y(x.m)]);
-      const linie = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
-      const flaeche = linie + ` L ${X(6)} ${H - 22} L ${X(0)} ${H - 22} Z`;
-      const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hsg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-        <path d="${flaeche}" fill="url(#hsg)"/><path class="hs-ln" d="${linie}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-        ${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${tage[i].heute ? 6.5 : 4.5}" fill="${tage[i].m ? '#fff' : 'rgba(255,255,255,.45)'}" ${tage[i].heute ? 'stroke="rgba(255,255,255,.45)" stroke-width="6"' : ''}/>`).join('')}
-        ${tage.map((x, i) => `<text x="${X(i)}" y="${H - 4}" text-anchor="middle">${x.lab}</text>`).join('')}</svg>`;
-      const st = by('serie') || { txt: String(p.st), sub: '' };
+      // weiche Kurve (Catmull-Rom → Bézier), ohne über die Nulllinie zu schwingen
+      const yMax = H - B0;
+      let kurve = `M ${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) { const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2; const c1 = [p1[0] + (p2[0] - p0[0]) / 6, Math.min(yMax, p1[1] + (p2[1] - p0[1]) / 6)], c2 = [p2[0] - (p3[0] - p1[0]) / 6, Math.min(yMax, p2[1] - (p3[1] - p1[1]) / 6)]; kurve += ` C ${c1[0].toFixed(1)} ${c1[1].toFixed(1)}, ${c2[0].toFixed(1)} ${c2[1].toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
+      const flaeche = kurve + ` L ${X(6)} ${yMax} L ${X(0)} ${yMax} Z`;
+      const fmt = m => m >= 60 ? (Math.round(m / 6) / 10).toLocaleString(LOCALE) + ' h' : m + ' Min.';
+      const gitter = [0.25, 0.5, 0.75].map(f => `<line x1="${L0}" x2="${W - R0}" y1="${(T0 + (H - T0 - B0) * f).toFixed(1)}" y2="${(T0 + (H - T0 - B0) * f).toFixed(1)}"/>`).join('');
+      const svg = `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+        <defs>
+          <linearGradient id="skA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f7cf6" stop-opacity=".28"/><stop offset="1" stop-color="#2f7cf6" stop-opacity="0"/></linearGradient>
+          <linearGradient id="skL" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5aa2f7"/><stop offset=".6" stop-color="#2f7cf6"/><stop offset="1" stop-color="#6a5cf0"/></linearGradient>
+          <filter id="skG" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g class="sk-grid">${gitter}<line class="base" x1="${L0}" x2="${W - R0}" y1="${yMax}" y2="${yMax}"/></g>
+        <path class="sk-area" d="${flaeche}" fill="url(#skA)"/>
+        <path class="sk-line" d="${kurve}" fill="none" stroke="url(#skL)" stroke-width="4" stroke-linecap="round" filter="url(#skG)" pathLength="1"/>
+        ${pts.map((q, i) => `<g class="sk-pt${tage[i].heute ? ' heute' : ''}${tage[i].m ? ' an' : ''}" style="--i:${i}">${tage[i].heute ? `<circle class="sk-puls" cx="${q[0]}" cy="${q[1]}" r="9"/>` : ''}<circle cx="${q[0]}" cy="${q[1]}" r="${tage[i].heute ? 7 : 5}"/>${tage[i].m ? `<text class="sk-val" x="${i === 6 ? q[0] - 4 : i === 0 ? q[0] + 4 : q[0]}" y="${q[1] - 16}" text-anchor="${i === 6 ? 'end' : i === 0 ? 'start' : 'middle'}">${fmt(tage[i].m)}</text>` : ''}</g>`).join('')}
+        ${tage.map((x, i) => `<text class="sk-lab${x.heute ? ' heute' : ''}" x="${X(i)}" y="${H - 8}" text-anchor="middle">${x.heute ? L('Heute', 'Today') : x.lab}</text>`).join('')}
+      </svg>`;
+      const st = by('serie') || { sub: '' };
       const mini = ['woche', 'karten', 'quote'].map(k => by(k)).filter(Boolean);
+      const wochenTage = (() => { const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7)); return [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const k = M.dayKey(d); return { an: !!p.days[k], heute: k === M.dayKey(), lab: ['M', 'D', 'M', 'D', 'F', 'S', 'S'][i] }; }); })();
+      const zahl = (v, txt) => h('b', { 'data-v': String(v), 'data-t': txt }, txt);
       serie.replaceChildren(
-        h('a', { class: 'hs-sl', href: '#/app/fortschritt' },
-          h('span', { class: 'hs-fl2' + (p.st ? '' : ' aus'), html: FLAMME }),
-          h('div', {}, h('b', { class: 'hs-sn' }, String(p.st)), h('span', { class: 'hs-sx' }, p.st === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')), h('small', {}, st.sub))),
-        h('div', { class: 'hs-chart' }, h('div', { class: 'hs-ch' }, h('b', {}, L('Deine letzten 7 Tage', 'Your last 7 days')), h('small', {}, L(`${tage.filter(x => x.m).length} von 7 Tagen gelernt`, `${tage.filter(x => x.m).length} of 7 days studied`))), h('div', { class: 'hs-svg', html: svg })),
-        h('div', { class: 'hs-mini' }, mini.map(m => h('a', { class: 'hs-m', href: '#/app/fortschritt' }, h('span', { class: 'hs-mi', html: ico(m.ic) }), h('span', {}, h('b', {}, m.txt), h('small', {}, m.t)), m.bar != null ? h('i', { class: 'hs-mb' }, h('i', { style: { width: Math.max(4, Math.round(100 * m.bar)) + '%' } })) : null))));
-      if (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches) { serie.classList.add('anim'); const n = serie.querySelector('.hs-sn'), ziel = p.st, t0 = performance.now(); const step = t => { const x = Math.min(1, (t - t0) / 900); n.textContent = String(Math.round(ziel * (1 - Math.pow(1 - x, 3)))); if (x < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+        h('a', { class: 'sk-streak', href: '#/app/fortschritt' },
+          h('div', { class: 'sk-fl' + (p.st ? '' : ' aus') }, h('span', { html: FLAMME })),
+          h('div', { class: 'sk-sv' }, zahl(p.st, String(p.st)), h('span', {}, p.st === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')), h('small', {}, st.sub)),
+          h('div', { class: 'sk-wk' }, wochenTage.map((d, i) => h('span', { class: (d.an ? 'an' : '') + (d.heute ? ' heute' : ''), style: { '--i': String(i) } }, h('i'), h('small', {}, d.lab))))),
+        h('div', { class: 'sk-chart' }, h('div', { class: 'sk-ch' }, h('div', {}, h('span', { class: 'sk-eye' }, L('Aktivität', 'Activity')), h('b', {}, L('Deine letzten 7 Tage', 'Your last 7 days'))), h('span', { class: 'sk-pill' }, h('i'), L(`${tage.filter(x => x.m).length}/7 Tage aktiv`, `${tage.filter(x => x.m).length}/7 days active`))), h('div', { class: 'sk-svg', html: svg })),
+        h('div', { class: 'sk-mini' }, mini.map((m, i) => h('a', { class: 'sk-m', href: '#/app/fortschritt', style: { '--i': String(i) } }, h('span', { class: 'sk-mi', html: ico(m.ic) }), h('span', { class: 'sk-mt' }, zahl(m.v, m.txt), h('small', {}, m.t)), m.bar != null ? h('span', { class: 'sk-mb' }, h('i', { style: { '--w': Math.max(3, Math.round(100 * m.bar)) + '%' } })) : null))));
+      if (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        serie.classList.remove('anim'); void serie.offsetWidth; serie.classList.add('anim'); setTimeout(() => serie.classList.remove('anim'), 2600);
+        serie.querySelectorAll('b[data-v]').forEach((b, j) => { const ziel = +b.dataset.v, txt = b.dataset.t; if (!isFinite(ziel) || !ziel) return; const t0 = performance.now() + 150 + j * 90; const step = t => { const x = Math.min(1, Math.max(0, (t - t0) / 1000)), e = 1 - Math.pow(1 - x, 4), v = ziel * e; b.textContent = txt.replace(/[\d.,]+/, /,/.test(txt) ? (Math.round(v * 10) / 10).toLocaleString(LOCALE) : String(Math.round(v))); if (x < 1) requestAnimationFrame(step); else b.textContent = txt; }; requestAnimationFrame(step); });
+      } else serie.classList.add('fertig');
       anim = false;
     }).catch(() => {});
   }
