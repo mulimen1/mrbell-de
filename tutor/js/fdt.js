@@ -1,27 +1,30 @@
-// Frage des Tages: jeden Tag eine echte Klausurfrage (data/mc/<thema>.json) direkt auf der Tutor-Startseite.
-// Mit Fahrplan aus einem Thema, das schon dran war (Wiederholen festigt), sonst aus dem heutigen Paket, sonst aus allen 210 Themen.
+// Tageschallenge: jeden Tag drei echte Klausurfragen (data/mc/<thema>.json) direkt auf „Heute“.
+// Mit Fahrplan aus Themen, die schon dran waren (Wiederholen festigt), sonst aus dem heutigen Paket, sonst aus allen 210 Themen.
+// Ergebnis bleibt für den Tag stehen; die Serie der gelösten Tage steht im Kopf der Karte.
 import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
 import * as XP from './xp.js';
+import * as SP from './sprueche.js';
 
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function waehle() {
-  const tag = dkey(), seed = hash(tag + ((M.getMe().faecher || []).length));
-  const kat = FP.katalog();
+  const tag = dkey(), seed = hash(tag);
   for (const f of (M.getMe().faecher || []).filter(x => x.klausur && x.klausur >= tag).sort((a, b) => (a.klausur < b.klausur ? -1 : 1))) {
     const P = FP.planFuer(f); if (!P) continue;
     const pool = P.themen.filter(t => t.t && P.done.has(t.s));
     const t = pool.length ? pool[seed % pool.length] : P.heute.find(x => x.t) || P.themen.find(x => x.t);
     if (t) return { t, f };
   }
-  const alle = Object.values(kat).flatMap(b => b.themen || []);
+  const alle = Object.values(FP.katalog()).flatMap(b => b.themen || []);
   return alle.length ? { t: alle[seed % alle.length], f: null } : null;
 }
+function serie() { const d = ls.get('bm.fdtTage', []) || []; let n = 0; const x = new Date(); if (!d.includes(dkey(x))) x.setDate(x.getDate() - 1); while (d.includes(dkey(x))) { n++; x.setDate(x.getDate() - 1); } return n; }
 
 export function frageDesTages() {
   const slot = h('div', { class: 'fdt-slot' });
@@ -30,36 +33,59 @@ export function frageDesTages() {
     const w = waehle(); if (!w) return;
     let fragen = [];
     try { fragen = await fetch(`/tutor/data/mc/${encodeURIComponent(w.t.t)}.json?v=1`).then(r => r.json()); } catch (e) { return; }
-    if (!Array.isArray(fragen) || !fragen.length) return;
-    const tag = dkey(), q = fragen[hash(tag + w.t.t) % fragen.length];
-    const [frage, opts, erkl] = q; if (!frage || !Array.isArray(opts) || opts.length < 2) return;
-    const richtig = opts[0];
-    const reihe = opts.map((o, i) => ({ o, k: hash(tag + o + i) })).sort((a, b) => a.k - b.k).map(x => x.o);   // stabil gemischt pro Tag
+    fragen = (Array.isArray(fragen) ? fragen : []).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2);
+    if (!fragen.length) return;
+    const tag = dkey(), start = hash(tag + w.t.t) % fragen.length;
+    const satz = [0, 1, 2].map(i => fragen[(start + i) % fragen.length]).filter((q, i, a) => a.indexOf(q) === i);
     const alt = ls.get('bm.fdt', null);
-    const schon = alt && alt.d === tag && alt.t === w.t.t ? alt : null;
+    const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [] };
     const card = h('section', { class: 'fdt' });
-    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesfrage', 'Daily question')), h('span', { class: 'fdt-th' }, w.t.n));
-    const liste = h('div', { class: 'fdt-opts' });
-    const fuss = h('div', { class: 'fdt-f' });
-    const aufloesen = (wahl, frisch, btn) => {
-      const ok = wahl === richtig;
-      liste.querySelectorAll('button').forEach(b => { b.disabled = true; const v = b.dataset.v; b.classList.toggle('ok', v === richtig); b.classList.toggle('no', v === wahl && !ok); });
-      card.classList.add(ok ? 'richtig' : 'falsch');
-      if (frisch) {
-        const d = ls.get('bm.fdtTage', []) || []; if (!d.includes(tag)) { d.push(tag); ls.set('bm.fdtTage', d.slice(-60)); }
-        ls.set('bm.fdt', { d: tag, t: w.t.t, w: wahl });
-        tr('Frage des Tages', ok ? 'richtig' : 'falsch');
-        XP.gib('frage', ok ? XP.PUNKTE.frage : XP.PUNKTE.frageVersuch, { el: btn });
-        if (ok && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 16 }, (_, i) => h('i', { style: { '--a': (i * 22.5) + 'deg', '--d': (50 + (i % 4) * 16) + 'px' } })))); }
-      }
-      const warum = h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl || ''));
-      fuss.replaceChildren(
-        h('div', { class: 'fdt-res' }, h('b', {}, ok ? L('Richtig!', 'Correct!') : L('Fast!', 'Almost!')), erkl ? warum : null),
-        h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') })));
-    };
-    reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => aufloesen(o, true, e.currentTarget) }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
-    card.append(kopf, h('p', { class: 'fdt-q' }, frage), liste, fuss);
-    if (schon) aufloesen(schon.w, false);
+    const dots = h('div', { class: 'fdt-dots' }, satz.map(() => h('i')));
+    const n0 = serie();
+    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tageschallenge', 'Daily challenge')), dots);
+    const body = h('div', { class: 'fdt-b' });
+    card.append(kopf, h('small', { class: 'fdt-th' }, L(`3 Fragen · ${w.t.n}`, `3 questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
+    const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
+    const speichern = () => ls.set('bm.fdt', st);
+    function frage(i) {
+      const [text, opts, erkl] = satz[i], richtig = opts[0];
+      const reihe = opts.map((o, k) => ({ o, k: hash(tag + o + k) })).sort((a, b) => a.k - b.k).map(x => x.o);
+      const liste = h('div', { class: 'fdt-opts' });
+      const fuss = h('div', { class: 'fdt-f' });
+      const el = h('div', { class: 'fdt-step' }, h('p', { class: 'fdt-q' }, text), liste, fuss);
+      reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => {
+        const ok = o === richtig, btn = e.currentTarget;
+        liste.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('ok', b.dataset.v === richtig); b.classList.toggle('no', b === btn && !ok); });
+        st.a[i] = ok; speichern(); malDots();
+        if (ok && !reduce()) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 14 }, (_, j) => h('i', { style: { '--a': (j * 25.7) + 'deg', '--d': (44 + (j % 4) * 14) + 'px' } })))); }
+        const letzte = i === satz.length - 1;
+        fuss.replaceChildren(
+          h('div', { class: 'fdt-res' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null),
+          h('button', { class: 'fdt-next', type: 'button', onclick: () => zeige(i + 1) }, letzte ? L('Ergebnis', 'Result') : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
+      } }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
+      return el;
+    }
+    function ergebnis() {
+      const r = st.a.filter(Boolean).length, n = satz.length;
+      const d = ls.get('bm.fdtTage', []) || []; if (!d.includes(tag)) { d.push(tag); ls.set('bm.fdtTage', d.slice(-60)); tr('Tageschallenge', `${r}/${n}`); }
+      XP.gib('frage', 1);
+      const se = serie();
+      card.classList.add('fertig', r === n ? 'perfekt' : r ? 'gut' : 'mau');
+      const el = h('div', { class: 'fdt-end' },
+        h('div', { class: 'fdt-score' }, h('b', {}, `${r}/${n}`), h('small', {}, L('richtig', 'correct'))),
+        h('div', { class: 'fdt-et' }, h('b', {}, SP.ergebnis(r, n)),
+          h('small', {}, se >= 2 ? L(`${se} Tage in Folge · morgen kommt die nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt die nächste Challenge.', 'Next challenge tomorrow.')),
+          h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') }))));
+      if (r === n && !reduce()) card.appendChild(h('div', { class: 'fdt-burst gross', style: { left: '50%', top: '40%' } }, ...Array.from({ length: 22 }, (_, j) => h('i', { style: { '--a': (j * 16.4) + 'deg', '--d': (70 + (j % 5) * 22) + 'px' } }))));
+      return el;
+    }
+    function zeige(i) {
+      malDots();
+      const neu = i >= satz.length ? ergebnis() : frage(i);
+      if (body.firstChild && !reduce()) neu.animate([{ opacity: 0, transform: 'translateX(24px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
+      body.replaceChildren(neu);
+    }
+    zeige(Math.min(st.a.length, satz.length));
     slot.replaceChildren(card);
   })();
   return slot;

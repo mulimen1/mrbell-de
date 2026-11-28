@@ -268,3 +268,9 @@ export async function openGoals() {
 }
 
 function rerenderFx() { const b = document.querySelector('.fx-root'); if (b) { b.replaceChildren(); render(b); } }
+
+// Für „Heute“: dieselben Kennzahlen wie oben auf der Fortschritt-Seite (gewählte 4), schon formatiert
+export function kennzahlen() {
+  const p = data(), c = cfg();
+  return { p, items: c.kpis.filter(k => KPI[k]).slice(0, 4).map(k => { const d = KPI[k], v = d.v(p); return { k, t: d.t, v, txt: d.f ? d.f(v, p) : String(v), sub: d.s(p), bar: d.bar ? Math.max(0, Math.min(1, d.bar(p))) : null, ic: d.ic }; }) };
+}
