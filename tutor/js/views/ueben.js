@@ -3,6 +3,7 @@
 import { h, ico, ls } from '../util.js';
 import { L } from '../i18n.js';
 import { libSwitch } from '../msswitch.js';
+import { S, onChange } from '../state.js';
 import { face } from '../face.js';
 
 // Reihenfolge des geführten Wegs: von den Grundlagen des Rechnungswesens bis zur VWL
@@ -108,6 +109,23 @@ export async function render(root, { sub = '' } = {}) {
     grid.classList.add('ub-big');
     const DESC = { board: L('Max erklärt jedes Thema Schritt für Schritt – mit Beispiel und Rechenweg.', 'Max explains any topic step by step – with example and workings.'), note: L('Alles Wichtige auf einer Seite, plus Mindmap.', 'Everything important on one page, plus a mind map.'), cards: L('Wiederholen mit System, bis es sitzt.', 'Systematic review until it sticks.'), quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'), headphones: L('Marie & Max zum Anhören – für Bahn und Gym.', 'Marie & Max to listen to – for train and gym.'), path: L('Kapitel für Kapitel mit Lektionen und Checks.', 'Chapter by chapter with lessons and checks.'), pen: L('Tippen oder Foto – Max macht daraus eine saubere Mitschrift.', 'Type or snap a photo – Max turns it into clean notes.') };
     grid.querySelectorAll('.ub-ltc').forEach(c => { const sm = c.querySelector('small'); if (sm && DESC[c.dataset.lt]) sm.textContent = DESC[c.dataset.lt]; });
+    // Kacheln zeigen deinen Stand (nur wenn es schon etwas gibt): fällige Karten, Quizzes, Lernzettel, Podcasts, Tafeln, Lernpfad
+    const paintChips = () => { try {
+      grid.querySelectorAll('.ub-ltn').forEach(e => e.remove());
+      const docs = S.list || [], now = Date.now(); let due = 0, cards = 0, qz = 0, zt = 0, pc = 0, bd = 0, chD = 0, chT = 0;
+      for (const d of docs) {
+        for (const dk of d.decks || []) for (const c of dk.cards || []) { cards++; if ((c.due || 0) <= now) due++; }
+        qz += (d.quizzes || []).length; zt += d.summary ? 1 : 0; pc += (d.podcasts || []).length; bd += (d.boards || []).filter(b => b && b.html).length;
+        const chs = (d.path && d.path.chapters) || []; chT += chs.length; chD += chs.filter(c => c.done).length;
+      }
+      const ST = { cards: due ? [L(`${due} fällig`, `${due} due`), 'hot'] : cards ? [L(`${cards} Karten · alles wiederholt`, `${cards} cards · all reviewed`), 'ok'] : null,
+        quiz: qz ? [L(`${qz} ${qz === 1 ? 'Quiz' : 'Quizzes'}`, `${qz} quizzes`)] : null, note: zt ? [L(`${zt} ${zt === 1 ? 'Lernzettel' : 'Lernzettel'}`, `${zt} sheets`)] : null,
+        headphones: pc ? [L(`${pc} ${pc === 1 ? 'Folge' : 'Folgen'}`, `${pc} episodes`)] : null, board: bd ? [L(`${bd} ${bd === 1 ? 'Tafel' : 'Tafeln'} gespeichert`, `${bd} boards saved`)] : null,
+        path: chT ? [L(`${chD} von ${chT} Kapiteln`, `${chD} of ${chT} chapters`), chD >= chT ? 'ok' : ''] : null };
+      grid.querySelectorAll('.ub-ltc').forEach(c => { const st = ST[c.dataset.lt]; if (st) c.appendChild(h('span', { class: 'ub-ltn' + (st[1] ? ' ' + st[1] : '') }, st[0])); });
+    } catch (e) {} };
+    paintChips();
+    { let seen = false; const off = onChange(() => { if (grid.isConnected) { seen = true; paintChips(); } else if (seen) off(); }); }
     // Aus der Vorlesung: Live-Mitschrift und YouTube-Transkript – eigene, hervorgehobene Reihe
     const lec = (href, ic, t, sub, c) => h('a', { class: 'ub-lec', href, style: { '--l1': c[0], '--l2': c[1] } }, h('span', { class: 'ub-leci', html: ic }), h('span', { class: 'ub-lect' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'ub-lecg', html: ico('right') }));
     const YT = '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#d63031"/></svg>';

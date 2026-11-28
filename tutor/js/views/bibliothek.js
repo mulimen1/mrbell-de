@@ -71,7 +71,7 @@ export function render(root, { tab: want = '' } = {}) {
     h('label', { class: 'btn primary', for: 'fileApp' }, h('span', { html: ico('plus') }), L('Neuer Stoff', 'Add material')));
   // Test Ben: Kopf wie bei den Klausur-Tools – große Überschrift, Text auf Karte, oranger Knopf
   const benHead = () => h('div', { class: 'nvp-bh' },
-    h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Fächer & Bibliothek', 'Subjects & library')), h('h1', {}, L('Dein Stoff. ', 'Your material. '), h('span', {}, L('Alles an einem Ort.', 'All in one place.')))),
+    h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Lernen & Bibliothek', 'Learn & library')), h('h1', {}, L('Dein Stoff. ', 'Your material. '), h('span', {}, L('Alles an einem Ort.', 'All in one place.')))),
     h('div', { class: 'nvp-bhr' }, h('p', { class: 'nvp-lead' }, L('Deine Unterlagen und alles, was Max daraus für dich gebaut hat – sauber nach Fach und Skript sortiert.', 'Your materials and everything Max built from them – neatly sorted by subject and slides.')),
       h('label', { class: 'kt-go nvp-go', for: 'fileApp' }, h('span', { html: ico('plus') }), L('Neuer Stoff', 'Add material'))));
   if (BEN()) wrap.classList.add('nvp-bib');

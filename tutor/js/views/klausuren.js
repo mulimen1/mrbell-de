@@ -12,6 +12,7 @@ import { planSummary, dkey } from './plan.js';
 import { PAL } from './me.js';
 import { getAccount, onAccount } from '../api.js';
 import { klSwitch } from '../msswitch.js';
+import * as FP from '../fahrplan.js';
 
 const DAY = 864e5;
 const dparse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -49,6 +50,15 @@ function examOf(f, t, today) {
   let done = 0, total = 0, expected = 0;
   for (const d of planned) { const p = planSummary(d); if (p) { done += p.done; total += p.total; expected += p.expected; } }
   const behind = Math.max(0, expected - done);
+  // Ohne Skripte trägt der Klausur-Fahrplan aus den Lernthemen (siehe fahrplan.js) – kein „Unterlagen fehlen“ als Sackgasse
+  const fp = !ds.length ? FP.planFuer(f) : null;
+  if (fp) {
+    const n = fp.heuteOffen.length, erl = fp.themen.length - fp.offen.length;
+    const st = !fp.offen.length ? { k: 'fertig', t: L('Alle Themen durch', 'All topics done'), go: L('Klausurfragen üben', 'Practise exam questions') }
+      : !n ? { k: 'fertig', t: L('Heute geschafft', 'Done for today'), go: L('Weiterlernen', 'Keep going') }
+      : { k: 'kurs', t: L(`Heute ${n} ${n === 1 ? 'Thema' : 'Themen'} · ca. ${fp.minuten} Min.`, `${n} ${n === 1 ? 'topic' : 'topics'} today · ~${fp.minuten} min`), go: L('Jetzt lernen', 'Study now') };
+    return { f, t, ds, days, rf, done: erl, total: fp.themen.length, einheit: L('Themen', 'topics'), fp, st, href: '#/app/faecher/' + f.id };
+  }
   const st = !ds.length ? { k: 'stoff', t: L('Unterlagen fehlen', 'Material missing'), go: L('Skripte hinzufügen', 'Add slides') }
     : !planned.length || !total ? { k: 'plan', t: L('Noch kein Lernplan', 'No study plan yet'), go: L('Lernplan erstellen', 'Create study plan') }
     : behind ? { k: 'hinten', t: L(`${behind} ${behind === 1 ? 'Einheit' : 'Einheiten'} im Rückstand`, `${behind} ${behind === 1 ? 'unit' : 'units'} behind`), go: L('Aufholen', 'Catch up') }
@@ -102,6 +112,7 @@ export function render(root) {
   };
   const off1 = M.onMe(() => draw()), off2 = onAccount(() => draw());
   draw();
+  if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   return () => { off1(); off2(); };
 }
 
@@ -115,10 +126,12 @@ function head(list, isDemo) {
     h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
 }
 
-function ring(rf, big) {
-  const p = rf && rf.hasData ? rf.score : 0;
-  return h('div', { class: 'kl-ring' + (big ? ' big' : ''), style: { '--p': String(p) }, title: L('Prüfungsreife', 'Exam readiness') },
-    h('div', {}, h('b', {}, rf && rf.hasData ? p + ' %' : '–'), h('small', {}, L('Prüfungsreife', 'Readiness'))));
+function ring(rf, big, fp) {
+  const useFp = !(rf && rf.hasData) && fp;
+  const p = rf && rf.hasData ? rf.score : useFp ? fp.anteil : 0;
+  const lab = useFp ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness');
+  return h('div', { class: 'kl-ring' + (big ? ' big' : ''), style: { '--p': String(p) }, title: lab },
+    h('div', {}, h('b', {}, rf && rf.hasData || useFp ? p + ' %' : '–'), h('small', {}, lab)));
 }
 
 function go(x, isDemo) {
@@ -137,10 +150,10 @@ function hero(x, isDemo) {
       h('div', { class: 'kl-hcl' }, h('small', {}, x.days === 0 ? L('Heute ist es so weit', 'It’s today') : x.t.art === 'test' ? L('bis zum Test', 'until the test') : L('bis zur Klausur', 'until the exam')), h('h2', {}, x.f.name), h('p', {}, when(x)))),
     h('div', { class: 'kl-hmid' },
       h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t),
-      x.total ? h('div', { class: 'kl-prog' }, h('div', { class: 'kl-bar' }, h('i', { style: { width: Math.round(100 * x.done / x.total) + '%' } })), h('small', {}, L(`${x.done} von ${x.total} Einheiten`, `${x.done} of ${x.total} units`))) : null,
+      x.total ? h('div', { class: 'kl-prog' }, h('div', { class: 'kl-bar' }, h('i', { style: { width: Math.round(100 * x.done / x.total) + '%' } })), h('small', {}, x.einheit ? L(`${x.done} von ${x.total} Themen im Fahrplan`, `${x.done} of ${x.total} topics in the plan`) : L(`${x.done} von ${x.total} Einheiten`, `${x.done} of ${x.total} units`))) : null,
       sub.length ? h('p', { class: 'kl-meta' }, sub.join(' · ')) : null,
       h('button', { class: 'kl-go', type: 'button', onclick: () => go(x, isDemo) }, x.st.go, h('span', { html: ico('right') }))),
-    ring(x.rf, true));
+    ring(x.rf, true, x.fp));
 }
 
 // Zeitstrahl: heute bis zur letzten Klausur, jede Klausur ein Punkt
@@ -165,7 +178,7 @@ function card(x, isDemo) {
     h('div', { class: 'kl-ct' }, badge(x.f), h('span', { class: 'kl-cd' }, cdLabel(x.days))),
     h('h3', {}, x.f.name),
     h('p', { class: 'kl-when' }, M.artName(x.t.art) + ' · ' + fmt(x.t.datum, { weekday: 'short', day: 'numeric', month: 'short' }) + (x.t.zeit ? ' · ' + x.t.zeit : '') + (x.f.zielnote ? L(` · Ziel ${x.f.zielnote}`, ` · goal ${x.f.zielnote}`) : '')),
-    h('div', { class: 'kl-rf' }, h('div', { class: 'kl-rft' }, h('span', {}, L('Prüfungsreife', 'Readiness')), h('b', {}, x.rf.hasData ? x.rf.score + ' %' : '–')), h('div', { class: 'kl-bar' }, h('i', { style: { width: (x.rf.hasData ? x.rf.score : 0) + '%' } }))),
+    (() => { const fpv = !x.rf.hasData && x.fp; const v = x.rf.hasData ? x.rf.score : fpv ? x.fp.anteil : 0; return h('div', { class: 'kl-rf' }, h('div', { class: 'kl-rft' }, h('span', {}, fpv ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness')), h('b', {}, x.rf.hasData || fpv ? v + ' %' : '–')), h('div', { class: 'kl-bar' }, h('i', { style: { width: v + '%' } }))); })(),
     h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => go(x, isDemo) }, x.st.go, h('span', { html: ico('right') }))));
 }
 

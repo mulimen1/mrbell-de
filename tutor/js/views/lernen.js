@@ -130,7 +130,7 @@ export function docPicker(docs, d, onPick) {
 }
 // Startseite: alles, was Max schon gebaut hat – ein Klick führt genau dorthin in der Bibliothek
 const MADE = [['karten', 'cards'], ['quiz', 'quiz'], ['zettel', 'note'], ['podcasts', 'headphones'], ['tafeln', 'board']];
-function madeCount(docs) { let n = 0; for (const d of docs) n += (d.decks || []).filter(x => (x.cards || []).length).length + (d.quizzes || []).length + (d.summary ? 1 : 0) + (d.podcasts || []).length + (d.boards || []).filter(b => b && b.html).length; return n; }
+export function madeCount(docs) { let n = 0; for (const d of docs) n += (d.decks || []).filter(x => (x.cards || []).length).length + (d.quizzes || []).length + (d.summary ? 1 : 0) + (d.podcasts || []).length + (d.boards || []).filter(b => b && b.html).length; return n; }
 export function madePicker(docs) {
   const btn = pickBtn('library', L('Bereits erstellt', 'Already made'), L(`${madeCount(docs)} Einträge`, `${madeCount(docs)} items`), false);
   btn.classList.add('uv-made');

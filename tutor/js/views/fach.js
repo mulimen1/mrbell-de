@@ -11,6 +11,7 @@ import { buildPlan, planSummary, dkey } from './plan.js';
 import { generatePath } from './path.js';
 import { loading, apiError } from '../ui.js';
 import { PAL, editFach } from './me.js';
+import * as FP from '../fahrplan.js';
 
 const DAY = 864e5;
 const pad = n => String(n).padStart(2, '0');
@@ -68,11 +69,12 @@ export function render(root, { id } = {}) {
     const iso = f.klausur && f.klausur >= today ? f.klausur : null;
     const days = iso ? between(today, iso) : null;
     const rf = reife(ds, iso ? new Date(iso + 'T08:00').getTime() : 0);
-    wrap.replaceChildren(hero(f, ds, rf, iso, days), ...study(f, ds, iso), tools(f, ds), scripts(f, ds));
+    const P = FP.planFuer(f);
+    wrap.replaceChildren(hero(f, ds, rf, iso, days, P), ...study(f, ds, iso, P), tools(f, ds), scripts(f, ds));
   };
 
   // ---------- Kopf: Name, Countdown, Prüfungsreife ----------
-  function hero(f, ds, rf, iso, days) {
+  function hero(f, ds, rf, iso, days, P) {
     const dateIn = h('input', { type: 'date', class: 'field fsx-date', value: iso || '', min: dkey(), 'aria-label': L('Klausurtermin', 'Exam date') });
     dateIn.addEventListener('change', () => {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateIn.value)) return;
@@ -85,8 +87,9 @@ export function render(root, { id } = {}) {
     const count = iso
       ? h('div', { class: 'fsx-cd' }, h('b', {}, String(days)), h('span', {}, h('small', {}, days === 1 ? L('Tag bis zur', 'day until the') : L('Tage bis zur', 'days until the')), h('em', {}, art + ' · ' + fmt(iso, { weekday: 'short', day: 'numeric', month: 'short' }))))
       : h('div', { class: 'fsx-cd none' }, h('span', { class: 'fsx-cdi', html: ico('calendar') }), h('span', {}, h('em', {}, L('Wann ist die Klausur?', 'When is the exam?')), h('small', {}, L('Datum eintragen – dann plant Max rückwärts.', 'Add the date – Max plans backwards from it.'))));
-    const ring = h('div', { class: 'fsx-ring', style: { '--p': (rf.hasData ? rf.score : 0) + '' }, title: L('Prüfungsreife', 'Exam readiness') },
-      h('div', {}, h('b', {}, rf.hasData ? rf.score + ' %' : '–'), h('small', {}, L('Prüfungsreife', 'Readiness'))));
+    const fpR = !rf.hasData && P;   // ohne Skript-Daten zeigt der Ring den Fahrplan-Fortschritt
+    const ring = h('div', { class: 'fsx-ring' + (fpR ? ' fp-r' : ''), style: { '--p': (rf.hasData ? rf.score : fpR ? P.anteil : 0) + '' }, title: fpR ? L('Fahrplan geschafft', 'Plan done') : L('Prüfungsreife', 'Exam readiness') },
+      h('div', {}, h('b', {}, rf.hasData ? rf.score + ' %' : fpR ? P.anteil + ' %' : '–'), h('small', {}, fpR ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness'))));
     return h('section', { class: 'fsx-hero' },
       h('div', { class: 'fsx-top' },
         h('a', { class: 'fsx-back', href: document.documentElement.dataset.nv ? '#/app/klausuren' : '#/app/faecher' }, h('span', { html: ico('left') }), document.documentElement.dataset.nv ? L('Meine Klausuren', 'My exams') : L('Alle Fächer', 'All subjects')),
@@ -94,14 +97,16 @@ export function render(root, { id } = {}) {
       h('div', { class: 'fsx-main' },
         f.icon ? h('span', { class: 'fsx-badge', html: ico(f.icon) }) : h('span', { class: 'fsx-badge' }, (f.kurz || f.name).slice(0, 3).toUpperCase()),
         h('div', { class: 'fsx-tt' }, h('h1', {}, f.name),
-          h('p', {}, [ds.length ? L(`${ds.length} ${ds.length === 1 ? 'Skript' : 'Skripte'}`, `${ds.length} ${ds.length === 1 ? 'set of slides' : 'sets of slides'}`) : L('Noch keine Skripte', 'No slides yet'), f.ects ? f.ects + ' ECTS' : null, rf.themen ? L(`${rf.fest} von ${rf.themen} Themen sitzen`, `${rf.fest} of ${rf.themen} topics secure`) : null].filter(Boolean).join(' · '))),
+          h('p', {}, [ds.length ? L(`${ds.length} ${ds.length === 1 ? 'Skript' : 'Skripte'}`, `${ds.length} ${ds.length === 1 ? 'set of slides' : 'sets of slides'}`) : P ? L(`Fahrplan aus ${P.themen.length} Lernthemen`, `Plan from ${P.themen.length} topics`) : L('Noch keine Skripte', 'No slides yet'), f.ects ? f.ects + ' ECTS' : null, rf.themen ? L(`${rf.fest} von ${rf.themen} Themen sitzen`, `${rf.fest} of ${rf.themen} topics secure`) : null].filter(Boolean).join(' · '))),
         ring),
       h('div', { class: 'fsx-exam' }, count, h('label', { class: 'fsx-dl' }, h('span', {}, iso ? L('ändern', 'change') : L('Datum', 'Date')), dateIn)));
   }
 
   // ---------- Jetzt dran + Lernpfad (Hauptteil) ----------
   const head = (t, s, extra) => h('div', { class: 'fsx-h' }, h('div', {}, h('h2', {}, t), s ? h('p', {}, s) : null), extra || null);
-  function study(f, ds, iso) {
+  function study(f, ds, iso, P) {
+    if (!ds.length && P) return [fahrplan(f, P), h('section', { class: 'fsx-card fsx-up2' }, h('div', {}, h('b', {}, L('Noch genauer mit deinen Unterlagen', 'Even sharper with your material')), h('p', {}, L('Lad Skripte oder Altklausuren hoch – dann plant Max genau mit deinem Stoff.', 'Upload slides or past exams – then Max plans with exactly your material.'))),
+      h('button', { class: 'btn', type: 'button', onclick: () => editFach(f) }, h('span', { html: ico('upload') }), L('Skripte hinzufügen', 'Add slides')))];
     if (!ds.length) return [h('section', { class: 'fsx-card fsx-plan' }, head(L('Leg los mit deinen Unterlagen', 'Start with your material'), L('Skripte, Folien, Fotos oder Screenshots – Max macht daraus deinen Lernpfad bis zur Klausur.', 'Slides, PDFs, photos or screenshots – Max turns them into your study path to the exam.')),
       h('button', { class: 'btn primary lg fsx-cta', type: 'button', onclick: () => editFach(f) }, h('span', { html: ico('upload') }), L('Skripte hinzufügen', 'Add slides')))];
     const planned = f.plan ? ds.filter(d => d.plan && d.plan.fach === f.id) : [];
@@ -122,6 +127,36 @@ export function render(root, { id } = {}) {
     const nowT = todayOpen[0] || open[0];
     const behind = expected - done;
     return [nowCard(f, nowT, todayOpen, todayDone, planned.length > 1, today), pathCard(f, planned, all, ds.filter(d => !planned.includes(d)), behind, today)];
+  }
+
+  // ---------- Klausur-Fahrplan ohne Skript (aus den BWL-Max-Themen) ----------
+  function fahrplan(f, P) {
+    const fertig = !P.offen.length;
+    const tag = d => { const t = new Date(d + 'T00:00'), heute = new Date(dkey() + 'T00:00'); const n = Math.round((t - heute) / DAY); return n === 0 ? L('Heute', 'Today') : n === 1 ? L('Morgen', 'Tomorrow') : t.toLocaleDateString(LOCALE, { weekday: 'short', day: 'numeric', month: 'short' }); };
+    const go = (t) => h('a', { class: 'fp-go', href: FP.themaHref(t), onclick: () => FP.markiere(f, t.s) }, L('An der Tafel lernen', 'Learn on the board'), h('span', { html: ico('right') }));
+    const tick = (t) => { const an = P.done.has(t.s); return h('button', { class: 'fp-tick' + (an ? ' on' : ''), type: 'button', 'aria-pressed': String(an), title: an ? L('Doch noch nicht sicher', 'Not sure yet') : L('Sitzt schon', 'Already know it'), onclick: () => { FP.markiere(f, t.s, !an); draw(); }, html: ico('check') }); };
+    const head1 = h('div', { class: 'fp-h' },
+      h('div', {}, h('span', { class: 'fp-eye' }, L('Dein Klausur-Fahrplan', 'Your exam plan')),
+        h('h2', {}, fertig ? L('Alle Themen durch. Jetzt Generalprobe.', 'All topics done. Time for the dress rehearsal.') : P.iso ? L(`${P.offen.length} Themen bis zu${f.klausurArt === 'test' ? 'm Test' : 'r Klausur'} – heute ${P.heute.length}.`, `${P.offen.length} topics to go – ${P.heute.length} today.`) : L(`${P.offen.length} Themen – trag den Termin ein, dann takte ich sie dir.`, `${P.offen.length} topics – add the date and I’ll pace them.`)),
+        h('p', {}, L(`${P.themen.length - P.offen.length} von ${P.themen.length} Themen aus ${P.bereiche.join(' & ')} erledigt${P.iso ? ' · der letzte Tag bleibt für die Generalprobe' : ''}.`, `${P.themen.length - P.offen.length} of ${P.themen.length} topics from ${P.bereiche.join(' & ')} done${P.iso ? ' · the last day is for the dress rehearsal' : ''}.`))));
+    const knapp = P.iso && P.passt < P.offen.length ? h('p', { class: 'fp-knapp' }, h('span', { html: ico('clock') }), L(`Knapp: In ${P.lernTage} ${P.lernTage === 1 ? 'Lerntag passen' : 'Lerntagen passen'} ${P.passt} von ${P.offen.length} offenen Themen. Hak ab, was schon sitzt – dann rückt der Rest nach.`, `Tight: ${P.passt} of ${P.offen.length} open topics fit into ${P.lernTage} study days. Tick off what you already know and the rest moves up.`)) : null;
+    const bar = h('div', { class: 'fp-bar' }, h('i', { style: { width: Math.max(2, P.anteil) + '%' } }));
+    const heuteFertig = !fertig && !P.heuteOffen.length;
+    const erster = P.heuteOffen[0];
+    const heute = fertig
+      ? h('div', { class: 'fp-today done' }, h('b', {}, L('Stark. Teste dich jetzt mit Klausurfragen.', 'Strong. Now test yourself with exam questions.')), h('a', { class: 'btn primary lg fsx-cta', href: FP.themaHref(P.themen[0]).replace(/&utm/, '&ziel=quiz&utm') }, L('Klausurfragen starten', 'Start exam questions'), h('span', { html: ico('right') })))
+      : h('div', { class: 'fp-today' + (heuteFertig ? ' geschafft' : '') },
+        h('div', { class: 'fp-tl' }, h('span', {}, heuteFertig ? L('Für heute geschafft', 'Done for today') : L('Heute dran', 'Today')), h('small', {}, heuteFertig ? L(`${P.heute.length} von ${P.heute.length} abgehakt`, `${P.heute.length} of ${P.heute.length} ticked off`) : L(`ca. ${P.minuten} Min.`, `about ${P.minuten} min`))),
+        h('ol', { class: 'fp-list' }, P.heute.map(t => h('li', { class: P.done.has(t.s) ? 'done' : '' }, tick(t), h('span', { class: 'fp-n' }, t.n), t === erster ? null : go(t)))),
+        heuteFertig
+          ? h('div', { class: 'fp-row' },
+            h('button', { class: 'btn primary lg fsx-cta fp-main', type: 'button', onclick: () => { const n = FP.vorziehen(f); if (n) { draw(); toast(L(`„${n.n}“ vorgezogen.`, `Pulled forward: ${n.n}`)); } } }, L('Ein Thema vorziehen', 'Pull one topic forward'), h('span', { html: ico('right') })),
+            h('a', { class: 'fsx-link', href: FP.themaHref(P.heute[0]).replace(/&utm/, '&ziel=quiz&utm') }, L('Mit Klausurfragen festigen', 'Lock it in with exam questions')))
+          : h('a', { class: 'btn primary lg fsx-cta fp-main', href: FP.themaHref(erster), onclick: () => FP.markiere(f, erster.s) }, L(`Los geht’s: ${erster.n}`, `Let’s go: ${erster.n}`), h('span', { html: ico('right') })));
+    const bald = P.tagePlan.slice(1, 4).filter(d => d.themen.length).map(d => h('div', { class: 'fp-day' }, h('b', {}, tag(d.datum)), h('span', {}, d.themen.map(t => t.n).join(' · '))));
+    const alle = h('details', { class: 'fp-all' }, h('summary', {}, L(`Alle ${P.themen.length} Themen`, `All ${P.themen.length} topics`)),
+      h('ol', { class: 'fp-list all' }, P.themen.map(t => h('li', { class: P.done.has(t.s) ? 'done' : '' }, tick(t), h('span', { class: 'fp-n' }, t.n), go(t)))));
+    return h('section', { class: 'fsx-card fp' }, head1, bar, knapp, heute, bald.length ? h('div', { class: 'fp-next' }, ...bald) : null, alle);
   }
 
   function nowCard(f, x, todayOpen, todayDone, multi, today) {
@@ -268,5 +303,6 @@ export function render(root, { id } = {}) {
   const onVis = () => { if (document.visibilityState === 'visible') draw(); };
   document.addEventListener('visibilitychange', onVis);
   draw();
+  if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   return () => { off(); document.removeEventListener('visibilitychange', onVis); };
 }

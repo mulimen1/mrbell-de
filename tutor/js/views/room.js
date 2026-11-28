@@ -26,6 +26,7 @@ import { thoughtFor } from '../thoughts.js';
 import { homeBeta } from '../beta.js';
 import { entryTools } from '../entrycards.js';
 import { vertrauenBtn } from '../vertrauen.js';
+import { heuteKarte } from '../heute.js';
 
 // Skript, das bei leerem Kontingent kam: Begrüßung bleibt für diese Sitzung stehen, auch wenn der Raum neu zeichnet
 let waitGreet = null;
@@ -109,7 +110,7 @@ export function render(root, ctx = {}) {
     srN.textContent = String(n); srL.textContent = n === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak');
     const noGoal = !(M.getMe().fortschritt || {}).setup; srEl.classList.toggle('nogoal', noGoal);
     srFill.style.width = Math.max(4, pct) + '%'; srTxt.textContent = noGoal ? L('Steck dir dein Ziel →', 'Set your goal →') : pct >= 100 ? L('Wochenziel geschafft', 'Weekly goal done') : L(`Woche: ${pct} %`, `Week: ${pct}%`);
-    srEl.classList.toggle('hot', today && n > 0); srEl.classList.toggle('cold', !today); srEl.classList.toggle('done', pct >= 100);
+    srEl.classList.toggle('zero', !n && !today); srEl.classList.toggle('hot', today && n > 0); srEl.classList.toggle('cold', !today); srEl.classList.toggle('done', pct >= 100);
     srEl.title = !n ? L('Heute anfangen – jeder Tag zählt.', 'Start today – every day counts.') : today ? L(`${n} Tage am Stück. Heute schon dabei.`, `${n} days in a row. Done for today.`) : L(`${n} Tage Serie – heute noch lernen, sonst ist sie weg.`, `${n}-day streak – study today to keep it.`);
   };
   drawSr(); const srIv = setInterval(drawSr, 30000); const offSr = onChange(drawSr); const offSr2 = M.onMe(drawSr);
@@ -148,7 +149,7 @@ export function render(root, ctx = {}) {
     import('./lernen.js').then(m => {
       const docs = S.list.map(x => (S.doc && S.doc.id === x.id ? S.doc : x)).sort((a, b) => Math.max(b.used || 0, b.created || 0) - Math.max(a.used || 0, a.created || 0));
       const d = focusDocs()[0] || null;
-      pickers.replaceChildren(m.madePicker(docs));
+      pickers.replaceChildren(m.madeCount(docs) ? m.madePicker(docs) : '');   // „0 Einträge“ zeigen wir nicht
     }).catch(() => {});
   }
   const drop = h('div', { class: 'rm-drop', hidden: true }, h('div', {}, h('span', { html: ico('file') }), h('b', {}, L('Loslassen – dann arbeiten wir damit.', 'Drop it – and we’ll work with it.'))));
@@ -418,7 +419,7 @@ export function render(root, ctx = {}) {
         h('span', { class: 'rm-tkc', html: ico('down') }));
       const setTk = v => { tkOpen = v; tkb.setAttribute('aria-expanded', String(v)); tk.classList.toggle('open', v); tkb.classList.toggle('open', v); try { sessionStorage.setItem('tutor.tkOpen', v ? '1' : '0'); } catch (e) {} };
       tkb.addEventListener('click', () => { setTk(!tkOpen); if (tkOpen) setTimeout(() => tk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }); setTk(tkOpen);
-      skills.replaceChildren(h('div', { class: 'rm-tools2' }, h('div', { class: 'vt-row' }, vertrauenBtn('max')), tkb, tk));
+      skills.replaceChildren(h('div', { class: 'rm-tools2' }, getAccount() ? heuteKarte() : null, h('div', { class: 'vt-row' }, vertrauenBtn('max')), tkb, tk));
       drawPickers();
       // Aus „Lernen“ gekommen (Tafel, Lernzettel, Karteikarten, Podcast, Lernpfad): Werkzeug direkt starten
       let rt = null; try { rt = sessionStorage.getItem('tutor.roomTool'); sessionStorage.removeItem('tutor.roomTool'); } catch (e) {}

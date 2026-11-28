@@ -593,7 +593,7 @@ export function mountAssistant() {
   let tipOff = false, tipVisSince = 0, tipNext = 0, tipHideT = 0, tipN = 0;
   const tipX = bub.querySelector('.tip-x');
   const hideTip = () => { clearTimeout(tipHideT); root.classList.remove('tip-on'); };
-  tipX.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); tipOff = true; hideTip(); });
+  tipX.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); tipOff = true; hideTip(); try { const sn = ls.get('tutor.tour.seen', {}) || {}; sn._used = 1; ls.set('tutor.tour.seen', sn); } catch (x) {} });
   tipX.addEventListener('pointerdown', e => e.stopPropagation());
   const tipTx = bub.querySelector('.asst-tip > span');
   const inApp = () => { const r = route(); return !!r.tab && r.tab !== 'room'; };
@@ -601,7 +601,7 @@ export function mountAssistant() {
   let tipKey = null;
   const tourKey = () => { const r = route(); if (r.tab === 'page') return r.page + (r.arg ? ':' + r.arg : ''); if (r.tab === 'trainer') return 'trainer:' + (r.trainer || ''); if (r.docId) return 'doc:' + r.tab; return r.tab || ''; };
   addEventListener('hashchange', () => { tipOff = false; tipKey = null; drawButtons(); setTimeout(drawButtons, 120); });
-  bub.querySelector('.asst-tip').addEventListener('click', e => { if (e.target.closest('.tip-x') || !inApp()) return; e.preventDefault(); e.stopPropagation(); hideTip(); pageTour(); });
+  bub.querySelector('.asst-tip').addEventListener('click', e => { if (e.target.closest('.tip-x') || !inApp()) return; e.preventDefault(); e.stopPropagation(); hideTip(); try { const sn = ls.get('tutor.tour.seen', {}) || {}; sn._used = 1; ls.set('tutor.tour.seen', sn); } catch (x) {} pageTour(); });
   addEventListener('scroll', () => { if (root.classList.contains('tip-on') && root.classList.contains('tip-tour')) { hideTip(); tipOff = true; } }, { capture: true, passive: true });   // wer scrollt, hat sich orientiert
   setInterval(() => {
     const app = inApp();
@@ -616,7 +616,8 @@ export function mountAssistant() {
       const k = tourKey(), seen = ls.get('tutor.tour.seen', {}) || {};
       if (location.hash.startsWith('#/app/zahlen')) { if (root.classList.contains('tip-on')) hideTip(); return; }   // Bens Zahlen: keine Führung
       if (tipKey !== k) {
-        if (seen[k]) { if (root.classList.contains('tip-on')) hideTip(); return; }
+        // Nur ganz am Anfang: auf höchstens zwei Seiten insgesamt, danach nie wieder (der Knopf steht im Chat)
+        if (seen[k] || Object.keys(seen).length >= 2 || seen._used) { if (root.classList.contains('tip-on')) hideTip(); return; }
         if (now - tipVisSince < 900) return;
         tipKey = k; seen[k] = 1; ls.set('tutor.tour.seen', seen);
       }

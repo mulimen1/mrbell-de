@@ -1,6 +1,7 @@
 // Mein Bereich: Heute · Fächer · Stundenplan · Favoriten · Statistik. Denkt mit: Max sagt, was jetzt dran ist.
 import { h, ico, ls, modal, toast, ago, uid } from '../util.js';
 import { klSwitch } from '../msswitch.js';
+import * as FP from '../fahrplan.js';
 import { L, LOCALE, EN } from '../i18n.js';
 import { face } from '../face.js';
 import { S, mastery } from '../state.js';
@@ -28,7 +29,8 @@ const bisZu = a => a === 'test' ? L('zum Test', 'the test') : a === 'abgabe' ? L
 export function render(root, { sub = '', onLogin } = {}) {
   const wrap = h('div', { class: 'view-in me' + (sub === 'faecher' && document.documentElement.dataset.nv ? ' nvp-me' : '') });
   root.appendChild(wrap);
-  { const sw = sub === 'faecher' && klSwitch('faecher'); if (sw) root.insertBefore(sw, wrap); }
+  { const sw = (sub === 'faecher' || sub === 'plan') && klSwitch(sub); if (sw) root.insertBefore(sw, wrap); }
+  if (sub === 'faecher' && !FP.themenGeladen()) FP.ladeThemen().then(() => { if (wrap.isConnected) draw(); });
   // Am Wochenende zeigt der Stundenplan gleich die kommende Woche
   let weekOff = [0, 6].includes(new Date().getDay()) ? 1 : 0, favFilter = 'all';
   const draw = () => {
@@ -175,11 +177,11 @@ function pageHead(tab) {
   const [t, p] = HEADS[tab];
   // Test (nur Bens Konto): Fächer-Kopf wie bei den Klausur-Tools – große Überschrift, Text auf Karte
   const head = tab === 'faecher' && document.documentElement.dataset.nv
-    ? h('div', { class: 'nvp-bh' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Fächer & Bibliothek', 'Subjects & library')), h('h1', {}, L('Deine Fächer. ', 'Your subjects. '), h('span', {}, L('Jede Klausur im Blick.', 'Every exam in sight.')))),
+    ? h('div', { class: 'nvp-bh' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Meine Klausuren · Fächer', 'My exams · subjects')), h('h1', {}, L('Deine Fächer. ', 'Your subjects. '), h('span', {}, L('Jede Klausur im Blick.', 'Every exam in sight.')))),
       h('div', { class: 'nvp-bhr' }, h('p', { class: 'nvp-lead' }, L('Klausur-Countdown, Prüfungsreife und deine Noten – Max sagt dir pro Fach, was als Nächstes dran ist.', 'Exam countdown, readiness and your grades – Max tells you what’s next for each subject.')),
         h('button', { class: 'kt-go nvp-go', type: 'button', onclick: () => editFach(null) }, h('span', { html: ico('plus') }), L('Fach anlegen', 'Add subject'))))
     : tab === 'plan' && document.documentElement.dataset.nv
-    ? h('div', { class: 'nvp-bh' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Stundenplan', 'Timetable')), h('h1', {}, L('Deine Woche. ', 'Your week. '), h('span', {}, L('Alles im Blick.', 'All in view.')))),
+    ? h('div', { class: 'nvp-bh' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Meine Klausuren · Stundenplan', 'My exams · timetable')), h('h1', {}, L('Deine Woche. ', 'Your week. '), h('span', {}, L('Alles im Blick.', 'All in view.')))),
       h('div', { class: 'nvp-bhr' }, h('p', { class: 'nvp-lead' }, L('Kalender-Link, Foto vom Stundenplan oder per Hand – Max plant deine Lernzeit um die Vorlesungen herum.', 'Calendar link, a photo of your timetable or by hand – Max plans your study time around your lectures.'))))
     : tab === 'stats' && document.documentElement.dataset.nv
     ? h('div', { class: 'nvp-bh fx-head' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Fortschritt', 'Progress')), h('h1', {}, L('Dein Fortschritt. ', 'Your progress. '), h('span', {}, L('Jeden Tag ein Stück.', 'A little every day.')))),
@@ -187,6 +189,7 @@ function pageHead(tab) {
         h('button', { class: 'kt-go nvp-go', type: 'button', onclick: () => import('./fortschritt.js').then(m => m.openGoals()) }, h('span', { html: ico('trophy') }), L('Ziele stecken', 'Set goals'))))
     : h('div', { class: 'vh me-ph' }, h('div', {}, h('h2', {}, t), h('p', {}, p)));
   if (tab !== 'faecher' && tab !== 'plan') return head;
+  if (document.documentElement.dataset.nv) return head;   // neues Design: Umschalter steht schon oben (Klausuren · Fächer & Noten · Stundenplan)
   // Fächer und Stundenplan sind ein Bereich – oben umschalten
   const sw = h('div', { class: 'bib-tabs me-sw', role: 'tablist' }, [['faecher', L('Fächer & Noten', 'Subjects & grades'), 'brain', '#/app/faecher'], ['plan', L('Stundenplan', 'Timetable'), 'calendar', '#/app/stundenplan']].map(([k, n, ic, href]) =>
     h('a', { class: 'bib-tab' + (k === tab ? ' on' : ''), href, role: 'tab', 'aria-selected': k === tab ? 'true' : 'false' }, h('span', { html: ico(ic) }), h('span', {}, n))));
@@ -353,13 +356,18 @@ function subjects(body) {
       h('div', { class: 'me-sch' }, f.icon ? h('span', { class: 'me-badge me-bico', html: ico(f.icon) }) : h('span', { class: 'me-badge' }, (f.kurz || f.name).slice(0, 3).toUpperCase()), h('button', { class: 'iconbtn', type: 'button', 'aria-label': L('Bearbeiten', 'Edit'), html: ico('tune'), onclick: () => editFach(f) })),
       h('h3', {}, h('a', { class: 'me-sclink', href: '#/app/faecher/' + f.id }, f.name)),
       h('div', { class: 'me-scd' }, graded ? h('span', {}, L('Note ', 'Grade '), h('b', {}, N.fmt(+graded.note))) : dl == null ? h('span', { class: 'me-muted' }, L('Kein Klausurtermin', 'No exam date')) : dl < 0 ? h('span', { class: 'me-muted' }, L(`${M.artName(f.klausurArt)} vorbei`, `${M.artName(f.klausurArt)} over`)) : h('span', {}, h('b', {}, String(dl)), (dl === 1 ? L(' Tag bis ', ' day to ') : L(' Tage bis ', ' days to ')) + bisZu(f.klausurArt))),
+      (() => { const P = !ds.length && !rf.hasData && dl != null && dl >= 0 ? FP.planFuer(f) : null; if (!P) return null;
+        return h('div', { class: 'me-rf' },
+          h('div', { class: 'me-rft' }, h('span', {}, L('Klausur-Fahrplan', 'Exam plan')), h('b', {}, P.anteil + ' %')),
+          h('div', { class: 'me-bar big' }, h('i', { style: { width: Math.max(2, P.anteil) + '%' } })),
+          h('small', { class: 'me-muted' }, !P.offen.length ? L('Alle Themen durch – jetzt Klausurfragen.', 'All topics done – now exam questions.') : P.heuteOffen.length ? L(`Heute ${P.heuteOffen.length} ${P.heuteOffen.length === 1 ? 'Thema' : 'Themen'} · ca. ${P.minuten} Min.`, `${P.heuteOffen.length} topics today · ~${P.minuten} min`) : L('Für heute geschafft.', 'Done for today.'))); })(),
       rf.hasData ? h('div', { class: 'me-rf' },
         h('div', { class: 'me-rft' }, h('span', {}, L('Prüfungsreife', 'Exam readiness')), h('b', {}, rf.score + ' %')),
         h('div', { class: 'me-bar big' }, h('i', { style: { width: rf.score + '%' } })),
         h('small', { class: 'me-muted' }, rf.themen ? L(`${rf.fest} von ${rf.themen} Themen sitzen am Klausurtag sicher`, `${rf.fest} of ${rf.themen} topics will be secure on exam day`) : L('Lern Karten oder mach ein Quiz – dann sehe ich, was sitzt.', 'Study cards or take a quiz – then I can see what sticks.'))) : null,
       h('div', { class: 'me-scm' }, rf.due ? h('span', {}, L(`${rf.due} Karten fällig`, `${rf.due} cards due`)) : null, f.ects ? h('span', {}, f.ects + ' ECTS') : null,
         ...M.termineOf(f).filter(t => t.datum >= M.dayKey() && t.datum !== f.klausur).slice(0, 2).map(t => h('span', {}, M.artName(t.art) + ' ' + new Date(t.datum + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })))),
-      h('a', { class: 'btn sm primary me-scstep me-scgo', href: '#/app/faecher/' + f.id }, f.plan ? L('Lernplan & Lernen', 'Plan & study') : L('Fach öffnen & Lernplan', 'Open & plan'), h('span', { html: ico('right') })),
+      h('a', { class: 'btn sm primary me-scstep me-scgo', href: '#/app/faecher/' + f.id }, f.plan ? L('Lernplan & Lernen', 'Plan & study') : !ds.length && dl != null && dl >= 0 && FP.planFuer(f) ? L('Zum Fahrplan', 'Open plan') : L('Fach öffnen & Lernplan', 'Open & plan'), h('span', { html: ico('right') })),
       step ? h('a', { class: 'btn sm me-scstep', href: step.href }, step.t, h('span', { html: ico('right') })) : null,
       dl != null && dl < 0 && !graded ? h('button', { class: 'btn sm', type: 'button', onclick: () => editNote({ name: f.name, ects: f.ects || '', fach: f.id }) }, L('Note eintragen', 'Add grade')) : null,
       h('div', { class: 'me-scdocs' }, ds.length ? ds.map(d => h('a', { class: 'chip', href: `#/app/${d.id}/hub` }, h('span', { html: ico('file') }), d.name.length > 26 ? d.name.slice(0, 25) + '…' : d.name))
