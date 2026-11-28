@@ -4,6 +4,7 @@ import { h, ico, ls } from '../util.js';
 import { L } from '../i18n.js';
 import { libSwitch } from '../msswitch.js';
 import { S, onChange } from '../state.js';
+import { themenWelt } from '../themenwelt.js';
 import { face } from '../face.js';
 
 // Reihenfolge des geführten Wegs: von den Grundlagen des Rechnungswesens bis zur VWL
@@ -134,15 +135,16 @@ export async function render(root, { sub = '' } = {}) {
       lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus.', 'Paste a link – get transcript, study sheet, flashcards and quiz.'), ['#ff6b6b', '#d63031']));
     const guide = h('aside', { class: 'ub-guide' }, hero);
     const SECS = [
-      ['stoff', 'brain', L('Aus deinem Stoff lernen', 'Learn from your material'), ['#9b7cf0', '#5b3fc4'], () => [h('div', { class: 'ub-sl ub-sl-full' }, grid, lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus. Perfekt für Vorlesungsaufzeichnungen.', 'Paste a link – get transcript, study sheet, flashcards and quiz. Perfect for lecture recordings.'), ['#ff6b6b', '#d63031']))]],
+      ['themen', 'books', L('Alle Themen', 'All topics'), ['#9b7cf0', '#5b3fc4'], () => [themenWelt()]],
+      ['stoff', 'brain', L('Aus deinem Stoff', 'From your material'), ['#9b7cf0', '#5b3fc4'], () => [h('div', { class: 'ub-sl ub-sl-full' }, grid, lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus. Perfekt für Vorlesungsaufzeichnungen.', 'Paste a link – get transcript, study sheet, flashcards and quiz. Perfect for lecture recordings.'), ['#ff6b6b', '#d63031']))]],
       ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#7a8cf7', '#3f4fd6'], () => [lecRow]],
-      ['sim', 'exam', L('Prüfungssimulation', 'Exam simulation'), ['#f47ba0', '#c8336f'], () => [sim]],
+      ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#f47ba0', '#c8336f'], () => [sim]],
       ['check', 'check', L('Korrektur', 'Correction'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...[...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh')))]],
       ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#d18e06'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
       ['tr', 'path', 'Trainer', ['#5aa2f7', '#1a5fc4'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];
-    let cur = 'stoff';   // Lernen startet immer bei „Aus deinem Stoff lernen“
-    if (!SECS.some(x => x[0] === cur)) cur = 'stoff';
+    let cur = 'themen';   // Lernen startet bei „Alle Themen“ – sofort lernbar, ohne Upload
+    try { const w = sessionStorage.getItem('tutor.ubTab'); if (w && SECS.some(x => x[0] === w)) cur = w; } catch (e) {}
     const body = h('div', { class: 'ub-body' });
     const tabs = h('nav', { class: 'ub-tabs', 'aria-label': L('Bereiche in Lernen', 'Sections in Learn') }, ...SECS.map(([k, ic, t, c]) => h('button', { type: 'button', class: 'ub-tab', 'data-k': k, style: { '--t1': c[0], '--t2': c[1] }, onclick: () => show(k) }, h('span', { class: 'ub-ti', html: ico(ic) }), h('span', {}, t))));
     const show = k => { cur = k; try { sessionStorage.setItem('tutor.ubTab', k); } catch (e) {} tabs.querySelectorAll('.ub-tab').forEach(b => b.classList.toggle('on', b.dataset.k === k)); const S2 = SECS.find(x => x[0] === k); body.replaceChildren(h('div', { class: 'ub-sec', style: { '--t1': S2[3][0], '--t2': S2[3][1] } }, h('h2', { class: 'ub-sh' }, S2[2]), ...S2[4]())); };

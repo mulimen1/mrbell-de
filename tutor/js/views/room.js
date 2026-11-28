@@ -27,6 +27,7 @@ import { homeBeta } from '../beta.js';
 import { entryTools } from '../entrycards.js';
 import { vertrauenBtn } from '../vertrauen.js';
 import { heuteKarte } from '../heute.js';
+import { frageDesTages } from '../fdt.js';
 
 // Skript, das bei leerem Kontingent kam: Begrüßung bleibt für diese Sitzung stehen, auch wenn der Raum neu zeichnet
 let waitGreet = null;
@@ -419,8 +420,9 @@ export function render(root, ctx = {}) {
         h('span', { class: 'rm-tkc', html: ico('down') }));
       const setTk = v => { tkOpen = v; tkb.setAttribute('aria-expanded', String(v)); tk.classList.toggle('open', v); tkb.classList.toggle('open', v); try { sessionStorage.setItem('tutor.tkOpen', v ? '1' : '0'); } catch (e) {} };
       tkb.addEventListener('click', () => { setTk(!tkOpen); if (tkOpen) setTimeout(() => tk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }); setTk(tkOpen);
-      skills.replaceChildren(h('div', { class: 'rm-tools2' }, getAccount() ? heuteKarte() : null, h('div', { class: 'vt-row' }, vertrauenBtn('max')), tkb, tk));
+      skills.replaceChildren(h('div', { class: 'rm-tools2' }, getAccount() ? heuteKarte() : null, getAccount() ? frageDesTages() : null, h('div', { class: 'vt-row' }, vertrauenBtn('max')), tkb, tk));
       drawPickers();
+      if (getAccount()) import('../startwiz.js').then(m => m.vielleichtStarten()).catch(() => {});
       // Aus „Lernen“ gekommen (Tafel, Lernzettel, Karteikarten, Podcast, Lernpfad): Werkzeug direkt starten
       let rt = null; try { rt = sessionStorage.getItem('tutor.roomTool'); sessionStorage.removeItem('tutor.roomTool'); } catch (e) {}
       if (rt) setTimeout(() => grid.querySelector(`[data-ic="${rt}"]`)?.click(), 450);

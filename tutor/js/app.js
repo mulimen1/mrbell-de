@@ -113,8 +113,17 @@ function buildShell() {
   // „Meine Klausuren“: eigenes Klausur-Symbol und der Countdown bis zur nächsten Klausur direkt im Knopf
   const klNav = () => {
     const cd = h('small', { class: 'tn-cd', hidden: true });
-    const a = h('a', { class: 'tn tn-kl', href: '#/app/klausuren', 'data-tn': 'faecher' }, h('span', { html: ico('klausur') }), h('span', { class: 'tn-l' }, L('Meine Klausuren', 'My exams')), cd);
-    const paint = () => import('./views/klausuren.js').then(K => { const x = K.nextExam(); cd.hidden = !x; if (x) { cd.textContent = x.days === 0 ? L('heute', 'today') : x.days === 1 ? L('morgen', 'tmrw') : L(`${x.days} T.`, `${x.days} d`); a.title = L(`Nächste: ${x.f.name} in ${x.days} Tagen`, `Next: ${x.f.name} in ${x.days} days`); } }).catch(() => {});
+    const rg = h('span', { class: 'tn-rg', hidden: true });   // heutiges Fahrplan-Paket als kleiner Ring (offene Ringe wollen geschlossen werden)
+    const a = h('a', { class: 'tn tn-kl', href: '#/app/klausuren', 'data-tn': 'faecher' }, h('span', { html: ico('klausur') }), h('span', { class: 'tn-l' }, L('Meine Klausuren', 'My exams')), cd, rg);
+    const ring = (K, x) => import('./fahrplan.js').then(FP => {
+      if (!x || !FP.themenGeladen()) { rg.hidden = true; if (x && !FP.themenGeladen()) FP.ladeThemen().then(() => ring(K, K.nextExam())); return; }
+      const P = (x.f.docs || []).length ? null : FP.planFuer(x.f);
+      if (!P || !P.heute.length || !P.offen.length) { rg.hidden = true; return; }
+      const n = P.heute.length - P.heuteOffen.length, voll = !P.heuteOffen.length;
+      rg.hidden = false; rg.classList.toggle('voll', voll); rg.style.setProperty('--p', String(Math.round(100 * n / P.heute.length)));
+      rg.innerHTML = voll ? ico('check') : ''; rg.title = voll ? L('Heute geschafft', 'Done for today') : L(`Heute ${n} von ${P.heute.length} Themen`, `Today ${n} of ${P.heute.length} topics`);
+    }).catch(() => {});
+    const paint = () => import('./views/klausuren.js').then(K => { const x = K.nextExam(); ring(K, x); cd.hidden = !x; if (x) { cd.textContent = x.days === 0 ? L('heute', 'today') : x.days === 1 ? L('morgen', 'tmrw') : L(`${x.days} T.`, `${x.days} d`); a.title = L(`Nächste: ${x.f.name} in ${x.days} Tagen`, `Next: ${x.f.name} in ${x.days} days`); } }).catch(() => {});
     import('./me.js').then(Mx => Mx.onMe(paint)).catch(() => {}); paint(); setInterval(paint, 30 * 6e4);
     return a;
   };

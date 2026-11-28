@@ -193,9 +193,12 @@ function addCard() {
 function empty() {
   return h('section', { class: 'kl-empty' },
     h('span', { class: 'kl-emi', html: ico('klausur') }),
-    h('h2', {}, L('Wann ist deine erste Klausur?', 'When is your first exam?')),
-    h('p', {}, L('Fach und Datum reichen. Max zählt runter, zeigt dir die Prüfungsreife und baut den Lernplan rückwärts bis zum Termin.', 'Subject and date are enough. Max counts down, shows your readiness and builds the plan backwards to the date.')),
-    h('button', { class: 'kl-new big', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Erste Klausur anlegen', 'Add your first exam')));
+    h('h2', {}, getAccount() ? L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?') : L('Wann ist deine erste Klausur?', 'When is your first exam?')),
+    h('p', {}, getAccount() ? L('Tipp dein Fach an. Termin rein, Zeit pro Tag wählen – und dein Fahrplan steht. Ganz ohne Upload.', 'Tap your subject. Add the date, pick your daily time – and your plan is ready. No upload needed.') : L('Fach und Datum reichen. Max zählt runter, zeigt dir die Prüfungsreife und baut den Lernplan rückwärts bis zum Termin.', 'Subject and date are enough. Max counts down, shows your readiness and builds the plan backwards to the date.')),
+    // Ein Tipp aufs Fach öffnet den Start (Termin, Zeit pro Tag) – danach steht der Fahrplan, ohne Upload
+    getAccount() ? h('div', { class: 'kl-pick' }, FP.FACH_CHIPS.map(([n, , ic], k) => h('button', { class: 'kl-pc', type: 'button', style: { '--i': String(k) }, onclick: () => import('../startwiz.js').then(m => m.oeffnen({ fach: n })) }, h('span', { html: ico(ic) }), n)),
+      h('button', { class: 'kl-pc mehr', type: 'button', onclick: () => import('../startwiz.js').then(m => m.oeffnen()) }, L('Anderes Fach', 'Other subject'), h('span', { html: ico('right') }))) : null,
+    h('button', { class: 'kl-new big' + (getAccount() ? ' kl-ghost' : ''), type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), getAccount() ? L('Mit Uhrzeit und Wunschnote anlegen', 'Add with time and target grade') : L('Erste Klausur anlegen', 'Add your first exam')));
 }
 
 // ---------- Klausur anlegen ----------

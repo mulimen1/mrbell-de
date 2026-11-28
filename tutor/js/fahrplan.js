@@ -37,16 +37,18 @@ const tageBis = (iso) => { const a = new Date(dkey() + 'T00:00'), b = new Date(i
 export function planFuer(f) {
   if (!DATA || !f) return null;
   const keys = bereicheFuer(f.name);
-  if (!keys.length) return null;
+  const eigene = ((f.fp || {}).eigene || []).filter(t => t && t.s && t.n);
+  if (!keys.length && !eigene.length) return null;
   const seen = new Set(), themen = [];
-  for (const k of keys) for (const t of ((DATA[k] || {}).themen || [])) if (!seen.has(t.s)) { seen.add(t.s); themen.push(Object.assign({ b: k }, t)); }
+  if (keys.length) { for (const k of keys) for (const t of ((DATA[k] || {}).themen || [])) if (!seen.has(t.s)) { seen.add(t.s); themen.push(Object.assign({ b: k }, t)); } }
+  else for (const t of eigene) if (!seen.has(t.s)) { seen.add(t.s); themen.push({ b: 'eigen', s: t.s, t: '', n: t.n, eigen: true }); }
   if (!themen.length) return null;
   const done = new Set(((f.fp || {}).done) || []);
   const offen = themen.filter(t => !done.has(t.s));
   const iso = f.klausur && f.klausur >= dkey() ? f.klausur : null;
   const tage = iso ? tageBis(iso) : null;
   const lernTage = tage == null ? 7 : Math.max(1, tage - 1);   // der letzte Tag bleibt für die Generalprobe
-  const MAXTAG = 6;   // mehr als ~90 Minuten neue Themen am Tag schafft niemand sinnvoll
+  const MAXTAG = (f.fp && f.fp.min) ? Math.max(1, Math.round(f.fp.min / 15)) : 6;   // eigenes Tagesziel (15/30/60 Min.), sonst höchstens ~90 Min. neue Themen am Tag
   const proTag = Math.min(MAXTAG, Math.max(1, Math.ceil(offen.length / lernTage)));
   const passt = tage == null ? offen.length : Math.min(offen.length, proTag * lernTage);
   // Das Tagespaket bleibt über den Tag stabil: Abgehakte bleiben sichtbar (durchgestrichen), statt dass sofort neue nachrutschen
@@ -68,13 +70,14 @@ export function planFuer(f) {
     const ist = Math.max(0, st.n - offen.length), soll = Math.round(st.n * Math.min(k, st.t) / st.t), sollEnde = Math.round(st.n * Math.min(k + 1, st.t) / st.t);
     tempo = ist > sollEnde ? { k: 'vor', n: ist - sollEnde } : ist >= soll ? { k: 'plan', n: 0 } : { k: 'hinten', n: soll - ist };
   }
-  return { themen, done, offen, heute, heuteOffen, proTag, passt, lernTage: tage == null ? null : lernTage, tage, iso, anteil, tagePlan: tage2, tempo, minuten: heuteOffen.length * 15, bereiche: keys.map(k => (DATA[k] || {}).name || k) };
+  return { themen, done, offen, heute, heuteOffen, proTag, passt, lernTage: tage == null ? null : lernTage, tage, iso, anteil, tagePlan: tage2, tempo, minuten: heuteOffen.length * 15, bereiche: keys.length ? keys.map(k => (DATA[k] || {}).name || k) : [f.name] };
 }
 
 // Thema öffnen: Sofort-Tafel zum Thema (derselbe Einstieg wie über die Lernseiten), sonst Max mit der Frage
 // Mit Fach (f) läuft unten die Fahrplan-Leiste mit (fpleiste.js): „Sitzt – nächstes Thema“
 export function themaHref(t, f) {
   const base = location.pathname.startsWith('/tutor') ? '/tutor/' : '/';
+  if (!t.t) return base + '?q=' + encodeURIComponent((f && f.name ? f.name + ': ' : '') + t.n) + (f ? '&fp=' + encodeURIComponent(f.id) + '&fps=' + encodeURIComponent(t.s) : '') + '&utm_source=app&utm_medium=fahrplan';
   const q = '?thema=' + encodeURIComponent(t.t);
   return base + (landingTopic(q) ? q : '?q=' + encodeURIComponent(t.n)) + (f ? '&fp=' + encodeURIComponent(f.id) + '&fps=' + encodeURIComponent(t.s) : '') + '&utm_source=app&utm_medium=fahrplan';
 }
@@ -116,4 +119,28 @@ export function tempoText(P, L) {
   if (t.k === 'vor') return { k: 'vor', t: L(`${t.n} ${t.n === 1 ? 'Thema' : 'Themen'} Vorsprung`, `${t.n} ${t.n === 1 ? 'topic' : 'topics'} ahead`) };
   if (t.k === 'plan') return { k: 'plan', t: L('Im Plan', 'On track') };
   return { k: 'hinten', t: L(`${t.n} ${t.n === 1 ? 'Thema' : 'Themen'} hinter dem Plan`, `${t.n} ${t.n === 1 ? 'topic' : 'topics'} behind`) };
+}
+
+export const katalog = () => DATA || {};
+// Fächer, für die es fertige Themen gibt (Start-Auswahl)
+export const FACH_CHIPS = [
+  ['Kostenrechnung', 'kostenrechnung', 'calc'], ['Buchführung & Bilanz', 'rechnungswesen', 'books'], ['Investition', 'investitionsrechnung', 'chart'],
+  ['Finanzierung', 'finanzierung', 'euro'], ['Marketing', 'marketing', 'spark'], ['Statistik', 'statistik', 'chart'],
+  ['VWL', 'vwl', 'globe'], ['Management & BWL', 'management', 'briefcase']
+];
+const slugify = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+// Fach ohne fertige Themen: Max stellt einmalig eine Themenliste aus dem Fachnamen zusammen
+export async function eigeneThemen(name) {
+  const { ask } = await import('./api.js');
+  const prompt = `Erstelle die Themenliste für die Uni-Klausur im Fach „${name}“ (Wirtschaftsstudium, Bachelor). Gib NUR die Liste aus: eine Zeile pro Thema, 15 bis 30 Themen, kurze Titel (höchstens 6 Wörter), in sinnvoller Lernreihenfolge von Grundlagen zu Anwendungen. Keine Einleitung, keine Erklärungen, keine Nummern.`;
+  const r = await ask('chat', { messages: [{ role: 'user', content: prompt }], opts: { assistant: true, entry: true, voice: false } });
+  const seen = new Set(), out = [];
+  for (let line of String((r && r.text) || '').split(/\n+/)) {
+    line = line.replace(/^[\s*•\-–\d.)#]+/, '').replace(/\*\*/g, '').replace(/[:.]$/, '').trim();
+    if (line.length < 3 || line.length > 70 || /themenliste|hier ist|klausur im fach/i.test(line)) continue;
+    const sl = slugify(line); if (!sl || seen.has(sl)) continue;
+    seen.add(sl); out.push({ s: 'e-' + sl, n: line });
+    if (out.length >= 40) break;
+  }
+  return out;
 }

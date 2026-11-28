@@ -21,7 +21,7 @@ export function heuteKarte() {
     const fs = naechste();
     let f = null, P = null;
     for (const x of fs) { const p = (x.docs || []).length ? null : FP.planFuer(x); if (p) { f = x; P = p; break; } if ((x.docs || []).length) { f = x; break; } }
-    if (!f) { slot.replaceChildren(); return; }
+    if (!f) { slot.replaceChildren(startKarte()); return; }
     const [c1, c2] = PAL[f.farbe] || PAL.blau, tage = tageBis(f.klausur);
     const art = f.klausurArt === 'test' ? L('Test', 'Test') : L('Klausur', 'Exam');
     const wann = tage === 0 ? L(`${art} heute`, `${art} today`) : tage === 1 ? L(`${art} morgen`, `${art} tomorrow`) : L(`${art} am `, `${art} on `) + new Date(f.klausur + 'T00:00').toLocaleDateString(L('de-DE', 'en-GB'), { weekday: 'short', day: 'numeric', month: 'short' });
@@ -54,4 +54,18 @@ export function heuteKarte() {
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   const off = M.onMe(() => { if (slot.isConnected) draw(); else off(); });
   return slot;
+}
+
+// Noch keine Klausur mit Termin: Start-Karte – ein Tipp aufs Fach, dann Termin und Tempo (start.js)
+function startKarte() {
+  const ohneTermin = (M.getMe().faecher || []).find(x => !x.klausur || x.klausur < dkey());
+  const auf = fach => import('./startwiz.js').then(m => m.oeffnen({ fach }));
+  if (ohneTermin) return h('section', { class: 'hk hk-start', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' } },
+    h('span', { class: 'hk-cd', html: ico('calendar') }),
+    h('div', { class: 'hk-mid' }, h('b', { class: 'hk-t' }, L(`Wann ist ${ohneTermin.name}?`, `When is ${ohneTermin.name}?`)), h('small', { class: 'hk-s' }, L('Termin rein – dann steht dein Fahrplan in Sekunden.', 'Add the date – your plan is ready in seconds.'))),
+    h('div', { class: 'hk-act' }, h('button', { class: 'hk-go', type: 'button', onclick: () => auf(ohneTermin.name) }, L('Termin eintragen', 'Add date'), h('span', { html: ico('right') }))));
+  return h('section', { class: 'hk hk-start hk-pick', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' } },
+    h('div', { class: 'hk-mid' }, h('span', { class: 'hk-eye' }, L('In 20 Sekunden zu deinem Fahrplan', 'Your plan in 20 seconds')), h('b', { class: 'hk-t' }, L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?'))),
+    h('div', { class: 'hk-chips' }, FP.FACH_CHIPS.slice(0, 5).map(([n, , ic]) => h('button', { class: 'hk-chip', type: 'button', onclick: () => auf(n) }, h('span', { html: ico(ic) }), n)),
+      h('button', { class: 'hk-chip mehr', type: 'button', onclick: () => auf('') }, L('Anderes Fach', 'Other subject'), h('span', { html: ico('right') }))));
 }

@@ -199,7 +199,10 @@ export function render(root, { tab: want = '' } = {}) {
           h('label', { class: 'kt-go nvp-go', for: 'fileApp' }, h('span', { html: ico('upload') }), L('Datei auswählen', 'Choose file')),
           h('button', { class: 'kt-sec nvp-sec', type: 'button', onclick: () => import('../app.js').then(m => m.topicPrompt()) }, h('span', { html: ico('bulb') }), L('Kein Skript? Nenn mir ein Thema', 'No slides? Give me a topic')))),
       h('label', { class: 'sk-drop nvp-drop', for: 'fileApp' }, h('span', { class: 'nvp-dri', html: ico('upload') }), h('b', {}, L('Datei, Foto oder Screenshot hier rein', 'Drop a file, photo or screenshot here')),
-        h('small', {}, touch ? L('PDF, PowerPoint, Word oder Foto', 'PDF, PowerPoint, Word or photo') : L('PDF, PowerPoint, Word, Foto – oder einfach ⌘V / Strg+V', 'PDF, PowerPoint, Word, photo – or just ⌘V / Ctrl+V'))));
+        h('small', {}, touch ? L('PDF, PowerPoint, Word oder Foto', 'PDF, PowerPoint, Word or photo') : L('PDF, PowerPoint, Word, Foto – oder einfach ⌘V / Strg+V', 'PDF, PowerPoint, Word, photo – or just ⌘V / Ctrl+V'))),
+      h('div', { class: 'nvp-ohne' }, h('span', { class: 'nvp-ohl' }, L('Oder ohne Upload loslegen', 'Or start without uploading')),
+        h('a', { class: 'nvp-oc', href: '#/app/ueben', onclick: () => { try { sessionStorage.setItem('tutor.ubTab', 'themen'); } catch (e) {} } }, h('span', { class: 'nvp-oci', html: ico('board') }), h('span', {}, h('b', {}, L('210 Themen an der Tafel', '210 topics on the board')), h('small', {}, L('Jedes mit Mini-Check und Klausurfragen', 'Each with a mini check and exam questions'))), h('span', { class: 'nvp-ocg', html: ico('right') })),
+        h('button', { class: 'nvp-oc', type: 'button', onclick: () => import('../startwiz.js').then(m => m.oeffnen()) }, h('span', { class: 'nvp-oci o', html: ico('klausur') }), h('span', {}, h('b', {}, L('Klausur-Fahrplan in 20 Sekunden', 'Exam plan in 20 seconds')), h('small', {}, L('Fach und Termin – fertig', 'Subject and date – done'))), h('span', { class: 'nvp-ocg', html: ico('right') }))));
   }
   // Erklärung, solange Max noch nichts erstellt hat
   function intro() {
