@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /tutor/lernen/_src/
+# App-Einstiege mit Parametern (Anzeigen/Buttons) sind keine eigenen Seiten
+Disallow: /?thema=
+Disallow: /?q=
+Disallow: /*?*utm_source=
 
 Sitemap: https://www.bwlmax.de/sitemap.xml

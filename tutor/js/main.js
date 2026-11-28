@@ -268,7 +268,7 @@ async function route() {
   // Angemeldet: keine Startseite, direkt in den eigenen Bereich
   // Eingeloggt über eine Google-Anzeige (?thema=…): nicht zur leeren Startseite, sondern unten in den Themen-Einstieg (Tafel zum Thema)
   const adT = (() => { try { const T = landingTopic(); return T && sessionStorage.getItem('tutor.themaDone') !== T.slug ? T : null; } catch (e) { return null; } })();
-  if (getAccount() && !adT && (hash === '#/' || hash === '#' || hash === '#/app' || hash === '#/app/')) { history.replaceState(null, '', location.pathname + location.search + '#/app/tutor'); hash = '#/app/tutor'; }
+  if (getAccount() && !adT && !(window.BM_LP && window.BM_LP.artikel) && (hash === '#/' || hash === '#' || hash === '#/app' || hash === '#/app/')) { history.replaceState(null, '', location.pathname + location.search + '#/app/tutor'); hash = '#/app/tutor'; }
   // Themen-Einstieg (Google-Anzeige: ?thema=…): immer direkt in den großen Tutor-Raum – auch bei englischem Browser
   // Neu laden auf der Anzeigen-Landingpage (Gast, ?thema=… schon gesehen): dieselbe Tafel wieder zeigen statt Konto-Sperre
   const reload = !routed && !getAccount() && /^#\/app\/tutor\/?$/.test(hash);
@@ -299,6 +299,12 @@ async function route() {
   } catch (e) {}
   const inApp = hash.startsWith('#/app');
   // Lernseite ohne Startseiten-Teil: wer zur Startseite will, kommt auf die echte Startseite
+  // Lernseite als Artikel (Google-Suche, Links, Googlebot): Erklärtext bleibt die Seite, Max lädt als Einladung dazu – kein App-Umbau
+  if (!inApp && window.BM_LP && window.BM_LP.artikel) {
+    document.documentElement.classList.remove('m-eboot', 'preload');
+    import('./artikel.js').then(m => m.mountArtikel(window.BM_LP)).catch(() => {});
+    return;
+  }
   if (!inApp && window.BM_LP && !document.querySelector('#landing > *')) { location.href = '/'; return; }
   $('#landing').classList.toggle('hidden', inApp);
   $('#app').classList.toggle('hidden', !inApp);
