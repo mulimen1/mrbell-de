@@ -112,7 +112,7 @@ function buildShell() {
   // Oben: die festen Bereiche – immer da, auch mit eingeklappter Seitenleiste
   const navA = (key, href, ic, label) => h('a', { class: 'tn', href, 'data-tn': key }, h('span', { html: ico(ic) }), h('span', { class: 'tn-l' }, label));
   // Erster Bereich: mit Konto „Mission“ (Tagesmission, Level, Fahrplan), ohne Konto weiter „Tutor“
-  function tutorLabel() { const el = h('span', { class: 'tn-l' }); const set = () => { el.textContent = getAccount() && document.documentElement.dataset.nv ? L('Mission', 'Mission') : 'Tutor'; }; set(); onAccount(set); return el; }
+  function tutorLabel() { const el = h('span', { class: 'tn-l' }); const set = () => { el.textContent = getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : 'Tutor'; }; set(); onAccount(set); return el; }
   // „Meine Klausuren“: eigenes Klausur-Symbol und der Countdown bis zur nächsten Klausur direkt im Knopf
   const klNav = () => {
     const cd = h('small', { class: 'tn-cd', hidden: true });
@@ -445,7 +445,7 @@ export function forceRerender() { current.force = true; }
 const AREA_OF = hs => {
   const m = String(hs).match(/^#\/app\/([^/?]+)(?:\/([^/?]+))?/); if (!m) return null;
   const [, a, b] = m;
-  if (a === 'tutor') return { l: getAccount() && document.documentElement.dataset.nv ? L('Mission', 'Mission') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
+  if (a === 'tutor') return { l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   if (a === 'ueben' && b === 'pfad') return null;
   if (a === 'ueben') return { l: L('Lernen', 'Learn'), c: '#5b3fc4', own: !!b };
   if (a === 'tools') return { l: L('Tools', 'Tools'), c: '#c8336f', own: !!b };
@@ -514,7 +514,7 @@ function backPill(root) {
     const LERN = { h: '#/app/ueben', l: L('Lernen', 'Learn'), c: '#5b3fc4' }, KT = { h: '#/app/tools', l: L('Tools', 'Tools'), c: '#c8336f' };
     const P = { mitschrift: LERN, video: LERN, challenge: LERN, duell: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
     if (P) { from = P; fixed = true; } }
-  if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: getAccount() && document.documentElement.dataset.nv ? L('Mission', 'Mission') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
+  if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   root.querySelectorAll(':scope > .ub-libback, :scope .view-back').forEach(e => e.remove());
   // genau EIN Zurück-Block: alte Knöpfe und alte Wächter weg, bevor ein neuer kommt
   if (pillObs) { pillObs.disconnect(); pillObs = null; }
@@ -971,7 +971,7 @@ function legalHref(name) { return /(^|\.)bwlmax\.de$/.test(location.hostname) ? 
 function bottomBar(getApp) {
   const item = (key, ic, label, act) => h(typeof act === 'string' ? 'a' : 'button', Object.assign({ class: 'bb-i', 'data-bb': key }, typeof act === 'string' ? { href: act } : { type: 'button', onclick: act }), h('span', { class: 'bb-ic', html: ico(ic) }), h('span', { class: 'bb-t' }, label));
   const bar = h('nav', { class: 'bbar', 'aria-label': L('Hauptnavigation', 'Main navigation') },
-    (() => { const f = h('span', { class: 'bb-ic bb-face' }); const el = h('a', { class: 'bb-i bb-tutor', 'data-bb': 'tutor', href: '#/app/tutor' }, f, h('span', { class: 'bb-t' }, getAccount() && document.documentElement.dataset.nv ? L('Mission', 'Mission') : 'Tutor')); face(f, { follow: false }); return el; })(),
+    (() => { const f = h('span', { class: 'bb-ic bb-face' }); const el = h('a', { class: 'bb-i bb-tutor', 'data-bb': 'tutor', href: '#/app/tutor' }, f, h('span', { class: 'bb-t' }, getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : 'Tutor')); face(f, { follow: false }); return el; })(),
     item('bibliothek', 'library', L('Bibliothek', 'Library'), '#/app/bibliothek'),
     Object.assign(item('side', 'sidebar', 'Tools', () => getApp().classList.toggle('sideopen')), { className: 'bb-i bb-side' }),
     item('search', 'search', L('Suche', 'Search'), () => import('./palette.js').then(m => m.openPalette())),

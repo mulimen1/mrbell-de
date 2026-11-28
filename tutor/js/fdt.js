@@ -38,8 +38,7 @@ export function frageDesTages() {
     const alt = ls.get('bm.fdt', null);
     const schon = alt && alt.d === tag && alt.t === w.t.t ? alt : null;
     const card = h('section', { class: 'fdt' });
-    const lohn = h('span', { class: 'fdt-xp' }, '+' + XP.PUNKTE.frage + ' XP');
-    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesfrage', 'Daily question')), lohn);
+    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesfrage', 'Daily question')), h('span', { class: 'fdt-th' }, w.t.n));
     const liste = h('div', { class: 'fdt-opts' });
     const fuss = h('div', { class: 'fdt-f' });
     const aufloesen = (wahl, frisch, btn) => {
@@ -53,15 +52,13 @@ export function frageDesTages() {
         XP.gib('frage', ok ? XP.PUNKTE.frage : XP.PUNKTE.frageVersuch, { el: btn });
         if (ok && btn && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 16 }, (_, i) => h('i', { style: { '--a': (i * 22.5) + 'deg', '--d': (50 + (i % 4) * 16) + 'px' } })))); }
       }
-      lohn.textContent = ok ? L('+10 XP geholt', '+10 XP earned') : L('+3 XP fürs Probieren', '+3 XP for trying');
-      lohn.classList.add(ok ? 'ok' : 'try');
       const warum = h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl || ''));
       fuss.replaceChildren(
         h('div', { class: 'fdt-res' }, h('b', {}, ok ? L('Richtig!', 'Correct!') : L('Fast!', 'Almost!')), erkl ? warum : null),
         h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') })));
     };
     reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => aufloesen(o, true, e.currentTarget) }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
-    card.append(kopf, h('p', { class: 'fdt-q' }, frage), h('small', { class: 'fdt-th' }, w.t.n), liste, fuss);
+    card.append(kopf, h('p', { class: 'fdt-q' }, frage), liste, fuss);
     if (schon) aufloesen(schon.w, false);
     slot.replaceChildren(card);
   })();
