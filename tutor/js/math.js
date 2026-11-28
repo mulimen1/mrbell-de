@@ -140,7 +140,7 @@ export function mathify(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
       if (!TEXQ.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-      for (let p = n.parentNode; p && p !== root; p = p.parentNode) { if (p.nodeType === 1 && (SKIP.has(p.localName) || p.classList.contains('tex') || p.classList.contains('nomath'))) return NodeFilter.FILTER_REJECT; }
+      for (let p = n.parentNode; p && p !== root; p = p.parentNode) { if (p.nodeType === 1 && (SKIP.has(p.localName) || p.classList.contains('tex') || p.classList.contains('nomath') || p.classList.contains('db-title') || p.classList.contains('bk-pill') || p.classList.contains('bk-via'))) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_ACCEPT;
     }
   });

@@ -20,7 +20,10 @@ export function save(doc = S.doc) {
 }
 export async function saveNow(doc = S.doc) { if (doc && !doc.demo) { clearTimeout(saveT); doc.used = Date.now(); await docs.put(doc); wrote(); } }
 
-export async function refreshList() { S.list = await docs.all(); emit(); return S.list; }
+export async function refreshList() {
+  S.list = (await docs.all()).map(d => { const alt = d.name; migrate(d); if (d.name !== alt) { docs.put(d).catch(() => {}); wrote(); } return d; });
+  emit(); return S.list;
+}
 export async function openDoc(id) {
   const d = await docs.get(id);
   if (!d) return null;
@@ -33,7 +36,16 @@ export async function createDoc({ name, pages, chars, sample = false, generated 
 export async function removeDoc(id) { await docs.del(id); if (S.doc && S.doc.id === id) S.doc = null; await refreshList(); wrote({ del: id }); }
 export async function lastDocId() { return kv.get('last'); }
 
+// Dateinamen lesbar machen: „IA_{International}_{Accounting}_{Skript}.pdf“ → „IA International Accounting Skript“
+export function schoenerName(n) {
+  let x = String(n || '').trim();
+  x = x.replace(/\.(pdf|pptx?|docx?|txt|key|odp|odt|rtf|md|png|jpe?g|heic|webp)$/i, '');
+  if (!/[_{}\[\]]|%20/.test(x)) return x;
+  x = x.replace(/%20/g, ' ').replace(/[{}\[\]]/g, ' ').replace(/_+/g, ' ').replace(/\s*-\s*-+\s*/g, ' – ').replace(/\s+/g, ' ').trim();
+  return x || String(n || '');
+}
 export function migrate(d) {
+  if (d && d.name) d.name = schoenerName(d.name);
   d.quizzes ||= []; d.decks ||= []; d.podcasts ||= []; d.chat ||= []; d.boards ||= []; d.mistakes ||= [];
   d.stats ||= { answered: 0, correct: 0, days: {} };
   d.lessons ||= {};
