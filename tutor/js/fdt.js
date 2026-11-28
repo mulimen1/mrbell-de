@@ -31,12 +31,16 @@ export function frageDesTages() {
   (async () => {
     await FP.ladeThemen();
     const w = waehle(); if (!w) return;
-    let fragen = [];
-    try { fragen = await fetch(`/tutor/data/mc/${encodeURIComponent(w.t.t)}.json?v=1`).then(r => r.json()); } catch (e) { return; }
-    fragen = (Array.isArray(fragen) ? fragen : []).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2);
-    if (!fragen.length) return;
-    const tag = dkey(), start = hash(tag + w.t.t) % fragen.length;
-    const satz = [0, 1, 2].map(i => fragen[(start + i) % fragen.length]).filter((q, i, a) => a.indexOf(q) === i);
+    // 5 Fragen: bis zu 3 zum Hauptthema, der Rest aus einem zweiten Thema desselben Bereichs (oder irgendeinem)
+    const lade = async t => { try { const j = await fetch(`/tutor/data/mc/${encodeURIComponent(t.t)}.json?v=1`).then(r => r.json()); return (Array.isArray(j) ? j : []).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2); } catch (e) { return []; } };
+    const tag = dkey();
+    const fragen = await lade(w.t); if (!fragen.length) return;
+    const kat = FP.katalog(), bereich = Object.values(kat).find(b => (b.themen || []).some(x => x.s === w.t.s));
+    const andere = ((bereich && bereich.themen) || Object.values(kat).flatMap(b => b.themen || [])).filter(x => x.t && x.s !== w.t.s);
+    const t2 = andere.length ? andere[hash(tag + 'z') % andere.length] : null;
+    const fragen2 = t2 ? await lade(t2) : [];
+    const nimm = (arr, n, salz) => { const st = hash(tag + salz) % Math.max(1, arr.length); return [...Array(Math.min(n, arr.length))].map((_, i) => arr[(st + i) % arr.length]); };
+    const a1 = nimm(fragen, fragen2.length ? 3 : 5, w.t.t), satz = a1.concat(nimm(fragen2, 5 - a1.length, t2 ? t2.t : '')).slice(0, 5);
     const alt = ls.get('bm.fdt', null);
     const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [] };
     const card = h('section', { class: 'fdt' });
@@ -44,7 +48,7 @@ export function frageDesTages() {
     const n0 = serie();
     const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tageschallenge', 'Daily challenge')), dots);
     const body = h('div', { class: 'fdt-b' });
-    card.append(kopf, h('small', { class: 'fdt-th' }, L(`3 Fragen · ${w.t.n}`, `3 questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
+    card.append(kopf, h('small', { class: 'fdt-th' }, L(`${satz.length} Fragen · ${w.t.n}${t2 && satz.length > 3 ? ' & ' + t2.n : ''}`, `${satz.length} questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
     const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
     const speichern = () => ls.set('bm.fdt', st);
     function frage(i) {

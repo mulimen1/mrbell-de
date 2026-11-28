@@ -45,6 +45,8 @@ let current = { key: '', cleanup: null };
 let prevHash = '', curHash = location.hash;
 addEventListener('hashchange', () => { prevHash = curHash; curHash = location.hash; });
 // Aus dem Klausur-Fahrplan an die Tafel: Leiste „Sitzt – weiter“ (fpleiste.js)
+// Drag & Drop überall in der App (drop.js)
+import('./drop.js').then(m => m.ueberall()).catch(() => {});
 if (/[?&]fp=/.test(location.search)) import('./fpleiste.js').then(m => m.mount()).catch(() => {});
 if (/[?&](thema|q)=/.test(location.search) && !/[?&](gclid|gbraid|wbraid)=/.test(location.search)) setTimeout(() => { if (getAccount()) import('./xp.js').then(m => m.gib('tafel', m.PUNKTE.tafel)).catch(() => {}); }, 6000);
 let asstMod = null;   // schwebender Max (für den Kopf-Flug zwischen Tutor-Raum und unten rechts)

@@ -147,7 +147,7 @@ function hero(x, isDemo) {
   const sub = [x.ds.length ? L(`${x.ds.length} ${x.ds.length === 1 ? 'Skript' : 'Skripte'}`, `${x.ds.length} ${x.ds.length === 1 ? 'set of slides' : 'sets of slides'}`) : null,
     x.rf.themen ? L(`${x.rf.fest} von ${x.rf.themen} Themen sitzen`, `${x.rf.fest} of ${x.rf.themen} topics stick`) : null,
     x.f.zielnote ? L(`Ziel ${x.f.zielnote}`, `Goal ${x.f.zielnote}`) : null].filter(Boolean);
-  return h('section', { class: 'kl-hero', 'data-tone': tone(x.days), style: { '--c1': colors(x.f)[0], '--c2': colors(x.f)[1] }, onclick: e => { if (!e.target.closest('button, a')) go(x, isDemo); } },
+  return dz(x, isDemo, h('section', { class: 'kl-hero', 'data-tone': tone(x.days), style: { '--c1': colors(x.f)[0], '--c2': colors(x.f)[1] }, onclick: e => { if (!e.target.closest('button, a')) go(x, isDemo); } },
     isDemo ? h('span', { class: 'kl-demob' }, L('Beispiel', 'Example')) : null,
     h('div', { class: 'kl-hcd' },
       h('div', { class: 'kl-num' }, h('b', {}, String(x.days)), h('span', {}, x.days === 1 ? L('Tag', 'day') : L('Tage', 'days'))),
@@ -157,7 +157,7 @@ function hero(x, isDemo) {
       x.total ? h('div', { class: 'kl-prog' }, h('div', { class: 'kl-bar' }, h('i', { style: { width: Math.round(100 * x.done / x.total) + '%' } })), h('small', {}, x.einheit ? L(`${x.done} von ${x.total} Themen im Fahrplan`, `${x.done} of ${x.total} topics in the plan`) : L(`${x.done} von ${x.total} Einheiten`, `${x.done} of ${x.total} units`))) : null,
       sub.length ? h('p', { class: 'kl-meta' }, sub.join(' · ')) : null,
       h('button', { class: 'kl-go', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') }))),
-    ring(x.rf, true, x.fp));
+    ring(x.rf, true, x.fp)));
 }
 
 // Zeitstrahl: heute bis zur letzten Klausur, jede Klausur ein Punkt
@@ -177,13 +177,15 @@ function line(list, today) {
         h('i'), h('b', {}, x.f.kurz || (x.f.name.length > 16 ? x.f.name.slice(0, 15) + '…' : x.f.name)), h('small', {}, fmt(x.t.datum, { day: 'numeric', month: 'short' }))))));
 }
 
+// Dateien auf eine Klausur-Karte ziehen = Lernstoff landet in diesem Fach
+function dz(x, isDemo, el) { if (!isDemo && x.f && x.f.id) import('../drop.js').then(DZ => DZ.fachAblage(el, x.f)).catch(() => {}); return el; }
 function card(x, isDemo) {
-  return h('article', { class: 'kl-card', 'data-tone': tone(x.days), style: { '--c1': colors(x.f)[0], '--c2': colors(x.f)[1] }, onclick: e => { if (!e.target.closest('button, a')) go(x, isDemo); } },
+  return dz(x, isDemo, h('article', { class: 'kl-card', 'data-tone': tone(x.days), style: { '--c1': colors(x.f)[0], '--c2': colors(x.f)[1] }, onclick: e => { if (!e.target.closest('button, a')) go(x, isDemo); } },
     h('div', { class: 'kl-ct' }, badge(x.f), h('span', { class: 'kl-cd' }, cdLabel(x.days))),
     h('h3', {}, x.f.name),
     h('p', { class: 'kl-when' }, M.artName(x.t.art) + ' · ' + fmt(x.t.datum, { weekday: 'short', day: 'numeric', month: 'short' }) + (x.t.zeit ? ' · ' + x.t.zeit : '') + (x.f.zielnote ? L(` · Ziel ${x.f.zielnote}`, ` · goal ${x.f.zielnote}`) : '')),
     (() => { const fpv = !x.rf.hasData && x.fp; const v = x.rf.hasData ? x.rf.score : fpv ? x.fp.anteil : 0; return h('div', { class: 'kl-rf' }, h('div', { class: 'kl-rft' }, h('span', {}, fpv ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness')), h('b', {}, x.rf.hasData || fpv ? v + ' %' : '–')), h('div', { class: 'kl-bar' }, h('i', { style: { width: v + '%' } }))); })(),
-    h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') }))));
+    h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') })))));
 }
 
 function addCard() {

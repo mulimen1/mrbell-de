@@ -44,11 +44,12 @@ export function heuteKarte() {
       erst = h('span', { class: 'hk-n' }, h('em', {}, L('Als Erstes', 'First up')), t.n);
       btn = h('a', { class: 'hk-go', href: FP.themaHref(t, f), onclick: () => FP.fixiere(f) }, L('Los geht’s', 'Let’s go'), h('span', { html: ico('right') }));
     }
-    slot.replaceChildren(h('section', { class: 'hk', style: { '--c1': c1, '--c2': c2 } },
+    const karte = h('section', { class: 'hk', style: { '--c1': c1, '--c2': c2 } },
       h('a', { class: 'hk-cd', href: fachHref, 'aria-label': f.name }, h('b', {}, String(tage)), h('small', {}, tage === 1 ? L('Tag', 'day') : L('Tage', 'days'))),
       h('div', { class: 'hk-mid' }, h('b', { class: 'hk-t' }, titel), erst, h('small', { class: 'hk-s' }, sub),
         P ? h('span', { class: 'hk-bar' }, h('i', { style: { width: Math.max(3, P.anteil) + '%' } })) : null),
-      h('div', { class: 'hk-act' }, btn, h('a', { class: 'hk-all', href: fachHref }, P ? L('Ganzer Fahrplan', 'Full plan') : L('Zum Fach', 'Open subject')))));
+      h('div', { class: 'hk-act' }, btn, h('a', { class: 'hk-all', href: fachHref }, P ? L('Ganzer Fahrplan', 'Full plan') : L('Zum Fach', 'Open subject'))));
+    slot.replaceChildren(karte); import('./drop.js').then(DZ => DZ.fachAblage(karte, f)).catch(() => {});
   };
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);

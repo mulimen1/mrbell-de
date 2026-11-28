@@ -131,9 +131,9 @@ export function tempoText(P, L) {
 export const katalog = () => DATA || {};
 // Fächer, für die es fertige Themen gibt (Start-Auswahl)
 export const FACH_CHIPS = [
-  ['Kostenrechnung', 'kostenrechnung', 'calc'], ['Buchführung & Bilanz', 'rechnungswesen', 'books'], ['Investition', 'investitionsrechnung', 'chart'],
+  ['BWL', 'management', 'briefcase'], ['Kostenrechnung', 'kostenrechnung', 'calc'], ['Buchführung & Bilanz', 'rechnungswesen', 'books'], ['Investition', 'investitionsrechnung', 'chart'],
   ['Finanzierung', 'finanzierung', 'euro'], ['Marketing', 'marketing', 'spark'], ['Statistik', 'statistik', 'chart'],
-  ['VWL', 'vwl', 'globe'], ['Management & BWL', 'management', 'briefcase']
+  ['VWL', 'vwl', 'globe'], ['Management', 'management', 'people']
 ];
 const slugify = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Fach ohne fertige Themen: Max stellt einmalig eine Themenliste aus dem Fachnamen zusammen

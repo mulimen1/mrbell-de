@@ -56,6 +56,8 @@ function planDocs(f, ds, opts) {
 export function render(root, { id } = {}) {
   const wrap = h('div', { class: 'view-in fsx' });
   root.appendChild(wrap);
+  // Ganze Fach-Seite nimmt Dateien an: reinziehen = Lernstoff landet in diesem Fach
+  { const f0 = M.getMe().faecher.find(x => x.id === id); if (f0) import('../drop.js').then(DZ => DZ.fachAblage(wrap, f0)).catch(() => {}); }
   let editPlan = false;
   const draw = () => {
     if (!wrap.isConnected) return;

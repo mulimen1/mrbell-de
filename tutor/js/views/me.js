@@ -352,7 +352,7 @@ function subjects(body) {
       : !rf.cards ? { t: L('Karteikarten erstellen', 'Create flashcards'), href: `#/app/${d0.id}/karten` }
       : { t: L('Quiz zur Kontrolle', 'Check yourself with a quiz'), href: `#/app/${d0.id}/quiz` };
     const fc = PAL[f.farbe]; const tone = BEN ? TONES[fi++ % TONES.length] : null;
-    grid.append(h('article', { class: 'me-sc me-scopen' + (fc ? ' me-own' : ''), 'data-tone': tone, style: fc ? { '--c1': fc[0], '--c2': fc[1] } : null, onclick: e => { if (!e.target.closest('a, button, input, select')) location.hash = '#/app/faecher/' + f.id; } },
+    grid.append(h('article', { 'data-fid': f.id, class: 'me-sc me-scopen' + (fc ? ' me-own' : ''), 'data-tone': tone, style: fc ? { '--c1': fc[0], '--c2': fc[1] } : null, onclick: e => { if (!e.target.closest('a, button, input, select')) location.hash = '#/app/faecher/' + f.id; } },
       h('div', { class: 'me-sch' }, f.icon ? h('span', { class: 'me-badge me-bico', html: ico(f.icon) }) : h('span', { class: 'me-badge' }, (f.kurz || f.name).slice(0, 3).toUpperCase()), h('button', { class: 'iconbtn', type: 'button', 'aria-label': L('Bearbeiten', 'Edit'), html: ico('tune'), onclick: () => editFach(f) })),
       h('h3', {}, h('a', { class: 'me-sclink', href: '#/app/faecher/' + f.id }, f.name)),
       h('div', { class: 'me-scd' }, graded ? h('span', {}, L('Note ', 'Grade '), h('b', {}, N.fmt(+graded.note))) : dl == null ? h('span', { class: 'me-muted' }, L('Kein Klausurtermin', 'No exam date')) : dl < 0 ? h('span', { class: 'me-muted' }, L(`${M.artName(f.klausurArt)} vorbei`, `${M.artName(f.klausurArt)} over`)) : h('span', {}, h('b', {}, String(dl)), (dl === 1 ? L(' Tag bis ', ' day to ') : L(' Tage bis ', ' days to ')) + bisZu(f.klausurArt))),
@@ -373,6 +373,8 @@ function subjects(body) {
       h('div', { class: 'me-scdocs' }, ds.length ? ds.map(d => h('a', { class: 'chip', href: `#/app/${d.id}/hub` }, h('span', { html: ico('file') }), d.name.length > 26 ? d.name.slice(0, 25) + '…' : d.name))
         : h('button', { class: 'chip', type: 'button', onclick: () => editFach(f) }, h('span', { html: ico('plus') }), L('Skripte zuordnen', 'Assign slides')))));
   }
+  // Dateien direkt auf eine Fach-Karte ziehen = Lernstoff landet in diesem Fach
+  import('../drop.js').then(DZ => grid.querySelectorAll('[data-fid]').forEach(el => DZ.fachAblage(el, M.getMe().faecher.find(x => x.id === el.dataset.fid)))).catch(() => {});
   // Test Ben: noch kein Fach → große Einstiegskarte statt einzelner Plus-Kachel
   const benEmpty = BEN && !me.faecher.length ? h('section', { class: 'nvp-empty nvp-fempty' },
     h('div', { class: 'nvp-el' },

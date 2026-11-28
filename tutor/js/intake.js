@@ -54,6 +54,10 @@ export async function intake(fileList, ui) {
     else { if (err && ['need_account', 'cap', 'limit'].includes(err.code)) { await apiError(err, () => intake(fileList, ui)); return fail(ui, err.message, () => intake(fileList, ui)); } return fail(ui, (err && err.message) || L('Das hat nicht geklappt.', 'That didn’t work.'), () => intake(fileList, ui)); }
   }
   res.note = note;
+  // Auf eine Fach-Karte gezogen (drop.js): Lernstoff landet sicher in genau diesem Fach
+  { let df = null; try { df = ls.get('tutor.dropFach', null); ls.set('tutor.dropFach', null); } catch (e) {}
+    const f = df && Date.now() - (df.at || 0) < 15 * 60e3 ? M.getMe().faecher.find(x => x.id === df.id) : null;
+    if (f && res.typ !== 'stundenplan' && res.typ !== 'pruefungsplan') { res.fach = f.name; res.fach_vorhanden = f.name; } }
   if (tool) return materialStep(ui, res, P, tool);
   if (res.typ === 'stundenplan') { if ((res.kurse || []).length) return timetableStep(ui, res, P); P.close && P.close(); return fail(ui, L('Das sieht nach einem Stundenplan aus, aber ich konnte keine Kurse sicher lesen. Probier einen schärferen Screenshot oder den Export aus deinem Uni-Portal.', 'That looks like a timetable, but I couldn’t read the classes reliably. Try a sharper screenshot or your uni portal’s export.'), () => intake(fileList, ui)); }
   if (res.typ === 'pruefungsplan' && (res.termine || []).length) return examStep(ui, res);

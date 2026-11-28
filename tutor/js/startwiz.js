@@ -26,7 +26,7 @@ export function vielleichtStarten() {
   } catch (e) {}
 }
 
-export function oeffnen({ fach = '' } = {}) {
+export function oeffnen({ fach = '', los = false } = {}) {
   if (offen) return; offen = true;
   try { ls.set('bm.startWiz', Date.now()); M.updateMe(m => { m.startWiz = Date.now(); }, { quiet: true }); } catch (e) {}
   tr('Start-Assistent', 'auf');
@@ -39,6 +39,10 @@ export function oeffnen({ fach = '' } = {}) {
   const bg = h('div', { class: 'stw' }, card);
   document.body.appendChild(bg);
   document.documentElement.classList.add('stw-open');
+  // Dateien aufs Fenster ziehen = hochladen
+  card.addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); card.classList.add('dz-on'); } });
+  card.addEventListener('dragleave', e => { if (!card.contains(e.relatedTarget)) card.classList.remove('dz-on'); });
+  card.addEventListener('drop', e => { const fs = e.dataTransfer?.files; if (!fs || !fs.length) return; e.preventDefault(); e.stopPropagation(); card.classList.remove('dz-on'); zu(); import('./app.js').then(m => m.startUpload([...fs])); });
   requestAnimationFrame(() => bg.classList.add('on'));
   let i = -1, gespeichert = null;
   const zu = () => { bg.classList.remove('on'); document.documentElement.classList.remove('stw-open'); setTimeout(() => bg.remove(), 320); offen = false; removeEventListener('keydown', esc); };
@@ -46,7 +50,7 @@ export function oeffnen({ fach = '' } = {}) {
   addEventListener('keydown', esc);
   x.addEventListener('click', () => { tr('Start-Assistent', 'zu-' + i); zu(); });
   bg.addEventListener('click', e => { if (e.target === bg && i < 3) zu(); });
-  back.addEventListener('click', () => { if (i > 0 && i < 3) zeige(i - 1, -1); });
+  back.addEventListener('click', () => { if (i === 0 && los) return zeigeLos(-1); if (i > 0 && i < 3) zeige(i - 1, -1); });
 
   const kopf = (eye, t, sub) => h('div', { class: 'stw-h' }, h('img', { class: 'stw-max', src: '/tutor/img/max-face-logo.png', alt: '', width: 52, height: 52 }), h('div', {}, h('span', { class: 'stw-eye' }, eye), h('h2', {}, t), sub ? h('p', {}, sub) : null));
 
@@ -155,11 +159,28 @@ export function oeffnen({ fach = '' } = {}) {
       h('label', { class: 'stw-go', for: 'fileApp', onclick: () => setTimeout(zu, 100) }, h('span', {}, L('Skript hochladen', 'Upload slides')), h('span', { class: 'stw-goi', html: ico('upload') })),
       h('a', { class: 'stw-link', href: '#/app/faecher/' + f.id, onclick: () => zu() }, L('Später', 'Later')));
   }
+  // „Los geht’s“: erst wählen, womit – Klausur planen, Skript hochladen, Thema erklären lassen, Probeklausur
+  function wechsel(neu, dir) {
+    const alt = steps.firstElementChild;
+    if (alt && !reduce()) { alt.classList.add(dir > 0 ? 'raus-l' : 'raus-r'); neu.classList.add(dir > 0 ? 'rein-r' : 'rein-l'); steps.appendChild(neu); setTimeout(() => { alt.remove(); neu.classList.remove('rein-r', 'rein-l'); }, 380); }
+    else steps.replaceChildren(neu);
+  }
+  function zeigeLos(dir = 1) {
+    i = -2; back.hidden = true; dots.style.visibility = 'hidden';
+    const t = (cls, ic, titel, sub, fn, attrs = {}) => h(attrs.for ? 'label' : 'button', Object.assign({ class: 'stw-los ' + cls, type: attrs.for ? null : 'button', onclick: fn }, attrs), h('span', { class: 'stw-li', html: ico(ic) }), h('span', { class: 'stw-lt' }, h('b', {}, titel), h('small', {}, sub)), h('span', { class: 'stw-lg', html: ico('right') }));
+    wechsel(h('div', { class: 'stw-s' },
+      kopf(L('Los geht’s', 'Let’s go'), L('Womit legen wir los?', 'How do you want to start?'), L('Am besten mit deinem eigenen Stoff – zieh ihn einfach rein.', 'Best with your own material – just drop it in.')),
+      h('div', { class: 'stw-lose' },
+        t('b', 'upload', L('Lernstoff hochladen', 'Upload material'), L('Skript, Folien, Altklausur – oder einfach hier reinziehen', 'Slides, notes, past exam – or just drop it here'), () => { tr('Los geht’s', 'upload'); setTimeout(zu, 150); }, { for: 'fileApp' }),
+        t('a', 'klausur', L('Für eine Klausur lernen', 'Study for an exam'), L('Fach + Termin → dein Fahrplan', 'Subject + date → your plan'), () => { tr('Los geht’s', 'klausur'); zeige(0, 1); }),
+        t('d', 'exam', L('Probeklausur schreiben', 'Take a mock exam'), L('Aus deinem Stoff, mit Zeit und Punkten', 'From your material, timed'), () => { tr('Los geht’s', 'probe'); try { sessionStorage.setItem('tutor.ubTab', 'sim'); } catch (e) {} zu(); location.hash = '#/app/ueben'; }))), dir);
+  }
   const dotsAn = n => dots.querySelectorAll('i').forEach((d, k) => { d.classList.toggle('on', k < n); d.classList.toggle('cur', k === n - 1); });
   function zeige(n, dir) {
+    dots.style.visibility = '';
     const alt = steps.firstElementChild;
     const neu = [schritt1, schritt2, schritt3, schritt4][n]();
-    i = n; back.hidden = n === 0 || n === 3; dotsAn(n + 1);
+    i = n; back.hidden = (n === 0 && !los) || n === 3; dotsAn(n + 1);
     if (alt && !reduce()) {
       alt.classList.add(dir > 0 ? 'raus-l' : 'raus-r');
       neu.classList.add(dir > 0 ? 'rein-r' : 'rein-l');
@@ -168,5 +189,5 @@ export function oeffnen({ fach = '' } = {}) {
     } else steps.replaceChildren(neu);
     setTimeout(() => { const f = neu.querySelector('.stw-chip, .stw-z, .stw-go'); if (f && matchMedia('(hover: hover)').matches) f.focus({ preventScroll: true }); }, 400);
   }
-  zeige(fach ? 1 : 0, 1);
+  if (los && !fach) zeigeLos(1); else zeige(fach ? 1 : 0, 1);
 }

@@ -1,13 +1,12 @@
-// „Heute“ (Startseite mit Konto): ein Dashboard über die ganze Breite statt Chatfeld.
-// Oben Begrüßung mit Max, Serie und Countdown; links der Fahrplan von heute und die Tagesfrage, rechts die drei Tagesziele
-// und die Schnellwege. Kein Punktesystem – Fortschritt zeigt sich an echten Dingen (Themen, Tagespaket, Serie).
+// „Heute“ (Startseite mit Konto): oben Max mit Begrüßung und Spruch, daneben der große „Los geht’s“-/„Weiter geht’s“-Knopf;
+// darunter die Serie-Karte (Flamme, Verlauf der letzten 7 Tage, Lernzeit/Karten/Trefferquote), dann Fahrplan, Tageschallenge und Lerntools.
 import { h, ico } from './util.js';
 import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
-import * as XP from './xp.js';
 import { getNick, nextSpruch } from './nick.js';
 import * as SP from './sprueche.js';
+import { S } from './state.js';
 import { PAL } from './views/me.js';
 
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
@@ -26,70 +25,66 @@ function gruss() {
   return g + (nick ? ', ' + nick : '') + '.';
 }
 
-function ziele(nx) {
+// Weitermachen: nächstes Fahrplan-Thema, sonst das zuletzt benutzte Skript – sonst „Los geht’s“ (Auswahl im Start-Fenster)
+function weiter(nx) {
   const np = nx.mitPlan;
-  return [
-    { t: L('Tageschallenge lösen', 'Solve the daily challenge'), ok: XP.erledigtHeute('frage'), go: () => { const e = document.querySelector('.fdt'); if (e) { e.scrollIntoView({ behavior: 'smooth', block: 'center' }); e.classList.add('ping'); setTimeout(() => e.classList.remove('ping'), 1200); } } },
-    { t: L('Ein Thema an der Tafel lernen', 'Learn one topic on the board'), ok: XP.erledigtHeute('tafel'), go: () => { if (np && np.P.heuteOffen[0]) { FP.fixiere(np.f); location.href = FP.themaHref(np.P.heuteOffen[0], np.f); } else { try { sessionStorage.setItem('tutor.ubTab', 'themen'); } catch (e) {} location.hash = '#/app/ueben'; } } },
-    np ? { t: L(`Tagespaket ${np.f.name}`, `Today’s set: ${np.f.name}`), sub: `${np.P.heute.length - np.P.heuteOffen.length} / ${np.P.heute.length}`, ok: !np.P.heuteOffen.length, go: () => { location.hash = '#/app/faecher/' + np.f.id; } }
-      : { t: L('Klausur-Fahrplan anlegen', 'Create your exam plan'), sub: L('20 Sekunden', '20 seconds'), ok: false, go: () => import('./startwiz.js').then(m => m.oeffnen()) }
-  ];
+  if (np && np.P.heuteOffen.length) { const t = np.P.heuteOffen[0]; return { titel: L('Weiter geht’s', 'Keep going'), sub: t.n, go: () => { FP.fixiere(np.f); location.href = FP.themaHref(t, np.f); } }; }
+  try {
+    const own = (S && S.list || []).filter(d => !d.sample).sort((a, b) => (b.used || 0) - (a.used || 0));
+    if (own[0] && own[0].used && Date.now() - own[0].used < 14 * 864e5) return { titel: L('Fortsetzen', 'Continue'), sub: own[0].name, go: () => { location.hash = '#/app/' + own[0].id + '/hub'; } };
+  } catch (e) {}
+  return null;
 }
 
 export function heuteSeite({ heute, frage }) {
   const box = h('div', { class: 'hs' });
   let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
-  let zSatz = '', zSatzKey = -1;
-  const hero = h('header', { class: 'hs-hero' });
-  const ziel = h('section', { class: 'hs-ziele' });
-  const kpis = h('div', { class: 'hs-kpis' });
-  box.append(hero, kpis, h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, heute, frage), h('aside', { class: 'hs-side' }, ziel, lerntools())));
-  let kpiAnim = true;
-  // Fortschritt wie auf der Fortschritt-Seite: die 4 gewählten Kennzahlen als farbige Kacheln, die erste mit Wochenstreifen
-  const FARBEN = [['#ff9f43', '#e8590c', 'flamme'], ['#5aa2f7', '#1a5fc4'], ['#3fc1c9', '#0e7f8e'], ['#9b7cf0', '#5b3fc4']];
-  function zeichneKpis() {
+  const top = h('header', { class: 'hs-top' });
+  const serie = h('section', { class: 'hs-serie' });
+  box.append(top, serie, h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, heute, frage), h('aside', { class: 'hs-side' }, lerntools())));
+  const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
+  let anim = true;
+  const draw = () => {
+    const nx = naechstes(), w = weiter(nx), e = nx.erste;
+    const cdS = e ? SP.countdownSatz(tageBis(e.klausur)) : '';
+    top.replaceChildren(
+      h('button', { class: 'hs-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: ev => { try { spruch = nextSpruch(); } catch (x) {} const b = top.querySelector('.hs-sp'); if (b) { b.textContent = spruch; b.animate([{ transform: 'scale(.92)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.4,.4,1)' }); } ev.currentTarget.animate([{ transform: 'rotate(-10deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], { duration: 420 }); } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 64, height: 64 })),
+      h('div', { class: 'hs-ht' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'hs-sp' }, spruch + (cdS ? ' ' + cdS : '')) : null),
+      h('div', { class: 'hs-cta' },
+        w ? h('button', { class: 'hs-los weiter', type: 'button', onclick: w.go }, h('span', { class: 'hs-lbt' }, h('b', {}, w.titel), h('small', {}, w.sub)), h('span', { class: 'hs-lp', html: ico('play') }))
+          : h('button', { class: 'hs-los', type: 'button', onclick: los }, h('span', { class: 'hs-lbt' }, h('b', {}, L('Los geht’s', 'Let’s go')), h('small', {}, L('Stoff reinziehen, Fach wählen, loslegen', 'Drop your material, pick a subject, go'))), h('span', { class: 'hs-lp', html: ico('play') })),
+        w ? h('button', { class: 'hs-anders', type: 'button', onclick: los }, L('oder etwas anderes', 'or something else')) : null));
+    zeichneSerie(e);
+  };
+  // Serie-Karte: Flamme + Wochenstreifen, Verlauf der letzten 7 Tage, daneben Lernzeit, Karten, Trefferquote
+  function zeichneSerie(e) {
     import('./views/fortschritt.js').then(F => {
       const { p, items } = F.kennzahlen();
-      const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
-      const woche = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const k = M.dayKey(d); return { an: !!p.days[k], heute: k === M.dayKey() }; });
-      kpis.replaceChildren(...items.map((it, i) => { const [a, b] = FARBEN[i % 4];
-        const wert = h('b', {}, kpiAnim && !matchMedia('(prefers-reduced-motion: reduce)').matches && typeof it.v === 'number' ? (it.txt.replace(/[\d.,]+/, '0')) : it.txt);
-        const el = h('a', { class: 'hs-kpi', href: '#/app/fortschritt', style: { '--a1': a, '--a2': b, '--i': String(i) } },
-          h('div', { class: 'hs-kh' }, h('span', { class: 'hs-ki', html: it.k === 'serie' ? FLAMME : ico(it.ic) }), h('span', {}, it.t)),
-          wert, h('small', {}, it.sub),
-          it.k === 'serie' ? h('div', { class: 'hs-wk' }, woche.map((d, j) => h('i', { class: (d.an ? 'an' : '') + (d.heute ? ' heute' : ''), title: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'][j] }))) : it.bar != null ? h('div', { class: 'hs-kbar' }, h('i', { style: { width: Math.max(3, Math.round(100 * it.bar)) + '%' } })) : null);
-        if (kpiAnim && typeof it.v === 'number' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const t0 = performance.now() + i * 80; const step = t => { if (!wert.isConnected && t - t0 > 2000) return; const x = Math.min(1, Math.max(0, (t - t0) / 900)), e = 1 - Math.pow(1 - x, 3); const v = it.v * e; wert.textContent = it.txt.replace(/[\d.,]+/, (/,/.test(it.txt) ? (Math.round(v * 10) / 10).toLocaleString('de-DE') : String(Math.round(v)))); if (x < 1) requestAnimationFrame(step); else wert.textContent = it.txt; }; requestAnimationFrame(step); }
-        return el; }));
-      kpiAnim = false;
+      const by = k => items.find(x => x.k === k);
+      const tage = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (6 - i)); const k = M.dayKey(d); return { k, m: p.days[k] || 0, lab: d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', ''), heute: i === 6 }; });
+      const max = Math.max(30, ...tage.map(x => x.m));
+      const W = 560, H = 140, X = i => 20 + i * ((W - 40) / 6), Y = m => H - 22 - (m / max) * (H - 46);
+      const pts = tage.map((x, i) => [X(i), Y(x.m)]);
+      const linie = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+      const flaeche = linie + ` L ${X(6)} ${H - 22} L ${X(0)} ${H - 22} Z`;
+      const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="hsg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <path d="${flaeche}" fill="url(#hsg)"/><path class="hs-ln" d="${linie}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+        ${pts.map((q, i) => `<circle cx="${q[0]}" cy="${q[1]}" r="${tage[i].heute ? 6.5 : 4.5}" fill="${tage[i].m ? '#fff' : 'rgba(255,255,255,.45)'}" ${tage[i].heute ? 'stroke="rgba(255,255,255,.45)" stroke-width="6"' : ''}/>`).join('')}
+        ${tage.map((x, i) => `<text x="${X(i)}" y="${H - 4}" text-anchor="middle">${x.lab}</text>`).join('')}</svg>`;
+      const st = by('serie') || { txt: String(p.st), sub: '' };
+      const mini = ['woche', 'karten', 'quote'].map(k => by(k)).filter(Boolean);
+      serie.replaceChildren(
+        h('a', { class: 'hs-sl', href: '#/app/fortschritt' },
+          h('span', { class: 'hs-fl2' + (p.st ? '' : ' aus'), html: FLAMME }),
+          h('div', {}, h('b', { class: 'hs-sn' }, String(p.st)), h('span', { class: 'hs-sx' }, p.st === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')), h('small', {}, st.sub))),
+        h('div', { class: 'hs-chart' }, h('div', { class: 'hs-ch' }, h('b', {}, L('Deine letzten 7 Tage', 'Your last 7 days')), h('small', {}, L(`${tage.filter(x => x.m).length} von 7 Tagen gelernt`, `${tage.filter(x => x.m).length} of 7 days studied`))), h('div', { class: 'hs-svg', html: svg })),
+        h('div', { class: 'hs-mini' }, mini.map(m => h('a', { class: 'hs-m', href: '#/app/fortschritt' }, h('span', { class: 'hs-mi', html: ico(m.ic) }), h('span', {}, h('b', {}, m.txt), h('small', {}, m.t)), m.bar != null ? h('i', { class: 'hs-mb' }, h('i', { style: { width: Math.max(4, Math.round(100 * m.bar)) + '%' } })) : null))));
+      if (anim && !matchMedia('(prefers-reduced-motion: reduce)').matches) { serie.classList.add('anim'); const n = serie.querySelector('.hs-sn'), ziel = p.st, t0 = performance.now(); const step = t => { const x = Math.min(1, (t - t0) / 900); n.textContent = String(Math.round(ziel * (1 - Math.pow(1 - x, 3)))); if (x < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+      anim = false;
     }).catch(() => {});
   }
-  const draw = () => {
-    const nx = naechstes(), se = XP.serie(), q = ziele(nx), fertig = q.filter(x => x.ok).length, alle = fertig === q.length;
-    const status = alle ? L('Alles für heute geschafft. Stark.', 'All done for today. Nice.')
-      : nx.mitPlan && nx.mitPlan.P.heuteOffen.length ? L(`Heute dran: ${nx.mitPlan.P.heuteOffen.length} ${nx.mitPlan.P.heuteOffen.length === 1 ? 'Thema' : 'Themen'} ${nx.mitPlan.f.name}, ca. ${nx.mitPlan.P.minuten} Min.`, `Today: ${nx.mitPlan.P.heuteOffen.length} topics, about ${nx.mitPlan.P.minuten} min.`)
-      : fertig ? L(`Noch ${q.length - fertig} ${q.length - fertig === 1 ? 'Ziel' : 'Ziele'} für heute.`, `${q.length - fertig} goals left today.`)
-      : L('Drei kurze Ziele für heute – los geht’s.', 'Three quick goals for today – let’s go.');
-    const e = nx.erste, [c1, c2] = e ? (PAL[e.farbe] || PAL.blau) : ['#9b7cf0', '#5b3fc4'];
-    const cdS = e ? SP.countdownSatz(tageBis(e.klausur)) : '';
-    hero.replaceChildren(
-      h('button', { class: 'hs-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: ev => { try { spruch = nextSpruch(); } catch (x) {} const b = hero.querySelector('.hs-sp'); if (b) { b.textContent = spruch; b.animate([{ transform: 'scale(.92)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.2,1.4,.4,1)' }); } ev.currentTarget.animate([{ transform: 'rotate(-10deg)' }, { transform: 'rotate(8deg)' }, { transform: 'none' }], { duration: 420 }); } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 76, height: 76 })),
-      h('div', { class: 'hs-ht' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'hs-sp' }, spruch) : null, h('p', { class: 'hs-st' }, status + (cdS ? ' ' + cdS : ''))),
-      h('div', { class: 'hs-hr' },
-        e ? h('a', { class: 'hs-cd', href: '#/app/faecher/' + e.id, style: { '--c1': c1, '--c2': c2 } }, h('b', {}, String(tageBis(e.klausur))), h('span', {}, h('small', {}, tageBis(e.klausur) === 1 ? L('Tag bis', 'day to') : L('Tage bis', 'days to')), h('em', {}, e.name)))
-          : h('button', { class: 'hs-cd leer', type: 'button', onclick: () => import('./startwiz.js').then(m => m.oeffnen()) }, h('span', { html: ico('plus') }), h('span', {}, h('small', {}, L('Nächste Klausur', 'Next exam')), h('em', {}, L('eintragen', 'add'))))));
-    zeichneKpis();
-    if (zSatzKey !== fertig) { zSatz = SP.zieleSatz(fertig, q.length); zSatzKey = fertig; }
-    ziel.className = 'hs-ziele' + (alle ? ' voll' : '');
-    ziel.replaceChildren(
-      h('div', { class: 'hs-zh' }, h('div', {}, h('span', { class: 'hs-eye' }, L('Tagesziele', 'Daily goals')), h('b', {}, zSatz)),
-        h('div', { class: 'hs-ring', style: { '--p': String(Math.round(100 * fertig / q.length)) } }, alle ? h('b', { html: ico('check') }) : h('b', {}, `${fertig}/${q.length}`))),
-      h('ol', { class: 'hs-q' }, q.map((x, i) => h('li', {}, h('button', { class: 'hs-qi' + (x.ok ? ' ok' : ''), type: 'button', style: { '--i': String(i) }, disabled: x.ok, onclick: x.go },
-        h('span', { class: 'hs-qc', html: x.ok ? ico('check') : String(i + 1) }), h('span', { class: 'hs-qt' }, x.t, x.sub && !x.ok ? h('small', {}, x.sub) : null), x.ok ? null : h('span', { class: 'hs-qg', html: ico('right') }))))));
-  };
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
-  const onXp = () => { if (box.isConnected) draw(); else removeEventListener('bm:xp', onXp); };
-  addEventListener('bm:xp', onXp);
   let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
   return box;
 }
