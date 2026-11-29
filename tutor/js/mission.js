@@ -84,34 +84,7 @@ export function heuteSeite() {
     zeichneFaecher5(faecher);
   };
   draw();
-  // Auch auf „Heute“: im Schnitt alle 30 s taucht Max unten rechts auf – abwechselnd Spaßfrage zum Antippen oder Spruch – und verschwindet wieder.
-  // (Hier ist der Chat-Max im Raum versteckt, darum ein eigener kleiner Auftritt im selben Look wie überall sonst.)
-  { const QS = QUIPS(), V = VERDICT(); let n = 0, qi = Math.floor(Math.random() * QS.length), zu = 0, weg = 0, t = 0;
-    const pick = a => a[Math.floor(Math.random() * a.length)];
-    const fz = h('div', { class: 'face' });
-    const kopfR = h('button', { class: 'h5-qm', type: 'button', 'aria-label': 'Max', onclick: () => ende() }, fz);
-    const bub = h('div', { class: 'asst-quip h5-qb', role: 'status', hidden: true });
-    let fertig = false;
-    const ende = (selbst) => { clearTimeout(weg); if (fertig) return; fertig = true; bub.classList.add('out'); kopfR.classList.add('raus'); setTimeout(() => { bub.hidden = true; bub.classList.remove('out'); kopfR.remove(); bub.remove(); }, 420); if (selbst) zu++; };
-    const plan = () => { clearTimeout(t); t = setTimeout(zeig, zu >= 3 ? 120000 : 25000 + Math.random() * 10000); };
-    const x = () => h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); ende(true); } });
-    function zeig() {
-      if (!box.isConnected) { kopfR.remove(); bub.remove(); return; }
-      if (document.hidden || document.querySelector('.h5-bg, .modal-bg, .m-rl') || !document.querySelector('.h5')) return plan();
-      fertig = false; kopfR.classList.remove('raus'); document.body.append(kopfR, bub);
-      import('./face.js').then(F => { if (!fz.firstChild) F.face(fz, {}); }).catch(() => {});
-      if (n++ % 2 === 1) { let sp = ''; try { sp = nextSpruch(); } catch (e) {} bub.replaceChildren(h('p', { class: 'q-sp' }, sp), x()); bub.hidden = false; weg = setTimeout(() => ende(), 7500); return plan(); }
-      const [q, opts, ans, pct] = QS[qi++ % QS.length];
-      bub.replaceChildren(h('p', {}, q), h('div', { class: 'q-r' }, opts.map((o, i) => h('button', { class: 'chip', type: 'button', onclick: e => {
-        e.stopPropagation(); zu = 0; try { window.BM && window.BM.track('Spaßfrage beantwortet', o); } catch (y) {}
-        const v = pct && pct[i] ? Math.max(3, Math.min(97, pct[i] + Math.round(Math.random() * 4 - 2))) : 0;
-        bub.replaceChildren(h('p', { class: 'q-a' }, ans[i]), v ? h('div', { class: 'q-st' }, h('div', { class: 'q-bar' }, h('i', { style: `--w:${v}%` })), h('small', {}, L(`${v} % haben das auch gewählt. `, `${v} % picked that too. `) + pick(V[v >= 60 ? 'npc' : v <= 30 ? 'rare' : 'mid']))) : null, x());
-        clearTimeout(weg); weg = setTimeout(() => ende(), 6500);
-      } }, o))), x());
-      bub.hidden = false; clearTimeout(weg); weg = setTimeout(() => ende(), 14000); plan();
-    }
-    // Erster Auftritt nach ~12 s (jeder sieht ihn mindestens einmal), danach im Schnitt alle 30 s
-    t = setTimeout(zeig, 12000); }
+  maxUntenRechts(box);
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
   { let s2 = false; const o2 = onChange(() => { if (box.isConnected) { s2 = true; draw(); } else if (s2) o2(); }); }
@@ -194,6 +167,42 @@ function gebaut() {
       h('span', { class: 'hg-lock' }, h('span', { html: ico('lock') }), L('Kostenlos freischalten', 'Unlock for free'))))));
 }
 
+// Auf „Heute“ und der Willkommensseite steht Max immer unten rechts (Rechner/Lexikon darüber) und meldet sich im Schnitt alle 30 s
+// mit einer Spaßfrage oder einem Spruch. (Dort ist der Chat-Max im Raum versteckt, darum ein eigener Auftritt im selben Look.)
+function maxUntenRechts(box) {
+  { const QS = QUIPS(), V = VERDICT(); let n = 0, qi = Math.floor(Math.random() * QS.length), zu = 0, weg = 0, t = 0;
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const fz = h('div', { class: 'face' });
+    const kopfR = h('button', { class: 'h5-qm', type: 'button', 'aria-label': 'Max', onclick: () => { if (bub.hidden) { clearTimeout(t); zeig(); } else ende(true); } }, fz);
+    const bub = h('div', { class: 'asst-quip h5-qb', role: 'status', hidden: true });
+    let fertig = false;
+    const ende = (selbst) => { clearTimeout(weg); if (fertig) return; fertig = true; bub.classList.add('out'); setTimeout(() => { bub.hidden = true; bub.classList.remove('out'); }, 300); if (selbst) zu++; };   // Max bleibt unten rechts stehen, nur die Blase geht
+    const plan = () => { clearTimeout(t); t = setTimeout(zeig, zu >= 3 ? 120000 : 25000 + Math.random() * 10000); };
+    const x = () => h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); ende(true); } });
+    function zeig() {
+      if (!box.isConnected || !kopfR.isConnected) return;
+      if (document.hidden || document.querySelector('.h5-bg, .modal-bg, .m-rl') || !document.querySelector('.h5, .hs-gast')) return plan();
+      fertig = false;
+      if (n++ % 2 === 1) { let sp = ''; try { sp = nextSpruch(); } catch (e) {} bub.replaceChildren(h('p', { class: 'q-sp' }, sp), x()); bub.hidden = false; weg = setTimeout(() => ende(), 7500); return plan(); }
+      const [q, opts, ans, pct] = QS[qi++ % QS.length];
+      bub.replaceChildren(h('p', {}, q), h('div', { class: 'q-r' }, opts.map((o, i) => h('button', { class: 'chip', type: 'button', onclick: e => {
+        e.stopPropagation(); zu = 0; try { window.BM && window.BM.track('Spaßfrage beantwortet', o); } catch (y) {}
+        const v = pct && pct[i] ? Math.max(3, Math.min(97, pct[i] + Math.round(Math.random() * 4 - 2))) : 0;
+        bub.replaceChildren(h('p', { class: 'q-a' }, ans[i]), v ? h('div', { class: 'q-st' }, h('div', { class: 'q-bar' }, h('i', { style: `--w:${v}%` })), h('small', {}, L(`${v} % haben das auch gewählt. `, `${v} % picked that too. `) + pick(V[v >= 60 ? 'npc' : v <= 30 ? 'rare' : 'mid']))) : null, x());
+        clearTimeout(weg); weg = setTimeout(() => ende(), 6500);
+      } }, o))), x());
+      bub.hidden = false; clearTimeout(weg); weg = setTimeout(() => ende(), 14000); plan();
+    }
+    // Max steht auf „Heute“ immer unten rechts (Rechner/Lexikon darüber); erster Auftritt der Blase nach ~12 s, danach im Schnitt alle 30 s
+    const da = () => { if (box.isConnected && !kopfR.isConnected) { document.querySelectorAll('.h5-qm, .h5-qb').forEach(e => e.remove());   // nur EIN Max (Heute kann neu gezeichnet werden)
+ document.body.append(kopfR, bub); import('./face.js').then(F => { if (!fz.firstChild) F.face(fz, {}); }).catch(() => {}); } };
+    const weg2 = () => { if (!box.isConnected) { kopfR.remove(); bub.remove(); clearTimeout(t); removeEventListener('hashchange', pruef); } };
+    const pruef = () => setTimeout(weg2, 50);
+    addEventListener('hashchange', pruef);
+    setTimeout(da, 600);
+    t = setTimeout(zeig, 12000); }
+}
+
 // Ohne Konto: Willkommensseite im selben Look – kurz erklärt, ein großer Knopf, kein Chatfeld
 export function gastSeite({ tour }) {
   const box = h('div', { class: 'hs hs-gast' });
@@ -224,5 +233,6 @@ export function gastSeite({ tour }) {
       h('div', { class: 'hw-h' }, h('span', { class: 'sk-eye' }, L('So funktioniert’s', 'How it works')), h('b', {}, L('In drei Schritten zur Klausur', 'Three steps to your exam'))),
       h('ol', { class: 'hw-s' }, SCHRITTE.map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'hw-n' }, String(i + 1)), h('span', { class: 'hw-i', html: ico(ic) }), h('b', {}, t), h('small', {}, s))))),
     gebaut(), lerntools({ gast: true }));
+  maxUntenRechts(box);
   return box;
 }

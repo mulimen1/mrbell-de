@@ -74,6 +74,7 @@ function place() {
   const bub = document.querySelector('.asst-bub');
   let r = null;
   if (bub) { const cs = getComputedStyle(bub); const rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none' && !bub.closest('.off')) r = rr; }
+  if (!r) { const qm = document.querySelector('.h5-qm'); if (qm) { const rq = qm.getBoundingClientRect(); if (rq.width > 20) r = rq; } }   // „Heute“: Max unten rechts – Rechner/Lexikon darüber
   const dw = dock.offsetWidth || 44, dh = dock.offsetHeight || 96;
   let right, bottom;
   if (r) {

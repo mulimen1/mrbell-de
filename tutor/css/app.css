@@ -10863,10 +10863,10 @@ html:root[data-nv] #featrow .featrest .feat[data-k="podcast"] { --fc1: #f47ba0; 
 .room.rm-mission { overflow: clip; }   /* Heute: verstecktes Chatfeld rechts außerhalb darf die Seite nie seitlich verschieben (Fokus beim Öffnen der Tageschallenge) */
 
 /* Heute: Max taucht alle ~30 s unten rechts auf (über den kleinen Werkzeug-Knöpfen) – Spaßfrage oder Spruch – und geht wieder */
-.h5-qm { position: fixed; z-index: 78; right: 18px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 92px; padding: 0; border: 0; border-radius: 50%; background: var(--panel); box-shadow: 0 18px 36px -18px rgba(0,0,0,.45), 0 0 0 1px var(--line); cursor: pointer; display: grid; place-items: center; animation: h5-qm-rein .55s cubic-bezier(.2,1.4,.4,1) both; }
+.h5-qm { position: fixed; z-index: 78; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 92px; padding: 0; border: 0; border-radius: 50%; background: var(--panel); box-shadow: 0 18px 36px -18px rgba(0,0,0,.45), 0 0 0 1px var(--line); cursor: pointer; display: grid; place-items: center; animation: h5-qm-rein .55s cubic-bezier(.2,1.4,.4,1) both; }
 .h5-qm .face { width: 74px; height: 74px; }
 .h5-qm.raus { animation: h5-qm-raus .4s ease both; }
-.asst-quip.h5-qb { --qb: 84px; --qr: 4px; }
+.asst-quip.h5-qb { --qb: 18px; --qr: 0px; }
 @keyframes h5-qm-rein { from { opacity: 0; transform: translateY(40px) scale(.6) rotate(-12deg); } to { opacity: 1; transform: none; } }
 @keyframes h5-qm-raus { to { opacity: 0; transform: translateY(30px) scale(.7); } }
 @media (max-width: 600px) { .h5-qm { width: 72px; height: 72px; right: 12px; } .h5-qm .face { width: 58px; height: 58px; } .asst-quip.h5-qb { --qr: -18px; } }
@@ -10921,3 +10921,15 @@ html:root .modal .tf, .tf { display: grid !important; grid-template-columns: min
 @keyframes tf-ic { from { opacity: 0; transform: scale(.5) rotate(-15deg); } to { opacity: 1; transform: none; } }
 @media (max-width: 600px) { .modal.tf-modal { padding: 20px 16px 16px; } .tf-sec { padding: 14px 12px; } .tf-row { grid-template-columns: 1fr; gap: 6px; } .tf-kopf h3 { font-size: 21px; } }
 @media (prefers-reduced-motion: reduce) { .tf > *, .tf-chip, .tf-ic, .hg-t { animation: none; } }
+
+/* Willkommensseite ohne Konto: Max wie auf „Heute“ – frei stehend (kein weißer Kreis, Haare nicht abgeschnitten), daneben echte Sprechblase */
+html:root .hs-top .hs-max, html:root .hs-top .hs-max.gast { width: 104px; height: 104px; background: none !important; box-shadow: none !important; border-radius: 0; overflow: visible; }
+html:root .hs-top .hs-max img { width: 100%; height: 100%; border-radius: 0; filter: drop-shadow(0 10px 16px rgba(0,0,0,.18)); }
+html:root .hs-top .hs-sp { position: relative; margin-left: 10px !important; padding: 10px 16px; border-radius: 4px 18px 18px 18px; font-weight: 650; }
+html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; top: -1px; width: 10px; height: 14px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+:root[data-theme="dark"] .hs-top .hs-sp::before { border-color: #2a2c33; }
+@media (max-width: 760px) { html:root .hs-top .hs-max, html:root .hs-top .hs-max.gast { width: 72px; height: 72px; } }
+/* Kapitel: klarer Knopf in der großen Lektions-Karte */
+.tile .pf-go { align-self: start; justify-self: start; margin: 14px 0 6px; }
+.tile:hover .pf-go { transform: translateX(3px); }
+.tile .pf-go .hb-pp svg { width: 18px; height: 18px; }
