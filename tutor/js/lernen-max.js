@@ -107,8 +107,7 @@ export function authModal({ title = 'Kostenlos weiterlernen', sub = 'Mit Google 
         await ready;
         if (reg) {
           tr('Anmeldung begonnen', 'E-Mail');
-          const t = await ts.token(body.querySelector('.lms-ts'));
-          await api.ask('login', { opts: { email, password: pw, mode: 'register', ts: t } });
+          await ts.mitCheck(body.querySelector('.lms-ts'), t => api.ask('login', { opts: { email, password: pw, mode: 'register', ts: t } }));
           code();
         } else {
           const r = await api.ask('pwlogin', { opts: { email, password: pw } });
@@ -130,7 +129,7 @@ export function authModal({ title = 'Kostenlos weiterlernen', sub = 'Mit Google 
     let busyC = false;
     body.querySelector('.lms-back').onclick = () => view('register');
     setTimeout(() => { again.disabled = false; }, 30000);
-    again.onclick = async () => { again.disabled = true; try { const t = await ts.token(body.querySelector('.lms-ts')); await api.ask('login', { opts: { email, password: pw, mode: 'register', ts: t } }); err.textContent = 'Neuer Code ist unterwegs.'; } catch (e) { err.textContent = e.message; } setTimeout(() => { again.disabled = false; }, 30000); };
+    again.onclick = async () => { again.disabled = true; try { await ts.mitCheck(body.querySelector('.lms-ts'), t => api.ask('login', { opts: { email, password: pw, mode: 'register', ts: t } })); err.textContent = 'Neuer Code ist unterwegs.'; } catch (e) { err.textContent = e.message; } setTimeout(() => { again.disabled = false; }, 30000); };
     inp.addEventListener('input', async () => {
       inp.value = inp.value.replace(/\D/g, '').slice(0, 6);
       if (inp.value.length < 6 || busyC) return;

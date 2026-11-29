@@ -134,11 +134,13 @@ export async function render(root, { sub = '' } = {}) {
       lec('#/app/mitschrift', ico('pen'), L('Mitschrift erstellen', 'Create notes'), L('In der Vorlesung tippen oder Tafel fotografieren – Max macht daraus eine saubere Mitschrift.', 'Type in the lecture or snap the board – Max turns it into clean notes.'), ['#7a8cf7', '#3f4fd6']),
       lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus.', 'Paste a link – get transcript, study sheet, flashcards and quiz.'), ['#ff6b6b', '#d63031']));
     const guide = h('aside', { class: 'ub-guide' }, hero);
+    // einmal merken: beim Anzeigen wandern die Karten in den Reiter – beim zweiten Öffnen wäre „right“ sonst leer
+    const checkKarten = [...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh'));
     const SECS = [
       ['stoff', 'brain', L('Aus deinem Stoff', 'From your material'), ['#9b7cf0', '#5b3fc4'], () => [h('div', { class: 'ub-sl ub-sl-full' }, grid, lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus. Perfekt für Vorlesungsaufzeichnungen.', 'Paste a link – get transcript, study sheet, flashcards and quiz. Perfect for lecture recordings.'), ['#ff6b6b', '#d63031']))]],
       ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#7a8cf7', '#3f4fd6'], () => [lecRow]],
       ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#f47ba0', '#c8336f'], () => [sim]],
-      ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...[...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh')))]],
+      ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...checkKarten)]],
       ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#d18e06'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
       ['tr', 'path', 'Trainer', ['#5aa2f7', '#1a5fc4'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];

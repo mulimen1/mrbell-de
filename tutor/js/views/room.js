@@ -26,6 +26,8 @@ import { thoughtFor } from '../thoughts.js';
 import { homeBeta } from '../beta.js';
 import { entryTools } from '../entrycards.js';
 import { vertrauenBtn } from '../vertrauen.js';
+import { heuteKarte } from '../heute.js';
+import { frageDesTages } from '../fdt.js';
 import { heuteSeite, gastSeite } from '../mission.js';
 
 // Skript, das bei leerem Kontingent kam: Begrüßung bleibt für diese Sitzung stehen, auch wenn der Raum neu zeichnet
