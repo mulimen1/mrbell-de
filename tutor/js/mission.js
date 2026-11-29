@@ -6,7 +6,8 @@ import * as M from './me.js';
 import * as FP from './fahrplan.js';
 import { getNick, nextSpruch } from './nick.js';
 import * as SP from './sprueche.js';
-import { S } from './state.js';
+import { S, onChange } from './state.js';
+import { reife } from './reife.js';
 import { PAL } from './views/me.js';
 
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
@@ -42,7 +43,10 @@ export function heuteSeite({ heute, frage }) {
   let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
   const top = h('header', { class: 'hs-top' });
   const serie = h('section', { class: 'hs-sk' });
-  box.append(top, serie, h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, heute, frage), h('aside', { class: 'hs-side' }, lerntools())));
+  const faecher = h('section', { class: 'hf' }), zuletzt = h('section', { class: 'hz' });
+  box.append(top, serie, faecher, h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, heute, frage), h('aside', { class: 'hs-side' }, zuletzt)), lerntools());
+  zeichneFaecher(faecher); zeichneZuletzt(zuletzt);
+  { let sah2 = false; const off2 = onChange(() => { if (box.isConnected) { sah2 = true; zeichneZuletzt(zuletzt); zeichneFaecher(faecher); } else if (sah2) off2(); }); }
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   let anim = true;
   const draw = () => {
@@ -107,22 +111,69 @@ export function heuteSeite({ heute, frage }) {
   }
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
-  let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
+  let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); zeichneFaecher(faecher); } else if (sah) off(); });
   return box;
 }
 
 // Lerntools als farbige Kacheln (öffnen dieselben Werkzeuge wie früher die Lerntools im Tutor)
-export function lerntools() {
-  const T = [['board', 'tafel', L('Tafel', 'Board'), L('Max erklärt dir jedes Thema', 'Max explains any topic'), '#5aa2f7', '#1a5fc4'], ['note', 'zettel', L('Lernzettel', 'Study sheet'), L('Alles auf einer Seite', 'All on one page'), '#f7c948', '#d18e06'],
-    ['cards', 'karten', L('Karteikarten', 'Flashcards'), L('Bis es sitzt', 'Until it sticks'), '#3fc1c9', '#0e7f8e'], ['quiz', 'quiz', 'Quiz', L('Mit Erklärung', 'Explained'), '#9b7cf0', '#5b3fc4'],
-    ['headphones', 'podcast', 'Podcast', L('Zum Anhören', 'To listen to'), '#f47ba0', '#c8336f'], ['path', 'lernpfad', L('Lernpfad', 'Study path'), L('Kapitel für Kapitel', 'Chapter by chapter'), '#7a8cf7', '#3f4fd6']];
-  return h('section', { class: 'hs-lt' }, h('div', { class: 'hs-lth' }, h('span', { class: 'hs-eye' }, L('Lerntools', 'Study tools')), h('a', { class: 'hs-ltm', href: '#/app/ueben' }, L('Alle', 'All'), h('span', { html: ico('right') }))),
-    h('div', { class: 'hs-ltg' }, T.map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hs-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => import('./views/tools.js').then(m => m.openStudio(sk)) },
-      h('span', { class: 'hs-ti', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))));
+export function lerntools({ gast = false } = {}) {
+  const T = [['board', 'tafel', L('Tafel', 'Board'), L('Max erklärt dein Thema', 'Max explains your topic'), '#5aa2f7', '#1a5fc4'], ['note', 'zettel', L('Lernzettel', 'Study sheet'), L('Alles auf einer Seite', 'All on one page'), '#f7c948', '#d18e06'],
+    ['cards', 'karten', L('Karteikarten', 'Flashcards'), L('Bis es sitzt', 'Until it sticks'), '#3fc1c9', '#0e7f8e'], ['quiz', 'quiz', 'Quiz', L('Klausurfragen mit Erklärung', 'Exam questions explained'), '#9b7cf0', '#5b3fc4'],
+    ['headphones', 'podcast', 'Podcast', L('Dein Stoff zum Anhören', 'Your material as audio'), '#f47ba0', '#c8336f'], ['path', 'lernpfad', L('Lernpfad', 'Study path'), L('Kapitel für Kapitel', 'Chapter by chapter'), '#7a8cf7', '#3f4fd6']];
+  const auf = sk => gast ? import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), why: 'Lerntool' })) : import('./views/tools.js').then(m => m.openStudio(sk));
+  return h('section', { class: 'hl' },
+    h('div', { class: 'hl-h' }, h('div', {}, h('span', { class: 'sk-eye' }, L('Lerntools', 'Study tools')), h('b', {}, gast ? L('Alles entsteht aus deinem eigenen Stoff', 'Everything is built from your own material') : L('Aus deinem Stoff machen', 'Make from your material'))), gast ? null : h('a', { class: 'hl-all', href: '#/app/ueben' }, L('Alle Lernbereiche', 'All study areas'), h('span', { html: ico('right') }))),
+    h('div', { class: 'hl-g' }, T.map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
+      h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))));
+}
+
+// Deine Fächer: eine Karte pro Fach – Countdown, Stand, Skripte; Dateien direkt draufziehen
+function zeichneFaecher(el) {
+  const fs = (M.getMe().faecher || []).slice().sort((a, b) => (a.klausur || '9') < (b.klausur || '9') ? -1 : 1);
+  if (!fs.length) { el.replaceChildren(); el.hidden = true; return; }
+  el.hidden = false;
+  const byId = id => S.list.find(d => d.id === id);
+  const karten = fs.slice(0, 6).map((f, i) => {
+    const [c1, c2] = PAL[f.farbe] || PAL.blau;
+    const ds = (f.docs || []).map(byId).filter(Boolean);
+    const t = f.klausur && f.klausur >= dkey() ? tageBis(f.klausur) : null;
+    let pct = null, lab = '';
+    if (ds.length) { const r = reife(ds, f.klausur ? new Date(f.klausur + 'T08:00').getTime() : 0); if (r.hasData) { pct = r.score; lab = L('Prüfungsreife', 'Readiness'); } }
+    if (pct == null) { const P = FP.planFuer(f); if (P) { pct = P.anteil; lab = L('Fahrplan', 'Plan'); } }
+    const ring = h('span', { class: 'hf-ring', style: { '--p': String(pct || 0), '--c1': c1, '--c2': c2 } }, h('b', {}, pct == null ? '–' : pct + '%'));
+    const card = h('a', { class: 'hf-c', href: '#/app/faecher/' + f.id, style: { '--c1': c1, '--c2': c2, '--i': String(i) } },
+      h('div', { class: 'hf-top' }, h('span', { class: 'hf-dot' }), h('b', {}, f.name), ring),
+      h('div', { class: 'hf-cd' }, t == null ? h('small', {}, L('Kein Termin', 'No date')) : [h('strong', {}, String(t)), h('small', {}, t === 1 ? L('Tag bis zur Klausur', 'day to the exam') : L('Tage bis zur Klausur', 'days to the exam'))]),
+      h('div', { class: 'hf-ft' }, h('span', { class: 'hf-docs' + (ds.length ? '' : ' leer') }, h('span', { html: ico(ds.length ? 'file' : 'upload') }), ds.length ? L(`${ds.length} ${ds.length === 1 ? 'Skript' : 'Skripte'}`, `${ds.length} files`) : L('Skript reinziehen', 'Drop your slides')), pct != null ? h('small', {}, lab) : null));
+    import('./drop.js').then(DZ => DZ.fachAblage(card, f)).catch(() => {});
+    return card;
+  });
+  el.replaceChildren(
+    h('div', { class: 'hl-h' }, h('div', {}, h('span', { class: 'sk-eye' }, L('Deine Fächer', 'Your subjects')), h('b', {}, L('Zieh dein Skript direkt auf ein Fach', 'Drop your slides right onto a subject'))), h('a', { class: 'hl-all', href: '#/app/klausuren' }, L('Alle Klausuren', 'All exams'), h('span', { html: ico('right') }))),
+    h('div', { class: 'hf-g' }, ...karten, h('button', { class: 'hf-c hf-neu', type: 'button', onclick: () => import('./startwiz.js').then(m => m.oeffnen()) }, h('span', { class: 'hf-plus', html: ico('plus') }), h('b', {}, L('Fach hinzufügen', 'Add subject')), h('small', {}, L('Termin rein, Plan steht', 'Add the date, plan is ready')))));
+}
+
+// Zuletzt gelernt: deine Skripte mit dem, was schon daraus gebaut ist – ein Tipp, weiter
+function zeichneZuletzt(el) {
+  const own = (S.list || []).filter(d => !d.sample).sort((a, b) => Math.max(b.used || 0, b.created || 0) - Math.max(a.used || 0, a.created || 0)).slice(0, 4);
+  const now = Date.now();
+  const zeile = (d, i) => {
+    const f = M.fachOf(d.id), [c1, c2] = f ? (PAL[f.farbe] || PAL.blau) : ['#5aa2f7', '#1a5fc4'];
+    const cards = (d.decks || []).flatMap(k => k.cards || []), due = cards.filter(c => (c.due || 0) <= now && (c.reps || 0) > 0).length;
+    const chips = [cards.length ? L(`${cards.length} Karten`, `${cards.length} cards`) : null, (d.quizzes || []).length ? L(`${d.quizzes.length} Quiz`, `${d.quizzes.length} quiz`) : null, d.summary ? L('Lernzettel', 'Sheet') : null, (d.podcasts || []).length ? 'Podcast' : null].filter(Boolean);
+    return h('a', { class: 'hz-r', href: due ? `#/app/${d.id}/karten` : `#/app/${d.id}/hub`, style: { '--c1': c1, '--c2': c2, '--i': String(i) } },
+      h('span', { class: 'hz-i', html: ico(d.kind === 'video' ? 'captions' : 'file') }),
+      h('span', { class: 'hz-t' }, h('b', {}, d.name), h('small', {}, [f ? f.name : null, ...chips].filter(Boolean).join(' · ') || L('Noch nichts gebaut – leg los', 'Nothing built yet – start'))),
+      due ? h('span', { class: 'hz-due' }, L(`${due} fällig`, `${due} due`)) : h('span', { class: 'hz-g', html: ico('right') }));
+  };
+  el.replaceChildren(
+    h('div', { class: 'hl-h' }, h('div', {}, h('span', { class: 'sk-eye' }, L('Dein Stoff', 'Your material')), h('b', {}, own.length ? L('Zuletzt gelernt', 'Recently studied') : L('Noch kein Skript', 'No slides yet'))), own.length ? h('a', { class: 'hl-all', href: '#/app/bibliothek' }, L('Bibliothek', 'Library'), h('span', { html: ico('right') })) : null),
+    own.length ? h('div', { class: 'hz-l' }, own.map(zeile)) : null,
+    h('label', { class: 'hz-drop', for: 'fileApp' }, h('span', { class: 'hz-di', html: ico('upload') }), h('span', {}, h('b', {}, L('Neuen Stoff reinziehen', 'Drop new material')), h('small', {}, L('PDF, PowerPoint, Word, Foto – oder klicken', 'PDF, PowerPoint, Word, photo – or click')))));
 }
 
 // Ohne Konto: Willkommensseite im selben Look – kurz erklärt, ein großer Knopf, kein Chatfeld
-export function gastSeite({ frage, tour }) {
+export function gastSeite({ tour }) {
   const box = h('div', { class: 'hs hs-gast' });
   const konto = (why) => import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), registerSub: L('Mit Google in zwei Klicks. Danach lädst du dein Skript hoch und Max baut dir alles für die Klausur.', 'Two clicks with Google. Then upload your slides and Max builds everything for your exam.'), why: why || 'Willkommen' }));
   const SCHRITTE = [
@@ -140,8 +191,6 @@ export function gastSeite({ frage, tour }) {
     h('section', { class: 'hs-sk hs-how' },
       h('div', { class: 'hw-h' }, h('span', { class: 'sk-eye' }, L('So funktioniert’s', 'How it works')), h('b', {}, L('In drei Schritten zur Klausur', 'Three steps to your exam'))),
       h('ol', { class: 'hw-s' }, SCHRITTE.map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'hw-n' }, String(i + 1)), h('span', { class: 'hw-i', html: ico(ic) }), h('b', {}, t), h('small', {}, s))))),
-    h('div', { class: 'hs-grid' }, h('div', { class: 'hs-main' }, frage), h('aside', { class: 'hs-side' }, lerntools())));
-  // Lerntools ohne Konto: erst das kostenlose Konto (danach mit dem eigenen Skript)
-  box.querySelectorAll('.hs-t').forEach(b => { b.onclick = null; const n = b.cloneNode(true); n.addEventListener('click', () => konto('Lerntool')); b.replaceWith(n); });
+    lerntools({ gast: true }));
   return box;
 }
