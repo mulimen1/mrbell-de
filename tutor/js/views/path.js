@@ -44,6 +44,8 @@ export async function render(root, ctx) {
   const wrap = h('div', { class: 'view-in' });
   root.appendChild(wrap);
   if (arg === 'auto') { history.replaceState(null, '', location.hash.replace(/\/auto$/, '')); if (!doc.path) return waitPath(wrap, ctx, true); }
+  // „L3“ = direkt in die Lektion von Kapitel 4 (Weiterlernen, Klausurplan) – die Lektion merkt sich die letzte Folie
+  if (arg != null && /^L\d+$/.test(arg) && doc.path && doc.path.chapters[+arg.slice(1)]) { const i = +arg.slice(1); history.replaceState(null, '', `#/app/${doc.id}/pfad/${i}`); return lesson(wrap, ctx, i); }
   if (arg != null && doc.path && doc.path.chapters[+arg]) return chapterView(wrap, ctx, +arg);
   if (!doc.path) {
     if (pathPending(doc)) return waitPath(wrap, ctx);

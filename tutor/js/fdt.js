@@ -54,7 +54,7 @@ export function frageDesTages() {
     function frage(i) {
       const [text, opts, erkl] = satz[i], richtig = opts[0];
       const reihe = opts.map((o, k) => ({ o, k: hash(tag + o + k) })).sort((a, b) => a.k - b.k).map(x => x.o);
-      const liste = h('div', { class: 'fdt-opts' });
+      const liste = h('div', { class: 'fdt-opts' + (reihe.some(o => o.length > 32) ? ' lang' : '') });   // lange Antworten untereinander statt gequetscht
       const fuss = h('div', { class: 'fdt-f' });
       const el = h('div', { class: 'fdt-step' }, h('p', { class: 'fdt-q' }, text), liste, fuss);
       reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => {
@@ -64,7 +64,9 @@ export function frageDesTages() {
         if (ok && !reduce()) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 14 }, (_, j) => h('i', { style: { '--a': (j * 25.7) + 'deg', '--d': (44 + (j % 4) * 14) + 'px' } })))); }
         const letzte = i === satz.length - 1;
         fuss.replaceChildren(
-          h('div', { class: 'fdt-res' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null),
+          // Auflösung kommt von Max selbst: Kopf + Sprechblase
+          h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: '/tutor/img/max-face-logo.png', alt: '', width: 56, height: 56 }),
+            h('div', { class: 'fdt-sb' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null)),
           h('button', { class: 'fdt-next', type: 'button', onclick: () => zeige(i + 1) }, letzte ? L('Ergebnis', 'Result') : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
       } }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
       return el;

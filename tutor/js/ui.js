@@ -399,7 +399,7 @@ export function gastSperre(wrap, { was = L('Dein Lernstoff', 'Your material'), p
     h('p', { class: 'm-laptop' }, LAPTOP_LINE())));
   wrap.appendChild(over); face(f);
   off = onAccount(a => { if (a && wrap.isConnected) auf(); });
-  if (frisch) setTimeout(() => { if (!frei && wrap.isConnected && isGuest()) los('register'); }, 700);
+  if (frisch) { try { localStorage.setItem('bm.gastGebaut', '1'); } catch (e) {} setTimeout(() => { if (!frei && wrap.isConnected && isGuest()) los('register'); }, 700); }   // einmal ohne Konto gebaut – das nächste Werkzeug will erst die Anmeldung
 }
 
 // Mitten im Lernen: Rest gesperrt (Karten, Quiz) – was schon da ist, bleibt erhalten

@@ -38,7 +38,7 @@ const MIN = { quiz: 12, explain: 10, cards: 10, mock: 50, mistakes: 15, sheet: 1
 const span = c => Math.max(1, (c.pages?.[1] || c.pages?.[0] || 1) - (c.pages?.[0] || 1) + 1);
 const lessonMin = c => Math.round(Math.min(45, Math.max(15, 10 + span(c) * 3 + (c.weight || 2) * 4)) / 5) * 5;
 const KIND = {
-  lesson: { ico: 'board', tab: 'pfad', arg: t => String(t.chapter) },
+  lesson: { ico: 'board', tab: 'pfad', arg: t => 'L' + t.chapter },
   quiz: { ico: 'quiz', tab: 'quiz', arg: t => 'k' + t.chapter },
   explain: { ico: 'bulb', tab: 'pfad', arg: t => String(t.chapter) },
   cards: { ico: 'cards', tab: 'karten' },
@@ -340,6 +340,21 @@ function weakest(doc) {
 }
 
 // Für die Übersicht (Kachel)
+// Weiterlernen: genau dort weiter, wo man war – angefangene Lektion (letzte Folie), sonst die nächste Aufgabe von heute, sonst das nächste Kapitel
+export function naechsterSchritt(doc) {
+  if (!doc) return null;
+  const id = doc.id, P = doc.path, href = (tab, a) => `#/app/${id}/${tab}${a != null ? '/' + encodeURIComponent(a) : ''}`;
+  if (P && P.chapters) {
+    const i = P.chapters.findIndex((c, k) => !c.done && doc.lessons && doc.lessons[k] && doc.lessons[k].pos > 0);
+    if (i >= 0) { const les = doc.lessons[i], n = les.slides.length + (les.task ? 1 : 0); return { label: L(`Lektion: ${P.chapters[i].title}`, `Lesson: ${P.chapters[i].title}`), sub: L(`Schritt ${Math.min(les.pos + 1, n)} von ${n}`, `Step ${Math.min(les.pos + 1, n)} of ${n}`), weiter: true, href: href('pfad', 'L' + i), ico: 'board' }; }
+  }
+  try {
+    const ps = doc.plan ? planSummary(doc) : null;
+    if (ps && ps.daysLeft >= 0 && ps.todayOpen.length) { const t = ps.todayOpen[0], k = KIND[t.kind]; if (k) return { label: taskLabel(t, doc), sub: L(`Heute ${ps.todayT.length - ps.todayOpen.length + 1} von ${ps.todayT.length} · ~${t.minutes} Min.`, `Today ${ps.todayT.length - ps.todayOpen.length + 1} of ${ps.todayT.length} · ~${t.minutes} min`), href: href(k.tab, k.arg ? k.arg(t) : null), ico: k.ico || 'right' }; }
+  } catch (e) {}
+  if (P && P.chapters) { const i = P.chapters.findIndex(c => !c.done); if (i >= 0) return { label: L(`Lektion: ${P.chapters[i].title}`, `Lesson: ${P.chapters[i].title}`), sub: L(`Kapitel ${i + 1} von ${P.chapters.length}`, `Chapter ${i + 1} of ${P.chapters.length}`), href: href('pfad', 'L' + i), ico: 'board' }; }
+  return null;
+}
 export function planSummary(doc) {
   const plan = doc.plan; if (!plan) return null;
   if (autoComplete(doc, plan) | rollover(plan)) save(doc);

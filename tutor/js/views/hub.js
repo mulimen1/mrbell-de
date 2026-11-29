@@ -1,108 +1,88 @@
-// Übersicht eines Skripts: Pinnwand mit allen Lernwegen
-import { h, ico, ago, ls, modal } from '../util.js';
+// Übersicht eines Skripts – ruhig und klar: oben EIN Weg „Weiterlernen“ (genau dort, wo man war), darunter die Werkzeuge in einer Reihe,
+// unten eine schmale Zeile, um Max etwas zu fragen. Keine Kachel-Wand, keine doppelten Reiter.
+import { h, ico, ago } from '../util.js';
 import { face } from '../face.js';
 import { mastery, save } from '../state.js';
 import { generatePath, pathPending } from './path.js';
-import { apiError, typePlaceholder, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ } from '../ui.js';
+import { apiError, typePlaceholder, isGuest } from '../ui.js';
 import { dueCards } from './cards.js';
 import { L, LOCALE } from '../i18n.js';
-import { planSummary } from './plan.js';
+import { planSummary, naechsterSchritt } from './plan.js';
 import * as M from '../me.js';
-import { reife } from '../reife.js';
+
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>';
 
 export async function render(root, ctx) {
   const { doc, arg } = ctx;
-  const wrap = h('div', { class: 'view-in' });
+  const wrap = h('div', { class: 'view-in hb' });
   root.appendChild(wrap);
-  const m = mastery(doc);
-  const P = doc.path;
-  const nextIdx = P ? P.chapters.findIndex(c => !c.done) : -1;
-  const due = dueCards(doc).length;
-  const lastQuiz = doc.quizzes[doc.quizzes.length - 1];
-  const best = lastQuiz && lastQuiz.results?.length ? Math.round(100 * Math.max(...lastQuiz.results.map(r => r.score))) : null;
-
-  // Schnellfrage an den Tutor
-  const f = h('div', { class: 'face', style: { width: '64px', height: '64px' } });
-  const inp = h('input', { class: 'field', placeholder: L('Frag mich etwas zu deinem Skript …', 'Ask me anything about your slides …'), style: { background: 'transparent', color: 'inherit', borderColor: 'color-mix(in srgb, var(--onInv) 30%, transparent)' } });
-  const quick = h('form', { style: { display: 'flex', gap: '8px', marginTop: 'auto' }, onsubmit: e => { e.preventDefault(); const t = inp.value.trim(); if (t) ctx.ask(t); else ctx.go('tutor'); } },
-    inp, h('button', { class: 'send', style: { background: 'var(--onInv)', color: 'var(--inv)' }, 'aria-label': L('Fragen', 'Ask'), html: ico('send') }));
-  quick.addEventListener('click', e => e.stopPropagation());
-  typePlaceholder(inp, L('Frag mich etwas zu deinem Skript …', 'Ask me anything about your slides …'), (doc.path?.chapters?.length ? doc.path.chapters.map(c => L('Erklär mir „' + c.title + '“', 'Explain “' + c.title + '”')) : []).concat(L(['Fass das Skript in 5 Punkten zusammen', 'Was ist am wichtigsten für die Klausur?', 'Erklär mir das schwierigste Thema'], ['Summarise the slides in 5 points', 'What matters most for the exam?', 'Explain the hardest topic'])), L('z. B. ', 'e.g. '));
-
-  const pathTile = h('button', { class: 'tile half hub-tool', onclick: () => ctx.go('pfad', nextIdx >= 0 ? String(nextIdx) : null) });
-  let fillPath = () => {
-    const P = doc.path;
-    pathTile.replaceChildren(h('div', { class: 'ti', html: ico('path') }),
-      h('h3', {}, P ? (nextIdx >= 0 ? L(`Weiter: ${P.chapters[nextIdx].title}`, `Next: ${P.chapters[nextIdx].title}`) : L('Lernpfad geschafft', 'Study path completed')) : L('Lernpfad', 'Study path')),
-      h('p', {}, P ? L(`${P.chapters.filter(c => c.done).length} von ${P.chapters.length} Kapiteln`, `${P.chapters.filter(c => c.done).length} of ${P.chapters.length} chapters`) : pathPending(doc) ? L('Wird gerade erstellt …', 'Being built right now …') : L('Kapitel, Lektionen und Aufgaben aus deinem Skript.', 'Chapters, lessons and exercises from your slides.')),
-      h('div', { class: 'foot' }, P ? h('span', { class: 'weight' }, P.chapters.map(c => h('i', { class: c.done ? 'on' : '' }))) : pathPending(doc) ? h('span', { class: 'spinner' }) : (isGuest() ? L('Mit kostenlosem Konto', 'With a free account') : L('Erstellen · 2 Einheiten', 'Create · 2 credits'))));
-  };
-  fillPath();
-
-  // Klausurvorbereitung: Countdown + Fortschritt, sonst Einstieg in den Plan
-  const ps = planSummary(doc);
-  // Termin steht schon am Fach (z. B. aus „Meine Klausuren“): nicht nochmal nach dem Datum fragen
-  const fachDatum = (() => { const k = M.fachOf(doc.id)?.klausur; return k && k >= new Date().toLocaleDateString('sv-SE') ? new Date(k + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' }) : ''; })();
-  const pct = ps ? Math.round(ps.frac * 100) : 0, exp = ps ? Math.round(ps.expFrac * 100) : 0;
-  const planTile = h('button', { class: 'tile wide dark pl-tile', onclick: () => ctx.go('plan') },
-    h('div', { class: 'pt-l' }, h('div', { class: 'ti', html: ico('calendar') }),
-      h('div', {}, h('h3', {}, L('Klausurvorbereitung', 'Exam prep')),
-        h('p', {}, !ps ? (fachDatum ? L(`Klausur am ${fachDatum} steht schon – ich verteil dein Skript auf jeden Tag bis dahin. Ein Klick.`, `Exam on ${fachDatum} is set – I’ll spread your slides over every day until then. One click.`) : L('Gib mir dein Klausurdatum – ich mach dir einen Tag-für-Tag-Plan mit Fortschritt und Ziel-Check.', 'Give me your exam date – I’ll build you a day-by-day plan with progress tracking and a goal check.'))
-          : ps.daysLeft < 0 ? L('Klausur vorbei. Nächste Runde?', 'Exam’s over. Next round?')
-          : ps.daysLeft === 0 ? L('Heute ist Klausur. Viel Erfolg!', 'Exam day. Good luck!')
-          : (ps.todayOpen.length ? L(`Heute: ${ps.todayOpen.length} ${ps.todayOpen.length === 1 ? 'Aufgabe' : 'Aufgaben'} · ~${ps.todayMin} Min.`, `Today: ${ps.todayOpen.length} ${ps.todayOpen.length === 1 ? 'task' : 'tasks'} · ~${ps.todayMin} min`) : ps.todayT.length ? L('Heute alles erledigt.', 'All done for today.') : L('Heute frei.', 'Day off today.'))
-            + (ps.mood === 'behind' || ps.mood === 'way_behind' ? L(' · etwas Rückstand', ' · a bit behind') : ps.mood === 'ahead' ? L(' · vor dem Plan', ' · ahead of plan') : '')))),
-    ps && ps.daysLeft >= 0 ? h('div', { class: 'pt-r' },
-      h('div', { class: 'pt-n' }, h('b', {}, ps.daysLeft), h('span', {}, ps.daysLeft === 1 ? L('Tag', 'day') : L('Tage', 'days'))),
-      h('div', { class: 'pt-p' }, h('div', { class: 'pt-bar' }, h('i', { style: { width: pct + '%' } }), exp > 0 && exp < 100 ? h('s', { style: { left: exp + '%' } }) : null),
-        h('span', {}, L(`${pct} % erledigt · Klausur ${new Date(ps.exam + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })}`, `${pct}% done · exam ${new Date(ps.exam + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })}`))))
-      : h('div', { class: 'foot' }, ps ? L('Neuen Plan erstellen', 'Create a new plan') : L('Plan erstellen · kostenlos', 'Create plan · free'), h('span', { html: ico('right') })));
-
-  // Drei Bereiche statt Kachel-Wand: Verstehen · Üben · Prüfen
-  const ex = M.fachOf(doc.id)?.klausur || doc.plan?.exam || '';
-  const rf = reife([doc], ex ? new Date(ex + 'T08:00').getTime() : 0);
-  const row = (ic, title, sub, onclick, extra) => h('button', { class: 'zrow', type: 'button', onclick }, h('span', { class: 'zi', html: ico(ic) }), h('span', { class: 'zt' }, h('b', {}, title), h('small', {}, sub)), extra || h('span', { class: 'za', html: ico('right') }));
-  const pathRow = h('div', { class: 'zslot' });
-  const fillPathRow = () => {
-    const P = doc.path, n = P ? P.chapters.filter(c => c.done).length : 0;
-    pathRow.replaceChildren(row('path', P ? (nextIdx >= 0 ? L('Lernpfad: ', 'Study path: ') + P.chapters[nextIdx].title : L('Lernpfad geschafft', 'Study path completed')) : L('Lernpfad', 'Study path'),
-      P ? L(`${n} von ${P.chapters.length} Kapiteln`, `${n} of ${P.chapters.length} chapters`) : pathPending(doc) ? L('Wird gerade erstellt …', 'Being built right now …') : (isGuest() ? L('Mit kostenlosem Konto', 'With a free account') : L('Kapitel mit Lektionen · 2 Einheiten', 'Chapters with lessons · 2 credits')),
-      () => ctx.go('pfad', nextIdx >= 0 ? String(nextIdx) : null), pathPending(doc) ? h('span', { class: 'spinner' }) : null));
-  };
-  fillPathRow();
-  const fillPath0 = fillPath; fillPath = () => { fillPath0(); fillPathRow(); };
-  const zone = (cls, title, sub, rows) => h('section', { class: 'zone ' + cls }, h('div', { class: 'zh' }, h('b', {}, title), h('small', {}, sub)), rows);
-  wrap.append(
-    h('div', { class: 'vh' }, h('div', {}, h('div', { class: 'eyebrow' }, L(`${doc.pages.length} Seiten · hinzugefügt ${ago(doc.created)}`, `${doc.pages.length} pages · added ${ago(doc.created)}`)), h('h2', {}, doc.path?.title || doc.name), doc.path?.summary ? h('p', {}, doc.path.summary) : null)),
-    h('div', { class: 'hub hub3' },
-      planTile,
-      h('div', { class: 'tile big dark hub-max', role: 'button', tabindex: 0, onclick: () => ctx.go('tutor') },
-        h('div', { style: { display: 'flex', gap: '14px', alignItems: 'center' } }, f, h('div', {}, h('h3', { style: { fontSize: '22px' } }, L('Frag mich', 'Ask me')), h('p', {}, L('Ich kenne dein Skript und erklär’s dir an der Tafel. Ein bisschen arrogant. Aber ich hab recht.', 'I know your slides and explain it on the whiteboard. A little arrogant. But I’m right.')))),
-        h('div', { class: 'hub-chips', style: { display: 'flex', flexWrap: 'wrap', gap: '6px', margin: '14px 0' } },
-          (L(['Fass das Skript in 5 Punkten zusammen', 'Was ist am wichtigsten für die Klausur?', 'Erklär mir das schwierigste Thema'], ['Summarise the slides in 5 points', 'What matters most for the exam?', 'Explain the hardest topic to me'])).map(t => h('button', { class: 'chip', style: { background: 'transparent', color: 'inherit', borderColor: 'color-mix(in srgb, var(--onInv) 30%, transparent)' }, onclick: e => { e.stopPropagation(); ctx.ask(t); } }, t))),
-        quick),
-      h('div', { class: 'tile hub-prog', role: 'button', tabindex: 0, onclick: () => ctx.go('pfad') },
-        h('div', { class: 'ring', style: { '--p': m } }, h('div', {}, m + '%')),
-        h('h3', { style: { marginTop: '8px' } }, L('Lernstand', 'Progress')), h('p', {}, m >= 80 ? L('Klausurbereit – halte es frisch.', 'Exam-ready – keep it fresh.') : m >= 40 ? L('Auf gutem Weg.', 'Well on your way.') : L('Gerade erst angefangen.', 'Just getting started.'))),
-      h('div', { class: 'zones' },
-        zone('z1', L('Verstehen', 'Understand'), L('Stoff aufbauen', 'Build it up'), [pathRow,
-          row('brain', L('Lernzettel & Mindmap', 'Study sheet & mind map'), doc.summary ? L('Fertig – zum Nachlesen', 'Ready to read') : L('Alles Wichtige auf einer Seite', 'Everything on one page'), () => ctx.go('zettel')),
-          row('pod', 'Podcast', doc.podcasts.length ? L(`${doc.podcasts.length} Folge(n)`, `${doc.podcasts.length} episode(s)`) : L('Dein Skript zum Anhören', 'Your slides as audio'), () => ctx.go('podcast'))]),
-        zone('z2', L('Üben', 'Practise'), L('bis es sitzt', 'until it sticks'), [
-          row('cards', L('Karteikarten', 'Flashcards'), due ? L(`${due} fällig – kostenlos wiederholen`, `${due} due – review for free`) : doc.decks.length ? L('Heute alles wiederholt', 'All reviewed today') : L('Automatisch aus dem Skript', 'Generated from your slides'), () => ctx.go('karten'), due ? h('span', { class: 'zb' }, String(due)) : null),
-          row('quiz', 'Quiz', best != null ? L(`Letztes Quiz: ${best} %`, `Last quiz: ${best}%`) : L('6 Fragetypen wie in der Klausur', '6 question types like the exam'), () => ctx.go('quiz')),
-          row('whistle', L('BWL-Trainer', 'Business trainer'), L('Unbegrenzt rechnen und buchen', 'Unlimited calculating and booking'), () => { location.hash = '#/app/trainer'; })]),
-        zone('z3', L('Prüfen', 'Test yourself'), ex ? L(`Klausur ${new Date(ex + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })}`, `Exam ${new Date(ex + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })}`) : L('wie in der Klausur', 'like the real exam'), [
-          row('exam', L('Klausur-Simulator', 'Exam simulator'), L('Zeit, Punkte, Notenschlüssel · 3 Einheiten', 'Time, points, grading key · 3 credits'), () => ctx.go('quiz', 'exam')),
-          doc.mistakes.length ? row('refresh', L('Fehler ausbügeln', 'Fix mistakes'), L(`${doc.mistakes.length} Fragen, die noch nicht sitzen`, `${doc.mistakes.length} questions that don’t stick yet`), () => ctx.go('quiz', 'fehler'), h('span', { class: 'zb' }, String(doc.mistakes.length))) : null,
-          row('trophy', L('Prüfungsreife', 'Exam readiness'), rf.hasData ? L(`${rf.score} % · ${rf.fest} von ${rf.themen || '–'} Themen sicher`, `${rf.score}% · ${rf.fest} of ${rf.themen || '–'} topics secure`) : L('Lern Karten oder mach ein Quiz', 'Study cards or take a quiz'), () => { location.hash = '#/app/faecher'; }, rf.hasData ? h('span', { class: 'zr' }, h('i', { style: { width: rf.score + '%' } })) : null)]))));
-  face(f, {});
-
-  // Direkt nach dem Upload: Lernpfad im Hintergrund bauen
+  // Direkt nach dem Upload: Lernpfad im Hintergrund bauen (vor dem Zeichnen, damit „wird gebaut“ gleich stimmt)
+  let gen = null;
   if (arg === 'neu' && !doc.path && !pathPending(doc) && !doc.autoPathTried && !isGuest()) {
     doc.autoPathTried = true; save(doc);
     history.replaceState(null, '', `#/app/${doc.id}/hub`);
-    const p = generatePath(doc); fillPath();
-    p.then(() => { if (pathRow.isConnected) { ctx.go('hub'); } }).catch(e => { fillPath(); if (e.code === 'limit') apiError(e); });
+    gen = generatePath(doc);
   }
+  const neu = () => { if (wrap.isConnected) { wrap.remove(); render(root, { ...ctx, arg: null }); } };
+  const m = mastery(doc);
+  const P = doc.path;
+  const due = dueCards(doc).length;
+  const lastQuiz = doc.quizzes[doc.quizzes.length - 1];
+  const best = lastQuiz && lastQuiz.results?.length ? Math.round(100 * Math.max(...lastQuiz.results.map(r => r.score))) : null;
+  const ps = planSummary(doc);
+  const nx = naechsterSchritt(doc);
+  const fachK = M.fachOf(doc.id)?.klausur || '';
+  const fmt = iso => new Date(iso + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' });
+
+  // 1) Weiterlernen – ein Knopf, genau an die richtige Stelle
+  const bauen = pathPending(doc);
+  const ziel = nx ? () => { location.hash = nx.href; } : P ? () => ctx.go('quiz') : () => ctx.go('pfad');
+  const eye = nx ? (nx.weiter ? L('Da hast du aufgehört', 'Where you left off') : ps && ps.todayOpen && ps.todayOpen.length ? L('Heute dran', 'Up today') : L('Als Nächstes', 'Up next'))
+    : P ? L('Lernpfad geschafft', 'Study path done') : L('Los geht’s', 'Let’s start');
+  const titel = nx ? nx.label : P ? L('Teste dich mit einem Quiz', 'Test yourself with a quiz') : bauen ? L('Dein Lernpfad wird gerade gebaut …', 'Your study path is being built …') : L('Lernpfad aus deinem Skript', 'Study path from your slides');
+  const sub = nx ? nx.sub : P ? L('Alle Kapitel durch – jetzt festigen.', 'All chapters done – now lock it in.') : bauen ? L('Kapitel, Lektionen und Aufgaben – dauert etwa eine Minute.', 'Chapters, lessons and exercises – takes about a minute.') : isGuest() ? L('Kapitel für Kapitel, mit Lektionen an der Tafel – mit kostenlosem Konto.', 'Chapter by chapter with whiteboard lessons – with a free account.') : L('Kapitel für Kapitel, mit Lektionen an der Tafel.', 'Chapter by chapter with whiteboard lessons.');
+  const knopf = nx ? L('Weiterlernen', 'Keep learning') : P ? L('Quiz starten', 'Start quiz') : bauen ? null : L('Lernpfad erstellen', 'Create study path');
+  const rechts = ps && ps.daysLeft >= 0
+    ? h('button', { class: 'hb-pl', type: 'button', onclick: e => { e.stopPropagation(); ctx.go('plan'); } },
+        h('span', { class: 'hb-n' }, h('b', {}, String(ps.daysLeft)), h('small', {}, ps.daysLeft === 1 ? L('Tag bis zur Klausur', 'day to the exam') : L('Tage bis zur Klausur', 'days to the exam'))),
+        h('span', { class: 'hb-bar' }, h('i', { style: { width: Math.max(3, Math.round(ps.frac * 100)) + '%' } })),
+        h('small', { class: 'hb-pt' }, L(`${Math.round(ps.frac * 100)} % erledigt · Klausurplan`, `${Math.round(ps.frac * 100)}% done · exam plan`), h('span', { html: ico('right') })))
+    : h('button', { class: 'hb-pl leer', type: 'button', onclick: e => { e.stopPropagation(); ctx.go('plan'); } },
+        h('span', { class: 'hb-ring', style: { '--p': m } }, h('b', {}, m + '%')),
+        h('small', { class: 'hb-pt' }, fachK ? L(`Klausur am ${fmt(fachK)} · Plan erstellen`, `Exam on ${fmt(fachK)} · create plan`) : L('Klausurdatum eintragen · Plan', 'Add exam date · plan'), h('span', { html: ico('right') })));
+  const hero = h('section', { class: 'hb-go', role: 'button', tabindex: 0, onclick: () => { if (knopf) ziel(); }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget && knopf) { e.preventDefault(); ziel(); } } },
+    h('div', { class: 'hb-gl' },
+      h('span', { class: 'hb-eye' }, eye),
+      h('h3', {}, titel),
+      h('p', {}, sub),
+      knopf ? h('span', { class: 'hb-btn' }, h('span', { class: 'hb-pp', html: PLAY }), knopf) : h('span', { class: 'spinner' })),
+    rechts);
+
+  // 2) Werkzeuge – eine Reihe, jedes mit kurzem Stand
+  const n = P ? P.chapters.filter(c => c.done).length : 0;
+  const T = [
+    ['path', L('Lernpfad', 'Study path'), P ? L(`${n} von ${P.chapters.length} Kapiteln`, `${n} of ${P.chapters.length} chapters`) : bauen ? L('wird gebaut …', 'being built …') : L('Kapitel & Lektionen', 'Chapters & lessons'), () => ctx.go('pfad'), '#7a8cf7', '#3f4fd6'],
+    ['cards', L('Karteikarten', 'Flashcards'), due ? L(`${due} fällig`, `${due} due`) : doc.decks.length ? L('alles wiederholt', 'all reviewed') : L('aus deinem Skript', 'from your slides'), () => ctx.go('karten'), '#3fc1c9', '#0e7f8e', due],
+    ['quiz', 'Quiz', doc.mistakes.length ? L(`${doc.mistakes.length} Fehler offen`, `${doc.mistakes.length} mistakes open`) : best != null ? L(`zuletzt ${best} %`, `last ${best}%`) : L('6 Fragetypen', '6 question types'), () => ctx.go('quiz', doc.mistakes.length ? 'fehler' : null), '#9b7cf0', '#5b3fc4', doc.mistakes.length],
+    ['brain', L('Lernzettel', 'Study sheet'), doc.summary ? L('fertig', 'ready') : L('alles auf einer Seite', 'all on one page'), () => ctx.go('zettel'), '#f7c948', '#d18e06'],
+    ['pod', 'Podcast', doc.podcasts.length ? L(`${doc.podcasts.length} Folge(n)`, `${doc.podcasts.length} episode(s)`) : L('zum Anhören', 'to listen to'), () => ctx.go('podcast'), '#f47ba0', '#c8336f'],
+    ['exam', L('Probeklausur', 'Mock exam'), fachK || ps?.exam ? L(`Klausur ${fmt(fachK || ps.exam)}`, `exam ${fmt(fachK || ps.exam)}`) : L('mit Zeit & Note', 'timed & graded'), () => ctx.go('quiz', 'exam'), '#f2709c', '#b8325f']];
+  const tools = h('section', { class: 'hb-tools' }, T.map(([ic, t, s, go, a1, a2, badge], i) => h('button', { class: 'hb-t', type: 'button', style: { '--a1': a1, '--a2': a2, '--i': String(i) }, onclick: go },
+    h('span', { class: 'hb-ti', html: ico(ic) }), h('b', {}, t), h('small', {}, s), badge ? h('span', { class: 'hb-badge' }, String(badge)) : null)));
+
+  // 3) Max fragen – eine schmale Zeile
+  const f = h('div', { class: 'face' });
+  const inp = h('input', { class: 'hb-in', type: 'text', 'aria-label': L('Frag Max zu deinem Skript', 'Ask Max about your slides') });
+  const ask = h('form', { class: 'hb-ask', onsubmit: e => { e.preventDefault(); const t = inp.value.trim(); if (t) ctx.ask(t); else ctx.go('tutor'); } },
+    f, inp, h('button', { class: 'hb-send', type: 'submit', 'aria-label': L('Fragen', 'Ask'), html: ico('send') }));
+  typePlaceholder(inp, L('Frag Max etwas zu deinem Skript …', 'Ask Max anything about your slides …'), (P?.chapters?.length ? P.chapters.map(c => L('Erklär mir „' + c.title + '“', 'Explain “' + c.title + '”')) : []).concat(L(['Fass das Skript in 5 Punkten zusammen', 'Was ist am wichtigsten für die Klausur?'], ['Summarise the slides in 5 points', 'What matters most for the exam?'])), L('z. B. ', 'e.g. '));
+
+  wrap.append(
+    h('div', { class: 'vh hb-h' }, h('div', {}, h('div', { class: 'eyebrow' }, L(`${doc.pages.length} Seiten · hinzugefügt ${ago(doc.created)}`, `${doc.pages.length} pages · added ${ago(doc.created)}`)), h('h2', {}, P?.title || doc.name))),
+    hero, tools, ask);
+  face(f, {});
+
+  // Lernpfad fertig gebaut → Übersicht neu
+  if (gen) gen.then(neu).catch(e => { neu(); if (e.code === 'limit') apiError(e); });
+  else if (bauen) { const t = setInterval(() => { if (!wrap.isConnected) return clearInterval(t); if (!pathPending(doc)) { clearInterval(t); neu(); } }, 2500); }
 }

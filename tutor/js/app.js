@@ -406,6 +406,7 @@ export async function mountApp(parts) {
   shell.title.replaceChildren(h('span', { html: ico('file') }), h('b', {}, S.doc.name), h('span', { class: 'db-ch', html: ico('down') }));
   document.title = `${S.doc.name} · BWL Max`;
   renderTabs(a, tab);
+  if (tab === 'hub' && homeBeta()) shell.tabs.classList.add('hidden');   // Übersicht hat die Werkzeuge selbst – keine doppelte Reiterleiste
   renderList();
   return show(`${a}:${tab}:${c || ''}`, async root => {
     const mod = await VIEWS[tab]();
@@ -838,19 +839,51 @@ export async function tryFeature(key) {
   if (key === 'challenge') { location.hash = '#/app/challenge'; return; }
   if (key === 'video') { location.hash = '#/app/video'; return; }
   const [title, text] = TRY[key] || TRY.tutor;
-  // Karteikarten: nach Upload/Thema direkt bauen, ohne Fragen (Podcast, Quiz, Lernzettel fragen kurz nach Länge, Stimme …)
-  if (key === 'karten') import('./create.js').then(m => m.setCreate(key, '*', ls.get('tutor.pers.' + key, null) || {})).catch(() => {});
+  // Ohne Konto: einmal etwas bauen lassen geht – danach erst kostenlos anmelden (das Erste liegt dann schon im Konto)
+  if (!getAccount() && ls.get('bm.gastGebaut', 0)) {
+    try { window.BM && window.BM.track('Anmeldepflicht', 'zweites Werkzeug'); } catch (x) {}
+    const ok = await openAuth({ registerTitle: L('Dein erstes Ergebnis wartet schon', 'Your first result is waiting'), registerSub: L('Kostenlos anmelden – dann ist es frei und du baust so viel du willst. Alles bleibt in deinem Konto.', 'Sign up for free – it unlocks and you can build as much as you like. Everything stays in your account.'), why: 'Gast-Limit' });
+    if (!ok && !getAccount()) return;
+  }
+  // Einstellungen gleich hier zeigen und merken – nach Upload oder Thema baut Max direkt damit (kein zweites Fenster)
+  const DEF = { karten: { count: 16, art: 'mix' }, quiz: { count: 8, diff: 'mittel', types: ['mc', 'tf', 'match', 'order', 'cloze', 'num'] }, zettel: { len: 'kurz', art: 'mix' }, podcast: { len: 'kurz', lang: 'de', tone: 2, voice: ls.get('tutor.podVoice', 'max') } }[key];
+  const st = DEF ? Object.assign({}, DEF, ls.get('tutor.pers.' + key, null) || {}, { focus: -1 }) : null;
+  const merk = () => { if (!st) return; const k = Object.assign({}, st); delete k.focus; ls.set('tutor.pers.' + key, k); if (key === 'podcast') ls.set('tutor.podVoice', st.voice); import('./create.js').then(m => m.setCreate(key, '*', Object.assign({}, st))).catch(() => {}); };
+  merk();
+  const seg = (lab, k, opts) => { const w = h('div', { class: 'tf-seg' }); const paint = () => w.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(st[k]) === b.dataset.v));
+    opts.forEach(([v, t]) => w.append(h('button', { type: 'button', 'data-v': String(v), onclick: () => { st[k] = v; paint(); merk(); } }, t))); paint();
+    return h('div', { class: 'tf-row' }, h('span', { class: 'tf-rl' }, lab), w); };
+  const SET = {
+    karten: () => [seg(L('Anzahl', 'Number'), 'count', [[10, '10'], [16, '16'], [24, '24']]), seg(L('Schwerpunkt', 'Focus'), 'art', [['mix', L('Gemischt', 'Mixed')], ['begriffe', L('Begriffe', 'Terms')], ['formeln', L('Formeln', 'Formulas')], ['klausur', L('Klausurfragen', 'Exam questions')]])],
+    quiz: () => [seg(L('Fragen', 'Questions'), 'count', [[5, '5'], [8, '8'], [12, '12']]), seg(L('Niveau', 'Level'), 'diff', [['leicht', L('Leicht', 'Easy')], ['mittel', L('Mittel', 'Medium')], ['schwer', L('Schwer', 'Hard')], ['klausur', L('Klausur', 'Exam')]])],
+    zettel: () => [seg(L('Länge', 'Length'), 'len', [['kurz', L('1 Seite', '1 page')], ['lang', L('Ausführlich', 'Detailed')]]), seg(L('Fokus', 'Focus'), 'art', [['mix', L('Ausgewogen', 'Balanced')], ['begriffe', L('Begriffe', 'Terms')], ['formeln', L('Rechenwege', 'Workings')], ['klausur', L('Klausur', 'Exam')]])],
+    podcast: () => [seg(L('Länge', 'Length'), 'len', [['kurz', '~5 Min.'], ['lang', '~10 Min.']]), seg(L('Ton', 'Tone'), 'tone', [[1, L('Sachlich', 'Factual')], [2, L('Locker', 'Relaxed')], [3, L('Max dreht auf', 'Max goes wild')]]), seg(L('Stimme', 'Voice'), 'voice', [['max', L('Beim Aperol', 'Over Aperol')], ['feiern', L('Nach dem Feiern', 'After the party')]])],
+  };
+  const WAS = L({ tutor: ['Erklärung Schritt für Schritt an der Tafel', 'Rechenbeispiele mit Lösungsweg', 'Nachfragen jederzeit – wie Nachhilfe'], plan: ['Jeden Tag genau, was dran ist', 'Fortschritt und Ziel-Check bis zur Klausur', 'Lektionen, Quiz und Karten im richtigen Takt'], pfad: ['Kapitel aus deinem Stoff', 'Kurze Lektionen an der Tafel', 'Kontrollfragen und Klausuraufgabe je Kapitel'] },
+    { tutor: ['Step-by-step explanation on the whiteboard', 'Worked examples', 'Ask anything – like tutoring'], plan: ['Exactly what to do each day', 'Progress and goal check to the exam', 'Lessons, quizzes and cards at the right pace'], pfad: ['Chapters from your material', 'Short whiteboard lessons', 'Check questions and an exam task per chapter'] })[key];
+  const FARBE = { tutor: ['#5aa2f7', '#1a5fc4', 'board'], karten: ['#3fc1c9', '#0e7f8e', 'cards'], quiz: ['#9b7cf0', '#5b3fc4', 'quiz'], zettel: ['#f7c948', '#d18e06', 'brain'], podcast: ['#f47ba0', '#c8336f', 'headphones'], pfad: ['#7a8cf7', '#3f4fd6', 'path'], plan: ['#f5a35c', '#d9692a', 'calendar'] }[key] || ['#5aa2f7', '#1a5fc4', 'spark'];
+  const BEISPIEL = L(['Deckungsbeitrag', 'Bilanz', 'Kapitalwert', 'Break-even-Point', 'SWOT-Analyse', 'Abschreibung'], ['Contribution margin', 'Balance sheet', 'Net present value', 'Break-even point', 'SWOT analysis', 'Depreciation']);
   const fin = h('input', { type: 'file', class: 'sr', accept: ACCEPT, multiple: true });
   const close = () => document.querySelector('.modal-bg.trybg')?.remove();
-  fin.addEventListener('change', () => { if (fin.files.length) { ls.set('tutor.target', key); close(); startUpload([...fin.files]); } });
+  fin.addEventListener('change', () => { if (fin.files.length) { merk(); ls.set('tutor.target', key); close(); startUpload([...fin.files]); } });
   const form = topicForm({ cls: 'askbar inmodal', target: key });
-  form.addEventListener('topicok', () => close());
-  const body = h('div', { class: 'trybody' },
-    h('label', { class: 'btn primary lg trybtn' }, fin, h('span', { html: ico('upload') }), L('Skript oder Video hochladen', 'Upload slides or video')),
-    h('div', { class: 'or' }, h('span', {}, L('oder Thema nennen', 'or name a topic'))),
-    form,
-    h('button', { class: 'talklink', type: 'button', onclick: () => { ls.set('tutor.target', key); close(); startSample(); } }, L('Erstmal mit dem Beispiel-Skript testen', 'Try it with the example slides first')));
-  const p = modal({ title, text, body, actions: [] });
+  form.addEventListener('topicok', () => { merk(); close(); });
+  const probe = t => { const i = form.querySelector('.tin'); if (!i) return; i.value = t; form.requestSubmit(); };
+  const body = h('div', { class: 'trybody tf', style: { '--a1': FARBE[0], '--a2': FARBE[1] } },
+    h('div', { class: 'tf-kopf', style: { '--i': '0' } }, h('span', { class: 'tf-ic', html: ico(FARBE[2]) }), h('div', {}, h('h3', {}, title), h('p', {}, (t => t.charAt(0).toUpperCase() + t.slice(1))(text.replace(/direkt 16 Karteikarten/, 'direkt Karteikarten').replace(/^Lade dein Skript oder Vorlesungsvideo hoch oder nenn mir ein Thema – /, '').replace(/^Upload your slides or lecture video, or give me a topic – /, ''))))),
+    h('div', { class: 'tf-sec', style: { '--i': '1' } }, h('span', { class: 'tf-h' }, L('1 · Dein Stoff', '1 · Your material')),
+      h('label', { class: 'tf-up' }, fin, h('span', { class: 'tf-upi', html: ico('upload') }), h('span', { class: 'tf-upt' }, h('b', {}, L('Skript oder Video hochladen', 'Upload slides or video')), h('small', {}, L('PDF, Folien, Foto, Word oder Video – hier reinziehen oder klicken', 'PDF, slides, photo, Word or video – drop here or click')))),
+      h('div', { class: 'or' }, h('span', {}, L('oder Thema nennen', 'or name a topic'))), form,
+      h('div', { class: 'tf-ex' }, h('small', {}, L('Oder direkt ausprobieren:', 'Or try it right away:')), BEISPIEL.map((t, i) => h('button', { type: 'button', class: 'tf-chip', style: { '--j': String(i) }, onclick: () => probe(t) }, t)))),
+    SET[key] ? h('div', { class: 'tf-sec', style: { '--i': '2' } }, h('span', { class: 'tf-h' }, L('2 · So baut Max es dir', '2 · How Max builds it')), ...SET[key]()) : null,
+    WAS ? h('div', { class: 'tf-sec', style: { '--i': '2' } }, h('span', { class: 'tf-h' }, L('Das bekommst du', 'What you get')), h('ul', { class: 'tf-was' }, WAS.map(w => h('li', {}, h('span', { html: ico('check') }), w)))) : null,
+    !getAccount() ? h('small', { class: 'tf-gast', style: { '--i': '3' } }, L('Kostenlos ausprobieren · ein Konto brauchst du erst, wenn’s fertig ist', 'Try it free · you only need an account once it’s ready')) : null);
+  // Datei direkt ins Fenster ziehen
+  const up = body.querySelector('.tf-up');
+  up.addEventListener('dragover', e => { e.preventDefault(); up.classList.add('drag'); });
+  up.addEventListener('dragleave', () => up.classList.remove('drag'));
+  up.addEventListener('drop', e => { e.preventDefault(); up.classList.remove('drag'); const fs = [...(e.dataTransfer.files || [])]; if (fs.length) { merk(); ls.set('tutor.target', key); close(); startUpload(fs); } });
+  const p = modal({ body, actions: [], cls: 'tf-modal' });
   document.querySelector('.modal-bg:last-of-type')?.classList.add('trybg');
   return p;
 }

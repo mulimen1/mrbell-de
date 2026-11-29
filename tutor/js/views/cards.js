@@ -38,6 +38,8 @@ export async function render(root, ctx) {
     if (exists) return study(wrap, ctx, exists.cards.map(c => ({ c, d: exists })), exists.title);
     return generate(wrap, ctx, chIdx);
   }
+  // Ohne Konto: das Gebaute direkt zeigen – verschwommen und gesperrt (gastSperre in study), nicht die Stapel-Liste
+  if (isGuest() && ctx.doc.decks.length && !ctx.doc.demo && !ctx.doc.sample) { const d = ctx.doc.decks[ctx.doc.decks.length - 1]; return study(wrap, ctx, d.cards.map(c => ({ c, d })), d.title); }
   overview(wrap, ctx);
 }
 

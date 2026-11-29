@@ -49,6 +49,7 @@ export async function render(root, ctx) {
   else if (ctx.arg === 'exam') { overview(wrap, ctx, pre); exam(wrap, ctx); }
   else if (ctx.arg && ctx.arg.startsWith('q-') && ctx.doc.quizzes.some(q => q.id === ctx.arg.slice(2))) { history.replaceState(null, '', location.hash.replace(/\/q-[^/]*$/, '')); run(wrap, ctx, ctx.doc.quizzes.find(q => q.id === ctx.arg.slice(2))); }
   else if (ctx.arg === 'fehler' && ctx.doc.mistakes.length) run(wrap, ctx, { id: 'mistakes', title: L('Deine Fehler', 'Your mistakes'), questions: shuffle(ctx.doc.mistakes).slice(0, 12), mistakes: true });
+  else if (isGuest() && ctx.doc.quizzes.length && !ctx.doc.demo && !ctx.doc.sample) run(wrap, ctx, ctx.doc.quizzes[ctx.doc.quizzes.length - 1]);   // ohne Konto: das Gebaute gesperrt zeigen
   else overview(wrap, ctx, pre);
   return () => { wrap._timer && clearInterval(wrap._timer); };
 }

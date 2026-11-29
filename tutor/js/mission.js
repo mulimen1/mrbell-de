@@ -9,6 +9,7 @@ import * as SP from './sprueche.js';
 import { S, onChange } from './state.js';
 import { reife } from './reife.js';
 import { PAL } from './views/me.js';
+import { QUIPS, VERDICT } from './quips.js';
 
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
 const FLAMME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1.2 3.4 4.8 5.6 4.8 10.2A4.8 4.8 0 0 1 12 17a4.8 4.8 0 0 1-4.8-4.8c0-1.9.9-3.2 1.9-4.2.2 1.6 1 2.6 2 3 0-3.4-.6-6 .9-9Z" fill="currentColor"/><path d="M12 22a6.5 6.5 0 0 1-6.5-6.5c0-1.2.3-2.2.8-3.1A6.2 6.2 0 0 0 12 19.5a6.2 6.2 0 0 0 5.7-7.1c.5.9.8 1.9.8 3.1A6.5 6.5 0 0 1 12 22Z" fill="currentColor" opacity=".55"/></svg>';
@@ -33,7 +34,8 @@ function weiter(nx) {
   if (np && np.P.heuteOffen.length) { const t = np.P.heuteOffen[0]; return { titel: L('Weiter geht’s', 'Keep going'), sub: t.n, go: () => { FP.fixiere(np.f); location.href = FP.themaHref(t, np.f); } }; }
   try {
     const own = (S && S.list || []).filter(d => !d.sample).sort((a, b) => (b.used || 0) - (a.used || 0));
-    if (own[0] && own[0].used && Date.now() - own[0].used < 14 * 864e5) return { titel: L('Fortsetzen', 'Continue'), sub: schoen(own[0].name), go: () => { location.hash = '#/app/' + own[0].id + '/hub'; } };
+    // Fortsetzen = genau an die Stelle, wo man war (angefangene Lektion, nächste Aufgabe aus dem Klausurplan, nächstes Kapitel) – nicht auf die Übersicht
+    if (own[0] && own[0].used && Date.now() - own[0].used < 14 * 864e5) { const d = own[0]; return { titel: L('Fortsetzen', 'Continue'), sub: schoen(d.name), doc: d, go: async () => { let n = null; try { n = (await import('./views/plan.js')).naechsterSchritt(d); } catch (e) {} location.hash = n ? n.href : '#/app/' + d.id + '/hub'; } }; }
   } catch (e) {}
   return null;
 }
@@ -71,6 +73,7 @@ export function heuteSeite() {
       h('a', { class: 'h5-streak', href: '#/app/fortschritt', title: L('Dein Fortschritt', 'Your progress') },
         h('span', { class: 'h5-fl' + (se.n ? '' : ' aus'), html: FLAMME }), h('b', {}, String(se.n)), h('small', {}, se.n === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')),
         h('span', { class: 'h5-wk' }, se.woche.map(x => h('i', { class: (x.an ? 'an' : '') + (x.heute ? ' heute' : '') })))));
+    if (w && w.doc) import('./views/plan.js').then(m => { const n = m.naechsterSchritt(w.doc); if (!n || !hero.isConnected) return; const e1 = hero.querySelector('.h5-eye'), t1 = hero.querySelector('h2'), p1 = hero.querySelector('.h5-ht > p'); if (e1) e1.textContent = w.sub; if (t1) t1.textContent = n.label; const kl = (M.fachOf && M.fachOf(w.doc.id) || {}).klausur || (w.doc.plan && w.doc.plan.exam) || '', tb = kl ? tageBis(kl) : -1; if (p1) p1.textContent = n.sub + (tb >= 0 ? ' · ' + L(`Klausur in ${tb} ${tb === 1 ? 'Tag' : 'Tagen'}`, `Exam in ${tb} ${tb === 1 ? 'day' : 'days'}`) : ''); }).catch(() => {});
     const chall = h('button', { class: 'h5-ch', type: 'button', onclick: () => challengeOeffnen() },
       h('span', { class: 'h5-chi', html: ico('spark') }),
       h('span', { class: 'h5-eye' }, L('Tageschallenge', 'Daily challenge')),
@@ -81,6 +84,34 @@ export function heuteSeite() {
     zeichneFaecher5(faecher);
   };
   draw();
+  // Auch auf „Heute“: im Schnitt alle 30 s taucht Max unten rechts auf – abwechselnd Spaßfrage zum Antippen oder Spruch – und verschwindet wieder.
+  // (Hier ist der Chat-Max im Raum versteckt, darum ein eigener kleiner Auftritt im selben Look wie überall sonst.)
+  { const QS = QUIPS(), V = VERDICT(); let n = 0, qi = Math.floor(Math.random() * QS.length), zu = 0, weg = 0, t = 0;
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    const fz = h('div', { class: 'face' });
+    const kopfR = h('button', { class: 'h5-qm', type: 'button', 'aria-label': 'Max', onclick: () => ende() }, fz);
+    const bub = h('div', { class: 'asst-quip h5-qb', role: 'status', hidden: true });
+    let fertig = false;
+    const ende = (selbst) => { clearTimeout(weg); if (fertig) return; fertig = true; bub.classList.add('out'); kopfR.classList.add('raus'); setTimeout(() => { bub.hidden = true; bub.classList.remove('out'); kopfR.remove(); bub.remove(); }, 420); if (selbst) zu++; };
+    const plan = () => { clearTimeout(t); t = setTimeout(zeig, zu >= 3 ? 120000 : 25000 + Math.random() * 10000); };
+    const x = () => h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); ende(true); } });
+    function zeig() {
+      if (!box.isConnected) { kopfR.remove(); bub.remove(); return; }
+      if (document.hidden || document.querySelector('.h5-bg, .modal-bg, .m-rl') || !document.querySelector('.h5')) return plan();
+      fertig = false; kopfR.classList.remove('raus'); document.body.append(kopfR, bub);
+      import('./face.js').then(F => { if (!fz.firstChild) F.face(fz, {}); }).catch(() => {});
+      if (n++ % 2 === 1) { let sp = ''; try { sp = nextSpruch(); } catch (e) {} bub.replaceChildren(h('p', { class: 'q-sp' }, sp), x()); bub.hidden = false; weg = setTimeout(() => ende(), 7500); return plan(); }
+      const [q, opts, ans, pct] = QS[qi++ % QS.length];
+      bub.replaceChildren(h('p', {}, q), h('div', { class: 'q-r' }, opts.map((o, i) => h('button', { class: 'chip', type: 'button', onclick: e => {
+        e.stopPropagation(); zu = 0; try { window.BM && window.BM.track('Spaßfrage beantwortet', o); } catch (y) {}
+        const v = pct && pct[i] ? Math.max(3, Math.min(97, pct[i] + Math.round(Math.random() * 4 - 2))) : 0;
+        bub.replaceChildren(h('p', { class: 'q-a' }, ans[i]), v ? h('div', { class: 'q-st' }, h('div', { class: 'q-bar' }, h('i', { style: `--w:${v}%` })), h('small', {}, L(`${v} % haben das auch gewählt. `, `${v} % picked that too. `) + pick(V[v >= 60 ? 'npc' : v <= 30 ? 'rare' : 'mid']))) : null, x());
+        clearTimeout(weg); weg = setTimeout(() => ende(), 6500);
+      } }, o))), x());
+      bub.hidden = false; clearTimeout(weg); weg = setTimeout(() => ende(), 14000); plan();
+    }
+    // Erster Auftritt nach ~12 s (jeder sieht ihn mindestens einmal), danach im Schnitt alle 30 s
+    t = setTimeout(zeig, 12000); }
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
   { let s2 = false; const o2 = onChange(() => { if (box.isConnected) { s2 = true; draw(); } else if (s2) o2(); }); }
@@ -150,12 +181,28 @@ export function lerntools({ gast = false } = {}) {
 }
 
 
+// Ohne Konto schon gebaut? Dann steht es hier – sichtbar, aber gesperrt (verschwommen + Schloss). Antippen → Freischalten.
+function gebaut() {
+  const ds = (S.list || []).filter(d => !d.sample && !d.demo && ((d.decks || []).length || (d.quizzes || []).length));
+  if (!ds.length) return null;
+  const its = ds.slice(0, 4).flatMap(d => [(d.decks || []).length ? ['cards', L('Deine Karteikarten', 'Your flashcards'), d, 'karten', '#3fc1c9', '#0e7f8e'] : null, (d.quizzes || []).length ? ['quiz', L('Dein Quiz', 'Your quiz'), d, 'quiz', '#9b7cf0', '#5b3fc4'] : null].filter(Boolean)).slice(0, 4);
+  return h('section', { class: 'h5-sec hg' },
+    h('div', { class: 'h5-sh' }, h('h3', {}, L('Schon für dich gebaut', 'Already built for you'))),
+    h('div', { class: 'hg-g' }, its.map(([ic, t, d, tab, a1, a2], i) => h('a', { class: 'hg-t', href: `#/app/${d.id}/${tab}`, style: { '--a1': a1, '--a2': a2, '--i': String(i) } },
+      h('span', { class: 'hg-blur', 'aria-hidden': 'true' }, h('i'), h('i'), h('i')),
+      h('span', { class: 'hg-i', html: ico(ic) }), h('b', {}, t), h('small', {}, schoen(d.name)),
+      h('span', { class: 'hg-lock' }, h('span', { html: ico('lock') }), L('Kostenlos freischalten', 'Unlock for free'))))));
+}
+
 // Ohne Konto: Willkommensseite im selben Look – kurz erklärt, ein großer Knopf, kein Chatfeld
 export function gastSeite({ tour }) {
   const box = h('div', { class: 'hs hs-gast' });
   const konto = (why) => import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), registerSub: L('Mit Google in zwei Klicks. Danach lädst du dein Skript hoch und Max baut dir alles für die Klausur.', 'Two clicks with Google. Then upload your slides and Max builds everything for your exam.'), why: why || 'Willkommen' }));
   // Ohne Konto erst hochladen und bauen lassen – angemeldet wird, wenn etwas fertig ist (ui.js gastSperre)
   const hoch = () => {
+    // Schon einmal ohne Konto gebaut: erst anmelden (das Erste liegt dann im Konto)
+    let schon = false; try { schon = !!localStorage.getItem('bm.gastGebaut'); } catch (e) {}
+    if (schon) return import('./account.js').then(m => m.openAuth({ registerTitle: L('Dein erstes Ergebnis wartet schon', 'Your first result is waiting'), registerSub: L('Kostenlos anmelden – dann ist es frei und du baust so viel du willst.', 'Sign up for free – it unlocks and you can build as much as you like.'), why: 'Gast-Limit' }));
     try { window.BM && window.BM.track('Gast-Upload', 'Willkommen'); } catch (e) {}
     const f = h('input', { type: 'file', class: 'sr', multiple: true, accept: '.pdf,.pptx,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,application/pdf,image/*,video/*,audio/*,.mp4,.mov,.m4v,.m4a,.mp3,.wav,.aac,.webm,.ogg,.opus,.flac' });
     f.addEventListener('change', () => { const fs = [...f.files]; f.remove(); if (fs.length) import('./app.js').then(m => m.startUpload(fs)); });
@@ -176,6 +223,6 @@ export function gastSeite({ tour }) {
     h('section', { class: 'hs-sk hs-how' },
       h('div', { class: 'hw-h' }, h('span', { class: 'sk-eye' }, L('So funktioniert’s', 'How it works')), h('b', {}, L('In drei Schritten zur Klausur', 'Three steps to your exam'))),
       h('ol', { class: 'hw-s' }, SCHRITTE.map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'hw-n' }, String(i + 1)), h('span', { class: 'hw-i', html: ico(ic) }), h('b', {}, t), h('small', {}, s))))),
-    lerntools({ gast: true }));
+    gebaut(), lerntools({ gast: true }));
   return box;
 }

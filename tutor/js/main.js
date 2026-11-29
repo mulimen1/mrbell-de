@@ -107,18 +107,20 @@ function initLanding() {
     // Neues Design: Tools zuerst, „Frag Max“ als Zweitweg darunter
     if (document.documentElement.dataset.nv) { const ml = document.querySelector('.hero .mq-l'), ts = document.querySelector('.hero .ts-top'); const after = fr.parentElement.querySelector('.lp-trust') || fr; if (ts) after.after(ts); if (ml && ts) ts.before(ml); }
     fr.append(rowT, rowR);
-    // Ruhiger Hinweis: ein weicher Leuchtrand wandert nur über die großen Karten (kein Springen, kein Mitwischen der Zeile).
-    // Fährt jemand mit der Maus drüber oder tippt, pausiert er.
-    const fs = [...rowT.children].filter(x => x.tagName === 'BUTTON'); let fi = 0, pause = false;
-    fr.addEventListener('pointerenter', () => { pause = true; fs.forEach(x => x.classList.remove('hl')); });
+    // Ruhiger Hinweis: ein weicher Leuchtrand wandert der Reihe nach über ALLE Werkzeuge (große Karten, dann die Pillen) –
+    // nur Rand und Schein, Form und Lage bleiben exakt gleich. Maus drüber oder Tippen pausiert ihn.
+    const fs = [...rowT.children, ...rowR.children].filter(x => x.tagName === 'BUTTON'); let fi = 0, pause = false;
+    const aus = () => fs.forEach(x => x.classList.remove('glow'));
+    fr.addEventListener('pointerenter', () => { pause = true; aus(); });
     fr.addEventListener('pointerleave', () => { pause = false; });
-    fr.addEventListener('touchstart', () => { pause = true; fs.forEach(x => x.classList.remove('hl')); }, { passive: true });
+    fr.addEventListener('touchstart', () => { pause = true; aus(); }, { passive: true });
     if (!reduce && fs.length) setInterval(() => {
       if (!fr.isConnected || document.hidden || pause) return;
+      const r = fr.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // nur, wenn man die Reihe sieht
       const cur = fs[fi];
-      fs.forEach(x => x.classList.toggle('hl', x === cur));
+      fs.forEach(x => x.classList.toggle('glow', x === cur));
       fi = (fi + 1) % fs.length;
-    }, 2600);
+    }, 1300);
   }
 
   // Ohne Skript: Max erklärt ein Thema
@@ -172,6 +174,13 @@ function initLanding() {
   const w = $('.pin .wave'); if (w) for (let i = 0; i < 38; i++) w.appendChild(h('i', { style: { '--h': (25 + Math.random() * 75) + '%', animationDelay: (i * 47 % 900) + 'ms' } }));
 
   // Intro: alles erscheint nacheinander
+  // Alles unter „Warum du Max vertrauen kannst“ wird nicht beim Laden (unsichtbar, außerhalb des Bildes) eingeblendet,
+  // sondern fliegt beim Hinscrollen rein – und beim Wegscrollen wieder raus (wie der Rest der Startseite)
+  if (!reduce) { const tr = document.querySelector('.hero .lp-trust'); let k = 0;
+    for (let el = tr && tr.nextElementSibling; el; el = el.nextElementSibling) {
+      if (!el.hasAttribute('data-in') || el.getBoundingClientRect().top < innerHeight * .85) continue;
+      el.removeAttribute('data-in'); el.classList.add('reveal', 'rv-auto', 'rv-hero'); el.style.setProperty('--rvd', (k++ % 2) * 90 + 'ms');
+    } }
   $$('[data-in]').forEach(el => { const d = reduce ? 0 : 120 + (+el.dataset.in) * 110; setTimeout(() => { el.classList.add('in'); settle(el); }, d); });
 
   // Scroll: Erscheinen, Karten fliegen aus verschiedenen Richtungen ein
