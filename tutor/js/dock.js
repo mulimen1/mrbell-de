@@ -27,13 +27,15 @@ export function mountDock() {
   const b = (k, label) => h('button', { type: 'button', class: 'dk-b', 'data-k': k, 'aria-label': label, title: label, 'aria-expanded': 'false', onclick: () => toggle(k) }, h('span', { class: 'dk-ic', html: ICON[k] }), h('span', { class: 'dk-l' }, label === L('Taschenrechner', 'Calculator') ? L('Rechner', 'Calculator') : L('Lexikon', 'Glossary')));
   dock = h('div', { class: 'dk', role: 'toolbar', 'aria-label': L('Werkzeuge', 'Tools') }, b('lex', L('BWL-Lexikon', 'Business glossary')), b('calc', L('Taschenrechner', 'Calculator')));   // nebeneinander über Max: links Lexikon, rechts Rechner
   document.body.appendChild(dock);
-  place(); setInterval(place, 350); addEventListener('resize', place);
+  place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)
   const watch = () => { const a = document.querySelector('.asst'); if (!a) return setTimeout(watch, 600); new MutationObserver(() => { place(); setTimeout(place, 120); setTimeout(place, 420); }).observe(a, { attributes: true, attributeFilter: ['class'] }); };
   watch();
   // Vorladen, damit sich beides sofort und flüssig öffnet: Code im Leerlauf, Lexikon-Daten beim Drüberfahren/Antippen
   const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
-  idle(() => { import('./calc.js').catch(() => {}); import('./lexikon.js').then(m => setTimeout(() => m.preload(), 4000)).catch(() => {}); });
+  // Lexikon-Daten (~170 KB) nur am Laptop mit gutem Netz vorladen – am Handy erst beim Antippen (spart Datenvolumen und Ladezeit)
+  const gutesNetz = (() => { const c = navigator.connection; return !(c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))); })();
+  idle(() => { import('./calc.js').catch(() => {}); if (!MOB.matches && gutesNetz) import('./lexikon.js').then(m => setTimeout(() => m.preload(), 4000)).catch(() => {}); });
   const lexB = dock.querySelector('[data-k="lex"]');
   ['pointerenter', 'pointerdown', 'focus'].forEach(t => lexB.addEventListener(t, () => import('./lexikon.js').then(m => m.preload()).catch(() => {}), { once: true }));
   addEventListener('keydown', e => { if (e.key === 'Escape' && panel) close(); });

@@ -43,13 +43,15 @@ export function wishHint(o, inline = false) {
 }
 
 // Für den Lernzettel: Wünsche als klare Anweisung vor das Material
+// Immer mitgeben: Klausurfallen eindeutig formulieren (sonst liest sich „Zinsen auf das Durchschnittskapital rechnen“ wie der Fehler, obwohl es richtig ist)
+const FALLEN = L('[Typische Fehler/Klausurfallen immer als Paar schreiben: „Falsch: … – Richtig: …“. Nie nur eine Handlung nennen, bei der unklar ist, ob sie der Fehler oder die Lösung ist.]\n\n', '[Always write common mistakes as a pair: “Wrong: … – Right: …”. Never just name an action where it is unclear whether it is the mistake or the fix.]\n\n');
 export function zettelHint(o) {
-  if (!o) return '';
+  if (!o) return FALLEN;
   const len = o.len === 'lang'
     ? L('ausführlich – jedes Thema mit kurzer Erklärung, Beispiel und Formel, darf 2–3 Seiten lang sein', 'detailed – every topic with a short explanation, example and formula, may run to 2–3 pages')
     : L('kurz – höchstens eine Seite, nur Kernaussagen, knappe Stichpunkte', 'short – one page at most, key statements only, terse bullet points');
   const art = { begriffe: L('Schwerpunkt auf Begriffen und Definitionen', 'focus on terms and definitions'), formeln: L('Schwerpunkt auf Formeln und Rechenwegen, mit je einem Mini-Beispiel', 'focus on formulas and workings, each with a mini example'), klausur: L('Schwerpunkt auf dem, was typischerweise in der Klausur drankommt, inkl. typischer Fehler', 'focus on what typically comes up in the exam, incl. classic mistakes') }[o.art];
-  return L(`[Wunsch für diesen Lernzettel: ${len}${art ? '; ' + art : ''}.]\n\n`, `[Request for this study sheet: ${len}${art ? '; ' + art : ''}.]\n\n`) + wishHint(o);
+  return L(`[Wunsch für diesen Lernzettel: ${len}${art ? '; ' + art : ''}.]\n\n`, `[Request for this study sheet: ${len}${art ? '; ' + art : ''}.]\n\n`) + FALLEN + wishHint(o);
 }
 
 const TOOL = {

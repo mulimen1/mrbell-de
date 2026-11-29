@@ -41,11 +41,13 @@ export async function render(root, ctx) {
 
   // Klausurvorbereitung: Countdown + Fortschritt, sonst Einstieg in den Plan
   const ps = planSummary(doc);
+  // Termin steht schon am Fach (z. B. aus „Meine Klausuren“): nicht nochmal nach dem Datum fragen
+  const fachDatum = (() => { const k = M.fachOf(doc.id)?.klausur; return k && k >= new Date().toLocaleDateString('sv-SE') ? new Date(k + 'T12:00').toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' }) : ''; })();
   const pct = ps ? Math.round(ps.frac * 100) : 0, exp = ps ? Math.round(ps.expFrac * 100) : 0;
   const planTile = h('button', { class: 'tile wide dark pl-tile', onclick: () => ctx.go('plan') },
     h('div', { class: 'pt-l' }, h('div', { class: 'ti', html: ico('calendar') }),
       h('div', {}, h('h3', {}, L('Klausurvorbereitung', 'Exam prep')),
-        h('p', {}, !ps ? L('Gib mir dein Klausurdatum – ich mach dir einen Tag-für-Tag-Plan mit Fortschritt und Ziel-Check.', 'Give me your exam date – I’ll build you a day-by-day plan with progress tracking and a goal check.')
+        h('p', {}, !ps ? (fachDatum ? L(`Klausur am ${fachDatum} steht schon – ich verteil dein Skript auf jeden Tag bis dahin. Ein Klick.`, `Exam on ${fachDatum} is set – I’ll spread your slides over every day until then. One click.`) : L('Gib mir dein Klausurdatum – ich mach dir einen Tag-für-Tag-Plan mit Fortschritt und Ziel-Check.', 'Give me your exam date – I’ll build you a day-by-day plan with progress tracking and a goal check.'))
           : ps.daysLeft < 0 ? L('Klausur vorbei. Nächste Runde?', 'Exam’s over. Next round?')
           : ps.daysLeft === 0 ? L('Heute ist Klausur. Viel Erfolg!', 'Exam day. Good luck!')
           : (ps.todayOpen.length ? L(`Heute: ${ps.todayOpen.length} ${ps.todayOpen.length === 1 ? 'Aufgabe' : 'Aufgaben'} · ~${ps.todayMin} Min.`, `Today: ${ps.todayOpen.length} ${ps.todayOpen.length === 1 ? 'task' : 'tasks'} · ~${ps.todayMin} min`) : ps.todayT.length ? L('Heute alles erledigt.', 'All done for today.') : L('Heute frei.', 'Day off today.'))

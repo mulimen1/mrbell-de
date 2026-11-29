@@ -28,7 +28,7 @@ export function thought(faceEl, kind = 'generic', fallback = []) {
 
 // Ladeanzeige: Gesicht + Gedankenblase + Fortschrittsbalken mit Countdown + Abbrechen.
 // Die Dauer lernt sie mit (Mittelwert der letzten Male pro Art), damit der Countdown stimmt.
-const EST = { ex: 30, quiz: 28, exam: 45, path: 35, lesson: 26, podcast: 50, cards: 22, summary: 34, topic: 22, ingest: 15, generic: 25 };
+const EST = { ex: 30, quiz: 28, exam: 170, path: 35, lesson: 26, podcast: 50, cards: 22, summary: 34, topic: 22, ingest: 15, generic: 25 };
 // ---------- Läuft im Hintergrund (oben rechts) ----------
 // Wer während des Erstellens woanders hinklickt, sieht oben rechts: „Karteikarten werden erstellt · 42 %“ – antippen führt zurück.
 // Fertig: der Knopf wird grün („Karteikarten fertig · Ansehen“).
