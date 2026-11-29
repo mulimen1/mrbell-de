@@ -110,6 +110,7 @@ export function render(root) {
       head(list, isDemo),
       list.length ? hero(list[0], isDemo) : empty(),
       list.length > 1 || (list.length && list[0].days > 0) ? line(list, today) : null,
+      acc && list.length && !isDemo ? planBanner() : null,
       list.length > 1 ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Danach', 'After that')), h('div', { class: 'kl-grid' }, ...list.slice(1).map(x => card(x, isDemo)), addCard())) : list.length ? h('div', { class: 'kl-grid kl-grid1' }, addCard()) : null,
       noDate.length ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Ohne Termin', 'No date yet')), h('div', { class: 'kl-chips' }, ...noDate.map(f => h('button', { class: 'kl-chip', type: 'button', onclick: () => anlegen({ fach: f }) }, badge(f, 'kl-cbadge'), h('span', {}, f.name), h('em', {}, L('Datum eintragen', 'Add date')))))) : null,
       past.length ? h('section', { class: 'kl-sec kl-past' }, h('h2', { class: 'kl-h2' }, L('Geschafft', 'Done')), h('div', { class: 'kl-chips' }, ...past.map(p => h('a', { class: 'kl-chip done', href: '#/app/faecher/' + p.f.id }, h('span', { class: 'kl-ck', html: ico('check') }), h('span', {}, p.f.name), h('em', {}, fmt(p.t.datum, { day: 'numeric', month: 'short' })))))) : null);
@@ -188,6 +189,13 @@ function card(x, isDemo) {
     h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': x.st.k }, h('i'), x.st.t), h('button', { class: 'kl-cgo', type: 'button', onclick: () => { if (x.start && !isDemo) { FP.fixiere(x.f); location.href = x.start; return; } go(x, isDemo); } }, x.st.go, h('span', { html: ico('right') })))));
 }
 
+// Klausurplan aus dem eigenen Skript (vorher unter „Tools“): Skript wählen, Termin setzen – Max plant jeden Tag
+function planBanner() {
+  return h('a', { class: 'kl-planb', href: '#/app/tools/plan' },
+    h('span', { class: 'kl-pbi', html: ico('calendar') }),
+    h('span', { class: 'kl-pbt' }, h('b', {}, L('Klausurplan aus deinem Skript', 'Exam plan from your slides')), h('small', {}, L('Skript rein, Termin wählen – Max verteilt den Stoff auf jeden Tag bis zur Klausur.', 'Add your slides, pick the date – Max spreads the material over every day until the exam.'))),
+    h('span', { class: 'kl-pbg' }, L('Plan erstellen', 'Create plan'), h('span', { html: ico('right') })));
+}
 function addCard() {
   return h('button', { class: 'kl-card kl-add', type: 'button', onclick: () => anlegen() }, h('span', { class: 'kl-addi', html: ico('plus') }), h('b', {}, L('Klausur anlegen', 'Add exam')), h('small', {}, L('Fach, Datum, Wunschnote – fertig', 'Subject, date, target grade – done')));
 }

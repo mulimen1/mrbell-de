@@ -1,41 +1,58 @@
-// Klausur-Tools: Übersicht über alle Werkzeuge für die Klausur. Excel-Helfer groß oben, darunter Klausurplan,
-// Klausur-Simulator, Rechner und BWL-Lexikon als Karten.
+// Excel-Tools: geprüfte Vorlagen und Excel-Trainer. Klausurplan liegt bei „Meine Klausuren“, Simulator, Rechner und
+// Lexikon bei „Lernen“ – die Unterseiten (tools/plan, tools/simulator, tools/lexikon) bleiben unter dieser Adresse.
 import { h, ico, ls } from '../util.js';
 import { L, getOutLang } from '../i18n.js';
 import { S, save } from '../state.js';
 const fromTools = () => { try { sessionStorage.setItem('tutor.backTo', 'tools'); } catch (e) {} };
-export const toolsBack = () => h('a', { class: 'kt-back', href: '#/app/tools' }, h('span', { html: ico('left') }), L('Zurück zu Tools', 'Back to tools'));
+export const toolsBack = () => h('a', { class: 'kt-back', href: '#/app/tools' }, h('span', { html: ico('left') }), L('Zurück zu Excel-Tools', 'Back to Excel tools'));
 
 const XLS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#1D6F42"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="6.6" font-weight="700" fill="#fff">XLS</text></svg>';
 
 export function render(root, { sub = '' } = {}) {
   if (sub === 'simulator' || sub === 'plan') return docPick(root, sub);
   if (sub === 'lexikon') return lexikon(root);
-  const wrap = h('div', { class: 'view-in kt' }); root.appendChild(wrap);
-  wrap.addEventListener('click', e => { if (e.target.closest('a[href^="#/app/excel"], a[href^="#/app/rechner"]')) fromTools(); });
+  const wrap = h('div', { class: 'view-in kt kx' }); root.appendChild(wrap);
+  wrap.addEventListener('click', e => { if (e.target.closest('a[href^="#/app/excel"]')) fromTools(); });
   // kleine Vorschau: Formel + Zellen, die richtige Zelle leuchtet grün
   const xlPrev = h('span', { class: 'rm-xlp big kt-xlp', 'aria-hidden': 'true' },
     h('span', { class: 'rm-xlf' }, h('i', {}, 'fx'), '=BW(8%;5;-B2)+B1'),
     h('span', { class: 'rm-xlg' }, ...['', 'A', 'B', '1', L('Investition', 'Investment'), '-50.000 €', '2', L('Rückflüsse (5 J.)', 'Inflows (5 yrs)'), L('14.000 € p. a.', '€14,000 p.a.'), '3', L('Kapitalwert', 'NPV'), '5.898 €'].map((x, i) => h('i', { class: (i < 3 || i % 3 === 0 ? 'hd' : '') + (i === 11 ? ' hit' : '') }, x))));
-  const hero = h('section', { class: 'kt-hero' },
-    h('div', { class: 'kt-hl' },
-      h('div', { class: 'kt-badges' }, h('span', { class: 'kt-xls', html: XLS }), h('span', { class: 'kt-new' }, L('Neu', 'New'))),
-      h('h2', {}, L('Excel-Helfer', 'Excel helper')),
-      h('p', {}, L('60 geprüfte Vorlagen mit echten Formeln – nur die blauen Felder ausfüllen.', '60 checked templates with real formulas – just fill in the blue cells.')),
-      h('div', { class: 'kt-btns' },
-        h('a', { class: 'kt-go', href: '#/app/excel' }, h('span', { html: ico('sheet') }), L('Vorlagen öffnen', 'Open templates')),
-        h('a', { class: 'kt-sec', href: '#/app/excel/trainer' }, h('span', { html: ico('play') }), L('Excel-Trainer', 'Excel trainer')))),
-    h('a', { class: 'kt-hr', href: '#/app/excel', 'aria-label': L('Excel-Vorlagen öffnen', 'Open Excel templates') }, xlPrev));
-  const card = (icon, t, s, cta, act, tone) => h(typeof act === 'string' ? 'a' : 'button', Object.assign({ class: 'kt-card kt-' + tone }, typeof act === 'string' ? { href: act } : { type: 'button', onclick: act }),
-    h('span', { class: 'kt-ci', html: ico(icon) }), h('b', {}, t), h('small', {}, s), h('span', { class: 'kt-cg' }, cta, h('span', { html: ico('right') })));
-  const grid = h('div', { class: 'kt-grid' },
-    card('calendar', L('Klausurplan', 'Exam plan'), L('Skript rein, Klausurtermin wählen – Max plant dir jeden Tag bis zur Klausur.', 'Add your slides and exam date – Max plans every day until the exam.'), L('Plan erstellen', 'Create plan'), '#/app/tools/plan', 'plan'),
-    card('exam', L('Klausur-Simulator', 'Exam simulator'), L('Eine echte Probeklausur mit Zeit, Punkten und Musterlösung – aus deinem Stoff.', 'A real mock exam with time limit, points and model answers – from your material.'), L('Probeklausur starten', 'Start mock exam'), '#/app/tools/simulator', 'sim'),
-    card('calc', L('Rechner', 'Calculators'), L('Kapitalwert, Break-even, Abschreibung & Co. – mit Rechenweg zum Abschreiben.', 'NPV, break-even, depreciation & more – with the full working.'), L('Rechner öffnen', 'Open calculators'), '#/app/rechner', 'calc'),
-    card('book', L('BWL-Lexikon', 'Glossary'), L('Über 1.000 Fachbegriffe, kurz und klausurtauglich erklärt.', 'Over 1,000 terms, explained briefly and exam-ready.'), L('Lexikon öffnen', 'Open glossary'), '#/app/tools/lexikon', 'lex'));
-  wrap.append(
-    h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Tools', 'Tools')), h('h1', {}, L('Alles für die Klausur. ', 'Everything for the exam. '), h('span', {}, L('An einem Ort.', 'In one place.')))),
-    hero, grid);
+  const hero = h('section', { class: 'kx-hero' },
+    h('div', { class: 'kx-hl' },
+      h('span', { class: 'kx-eye' }, h('span', { class: 'kx-xls', html: XLS }), L('Excel-Tools', 'Excel tools')),
+      h('h1', {}, L('Excel für die Klausur. ', 'Excel for the exam. '), h('span', {}, L('Fertig gerechnet.', 'Already calculated.'))),
+      h('p', {}, L('Geprüfte Vorlagen mit echten Formeln – nur die blauen Felder ausfüllen. Und ein Trainer, der dir Excel Schritt für Schritt beibringt.', 'Checked templates with real formulas – just fill in the blue cells. And a trainer that teaches you Excel step by step.')),
+      h('div', { class: 'kx-btns' },
+        h('a', { class: 'kx-go', href: '#/app/excel' }, h('span', { html: ico('sheet') }), L('Vorlagen öffnen', 'Open templates')),
+        h('a', { class: 'kx-sec', href: '#/app/excel/trainer' }, h('span', { html: ico('play') }), L('Excel-Trainer', 'Excel trainer')))),
+    h('a', { class: 'kx-hr', href: '#/app/excel', 'aria-label': L('Excel-Vorlagen öffnen', 'Open Excel templates') }, xlPrev));
+  const zwei = h('div', { class: 'kx-two' });
+  const bereiche = h('section', { class: 'kx-sec2' });
+  const beliebt = h('section', { class: 'kx-sec2' });
+  wrap.append(hero, zwei, bereiche, beliebt);
+  Promise.all([import('../xl/templates.js'), import('../xl/lessons.js').catch(() => null)]).then(([T, Ls]) => {
+    if (!wrap.isConnected) return;
+    const { TEMPLATES, CATS } = T, n = k => TEMPLATES.filter(t => t.cat === k).length;
+    let tn = 0, tof = 0; try { const x = ls.get('tutor.xltrain', null); tn = Object.keys((x && x.done) || {}).length; tof = Ls ? Ls.LESSONS.length : 0; } catch (e) {}
+    const pct = tof ? Math.round(100 * tn / tof) : 0;
+    zwei.replaceChildren(
+      h('a', { class: 'kx-big kx-tpl', href: '#/app/excel' },
+        h('span', { class: 'kx-bi', html: ico('sheet') }),
+        h('span', { class: 'kx-bt' }, h('small', {}, L('Vorlagen', 'Templates')), h('b', {}, L(`${TEMPLATES.length} geprüfte Excel-Dateien`, `${TEMPLATES.length} checked Excel files`)), h('span', {}, L(`In ${CATS.filter(([k]) => n(k)).length} Bereichen · jede Formel nachgerechnet`, `In ${CATS.filter(([k]) => n(k)).length} areas · every formula checked`))),
+        h('strong', { class: 'kx-num' }, String(TEMPLATES.length))),
+      h('a', { class: 'kx-big kx-trn', href: '#/app/excel/trainer' },
+        h('span', { class: 'kx-bi', html: ico('play') }),
+        h('span', { class: 'kx-bt' }, h('small', {}, L('Excel-Trainer', 'Excel trainer')), h('b', {}, tn ? L('Weiter üben', 'Keep practising') : L('Excel lernen, wie es die Klausur will', 'Learn Excel the way the exam wants')), h('span', {}, tof ? L(`${tn} von ${tof} Lektionen · echte Tastenkürzel`, `${tn} of ${tof} lessons · real shortcuts`) : L('Echte Tastenkürzel, echte BWL-Aufgaben', 'Real shortcuts, real business tasks'))),
+        h('span', { class: 'kx-ring', style: { '--p': String(pct) } }, h('b', {}, pct + ' %'))));
+    const go = k => () => { try { sessionStorage.setItem('tutor.xlcat', k); } catch (e) {} };
+    bereiche.replaceChildren(
+      h('div', { class: 'kx-sh' }, h('h2', {}, L('Nach Bereich', 'By area'))),
+      h('div', { class: 'kx-cats' }, ...CATS.filter(([k]) => n(k)).map(([k, t], i) => h('a', { class: 'kx-cat', href: '#/app/excel', 'data-cat': k, style: { '--i': String(i) }, onclick: go(k) }, h('b', {}, t), h('span', {}, L(`${n(k)} Vorlagen`, `${n(k)} templates`)), h('span', { class: 'kx-cg', html: ico('right') })))));
+    const top = CATS.map(([k]) => TEMPLATES.find(t => t.cat === k)).filter(Boolean).slice(0, 6);
+    beliebt.replaceChildren(
+      h('div', { class: 'kx-sh' }, h('h2', {}, L('Oft gebraucht', 'Often needed')), h('a', { href: '#/app/excel' }, L('Alle Vorlagen', 'All templates'), h('span', { html: ico('right') }))),
+      h('div', { class: 'kx-list' }, ...top.map(t => h('a', { class: 'kx-row', href: '#/app/excel/' + t.id }, h('span', { class: 'kx-ri', html: XLS }), h('span', { class: 'kx-rt' }, h('b', {}, t.title), h('small', {}, t.desc)), h('span', { class: 'kx-rg', html: ico('right') })))));
+  }).catch(() => {});
 }
 
 // ---------- BWL-Lexikon: eigene Seite mit Suche, Fachgebieten und A–Z ----------
@@ -45,7 +62,7 @@ async function lexikon(root) {
   const q = h('input', { class: 'kt-lxq', type: 'search', placeholder: L('Begriff suchen – z. B. Skonto, Cashflow, Deckungsbeitrag …', 'Search a term – e.g. discount, cash flow …'), 'aria-label': L('Begriff suchen', 'Search term') });
   const cats = h('div', { class: 'kt-lxc' }), out = h('div', { class: 'kt-lxl' }), more = h('button', { class: 'kt-more', type: 'button', hidden: true }, L('Mehr anzeigen', 'Show more'));
   const count = h('small', { class: 'kt-lxn' });
-  wrap.append(toolsBack(),
+  wrap.append(h('a', { class: 'kt-back kt-backl', href: '#/app/ueben', onclick: () => { try { sessionStorage.setItem('tutor.ubTab', 'check'); } catch (e) {} } }, h('span', { html: ico('left') }), L('Zurück zu Lernen', 'Back to Learn')),
     h('div', { class: 'kt-subhead kt-lex' }, h('span', { class: 'kt-ci', html: ico('book') }), h('div', {}, h('div', { class: 'eyebrow' }, L('BWL-Lexikon', 'Glossary')), h('h1', {}, L('Jeder Begriff. ', 'Every term. '), h('span', {}, L('Klausurtauglich erklärt.', 'Explained for the exam.'))))),
     h('div', { class: 'kt-lxbar' }, h('span', { html: ico('search') }), q, count), cats, out, more);
   let D = [];
@@ -84,10 +101,10 @@ const SC = { lang: ['#5aa2f7', '#1a5fc4'], diff: ['#9b7cf0', '#5b3fc4'], len: ['
   minutes: ['#f39b52', '#d9601c'], pass: ['#4cc38a', '#1c7a47'], weekdays: ['#3fc1c9', '#0e7f8e'], goal: ['#f47ba0', '#c8336f'], types: ['#3fc1c9', '#0e7f8e'], qmix: ['#f7c948', '#d18e06'], mix: ['#3fc1c9', '#0e7f8e'], aids: ['#7a8cf7', '#3f4fd6'], exstyle: ['#ff7b7b', '#d63031'] };
 const QT = [['mc', 'Multiple Choice'], ['tf', L('Richtig/Falsch', 'True/False')], ['match', L('Zuordnen', 'Matching')], ['order', L('Reihenfolge', 'Ordering')], ['cloze', L('Lückentext', 'Fill in')], ['num', L('Rechenaufgabe', 'Calculation')]];
 const T = {
-  simulator: { area: 'tools', tab: 'quiz', target: 'quiz', icon: 'exam', c: ['#9b7cf0', '#5b3fc4'], eyebrow: L('Klausur-Simulator', 'Exam simulator'), h: [L('Probeklausur. ', 'Mock exam. '), L('Wie in echt.', 'Like the real thing.')],
+  simulator: { area: 'ueben', tab: 'quiz', target: 'quiz', icon: 'exam', c: ['#9b7cf0', '#5b3fc4'], eyebrow: L('Klausur-Simulator', 'Exam simulator'), h: [L('Probeklausur. ', 'Mock exam. '), L('Wie in echt.', 'Like the real thing.')],
     lead: L('Echte Klausur aus deinem Stoff – mit Zeitlimit, Punkten, Note und Musterlösung.', 'A real exam from your material – time limit, points, grade and model answers.'),
     key: 'tutor.examCfg', def: { diff: 'klausur', minutes: 60, count: 12, pass: .5, silent: true, lang: getOutLang(), mix: 'gemischt', aids: 'rechner', exstyle: 'uni', wish: '' }, cta: L('Klausur starten', 'Start exam'), wish: true, chapters: true },
-  plan: { area: 'tools', tab: 'plan', target: 'plan', icon: 'calendar', c: ['#f39b52', '#d9601c'], eyebrow: L('Klausurplan', 'Exam plan'), h: [L('Tag für Tag ', 'Day by day '), L('bis zur Klausur.', 'to the exam.')],
+  plan: { area: 'klausuren', tab: 'plan', target: 'plan', icon: 'calendar', c: ['#f39b52', '#d9601c'], eyebrow: L('Klausurplan', 'Exam plan'), h: [L('Tag für Tag ', 'Day by day '), L('bis zur Klausur.', 'to the exam.')],
     lead: L('Max verteilt deinen Stoff auf die Tage bis zur Klausur – mit Wiederholungen und Probeklausur am Ende.', 'Max spreads your material over the days until the exam – with reviews and a mock exam at the end.'),
     key: 'tutor.planPrefs', def: { exam: new Date(Date.now() + 21 * 864e5).toLocaleDateString('sv-SE'), minutes: 60, weekdays: [0, 1, 2, 3, 4], goal: null, lang: getOutLang() }, cta: L('Plan erstellen', 'Create plan') },
   quiz: { area: 'ueben', tab: 'quiz', target: 'quiz', icon: 'quiz', c: ['#9b7cf0', '#5b3fc4'], eyebrow: 'Quiz', h: [L('Klausurfragen ', 'Exam questions '), L('mit Erklärung.', 'with explanations.')],
@@ -207,7 +224,7 @@ function studio(root, kind, { popup = false } = {}) {
   const saveSt = () => { const keep = Object.assign({}, st); delete keep.focus; delete keep.topic; ls.set(K.key, keep); if (kind === 'podcast') ls.set('tutor.podVoice', st.voice); };
   async function start() {
     saveSt();
-    try { sessionStorage.setItem('tutor.backTo', popup && /^#\/app\/tutor/.test(location.hash) ? 'tutor' : K.area === 'tools' && !location.hash.startsWith('#/app/ueben') ? 'tools' : 'ueben'); } catch (e) {}
+    try { sessionStorage.setItem('tutor.backTo', popup && /^#\/app\/tutor/.test(location.hash) ? 'tutor' : K.area === 'klausuren' && !location.hash.startsWith('#/app/ueben') ? 'klausuren' : 'ueben'); } catch (e) {}
     const C = await import('../create.js');
     const o = Object.assign({}, st);
     const prime = id => {
@@ -258,7 +275,7 @@ function studio(root, kind, { popup = false } = {}) {
     } catch (e) { steps.forEach(li => li.classList.remove('run')); fail(e.message || L('Das hat nicht geklappt.', 'That didn’t work.')); }
   }
   const inLearn = location.hash.startsWith('#/app/ueben');
-  const back = K.area === 'tools' && !inLearn ? toolsBack() : h('a', { class: 'kt-back kt-backl', href: '#/app/ueben' }, h('span', { html: ico('left') }), L('Zurück zu Lernen', 'Back to Learn'));
+  const back = K.area === 'klausuren' && !inLearn ? h('a', { class: 'kt-back kt-backk', href: '#/app/klausuren' }, h('span', { html: ico('left') }), L('Zurück zu Meine Klausuren', 'Back to My exams')) : h('a', { class: 'kt-back kt-backl', href: '#/app/ueben' }, h('span', { html: ico('left') }), L('Zurück zu Lernen', 'Back to Learn'));
   const wishRow = K.wish ? row(L('Extra-Wunsch', 'Extra request'), wishIn, 'ks-full') : null;
   const card = h('section', { class: 'ks-card' });
   if (popup) { wrap.classList.add('ks-pop'); wrap.append(card); } else wrap.append(back, card);

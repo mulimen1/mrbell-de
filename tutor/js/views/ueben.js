@@ -100,6 +100,7 @@ export async function render(root, { sub = '' } = {}) {
     upCard,
     pcard('camera', L('Buchungssätze fotografieren', 'Photograph booking entries'), L('Auf Papier lösen, Foto machen – Max prüft', 'Solve on paper, snap it – Max checks'), '#/app/trainer/buchung'),
     pcard('calc', L('Rechner', 'Calculators'), L('Exakt gerechnet, mit Rechenweg', 'Exact, with the workings'), '#/app/rechner'),
+    pcard('book', L('BWL-Lexikon', 'Glossary'), L('Über 1.000 Fachbegriffe, klausurtauglich erklärt', 'Over 1,000 terms, exam-ready'), '#/app/tools/lexikon'),
     ...(BEN ? [] : wk));
   // Test Ben: Wettkampf links unter der Prüfungssimulation (zwei Karten nebeneinander) – beide Spalten etwa gleich hoch
   if (BEN) left.append(wk[0], h('div', { class: 'ub-simrow nvp-wkrow' }, wk[1], wk[2]));
@@ -137,7 +138,7 @@ export async function render(root, { sub = '' } = {}) {
       ['stoff', 'brain', L('Aus deinem Stoff', 'From your material'), ['#9b7cf0', '#5b3fc4'], () => [h('div', { class: 'ub-sl ub-sl-full' }, grid, lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus. Perfekt für Vorlesungsaufzeichnungen.', 'Paste a link – get transcript, study sheet, flashcards and quiz. Perfect for lecture recordings.'), ['#ff6b6b', '#d63031']))]],
       ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#7a8cf7', '#3f4fd6'], () => [lecRow]],
       ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#f47ba0', '#c8336f'], () => [sim]],
-      ['check', 'check', L('Korrektur', 'Correction'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...[...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh')))]],
+      ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...[...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh')))]],
       ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#d18e06'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
       ['tr', 'path', 'Trainer', ['#5aa2f7', '#1a5fc4'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];
