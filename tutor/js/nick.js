@@ -8,7 +8,8 @@ const KEY = 'tutor.nick';
 const all = () => ls.get(KEY, {}) || {};
 // Spitzname hängt am Konto (Server) – damit Max ihn auf jedem Gerät und im privaten Fenster kennt.
 // Lokal nur als schneller Zwischenspeicher.
-export function getNick(a = getAccount()) { if (!a) return ''; return all()[a.email] || a.nick || ''; }
+// „ben“ (aus der E-Mail oder Google) → „Ben“; selbst gewählte Schreibweisen wie „mAx“ bleiben
+export function getNick(a = getAccount()) { if (!a) return ''; const n = all()[a.email] || a.nick || ''; return n && n === n.toLowerCase() ? n.charAt(0).toUpperCase() + n.slice(1) : n; }
 export function setNick(nick, a = getAccount()) {
   if (!a) return; const m = all(); if (nick) m[a.email] = nick; else delete m[a.email]; ls.set(KEY, m);
   ask('setnick', { opts: { nick: nick || '' } }).catch(() => {});

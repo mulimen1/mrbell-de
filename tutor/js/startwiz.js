@@ -161,7 +161,10 @@ export function oeffnen({ fach = '', los = false } = {}) {
   }
   // „Los geht’s“: erst wählen, womit – Klausur planen, Skript hochladen, Thema erklären lassen, Probeklausur
   function wechsel(neu, dir) {
-    const alt = steps.firstElementChild;
+    // schnelles Weiterklicken: noch laufende Übergänge sofort abschließen, sonst bleibt ein alter Schritt dahinter stehen
+    [...steps.children].slice(0, -1).forEach(c => c.remove());
+    const alt = steps.lastElementChild;
+    if (alt) alt.classList.remove('rein-r', 'rein-l');
     if (alt && !reduce()) { alt.classList.add(dir > 0 ? 'raus-l' : 'raus-r'); neu.classList.add(dir > 0 ? 'rein-r' : 'rein-l'); steps.appendChild(neu); setTimeout(() => { alt.remove(); neu.classList.remove('rein-r', 'rein-l'); }, 380); }
     else steps.replaceChildren(neu);
   }
@@ -178,7 +181,8 @@ export function oeffnen({ fach = '', los = false } = {}) {
   const dotsAn = n => dots.querySelectorAll('i').forEach((d, k) => { d.classList.toggle('on', k < n); d.classList.toggle('cur', k === n - 1); });
   function zeige(n, dir) {
     dots.style.visibility = '';
-    const alt = steps.firstElementChild;
+    [...steps.children].slice(0, -1).forEach(c => c.remove());   // schnelles Weiterklicken: alten Schritt nicht stehen lassen
+    const alt = steps.lastElementChild; if (alt) alt.classList.remove('rein-r', 'rein-l');
     const neu = [schritt1, schritt2, schritt3, schritt4][n]();
     i = n; back.hidden = (n === 0 && !los) || n === 3; dotsAn(n + 1);
     if (alt && !reduce()) {

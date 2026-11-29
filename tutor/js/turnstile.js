@@ -35,7 +35,7 @@ export async function token(host) {
         sitekey: SITE_KEY, appearance: 'interaction-only', execution: 'render', retry: 'auto', 'retry-interval': 1500, 'refresh-expired': 'auto', 'refresh-timeout': 'auto',
         language: document.documentElement.lang === 'en' ? 'en' : 'de',
         callback: t => fin(t),
-        'error-callback': code => { fehler++; tr('Sicherheitscheck', 'fehler-' + code); if (fehler >= 4) fin(''); else { try { ts.reset(id); } catch (e) {} } return true; },
+        'error-callback': code => { fehler++; tr('Sicherheitscheck', 'fehler-' + code); if (fehler >= 4) fin(''); return true; },   // retry: 'auto' versucht es selbst erneut
         'unsupported-callback': () => { tr('Sicherheitscheck', 'browser'); fin(''); }
       });
     } catch (e) { fin(''); }

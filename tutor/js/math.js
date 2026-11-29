@@ -48,6 +48,9 @@ const OP = /^(?:=|\+|-|−|–|·|×|\*|\/|<|>|≤|≥|≈|≠|±)$/;
 const WEAK = /^(?:[A-Z]{1,4}[0-9]*|[a-zA-Z]|[a-zA-Z][0-9]|\d[\d.,]*%?|\(?[\dA-Za-z]*[+\-−*/^][\dA-Za-z+\-−*/^.,]*\)?)$/;
 const NOMATH = /:\/\/|@|www\.|_{2,}/;
 const PUNCT_R = /[.,;:!?*"“”„)]+$/, PUNCT_L = /^[*"“”„(]+/, END = /[.,;:!?]$/;
+// TeX-Dezimalkomma „3{,}31“ außerhalb einer Formel (KI schreibt es manchmal in den Fließtext) → „3,31“
+const KOMMA = /\d\{,\}\d/;
+const ohneKomma = x => x.replace(/(\d)\{,\}(?=\d)/g, '$1,');
 const TEXQ = /\\[a-zA-Z(\[%]|[A-Za-z0-9)\]}][_^][{A-Za-z0-9]/;
 function core(tok) { return tok.replace(PUNCT_L, '').replace(PUNCT_R, ''); }
 function kind(tok) {
@@ -139,7 +142,7 @@ export function mathify(root) {
   if (!root) return root;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode(n) {
-      if (!TEXQ.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      if (!TEXQ.test(n.nodeValue) && !KOMMA.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
       for (let p = n.parentNode; p && p !== root; p = p.parentNode) { if (p.nodeType === 1 && (SKIP.has(p.localName) || p.classList.contains('tex') || p.classList.contains('nomath') || p.classList.contains('db-title') || p.classList.contains('bk-pill') || p.classList.contains('bk-via'))) return NodeFilter.FILTER_REJECT; }
       return NodeFilter.FILTER_ACCEPT;
     }
@@ -148,15 +151,15 @@ export function mathify(root) {
   let n = 0;
   for (const t of nodes) {
     const s = fixStray(t.nodeValue); RX.lastIndex = 0;
-    if (!RX.test(s)) continue;
+    if (!RX.test(s)) { if (KOMMA.test(t.nodeValue)) t.nodeValue = ohneKomma(t.nodeValue); continue; }
     RX.lastIndex = 0;
     const frag = document.createDocumentFragment(); let last = 0, m;
     while ((m = RX.exec(s))) {
-      if (m.index > last) frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+      if (m.index > last) frag.appendChild(document.createTextNode(ohneKomma(s.slice(last, m.index))));
       frag.appendChild(mark(m[1] != null ? m[1] : m[2], m[1] != null)); n++;
       last = m.index + m[0].length;
     }
-    if (last < s.length) frag.appendChild(document.createTextNode(s.slice(last)));
+    if (last < s.length) frag.appendChild(document.createTextNode(ohneKomma(s.slice(last))));
     t.replaceWith(frag);
   }
   if (n) { watch(); queueMath(); }
