@@ -10804,5 +10804,24 @@ html:root .hl .hl-t b { color: #fff; font-size: 15.5px; margin-top: 14px; } html
 @media (prefers-reduced-motion: reduce) { .h5 *, .h5-bg, .h5-mod { transition: none !important; } }
 .h5, .h5 * { text-align: left; } .h5 .h5-f.neu, .h5 .h5-f.neu * { text-align: center; }
 html:root .h5-sec.hl { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
-.h5-kt h1.on-dots, .h5-sh h3.on-dots { background: none !important; box-shadow: none !important; padding: 0 !important; }
 .h5-mod .fdt-h { padding-right: 44px; }
+/* Max' Spruch auf Heute: echte Sprechblase mit Zipfel zu Max */
+.h5-kopf { align-items: flex-start; } .h5 .h5-max { margin-top: 4px; }
+.h5-kt { display: grid; justify-items: start; gap: 10px; }
+.h5 .h5-sp { position: relative; margin: 0 0 0 10px; padding: 10px 16px; max-width: 62ch; border-radius: 4px 18px 18px 18px; background: var(--panel); color: var(--ink); font-weight: 600; font-size: 14.5px; line-height: 1.4; border: 1px solid var(--line); box-shadow: 0 10px 22px -16px rgba(0,0,0,.5); text-wrap: pretty; }
+.h5 .h5-sp::before { content: ""; position: absolute; left: -9px; top: -1px; width: 10px; height: 14px; background: inherit; border-left: 1px solid var(--line); border-top: 1px solid var(--line); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+:root[data-theme="dark"] .h5 .h5-sp { background: #1b1c21; border-color: #2a2c33; }
+:root[data-theme="dark"] .h5 .h5-sp::before { border-color: #2a2c33; }
+
+/* Text direkt auf den Punkten: NIE eine weiße Fläche dahinter, sondern ein weicher, verschwommener Hof in Hintergrundfarbe
+   (wie bei „Hallo, Ben.“). Gilt überall in der App – auch für die Überschriften-Labels (.eyebrow), die vorher weiße Pillen waren. */
+html:root[data-nv][data-nv][data-nv] body .app > .main .on-dots,
+html:root[data-nv][data-nv][data-nv] body .app > .main :is(.xl-head, .lx-head, .view-head) > .eyebrow {
+  background: #ebe4d8 !important; box-shadow: 0 0 14px 10px #ebe4d8 !important; border: 0 !important; border-radius: 12px !important; padding: 0 2px !important; text-shadow: none !important; }
+html:root[data-nv][data-nv][data-nv][data-theme="dark"] body .app > .main .on-dots,
+html:root[data-nv][data-nv][data-nv][data-theme="dark"] body .app > .main :is(.xl-head, .lx-head, .view-head) > .eyebrow {
+  background: #0b0b0c !important; box-shadow: 0 0 14px 10px #0b0b0c !important; }
+html:root[data-nv][data-nv][data-nv] body .app > .main .eyebrow.on-dots, html:root[data-nv][data-nv][data-nv] body .app > .main :is(.xl-head, .lx-head, .view-head) > .eyebrow { color: var(--ink2) !important; }
+/* Untertitel unter den Bereichs-Überschriften: kein weißer Kasten, sondern derselbe weiche Hof wie bei „Hallo, Ben.“ */
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv] body .nvp-lead { background: #ebe4d8 !important; box-shadow: 0 0 16px 12px #ebe4d8 !important; border: 0 !important; padding: 0 2px !important; border-radius: 12px !important; }
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-theme="dark"] body .nvp-lead { background: #0b0b0c !important; box-shadow: 0 0 16px 12px #0b0b0c !important; }
