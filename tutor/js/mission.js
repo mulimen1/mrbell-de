@@ -49,7 +49,7 @@ export function heuteSeite() {
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
-      h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: () => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 52, height: 52 })),
+      h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: () => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 104, height: 104 })),
       h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null));
     // Hero: weitermachen – in der Farbe des Fachs
     const [c1, c2] = np ? (PAL[np.f.farbe] || PAL.blau) : e ? (PAL[e.farbe] || PAL.blau) : ['#4f8ff7', '#1a5fc4'];

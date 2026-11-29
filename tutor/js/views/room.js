@@ -150,6 +150,13 @@ export function render(root, ctx = {}) {
       const docs = S.list.map(x => (S.doc && S.doc.id === x.id ? S.doc : x)).sort((a, b) => Math.max(b.used || 0, b.created || 0) - Math.max(a.used || 0, a.created || 0));
       const d = focusDocs()[0] || null;
       pickers.replaceChildren(m.madeCount(docs) ? m.madePicker(docs) : '');   // „0 Einträge“ zeigen wir nicht
+      // Heute mit Konto: daneben „Fortschritt“ im selben Knopf-Stil (Lernzeit dieser Woche)
+      if (mission() && getAccount()) import('./fortschritt.js').then(F => {
+        let wert = L('Ansehen', 'View');
+        try { const w = F.kennzahlen().p.wMin || 0; if (w > 0) wert = L(`${M.fmtMin(w)} diese Woche`, `${M.fmtMin(w)} this week`); } catch (e) {}
+        pickers.querySelectorAll('.rm-fpg').forEach(x => x.remove());
+        pickers.appendChild(h('a', { class: 'uv-pbtn rm-fpg', href: '#/app/fortschritt' }, h('span', { class: 'uv-pi', html: ico('chart') }), h('span', { class: 'uv-pt' }, h('small', {}, L('Fortschritt', 'Progress')), h('b', {}, wert)), h('span', { class: 'uv-pc', html: ico('right') })));
+      }).catch(() => {});
     }).catch(() => {});
   }
   const drop = h('div', { class: 'rm-drop', hidden: true }, h('div', {}, h('span', { html: ico('file') }), h('b', {}, L('Loslassen – dann arbeiten wir damit.', 'Drop it – and we’ll work with it.'))));

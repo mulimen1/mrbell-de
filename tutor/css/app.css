@@ -10825,3 +10825,20 @@ html:root[data-nv][data-nv][data-nv] body .app > .main .eyebrow.on-dots, html:ro
 /* Untertitel unter den Bereichs-Überschriften: kein weißer Kasten, sondern derselbe weiche Hof wie bei „Hallo, Ben.“ */
 html:root[data-nv][data-nv][data-nv][data-nv][data-nv] body .nvp-lead { background: #ebe4d8 !important; box-shadow: 0 0 16px 12px #ebe4d8 !important; border: 0 !important; padding: 0 2px !important; border-radius: 12px !important; }
 html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-theme="dark"] body .nvp-lead { background: #0b0b0c !important; box-shadow: 0 0 16px 12px #0b0b0c !important; }
+/* Heute: Max groß neben Begrüßung und Sprechblase */
+.h5 .h5-kopf { align-items: center; gap: 18px; }
+.h5 .h5-max { width: 104px; height: 104px; margin-top: 0; }
+.h5 .h5-max img { width: 104px; height: 104px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.18)); }
+@media (max-width: 760px) { .h5 .h5-kopf { gap: 12px; } .h5 .h5-max, .h5 .h5-max img { width: 76px; height: 76px; } }
+/* Kopfleiste größer (Laptop): Bereichs-Knöpfe höher, Schrift und Symbole größer */
+@media (min-width: 1000px) {
+  html:root[data-nv][data-nv][data-nv] body .topbar { height: 92px !important; }
+  html:root[data-nv][data-nv][data-nv]:not(.bm-guest) body .topnav .tn.tn.tn.tn, html:root[data-nv][data-nv][data-nv]:not(.bm-guest) body .topnav .tn.tn-tutor.tn-tutor.tn-tutor { height: 64px !important; font-size: 19.5px !important; gap: 12px !important; padding: 0 18px 0 10px !important; border-radius: 20px !important; }
+  html:root[data-nv][data-nv][data-nv] body .topnav .tn > span:has(> .ico) { width: 46px !important; height: 46px !important; border-radius: 14px !important; }
+  html:root[data-nv][data-nv][data-nv] body .topnav .tn > span:has(> .ico) .ico { width: 23px !important; height: 23px !important; }
+  html:root[data-nv][data-nv][data-nv] body .topnav .tn .tn-face { width: 48px !important; height: 48px !important; }
+  html:root[data-nv][data-nv][data-nv] body .topbar .fs-tog, html:root[data-nv][data-nv][data-nv] body .topbar .side-tog { width: 52px !important; height: 52px !important; }
+}
+/* Heute: „Fortschritt“ neben „Bereits erstellt“ */
+.rm-fpg { text-decoration: none; }
+.rm-pickers .rm-fpg .uv-pi { background: linear-gradient(140deg, #34c38f, #138a5e) !important; color: #fff !important; }
