@@ -1,5 +1,6 @@
 // JS-Bundle bauen: tutor/js/main.js (+ alles, was es lädt) → tutor/jsb/ (wenige, minifizierte Dateien mit Hash im Namen)
-// Danach zeigt index.html auf das neue Bundle und lädt die Teile, die beim Start sowieso gebraucht werden, parallel vor.
+// Danach zeigt index.html auf das neue Bundle und lädt die Teile, die beim Start sowieso gebraucht werden, parallel vor
+// (in der App sofort, auf Startseite und Lernseiten erst nach dem Laden – siehe tags unten).
 // Aufruf: node tutor/build-js.mjs   (danach für die Lernseiten: python3 /home/claude/seo/build.py)
 // WICHTIG: Nach jeder Änderung in tutor/js/ neu bauen – live läuft nur tutor/jsb/.
 // Alte Dateien in jsb/ bleiben liegen (offene Tabs laden evtl. noch alte Teile nach).
@@ -27,7 +28,9 @@ const walk = k => { if (pre.has(k)) return; pre.add(k); for (const i of outs[k].
 for (const e of BOOT) { const k = byEntry[e]; if (k) walk(k); else console.warn('nicht im Bundle:', e); }
 pre.delete(main);
 const url = k => '/tutor/' + rel(k);
-const tags = [...pre].map(k => `<link rel="modulepreload" href="${url(k)}">`).join('');
+// Vorladen nur, wo die App sofort gebraucht wird (#/app…, Themen-Einstieg, Demo). Auf Startseite und Lernseiten erst nach dem Laden:
+// sonst nehmen ~1 MB Vorlade-Code dem Stylesheet die Leitung weg und der Text erscheint ~1 s später (gemessen, Handy-Netz).
+const tags = `<script>(function(){var u=${JSON.stringify([...pre].map(url))};function a(){u.forEach(function(x){var l=document.createElement('link');l.rel='modulepreload';l.href=x;document.head.appendChild(l);});}if(/^#\\/app/.test(location.hash)||/[?&](thema|q|fp|gclid|konto)=/.test(location.search)||/^\\/start\\/?$/.test(location.pathname))a();else addEventListener('load',function(){setTimeout(a,1200);});})();</script>`;
 const ix = path.join(T, 'index.html'); let h = fs.readFileSync(ix, 'utf8');
 h = h.replace(/<script type="module" src="\/tutor\/js(b)?\/main[^"]*"><\/script>/, `<script type="module" src="${url(main)}"></script>`);
 if (!h.includes(url(main))) throw new Error('main-Script in index.html nicht gefunden');

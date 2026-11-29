@@ -330,8 +330,9 @@ export async function mountApp(parts) {
   // Gemerkt wohnt jetzt in der Bibliothek
   if (a === 'gemerkt') { location.replace('#/app/bibliothek/gemerkt'); return; }
   if (a === 'me' && b && OLD[b]) { location.replace('#/app/' + OLD[b]); return; }
+  // Eigener Stoff ohne Konto (hochgeladenes Skript, Upload-Seite) ist frei: gesperrt wird erst das fertig Gebaute (ui.js gastSperre)
   // Ohne Konto gibt's nur den Tutor-Raum (Themen-Tafel + Max) und „Meine Klausuren“ zum Ansehen (Beispiel-Klausuren, Anlegen braucht ein Konto). Jeder andere Bereich: erst kostenloses Konto, danach geht's genau dorthin
-  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && !(a === 'me' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
+  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
     // Sneak Peek: Bereich kurz zeigen (nicht klickbar), dann unscharf + Anmeldefenster passend zum Bereich – man bleibt hier
     const A = authFor(a, b);
     const NM = { tutor: L('zum Tutor', 'to the tutor'), bibliothek: L('zur Bibliothek', 'to the library'), faecher: L('zu den Fächern', 'to subjects'), ueben: L('zu Lernen', 'to Learn'), tools: L('zu den Excel-Tools', 'to Excel tools'), excel: L('zum Excel-Helfer', 'to the Excel helper'), rechner: L('zu den Rechnern', 'to the calculators'), mitschrift: L('zur Mitschrift', 'to notes'), video: L('zum Transkript', 'to transcripts') };
@@ -573,12 +574,9 @@ function dropAnywhere(el) {
 export async function startUpload(files) {
   files = files instanceof File ? [files] : [...(files || [])];
   if (!files.length) return;
-  // Ohne Konto (z. B. Google-Ads-Themenseite): nicht in die Einordnung springen, sondern kostenlos anmelden – danach geht's mit genau diesen Dateien weiter
-  if (!getAccount()) {
-    try { window.BM && window.BM.track('Anmeldepflicht', 'Upload'); } catch (x) {}
-    const ok = await openAuth({ registerTitle: L('Dein Skript hochladen – kostenlos', 'Upload your slides – free'), registerSub: L('Mit Google in zwei Klicks. Danach liest Max deine Datei und erklärt dir genau deinen Stoff.', 'Two clicks with Google. Then Max reads your file and explains exactly your material.'), why: 'Upload' });
-    if (!ok || !getAccount()) return;
-  }
+  // Ohne Konto: erst hochladen und bauen lassen – die Anmeldung kommt, wenn etwas fertig ist (ui.js gastSperre / lockedPreview).
+  // Was ohne Konto gebaut wurde, liegt lokal und wandert beim Anmelden ins Konto (werke.js).
+  if (!getAccount()) { try { window.BM && window.BM.track('Upload ohne Konto', String(files.length)); } catch (x) {} }
   if (location.hash !== '#/app/neu') location.hash = '#/app/neu';
   if (!shell) { buildShell(); await refreshList(); }
   shell.tabs.replaceChildren(); docbar(false);

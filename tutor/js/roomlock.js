@@ -60,6 +60,7 @@ function show() {
   if (area) { if (!area.re.test(location.hash)) { area = null; document.documentElement.classList.remove('m-peek'); return; } }
   else {
   if (!/^#\/app\/tutor/.test(location.hash)) return;
+  if (document.querySelector('.hs-gast')) return;   // Willkommensseite ohne Konto: erst hochladen und bauen lassen, angemeldet wird danach
   if (document.documentElement.classList.contains('m-boardpage')) return;   // Themenseite liegt oben – nicht sperren
   if (!isPhone() && document.querySelector('.asst.has-board:not(.board-min)')) return;   // Laptop: Themen-Einstieg mit Tafel bleibt frei
   if (!isPhone() && JSON.parse(localStorage.getItem('tutor.pendingAsk') || 'null')) return;

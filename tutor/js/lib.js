@@ -3,6 +3,7 @@
 // Nach dem Speichern kommt eine kleine Meldung „In der Bibliothek gespeichert · Ansehen“.
 import { h, ico, ls, toast } from './util.js';
 import { L } from './i18n.js';
+import { getAccount } from './api.js';
 import { save, S, docWrites } from './state.js';
 
 const LOOSE = 'tutor.lib.boards', MAX_LOOSE = 60;
@@ -80,6 +81,7 @@ export function savedToast(kind, n = 1, o = {}) {
   if (kind !== 'tafeln') markMade(kind, o);
   if (Date.now() - lastToast < 1500) return;   // nicht doppelt
   try { if (sessionStorage.getItem('bm.adEntry')) return; } catch (e) {}   // Einstieg über Google-Anzeige: nicht überfordern
+  if (!getAccount()) return;   // ohne Konto ist die Bibliothek gesperrt – kein „Ansehen“, das ins Anmeldefenster führt
   // Tafeln entstehen ständig: der Hinweis kommt nur die ersten 2 Male – danach weiß man's, und er verdeckt sonst die Knöpfe unter der Tafel
   if (kind === 'tafeln') { const n0 = +(ls.get('tutor.libToastN', 0) || 0); if (n0 >= 2) return; ls.set('tutor.libToastN', n0 + 1); }
   lastToast = Date.now();

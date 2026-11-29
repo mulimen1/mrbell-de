@@ -101,24 +101,24 @@ function initLanding() {
     const TOP = [['board', L('Erklärt an der Tafel', 'Explains on the whiteboard'), 'tutor', L('Max erklärt jedes Thema live', 'Max explains any topic live')], ['pen', L('Live-Mitschrift', 'Live notes'), 'mitschrift', L('Tippen oder Foto → Füller oder Druckschrift', 'Type or snap → pen or print')], ['brands', L('Lernvideos → Lernstoff', 'Study videos → study material'), 'video', L('YouTube-Videos abschreiben', 'Transcribe YouTube videos')], ['xls', L('Excel-Helfer', 'Excel helper'), 'excel', L('60 Vorlagen + Trainer', '60 templates + trainer')]];
     const REST = [['calendar', L('Klausurplan', 'Exam plan'), 'plan'], ['quiz', L('Quiz in 6 Formaten', 'Quizzes in 6 formats'), 'quiz'], ['whistle', L('BWL-Trainer', 'Business trainer'), 'trainer'], ['trophy', L('Wochen-Challenge', 'Weekly challenge'), 'challenge'], ['brain', L('Lernzettel & Mindmap', 'Study sheet & mind map'), 'zettel'], ['mic', L('Sprechen', 'Talk'), 'voice'], ['cards', L('Karteikarten', 'Flashcards'), 'karten'], ['path', L('Lernpfad', 'Study path'), 'pfad'], ['pod', 'Podcast', 'podcast']];
     const rowT = h('div', { class: 'feattop' }), rowR = h('div', { class: 'featrest' });
-    TOP.forEach(([ic, t, key, sub], k) => rowT.appendChild(h('button', { class: 'feat big', 'data-k': key, type: 'button', title: L('Ausprobieren', 'Try it'), style: { '--k': k }, onclick: () => key === 'excel' ? (location.hash = '#/app/excel') : tryFeature(key) }, (ic === 'xls' ? h('span', { class: 'fi fi-xls', html: XLS_SVG }) : ic === 'brands' ? h('span', { class: 'fi fi-brands fi-yt' }, ...['youtube'].map(p => h('img', { src: `/tutor/img/brands/${p}.svg`, alt: '', width: 16, height: 16 }))) : h('span', { class: 'fi', html: ico(ic) })), h('span', { class: 'ft' }, h('b', {}, t, key === 'excel' ? h('span', { class: 'ft-new' }, L('NEU', 'NEW')) : null), h('small', {}, sub)))));
-    REST.forEach(([ic, t, key], k) => ((k === 4 || k === 7) && rowR.appendChild(h('span', { class: 'fbreak', 'aria-hidden': 'true' })), rowR).appendChild(h('button', { class: 'feat', 'data-k': key, type: 'button', title: L('Ausprobieren', 'Try it'), style: { '--k': k + 3 }, onclick: () => tryFeature(key) }, h('span', { html: ico(ic) }), t, key === 'challenge' ? h('span', { class: 'lockb', 'data-lockb': '', title: L('Mit kostenlosem Konto', 'With a free account'), html: ico('lock') }) : null)));
+    TOP.forEach(([ic, t, key, sub], k) => rowT.appendChild(h('button', { class: 'feat big', 'data-k': key, type: 'button', style: { '--k': k }, onclick: () => key === 'excel' ? (location.hash = '#/app/excel') : tryFeature(key) }, (ic === 'xls' ? h('span', { class: 'fi fi-xls', html: XLS_SVG }) : ic === 'brands' ? h('span', { class: 'fi fi-brands fi-yt' }, ...['youtube'].map(p => h('img', { src: `/tutor/img/brands/${p}.svg`, alt: '', width: 16, height: 16 }))) : h('span', { class: 'fi', html: ico(ic) })), h('span', { class: 'ft' }, h('b', {}, t, key === 'excel' ? h('span', { class: 'ft-new' }, L('NEU', 'NEW')) : null), h('small', {}, sub)))));
+    REST.forEach(([ic, t, key], k) => ((k === 4 || k === 7) && rowR.appendChild(h('span', { class: 'fbreak', 'aria-hidden': 'true' })), rowR).appendChild(h('button', { class: 'feat', 'data-k': key, type: 'button', style: { '--k': k + 3 }, onclick: () => tryFeature(key) }, h('span', { html: ico(ic) }), t, key === 'challenge' ? h('span', { class: 'lockb', 'data-lockb': '', title: L('Mit kostenlosem Konto', 'With a free account'), html: ico('lock') }) : null)));
     onAccount(a => document.querySelectorAll('#featrow [data-lockb]').forEach(x => { x.hidden = !!a; }));
     // Neues Design: Tools zuerst, „Frag Max“ als Zweitweg darunter
     if (document.documentElement.dataset.nv) { const ml = document.querySelector('.hero .mq-l'), ts = document.querySelector('.hero .ts-top'); const after = fr.parentElement.querySelector('.lp-trust') || fr; if (ts) after.after(ts); if (ml && ts) ts.before(ml); }
     fr.append(rowT, rowR);
-    // Umrandung läuft durch alle Funktionen: erst die drei großen, dann die kleinen (die Zeile wischt mit)
-    const fs = [...rowT.children, ...rowR.children].filter(x => x.tagName === "BUTTON"); let fi = 0;
-    if (!reduce) setInterval(() => {
-      if (!fr.isConnected || document.hidden) return;
+    // Ruhiger Hinweis: ein weicher Leuchtrand wandert nur über die großen Karten (kein Springen, kein Mitwischen der Zeile).
+    // Fährt jemand mit der Maus drüber oder tippt, pausiert er.
+    const fs = [...rowT.children].filter(x => x.tagName === 'BUTTON'); let fi = 0, pause = false;
+    fr.addEventListener('pointerenter', () => { pause = true; fs.forEach(x => x.classList.remove('hl')); });
+    fr.addEventListener('pointerleave', () => { pause = false; });
+    fr.addEventListener('touchstart', () => { pause = true; fs.forEach(x => x.classList.remove('hl')); }, { passive: true });
+    if (!reduce && fs.length) setInterval(() => {
+      if (!fr.isConnected || document.hidden || pause) return;
       const cur = fs[fi];
       fs.forEach(x => x.classList.toggle('hl', x === cur));
-      if (rowR.scrollWidth > rowR.clientWidth + 2) {
-        const left = rowR.contains(cur) ? Math.max(0, cur.offsetLeft - rowR.offsetLeft - (rowR.clientWidth - cur.offsetWidth) / 2) : 0;
-        rowR.scrollTo({ left, behavior: 'smooth' });
-      }
       fi = (fi + 1) % fs.length;
-    }, 1400);
+    }, 2600);
   }
 
   // Ohne Skript: Max erklärt ein Thema
@@ -183,6 +183,19 @@ function initLanding() {
   // und erscheint neu, sobald man zurückscrollt (von oben kommend fliegt es von oben rein).
   // Entscheidung immer nach der echten Position (getBoundingClientRect), nicht nach dem Observer-Eintrag:
   // Bei schnellem Scrollen (v. a. Trackpad/Safari) kommen Einträge verspätet an – sonst blieben Elemente unsichtbar.
+  // Alles weitere auf der Startseite bekommt dasselbe Ein- und Ausblenden (Gehirn, Faktencheck, Stimmen, Themen, FAQ …):
+  // ruhig von unten (beim Hochscrollen von oben), nacheinander je Gruppe – nur Deckkraft und Lage, kein Weichzeichner (flüssig beim Scrollen)
+  if (!reduce) {
+    const C = 'h2:not([data-split]), h3.fk-qh, .eyebrow, .ra-eye, .lead, .ra-lead, .ra-node, .ra-brain, .ra-stat, .fk-siegel, .fk-quellen, .lp-gh-more, .quote, .step3, .plan, details, .go-card, .seo-links, .fineprint, .spicebar, .privacy li, .bigface, .go-btn';
+    const nein = '.reveal, .pin, #featrow, .hero, [data-in], [data-split]';
+    const gruppe = new Map();
+    $$('#landing section').forEach(sec => sec.querySelectorAll(C).forEach(el => {
+      if (el.closest(nein) || el.parentElement.closest('.rv-auto')) return;
+      el.classList.add('reveal', 'rv-auto');
+      const k = gruppe.get(el.parentElement) || 0; gruppe.set(el.parentElement, k + 1);
+      el.style.setProperty('--rvd', Math.min(k, 5) * 70 + 'ms');
+    }));
+  }
   const revEls = $$('.reveal, .pin.fly, h2[data-split]');
   const sync = el => {
     const r = el.getBoundingClientRect(), vh = innerHeight;

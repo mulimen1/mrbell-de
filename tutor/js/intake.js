@@ -124,7 +124,13 @@ function noteStep(view, src, prep) {
     const chip = (k, label) => h('button', { class: 'chip ik-chip', type: 'button', 'data-k': k, onclick: e => pick(k, e.currentTarget) }, label);
     const chips = h('div', { class: 'ik-chips' }, chip('klausur', L('Klausur am …', 'Exam on …')), chip('test', L('Test am …', 'Test on …')), chip('stundenplan', L('Stundenplan', 'Timetable')), chip('altklausur', L('Altklausur', 'Past exam')), chip('uebung', L('Übungsblatt', 'Problem set')));
     const tags = new Set();
+    // Wer nichts ergänzt, muss nicht klicken: nach dem Lesen ordnet Max nach kurzem Countdown selbst ein.
+    // Tippen, ein Chip oder ein Datum stoppt das – dann geht es wie gewohnt mit „Einordnen“ weiter.
+    let angefasst = false, autoT = null;
+    const stopAuto = () => { if (autoT) { clearInterval(autoT); autoT = null; } go.classList.remove('ik-auto'); if (progTx.dataset.auto) { delete progTx.dataset.auto; progTx.textContent = L('Gelesen', 'Read'); } };
+    const fass = () => { angefasst = true; stopAuto(); };
     function pick(k, el) {
+      fass();
       if (k === 'klausur' || k === 'test') {
         art = art === k ? '' : k;
         chips.querySelectorAll('[data-k=klausur],[data-k=test]').forEach(c => c.classList.toggle('on', c.dataset.k === art));
@@ -149,11 +155,18 @@ function noteStep(view, src, prep) {
     const upd = st => { prog.style.width = Math.round(st.p * 100) + '%'; progTx.textContent = st.p >= 1 ? L('Gelesen', 'Read') : (st.label || L('Lese …', 'Reading …')); };
     prep.onp = upd; upd(prep);
     prep.done.then(P => {
+      if (!angefasst && form.isConnected) {
+        let n = 3; go.classList.add('ik-auto'); progTx.dataset.auto = '1';
+        const zeig = () => { progTx.textContent = L(`Gelesen · ich ordne in ${n} s ein`, `Read · sorting in ${n} s`); };
+        zeig();
+        autoT = setInterval(() => { if (angefasst || !form.isConnected) return stopAuto(); n--; if (n <= 0) { stopAuto(); form.requestSubmit(go); } else zeig(); }, 1000);
+      }
       if (P.thumbs && fileBox.isConnected) P.thumbs.forEach((t, i) => { const el = fileBox.children[i]; if (el) { el.classList.remove('sk'); el.replaceChildren(h('img', { src: 'data:image/jpeg;base64,' + t.data, alt: '' })); } });
       if (P.kind !== 'bild' && fileBox.isConnected) { const fs = fileBox.querySelector('.ik-fs'); if (fs) fs.textContent = P.kind === 'scan' ? L(`${P.total} Seiten · Scan – ich lese die Seiten`, `${P.total} pages · scan – I’ll read the pages`) : L(`${P.n} Seiten`, `${P.n} pages`); }
     }).catch(e => { progTx.textContent = e.message || ''; progTx.classList.add('bad'); });
+    inp.addEventListener('input', fass); date.addEventListener('change', fass);
     form.addEventListener('submit', e => {
-      e.preventDefault();
+      e.preventDefault(); stopAuto();
       const words = [...tags].map(k => ({ stundenplan: 'Das ist mein Stundenplan.', altklausur: 'Das ist eine Altklausur.', uebung: 'Das ist ein Übungsblatt.' })[k]);
       const termin = art && date.value ? { art, datum: date.value } : null;
       const text = [inp.value.trim(), ...words, termin ? `${art === 'test' ? 'Test' : 'Klausur'} am ${date.value}.` : ''].filter(Boolean).join(' ').slice(0, 380);

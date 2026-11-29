@@ -6,7 +6,7 @@ import { face } from '../face.js';
 import { ask } from '../api.js';
 import { save, track } from '../state.js';
 import { forWhole, forChapter } from '../retrieve.js';
-import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben } from '../ui.js';
+import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben, gastSperre } from '../ui.js';
 import { renderQuestion, normalize, TYPE_LABEL, explainPrompt } from '../quiz.js';
 import { feedbackButton } from '../feedback.js';
 import { ls as lsq } from '../util.js';
@@ -107,7 +107,7 @@ async function generate(wrap, ctx, st) {
     const quiz = { id: uid(), title: ch ? ch.title : (r.data.title || 'Quiz'), questions: qs, diff: st.diff, created: Date.now(), results: [] };
     merkePruefung(quiz, r.rechenpruefung);
     doc.quizzes.push(quiz); save(doc);
-    ld.stop(); run(wrap, ctx, quiz); freshen(wrap); savedToast('quiz', 1, { href: `#/app/${doc.id}/quiz/q-${quiz.id}`, base: `#/app/${doc.id}/quiz` });
+    ld.stop(); frischGebaut = isGuest(); run(wrap, ctx, quiz); freshen(wrap); savedToast('quiz', 1, { href: `#/app/${doc.id}/quiz/q-${quiz.id}`, base: `#/app/${doc.id}/quiz` });
   } catch (e) { ld.stop(false); overview(wrap, ctx, st.focus); apiError(e, () => generate(wrap, ctx, st)); }
 }
 
@@ -147,6 +147,8 @@ async function exam(wrap, ctx) {
   } catch (e) { ld.stop(false); overview(wrap, ctx); apiError(e, () => exam(wrap, ctx)); }
 }
 
+// Ohne Konto gerade gebaut: Anmeldefenster sofort (gastSperre am Ende von run)
+let frischGebaut = false;
 function run(wrap, ctx, quiz) {
   const { doc } = ctx;
   if (!quiz.silent) siegelOben(wrap, quiz, () => save(doc));
@@ -237,6 +239,8 @@ function run(wrap, ctx, quiz) {
     const fcc = face(f); setTimeout(() => fcc.set(score >= .6 ? 'happy' : 'sad'), 200);
   };
   step();
+  // Ohne Konto: das echte Quiz liegt verschwommen da – kostenlos freischalten, dann geht's genau hier weiter
+  if (isGuest() && !quiz.mistakes && !ctx.doc.demo) { const f = frischGebaut; frischGebaut = false; gastSperre(wrap, { was: L('Dein Quiz', 'Your quiz'), frisch: f, neu: () => { clearInterval(wrap._timer); run(wrap, ctx, quiz); } }); }
 }
 
 

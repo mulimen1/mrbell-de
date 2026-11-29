@@ -5,7 +5,7 @@ import { face } from '../face.js';
 import { ask } from '../api.js';
 import { save, S } from '../state.js';
 import { forWhole, forChapter } from '../retrieve.js';
-import { loading, apiError, costBtn, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben } from '../ui.js';
+import { loading, apiError, costBtn, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben, gastSperre } from '../ui.js';
 import { richText, cardBack } from '../sanitize.js';
 import { L } from '../i18n.js';
 import { review } from '../fsrs.js';
@@ -69,6 +69,8 @@ function overview(wrap, ctx) {
 }
 
 const ART = { begriffe: L('Schwerpunkt: Fachbegriffe und Definitionen', 'Focus: key terms and definitions'), formeln: L('Schwerpunkt: Formeln und Rechenwege – Vorderseite fragt nach Formel oder Rechenschritt', 'Focus: formulas and workings – the front asks for a formula or calculation step'), klausur: L('Schwerpunkt: typische Klausurfragen mit knappen Musterantworten', 'Focus: typical exam questions with short model answers') };
+// Ohne Konto gerade gebaut: Anmeldefenster sofort (gastSperre in study)
+let frischGebaut = false;
 async function generate(wrap, ctx, chIdx, o) {
   const { doc } = ctx;
   const ch = chIdx != null ? doc.path.chapters[chIdx] : null;
@@ -87,6 +89,7 @@ async function generate(wrap, ctx, chIdx, o) {
     if (gate) deck.guestGate = true;   // ohne Konto: erste Karte sehen, beim ersten Antippen anmelden
     doc.decks.push(deck); save(doc);
     ld.stop(); savedToast('karten');
+    frischGebaut = isGuest();
     study(wrap, ctx, cards.map(c => ({ c, d: deck })), deck.title); freshen(wrap);
   } catch (e) {
     ld.stop(false);
@@ -194,6 +197,8 @@ function study(wrap, ctx, items, title) {
   const cleanup = () => document.removeEventListener('keydown', onKey);
   document.addEventListener('keydown', onKey);
   draw();
+  // Ohne Konto: die echten Karten liegen verschwommen da – kostenlos freischalten, dann geht's genau hier weiter
+  if (isGuest()) { const f = frischGebaut; frischGebaut = false; gastSperre(wrap, { was: L('Deine Karteikarten', 'Your flashcards'), pl: true, frisch: f, neu: () => { cleanup(); study(wrap, ctx, items, title); } }); }
 }
 
 async function addOwn(wrap, ctx) {

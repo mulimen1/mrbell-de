@@ -1,7 +1,7 @@
 // Gemeinsame UI-Bausteine: Ladeanzeige mit Gesicht, Fehler/Limit-Dialog
 import { h, ico, modal, toast, ls } from './util.js';
 import { face } from './face.js';
-import { COST, currentQuota, getAccount } from './api.js';
+import { COST, currentQuota, getAccount, onAccount } from './api.js';
 import { say, thinkLines } from './max.js';
 import { L } from './i18n.js';
 import { richText } from './sanitize.js';
@@ -78,7 +78,7 @@ function bgJob(kind, back) {
 
 // Für Erstellungen ohne Ladeanzeige (z. B. Quiz/Übung live auf der Tafel): el = Bereich, in dem es entsteht
 export function watchJob(kind, el, { back = location.hash, est } = {}) {
-  const e = Math.max(6, Math.min(120, +ls.get('tutor.est.' + kind, est || EST[kind] || EST.generic) || 25));
+  const e = Math.max(6, Math.min(240, +ls.get('tutor.est.' + kind, est || EST[kind] || EST.generic) || 25));
   const job = bgJob(kind, back), t0 = Date.now(); let done = false;
   const iv = setInterval(() => {
     if (done) return clearInterval(iv);
@@ -92,14 +92,17 @@ export function loading(root, title, lines = [], kind = 'generic') {
   let rejectCancel;
   const cancelled = new Promise((_, rej) => { rejectCancel = rej; }); cancelled.catch(() => {});
   const key = 'tutor.est.' + kind;
-  const est = Math.max(6, Math.min(120, +ls.get(key, EST[kind] || EST.generic) || 25));
+  const est = Math.max(6, Math.min(240, +ls.get(key, EST[kind] || EST.generic) || 25));
   const f = h('div', { class: 'face' });
   const fill = h('i');
   const num = h('span', { class: 'ld-n' });
   const cancel = h('button', { class: 'btn sm ghost ld-x', type: 'button' }, L('Abbrechen', 'Cancel'));
+  // Was Max gerade tut – Schritt für Schritt abgehakt (aus den Zeilen der jeweiligen Erstellung)
+  const stepLines = Array.isArray(lines) && lines.length >= 3 ? lines.slice(0, 5) : [];
+  const steps = stepLines.length ? h('ol', { class: 'ld-steps', 'aria-hidden': 'true' }, stepLines.map((t, i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'ld-si' }), h('span', {}, t)))) : null;
   const el = h('div', { class: 'loading' }, f, h('b', {}, title),
     h('div', { class: 'ld-bar', role: 'progressbar', 'aria-label': L('Fortschritt', 'Progress') }, fill),
-    h('div', { class: 'ld-meta' }, num, cancel));
+    h('div', { class: 'ld-meta' }, num, cancel), steps);
   root.replaceChildren(el);
   const fc = face(f); fc.set('think');
   const tb = thought(f, kind, lines);
@@ -116,6 +119,7 @@ export function loading(root, title, lines = [], kind = 'generic') {
     if (!el.isConnected || !el.getClientRects().length) { job.show(); job.set(p); return; }
     job.hide();
     fill.style.width = (p * 100).toFixed(1) + '%';
+    if (steps) { const n = stepLines.length, cur = Math.min(n - 1, Math.floor(p * n)); [...steps.children].forEach((li, i) => { const st = i < cur ? 'ok' : i === cur ? 'run' : ''; if (li.dataset.s !== st) { li.dataset.s = st; li.className = st; } }); }
     const left = Math.ceil(est - s);
     num.textContent = left > 0 ? L(`noch ca. ${left} s`, `about ${left} s left`) : L('gleich fertig …', 'almost done …');
   };
@@ -127,6 +131,8 @@ export function loading(root, title, lines = [], kind = 'generic') {
   });
   tick();
   const iv = setInterval(tick, 200);
+  // Längeres Warten: eine kurze Klausurfrage zum Mitraten – nur auf der Hauptseite, nicht in kleinen Kästen
+  if (pageEl && est >= 15 && !adsLanding()) setTimeout(() => { if (!done && el.isConnected) warteFrage(el, () => done).catch(() => {}); }, 1200);
   return {
     el, face: fc, signal: ctrl.signal, cancelled,
     // für Aufgaben ohne eigenes Abbrechen (z. B. Lernpfad im Hintergrund): Warten beenden
@@ -140,6 +146,41 @@ export function loading(root, title, lines = [], kind = 'generic') {
       fill.style.width = '100%';
     },
   };
+}
+
+// Wartefrage: eine echte Klausurfrage (data/mc) zum Thema des Skripts, sonst ein zufälliges Thema. Antippen → richtig/falsch + Max' Spruch.
+const mischen = (a, salz) => a.map((x, i) => ({ x, k: [...(x + salz)].reduce((v, c) => (v * 31 + c.charCodeAt(0)) >>> 0, 7 + i) })).sort((p, q) => p.k - q.k).map(o => o.x);
+async function warteFrage(host, istFertig) {
+  const [FP, SP, St] = await Promise.all([import('./fahrplan.js'), import('./sprueche.js'), import('./state.js')]);
+  await FP.ladeThemen();
+  const alle = Object.values(FP.katalog()).flatMap(b => b.themen || []).filter(t => t.t);
+  if (!alle.length || istFertig()) return;
+  const name = String((St.S && St.S.doc && St.S.doc.name) || '').toLowerCase();
+  const passend = name ? alle.filter(t => String(t.n || '').toLowerCase().split(/[\s\-–&,()]+/).some(w => w.length > 5 && name.includes(w))) : [];
+  let pool = passend.length ? passend : alle, bisher = new Set();
+  const box = h('section', { class: 'ld-q' });
+  host.appendChild(box);
+  async function neu() {
+    if (istFertig() || !box.isConnected) return;
+    const t = pool[Math.floor(Math.random() * pool.length)];
+    let qs = [];
+    try { qs = (await fetch(`/tutor/data/mc/${encodeURIComponent(t.t)}.json?v=1`).then(r => r.json())).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2 && !bisher.has(q[0])); } catch (e) {}
+    if (!qs.length) { if (pool !== alle) { pool = alle; return neu(); } box.remove(); return; }
+    const [frage, opts, erkl] = qs[Math.floor(Math.random() * qs.length)]; bisher.add(frage);
+    const richtig = opts[0];
+    const liste = h('div', { class: 'ld-qo' });
+    const fuss = h('div', { class: 'ld-qf' });
+    mischen(opts, frage).forEach((o, k) => liste.append(h('button', { type: 'button', class: 'ld-o', 'data-v': o, style: { '--i': String(k) }, onclick: e => {
+      const ok = o === richtig;
+      liste.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('ok', b.dataset.v === richtig); b.classList.toggle('no', b === e.currentTarget && !ok); });
+      fuss.replaceChildren(h('b', { class: ok ? 'gut' : 'mies' }, ok ? SP.richtig() : SP.falsch()), erkl ? h('small', {}, erkl) : null,
+        h('button', { type: 'button', class: 'ld-qn', onclick: () => neu() }, L('Noch eine', 'Another one'), h('span', { html: ico('right') })));
+    } }, h('span', { class: 'ld-ok' }, 'ABCD'[k]), h('span', {}, o))));
+    const karte = h('div', { class: 'ld-qk' }, h('span', { class: 'ld-qe' }, h('span', { html: ico('spark') }), L('Kurze Frage, während Max baut', 'Quick question while Max builds'), h('em', {}, t.n)), h('p', { class: 'ld-qq' }, frage), liste, fuss);
+    box.replaceChildren(karte);
+    try { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) karte.animate([{ opacity: 0, transform: 'translateY(12px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.16,1,.3,1)' }); } catch (e) {}
+  }
+  await neu();
 }
 
 // Ohne Konto: freundlich zum kostenlosen Konto schicken – danach geht's genau da weiter
@@ -309,20 +350,58 @@ const PREV = {
   exam: () => h('div', { class: 'lp-lines' }, [70, 95, 88, 0, 64, 90, 82, 0, 58, 86].map(w => w ? h('i', { style: { width: w + '%' } }) : h('br'))),
 };
 export function lockedPreview(wrap, { kind = 'zettel', title, text, onUnlock, back } = {}) {
-  const f = h('div', { class: 'face' });
+  const f = h('div', { class: 'face' }); let regB = null;
   wrap.replaceChildren(h('div', { class: 'lockprev' },
     h('div', { class: 'lp-blur', 'aria-hidden': 'true' }, (PREV[kind] || PREV.zettel)()),
     h('div', { class: 'lp-over' }, f,
       h('h2', {}, title || L('Mit kostenlosem Konto freischalten', 'Unlock with a free account')),
       h('p', {}, text || L('Ohne Konto kannst du Max einmal ausprobieren. Das hier gibt’s mit kostenlosem Konto – dauert 30 Sekunden, alles bleibt erhalten.', 'Without an account you can try Max once. This comes with a free account – takes 30 seconds, everything stays.')),
       h('div', { class: 'lp-b' },
-        h('button', { class: 'btn primary lg', type: 'button', onclick: async () => { const { openLogin } = await import('./account.js'); if (await openLogin({ mode: 'register' }) && onUnlock) onUnlock(); } }, L('Kostenlos freischalten', 'Unlock for free')),
+        regB = h('button', { class: 'btn primary lg', type: 'button', onclick: async () => { const { openLogin } = await import('./account.js'); if (await openLogin({ mode: 'register', why: 'Gast-Erstellung' }) && onUnlock) onUnlock(); } }, L('Kostenlos freischalten', 'Unlock for free')),
         h('button', { class: 'btn lg', type: 'button', onclick: async () => { const { openLogin } = await import('./account.js'); if (await openLogin() && onUnlock) onUnlock(); } }, L('Anmelden', 'Sign in'))),
       h('small', {}, L('Kostenlos · keine Kreditkarte · Code kommt evtl. im Spam an', 'Free · no credit card · code may land in spam')),
       h('p', { class: 'm-laptop' }, LAPTOP_LINE()),
       back ? h('button', { class: 'btn sm ghost', type: 'button', onclick: back, style: { marginTop: '6px' } }, h('span', { html: ico('left') }), L('Zurück', 'Back')) : null)));
   face(f);
+  // Gerade auf „Erstellen“ gedrückt: Anmeldefenster kommt direkt (danach legt Max sofort los)
+  setTimeout(() => { if (regB && wrap.isConnected && isGuest() && !document.querySelector('.modal-bg')) regB.click(); }, 700);
 }
+// Ohne Konto, aber schon gebaut (Karteikarten, Quiz …): das Echte liegt verschwommen da, darüber „kostenlos freischalten“.
+// frisch = gerade erstellt → Anmeldefenster kommt sofort. Nach dem Anmelden (auch in einem anderen Fenster) ist alles frei –
+// die Sachen liegen lokal und wandern beim Anmelden ins Konto (werke.js).
+export function gastSperre(wrap, { was = L('Dein Lernstoff', 'Your material'), pl = false, neu, frisch = false } = {}) {
+  const ist = pl ? L('sind', 'are') : L('ist', 'is');
+  if (!wrap || !isGuest() || wrap.querySelector(':scope > .gs-over')) return;
+  wrap.classList.add('gs-wrap');
+  // Auch was später nachkommt (z. B. das Prüfsiegel) liegt unter der Sperre
+  const zu = c => { if (c.nodeType !== 1 || c.classList.contains('gs-over')) return; c.classList.add('gs-blur'); c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); };
+  [...wrap.children].forEach(zu);
+  const mo = new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(zu))); mo.observe(wrap, { childList: true });
+  let frei = false, off = () => {};
+  const auf = () => {
+    if (frei) return; frei = true; off(); mo.disconnect(); removeEventListener('keydown', halt, true);
+    over.remove(); wrap.classList.remove('gs-wrap'); [...wrap.children].forEach(c => { c.classList.remove('gs-blur'); c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); });
+    try { if (neu) neu(); } catch (e) {}
+  };
+  // Tastenkürzel (Leertaste, 1–3, A–D …) dürfen hinter der Sperre nichts auslösen
+  const halt = e => { if (frei || !wrap.isConnected) { removeEventListener('keydown', halt, true); return; } if (e.target.closest && e.target.closest('input, textarea, [contenteditable], .modal-bg')) return; if (e.key.length === 1 || /^(Enter|Arrow)/.test(e.key)) e.stopImmediatePropagation(); };
+  addEventListener('keydown', halt, true);
+  const los = async mode => { const { openLogin } = await import('./account.js'); const ok = await openLogin({ mode, why: 'Gast-Erstellung', title: mode === 'register' ? L(`${was} ${ist} fertig – kostenlos freischalten`, `${was} ${ist} ready – unlock for free`) : undefined }); if (ok || !isGuest()) auf(); };
+  const f = h('div', { class: 'face' });
+  const over = h('div', { class: 'gs-over' }, h('div', { class: 'gs-card', role: 'group', 'aria-label': L('Freischalten', 'Unlock') },
+    f, h('span', { class: 'gs-eye' }, h('span', { html: ico('lock') }), L('Fertig gebaut', 'Built and ready')),
+    h('h2', {}, L(`${was} ${ist} fertig.`, `${was} ${ist} ready.`)),
+    h('p', {}, pl ? L('Mit kostenlosem Konto nutzt du sie sofort – und sie bleiben in deinem Konto, auf jedem Gerät.', 'With a free account you can use them right away – and they stay in your account, on every device.') : L('Mit kostenlosem Konto nutzt du es sofort – und es bleibt in deinem Konto, auf jedem Gerät.', 'With a free account you can use it right away – and it stays in your account, on every device.')),
+    h('div', { class: 'gs-b' },
+      h('button', { class: 'btn primary lg', type: 'button', onclick: () => los('register') }, L('Kostenlos freischalten', 'Unlock for free')),
+      h('button', { class: 'btn lg', type: 'button', onclick: () => los('login') }, L('Ich hab schon ein Konto', 'I already have an account'))),
+    h('small', {}, L('Kostenlos · keine Kreditkarte · 30 Sekunden', 'Free · no credit card · 30 seconds')),
+    h('p', { class: 'm-laptop' }, LAPTOP_LINE())));
+  wrap.appendChild(over); face(f);
+  off = onAccount(a => { if (a && wrap.isConnected) auf(); });
+  if (frisch) setTimeout(() => { if (!frei && wrap.isConnected && isGuest()) los('register'); }, 700);
+}
+
 // Mitten im Lernen: Rest gesperrt (Karten, Quiz) – was schon da ist, bleibt erhalten
 export function lockedRest(stage, { left, what, onUnlock, title, text }) {
   const f = h('div', { class: 'face', style: { width: '64px', height: '64px' } });

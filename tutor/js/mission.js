@@ -130,8 +130,19 @@ function zeichneFaecher5(el) {
 export function lerntools({ gast = false } = {}) {
   const T = [['board', 'tafel', L('Tafel', 'Board'), L('Max erklärt dein Thema', 'Max explains your topic'), '#5aa2f7', '#1a5fc4'], ['note', 'zettel', L('Lernzettel', 'Study sheet'), L('Alles auf einer Seite', 'All on one page'), '#f7c948', '#d18e06'],
     ['cards', 'karten', L('Karteikarten', 'Flashcards'), L('Bis es sitzt', 'Until it sticks'), '#3fc1c9', '#0e7f8e'], ['quiz', 'quiz', 'Quiz', L('Klausurfragen mit Erklärung', 'Exam questions explained'), '#9b7cf0', '#5b3fc4'],
-    ['headphones', 'podcast', 'Podcast', L('Dein Stoff zum Anhören', 'Your material as audio'), '#f47ba0', '#c8336f'], ['path', 'lernpfad', L('Lernpfad', 'Study path'), L('Kapitel für Kapitel', 'Chapter by chapter'), '#7a8cf7', '#3f4fd6']];
-  const auf = sk => gast ? import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), why: 'Lerntool' })) : import('./views/tools.js').then(m => m.openStudio(sk));
+    ['headphones', 'podcast', 'Podcast', L('Dein Stoff zum Anhören', 'Your material as audio'), '#f47ba0', '#c8336f'], ['path', 'lernpfad', L('Lernpfad', 'Study path'), L('Kapitel für Kapitel', 'Chapter by chapter'), '#7a8cf7', '#3f4fd6'],
+    // zweite Reihe: alles, was es sonst noch gibt – nicht nur aus dem Skript
+    ['pen', '#/app/mitschrift', L('Mitschrift', 'Lecture notes'), L('Tippen oder Tafel fotografieren', 'Type or snap the board'), '#5b6cf0', '#2f3fc4'], ['captions', '#/app/video', L('Video → Lernstoff', 'Video → material'), L('YouTube-Link rein, Transkript raus', 'YouTube link in, transcript out'), '#ff6b6b', '#c92a2a'],
+    ['exam', 'simulator', L('Probeklausur', 'Mock exam'), L('Mit Zeit und Notenschlüssel', 'Timed, with grading'), '#f2709c', '#b8325f'], ['calendar', 'plan', L('Klausurplan', 'Exam plan'), L('Tag für Tag bis zur Klausur', 'Day by day to the exam'), '#f39b52', '#d9601c'],
+    ['whistle', 'trainer', L('BWL-Trainer', 'Business trainer'), L('Rechnen und buchen, unbegrenzt', 'Calculate and book, unlimited'), '#36b9a0', '#0d7c68'], ['sheet', '#/app/excel', L('Excel-Vorlagen', 'Excel templates'), L('60 geprüfte Dateien', '60 checked files'), '#4cc38a', '#1D6F42']];
+  const auf = sk => {
+    // Ohne Konto: Werkzeug aus eigenem Stoff bauen lassen (Upload → bauen → dann anmelden). Bereiche (Mitschrift, Video, Excel, Trainer) zeigen ihre Vorschau mit Anmeldung.
+    const GK = { tafel: 'tutor', zettel: 'zettel', karten: 'karten', quiz: 'quiz', podcast: 'podcast', lernpfad: 'pfad', plan: 'plan', simulator: 'quiz' };
+    if (gast && GK[sk]) return import('./app.js').then(m => m.tryFeature(GK[sk]));
+    if (sk.startsWith('#')) { location.hash = sk; return; }
+    if (sk === 'trainer') { try { sessionStorage.setItem('tutor.ubTab', 'tr'); } catch (e) {} location.hash = '#/app/ueben'; return; }
+    import('./views/tools.js').then(m => m.openStudio(sk));
+  };
   return h('section', { class: 'h5-sec hl' },
     h('div', { class: 'h5-sh' }, h('h3', {}, gast ? L('Das baut Max aus deinem Stoff', 'What Max builds from your material') : L('Lerntools', 'Study tools')), gast ? null : h('a', { href: '#/app/ueben' }, L('Alle', 'All'), h('span', { html: ico('right') }))),
     h('div', { class: 'hl-g' }, T.map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
@@ -143,6 +154,13 @@ export function lerntools({ gast = false } = {}) {
 export function gastSeite({ tour }) {
   const box = h('div', { class: 'hs hs-gast' });
   const konto = (why) => import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenlos starten', 'Start for free'), registerSub: L('Mit Google in zwei Klicks. Danach lädst du dein Skript hoch und Max baut dir alles für die Klausur.', 'Two clicks with Google. Then upload your slides and Max builds everything for your exam.'), why: why || 'Willkommen' }));
+  // Ohne Konto erst hochladen und bauen lassen – angemeldet wird, wenn etwas fertig ist (ui.js gastSperre)
+  const hoch = () => {
+    try { window.BM && window.BM.track('Gast-Upload', 'Willkommen'); } catch (e) {}
+    const f = h('input', { type: 'file', class: 'sr', multiple: true, accept: '.pdf,.pptx,.docx,.txt,.md,.png,.jpg,.jpeg,.webp,.heic,.heif,.gif,application/pdf,image/*,video/*,audio/*,.mp4,.mov,.m4v,.m4a,.mp3,.wav,.aac,.webm,.ogg,.opus,.flac' });
+    f.addEventListener('change', () => { const fs = [...f.files]; f.remove(); if (fs.length) import('./app.js').then(m => m.startUpload(fs)); });
+    document.body.append(f); f.click();
+  };
   const SCHRITTE = [
     ['upload', L('Skript reinziehen', 'Drop your slides'), L('Folien, Skript, Altklausur oder Foto – egal welches Fach.', 'Slides, notes, past exam or a photo – any subject.')],
     ['spark', L('Max baut dir alles', 'Max builds everything'), L('Tafel-Erklärungen, Lernzettel, Karteikarten, Quiz und Podcast – nur aus deinem Stoff.', 'Board explanations, sheets, flashcards, quiz and podcast – only from your material.')],
@@ -153,7 +171,7 @@ export function gastSeite({ tour }) {
       h('span', { class: 'hs-max gast' }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 64, height: 64 })),
       h('div', { class: 'hs-ht' }, h('h1', {}, L('Willkommen bei BWL Max.', 'Welcome to BWL Max.')), h('p', { class: 'hs-sp' }, L('Du gibst mir dein Skript, ich mach dir daraus alles für die Klausur. Kostenlos.', 'Give me your slides, I turn them into everything you need for the exam. Free.'))),
       h('div', { class: 'hx-cw' },
-        h('button', { class: 'hx-cta', type: 'button', onclick: () => konto('Los geht’s') }, h('span', { class: 'hx-ct' }, h('b', {}, L('Los geht’s', 'Let’s go')), h('small', {}, L('Kostenlos · mit Google in 2 Klicks', 'Free · two clicks with Google'))), h('span', { class: 'hx-cp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' })),
+        h('button', { class: 'hx-cta', type: 'button', onclick: hoch }, h('span', { class: 'hx-ct' }, h('b', {}, L('Skript hochladen', 'Upload your slides')), h('small', {}, L('Kostenlos testen · Konto erst, wenn’s fertig ist', 'Try free · account only once it’s ready'))), h('span', { class: 'hx-cp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' })),
         tour ? h('button', { class: 'hx-alt', type: 'button', onclick: tour }, L('Erst kurz rumführen lassen', 'Show me around first')) : h('button', { class: 'hx-alt', type: 'button', onclick: () => import('./account.js').then(m => m.openAuth({})) }, L('Ich hab schon ein Konto', 'I already have an account')))),
     h('section', { class: 'hs-sk hs-how' },
       h('div', { class: 'hw-h' }, h('span', { class: 'sk-eye' }, L('So funktioniert’s', 'How it works')), h('b', {}, L('In drei Schritten zur Klausur', 'Three steps to your exam'))),
