@@ -818,7 +818,8 @@ export function mountAssistant() {
     if (reduce || instant) { apply(); root.classList.remove('feed-anim'); return; }
     const h0 = lastA ? lastA.getBoundingClientRect().height : 0;
     if (v) {
-      apply(); grow(h0); cap.scrollTop = cap.scrollHeight;
+      apply(); grow(h0);
+ cap.scrollTop = cap.scrollHeight;
       const list = others().filter(b => b.offsetParent).reverse();   // von unten (neu) nach oben (alt)
       // nur, was man wirklich sieht – der Rest liegt oben außerhalb und braucht keine Animation
       const fr = cap.getBoundingClientRect(), vis = list.filter(b => { const r = b.getBoundingClientRect(); return r.bottom > fr.top - 40 && r.top < fr.bottom + 40; }).slice(0, 10);
@@ -920,9 +921,9 @@ export function mountAssistant() {
     capScroll();
   }
   function capScroll(force) { if (force === true) stick = true; if (!stick) { jumpB.hidden = false; return; } progScroll = Date.now(); requestAnimationFrame(() => { progScroll = Date.now();
-    // Handy im Tutor-Raum: lange Antwort von oben lesbar lassen (nicht ans Ende springen, solange sie höher als der Platz ist)
-    const la = STAGE && MOB.matches ? feedList.querySelector('.ai-bub.max.last:not([hidden])') : null;
-    if (la && la.offsetHeight > cap.clientHeight - 24) { const q = la.previousElementSibling; const top = (q && q.classList.contains('me') && q.offsetHeight < 90 ? q.offsetTop : la.offsetTop) - 8; cap.scrollTop = Math.max(0, top); }
+    // Lange Antwort von oben lesbar lassen (nicht ans Ende springen, solange sie höher als der Platz ist) – mit der Frage darüber
+    const la = feedList.querySelector('.ai-bub.max.last:not([hidden])');
+    if (la && la.offsetHeight > cap.clientHeight - 24) { const q = la.previousElementSibling; const top = (q && q.classList.contains('me') && (feedOpen || q.offsetHeight < 90) ? q.offsetTop : la.offsetTop) - 8; cap.scrollTop = Math.max(0, top); }
     else cap.scrollTop = cap.scrollHeight;
     placeTog(); }); }
   // Nachdenken: Pünktchen plus echte Gedanken, die wechseln (im Tutor-Raum denkt Max in der Blase über dem Kopf)

@@ -11182,3 +11182,7 @@ html[data-nv] .pstat-st, html[data-theme="dark"] .bms .pstat-st, .bms .pstat-st 
 /* Beispiel-Skripte: kräftigere Verläufe mit Lichtkante und farbigem Schatten */
 .bms-doc { background: radial-gradient(130% 90% at 100% 0%, rgba(255,255,255,.38), rgba(255,255,255,0) 55%), radial-gradient(90% 70% at 0% 100%, color-mix(in srgb, var(--c2) 60%, #000 0%), transparent 70%), linear-gradient(140deg, var(--c1) 0%, var(--c2) 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), inset 0 0 0 1px rgba(255,255,255,.14), 0 22px 44px -22px var(--c2); }
 .bms-doc.ink-d { --fg: #2b1600; --fg2: rgba(43,22,0,.8); --pickc: #a34a00; }
+/* Max-Chat rechts: Antwort-Verlauf nie über die Kopfleiste – oben bleibt Platz für Kopfleiste und „Verlauf“-Knopf */
+@media (min-width: 601px) {
+  .asst:not(.stage) .ai-feed, .asst:not(.stage).has-board:not(.board-min) .ai-feed { max-height: max(180px, calc(100vh - 156px - var(--isl-x, 0px) - var(--kb, 0px) - 150px)); }
+}
