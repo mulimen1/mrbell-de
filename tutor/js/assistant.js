@@ -205,7 +205,7 @@ export function mountAssistant() {
   const stTx = h('span', { class: 'ai-st' });
   const inp = h('textarea', { class: 'ai-in', rows: 1, enterkeyhint: 'send', autocomplete: 'off', maxlength: 4000, spellcheck: 'true', 'aria-label': L('Nachricht an Max', 'Message to Max') });
   // Wie im Chat gewohnt: Enter schickt ab, Shift + Enter macht eine neue Zeile, das Feld wächst mit (bis 6 Zeilen)
-  const grow = () => { inp.style.height = ''; const base = inp.clientHeight; const multi = !!inp.value && inp.scrollHeight > base + 2; if (multi) inp.style.height = Math.min(inp.scrollHeight + 2, 170) + 'px'; inp.style.overflowY = inp.scrollHeight > 170 ? 'auto' : 'hidden'; try { root.classList.toggle('multi', multi); } catch (e) {} };   // mehrzeilig: Eingabeleiste wächst mit, nichts liegt mehr drüber
+  const grow = () => { inp.style.height = ''; const base = inp.clientHeight; const multi = !!inp.value && inp.scrollHeight > base + 2; if (multi) inp.style.height = Math.min(inp.scrollHeight + 2, 170) + 'px'; inp.style.overflowY = inp.scrollHeight > 170 ? 'auto' : 'hidden'; try { root.classList.toggle('multi', multi); root.style.setProperty('--isl-x', (multi ? Math.max(0, inp.offsetHeight - base) : 0) + 'px'); placeTog(); } catch (e) {} };   // Verlauf und Antworten rutschen mit nach oben – nichts liegt über dem Textfeld   // mehrzeilig: Eingabeleiste wächst mit, nichts liegt mehr drüber
   // Handy/Touch: kurzer Platzhalter, der ganz reinpasst (kein „Dokument reinziehen“)
   if (matchMedia('(pointer: coarse), (max-width: 600px)').matches) typePlaceholder(inp, L('Frag Max was …', 'Ask Max anything …'), []);
   else typePlaceholder(inp, L('Frag mich was …', 'Ask me anything …'),
@@ -713,7 +713,10 @@ export function mountAssistant() {
   // Max hört zu: beim Tippen schaut er aufs Eingabefeld (wie ein echtes Gegenüber)
   let lookT = 0;
   const lookAtInput = () => { const now = Date.now(); if (now - lookT < 500) return; lookT = now; const r = inp.getBoundingClientRect(); document.querySelectorAll('.face').forEach(e => { const f = e.__face; if (!f || !e.getClientRects().length || f.state === 'talk' || f.state === 'think') return; const b = e.getBoundingClientRect(); const dx = (r.left + r.width / 2) - (b.left + b.width / 2), dy = (r.top + r.height / 2) - (b.top + b.height / 2); const d = Math.hypot(dx, dy) || 1; f.lookAt(dx / d * 40, dy / d * 24, 1600); }); };
-  inp.addEventListener('input', () => { drawButtons(); grow(); root.classList.toggle('has-tx', !!inp.value.trim()); if (inp.value.trim()) lookAtInput(); });
+  // Höchstens 200 Wörter pro Nachricht – längere Texte gehören als Dokument rein
+  const MAXW = 200;
+  const kappen = () => { const m = inp.value.match(/\S+/g); if (!m || m.length <= MAXW) return; let n = 0; const re = /\S+/g; let x, end = inp.value.length; while ((x = re.exec(inp.value))) { if (++n === MAXW) { end = x.index + x[0].length; break; } } inp.value = inp.value.slice(0, end); try { inp.setSelectionRange(end, end); } catch (e) {} toast(L('Maximal 200 Wörter pro Nachricht. Für längere Texte lade sie als Dokument hoch.', 'Max. 200 words per message. Upload longer texts as a document.'), 3600); };
+  inp.addEventListener('input', () => { kappen(); drawButtons(); grow(); root.classList.toggle('has-tx', !!inp.value.trim()); if (inp.value.trim()) lookAtInput(); });
   inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendTyped(); } if (e.key === 'Escape') { e.preventDefault(); setTyping(false); } });
   sendBtn.addEventListener('click', () => sendTyped());
   function sendTyped() { const t = inp.value.trim(); if (!t) { inp.focus(); return; } inp.value = ''; grow(); root.classList.remove('has-tx'); viaVoice = false; setTyping(false); submit(t); }

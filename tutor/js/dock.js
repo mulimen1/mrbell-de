@@ -71,6 +71,19 @@ function place() {
   dock.classList.toggle('dk-side', !!side);   // Max' Chatverlauf liegt dort drüber – Knöpfe müssen klickbar bleiben
   if (side) { const cr = side.getBoundingClientRect(); if (cr.width > 100) { const fo = side.parentElement && side.parentElement.querySelector(':scope > .rm-focus'), fr = fo && fo.getBoundingClientRect(); const top = fr && fr.height > 4 && fr.bottom <= cr.top + 4 && fr.right > cr.right - 120 ? Math.min(cr.top, fr.top) : cr.top;   // über der „Verbunden mit …“-Zeile, nicht darauf
     const rr = Math.round(innerWidth - cr.right), bb = Math.round(innerHeight - top + 10); dock.style.right = rr + 'px'; dock.style.bottom = bb + 'px'; if (panel) { panel.style.setProperty('--dr', rr + 'px'); panel.style.setProperty('--db', bb + 'px'); } return; } }
+  // Laptop, Chat mit Max offen: Rechner/Lexikon links neben die Chat-Leiste (nicht dahinter); Verlauf offen → kurz weg
+  const isl = document.querySelector('.asst.open:not(.stage) .ai-isl'), ir = isl && getComputedStyle(isl).display !== 'none' ? isl.getBoundingClientRect() : null;
+  if (ir && ir.width > 100) {
+    dock.classList.toggle('dk-weg', !!isl.closest('.asst.feed-open'));
+    const dw0 = dock.offsetWidth || 96, dh0 = dock.offsetHeight || 44;
+    let rt, bt;
+    if (ir.left - dw0 - 12 > 8) { rt = innerWidth - ir.left + 10; bt = innerHeight - ir.bottom + Math.max(0, (ir.height - dh0) / 2); }
+    else { rt = Math.max(8, innerWidth - ir.right + 6); bt = innerHeight - ir.top + 10; }   // zu wenig Platz links: oben rechts über die Leiste
+    dock.style.right = Math.round(rt) + 'px'; dock.style.bottom = Math.round(bt) + 'px';
+    if (panel) { panel.style.setProperty('--dr', Math.round(rt) + 'px'); panel.style.setProperty('--db', Math.round(bt) + 'px'); }
+    return;
+  }
+  dock.classList.remove('dk-weg');
   const bub = document.querySelector('.asst-bub');
   let r = null;
   if (bub) { const cs = getComputedStyle(bub); const rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none' && !bub.closest('.off')) r = rr; }

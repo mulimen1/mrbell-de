@@ -1559,7 +1559,7 @@ footer.foot .asst-tg:hover { color: var(--ink); }
 .asst.typing .ai-in { padding: 0 14px; height: 42px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--line2); }
 
 /* Gespräch als schwebende Blasen (wie WhatsApp – nur der Hintergrund ist die Webseite) */
-.ai-feed { display: none; position: fixed; z-index: 85; left: calc(var(--sl) + (100vw - var(--sl)) / 2); transform: translateX(-50%); bottom: calc(94px + var(--kb) + env(safe-area-inset-bottom, 0px)); width: var(--isl-w); max-height: min(58vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; pointer-events: none; padding: 26px 2px 4px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px); mask-image: linear-gradient(to bottom, transparent 0, #000 34px); transition: left .35s var(--ease), width .35s var(--ease); }
+.ai-feed { display: none; position: fixed; z-index: 85; left: calc(var(--sl) + (100vw - var(--sl)) / 2); transform: translateX(-50%); bottom: calc(94px + var(--isl-x, 0px) + var(--kb) + env(safe-area-inset-bottom, 0px)); width: var(--isl-w); max-height: min(58vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; pointer-events: none; padding: 26px 2px 4px; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px); mask-image: linear-gradient(to bottom, transparent 0, #000 34px); transition: left .35s var(--ease), width .35s var(--ease); }
 .ai-feed::-webkit-scrollbar { display: none; }
 .asst.open.has-cap .ai-feed { display: block; }
 .asst.has-board:not(.board-min) .ai-feed { left: calc(var(--sl) + (100vw - var(--sl) - var(--bw) - 24px) / 2); width: min(var(--isl-w), calc(100vw - var(--sl) - var(--bw) - 64px)); }
@@ -1583,7 +1583,7 @@ footer.foot .asst-tg:hover { color: var(--ink); }
 .ai-ft .ico { width: 14px; height: 14px; }
 .ai-ft:hover { color: var(--ink); border-color: var(--ink); }
 @media (max-width: 600px) {
-  .ai-feed { bottom: calc(80px + var(--kb) + env(safe-area-inset-bottom, 0px)); max-height: 46vh; }
+  .ai-feed { bottom: calc(80px + var(--isl-x, 0px) + var(--kb) + env(safe-area-inset-bottom, 0px)); max-height: 46vh; }
   .asst.feed-open .ai-feed { max-height: 64vh; }
   .ai-bub { font-size: 15px; max-width: 90%; }
   /* eingeklappt am Handy: Antwort höchstens 5 Zeilen, Antippen klappt auf */
@@ -1939,7 +1939,7 @@ html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: n
   .ai-isl > .ai-done, .ai-isl > .ai-stop { width: 46px; height: 46px; }
   /* alles über der Insel um die zweite Reihe nach oben */
   
-  .ai-feed { bottom: calc(138px + var(--kb) + env(safe-area-inset-bottom, 0px)); }
+  .ai-feed { bottom: calc(138px + var(--isl-x, 0px) + var(--kb) + env(safe-area-inset-bottom, 0px)); }
   .ai-menu { bottom: calc(138px + env(safe-area-inset-bottom, 0px)); }
   .ai-board { bottom: calc(142px + env(safe-area-inset-bottom, 0px)); }
   .asst.has-board:not(.board-min) .ai-board { bottom: calc(142px + var(--kb) + env(safe-area-inset-bottom, 0px)) !important; }
@@ -1960,7 +1960,7 @@ html.theme-vt *, html.theme-vt *::before, html.theme-vt *::after { transition: n
   .ai-isl > .ai-talk { height: 46px; padding: 0 24px 0 20px; }
   .ai-isl > .ai-done, .ai-isl > .ai-stop { width: 46px; height: 46px; }
   
-  .ai-feed { bottom: calc(156px + var(--kb) + env(safe-area-inset-bottom, 0px)); }
+  .ai-feed { bottom: calc(156px + var(--isl-x, 0px) + var(--kb) + env(safe-area-inset-bottom, 0px)); }
   .ai-menu { bottom: calc(154px + env(safe-area-inset-bottom, 0px)); }
 }
 
@@ -10942,3 +10942,6 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
   .asst:not(.stage) .ai-isl > .ai-att:not([hidden]) ~ .ai-talk:not(:has(~ .ai-tourb:not([hidden]))) { margin: 0 auto 0 0; }
   .asst:not(.stage) .ai-isl > .ai-att:not([hidden]) ~ .ai-tourb { margin: 0 auto 0 0; padding: 0 13px 0 11px; gap: 7px; }
 }
+
+/* Rechner/Lexikon: während der Chat-Verlauf offen ist, kurz ausgeblendet */
+.dk.dk-weg { opacity: 0; pointer-events: none; transition: opacity .2s; }
