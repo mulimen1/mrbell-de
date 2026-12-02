@@ -1,6 +1,7 @@
 // Excel-Tools: geprüfte Vorlagen und Excel-Trainer. Klausurplan liegt bei „Meine Klausuren“, Simulator, Rechner und
 // Lexikon bei „Lernen“ – die Unterseiten (tools/plan, tools/simulator, tools/lexikon) bleiben unter dieser Adresse.
 import { h, ico, ls } from '../util.js';
+import { xlEnglisch } from '../xlen.js';
 import { L, getOutLang } from '../i18n.js';
 import { S, save } from '../state.js';
 const fromTools = () => { try { sessionStorage.setItem('tutor.backTo', 'tools'); } catch (e) {} };
@@ -32,6 +33,7 @@ export function render(root, { sub = '' } = {}) {
   wrap.append(hero, zwei, bereiche, beliebt);
   Promise.all([import('../xl/templates.js'), import('../xl/lessons.js').catch(() => null)]).then(([T, Ls]) => {
     if (!wrap.isConnected) return;
+    xlEnglisch(T);
     const { TEMPLATES, CATS } = T, n = k => TEMPLATES.filter(t => t.cat === k).length;
     let tn = 0, tof = 0; try { const x = ls.get('tutor.xltrain', null); tn = Object.keys((x && x.done) || {}).length; tof = Ls ? Ls.LESSONS.length : 0; } catch (e) {}
     const pct = tof ? Math.round(100 * tn / tof) : 0;

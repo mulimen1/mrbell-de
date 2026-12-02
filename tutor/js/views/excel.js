@@ -5,6 +5,9 @@ import { h, ico, toast, ls } from '../util.js';
 import { L } from '../i18n.js';
 import { getAccount, ask } from '../api.js';
 import { TEMPLATES, CATS, byId } from '../xl/templates.js';
+import * as XLT from '../xl/templates.js';
+import { xlEnglisch } from '../xlen.js';
+xlEnglisch(XLT);   // Seite auf Englisch: Vorlagen-Namen englisch
 import { calc, engine, toXlsx, download, show, deFormula, colL, colN, split, bounds, labelOf, sortRefs, FMT, DE } from '../xl/core.js';
 
 // Eigenes Tabellen-Symbol (kein Microsoft-Logo): grünes Quadrat mit Raster

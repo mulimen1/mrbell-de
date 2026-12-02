@@ -9,6 +9,7 @@ import { h, ico, sleep } from './util.js';
 import { face } from './face.js';
 import { S, migrate } from './state.js';
 import { getAccount, onAccount } from './api.js';
+import { L, EN } from './i18n.js';
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const qs = new URLSearchParams(location.search);
@@ -18,13 +19,13 @@ const track = (e, d) => { try { window.BM && window.BM.track(e, d || ''); } catc
 
 // Bereichsfarben exakt wie die Lerntools-Kacheln im Tutor-Raum (.rm-tl [data-ic]) und die Topnav
 const F = {
-  zettel: { t: 'Lernzettel', s: 'mit Mindmap', ic: 'note', c: ['#f7c948', '#d18e06'], ink: 'dark', view: () => import('./views/summary.js'), h: 'Ich schreibe deinen Lernzettel …', ok: 'Fertig. Ein Lernzettel, für den andere ein Wochenende brauchen.' },
-  karten: { t: 'Karteikarten', s: 'mit Wiederholung', ic: 'cards', c: ['#3fc1c9', '#0e7f8e'], view: () => import('./views/cards.js'), h: 'Ich schreibe deine Karteikarten …', ok: 'Karten umdrehen, ehrlich bewerten. Ich merk mir, was wackelt.' },
-  quiz: { t: 'Quiz', s: 'wie in der Klausur', ic: 'quiz', c: ['#9b7cf0', '#5b3fc4'], view: () => import('./views/quizview.js'), h: 'Ich baue dein Quiz …', ok: 'Klausurniveau. Wer hier durchkommt, kommt auch durch die echte.' },
-  podcast: { t: 'Podcast', s: 'Marie & Max', ic: 'headphones', c: ['#f47ba0', '#c8336f'], view: () => import('./views/podcast.js'), h: 'Marie und ich nehmen auf …', ok: 'Marie erklärt, ich frag dumm nach. Läuft im Gym, in der Bahn, überall.' },
+  zettel: { t: L('Lernzettel', 'Study notes'), s: L('mit Mindmap', 'with mind map'), ic: 'note', c: ['#f7c948', '#d18e06'], ink: 'dark', view: () => import('./views/summary.js'), h: L('Ich schreibe deinen Lernzettel …', 'Writing your study notes …'), ok: L('Fertig. Ein Lernzettel, für den andere ein Wochenende brauchen.', 'Done. Study notes others need a whole weekend for.') },
+  karten: { t: L('Karteikarten', 'Flashcards'), s: L('mit Wiederholung', 'with spaced repetition'), ic: 'cards', c: ['#3fc1c9', '#0e7f8e'], view: () => import('./views/cards.js'), h: L('Ich schreibe deine Karteikarten …', 'Writing your flashcards …'), ok: L('Karten umdrehen, ehrlich bewerten. Ich merk mir, was wackelt.', 'Flip the cards, rate yourself honestly. I keep track of what’s shaky.') },
+  quiz: { t: 'Quiz', s: L('wie in der Klausur', 'like in the exam'), ic: 'quiz', c: ['#9b7cf0', '#5b3fc4'], view: () => import('./views/quizview.js'), h: L('Ich baue dein Quiz …', 'Building your quiz …'), ok: L('Klausurniveau. Wer hier durchkommt, kommt auch durch die echte.', 'Exam level. Pass this and you’ll pass the real one.') },
+  podcast: { t: 'Podcast', s: 'Marie & Max', ic: 'headphones', c: ['#f47ba0', '#c8336f'], view: () => import('./views/podcast.js'), h: L('Marie und ich nehmen auf …', 'Marie and I are recording …'), ok: L('Marie erklärt, ich frag dumm nach. Läuft im Gym, in der Bahn, überall.', 'Marie explains, I ask dumb questions. Works at the gym, on the train, anywhere.') },
 };
 // Lange Fachwörter auf kleinen Kärtchen sauber trennen (weiches Trennzeichen)
-const shy = t => String(t).replace('Deckungsbeitragsrechnung', 'Deckungs­beitrags­rechnung').replace('Kapitalwertmethode', 'Kapital­wert­methode');
+const shy = t => EN ? String(t) : String(t).replace('Deckungsbeitragsrechnung', 'Deckungs­beitrags­rechnung').replace('Kapitalwertmethode', 'Kapital­wert­methode');
 const ORDER = ['zettel', 'karten', 'quiz', 'podcast'];
 // Skript-Farben wie die Bereichsfarben der App (gelb = Lernzettel/Notizen, blau = Tafel, orange = Fächer/Bibliothek)
 const FACH = { db: { c: ['#ffe04a', '#ff8a1f'], ink: 'dark', ic: 'calc' }, kw: { c: ['#3cc4ff', '#4b3cf0'], ic: 'chart' }, swot: { c: ['#ff7a8a', '#c42bd6'], ic: 'apps' } };
@@ -32,6 +33,7 @@ const fach = k => FACH[k] || FACH.db;
 
 let root = null, data = null, cur = null, fmt = null, made = new Set(), viewClean = null, offAcc = null, busy = 0, offPop = null;
 const pick = a => a[Math.floor(Math.random() * a.length)];
+const DATA = EN ? '/tutor/data/demo/start.en.json?v=1' : '/tutor/data/demo/start.json?v=1';
 let EMB = null;   // eingebettet (Gast-Startseite in der App): { el, onUpload } – sonst eigene Seite bwlmax.de/start
 
 // Gast-Startseite in der App: dieselbe Demo als Tutorial – Beispiel-Skript → Werkzeug → fertiges Ergebnis (ansehen + herunterladen) → eigenes Skript hochladen
@@ -48,7 +50,7 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   helloEmb();
   window.BM_DEMO = { src: 'Gastseite' };
   track('Tutorial geöffnet', 'Gastseite');
-  try { data = data || await (await fetch('/tutor/data/demo/start.json?v=1')).json(); } catch (e) { data = null; }
+  try { data = data || await (await fetch(DATA)).json(); } catch (e) { data = null; }
   if (!root || !root.isConnected) return;
   const st = holStand(), s = st && data && data.skripte.find(x => x.key === st.key);
   if (!s) return pickScript();
@@ -77,7 +79,7 @@ export function stopTutorial() {
 }
 // Fortschritt oben: 1 Beispiel wählen · 2 Werkzeug · 3 Ergebnis · 4 Dein Skript
 let stepsEl = null;
-const SCHRITTE = ['Beispiel-Skript wählen', 'Werkzeug wählen', 'Ergebnis ansehen', 'Dein Skript hochladen'];
+const SCHRITTE = EN ? ['Pick a sample script', 'Pick a tool', 'See the result', 'Upload your script'] : ['Beispiel-Skript wählen', 'Werkzeug wählen', 'Ergebnis ansehen', 'Dein Skript hochladen'];
 function fortschritt(n) {
   if (!stepsEl) return;
   [...stepsEl.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
@@ -85,20 +87,20 @@ function fortschritt(n) {
 function helloEmb() {
   const fEl = h('div', { class: 'bms-face' });
   bubbleEl = h('p', { class: 'bms-say', 'aria-live': 'polite' });
-  stepsEl = h('ol', { class: 'bmt-steps', 'aria-label': 'So läuft’s' }, SCHRITTE.map((t, i) => h('li', {}, h('span', { class: 'bmt-n' }, String(i + 1)), h('span', { class: 'bmt-t' }, t))));
+  stepsEl = h('ol', { class: 'bmt-steps', 'aria-label': L('So läuft’s', 'How it works') }, SCHRITTE.map((t, i) => h('li', {}, h('span', { class: 'bmt-n' }, String(i + 1)), h('span', { class: 'bmt-t' }, t))));
   const hero = h('section', { class: 'bms-hero bmt-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
-    h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')));
+    h('h1', {}, L('Schau dir an, was ich aus einem Skript baue.', 'See what I build from a script.'), h('span', {}, L(' Erst am Beispiel – dann mit deinem.', ' First a sample – then yours.'))));
   // Oben statt der Kopfleiste (kommt erst nach dem ersten Ergebnis): BWL-Max-Logo · die 4 Schritte · Anmelden
   const top = h('div', { class: 'bmt-top' },
     h('a', { class: 'bmt-brand', href: '/', 'aria-label': 'BWL Max' }, h('img', { src: '/tutor/img/max-fav-96.png?v=20', alt: '', width: 40, height: 40 }), h('b', {}, 'BWL Max')),
     stepsEl,
-    h('button', { class: 'bmt-login', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Anmelden'));
+    h('button', { class: 'bmt-login', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, L('Anmelden', 'Log in')));
   root.append(top, h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
   bubbleEl.parentElement.style.visibility = 'hidden';
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
-  say(pick(['Moin. Drei Skripte, alles schon fertig gebaut – während du noch deinen Hafermilch-Latte bestellt hast. Such dir eins aus.', 'Papa sagt: Wer delegiert, gewinnt. Du delegierst ab jetzt an mich. Such dir ein Skript aus.', 'Kein Konto, kein Upload. Klick ein Skript an und ich zeig dir, wie man BWL besteht, ohne je in der Vorlesung gewesen zu sein.']), 700);
+  say(pick(EN ? ['Hey. Three scripts, all built already – while you were still ordering your oat milk latte. Pick one.', 'Dad says: whoever delegates, wins. From now on you delegate to me. Pick a script.', 'No account, no upload. Click a script and I’ll show you how to pass business school without ever going to a lecture.'] : ['Moin. Drei Skripte, alles schon fertig gebaut – während du noch deinen Hafermilch-Latte bestellt hast. Such dir eins aus.', 'Papa sagt: Wer delegiert, gewinnt. Du delegierst ab jetzt an mich. Such dir ein Skript aus.', 'Kein Konto, kein Upload. Klick ein Skript an und ich zeig dir, wie man BWL besteht, ohne je in der Vorlesung gewesen zu sein.']), 700);
 }
 
 export async function mountStart() {
@@ -106,7 +108,7 @@ export async function mountStart() {
   H.classList.add('bm-start', 'bm-demo');
   try { sessionStorage.setItem('tutor.hintShown', '1'); sessionStorage.setItem('bm.demoSrc', SRC_NAME); } catch (e) {}   // kein „Bleib hier“-Hinweis: die Demo hat ihren eigenen Knopf
   if (root && root.isConnected) return;
-  document.title = 'BWL Max – Probier’s aus: Lernzettel, Karteikarten, Quiz & Podcast in Sekunden';
+  document.title = L('BWL Max – Probier’s aus: Lernzettel, Karteikarten, Quiz & Podcast in Sekunden', 'BWL Max – Try it: study notes, flashcards, quiz & podcast in seconds');
   document.body.style.overflow = '';
   root = h('div', { id: 'bmstart', class: 'bms' });
   document.body.prepend(root);
@@ -117,7 +119,7 @@ export async function mountStart() {
   import('./dock.js').then(m => m.mountDock()).catch(e => console.warn(e));
   window.BM_DEMO = { src: SRC_NAME };
   track('Demo geöffnet', SRC_NAME);
-  try { data = await (await fetch('/tutor/data/demo/start.json?v=1')).json(); } catch (e) { data = null; }
+  try { data = await (await fetch(DATA)).json(); } catch (e) { data = null; }
   pickScript();
 }
 
@@ -158,25 +160,26 @@ function hello() {
   const mini = h('span', { class: 'mini bms-mini' });
   const top = h('header', { class: 'bms-top' },
     h('div', { class: 'bms-tl' },
-      h('a', { class: 'brand bms-brand', href: '/', 'aria-label': 'BWL Max – zur Startseite', title: 'Zur Startseite', onclick: e => { e.preventDefault(); leave(); } }, mini, h('span', { class: 'bn' }, 'BWL Max')),
-      h('span', { class: 'bms-demo-pill' }, h('i'), 'Demo · ohne Konto')),
+      h('a', { class: 'brand bms-brand', href: '/', 'aria-label': L('BWL Max – zur Startseite', 'BWL Max – home'), title: L('Zur Startseite', 'Home'), onclick: e => { e.preventDefault(); leave(); } }, mini, h('span', { class: 'bn' }, 'BWL Max')),
+      h('span', { class: 'bms-demo-pill' }, h('i'), L('Demo · ohne Konto', 'Demo · no account'))),
     h('div', { class: 'bms-tc' },
-      h('button', { class: 'go-btn bms-topmade', type: 'button', onclick: () => cta('Oben: Mit deinem Skript') }, h('span', { class: 'bms-tmf' }, h('img', { src: '/tutor/img/max-fav-96.png', alt: '', width: 96, height: 96 })), h('span', {}, 'Mit deinem Skript loslegen'))),
+      h('button', { class: 'go-btn bms-topmade', type: 'button', onclick: () => cta('Oben: Mit deinem Skript') }, h('span', { class: 'bms-tmf' }, h('img', { src: '/tutor/img/max-fav-96.png', alt: '', width: 96, height: 96 })), h('span', {}, L('Mit deinem Skript loslegen', 'Start with your script')))),
     h('div', { class: 'bms-tr' },
-      h('button', { class: 'navlogin bms-login', type: 'button', onclick: () => cta('Oben: Anmelden', true) }, 'Anmelden'),
-      h('button', { class: 'go-btn bms-topgo', type: 'button', onclick: () => cta('Oben: Kostenlos starten') }, 'Kostenlos starten')));
+      h('button', { class: 'navlogin bms-login', type: 'button', onclick: () => cta('Oben: Anmelden', true) }, L('Anmelden', 'Log in')),
+      h('button', { class: 'go-btn bms-topgo', type: 'button', onclick: () => cta('Oben: Kostenlos starten') }, L('Kostenlos starten', 'Start for free'))));
   face(mini);
   const fEl = h('div', { class: 'bms-face' });
   bubbleEl = h('p', { class: 'bms-say', 'aria-live': 'polite' });
   const hero = h('section', { class: 'bms-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
-    h('h1', {}, 'Gute Entscheidung.', h('span', {}, ' Ab hier lernst du mit mir.')));
+    h('h1', {}, L('Gute Entscheidung.', 'Good call.'), h('span', {}, L(' Ab hier lernst du mit mir.', ' From here on you learn with me.'))));
   root.append(h('div', { class: 'bms-bg', 'aria-hidden': 'true' }), top, h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
-  say({ youtube: 'Direkt von YouTube zu mir? Gute Entscheidung. Hier lernst du schneller als mit 2×-Wiedergabe.',
-    reddit: 'Von Reddit zu mir? Gute Entscheidung. Hier gibt’s Antworten, die geprüft sind – nicht nur hochgevotet.' }[SRC]
-    || 'Gute Entscheidung, dass du hier bist. Die anderen sitzen noch an Folie 3.', 500);
+  say((EN ? { youtube: 'Straight from YouTube to me? Good call. You learn faster here than at 2× speed.',
+    reddit: 'From Reddit to me? Good call. Here the answers are checked – not just upvoted.' } : { youtube: 'Direkt von YouTube zu mir? Gute Entscheidung. Hier lernst du schneller als mit 2×-Wiedergabe.',
+    reddit: 'Von Reddit zu mir? Gute Entscheidung. Hier gibt’s Antworten, die geprüft sind – nicht nur hochgevotet.' })[SRC]
+    || L('Gute Entscheidung, dass du hier bist. Die anderen sitzen noch an Folie 3.', 'Good call coming here. The others are still on slide 3.'), 500);
 }
 let sayTok = 0;
 async function say(t, delay = 0, mood = 'idle') {
@@ -205,20 +208,20 @@ function pickScript() {
   root.classList.remove('bms-working'); fortschritt(1);
   const st = stage(); if (!st) return;
   cleanupView();
-  if (!data) { st.replaceChildren(h('p', { class: 'bms-err' }, 'Die Demo lädt gerade nicht. ', h('button', { class: 'go-btn', onclick: () => location.reload() }, 'Neu laden'))); return; }
+  if (!data) { st.replaceChildren(h('p', { class: 'bms-err' }, L('Die Demo lädt gerade nicht. ', 'The demo isn’t loading right now. '), h('button', { class: 'go-btn', onclick: () => location.reload() }, L('Neu laden', 'Reload')))); return; }
   const cards = data.skripte.map((s, k) => {
     const fc = fach(s.key);
     return h('button', { class: 'bms-doc' + (fc.ink === 'dark' ? ' ink-d' : '') + (cur && cur.key === s.key ? ' on' : ''), type: 'button', style: { ...tint(fc.c), '--k': k }, onclick: () => choose(s) },
       h('span', { class: 'bms-dtop' }, h('span', { class: 'bms-fach' }, s.fach), h('span', { class: 'bms-pdf' }, 'PDF')),
       h('b', { class: 'bms-dt' }, shy(s.titel)),
       h('span', { class: 'bms-dic', 'data-icn': '1', 'aria-hidden': 'true', html: ico(fc.ic) }),
-      h('small', { class: 'bms-din' }, 'Drin: ' + s.untertitel),
-      h('span', { class: 'bms-dfoot' }, h('span', { class: 'bms-fol' }, h('span', { 'data-icn': '1', html: ico('file') }), `${s.folien} Folien`), h('span', { class: 'bms-pick' }, 'Auswählen', h('span', { 'data-icn': '1', html: ico('right') }))));
+      h('small', { class: 'bms-din' }, L('Drin: ', 'Covers: ') + s.untertitel),
+      h('span', { class: 'bms-dfoot' }, h('span', { class: 'bms-fol' }, h('span', { 'data-icn': '1', html: ico('file') }), L(`${s.folien} Folien`, `${s.folien} slides`)), h('span', { class: 'bms-pick' }, L('Auswählen', 'Choose'), h('span', { 'data-icn': '1', html: ico('right') }))));
   });
   st.replaceChildren(h('section', { class: 'bms-s1' },
-    step(1, EMB ? 'Such dir ein Beispiel-Skript aus.' : 'Such dir ein Skript aus.', EMB ? 'Echte Vorlesungsfolien, echter Klausurstoff. Alles schon fertig gebaut – du siehst sofort das Ergebnis.' : 'Echte Vorlesungsfolien, Klausurstoff. Ich mach den Rest.'),
+    step(1, EMB ? L('Such dir ein Beispiel-Skript aus.', 'Pick a sample script.') : L('Such dir ein Skript aus.', 'Pick a script.'), EMB ? L('Echte Vorlesungsfolien, echter Klausurstoff. Alles schon fertig gebaut – du siehst sofort das Ergebnis.', 'Real lecture slides, real exam material. Everything’s already built – you see the result right away.') : L('Echte Vorlesungsfolien, Klausurstoff. Ich mach den Rest.', 'Real lecture slides, exam material. I do the rest.')),
     h('div', { class: 'bms-docs' }, cards),
-    h('p', { class: 'bms-note' }, h('span', { html: ico('check') }), EMB ? 'Genau so läuft es danach mit deinem eigenen Skript – nur eben mit deinem Stoff.' : 'Kein Konto, keine Wartezeit. Später nimmst du einfach dein eigenes Skript.')));
+    h('p', { class: 'bms-note' }, h('span', { html: ico('check') }), EMB ? L('Genau so läuft es danach mit deinem eigenen Skript – nur eben mit deinem Stoff.', 'It works exactly like this with your own script – just with your material.') : L('Kein Konto, keine Wartezeit. Später nimmst du einfach dein eigenes Skript.', 'No account, no waiting. Later you just use your own script.'))));
 }
 
 // Gast-Tutorial: Stand merken (Skript, Werkzeug, schon gebaut) – wer kurz zu Klausuren/Bibliothek wechselt, landet beim Zurückkommen wieder dort
@@ -241,6 +244,7 @@ function choose(s, still) {
 // per Promise.resolve – hier steht pro Zeile ein „Thenable“, das die Datei erst beim Abspielen lädt (und als Base64 liefert).
 function demoAudio(doc, key) {
   const p = doc.podcasts && doc.podcasts[0]; if (!p) return;
+  if (EN) { p.real = false; delete p.audio; delete p.demoFile; return; }   // Englisch: deutsche Aufnahme passt nicht – die Browser-Stimme liest den englischen Text
   p.real = true; p.voice = 'max'; p.demoFile = `/tutor/audio/demo/${key}/BWL-Max-Podcast-${{ db: 'Deckungsbeitragsrechnung', kw: 'Kapitalwertmethode', swot: 'SWOT-Analyse' }[key] || key}.mp3`;
   const cache = [];
   p.audio = p.lines.map((_, k) => ({ then(ok, bad) {
@@ -258,10 +262,10 @@ function pickFormat() {
   const tiles = ORDER.map((k, i) => { const f = F[k]; return h('button', { class: 'bms-fmt' + (f.ink === 'dark' ? ' ink-d' : ''), type: 'button', 'data-k': k, style: { ...tint(f.c), '--k': i }, onclick: e => pressed(e.currentTarget, k) },
     h('span', { class: 'bms-fi', 'data-icn': '1', html: ico(f.ic) }), h('span', { class: 'bms-ft' }, h('b', {}, f.t), h('small', {}, f.s)), h('span', { class: 'bms-fgo', 'data-icn': '1', html: ico('right') })); });
   st.replaceChildren(h('section', { class: 'bms-s2' },
-    h('div', { class: 'bms-chosen' }, h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico('file') }), h('span', {}, h('small', {}, 'Dein Skript'), h('b', {}, cur.doc.name)), h('button', { class: 'btn sm bms-change', type: 'button', onclick: () => { pickScript(); stage().scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); } }, 'Ändern')),
-    step(2, 'Was soll ich dir draus bauen?', 'Such aus. Dauert bei mir zwei Sekunden – bei deiner Lerngruppe zwei Wochen.'),
+    h('div', { class: 'bms-chosen' }, h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico('file') }), h('span', {}, h('small', {}, L('Dein Skript', 'Your script')), h('b', {}, cur.doc.name)), h('button', { class: 'btn sm bms-change', type: 'button', onclick: () => { pickScript(); stage().scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); } }, L('Ändern', 'Change'))),
+    step(2, L('Was soll ich dir draus bauen?', 'What should I build from it?'), L('Such aus. Dauert bei mir zwei Sekunden – bei deiner Lerngruppe zwei Wochen.', 'Choose. Takes me two seconds – your study group two weeks.')),
     h('div', { class: 'bms-fmts' }, tiles)));
-  say(pick(['Solides Skript. Auf der Yacht hätte ich’s besser geschrieben, aber okay. Was soll ich draus bauen?', 'Gute Wahl. Jetzt sag, was du willst – um drei hab ich Tennis mit Papas Steuerberater.', 'Akzeptabel. Zettel, Karten, Quiz oder Podcast? Ich bau alle vier schneller, als du deinen Stundenplan findest.']));
+  say(pick(EN ? ['Solid script. I’d have written it better on the yacht, but fine. What should I build?', 'Good choice. Now tell me what you want – I’ve got tennis with Dad’s tax advisor at three.', 'Acceptable. Notes, cards, quiz or podcast? I build all four faster than you find your timetable.'] : ['Solides Skript. Auf der Yacht hätte ich’s besser geschrieben, aber okay. Was soll ich draus bauen?', 'Gute Wahl. Jetzt sag, was du willst – um drei hab ich Tennis mit Papas Steuerberater.', 'Akzeptabel. Zettel, Karten, Quiz oder Podcast? Ich bau alle vier schneller, als du deinen Stundenplan findest.']));
   requestAnimationFrame(() => { const r = st.getBoundingClientRect(); if (r.top > innerHeight * .55 || r.top < 0) st.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); });
 }
 // Gewählte Kachel kurz „drücken“, dann geht’s in die Arbeitsfläche
@@ -283,15 +287,15 @@ function work(k) {
   const more = h('div', { class: 'bms-morew' });
   extra = 0;
   const fc = fach(cur.key);
-  const sub = h('small', {}, 'Skript wechseln');
+  const sub = h('small', {}, L('Skript wechseln', 'Change script'));
   ws = { body, sub, area, more };
   st.replaceChildren(h('section', { class: 'bms-work' },
     h('div', { class: 'bms-whead' },
-      h('button', { class: 'bms-wdoc', type: 'button', title: 'Anderes Skript wählen', onclick: () => { pickScript(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } },
+      h('button', { class: 'bms-wdoc', type: 'button', title: L('Anderes Skript wählen', 'Pick another script'), onclick: () => { pickScript(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } },
         h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico(fc.ic) }), h('b', {}, cur.titel), sub),
       area,
-      h('button', { class: 'bms-dl bms-dl-s', type: 'button', title: 'Als Datei herunterladen – kostenlos, ohne Konto', onclick: () => download() }, h('span', { 'data-icn': '1', html: ico('download') }), 'Herunterladen'),
-      EMB ? h('button', { class: 'go-btn bmt-own bmt-own-s', type: 'button', onclick: () => { track('Tutorial: eigenes Skript oben', ''); hochladen(); } }, h('span', { 'data-icn': '1', html: ico('upload') }), 'Eigenes Skript hochladen') : null),
+      h('button', { class: 'bms-dl bms-dl-s', type: 'button', title: L('Als Datei herunterladen – kostenlos, ohne Konto', 'Download as a file – free, no account'), onclick: () => download() }, h('span', { 'data-icn': '1', html: ico('download') }), L('Herunterladen', 'Download')),
+      EMB ? h('button', { class: 'go-btn bmt-own bmt-own-s', type: 'button', onclick: () => { track('Tutorial: eigenes Skript oben', ''); hochladen(); } }, h('span', { 'data-icn': '1', html: ico('upload') }), L('Eigenes Skript hochladen', 'Upload your own script')) : null),
     body,
     more,
     band()));
@@ -307,21 +311,21 @@ async function open(k, arg) {
   cleanupView();
   fmt = k; merkStand();
   { const f0 = F[k]; ws.area.className = 'bms-area' + (f0.ink === 'dark' ? ' ink-d' : ''); for (const [n, v] of Object.entries(tint(f0.c))) ws.area.style.setProperty(n, v); ws.area.replaceChildren(h('span', { class: 'bms-ai', 'data-icn': '1', html: ico(f0.ic) }), h('b', {}, f0.t)); }
-  ws.sub.textContent = 'Skript wechseln'; ws.sub.classList.remove('busy');
+  ws.sub.textContent = L('Skript wechseln', 'Change script'); ws.sub.classList.remove('busy');
   const f = F[k], fresh = !made.has(k);
   const inner = h('div', { class: 'bms-vin' });
   const ctx = { doc: S.doc, arg: arg !== undefined ? arg : k === 'quiz' ? 'q-' + S.doc.quizzes[0].id : null, go: (t, x) => (t === fmt ? open(t, x || null) : EMB && F[t] ? open(t, x || null) : cta('Weiter: ' + t)), ask: t => askMax(t) };
   if (fresh) { inner.classList.add('bms-pre'); track('Demo erstellt', `${cur.key} · ${k}`); ws.sub.textContent = f.h; ws.sub.classList.add('busy'); }
   // Vorab: kurz sichtbar „Max erstellt …“ (eigene Bühne in Bereichsfarbe), dann baut sich das Ergebnis auf
   if (fresh && !RM) {
-    const NAME = { zettel: 'deinen Lernzettel', karten: 'deine Karteikarten', quiz: 'dein Quiz', podcast: 'deinen Podcast' }[k] || 'das';
-    const SCHR = { zettel: ['Skript lesen', 'Das Wichtigste rausziehen', 'Lernzettel mit Mindmap schreiben'], karten: ['Skript lesen', 'Klausurfragen finden', 'Karteikarten schreiben'], quiz: ['Skript lesen', 'Typische Klausurfragen bauen', 'Lösungen nachrechnen'], podcast: ['Skript lesen', 'Gespräch schreiben', 'Stimmen einsprechen'] }[k] || ['Skript lesen', 'Bauen', 'Prüfen'];
+    const NAME = (EN ? { zettel: 'your study notes', karten: 'your flashcards', quiz: 'your quiz', podcast: 'your podcast' } : { zettel: 'deinen Lernzettel', karten: 'deine Karteikarten', quiz: 'dein Quiz', podcast: 'deinen Podcast' })[k] || L('das', 'it');
+    const SCHR = (EN ? { zettel: ['Reading the script', 'Pulling out the essentials', 'Writing notes with a mind map'], karten: ['Reading the script', 'Finding exam questions', 'Writing flashcards'], quiz: ['Reading the script', 'Building typical exam questions', 'Double-checking the answers'], podcast: ['Reading the script', 'Writing the conversation', 'Recording the voices'] } : { zettel: ['Skript lesen', 'Das Wichtigste rausziehen', 'Lernzettel mit Mindmap schreiben'], karten: ['Skript lesen', 'Klausurfragen finden', 'Karteikarten schreiben'], quiz: ['Skript lesen', 'Typische Klausurfragen bauen', 'Lösungen nachrechnen'], podcast: ['Skript lesen', 'Gespräch schreiben', 'Stimmen einsprechen'] })[k] || L(['Skript lesen', 'Bauen', 'Prüfen'], ['Reading', 'Building', 'Checking']);
     const mx = h('div', { class: 'bms-mk-face' });
     const fun = h('div', { class: 'bms-mk-fun', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4, 5].map(i => h('span', { style: { '--i': i }, 'data-icn': '1', html: ico(f.ic) })));
     const liste = h('ul', { class: 'bms-mk-ls' }, SCHR.map((t, i) => h('li', { style: { '--i': i } }, h('span', { class: 'bms-mk-ck', 'data-icn': '1', html: ico('check') }), t)));
     const card = h('div', { class: 'bms-mk-c' + (f.ink === 'dark' ? ' ink-d' : ''), style: tint(f.c) },
       h('div', { class: 'bms-mk-top' }, fun, mx, h('span', { class: 'bms-mk-i', 'data-icn': '1', html: ico(f.ic) })),
-      h('b', {}, `Max erstellt ${NAME} …`), h('small', {}, cur.titel), liste, h('div', { class: 'bms-mk-bar' }, h('i')));
+      h('b', {}, L(`Max erstellt ${NAME} …`, `Max is building ${NAME} …`)), h('small', {}, cur.titel), liste, h('div', { class: 'bms-mk-bar' }, h('i')));
     const stage = h('div', { class: 'bms-mk' }, card);
     ws.body.replaceChildren(stage);
     const mf = face(mx, { follow: false }); mf.set('think');
@@ -352,7 +356,7 @@ async function open(k, arg) {
     made.add(k); merkStand();
     ws.body.style.minHeight = '';
     root.classList.add('bms-made');
-    ws.sub.textContent = 'Skript wechseln'; ws.sub.classList.remove('busy');
+    ws.sub.textContent = L('Skript wechseln', 'Change script'); ws.sub.classList.remove('busy');
     if (!extra) offerMore();
   } else inner.classList.add('bms-in');
 }
@@ -363,11 +367,11 @@ function offerMore() {
   extra = 1;
   const rest = ['podcast', ...ORDER.filter(x => x !== 'podcast')].filter(x => x !== fmt);
   const tiles = rest.map((k, i) => { const f = F[k]; return h('button', { class: 'bms-fmt' + (f.ink === 'dark' ? ' ink-d' : '') + (i === 0 ? ' bms-top1' : ''), type: 'button', 'data-k': k, style: { ...tint(f.c), '--k': i }, onclick: e => takeMore(e.currentTarget, k) },
-    i === 0 ? h('span', { class: 'bms-tip' }, 'Empfohlen') : null,
+    i === 0 ? h('span', { class: 'bms-tip' }, L('Empfohlen', 'Recommended')) : null,
     h('span', { class: 'bms-fi', 'data-icn': '1', html: ico(f.ic) }), h('span', { class: 'bms-ft' }, h('b', {}, f.t), h('small', {}, f.s)), h('span', { class: 'bms-fgo', 'data-icn': '1', html: ico('right') })); });
   ws.more.replaceChildren(h('section', { class: 'bms-more' },
-    h('div', { class: 'bms-eye' }, 'Eins geht noch'),
-    h('h3', {}, 'Soll ich dir noch was draus bauen?'),
+    h('div', { class: 'bms-eye' }, L('Eins geht noch', 'One more')),
+    h('h3', {}, L('Soll ich dir noch was draus bauen?', 'Want me to build something else from it?')),
     h('div', { class: 'bms-fmts bms-fmts3' }, tiles)));
 }
 async function takeMore(el, k) {
@@ -464,11 +468,11 @@ function band() {
   const fEl = h('div', { class: 'bms-bface' });
   const el = h('section', { class: 'bms-band' },
     h('div', { class: 'bms-bl' }, fEl,
-      h('div', {}, h('div', { class: 'bms-eye' }, EMB ? 'Schritt 4 · Und jetzt du' : 'Und jetzt du'), h('h2', {}, 'Das war mein Beispiel. ', h('span', {}, 'Jetzt dein Skript.')),
-        h('p', {}, EMB ? 'Genau so – nur aus deinen Vorlesungsfolien. Lad dein Skript hoch, such dir aus, was ich bauen soll, und es ist in Minuten fertig. Ein Konto brauchst du erst, wenn dein Ergebnis bereit ist.' : 'Lad deine Vorlesungsfolien hoch – ich bau dir daraus Lernzettel, Karteikarten, Quiz und Podcast. Genau dein Stoff, genau deine Klausur.'))),
+      h('div', {}, h('div', { class: 'bms-eye' }, EMB ? L('Schritt 4 · Und jetzt du', 'Step 4 · Your turn') : L('Und jetzt du', 'Your turn')), h('h2', {}, L('Das war mein Beispiel. ', 'That was my sample. '), h('span', {}, L('Jetzt dein Skript.', 'Now your script.'))),
+        h('p', {}, EMB ? L('Genau so – nur aus deinen Vorlesungsfolien. Lad dein Skript hoch, such dir aus, was ich bauen soll, und es ist in Minuten fertig. Ein Konto brauchst du erst, wenn dein Ergebnis bereit ist.', 'Exactly like this – just from your lecture slides. Upload your script, pick what I should build, and it’s ready in minutes. You only need an account once your result is ready.') : L('Lad deine Vorlesungsfolien hoch – ich bau dir daraus Lernzettel, Karteikarten, Quiz und Podcast. Genau dein Stoff, genau deine Klausur.', 'Upload your lecture slides – I’ll turn them into study notes, flashcards, a quiz and a podcast. Your material, your exam.')))),
     h('div', { class: 'bms-br' },
-      h('button', { class: 'go-btn go-lg bms-hero-btn', type: 'button', onclick: () => EMB ? hochladen() : cta('Hero-Knopf') }, EMB ? 'Mein Skript hochladen' : 'Mit meinem Skript loslegen'),
-      h('small', {}, h('span', { html: ico('check') }), EMB ? 'PDF, PowerPoint, Word oder Foto · kostenlos' : 'Kostenloses Konto · mit Google oder E-Mail · keine Kreditkarte')));
+      h('button', { class: 'go-btn go-lg bms-hero-btn', type: 'button', onclick: () => EMB ? hochladen() : cta('Hero-Knopf') }, EMB ? L('Mein Skript hochladen', 'Upload my script') : L('Mit meinem Skript loslegen', 'Start with my script')),
+      h('small', {}, h('span', { html: ico('check') }), EMB ? L('PDF, PowerPoint, Word oder Foto · kostenlos', 'PDF, PowerPoint, Word or photo · free') : L('Kostenloses Konto · mit Google oder E-Mail · keine Kreditkarte', 'Free account · with Google or email · no credit card'))));
   const fc = face(fEl, {}); setTimeout(() => fc.set('smug'), 300);
   return el;
 }
@@ -489,12 +493,12 @@ async function cta(where, login = false) {
   // Im Anmeldefenster: deutlich „Zurück zur Demo“ (schließt nur das Fenster)
   let n = 0; const t = setInterval(() => {
     const m = document.querySelector('.modal.login');
-    if (m && !m.querySelector('.bms-back')) m.prepend(h('button', { class: 'bms-back', type: 'button', onclick: () => { const x = m.querySelector('.lclose, .mx'); if (x) x.click(); else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } }, h('span', { 'data-icn': '1', html: ico('left') }), 'Zurück zur Demo'));
+    if (m && !m.querySelector('.bms-back')) m.prepend(h('button', { class: 'bms-back', type: 'button', onclick: () => { const x = m.querySelector('.lclose, .mx'); if (x) x.click(); else document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); } }, h('span', { 'data-icn': '1', html: ico('left') }), L('Zurück zur Demo', 'Back to the demo')));
     if (m || ++n > 60) clearInterval(t);
   }, 40);
   const ok = login ? await openLogin({ why }) : await openAuth({
-    registerTitle: 'Jetzt mit deinem Skript – kostenlos',
-    registerSub: 'Kostenloses Konto in 30 Sekunden. Danach lädst du dein Skript hoch und ich bau dir alles aus deinem Stoff.',
-    loginTitle: 'Willkommen zurück', why });
+    registerTitle: L('Jetzt mit deinem Skript – kostenlos', 'Now with your script – free'),
+    registerSub: L('Kostenloses Konto in 30 Sekunden. Danach lädst du dein Skript hoch und ich bau dir alles aus deinem Stoff.', 'Free account in 30 seconds. Then you upload your script and I build everything from your material.'),
+    loginTitle: L('Willkommen zurück', 'Welcome back'), why });
   if (ok && getAccount()) finish();
 }
