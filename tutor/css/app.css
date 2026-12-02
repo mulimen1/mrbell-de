@@ -10933,3 +10933,12 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 .tile .pf-go { align-self: start; justify-self: start; margin: 14px 0 6px; }
 .tile:hover .pf-go { transform: translateX(3px); }
 .tile .pf-go .hb-pp svg { width: 18px; height: 18px; }
+
+/* Laptop (Max unten rechts angetippt): Textfeld breit – „Dokument“ wandert in die untere Reihe, das Zahnrad steht neben den drei Punkten. Die Leiste selbst bleibt gleich groß. */
+@media (min-width: 601px) {
+  .asst:not(.stage) .ai-isl > .ai-att { order: 9; height: 46px; padding: 0 12px 0 10px; gap: 5px; margin: 0 0 0 auto; }
+  .asst:not(.stage) .ai-isl > .ai-cfg { margin-left: 0; }
+  .asst:not(.stage) .ai-isl > .ai-att:not([hidden]) ~ .ai-talk { margin: 0; padding: 0 14px 0 11px; }
+  .asst:not(.stage) .ai-isl > .ai-att:not([hidden]) ~ .ai-talk:not(:has(~ .ai-tourb:not([hidden]))) { margin: 0 auto 0 0; }
+  .asst:not(.stage) .ai-isl > .ai-att:not([hidden]) ~ .ai-tourb { margin: 0 auto 0 0; padding: 0 13px 0 11px; gap: 7px; }
+}
