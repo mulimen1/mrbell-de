@@ -285,7 +285,9 @@ export default async function middleware(req, ctx) {
     // Lernseiten (bwlmax.de/lernen/…) zählen wie die Startseite, mit Seitenpfad
     const lern = bwlmax && /^\/lernen(\/[a-z0-9-]+)?\/?$/.test(url.pathname);
     if (start || recht || lern) bmSeite(req, ctx, url, bwlmax, recht);
-    if (bwlmax && start) return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/tutor/index.html', url).toString() } });
+    // App-Einstiege mit Parametern (?thema=, ?q=, utm_…, gclid) sind keine eigenen Seiten: crawlen ja, indexieren nein
+    const param = /[?&](thema|q|konto|fp|gclid|gbraid|wbraid|gad_source|utm_[a-z]+)=/i.test(url.search);
+    if (bwlmax && start) return new Response(null, { headers: param ? { 'x-middleware-rewrite': new URL('/tutor/index.html', url).toString(), 'x-robots-tag': 'noindex, follow' } : { 'x-middleware-rewrite': new URL('/tutor/index.html', url).toString() } });
     if (recht) return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/tutor/legal/' + recht + '.html', url).toString() } });
     return weiter();
   }

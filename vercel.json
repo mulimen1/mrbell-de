@@ -2,6 +2,171 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/tutor/lernen/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/lernen",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/rechner/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/rechner",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/lernen/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/lernen/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/rechner/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/rechner/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/tools/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/tools/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/ueber/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/ueber/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/lernen/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/lernen",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/rechner/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/rechner",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/lernen/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/lernen/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/rechner/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/rechner/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/tools/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/tools/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/ueber/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?mrbell\\.de"
+        }
+      ],
+      "destination": "https://www.bwlmax.de/ueber/:slug",
+      "permanent": true
+    },
+    {
       "source": "/blog",
       "destination": "/",
       "permanent": true
