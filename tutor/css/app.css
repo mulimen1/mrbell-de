@@ -11099,8 +11099,8 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 html.bm-kopflos .topbar, html.bm-kopflos .rm-corner { display: none !important; }
 html.bm-kopf-neu .topbar { animation: bmkopf .7s cubic-bezier(.16,1,.3,1) both; }
 @keyframes bmkopf { from { opacity: 0; transform: translateY(-22px); } }
-html:not(.bm-kopflos) .bms-emb .bmt-steps { display: none; }
-.bms-emb .bmt-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 0 0 30px; }
+html:not(.bm-kopflos) .bms-emb .bmt-top { display: none; }
+.bms-emb .bmt-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 0; }
 .bms-emb .bmt-steps li { justify-content: center; gap: 12px; height: 58px; padding: 0 16px; border-radius: 999px; background: var(--bmsCard); box-shadow: 0 0 0 1px var(--bmsLine), var(--bmsShadow); color: var(--bmsMute); font: 700 17px var(--sans); letter-spacing: -.01em; transform: none; white-space: nowrap; overflow: hidden; }
 .bms-emb .bmt-steps .bmt-t { overflow: hidden; text-overflow: ellipsis; }
 .bms-emb .bmt-steps .bmt-n { flex: none; width: 32px; height: 32px; font: 800 15px var(--sans); background: var(--bmsCard2); color: var(--bmsInk); }
@@ -11153,3 +11153,29 @@ html.bm-kopflos .hs-gast .bms-emb .bmt-hero { padding-top: 0; }
 @keyframes bmsmkspin { to { transform: rotate(360deg); } }
 @keyframes bmsmkout { to { opacity: 0; transform: translateY(-10px) scale(1.04); } }
 @media (prefers-reduced-motion: reduce) { .bms-mk-face, .bms-mk-top .bms-mk-i, .bms-mk-fun span, .bms-mk-ls li.on .bms-mk-ck, .bms-mk-c.fertig, html.bm-kopf-neu .topbar { animation: none !important; } }
+/* Kopf-Ersatz im Gast-Tutorial: Logo links, Schritte, Anmelden rechts */
+.bms-emb .bmt-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; margin: 0 0 30px; }
+.bms-emb .bmt-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bmsInk); text-decoration: none; font: 850 21px var(--sans); letter-spacing: -.03em; white-space: nowrap; }
+.bms-emb .bmt-brand img { width: 40px; height: 40px; border-radius: 50%; box-shadow: 0 0 0 1px var(--bmsLine), var(--bmsShadow); background: #fff; }
+.bms-emb .bmt-login { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; height: 58px; padding: 0 26px; border-radius: 999px; background: var(--bmsCard); box-shadow: 0 0 0 1.5px var(--bmsLine), var(--bmsShadow); color: var(--bmsInk); font: 750 16.5px var(--sans); white-space: nowrap; transition: transform .2s, box-shadow .2s; }
+.bms-emb .bmt-login:hover { transform: translateY(-1px); box-shadow: 0 0 0 1.5px var(--bmsInk), var(--bmsShadow); }
+.bms-emb .bmt-login:focus-visible { outline: 3px solid #2a7fe8; outline-offset: 2px; }
+.bms-emb.bms-working .bmt-top { margin-bottom: 22px; }
+@media (max-width: 1500px) { .bms-emb .bmt-steps li { font-size: 15px; gap: 9px; padding: 0 12px; } .bms-emb .bmt-steps .bmt-n { width: 28px; height: 28px; font-size: 13.5px; } .bms-emb .bmt-brand b { font-size: 19px; } }
+@media (max-width: 1180px) { .bms-emb .bmt-brand b { display: none; } }
+@media (max-width: 900px) { .bms-emb .bmt-top { gap: 10px; } .bms-emb .bmt-login { height: 52px; padding: 0 18px; font-size: 15px; } }
+@media (max-width: 760px) {
+  .bms-emb .bmt-top { grid-template-columns: auto auto; grid-template-areas: 'brand login' 'steps steps'; row-gap: 16px; margin-bottom: 22px; }
+  .bms-emb .bmt-brand { grid-area: brand; } .bms-emb .bmt-brand b { display: inline; font-size: 19px; }
+  .bms-emb .bmt-login { grid-area: login; justify-self: end; height: 42px; padding: 0 18px; font-size: 14.5px; }
+  .bms-emb .bmt-steps { grid-area: steps; }
+}
+/* Gast-Tutorial: Schritt-Überschriften exakt mittig (die Nummer steht schon oben in der Schrittleiste) */
+.bms-emb .bms-sh { flex-direction: column; justify-content: center; align-items: center; gap: 0; text-align: center; margin: 34px auto 22px; max-width: 760px; }
+.bms-emb .bms-sh .bms-n { display: none; }
+.bms-emb .bms-sh h2 { text-wrap: balance; }
+.bms-emb .bms-sh p { margin-top: 8px; text-wrap: balance; }
+@media (max-width: 600px) { .bms-emb .bms-sh { align-items: center; justify-content: center; margin: 26px auto 16px; } }
+/* Ohne weiße Kästen: Podcast-Status („KI-Stimmen: …“) und Hinweiszeile im Tutorial stehen frei auf dem Hintergrund */
+html[data-nv] .pstat-st, html[data-theme="dark"] .bms .pstat-st, .bms .pstat-st { background: none !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+.bms .bms-note { text-shadow: none; }

@@ -31,6 +31,7 @@ const FACH = { db: { c: ['#f7c948', '#d18e06'], ink: 'dark', ic: 'calc' }, kw: {
 const fach = k => FACH[k] || FACH.db;
 
 let root = null, data = null, cur = null, fmt = null, made = new Set(), viewClean = null, offAcc = null, busy = 0, offPop = null;
+const pick = a => a[Math.floor(Math.random() * a.length)];
 let EMB = null;   // eingebettet (Gast-Startseite in der App): { el, onUpload } – sonst eigene Seite bwlmax.de/start
 
 // Gast-Startseite in der App: dieselbe Demo als Tutorial – Beispiel-Skript → Werkzeug → fertiges Ergebnis (ansehen + herunterladen) → eigenes Skript hochladen
@@ -48,7 +49,12 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   window.BM_DEMO = { src: 'Gastseite' };
   track('Tutorial geöffnet', 'Gastseite');
   try { data = data || await (await fetch('/tutor/data/demo/start.json?v=1')).json(); } catch (e) { data = null; }
-  if (root && root.isConnected) pickScript();
+  if (!root || !root.isConnected) return;
+  const st = holStand(), s = st && data && data.skripte.find(x => x.key === st.key);
+  if (!s) return pickScript();
+  choose(s, true);
+  if (st.fmt && F[st.fmt]) { made = new Set((st.made || []).filter(k => F[k])); work(st.fmt); }
+  else pickFormat();
 }
 function schonErstellt() { try { return !!(localStorage.getItem('bm.gastErstellt') || localStorage.getItem('bm.gastGebaut')); } catch (e) { return false; } }
 // Erstes Ergebnis fertig: Kopfleiste einblenden (mit kurzem Auftritt) und merken
@@ -82,14 +88,16 @@ function helloEmb() {
   stepsEl = h('ol', { class: 'bmt-steps', 'aria-label': 'So läuft’s' }, SCHRITTE.map((t, i) => h('li', {}, h('span', { class: 'bmt-n' }, String(i + 1)), h('span', { class: 'bmt-t' }, t))));
   const hero = h('section', { class: 'bms-hero bmt-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
-    h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')),
-    // Anmelden für Bestandskunden: schlichter Textlink statt eigener Knopf
-    h('button', { class: 'bmt-konto', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto'));
-  // Die Schritte stehen groß ganz oben – an der Stelle der Kopfleiste, die erst nach dem ersten Ergebnis kommt
-  root.append(h('main', { class: 'bms-main' }, stepsEl, hero, h('div', { class: 'bms-stage' })));
+    h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')));
+  // Oben statt der Kopfleiste (kommt erst nach dem ersten Ergebnis): BWL-Max-Logo · die 4 Schritte · Anmelden
+  const top = h('div', { class: 'bmt-top' },
+    h('a', { class: 'bmt-brand', href: '/', 'aria-label': 'BWL Max' }, h('img', { src: '/tutor/img/max-fav-96.png?v=20', alt: '', width: 40, height: 40 }), h('b', {}, 'BWL Max')),
+    stepsEl,
+    h('button', { class: 'bmt-login', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Anmelden'));
+  root.append(top, h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
-  say('Kein Konto, kein Upload: Such dir ein Beispiel aus. In zwei Sekunden siehst du, was du bekommst.', 400);
+  say(pick(['Ich hab drei Skripte schon fertig gebaut, während du noch die Folie 2 gelesen hast. Such dir eins aus.', 'Kein Konto, kein Upload, kein Stress. Such dir ein Skript aus und schau zu, wie ein Einserkandidat arbeitet.', 'Such dir ein Beispiel aus. Ich bau das schneller, als dein Tutor deine Mail beantwortet.']), 400);
 }
 
 export async function mountStart() {
@@ -207,14 +215,19 @@ function pickScript() {
     h('p', { class: 'bms-note' }, h('span', { html: ico('check') }), EMB ? 'Genau so läuft es danach mit deinem eigenen Skript – nur eben mit deinem Stoff.' : 'Kein Konto, keine Wartezeit. Später nimmst du einfach dein eigenes Skript.')));
 }
 
-function choose(s) {
+// Gast-Tutorial: Stand merken (Skript, Werkzeug, schon gebaut) – wer kurz zu Klausuren/Bibliothek wechselt, landet beim Zurückkommen wieder dort
+function merkStand() { if (!EMB || !cur) return; try { sessionStorage.setItem('bm.tutStand', JSON.stringify({ key: cur.key, fmt, made: [...made] })); } catch (e) {} }
+function holStand() { try { return JSON.parse(sessionStorage.getItem('bm.tutStand') || 'null'); } catch (e) { return null; } }
+function choose(s, still) {
   cur = s; made = new Set(); fmt = null;
   window.BM_DEMO = { src: SRC_NAME, titel: s.titel, fach: s.fach };
   root.classList.remove('bms-made');
   S.doc = migrate(JSON.parse(JSON.stringify(s.doc)));   // frische Kopie: Fortschritt in der Demo bleibt nur im Speicher
   S.doc.mistakes = [];
   demoAudio(S.doc, s.key);
+  if (still) return;
   track('Demo Skript gewählt', s.key);
+  merkStand();
   pickFormat();
 }
 
@@ -242,7 +255,7 @@ function pickFormat() {
     h('div', { class: 'bms-chosen' }, h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico('file') }), h('span', {}, h('small', {}, 'Dein Skript'), h('b', {}, cur.doc.name)), h('button', { class: 'btn sm bms-change', type: 'button', onclick: () => { pickScript(); stage().scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); } }, 'Ändern')),
     step(2, 'Was soll ich dir draus bauen?', 'Such aus. Dauert bei mir zwei Sekunden – bei deiner Lerngruppe zwei Wochen.'),
     h('div', { class: 'bms-fmts' }, tiles)));
-  say('Gutes Skript. Jetzt sag mir, was du brauchst.');
+  say(pick(['Solides Skript. Hätte ich besser geschrieben, aber okay. Was soll ich draus bauen?', 'Gute Wahl. Jetzt sag, was du willst. Ich hab um drei Tennis.', 'Das Skript ist akzeptabel. Zettel, Karten, Quiz oder Podcast? Mach schnell.']));
   requestAnimationFrame(() => { const r = st.getBoundingClientRect(); if (r.top > innerHeight * .55 || r.top < 0) st.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); });
 }
 // Gewählte Kachel kurz „drücken“, dann geht’s in die Arbeitsfläche
@@ -286,7 +299,7 @@ async function open(k, arg) {
   if (!ws) return;
   const my = ++busy;
   cleanupView();
-  fmt = k;
+  fmt = k; merkStand();
   { const f0 = F[k]; ws.area.className = 'bms-area' + (f0.ink === 'dark' ? ' ink-d' : ''); for (const [n, v] of Object.entries(tint(f0.c))) ws.area.style.setProperty(n, v); ws.area.replaceChildren(h('span', { class: 'bms-ai', 'data-icn': '1', html: ico(f0.ic) }), h('b', {}, f0.t)); }
   ws.sub.textContent = 'Skript wechseln'; ws.sub.classList.remove('busy');
   const f = F[k], fresh = !made.has(k);
@@ -330,7 +343,7 @@ async function open(k, arg) {
   if (fresh) {
     await build(k, inner, my);
     if (my !== busy) return;
-    made.add(k);
+    made.add(k); merkStand();
     ws.body.style.minHeight = '';
     root.classList.add('bms-made');
     ws.sub.textContent = 'Skript wechseln'; ws.sub.classList.remove('busy');

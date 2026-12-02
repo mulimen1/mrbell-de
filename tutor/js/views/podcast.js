@@ -90,7 +90,7 @@ function intro(wrap, ctx) {
       h('div', { class: 'cover' }, h('div', { class: 'eyebrow', style: { color: 'inherit', opacity: .7 } }, L('BWL Max · KI-Podcast', 'BWL Max · AI podcast')), h('h3', {}, doc.name), wave()),
       h('div', {},
         h('div', { class: 'eyebrow' }, 'Podcast'), h('h2', { style: { fontSize: '30px', letterSpacing: '-.03em', margin: '6px 0 8px' } }, L('Dein Skript zum Anhören', 'Your slides as audio')),
-        h('p', { style: { color: 'var(--mute)', marginTop: 0 } }, L('Marie erklärt, Max fragt nach – mit echten Stimmen, Beispielen und den typischen Fehlern. Perfekt für Bahn, Gym oder Spaziergang.', 'Marie explains, Max asks follow-ups – with real voices, examples and the classic mistakes. Perfect for the train, the gym or a walk.')),
+        h('p', { style: { color: 'var(--mute)', marginTop: 0 } }, L('Marie erklärt, Max fragt nach – mit KI-Stimmen, Beispielen und den typischen Fehlern. Perfekt für Bahn, Gym oder Spaziergang.', 'Marie explains, Max asks follow-ups – with AI voices, examples and the classic mistakes. Perfect for the train, the gym or a walk.')),
         h('div', { class: 'setup', style: { marginTop: '18px' } },
           h('div', { class: 'sp-row' }, h('label', { class: 'l' }, L('Stoff', 'Material')), pick.el),
           h('div', { class: 'grid' }, scopeBox, h('div', {}, h('label', { class: 'l' }, L('Länge', 'Length')), h('div', { class: 'chips' }, lens))),
@@ -165,7 +165,7 @@ function player(wrap, ctx, p) {
     nextUp(ctx, 'podcast', { title: L('Nach dem Hören', 'After listening') }));
   // Aktuelle Zeile nur innerhalb des Mitlese-Kastens scrollen – nie die ganze Seite (sonst rutscht der Player weg)
   const scrollLine = () => { const el = lines[idx]; if (!el) return; const sc = script; if (sc.scrollHeight > sc.clientHeight + 4) { const top = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - sc.clientHeight / 3; sc.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } };
-  const setStatus = () => { status.textContent = real() ? L(`Echte Stimmen: Marie & ${p.voice === 'feiern' ? 'Max nach dem Feiern' : 'Max'}`, `Real voices: Marie & ${p.voice === 'feiern' ? 'Max after the party' : 'Max'}`) : (synth && voices().length ? L('Gratis-Stimme deines Browsers', 'Your browser’s free voice') : L('Dein Browser hat keine Stimme – die Folge läuft zum Mitlesen.', 'Your browser has no voice – the episode runs as read-along.')); };
+  const setStatus = () => { status.textContent = real() ? L(`KI-Stimmen: Marie & ${p.voice === 'feiern' ? 'Max nach dem Feiern' : 'Max'}`, `AI voices: Marie & ${p.voice === 'feiern' ? 'Max after the party' : 'Max'}`) : (synth && voices().length ? L('Gratis-Stimme deines Browsers', 'Your browser’s free voice') : L('Dein Browser hat keine Stimme – die Folge läuft zum Mitlesen.', 'Your browser has no voice – the episode runs as read-along.')); };
   const setUI = () => {
     playBtn.innerHTML = ico(playing ? 'pause' : 'play');
     w.querySelectorAll('i').forEach(i => i.style.animationPlayState = playing ? 'running' : 'paused');

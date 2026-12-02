@@ -7,7 +7,7 @@ import { L } from './i18n.js';
 const BEN = () => [
   ['chat', L('Deutlich höhere Tageslimits', 'Much higher daily limits'), L('Mehr Fragen, Tafeln und Erklärungen pro Tag – auch mit Ticket gibt es ein Limit, nur ein deutlich höheres', 'More questions, boards and explanations a day – tickets have a limit too, just a much higher one')],
   ['exam', L('Probeklausuren', 'Mock exams'), L('Im Klausur-Stil, mit Zeit, Punkten und Note', 'Real exam style, with time, points and a grade')],
-  ['pod', L('Längere Podcasts', 'Longer podcasts'), L('Mit echten Stimmen – für Bahn, Gym, Spaziergang', 'With real voices – for the train, gym, a walk')],
+  ['pod', L('Längere Podcasts', 'Longer podcasts'), L('Mit KI-Stimmen – für Bahn, Gym, Spaziergang', 'With AI voices – for the train, gym, a walk')],
   ['refresh', L('Sync auf allen Geräten', 'Sync on all devices'), L('Handy, Laptop, Tablet – alles ist immer da', 'Phone, laptop, tablet – everything’s always there')],
 ];
 

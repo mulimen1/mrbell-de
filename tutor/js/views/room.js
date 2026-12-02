@@ -151,7 +151,7 @@ export function render(root, ctx = {}) {
     import('./lernen.js').then(m => {
       const docs = S.list.map(x => (S.doc && S.doc.id === x.id ? S.doc : x)).sort((a, b) => Math.max(b.used || 0, b.created || 0) - Math.max(a.used || 0, a.created || 0));
       const d = focusDocs()[0] || null;
-      pickers.replaceChildren(m.madeCount(docs) ? m.madePicker(docs) : '');   // „0 Einträge“ zeigen wir nicht
+      pickers.replaceChildren(getAccount() && m.madeCount(docs) ? m.madePicker(docs) : '');   // Gäste: nicht (sie sind noch im Tutorial)   // „0 Einträge“ zeigen wir nicht
       // Heute mit Konto: daneben „Fortschritt“ im selben Knopf-Stil (Lernzeit dieser Woche)
       if (mission() && getAccount()) import('./fortschritt.js').then(F => {
         let wert = L('Ansehen', 'View');

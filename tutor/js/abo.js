@@ -101,7 +101,7 @@ export async function openAbo({ ticket = 'semester' } = {}) {
     box.replaceChildren(x, kopf(),
       laeuft ? h('p', { class: 'tk-note' }, L(`Dein aktuelles Ticket läuft noch bis ${fmtDay(laeuft)} – das neue schließt direkt daran an.`, `Your current ticket runs until ${fmtDay(laeuft)} – the new one starts right after.`)) : null,
       h('div', { class: 'tk-opts', role: 'radiogroup', 'aria-label': L('Ticket wählen', 'Choose a ticket') }, opt('semester'), opt('monat')),
-      h('ul', { class: 'tk-feat', 'aria-label': L('Mit Ticket', 'With a ticket') }, [L('Deutlich höhere Tageslimits', 'Much higher daily limits'), L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), L('Längere Podcasts mit echten Stimmen', 'Longer podcasts with real voices'), L('Sync auf allen Geräten', 'Sync on all devices')].map(t => h('li', {}, h('span', { html: ico('check') }), t))),
+      h('ul', { class: 'tk-feat', 'aria-label': L('Mit Ticket', 'With a ticket') }, [L('Deutlich höhere Tageslimits', 'Much higher daily limits'), L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), L('Längere Podcasts mit KI-Stimmen', 'Longer podcasts with AI voices'), L('Sync auf allen Geräten', 'Sync on all devices')].map(t => h('li', {}, h('span', { html: ico('check') }), t))),
       okBox,
       weiter,
       h('p', { class: 'abo-small tk-small' }, L('Endpreis – nach § 19 UStG fällt keine Mehrwertsteuer an. Es gelten unsere ', 'Final price – no VAT is charged under § 19 UStG. Our '), h('a', { href: legal('agb'), target: '_blank', rel: 'noopener' }, L('AGB', 'terms')), L('.', ' apply.')));
