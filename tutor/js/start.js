@@ -27,7 +27,7 @@ const F = {
 const shy = t => String(t).replace('Deckungsbeitragsrechnung', 'Deckungs­beitrags­rechnung').replace('Kapitalwertmethode', 'Kapital­wert­methode');
 const ORDER = ['zettel', 'karten', 'quiz', 'podcast'];
 // Skript-Farben wie die Bereichsfarben der App (gelb = Lernzettel/Notizen, blau = Tafel, orange = Fächer/Bibliothek)
-const FACH = { db: { c: ['#f7c948', '#d18e06'], ink: 'dark', ic: 'calc' }, kw: { c: ['#5aa2f7', '#1a5fc4'], ic: 'chart' }, swot: { c: ['#f39b52', '#d9601c'], ink: 'dark', ic: 'apps' } };
+const FACH = { db: { c: ['#ffe04a', '#ff8a1f'], ink: 'dark', ic: 'calc' }, kw: { c: ['#3cc4ff', '#4b3cf0'], ic: 'chart' }, swot: { c: ['#ff7a8a', '#c42bd6'], ic: 'apps' } };
 const fach = k => FACH[k] || FACH.db;
 
 let root = null, data = null, cur = null, fmt = null, made = new Set(), viewClean = null, offAcc = null, busy = 0, offPop = null;
@@ -95,9 +95,10 @@ function helloEmb() {
     stepsEl,
     h('button', { class: 'bmt-login', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Anmelden'));
   root.append(top, h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
+  bubbleEl.parentElement.style.visibility = 'hidden';
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
-  say(pick(['Ich hab drei Skripte schon fertig gebaut, während du noch die Folie 2 gelesen hast. Such dir eins aus.', 'Kein Konto, kein Upload, kein Stress. Such dir ein Skript aus und schau zu, wie ein Einserkandidat arbeitet.', 'Such dir ein Beispiel aus. Ich bau das schneller, als dein Tutor deine Mail beantwortet.']), 400);
+  say(pick(['Moin. Drei Skripte, alles schon fertig gebaut – während du noch deinen Hafermilch-Latte bestellt hast. Such dir eins aus.', 'Papa sagt: Wer delegiert, gewinnt. Du delegierst ab jetzt an mich. Such dir ein Skript aus.', 'Kein Konto, kein Upload. Klick ein Skript an und ich zeig dir, wie man BWL besteht, ohne je in der Vorlesung gewesen zu sein.']), 700);
 }
 
 export async function mountStart() {
@@ -181,7 +182,12 @@ let sayTok = 0;
 async function say(t, delay = 0, mood = 'idle') {
   const my = ++sayTok;
   if (delay) await sleep(delay);
+  // Erst schreiben, wenn man Max auch sieht: nicht hinter der großen Begrüßung oder im Hintergrund-Tab
+  let wartete = false;
+  while (bubbleEl && my === sayTok && (document.querySelector('.ngreet') || document.hidden)) { wartete = true; await sleep(250); }
+  if (wartete) await sleep(RM ? 0 : 900);
   if (!bubbleEl || my !== sayTok) return;
+  bubbleEl.parentElement.style.visibility = '';
   bubbleEl.parentElement.classList.remove('pop'); void bubbleEl.offsetWidth; bubbleEl.parentElement.classList.add('pop');
   if (RM) { bubbleEl.textContent = t; heroFace && heroFace.set(mood); return; }
   heroFace && heroFace.set('talk');
@@ -255,7 +261,7 @@ function pickFormat() {
     h('div', { class: 'bms-chosen' }, h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico('file') }), h('span', {}, h('small', {}, 'Dein Skript'), h('b', {}, cur.doc.name)), h('button', { class: 'btn sm bms-change', type: 'button', onclick: () => { pickScript(); stage().scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); } }, 'Ändern')),
     step(2, 'Was soll ich dir draus bauen?', 'Such aus. Dauert bei mir zwei Sekunden – bei deiner Lerngruppe zwei Wochen.'),
     h('div', { class: 'bms-fmts' }, tiles)));
-  say(pick(['Solides Skript. Hätte ich besser geschrieben, aber okay. Was soll ich draus bauen?', 'Gute Wahl. Jetzt sag, was du willst. Ich hab um drei Tennis.', 'Das Skript ist akzeptabel. Zettel, Karten, Quiz oder Podcast? Mach schnell.']));
+  say(pick(['Solides Skript. Auf der Yacht hätte ich’s besser geschrieben, aber okay. Was soll ich draus bauen?', 'Gute Wahl. Jetzt sag, was du willst – um drei hab ich Tennis mit Papas Steuerberater.', 'Akzeptabel. Zettel, Karten, Quiz oder Podcast? Ich bau alle vier schneller, als du deinen Stundenplan findest.']));
   requestAnimationFrame(() => { const r = st.getBoundingClientRect(); if (r.top > innerHeight * .55 || r.top < 0) st.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); });
 }
 // Gewählte Kachel kurz „drücken“, dann geht’s in die Arbeitsfläche
