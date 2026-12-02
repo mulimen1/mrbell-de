@@ -218,7 +218,7 @@ export function gastSeite({ tour }) {
   };
   // Tutorial statt Überblick: Beispiel-Skript → Werkzeug → fertiges Ergebnis → dann das eigene Skript (Konto erst, wenn's fertig ist)
   const tut = h('div', { class: 'hs-tut' });
-  box.append(gebaut(), tut);
+  box.append(tut);
   import('./start.js').then(T => T.mountTutorial(tut, { onUpload: hoch, onLogin: () => import('./account.js').then(m => m.openLogin({ why: 'Gastseite' })) })).catch(e => console.warn(e));
   return box;
 }
