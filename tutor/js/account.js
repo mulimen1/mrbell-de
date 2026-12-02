@@ -44,6 +44,18 @@ function spamBox(email) {
       host ? h('a', { class: 'btn sm', href: host[2], target: '_blank', rel: 'noopener' }, L(`${host[1]} öffnen`, `Open ${host[1]}`), h('span', { html: ico('right') })) : null));
 }
 
+// Sicherheitscheck sichtbar machen: was gerade passiert und was man tun muss (sonst wirkt „Code schicken“ wie tot)
+function tsInfo(tsBox) {
+  const info = h('p', { class: 'lts-info', role: 'status', 'aria-live': 'polite' });
+  tsBox.addEventListener('ts', e => {
+    const s = e.detail;
+    info.textContent = s === 'start' ? L('Kurzer Sicherheitscheck …', 'Quick security check …')
+      : s === 'frage' ? L('Tippe kurz auf das Kästchen, dann schicken wir dir den Code.', 'Tap the box, then we’ll send your code.')
+      : s === 'ok' ? L('Check bestanden – dein Code wird verschickt …', 'Check passed – sending your code …') : '';
+    info.classList.toggle('wichtig', s === 'frage');
+  });
+  return info;
+}
 // mode: 'login' (E-Mail + Passwort) · 'register' (Konto erstellen, Mail bestätigen) · 'reset' (Passwort vergessen)
 export function openLogin({ title, mode = 'login', sub: sub0, why = '', strong = false, extra = null, mood = '', lean = false } = {}) {
   try { window.BM && window.BM.track('Anmeldefenster gesehen', why || (mode === 'register' ? 'Registrieren' : 'Anmelden')); } catch (e) {}
@@ -98,7 +110,7 @@ export function openLogin({ title, mode = 'login', sub: sub0, why = '', strong =
       p.inp.addEventListener('input', () => hint.classList.toggle('ok', p.inp.value.length >= 8));
       const err = h('div', { class: 'lerr', role: 'alert' });
       const tsBox = h('div', { class: 'lts' });
-      const form = h('form', { class: 'lstack' }, em, p.el, hint, tsBox, btn); tsPreload();
+      const form = h('form', { class: 'lstack' }, em, p.el, hint, tsBox, tsInfo(tsBox), btn); tsPreload();
       form.addEventListener('submit', async e => {
         e.preventDefault(); email = em.value.trim(); pw = p.inp.value;
         if (pw.length < 8) { err.textContent = L('Dein Passwort braucht mindestens 8 Zeichen.', 'Your password needs at least 8 characters.'); p.inp.focus(); return; }
@@ -122,7 +134,7 @@ export function openLogin({ title, mode = 'login', sub: sub0, why = '', strong =
       const btn = h('button', { class: 'btn primary lg lbtn', type: 'submit' }, LBL);
       const err = h('div', { class: 'lerr', role: 'alert' });
       const tsBox = h('div', { class: 'lts' });
-      const form = h('form', { class: 'lstack' }, em, p.el, tsBox, btn); tsPreload();
+      const form = h('form', { class: 'lstack' }, em, p.el, tsBox, tsInfo(tsBox), btn); tsPreload();
       form.addEventListener('submit', async e => {
         e.preventDefault(); email = em.value.trim(); pw = p.inp.value;
         if (pw.length < 8) { err.textContent = L('Dein neues Passwort braucht mindestens 8 Zeichen.', 'Your new password needs at least 8 characters.'); p.inp.focus(); return; }
@@ -163,7 +175,7 @@ export function openLogin({ title, mode = 'login', sub: sub0, why = '', strong =
       box.replaceChildren(x(), fEl, h('h3', {}, m === 'register' ? L('Bestätige deine E-Mail', 'Confirm your email') : L('Check dein Postfach', 'Check your inbox')),
         h('p', {}, L('Wir haben dir einen 6-stelligen Code an ', 'We sent a 6-digit code to '), h('b', {}, email), L(' geschickt.', '.')),
         spamBox(email),
-        inp, err, tsBox,
+        inp, err, tsBox, tsInfo(tsBox),
         h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('button', { class: 'btn sm ghost', type: 'button', onclick: () => (m === 'reset' ? reset() : register()) }, L('Andere E-Mail', 'Different email')), again));
       fc.set('idle'); setTimeout(() => inp.focus(), 60);
     };

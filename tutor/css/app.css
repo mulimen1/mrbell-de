@@ -10945,3 +10945,7 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 
 /* Rechner/Lexikon: während der Chat-Verlauf offen ist, kurz ausgeblendet */
 .dk.dk-weg { opacity: 0; pointer-events: none; transition: opacity .2s; }
+/* Sicherheitscheck beim Code-Versand: kurzer Status unter dem Kästchen */
+.lts-info { margin: 0; min-height: 0; font-size: 13px; line-height: 1.4; color: var(--mute); text-align: center; }
+.lts-info:empty { display: none; }
+.lts-info.wichtig { color: var(--ink); font-weight: 650; }

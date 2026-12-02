@@ -200,6 +200,7 @@ export function favsPane(el) { let f = 'all'; const draw = () => { if (!el.isCon
 
 // ---------- Freiwillige Synchronisierung ----------
 export function syncAsk() {
+  return null;   // Mit Konto ist immer alles auf allen Geräten – keine Frage mehr
   if (M.syncState() !== null) return null;
   return h('section', { class: 'me-ask' },
     h('div', { class: 'me-ask-i', html: ico('refresh') }),
@@ -210,6 +211,7 @@ export function syncAsk() {
       h('button', { class: 'btn', type: 'button', onclick: () => M.setSync(false) }, L('Nur dieses Gerät', 'This device only'))));
 }
 function syncCard() {
+  return null;   // kein Schalter mehr: Konto = alle Geräte
   const on = M.syncState(); if (on === null) return null;
   const inf = M.syncInfo();
   const sw = h('button', { class: 'me-switch' + (on ? ' on' : ''), type: 'button', role: 'switch', 'aria-checked': on ? 'true' : 'false', 'aria-label': L('Auf allen Geräten', 'On all devices') }, h('i'));

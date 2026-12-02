@@ -19,7 +19,7 @@ export function updateMe(fn, { quiet = false } = {}) {
 
 // ---------- Synchronisierung (freiwillig, pro Konto) ----------
 const syncAll = () => ls.get(SKEY, {}) || {};
-export function syncState(a = getAccount()) { if (!a) return null; const s = syncAll()[a.email]; return s == null ? null : !!s.on; }  // null = noch nicht gefragt
+export function syncState(a = getAccount()) { return a ? true : null; }   // Mit Konto immer auf allen Geräten (Laptop, Handy, jeder Browser) – kein „nur dieses Gerät“ mehr
 export function syncInfo(a = getAccount()) { return (a && syncAll()[a.email]) || {}; }
 function setSyncInfo(patch, a = getAccount()) { if (!a) return; const all = syncAll(); all[a.email] = Object.assign({}, all[a.email] || {}, patch); ls.set(SKEY, all); }
 
@@ -47,14 +47,19 @@ export async function pull(merge = false) {
     if (!r.daten) return;
     const srv = Object.assign(blank(), JSON.parse(r.daten)); srv.icsMap ||= {};
     const akt = Object.assign({}, srv.akt); for (const [d, m] of Object.entries(me.akt || {})) akt[d] = Math.max(akt[d] || 0, m);
-    if ((srv.stand || 0) > (me.stand || 0) || (merge && !me.faecher.length && !me.favs.length && !me.kurse.length)) { me = srv; }
+    const vereinige = (x, y, key) => { const m = new Map(); (x || []).forEach(e => m.set(e[key] || JSON.stringify(e), e)); (y || []).forEach(e => { const k = e[key] || JSON.stringify(e); if (!m.has(k)) m.set(k, e); }); return [...m.values()]; };
+    if (merge) {   // erstes Mal auf diesem Gerät: nichts verlieren – beide Seiten zusammenlegen (gleiche ID: der neuere Stand gewinnt)
+      const neu = (srv.stand || 0) > (me.stand || 0), a1 = neu ? srv : me, b1 = neu ? me : srv;
+      const z = Object.assign(blank(), a1, { faecher: vereinige(a1.faecher, b1.faecher, 'id'), favs: vereinige(a1.favs, b1.favs, 'id'), kurse: vereinige(a1.kurse, b1.kurse, 'id'), stand: Date.now() });
+      z.icsMap = Object.assign({}, b1.icsMap, a1.icsMap); me = z;
+    } else if ((srv.stand || 0) > (me.stand || 0)) { me = srv; }
     me.akt = akt; persist(); setSyncInfo({ at: Date.now(), err: '' }); emit();
   } catch (e) { setSyncInfo({ err: e.message || 'Fehler' }); }
 }
 // Beim Start und beim Zurückkommen in den Tab einmal abgleichen
 let lastPull = 0;
 function maybePull() { if (syncState() && Date.now() - lastPull > 60e3) { lastPull = Date.now(); pull(); } }
-onAccount(a => { if (a) maybePull(); });
+onAccount(a => { if (a) { const inf = syncInfo(a); if (!inf.at) { lastPull = Date.now(); pull(true).then(() => pushNow()); } else maybePull(); } });   // neues Gerät/Browser: erst holen und zusammenführen, dann hochladen
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') maybePull(); });
 
 // ---------- Lernzeit: zählt Minuten, in denen wirklich etwas passiert ----------

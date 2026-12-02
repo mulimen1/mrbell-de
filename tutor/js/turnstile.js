@@ -24,17 +24,22 @@ export function preload() { load().catch(() => {}); }
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
 export async function token(host) {
   let ts;
-  try { ts = await load(); } catch (e) { tr('Sicherheitscheck', 'skript-fehlt'); return ''; }
+  const say = st => { try { host && host.dispatchEvent(new CustomEvent('ts', { detail: st, bubbles: true })); } catch (e) {} };   // Formular zeigt dazu einen kurzen Hinweis
+  say('start');
+  try { ts = await load(); } catch (e) { tr('Sicherheitscheck', 'skript-fehlt'); say('fehlt'); return ''; }
   return new Promise(resolve => {
-    let id = null, done = false, fehler = 0;
-    const fin = v => { if (done) return; done = true; clearTimeout(tm); try { if (id !== null) ts.remove(id); } catch (e) {} resolve(v || ''); };
+    let id = null, done = false, fehler = 0, frage = false;
+    const fin = v => { if (done) return; done = true; clearTimeout(tm); clearTimeout(still); if (!v) say('aus'); try { if (id !== null) ts.remove(id); } catch (e) {} resolve(v || ''); };
     // Braucht jemand die Klick-Aufgabe, hat er dafür bis zu 2 Minuten
     const tm = setTimeout(() => { tr('Sicherheitscheck', 'zeit'); fin(''); }, 120000);
+    // Ohne Kästchen und ohne Antwort nicht ewig „Einen Moment …“ – nach 25 s weiter, dann entscheidet der Server (und sagt, was zu tun ist)
+    const still = setTimeout(() => { if (!frage) { tr('Sicherheitscheck', 'still'); fin(''); } }, 25000);
     try {
       id = ts.render(host, {
         sitekey: SITE_KEY, appearance: 'interaction-only', execution: 'render', retry: 'auto', 'retry-interval': 1500, 'refresh-expired': 'auto', 'refresh-timeout': 'auto',
         language: document.documentElement.lang === 'en' ? 'en' : 'de',
-        callback: t => fin(t),
+        callback: t => { say('ok'); fin(t); },
+        'before-interactive-callback': () => { frage = true; say('frage'); },
         'error-callback': code => { fehler++; tr('Sicherheitscheck', 'fehler-' + code); if (fehler >= 4) fin(''); return true; },   // retry: 'auto' versucht es selbst erneut
         'unsupported-callback': () => { tr('Sicherheitscheck', 'browser'); fin(''); }
       });
