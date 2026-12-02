@@ -331,8 +331,9 @@ export async function mountApp(parts) {
   if (a === 'gemerkt') { location.replace('#/app/bibliothek/gemerkt'); return; }
   if (a === 'me' && b && OLD[b]) { location.replace('#/app/' + OLD[b]); return; }
   // Eigener Stoff ohne Konto (hochgeladenes Skript, Upload-Seite) ist frei: gesperrt wird erst das fertig Gebaute (ui.js gastSperre)
+  // Excel-Tools-Übersicht ist ohne Konto frei – erst Vorlagen (#/app/excel) und Trainer brauchen ein Konto
   // Ohne Konto gibt's nur den Tutor-Raum (Themen-Tafel + Max) und „Meine Klausuren“ zum Ansehen (Beispiel-Klausuren, Anlegen braucht ein Konto). Jeder andere Bereich: erst kostenloses Konto, danach geht's genau dorthin
-  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
+  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
     // Sneak Peek: Bereich kurz zeigen (nicht klickbar), dann unscharf + Anmeldefenster passend zum Bereich – man bleibt hier
     const A = authFor(a, b);
     const NM = { tutor: L('zum Tutor', 'to the tutor'), bibliothek: L('zur Bibliothek', 'to the library'), faecher: L('zu den Fächern', 'to subjects'), ueben: L('zu Lernen', 'to Learn'), tools: L('zu den Excel-Tools', 'to Excel tools'), excel: L('zum Excel-Helfer', 'to the Excel helper'), rechner: L('zu den Rechnern', 'to the calculators'), mitschrift: L('zur Mitschrift', 'to notes'), video: L('zum Transkript', 'to transcripts') };

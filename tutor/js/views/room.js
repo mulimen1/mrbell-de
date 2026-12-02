@@ -168,8 +168,8 @@ export function render(root, ctx = {}) {
   // Mit Konto ist die Startseite die „Mission“: kein großes Chatfeld mehr (frei chatten kostet am meisten und lädt zum ChatGPT-Vergleich ein),
   // stattdessen Level, Tagesmission, Fahrplan und Tagesfrage. Nachfragen bleibt beim Lernen möglich (Tafel, Quiz, Max-Knopf).
   function mission() { return !toolsMode && !topicHead && !!document.documentElement.dataset.nv && !adsLanding() && !/[?&]q=/.test(location.search); }
-  // Heute (mit Konto): Max steht wie überall unten rechts – Antippen öffnet dieselbe Chat-Leiste wie in den anderen Bereichen. Erst beim Gespräch im Raum zieht er ein.
-  function frei() { return mission() && !!getAccount() && mode === 'home'; }
+  // Heute und Gast-Startseite: Max steht wie überall unten rechts – Antippen öffnet dieselbe Chat-Leiste wie in den anderen Bereichen. Erst beim Gespräch im Raum zieht er ein.
+  function frei() { return mission() && mode === 'home'; }   // auch ohne Konto: Antippen öffnet den Chat
   room.classList.toggle('rm-mission', mission());
   // Laptop mit Tafel: Eingabe nur unter dem Gespräch (links) – die Tafel reicht rechts bis ganz nach unten
   const placeDock = () => {

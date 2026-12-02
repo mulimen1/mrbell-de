@@ -108,6 +108,7 @@ export function render(root) {
     wrap.classList.toggle('kl-demo', isDemo);
     wrap.replaceChildren(
       head(list, isDemo),
+      isDemo ? demoBand() : null,
       list.length ? hero(list[0], isDemo) : empty(),
       list.length > 1 || (list.length && list[0].days > 0) ? line(list, today) : null,
       acc && list.length && !isDemo ? planBanner() : null,
@@ -121,14 +122,21 @@ export function render(root) {
   return () => { off1(); off2(); };
 }
 
+// Gäste: unübersehbar sagen, dass das hier nur ein Beispiel ist – und wie es zu den eigenen Klausuren kommt
+function demoBand() {
+  return h('div', { class: 'kl-demoband', role: 'note' },
+    h('span', { class: 'kl-dbi', html: ico('bulb') }),
+    h('div', {}, h('b', {}, L('Das ist ein Beispiel', 'This is an example')), h('p', {}, L('Diese Klausuren sind ausgedacht und zeigen nur, wie dein Semester hier aussieht. Leg deine eigene Klausur an – dann plant Max rückwärts bis zu deinem Termin.', 'These exams are made up and only show how your term looks here. Add your own exam – then Max plans backwards to your date.'))),
+    h('button', { class: 'kl-dbgo', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Eigene Klausur anlegen', 'Add my own exam')));
+}
 function head(list, isDemo) {
   const n = list.length;
   const sub = isDemo ? L('So sieht dein Semester aus, sobald deine Klausuren drin sind.', 'This is how your term looks once your exams are in.')
     : n ? L(`${n} ${n === 1 ? 'Klausur' : 'Klausuren'} · die nächste ${list[0].days === 0 ? 'heute' : list[0].days === 1 ? 'morgen' : 'in ' + list[0].days + ' Tagen'}`, `${n} ${n === 1 ? 'exam' : 'exams'} · next one ${list[0].days === 0 ? 'today' : list[0].days === 1 ? 'tomorrow' : 'in ' + list[0].days + ' days'}`)
     : L('Leg deine Klausuren an – Max plant rückwärts bis zum Termin.', 'Add your exams – Max plans backwards to the date.');
   return h('header', { class: 'kl-head' },
-    h('div', { class: 'kl-ht' }, h('div', { class: 'kl-eyebrow' }, semester()), h('h1', {}, L('Meine Klausuren', 'My exams')), h('p', {}, sub)),
-    h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
+    h('div', { class: 'kl-ht' }, h('div', { class: 'kl-eyebrow' }, semester()), h('h1', {}, isDemo ? L('Beispiel-Semester', 'Example term') : L('Meine Klausuren', 'My exams')), h('p', {}, sub)),
+    isDemo ? null : h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
 }
 
 function ring(rf, big, fp) {
@@ -182,6 +190,7 @@ function line(list, today) {
 function dz(x, isDemo, el) { if (!isDemo && x.f && x.f.id) import('../drop.js').then(DZ => DZ.fachAblage(el, x.f)).catch(() => {}); return el; }
 function card(x, isDemo) {
   return dz(x, isDemo, h('article', { class: 'kl-card', 'data-tone': tone(x.days), style: { '--c1': colors(x.f)[0], '--c2': colors(x.f)[1] }, onclick: e => { if (!e.target.closest('button, a')) go(x, isDemo); } },
+    isDemo ? h('span', { class: 'kl-demob' }, L('Beispiel', 'Example')) : null,
     h('div', { class: 'kl-ct' }, badge(x.f), h('span', { class: 'kl-cd' }, cdLabel(x.days))),
     h('h3', {}, x.f.name),
     h('p', { class: 'kl-when' }, M.artName(x.t.art) + ' · ' + fmt(x.t.datum, { weekday: 'short', day: 'numeric', month: 'short' }) + (x.t.zeit ? ' · ' + x.t.zeit : '') + (x.f.zielnote ? L(` · Ziel ${x.f.zielnote}`, ` · goal ${x.f.zielnote}`) : '')),

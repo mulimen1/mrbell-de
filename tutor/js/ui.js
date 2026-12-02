@@ -371,7 +371,7 @@ export function lockedPreview(wrap, { kind = 'zettel', title, text, onUnlock, ba
 // die Sachen liegen lokal und wandern beim Anmelden ins Konto (werke.js).
 export function gastSperre(wrap, { was = L('Dein Lernstoff', 'Your material'), pl = false, neu, frisch = false } = {}) {
   const ist = pl ? L('sind', 'are') : L('ist', 'is');
-  if (!wrap || !isGuest() || wrap.querySelector(':scope > .gs-over')) return;
+  if (!wrap || !isGuest() || wrap.querySelector(':scope > .gs-over') || document.documentElement.classList.contains('bm-demo')) return;   // Beispiele (Tutorial, /start) sind frei
   wrap.classList.add('gs-wrap');
   // Auch was später nachkommt (z. B. das Prüfsiegel) liegt unter der Sperre
   const zu = c => { if (c.nodeType !== 1 || c.classList.contains('gs-over')) return; c.classList.add('gs-blur'); c.setAttribute('inert', ''); c.setAttribute('aria-hidden', 'true'); };

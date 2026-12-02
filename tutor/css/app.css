@@ -10949,3 +10949,40 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 .lts-info { margin: 0; min-height: 0; font-size: 13px; line-height: 1.4; color: var(--mute); text-align: center; }
 .lts-info:empty { display: none; }
 .lts-info.wichtig { color: var(--ink); font-weight: 650; }
+/* Meine Klausuren ohne Konto: deutliches Beispiel-Band */
+.kl-demoband { display: flex; align-items: center; gap: 16px; margin: 0 0 18px; padding: 16px 18px; border-radius: 20px; background: #fff4e6; border: 2px dashed #f0a35c; color: #5a2a06; }
+.kl-demoband .kl-dbi { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f39b52; color: #fff; }
+.kl-demoband .kl-dbi .ico { width: 22px; height: 22px; }
+.kl-demoband b { display: block; font-size: 17px; font-weight: 750; letter-spacing: -.01em; }
+.kl-demoband p { margin: 2px 0 0; font-size: 14px; line-height: 1.45; color: #7a4a26; max-width: 62ch; }
+.kl-demoband .kl-dbgo { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #f39b52, #d9601c); color: #fff; font: 700 14.5px var(--sans); cursor: pointer; white-space: nowrap; }
+.kl-demoband .kl-dbgo .ico { width: 16px; height: 16px; }
+:root[data-theme="dark"] .kl-demoband { background: #2a1a0e; border-color: #8a4a1c; color: #ffe2c6; }
+:root[data-theme="dark"] .kl-demoband p { color: #e7c3a3; }
+.kl-card { position: relative; }
+.view-in.kl .kl-card .kl-demob { top: 12px; right: 12px; }
+@media (max-width: 600px) { .kl-demoband { flex-wrap: wrap; } .kl-demoband .kl-dbgo { width: 100%; justify-content: center; margin-left: 0; } }
+
+/* Gast-Startseite in der App: Demo als Tutorial (start.js mountTutorial) */
+.bms.bms-emb { min-height: 0; background: transparent; }
+.bms-emb .bms-main { max-width: 1180px; padding: 0 0 40px; }
+.bms-emb .bmt-hero { padding-top: 6px; }
+.bms-emb .bmt-hero h1 { font-size: clamp(30px, 3.4vw, 46px); margin-top: 12px; text-wrap: balance; }
+.bms-emb .bmt-hero h1 span { font-size: .78em; margin-top: 4px; }
+.bms-emb .bmt-login { margin-top: 8px; }
+.bms-emb .bmt-login .linkbtn { font: 600 14.5px var(--sans); color: var(--bmsMute); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.bms-emb.bms-working .bmt-hero { display: none; }
+.bmt-steps { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px auto 26px; padding: 0; counter-reset: none; }
+.bmt-steps li { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 6px; border-radius: 999px; background: var(--bmsCard); box-shadow: 0 0 0 1px var(--bmsLine), var(--bmsShadow); color: var(--bmsMute); font: 600 13.5px var(--sans); transition: background .25s, color .25s, transform .25s; }
+.bmt-steps .bmt-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--bmsCard2); color: var(--bmsInk); font: 750 13px var(--sans); }
+.bmt-steps li.on { background: #2a7fe8; color: #fff; transform: translateY(-1px); }
+.bmt-steps li.on .bmt-n { background: #fff; color: #2a7fe8; }
+.bmt-steps li.done { color: var(--bmsInk); }
+.bmt-steps li.done .bmt-n { background: #1fb26b; color: #fff; }
+.bms-emb.bms-working .bmt-steps { margin-top: 0; }
+@media (max-width: 600px) { .bmt-steps { gap: 6px; } .bmt-steps li { height: 32px; font-size: 12px; padding: 0 10px 0 4px; } .bmt-steps .bmt-n { width: 22px; height: 22px; font-size: 11.5px; } .bmt-steps li:not(.on) .bmt-t { display: none; } }
+.hs-gast .hs-tut { margin-top: 4px; }
+@media (max-width: 600px) { .hs-gast .bms-emb .bmt-hero { padding-top: 58px; } }
+.bms-whead .bms-dl.bms-dl-s { height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; margin-left: auto; }
+.bms-whead .bms-dl.bms-dl-s .ico { width: 17px; height: 17px; }
+@media (max-width: 600px) { .bms-whead { flex-wrap: wrap; } .bms-whead .bms-dl.bms-dl-s { margin-left: 0; } }

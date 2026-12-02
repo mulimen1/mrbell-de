@@ -200,7 +200,7 @@ function study(wrap, ctx, items, title) {
   document.addEventListener('keydown', onKey);
   draw();
   // Ohne Konto: die echten Karten liegen verschwommen da – kostenlos freischalten, dann geht's genau hier weiter
-  if (isGuest()) { const f = frischGebaut; frischGebaut = false; gastSperre(wrap, { was: L('Deine Karteikarten', 'Your flashcards'), pl: true, frisch: f, neu: () => { cleanup(); study(wrap, ctx, items, title); } }); }
+  if (isGuest() && !(ctx.doc && ctx.doc.demo)) { const f = frischGebaut; frischGebaut = false; gastSperre(wrap, { was: L('Deine Karteikarten', 'Your flashcards'), pl: true, frisch: f, neu: () => { cleanup(); study(wrap, ctx, items, title); } }); }
 }
 
 async function addOwn(wrap, ctx) {

@@ -31,6 +31,53 @@ const FACH = { db: { c: ['#f7c948', '#d18e06'], ink: 'dark', ic: 'calc' }, kw: {
 const fach = k => FACH[k] || FACH.db;
 
 let root = null, data = null, cur = null, fmt = null, made = new Set(), viewClean = null, offAcc = null, busy = 0, offPop = null;
+let EMB = null;   // eingebettet (Gast-Startseite in der App): { el, onUpload } – sonst eigene Seite bwlmax.de/start
+
+// Gast-Startseite in der App: dieselbe Demo als Tutorial – Beispiel-Skript → Werkzeug → fertiges Ergebnis (ansehen + herunterladen) → eigenes Skript hochladen
+export async function mountTutorial(el, { onUpload, onLogin } = {}) {
+  EMB = { el, onUpload, onLogin };
+  root = h('div', { class: 'bms bms-emb' });
+  el.replaceChildren(root);
+  document.documentElement.classList.add('bm-demo');   // Beispiele kosten nichts: keine KI-Aufrufe für Gäste, solange das Tutorial offen ist
+  const weg = () => { if (root && !root.isConnected) { stopTutorial(); removeEventListener('hashchange', pruef); } };
+  const pruef = () => setTimeout(weg, 60);
+  addEventListener('hashchange', pruef);
+  offAcc = onAccount(a => { if (a) stopTutorial(); });
+  helloEmb();
+  window.BM_DEMO = { src: 'Gastseite' };
+  track('Tutorial geöffnet', 'Gastseite');
+  try { data = data || await (await fetch('/tutor/data/demo/start.json?v=1')).json(); } catch (e) { data = null; }
+  if (root && root.isConnected) pickScript();
+}
+export function stopTutorial() {
+  if (!EMB) return;
+  document.documentElement.classList.remove('bm-demo');
+  cleanupView();
+  if (S.doc && S.doc.demo) S.doc = null;
+  try { delete window.BM_DEMO; } catch (e) {}
+  if (offAcc) { try { offAcc(); } catch (e) {} offAcc = null; }
+  EMB = null; root = null; cur = null; fmt = null; made = new Set(); ws = null;
+}
+// Fortschritt oben: 1 Beispiel wählen · 2 Werkzeug · 3 Ergebnis · 4 Dein Skript
+let stepsEl = null;
+const SCHRITTE = ['Beispiel-Skript wählen', 'Werkzeug wählen', 'Ergebnis ansehen', 'Dein Skript hochladen'];
+function fortschritt(n) {
+  if (!stepsEl) return;
+  [...stepsEl.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
+}
+function helloEmb() {
+  const fEl = h('div', { class: 'bms-face' });
+  bubbleEl = h('p', { class: 'bms-say', 'aria-live': 'polite' });
+  stepsEl = h('ol', { class: 'bmt-steps', 'aria-label': 'So läuft’s' }, SCHRITTE.map((t, i) => h('li', {}, h('span', { class: 'bmt-n' }, String(i + 1)), h('span', { class: 'bmt-t' }, t))));
+  const hero = h('section', { class: 'bms-hero bmt-hero' },
+    h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
+    h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')),
+    h('div', { class: 'bmt-login' }, h('button', { class: 'linkbtn', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto')));
+  root.append(h('main', { class: 'bms-main' }, hero, stepsEl, h('div', { class: 'bms-stage' })));
+  heroFace = face(fEl, {});
+  setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
+  say('Kein Konto, kein Upload: Such dir ein Beispiel aus. In zwei Sekunden siehst du, was du bekommst.', 400);
+}
 
 export async function mountStart() {
   const H = document.documentElement;
@@ -64,6 +111,7 @@ export function unmountStart() {
 
 // Angemeldet (über den großen Knopf oder irgendwo in der Demo): raus aus der Demo, rein in den Tutor zum Hochladen
 function finish() {
+  if (EMB) { stopTutorial(); return; }   // Tutorial in der App: die Seite zeichnet sich mit Konto selbst neu
   unmountStart();
   try { sessionStorage.setItem('tutor.stay', String(Date.now())); } catch (e) {}
   if (location.hash !== '#/app/tutor') location.hash = '#/app/tutor';
@@ -126,7 +174,8 @@ const tint = (c, ink) => ({ '--c1': c[0], '--c2': c[1] });
 
 // ---------- 1. Skript wählen ----------
 function pickScript() {
-  root.classList.remove('bms-working');
+  if (!root) return;
+  root.classList.remove('bms-working'); fortschritt(1);
   const st = stage(); if (!st) return;
   cleanupView();
   if (!data) { st.replaceChildren(h('p', { class: 'bms-err' }, 'Die Demo lädt gerade nicht. ', h('button', { class: 'go-btn', onclick: () => location.reload() }, 'Neu laden'))); return; }
@@ -140,9 +189,9 @@ function pickScript() {
       h('span', { class: 'bms-dfoot' }, h('span', { class: 'bms-fol' }, h('span', { 'data-icn': '1', html: ico('file') }), `${s.folien} Folien`), h('span', { class: 'bms-pick' }, 'Auswählen', h('span', { 'data-icn': '1', html: ico('right') }))));
   });
   st.replaceChildren(h('section', { class: 'bms-s1' },
-    step(1, 'Such dir ein Skript aus.', 'Echte Vorlesungsfolien, Klausurstoff. Ich mach den Rest.'),
+    step(1, EMB ? 'Such dir ein Beispiel-Skript aus.' : 'Such dir ein Skript aus.', EMB ? 'Echte Vorlesungsfolien, echter Klausurstoff. Alles schon fertig gebaut – du siehst sofort das Ergebnis.' : 'Echte Vorlesungsfolien, Klausurstoff. Ich mach den Rest.'),
     h('div', { class: 'bms-docs' }, cards),
-    h('p', { class: 'bms-note' }, h('span', { html: ico('check') }), 'Kein Konto, keine Wartezeit. Später nimmst du einfach dein eigenes Skript.')));
+    h('p', { class: 'bms-note' }, h('span', { html: ico('check') }), EMB ? 'Genau so läuft es danach mit deinem eigenen Skript – nur eben mit deinem Stoff.' : 'Kein Konto, keine Wartezeit. Später nimmst du einfach dein eigenes Skript.')));
 }
 
 function choose(s) {
@@ -172,7 +221,7 @@ function demoAudio(doc, key) {
 
 // ---------- 2. Format wählen ----------
 function pickFormat() {
-  const st = stage();
+  const st = stage(); fortschritt(2);
   const fc = fach(cur.key);
   const tiles = ORDER.map((k, i) => { const f = F[k]; return h('button', { class: 'bms-fmt' + (f.ink === 'dark' ? ' ink-d' : ''), type: 'button', 'data-k': k, style: { ...tint(f.c), '--k': i }, onclick: e => pressed(e.currentTarget, k) },
     h('span', { class: 'bms-fi', 'data-icn': '1', html: ico(f.ic) }), h('span', { class: 'bms-ft' }, h('b', {}, f.t), h('small', {}, f.s)), h('span', { class: 'bms-fgo', 'data-icn': '1', html: ico('right') })); });
@@ -208,12 +257,13 @@ function work(k) {
     h('div', { class: 'bms-whead' },
       h('button', { class: 'bms-wdoc', type: 'button', title: 'Anderes Skript wählen', onclick: () => { pickScript(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } },
         h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico(fc.ic) }), h('b', {}, cur.titel), sub),
-      area),
+      area,
+      h('button', { class: 'bms-dl bms-dl-s', type: 'button', title: 'Als Datei herunterladen – kostenlos, ohne Konto', onclick: () => download() }, h('span', { 'data-icn': '1', html: ico('download') }), 'Herunterladen')),
     body,
     more,
     band()));
-  open(k);
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  open(k); fortschritt(3);
+  if (EMB) { const t = root.getBoundingClientRect().top; if (t < 0 || t > innerHeight * .4) root.scrollIntoView({ block: 'start', behavior: 'auto' }); } else window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function cleanupView() { try { viewClean && viewClean(); } catch (e) {} viewClean = null; }
 
@@ -226,7 +276,7 @@ async function open(k, arg) {
   ws.sub.textContent = 'Skript wechseln'; ws.sub.classList.remove('busy');
   const f = F[k], fresh = !made.has(k);
   const inner = h('div', { class: 'bms-vin' });
-  const ctx = { doc: S.doc, arg: arg !== undefined ? arg : k === 'quiz' ? 'q-' + S.doc.quizzes[0].id : null, go: (t, x) => (t === fmt ? open(t, x || null) : cta('Weiter: ' + t)), ask: t => askMax(t) };
+  const ctx = { doc: S.doc, arg: arg !== undefined ? arg : k === 'quiz' ? 'q-' + S.doc.quizzes[0].id : null, go: (t, x) => (t === fmt ? open(t, x || null) : EMB && F[t] ? open(t, x || null) : cta('Weiter: ' + t)), ask: t => askMax(t) };
   if (fresh) { inner.classList.add('bms-pre'); track('Demo erstellt', `${cur.key} · ${k}`); ws.sub.textContent = f.h; ws.sub.classList.add('busy'); }
   // Vorab: kurz sichtbar „Max erstellt …“ (eigene Bühne in Bereichsfarbe), dann baut sich das Ergebnis auf
   if (fresh && !RM) {
@@ -367,13 +417,21 @@ function band() {
   const fEl = h('div', { class: 'bms-bface' });
   const el = h('section', { class: 'bms-band' },
     h('div', { class: 'bms-bl' }, fEl,
-      h('div', {}, h('div', { class: 'bms-eye' }, 'Und jetzt du'), h('h2', {}, 'Das war mein Skript. ', h('span', {}, 'Jetzt deins.')),
-        h('p', {}, 'Lad deine Vorlesungsfolien hoch – ich bau dir daraus Lernzettel, Karteikarten, Quiz und Podcast. Genau dein Stoff, genau deine Klausur.'))),
+      h('div', {}, h('div', { class: 'bms-eye' }, EMB ? 'Schritt 4 · Und jetzt du' : 'Und jetzt du'), h('h2', {}, 'Das war mein Beispiel. ', h('span', {}, 'Jetzt dein Skript.')),
+        h('p', {}, EMB ? 'Genau so – nur aus deinen Vorlesungsfolien. Lad dein Skript hoch, such dir aus, was ich bauen soll, und es ist in Minuten fertig. Ein Konto brauchst du erst, wenn dein Ergebnis bereit ist.' : 'Lad deine Vorlesungsfolien hoch – ich bau dir daraus Lernzettel, Karteikarten, Quiz und Podcast. Genau dein Stoff, genau deine Klausur.'))),
     h('div', { class: 'bms-br' },
-      h('button', { class: 'go-btn go-lg bms-hero-btn', type: 'button', onclick: () => cta('Hero-Knopf') }, 'Mit meinem Skript loslegen'),
-      h('small', {}, h('span', { html: ico('check') }), 'Kostenloses Konto · mit Google oder E-Mail · keine Kreditkarte')));
+      h('button', { class: 'go-btn go-lg bms-hero-btn', type: 'button', onclick: () => EMB ? hochladen() : cta('Hero-Knopf') }, EMB ? 'Mein Skript hochladen' : 'Mit meinem Skript loslegen'),
+      h('small', {}, h('span', { html: ico('check') }), EMB ? 'PDF, PowerPoint, Word oder Foto · kostenlos' : 'Kostenloses Konto · mit Google oder E-Mail · keine Kreditkarte')));
   const fc = face(fEl, {}); setTimeout(() => fc.set('smug'), 300);
   return el;
+}
+
+// Tutorial: eigenes Skript hochladen – ab hier normale Gast-Regeln (KI frei für das eine Ergebnis, danach Anmelden)
+function hochladen() {
+  track('Tutorial: eigenes Skript', fmt || '');
+  fortschritt(4);
+  const E = EMB; document.documentElement.classList.remove('bm-demo');
+  if (E && E.onUpload) E.onUpload();
 }
 
 // Anmeldung: die bestehende (Google + E-Mail-Code). Quelle wird mitgegeben (Ereignis „Anmeldefenster gesehen“ · Detail).
