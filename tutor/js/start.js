@@ -41,7 +41,6 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   EMB = { el, onUpload, onLogin };
   root = h('div', { class: 'bms bms-emb' });
   el.replaceChildren(root);
-  if (!schonErstellt()) document.documentElement.classList.add('bm-kopflos');   // Erst nur das Tutorial: Kopfleiste kommt, sobald das erste Ergebnis fertig ist
   document.documentElement.classList.add('bm-demo');   // Beispiele kosten nichts: keine KI-Aufrufe für Gäste, solange das Tutorial offen ist
   const weg = () => { if (root && !root.isConnected) { stopTutorial(); removeEventListener('hashchange', pruef); } };
   const pruef = () => setTimeout(weg, 60);
@@ -58,18 +57,8 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   if (st.fmt && F[st.fmt]) { made = new Set((st.made || []).filter(k => F[k])); work(st.fmt); }
   else pickFormat();
 }
-function schonErstellt() { try { return !!(localStorage.getItem('bm.gastErstellt') || localStorage.getItem('bm.gastGebaut')); } catch (e) { return false; } }
-// Erstes Ergebnis fertig: Kopfleiste einblenden (mit kurzem Auftritt) und merken
-function kopfZeigen(merken) {
-  const H = document.documentElement;
-  if (merken) try { localStorage.setItem('bm.gastErstellt', '1'); } catch (e) {}
-  if (!H.classList.contains('bm-kopflos')) return;
-  H.classList.remove('bm-kopflos');
-  if (merken && !RM) { H.classList.add('bm-kopf-neu'); setTimeout(() => H.classList.remove('bm-kopf-neu'), 1400); }
-}
 export function stopTutorial() {
   if (!EMB) return;
-  kopfZeigen(false);
   document.documentElement.classList.remove('bm-demo');
   cleanupView();
   if (S.doc && S.doc.demo) S.doc = null;
@@ -79,7 +68,6 @@ export function stopTutorial() {
 }
 // Fortschritt oben: 1 Beispiel wählen · 2 Werkzeug · 3 Ergebnis · 4 Dein Skript
 let stepsEl = null;
-const SCHRITTE = EN ? ['Pick a sample script', 'Pick a tool', 'See the result', 'Upload your script'] : ['Beispiel-Skript wählen', 'Werkzeug wählen', 'Ergebnis ansehen', 'Dein Skript hochladen'];
 function fortschritt(n) {
   if (!stepsEl) return;
   [...stepsEl.children].forEach((li, i) => { li.classList.toggle('on', i + 1 === n); li.classList.toggle('done', i + 1 < n); });
@@ -87,16 +75,13 @@ function fortschritt(n) {
 function helloEmb() {
   const fEl = h('div', { class: 'bms-face' });
   bubbleEl = h('p', { class: 'bms-say', 'aria-live': 'polite' });
-  stepsEl = h('ol', { class: 'bmt-steps', 'aria-label': L('So läuft’s', 'How it works') }, SCHRITTE.map((t, i) => h('li', {}, h('span', { class: 'bmt-n' }, String(i + 1)), h('span', { class: 'bmt-t' }, t))));
+  stepsEl = null;   // keine Schrittleiste mehr: oben steht die normale Kopfleiste
   const hero = h('section', { class: 'bms-hero bmt-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
-    h('h1', {}, L('Schau dir an, was ich aus einem Skript baue.', 'See what I build from a script.'), h('span', {}, L(' Erst am Beispiel – dann mit deinem.', ' First a sample – then yours.'))));
-  // Oben statt der Kopfleiste (kommt erst nach dem ersten Ergebnis): BWL-Max-Logo · die 4 Schritte · Anmelden
-  const top = h('div', { class: 'bmt-top' },
-    h('a', { class: 'bmt-brand', href: '/', 'aria-label': 'BWL Max' }, h('img', { src: '/tutor/img/max-fav-96.png?v=20', alt: '', width: 40, height: 40 }), h('b', {}, 'BWL Max')),
-    stepsEl,
-    h('button', { class: 'bmt-login', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, L('Anmelden', 'Log in')));
-  root.append(top, h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
+    h('h1', {}, L('Schau dir an, was ich aus einem Skript baue.', 'See what I build from a script.'), h('span', {}, L(' Erst am Beispiel – dann mit deinem.', ' First a sample – then yours.'))),
+    // Anmelden für Bestandskunden: schlichter Textlink (oben steht die normale Kopfleiste mit den Bereichen)
+    h('button', { class: 'bmt-konto', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, L('Ich hab schon ein Konto', 'I already have an account')));
+  root.append(h('main', { class: 'bms-main' }, hero, h('div', { class: 'bms-stage' })));
   bubbleEl.parentElement.style.visibility = 'hidden';
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
@@ -300,7 +285,6 @@ function work(k) {
     more,
     band()));
   open(k); fortschritt(3);
-  if (EMB) setTimeout(() => { if (EMB) kopfZeigen(true); }, RM ? 0 : 2800);   // nach der „Max erstellt …“-Bühne
   if (EMB) { const t = root.getBoundingClientRect().top; if (t < 0 || t > innerHeight * .4) root.scrollIntoView({ block: 'start', behavior: 'auto' }); } else window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function cleanupView() { try { viewClean && viewClean(); } catch (e) {} viewClean = null; }
@@ -468,7 +452,7 @@ function band() {
   const fEl = h('div', { class: 'bms-bface' });
   const el = h('section', { class: 'bms-band' },
     h('div', { class: 'bms-bl' }, fEl,
-      h('div', {}, h('div', { class: 'bms-eye' }, EMB ? L('Schritt 4 · Und jetzt du', 'Step 4 · Your turn') : L('Und jetzt du', 'Your turn')), h('h2', {}, L('Das war mein Beispiel. ', 'That was my sample. '), h('span', {}, L('Jetzt dein Skript.', 'Now your script.'))),
+      h('div', {}, h('div', { class: 'bms-eye' }, L('Und jetzt du', 'Your turn')), h('h2', {}, L('Das war mein Beispiel. ', 'That was my sample. '), h('span', {}, L('Jetzt dein Skript.', 'Now your script.'))),
         h('p', {}, EMB ? L('Genau so – nur aus deinen Vorlesungsfolien. Lad dein Skript hoch, such dir aus, was ich bauen soll, und es ist in Minuten fertig. Ein Konto brauchst du erst, wenn dein Ergebnis bereit ist.', 'Exactly like this – just from your lecture slides. Upload your script, pick what I should build, and it’s ready in minutes. You only need an account once your result is ready.') : L('Lad deine Vorlesungsfolien hoch – ich bau dir daraus Lernzettel, Karteikarten, Quiz und Podcast. Genau dein Stoff, genau deine Klausur.', 'Upload your lecture slides – I’ll turn them into study notes, flashcards, a quiz and a podcast. Your material, your exam.')))),
     h('div', { class: 'bms-br' },
       h('button', { class: 'go-btn go-lg bms-hero-btn', type: 'button', onclick: () => EMB ? hochladen() : cta('Hero-Knopf') }, EMB ? L('Mein Skript hochladen', 'Upload my script') : L('Mit meinem Skript loslegen', 'Start with my script')),
