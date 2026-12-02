@@ -66,7 +66,7 @@ function show() {
   if (!isPhone() && JSON.parse(localStorage.getItem('tutor.pendingAsk') || 'null')) return;
   }
   document.documentElement.classList.add('m-rlock');
-  const g = h('div', { class: 'm-rl-gw' });
+  const g = h('div', { class: 'm-rl-gw g-wait', 'data-gt': L('Weiter mit Google', 'Continue with Google') });
   import('./google.js').then(m => m.googleButton(g, r => { unlockRoom(); if (r.fresh) import('./welcome.js').then(w => w.welcomeFirst({ nr: +r.nr || 0 })).catch(() => {}); else import('./util.js').then(u => u.toast(L('Da bist du ja wieder.', 'There you are again.'), 3000)); })).catch(() => { g.hidden = true; });
   el = h('div', { class: 'm-rl', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Kostenloses Konto', 'Free account') },
     h('button', { class: 'm-rl-x', type: 'button', 'aria-label': L('Schließen und zurück', 'Close and go back'), onclick: back }, h('span', { html: ico('x') })),

@@ -20,13 +20,15 @@ export function save(doc = S.doc) {
 }
 export async function saveNow(doc = S.doc) { if (doc && !doc.demo) { clearTimeout(saveT); doc.used = Date.now(); await docs.put(doc); wrote(); } }
 
+// Ohne Anmeldung: Skripte, die zu einem Konto gehören (owner), bleiben verborgen – sie kommen beim Anmelden wieder
+const gast = () => { try { return !JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return true; } };
 export async function refreshList() {
-  S.list = (await docs.all()).map(d => { const alt = d.name; migrate(d); if (d.name !== alt) { docs.put(d).catch(() => {}); wrote(); } return d; });
+  S.list = (await docs.all()).filter(d => !(gast() && d.owner)).map(d => { const alt = d.name; migrate(d); if (d.name !== alt) { docs.put(d).catch(() => {}); wrote(); } return d; });
   emit(); return S.list;
 }
 export async function openDoc(id) {
   const d = await docs.get(id);
-  if (!d) return null;
+  if (!d || (gast() && d.owner)) return null;
   S.doc = migrate(d); kv.set('last', id); emit(); return S.doc;
 }
 export async function createDoc({ name, pages, chars, sample = false, generated = false, topic = '', extra = null }) {

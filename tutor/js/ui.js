@@ -151,6 +151,7 @@ export function loading(root, title, lines = [], kind = 'generic') {
 // Wartefrage: eine echte Klausurfrage (data/mc) zum Thema des Skripts, sonst ein zufälliges Thema. Antippen → richtig/falsch + Max' Spruch.
 const mischen = (a, salz) => a.map((x, i) => ({ x, k: [...(x + salz)].reduce((v, c) => (v * 31 + c.charCodeAt(0)) >>> 0, 7 + i) })).sort((p, q) => p.k - q.k).map(o => o.x);
 async function warteFrage(host, istFertig) {
+  if (L('de', 'en') === 'en') return;   // Die Wartefragen (data/mc) gibt es nur auf Deutsch – auf Englisch keine deutsche Frage einblenden
   const [FP, SP, St] = await Promise.all([import('./fahrplan.js'), import('./sprueche.js'), import('./state.js')]);
   await FP.ladeThemen();
   const alle = Object.values(FP.katalog()).flatMap(b => b.themen || []).filter(t => t.t);

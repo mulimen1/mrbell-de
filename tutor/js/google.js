@@ -21,6 +21,22 @@ function loadGis() {
 }
 
 let handler = null, inited = false;
+function initGis(g) {
+  if (inited) return;
+  g.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, itp_support: true,
+    callback: async resp => {
+      try {
+        const r = await ask('glogin', { opts: { credential: resp.credential } });
+        if (r.account?.email) ls.set('tutor.lastEmail', r.account.email);
+        setAccount(r.account, r.session);
+        try { if (r.fresh && window.BM) window.BM.track('Konto erstellt', 'Google'); } catch (e) {}   // ohne Einwilligung: nur die Anzahl
+        handler && handler(r);
+      } catch (e) { toast(e.message || L('Die Anmeldung mit Google hat nicht geklappt.', 'Signing in with Google didn’t work.'), 5000); }
+    }
+  });
+  inited = true;
+}
 // Google-Knopf sichtbar machen, sobald sein iframe geladen ist (spätestens nach 2,5 s; ohne iframe – Ersatzknopf – nach kurzer Pause)
 function gReveal(el) {
   const show = () => { if (el._gT) clearTimeout(el._gT); el._gT = 0; requestAnimationFrame(() => el.classList.remove('g-wait')); };
@@ -39,28 +55,18 @@ function gReveal(el) {
 export async function googleButton(el, onDone, tries = 0) {
   if (!el) return;
   handler = onDone;
+  // Gleich aussehender Knopf steht sofort da (CSS ::before) – auch während Googles Skript noch lädt
+  el.dataset.gt = L('Weiter mit Google', 'Continue with Google'); el.classList.add('g-wait');
   try {
     const g = await loadGis();
-    if (!inited) {
-      g.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, itp_support: true,
-        callback: async resp => {
-          try {
-            const r = await ask('glogin', { opts: { credential: resp.credential } });
-            if (r.account?.email) ls.set('tutor.lastEmail', r.account.email);
-            setAccount(r.account, r.session);
-            try { if (r.fresh && window.BM) window.BM.track('Konto erstellt', 'Google'); } catch (e) {}   // ohne Einwilligung: nur die Anzahl
-            handler && handler(r);
-          } catch (e) { toast(e.message || L('Die Anmeldung mit Google hat nicht geklappt.', 'Signing in with Google didn’t work.'), 5000); }
-        }
-      });
-      inited = true;
-    }
+    initGis(g);
     const sc = parseFloat(getComputedStyle(el).getPropertyValue('--gscale')) || 1;   // größer dargestellt (z. B. Verlassen-Fenster): schmaler zeichnen, per CSS hochskalieren
     // Breite aus dem Layout (clientWidth), nicht aus getBoundingClientRect: das Fenster skaliert beim Öffnen noch (Pop-Animation) – sonst wird der Knopf zu schmal
     const w = Math.max(200, Math.min(400, Math.round((el.clientWidth || el.parentElement?.clientWidth || 320) / sc)));
     // Platz bleibt reserviert (CSS: feste Höhe + Platzhalter), der Knopf blendet erst ein, wenn Googles Rahmen geladen ist – kein Springen/Flackern
     el.classList.add('g-wait');
+    // Sofort sichtbar: gleich aussehender Knopf (CSS ::before mit Text/Logo), Googles echter Knopf legt sich darüber, sobald er geladen ist
+    el.style.setProperty('--gw', Math.round(w * sc) + 'px');
     el.replaceChildren();
     g.accounts.id.renderButton(el, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', width: w, locale: document.documentElement.lang === 'en' ? 'en' : 'de' });
     gReveal(el);

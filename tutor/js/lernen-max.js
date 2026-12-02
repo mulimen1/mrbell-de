@@ -82,7 +82,7 @@ export function authModal({ title = 'Kostenlos weiterlernen', sub = 'Mit Google 
   let email = ''; try { email = JSON.parse(localStorage.getItem('tutor.lastEmail') || '""') || ''; } catch (e) {}
   let pw = '';
   const H = (t, ss) => `<h3>${t}</h3>${ss ? `<p>${ss}</p>` : ''}`;
-  const gBox = () => { const g = document.createElement('div'); g.className = 'lms-g'; import('/tutor/js/google.js').then(m => m.googleButton(g, r => { tr('Anmeldung begonnen', 'Google'); done(r); })).catch(() => { g.hidden = true; }); return g; };
+  const gBox = () => { const g = document.createElement('div'); g.className = 'lms-g g-wait'; g.dataset.gt = document.documentElement.lang === 'en' ? 'Continue with Google' : 'Weiter mit Google'; import('/tutor/js/google.js').then(m => m.googleButton(g, r => { tr('Anmeldung begonnen', 'Google'); done(r); })).catch(() => { g.hidden = true; }); return g; };
   const busy = (b, on, lbl) => { b.disabled = on; b.textContent = on ? 'Einen Moment …' : lbl; };
   const view = (mode, first) => {
     const reg = mode === 'register';

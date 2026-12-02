@@ -74,7 +74,7 @@ export function openLogin({ title, mode = 'login', sub: sub0, why = '', strong =
     const link = (txt, fn) => h('button', { class: 'llink', type: 'button', onclick: fn }, txt);
     const busyBtn = (btn, on, label) => { btn.disabled = on; btn.textContent = on ? L('Einen Moment …', 'One moment …') : label; };
     // Google zuerst (ein Tipp), darunter E-Mail
-    const gBox = () => { const el = h('div', { class: 'lg-g' }); setTimeout(() => import('./google.js').then(m => m.googleButton(el, r => { try { window.BM && window.BM.track('Anmeldung begonnen', 'Google'); } catch (x) {} return success(r, 'google'); })).catch(() => { el.hidden = true; }), 0); return h('div', { class: 'lg-gw' }, el, h('div', { class: 'lg-or' }, h('span', {}, L('oder mit E-Mail', 'or with email')))); };
+    const gBox = () => { const el = h('div', { class: 'lg-g g-wait', 'data-gt': L('Weiter mit Google', 'Continue with Google') }); setTimeout(() => import('./google.js').then(m => m.googleButton(el, r => { try { window.BM && window.BM.track('Anmeldung begonnen', 'Google'); } catch (x) {} return success(r, 'google'); })).catch(() => { el.hidden = true; }), 0); return h('div', { class: 'lg-gw' }, el, h('div', { class: 'lg-or' }, h('span', {}, L('oder mit E-Mail', 'or with email')))); };
 
     // ---------- Anmelden ----------
     const login = () => {
@@ -314,11 +314,11 @@ export async function openAccount() {
     promoBox(a));
   const r = await modal({ title: L('Dein Konto', 'Your account'), text: L('Alles, was du hochlädst und erstellst – Skripte, Karten, Quiz, Podcasts, Mitschriften –, liegt in deinem Konto und ist auf jedem Gerät da, auch auf dem Handy. Nur du siehst es. Hochgeladene Skripte kannst du unten aus dem Konto nehmen.', 'Everything you upload and create – slides, flashcards, quizzes, podcasts, notes – lives in your account and is on every device, including your phone. Only you can see it. You can take uploaded slides out of your account below.'), body,
     actions: [{ label: L('Konto löschen', 'Delete account'), value: 'del' }, { label: L('Abmelden', 'Sign out'), value: 'out' }, { label: L('Fertig', 'Done'), value: null, primary: true }] });
-  if (r === 'out') { try { await ask('logout'); } catch (e) {} setAccount(null, null); toast(L('Abgemeldet. Max wartet.', 'Signed out. Max will wait.')); location.hash = '#/'; }
+  if (r === 'out') { try { const W = await import('./werke.js'); await W.abmeldenAufraeumen(); } catch (e) {} try { await ask('logout'); } catch (e) {} setAccount(null, null); toast(L('Abgemeldet. Max wartet.', 'Signed out. Max will wait.')); location.hash = '#/'; }
   if (r === 'del') {
     const ok = await modal({ title: L('Konto wirklich löschen?', 'Really delete your account?'), text: L('Deine E-Mail-Adresse und alles, was in deinem Konto gesichert ist, werden bei uns gelöscht, und du wirst überall abgemeldet. Was auf diesem Gerät liegt, bleibt hier.', 'We delete your email address and everything saved in your account, and sign you out everywhere. What’s on this device stays here.'), actions: [{ label: L('Abbrechen', 'Cancel'), value: false }, { label: L('Löschen', 'Delete'), value: true, primary: true }] });
     if (ok) {
-      try { await ask('deleteaccount'); setAccount(null, null); toast(L('Konto gelöscht.', 'Account deleted.')); }
+      try { await ask('deleteaccount'); try { const W = await import('./werke.js'); await W.kontoWegLokalBehalten(); } catch (e) {} setAccount(null, null); toast(L('Konto gelöscht.', 'Account deleted.')); }
       catch (e) { toast(e.message || L('Hat nicht geklappt.', 'That didn’t work.')); }
     }
   }

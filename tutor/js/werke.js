@@ -163,7 +163,18 @@ export function startWerke() {
   // Browser bitten, die lokalen Daten nicht von selbst zu löschen (Safari räumt sonst nach 7 Tagen ohne Besuch auf)
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {}
   docWrites.add(({ del } = {}) => { if (del) { const tb = tombs(); tb[del] = Date.now(); ls.set(TOMB, tb); } soon(); });
-  onAccount(a => { if (a) soon(800); });
+  onAccount(a => { if (a) soon(800); else { if (S.doc && S.doc.owner) S.doc = null; refreshList().catch(() => {}); } });
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastRun > 60e3) soon(300); });
   addEventListener('pagehide', () => { if (t) { clearTimeout(t); syncWerke(); } });
+}
+
+// Abmelden: offene Änderungen noch ins Konto sichern (max. 5 s), dann die Skripte des Kontos von diesem Gerät löschen –
+// sie liegen im Konto und kommen beim nächsten Anmelden zurück. Ohne Konto angelegte (owner leer) bleiben.
+export async function abmeldenAufraeumen() {
+  try { await Promise.race([syncWerke(), new Promise(r => setTimeout(r, 5000))]); } catch (e) {}
+  try { for (const d of await docs.all()) if (d.owner) await docs.del(d.id); } catch (e) {}
+}
+// Konto gelöscht: Was auf diesem Gerät liegt, bleibt hier – als Skripte ohne Konto (sonst wären sie für Gäste verborgen)
+export async function kontoWegLokalBehalten() {
+  try { for (const d of await docs.all()) if (d.owner) { delete d.owner; await docs.put(d); } } catch (e) {}
 }
