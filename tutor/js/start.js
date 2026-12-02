@@ -72,7 +72,9 @@ function helloEmb() {
   const hero = h('section', { class: 'bms-hero bmt-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
     h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')),
-    h('div', { class: 'bmt-login' }, h('button', { class: 'linkbtn', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto')));
+    h('div', { class: 'bmt-cta' },
+      h('button', { class: 'go-btn bmt-own', type: 'button', onclick: () => { track('Tutorial: eigenes Skript oben', ''); hochladen(); } }, h('span', { 'data-icn': '1', html: ico('upload') }), 'Direkt mit eigenem Skript starten'),
+      h('button', { class: 'linkbtn', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto')));
   root.append(h('main', { class: 'bms-main' }, hero, stepsEl, h('div', { class: 'bms-stage' })));
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);

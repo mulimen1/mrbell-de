@@ -36,7 +36,8 @@ export async function intake(fileList, ui) {
   const prep = prepare(src);                       // liest im Hintergrund, während man die Notiz tippt
   // Kommt man von einem Werkzeug (Karteikarten, Quiz, Podcast …): keine Fragen vorher – genau das wird gebaut
   const tool = DIRECT.includes(ui.target) ? ui.target : null;
-  const note = tool ? await readStep(ui.view, prep, tool) : await noteStep(ui.view, src, prep);
+  const gast = ui.target === 'gast';   // geführte Seite „Eigenes Skript“ (gastflow.js): keine Notiz-Frage, danach eigene Auswahl-Seite
+  const note = tool || gast ? await readStep(ui.view, prep, tool) : await noteStep(ui.view, src, prep);
   if (!note) return;
   let P;
   try { P = await prep.done; }
@@ -61,6 +62,7 @@ export async function intake(fileList, ui) {
   if (tool) return materialStep(ui, res, P, tool);
   if (res.typ === 'stundenplan') { if ((res.kurse || []).length) return timetableStep(ui, res, P); P.close && P.close(); return fail(ui, L('Das sieht nach einem Stundenplan aus, aber ich konnte keine Kurse sicher lesen. Probier einen schärferen Screenshot oder den Export aus deinem Uni-Portal.', 'That looks like a timetable, but I couldn’t read the classes reliably. Try a sharper screenshot or your uni portal’s export.'), () => intake(fileList, ui)); }
   if (res.typ === 'pruefungsplan' && (res.termine || []).length) return examStep(ui, res);
+  if (gast) return gastStep(ui, res, P);
   return materialStep(ui, res, P);
 }
 
@@ -105,7 +107,7 @@ const TOOLS = ['karten', 'quiz', 'podcast', 'zettel', 'pfad'];
 const DIRECT = [...TOOLS, 'tutor', 'plan', 'mitschrift', 'check'];   // auf der Startseite schon gewählt: keine Fragen, direkt bauen
 const TOOLNAME = { check: L('die Korrektur', 'the check'), tutor: L('die Erklärung', 'the explanation'), plan: L('den Klausurplan', 'the exam plan'), mitschrift: L('die Mitschrift', 'the notes'), karten: L('Karteikarten', 'flashcards'), quiz: L('das Quiz', 'quiz'), podcast: L('den Podcast', 'podcast'), zettel: L('den Lernzettel', 'study sheet'), pfad: L('den Lernpfad', 'study path') };
 async function readStep(view, prep, tool) {
-  const scr = busy(view, tool === 'check' ? L('Ich les mir das genau an …', 'Taking a close look …') : L(`Ich lese dein Skript für ${tool === 'karten' ? 'die ' : ''}${TOOLNAME[tool]} …`, `Reading your slides for the ${TOOLNAME[tool]} …`), [L('Ich lese jede Seite …', 'Reading every page …'), L('Gleich geht’s los …', 'Almost there …')]);
+  const scr = busy(view, !tool ? L('Ich lese dein Skript …', 'Reading your slides …') : tool === 'check' ? L('Ich les mir das genau an …', 'Taking a close look …') : L(`Ich lese dein Skript für ${tool === 'karten' ? 'die ' : ''}${TOOLNAME[tool]} …`, `Reading your slides for the ${TOOLNAME[tool]} …`), [L('Ich lese jede Seite …', 'Reading every page …'), L('Gleich geht’s los …', 'Almost there …')]);
   const upd = st => scr.sub(st.p >= 1 ? L('Gelesen', 'Read') : (st.label || L('Lese …', 'Reading …')) + (st.p ? ` ${Math.round(st.p * 100)} %` : ''), st.p);
   prep.onp = upd; upd(prep);
   try { await prep.done; } catch (e) {}
@@ -314,6 +316,27 @@ async function examStep(ui, res) {
 }
 
 // ---------- 4c) Lernstoff: Skript anlegen + 3–4 optionale Fragen ----------
+// Geführte Seite „Eigenes Skript“: einordnen + auswählen auf einer Seite, das Erste wird sofort gebaut, der Rest wartet (gastflow.js)
+async function gastStep(ui, res, P) {
+  if (P.kind === 'bild' || P.kind === 'scan' || !P.text) return materialStep(ui, res, P);   // Fotos/Scans: wie bisher (brauchen ein Konto)
+  const src0 = detectLang(P.text.pages.join('\n')); res.srcLang = src0;
+  const G = await import('./gastflow.js');
+  const w = await G.wahl(ui.view, res, P);
+  const pages = (P.text.pages || []).map(x => String(x || '').trim());
+  P.close && P.close();
+  if (!w) return;
+  if (pages.join('').length < 40) return fail(ui, L('Darauf konnte ich keinen Text erkennen. Probier eine andere Datei.', 'I couldn’t find any text in it. Try another file.'));
+  const name = clean(w.name || res.titel || P.name, 80) || L('Unterlagen', 'Material');
+  const d = await createDoc({ name, pages, chars: pages.join('').length, extra: Object.assign({ kind: res.typ }, src0 ? { srcLang: src0, outLang: src0 } : {}) });
+  applyPlace(d, { name, fach: w.fach, newFach: w.newFach, kurz: clean(res.kuerzel, 12), ziel: '', datum: '' });
+  ls.set('tutor.learn.doc', d.id);
+  const [first, ...rest] = w.tools;
+  const C = await import('./create.js');
+  C.setCreate(first.k, d.id, first.o);
+  ls.set('tutor.gastQueue', rest.length ? { doc: d.id, tools: rest, at: Date.now() } : null);
+  location.hash = `#/app/${d.id}/${first.k}/auto`;
+}
+
 async function materialStep(ui, res, P, tool = null) {
   // Fotos und Scans werden schon abgeschrieben, während man die Fragen beantwortet
   let ocr = null;

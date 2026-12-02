@@ -333,7 +333,7 @@ export async function mountApp(parts) {
   // Eigener Stoff ohne Konto (hochgeladenes Skript, Upload-Seite) ist frei: gesperrt wird erst das fertig Gebaute (ui.js gastSperre)
   // Excel-Tools-Übersicht ist ohne Konto frei – erst Vorlagen (#/app/excel) und Trainer brauchen ein Konto
   // Ohne Konto gibt's nur den Tutor-Raum (Themen-Tafel + Max) und „Meine Klausuren“ zum Ansehen (Beispiel-Klausuren, Anlegen braucht ein Konto). Jeder andere Bereich: erst kostenloses Konto, danach geht's genau dorthin
-  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
+  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && a !== 'eigenes' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
     // Sneak Peek: Bereich kurz zeigen (nicht klickbar), dann unscharf + Anmeldefenster passend zum Bereich – man bleibt hier
     const A = authFor(a, b);
     const NM = { tutor: L('zum Tutor', 'to the tutor'), bibliothek: L('zur Bibliothek', 'to the library'), faecher: L('zu den Fächern', 'to subjects'), ueben: L('zu Lernen', 'to Learn'), tools: L('zu den Excel-Tools', 'to Excel tools'), excel: L('zum Excel-Helfer', 'to the Excel helper'), rechner: L('zu den Rechnern', 'to the calculators'), mitschrift: L('zur Mitschrift', 'to notes'), video: L('zum Transkript', 'to transcripts') };
@@ -374,6 +374,7 @@ export async function mountApp(parts) {
   if (a === 'video') return page('video', L('Transkript', 'Transcribe'), async root => { const { render } = await import('./views/video.js'); return render(root); });
   if (a === 'tools') return page('tools:' + (b || ''), L('Excel-Tools', 'Excel tools'), async root => { const { render } = await import('./views/tools.js'); return render(root, { sub: b || '' }); });
   if (a === 'excel') return page('excel:' + (b || ''), L('Excel-Vorlagen & Trainer', 'Excel templates & trainer'), async root => { const { render } = await import('./views/excel.js'); return render(root, { arg: b || '' }); });
+  if (a === 'eigenes') return page('eigenes', L('Dein Skript', 'Your slides'), async root => { const G = await import('./gastflow.js'); return G.renderEigenes(root); });
   if (a === 'klausuren') return page('klausuren', L('Meine Klausuren', 'My exams'), async root => { const { render } = await import('./views/klausuren.js'); return render(root); });
   if (a === 'bibliothek') return page('bibliothek', L('Bibliothek', 'Library'), async root => { const { render } = await import('./views/bibliothek.js'); return render(root, { tab: b || '' }); });
   // Tutor-Raum: die Startseite. Wer von woanders kommt, dem fliegt Max von unten rechts entgegen.

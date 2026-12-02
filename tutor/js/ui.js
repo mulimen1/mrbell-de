@@ -382,6 +382,7 @@ export function gastSperre(wrap, { was = L('Dein Lernstoff', 'Your material'), p
     if (frei) return; frei = true; off(); mo.disconnect(); removeEventListener('keydown', halt, true);
     over.remove(); wrap.classList.remove('gs-wrap'); [...wrap.children].forEach(c => { c.classList.remove('gs-blur'); c.removeAttribute('inert'); c.removeAttribute('aria-hidden'); });
     try { if (neu) neu(); } catch (e) {}
+    import('./gastflow.js').then(G => G.weiterLeiste()).catch(() => {});   // ausgewählte Werkzeuge: „Als Nächstes“ mit einem Klick
   };
   // Tastenkürzel (Leertaste, 1–3, A–D …) dürfen hinter der Sperre nichts auslösen
   const halt = e => { if (frei || !wrap.isConnected) { removeEventListener('keydown', halt, true); return; } if (e.target.closest && e.target.closest('input, textarea, [contenteditable], .modal-bg')) return; if (e.key.length === 1 || /^(Enter|Arrow)/.test(e.key)) e.stopImmediatePropagation(); };
@@ -398,6 +399,7 @@ export function gastSperre(wrap, { was = L('Dein Lernstoff', 'Your material'), p
     h('small', {}, L('Kostenlos · keine Kreditkarte · 30 Sekunden', 'Free · no credit card · 30 seconds')),
     h('p', { class: 'm-laptop' }, LAPTOP_LINE())));
   wrap.appendChild(over); face(f);
+  import('./gastflow.js').then(G => { const t = G.restText(); const p = over.querySelector('.gs-card > p'); if (t && p) p.after(h('p', { class: 'gs-rest' }, h('span', { html: ico('spark') }), t)); }).catch(() => {});
   off = onAccount(a => { if (a && wrap.isConnected) auf(); });
   if (frisch) { try { localStorage.setItem('bm.gastGebaut', '1'); } catch (e) {} setTimeout(() => { if (!frei && wrap.isConnected && isGuest()) los('register'); }, 700); }   // einmal ohne Konto gebaut – das nächste Werkzeug will erst die Anmeldung
 }
