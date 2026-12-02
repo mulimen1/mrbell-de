@@ -73,7 +73,6 @@ function helloEmb() {
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
     h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')),
     h('div', { class: 'bmt-cta' },
-      h('button', { class: 'go-btn bmt-own', type: 'button', onclick: () => { track('Tutorial: eigenes Skript oben', ''); hochladen(); } }, h('span', { 'data-icn': '1', html: ico('upload') }), 'Direkt mit eigenem Skript starten'),
       h('button', { class: 'linkbtn', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto')));
   root.append(h('main', { class: 'bms-main' }, hero, stepsEl, h('div', { class: 'bms-stage' })));
   heroFace = face(fEl, {});
@@ -260,7 +259,8 @@ function work(k) {
       h('button', { class: 'bms-wdoc', type: 'button', title: 'Anderes Skript wählen', onclick: () => { pickScript(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); } },
         h('span', { class: 'bms-ci', 'data-icn': '1', style: tint(fc.c), html: ico(fc.ic) }), h('b', {}, cur.titel), sub),
       area,
-      h('button', { class: 'bms-dl bms-dl-s', type: 'button', title: 'Als Datei herunterladen – kostenlos, ohne Konto', onclick: () => download() }, h('span', { 'data-icn': '1', html: ico('download') }), 'Herunterladen')),
+      h('button', { class: 'bms-dl bms-dl-s', type: 'button', title: 'Als Datei herunterladen – kostenlos, ohne Konto', onclick: () => download() }, h('span', { 'data-icn': '1', html: ico('download') }), 'Herunterladen'),
+      EMB ? h('button', { class: 'go-btn bmt-own bmt-own-s', type: 'button', onclick: () => { track('Tutorial: eigenes Skript oben', ''); hochladen(); } }, h('span', { 'data-icn': '1', html: ico('upload') }), 'Eigenes Skript hochladen') : null),
     body,
     more,
     band()));

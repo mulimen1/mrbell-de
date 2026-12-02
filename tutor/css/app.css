@@ -11089,3 +11089,9 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 @keyframes gfnext { from { opacity: 0; transform: translate(-50%, 16px); } }
 .gf-tools { align-items: start; }
 @media (max-width: 600px) { .gf-cta { position: static; } .gf { padding-bottom: 120px; } }
+
+/* Tutorial: eigenes Skript erst im Ergebnis, oben rechts neben Herunterladen */
+.bms-emb .bms-whead .go-btn.bmt-own-s { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14.5px; flex: none; }
+.bms-emb .bms-whead .go-btn.bmt-own-s .ico { width: 17px; height: 17px; }
+@media (max-width: 600px) { .bms-emb .bms-whead .go-btn.bmt-own-s { width: 100%; justify-content: center; } }
+@media (max-width: 600px) { .bms-whead .bms-dl.bms-dl-s { width: auto; height: 44px; padding: 0 18px; border-radius: 999px; } .bms-whead .bms-dl.bms-dl-s span:last-child { display: inline-flex; } }
