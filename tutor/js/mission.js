@@ -84,7 +84,6 @@ export function heuteSeite() {
     zeichneFaecher5(faecher);
   };
   draw();
-  maxUntenRechts(box);
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
   { let s2 = false; const o2 = onChange(() => { if (box.isConnected) { s2 = true; draw(); } else if (s2) o2(); }); }
@@ -177,7 +176,7 @@ function maxUntenRechts(box) {
     const bub = h('div', { class: 'asst-quip h5-qb', role: 'status', hidden: true });
     let fertig = false;
     const ende = (selbst) => { clearTimeout(weg); if (fertig) return; fertig = true; bub.classList.add('out'); setTimeout(() => { bub.hidden = true; bub.classList.remove('out'); }, 300); if (selbst) zu++; };   // Max bleibt unten rechts stehen, nur die Blase geht
-    const plan = () => { clearTimeout(t); t = setTimeout(zeig, zu >= 3 ? 120000 : 25000 + Math.random() * 10000); };
+    const plan = () => { clearTimeout(t); t = setTimeout(zeig, zu >= 3 ? 120000 : 17000 + Math.random() * 6000); };
     const x = () => h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); ende(true); } });
     function zeig() {
       if (!box.isConnected || !kopfR.isConnected) return;
@@ -200,7 +199,7 @@ function maxUntenRechts(box) {
     const pruef = () => setTimeout(weg2, 50);
     addEventListener('hashchange', pruef);
     setTimeout(da, 600);
-    t = setTimeout(zeig, 12000); }
+    t = setTimeout(zeig, 8000); }
 }
 
 // Ohne Konto: Willkommensseite im selben Look – kurz erklärt, ein großer Knopf, kein Chatfeld

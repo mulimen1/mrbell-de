@@ -63,7 +63,7 @@ export function render(root, ctx = {}) {
     else toast(L('Verbindung wackelt – lad die Seite bitte kurz neu.', 'Connection is shaky – please reload the page.'), 8000);
     return null;
   });
-  let api = null, mode = 'home', fc = null, stopped = false;
+  let api = null, mode = 'home', fc = null, stopped = false, staged = false;
   const cfg = () => MC.getCfg();
 
   // ---------- Gerüst ----------
@@ -168,6 +168,8 @@ export function render(root, ctx = {}) {
   // Mit Konto ist die Startseite die „Mission“: kein großes Chatfeld mehr (frei chatten kostet am meisten und lädt zum ChatGPT-Vergleich ein),
   // stattdessen Level, Tagesmission, Fahrplan und Tagesfrage. Nachfragen bleibt beim Lernen möglich (Tafel, Quiz, Max-Knopf).
   function mission() { return !toolsMode && !topicHead && !!document.documentElement.dataset.nv && !adsLanding() && !/[?&]q=/.test(location.search); }
+  // Heute (mit Konto): Max steht wie überall unten rechts – Antippen öffnet dieselbe Chat-Leiste wie in den anderen Bereichen. Erst beim Gespräch im Raum zieht er ein.
+  function frei() { return mission() && !!getAccount() && mode === 'home'; }
   room.classList.toggle('rm-mission', mission());
   // Laptop mit Tafel: Eingabe nur unter dem Gespräch (links) – die Tafel reicht rechts bis ganz nach unten
   const placeDock = () => {
@@ -512,7 +514,7 @@ export function render(root, ctx = {}) {
   }
 
   // ---------- Gespräch ----------
-  const ask = (text, o) => { if (!api) return; api.ask(text, o); };
+  const ask = (text, o) => { if (!api) return; if (!staged) goTalk(); api.ask(text, o); };
   function moveFace(slot) {
     if (faceEl.parentElement === slot) return;
     const a = faceEl.getBoundingClientRect();
@@ -525,6 +527,7 @@ export function render(root, ctx = {}) {
   function goTalk({ mark = true, show = false } = {}) {
     if (mode === 'talk') return;
     mode = 'talk';
+    if (!staged) stageNow();
     if (api) { if (mark) api.markOld(); api.showOld(show); }
     oldBtn.hidden = !(api && api.hasOld()); oldBtn.classList.toggle('on', !!show);
     room.classList.remove('home'); room.classList.add('talk');
@@ -539,6 +542,7 @@ export function render(root, ctx = {}) {
     mode = 'home';
     room.classList.remove('talk', 'has-board'); room.classList.add('home');
     api && (api.talk2(false), api.showOld(false));
+    if (api && staged && frei()) { staged = false; api.unstage(); }
     moveFace(heroSlot);
     drawTeaser(); drawSugg();
     speak(line || speechText());
@@ -642,9 +646,8 @@ export function render(root, ctx = {}) {
   }
 
   // ---------- Max zieht ein ----------
-  let staged = false;
   function stageNow() {
-    if (!api || staged) return;
+    if (!api || staged || frei()) return;
     staged = true;
     api.stage({
       slots: { composer: comp, chat: chatSlot, board: boardSlot },
@@ -689,7 +692,7 @@ export function render(root, ctx = {}) {
     if (cont || (api.hasKeptBoard && api.hasKeptBoard())) goTalk({ mark: false });
     if (pending) { goTalk(); setTimeout(() => (typeof pending === 'object' ? ask(pending.t, pending) : ask(pending)), ctx.arrive ? 900 : 350); }
     drawSugg();
-    if (!MOB.matches) setTimeout(() => { if (!document.querySelector('.ngreet')) api.focusInput(); }, 700);
+    if (!MOB.matches) setTimeout(() => { if (staged && !document.querySelector('.ngreet')) api.focusInput(); }, 700);
   });
 
   // ---------- Erstes Bild ----------
@@ -711,7 +714,7 @@ export function render(root, ctx = {}) {
   if (homeBeta()) window.__bmStage = fs => { if (!room.isConnected) return false; stageRoom(fs); return true; };
   const off1 = M.onMe(() => { drawRails(); if (mode === 'home') { drawTeaser(); drawSugg(); } drawFocus(); });
   const off2 = onChange(() => { drawRails(); drawFocus(); drawPickers(); });
-  const off3 = onAccount(() => { if (mode === 'home') { speak(speechText()); if (mission()) drawTeaser(); } });
+  const off3 = onAccount(() => { if (api && staged && frei()) { staged = false; api.unstage(); } else if (api && !staged && !frei() && location.hash.startsWith('#/app/tutor')) stageNow(); if (mode === 'home') { speak(speechText()); if (mission()) drawTeaser(); } });
   const onCfg = () => { if (SES.on) planPause(); tick(); };
   addEventListener('maxcfg:change', onCfg);
   const onMq = () => { drawFocus(); api && api.relayout(400); };

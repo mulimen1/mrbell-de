@@ -1,0 +1,1 @@
+import{a,b,c,d,e,f,g,h,i,j}from"./c-ZRBUWGNE.js";import"./c-I2XAPQZ7.js";import"./c-VW67XU5Y.js";import"./c-NFX6TAXH.js";import"./c-TTRY2YPE.js";import"./c-JD6CM34W.js";import"./c-RHLJFAUR.js";import"./c-AFP2TE2I.js";export{c as checkNick,a as getNick,j as greetOnLoad,i as greetSplash,e as gruss,f as hallo,g as halloText,h as nextSpruch,d as nickField,b as setNick};

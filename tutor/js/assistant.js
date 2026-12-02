@@ -671,7 +671,7 @@ export function mountAssistant() {
       unread(false); try { window.BM && window.BM.track('Max geöffnet'); } catch (e) {}
       if (!STAGE) isl.animate([{ opacity: 0, transform: 'translate(-50%, 14px) scale(.92)' }, { opacity: 1, transform: 'translateX(-50%)' }], { duration: 320, easing: 'cubic-bezier(.16,1,.3,1)' });
       if (!ls.get('tutor.asst.seen')) { ls.set('tutor.asst.seen', 1); root.classList.add('seen'); }
-      if (!quip.hidden) hideQuip(); ctxm.hidden = true;
+      hideQuipNow(); ctxm.hidden = true;   // Blase sofort weg, sobald man mit Max schreiben will
       if (STAGE) ls.set('tutor.asst.greeted', 1); else greet(listen);
       if (feedList.children.length) showCap();
       capScroll();
@@ -1991,6 +1991,7 @@ export function mountAssistant() {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   let quipT = 0, quipHide = 0, qi = Math.floor(Math.random() * QUIPS.length);
   let quipOff = 0;
+  function hideQuipNow() { clearTimeout(quipHide); clearTimeout(quipOff); quip.hidden = true; quip.classList.remove('out'); root.classList.remove('quipping'); }
   function hideQuip() { clearTimeout(quipHide); if (quip.hidden) return; quip.classList.add('out'); clearTimeout(quipOff); quipOff = setTimeout(() => { quip.hidden = true; quip.classList.remove('out'); root.classList.remove('quipping'); }, 900); }
   function showQuip() {
     if (cfg.quips !== false && root.classList.contains('landtop')) { clearTimeout(quipT); quipT = setTimeout(showQuip, 3000); return; }
@@ -2026,7 +2027,7 @@ export function mountAssistant() {
   function planQuip(first) {
     clearTimeout(quipT); if (cfg.quips === false) return;
     const land = !route().tab && !document.getElementById('landing')?.classList.contains('hidden');
-    const takt = quipZu >= 3 ? 120000 : 25000 + Math.random() * 10000;   // im Schnitt alle 30 s, leicht unregelmäßig (wirkt lebendiger); wer 3× wegklickt, hat 2 Min. Ruhe
+    const takt = quipZu >= 3 ? 120000 : 17000 + Math.random() * 6000;   // im Schnitt alle 20 s, leicht unregelmäßig (wirkt lebendiger); wer 3× wegklickt, hat 2 Min. Ruhe
     const ms = land && first ? Math.max(8000, 30000 - (performance.now() - quipStart)) : takt;   // alle 30 s – Frage oder Spruch (nie mitten im Lernen: showQuip prüft das)
     quipT = setTimeout(() => { if (land && quipN >= 14) return; showQuip(); }, ms);
   }
