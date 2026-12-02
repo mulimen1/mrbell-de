@@ -8,11 +8,17 @@ const KEY = 'tutor.me', SKEY = 'tutor.sync';
 const blank = () => ({ v: 1, faecher: [], favs: [], kurse: [], ics: { url: '', at: 0, events: [] }, icsMap: {}, akt: {}, stand: 0 });
 let me = Object.assign(blank(), ls.get(KEY, null) || {});
 me.icsMap ||= {};
+// Gehört der gespeicherte Stand zu einem Konto (konto = E-Mail) und ist niemand angemeldet: nicht zeigen – kommt beim Anmelden zurück
+// Gespeicherter Stand gehört zu einem Konto (konto = E-Mail, oder ältere Stände: schon einmal mit einem Konto abgeglichen)?
+const kontoDaten = () => { const m = ls.get(KEY, null); return !!(m && (m.konto || Object.keys(ls.get(SKEY, {}) || {}).length)); };
+// Ohne Anmeldung: diesen Stand weder zeigen noch überschreiben – er kommt beim Anmelden zurück
+let verborgen = false;
+if (kontoDaten() && !ls.get('tutor.account', null)) { verborgen = true; me = blank(); }
 const subs = new Set();
 export const getMe = () => me;
 export function onMe(fn) { subs.add(fn); return () => subs.delete(fn); }
 const emit = () => subs.forEach(f => { try { f(me); } catch (e) { console.warn(e); } });
-function persist() { ls.set(KEY, me); }
+function persist() { if (!verborgen) ls.set(KEY, me); }
 export function updateMe(fn, { quiet = false } = {}) {
   fn(me); me.stand = Date.now(); persist(); if (!quiet) emit(); schedulePush();
 }
@@ -35,7 +41,8 @@ function schedulePush() { if (!syncState()) return; clearTimeout(pushT); pushT =
 export async function pushNow() {
   if (!syncState() || pushing) return;
   pushing = true;
-  try { const r = await ask('konto', { opts: { op: 'put', daten: JSON.stringify(me) } }); setSyncInfo({ at: Date.now(), err: '' }); if (r.stand) me.serverStand = r.stand; }
+  try { const a = getAccount(); if (a && a.email) me.konto = String(a.email).toLowerCase(); persist();
+    const r = await ask('konto', { opts: { op: 'put', daten: JSON.stringify(me) } }); setSyncInfo({ at: Date.now(), err: '' }); if (r.stand) me.serverStand = r.stand; }
   catch (e) { setSyncInfo({ err: e.message || 'Fehler' }); }
   finally { pushing = false; emit(); }
 }
@@ -53,13 +60,13 @@ export async function pull(merge = false) {
       const z = Object.assign(blank(), a1, { faecher: vereinige(a1.faecher, b1.faecher, 'id'), favs: vereinige(a1.favs, b1.favs, 'id'), kurse: vereinige(a1.kurse, b1.kurse, 'id'), stand: Date.now() });
       z.icsMap = Object.assign({}, b1.icsMap, a1.icsMap); me = z;
     } else if ((srv.stand || 0) > (me.stand || 0)) { me = srv; }
-    me.akt = akt; persist(); setSyncInfo({ at: Date.now(), err: '' }); emit();
+    me.akt = akt; { const a = getAccount(); if (a && a.email) me.konto = String(a.email).toLowerCase(); } persist(); setSyncInfo({ at: Date.now(), err: '' }); emit();
   } catch (e) { setSyncInfo({ err: e.message || 'Fehler' }); }
 }
 // Beim Start und beim Zurückkommen in den Tab einmal abgleichen
 let lastPull = 0;
 function maybePull() { if (syncState() && Date.now() - lastPull > 60e3) { lastPull = Date.now(); pull(); } }
-onAccount(a => { if (a) { const inf = syncInfo(a); if (!inf.at) { lastPull = Date.now(); pull(true).then(() => pushNow()); } else maybePull(); } });   // neues Gerät/Browser: erst holen und zusammenführen, dann hochladen
+onAccount(a => { if (!a && !verborgen && kontoDaten()) { verborgen = true; me = blank(); emit(); } if (a && verborgen) { verborgen = false; me = Object.assign(blank(), ls.get(KEY, null) || {}); me.icsMap ||= {}; emit(); } if (a) { const inf = syncInfo(a); if (!inf.at) { lastPull = Date.now(); pull(true).then(() => pushNow()); } else maybePull(); } });   // neues Gerät/Browser: erst holen und zusammenführen, dann hochladen
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') maybePull(); });
 
 // ---------- Lernzeit: zählt Minuten, in denen wirklich etwas passiert ----------

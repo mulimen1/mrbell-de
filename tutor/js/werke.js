@@ -5,7 +5,7 @@
 // Nicht synchronisiert: Chatverlauf, vertonte Podcast-Audios (werden beim Abspielen neu geholt), Beispiel-Skript.
 import { ls } from './util.js';
 import { L } from './i18n.js';
-import { docs } from './db.js';
+import { docs, kv } from './db.js';
 import { S, emit, refreshList, docWrites, migrate } from './state.js';
 import { ask, getAccount, onAccount } from './api.js';
 import { looseBoards, setLooseBoards } from './lib.js';
@@ -171,8 +171,13 @@ export function startWerke() {
 // Abmelden: offene Änderungen noch ins Konto sichern (max. 5 s), dann die Skripte des Kontos von diesem Gerät löschen –
 // sie liegen im Konto und kommen beim nächsten Anmelden zurück. Ohne Konto angelegte (owner leer) bleiben.
 export async function abmeldenAufraeumen() {
-  try { await Promise.race([syncWerke(), new Promise(r => setTimeout(r, 5000))]); } catch (e) {}
+  const bis = ms => new Promise(r => setTimeout(r, ms));
+  try { await Promise.race([syncWerke(), bis(5000)]); } catch (e) {}
+  try { const M = await import('./me.js'); await Promise.race([M.pushNow(), bis(3000)]); } catch (e) {}
   try { for (const d of await docs.all()) if (d.owner) await docs.del(d.id); } catch (e) {}
+  // Persönliches im Browser: Fächer/Klausuren/Stundenplan (im Konto gesichert), Chatverlauf mit Max, Tafeln, Excel-Liste, letzte E-Mail
+  for (const k of ['tutor.me', 'tutor.sync', 'tutor.assistant.chat', 'tutor.lib.boards', 'tutor.lib.boardsAt', 'tutor.xlgen.list', 'tutor.lastEmail', 'tutor.room.focus', 'tutor.room.continue', 'tutor.learn.doc', 'tutor.pendingAsk']) { try { localStorage.removeItem(k); } catch (e) {} }
+  try { await kv.set('last', null); } catch (e) {}
 }
 // Konto gelöscht: Was auf diesem Gerät liegt, bleibt hier – als Skripte ohne Konto (sonst wären sie für Gäste verborgen)
 export async function kontoWegLokalBehalten() {
