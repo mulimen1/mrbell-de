@@ -11095,3 +11095,61 @@ html:root .hs-top .hs-sp::before { content: ""; position: absolute; left: -9px; 
 .bms-emb .bms-whead .go-btn.bmt-own-s .ico { width: 17px; height: 17px; }
 @media (max-width: 600px) { .bms-emb .bms-whead .go-btn.bmt-own-s { width: 100%; justify-content: center; } }
 @media (max-width: 600px) { .bms-whead .bms-dl.bms-dl-s { width: auto; height: 44px; padding: 0 18px; border-radius: 999px; } .bms-whead .bms-dl.bms-dl-s span:last-child { display: inline-flex; } }
+/* Gast-Tutorial: ohne Kopfleiste, bis das erste Ergebnis fertig ist – dafür stehen die Schritte groß oben */
+html.bm-kopflos .topbar, html.bm-kopflos .rm-corner { display: none !important; }
+html.bm-kopf-neu .topbar { animation: bmkopf .7s cubic-bezier(.16,1,.3,1) both; }
+@keyframes bmkopf { from { opacity: 0; transform: translateY(-22px); } }
+html:not(.bm-kopflos) .bms-emb .bmt-steps { display: none; }
+.bms-emb .bmt-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; margin: 0 0 30px; }
+.bms-emb .bmt-steps li { justify-content: center; gap: 12px; height: 58px; padding: 0 16px; border-radius: 999px; background: var(--bmsCard); box-shadow: 0 0 0 1px var(--bmsLine), var(--bmsShadow); color: var(--bmsMute); font: 700 17px var(--sans); letter-spacing: -.01em; transform: none; white-space: nowrap; overflow: hidden; }
+.bms-emb .bmt-steps .bmt-t { overflow: hidden; text-overflow: ellipsis; }
+.bms-emb .bmt-steps .bmt-n { flex: none; width: 32px; height: 32px; font: 800 15px var(--sans); background: var(--bmsCard2); color: var(--bmsInk); }
+.bms-emb .bmt-steps li.on { background: linear-gradient(135deg, #1f5fd0, #5b9bf0); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #2a7fe8, 0 18px 30px -18px rgba(42,127,232,.9); }
+.bms-emb .bmt-steps li.on .bmt-n { background: #fff; color: #2a7fe8; }
+.bms-emb .bmt-steps li.done { color: var(--bmsInk); }
+.bms-emb .bmt-steps li.done .bmt-n { background: #1fb26b; color: #fff; }
+.bms-emb .bmt-konto { all: unset; box-sizing: border-box; display: inline-block; margin-top: 14px; cursor: pointer; padding: 4px 2px; font: 600 14.5px var(--sans); color: var(--bmsMute); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; }
+.bms-emb .bmt-konto:hover { color: var(--bmsInk); }
+.bms-emb .bmt-konto:focus-visible { outline: 2px solid #2a7fe8; outline-offset: 3px; border-radius: 6px; }
+.bms-emb.bms-working .bmt-steps { margin: 0 0 22px; }
+html.bm-kopflos .hs-gast .bms-emb .bmt-hero { padding-top: 0; }
+@media (max-width: 900px) { .bms-emb .bmt-steps li { font-size: 15px; height: 52px; gap: 9px; padding: 0 12px; } .bms-emb .bmt-steps .bmt-n { width: 28px; height: 28px; font-size: 13.5px; } }
+@media (max-width: 600px) {
+  .bms-emb .bmt-steps { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin: 4px 0 22px; padding: 0 5px; box-sizing: border-box; width: 100%; }
+  .bms-emb .bmt-steps li.on { font-size: 13.5px; gap: 8px; }
+  .bms-emb .bmt-steps li:not(.on) { width: 42px; height: 42px; padding: 0; justify-content: center; }
+  .bms-emb .bmt-steps li.on .bmt-t { display: block; min-width: 0; }
+  .bms-emb .bmt-steps li { flex: none; }
+  .bms-emb .bmt-steps li.on { flex: 1 1 auto; min-width: 0; }
+  .bms-emb .bmt-steps li { height: 46px; padding: 0 8px; font-size: 14px; }
+  .bms-emb .bmt-steps li.on { padding: 0 14px; }
+}
+/* „Max erstellt …“: Max arbeitet sichtbar – Funken aus dem Werkzeug, Häkchen-Liste, am Ende ein Freudensprung */
+.bms-mk-c { width: min(480px, 92%); padding: 30px 30px 26px; }
+.bms-mk-top { position: relative; width: 150px; height: 112px; margin: 0 auto 14px; }
+.bms-mk-face { position: absolute; left: 6px; bottom: 0; width: 96px; height: 96px; filter: drop-shadow(0 14px 18px rgba(0,0,0,.22)); animation: bmsmkbob 1.1s ease-in-out infinite; }
+.bms-mk-top .bms-mk-i { position: absolute; right: 0; bottom: 6px; width: 56px; height: 56px; margin: 0; border-radius: 18px; animation: bmsmkwork .55s ease-in-out infinite alternate; }
+.bms-mk-top .bms-mk-i .ico { width: 28px; height: 28px; }
+.bms-mk-fun { position: absolute; right: 14px; bottom: 30px; width: 0; height: 0; pointer-events: none; }
+.bms-mk-fun span { position: absolute; left: 0; top: 0; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 6px; background: rgba(255,255,255,.3); opacity: 0; animation: bmsmkfun 1.4s cubic-bezier(.2,.7,.3,1) calc(var(--i) * .23s) infinite; }
+.bms-mk-fun span:nth-child(odd) { --dx: 34px; } .bms-mk-fun span:nth-child(even) { --dx: -10px; }
+.bms-mk-fun span .ico { width: 11px; height: 11px; }
+.bms-mk-ls { list-style: none; margin: 18px auto 0; padding: 0; display: grid; gap: 8px; width: max-content; max-width: 100%; text-align: left; }
+.bms-mk-ls li { display: flex; align-items: center; gap: 10px; font: 650 15px var(--sans); opacity: .38; transform: translateX(-6px); transition: opacity .35s, transform .45s cubic-bezier(.16,1,.3,1); }
+.bms-mk-ls li.on { opacity: 1; transform: none; }
+.bms-mk-ck { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.55); }
+.bms-mk-c.ink-d .bms-mk-ck { box-shadow: inset 0 0 0 2px rgba(36,26,3,.4); }
+.bms-mk-ck .ico { width: 13px; height: 13px; stroke-width: 3; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .35s cubic-bezier(.2,1.6,.4,1); }
+.bms-mk-ls li.on .bms-mk-ck { animation: bmsmkspin .9s linear infinite; box-shadow: inset 0 0 0 2px rgba(255,255,255,.25), inset 2px 0 0 0 #fff; }
+.bms-mk-ls li.ok .bms-mk-ck { animation: none; background: #fff; box-shadow: none; color: var(--c2); }
+.bms-mk-c.ink-d .bms-mk-ls li.ok .bms-mk-ck { background: #241a03; color: #f7c948; }
+.bms-mk-ls li.ok .bms-mk-ck .ico { opacity: 1; transform: none; }
+.bms-mk-c .bms-mk-bar i { animation-duration: 2.3s; }
+.bms-mk-c.fertig { animation: bmsmkout .5s cubic-bezier(.5,0,.7,.4) .05s both; }
+.bms-mk-c.fertig .bms-mk-face { animation: none; }
+@keyframes bmsmkbob { 50% { transform: translateY(-6px) rotate(-2deg); } }
+@keyframes bmsmkwork { from { transform: rotate(-7deg) scale(.96); } to { transform: rotate(6deg) scale(1.06); } }
+@keyframes bmsmkfun { 0% { opacity: 0; transform: translate(0, 0) scale(.5) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--dx), -70px) scale(1) rotate(25deg); } }
+@keyframes bmsmkspin { to { transform: rotate(360deg); } }
+@keyframes bmsmkout { to { opacity: 0; transform: translateY(-10px) scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .bms-mk-face, .bms-mk-top .bms-mk-i, .bms-mk-fun span, .bms-mk-ls li.on .bms-mk-ck, .bms-mk-c.fertig, html.bm-kopf-neu .topbar { animation: none !important; } }

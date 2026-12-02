@@ -38,6 +38,7 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   EMB = { el, onUpload, onLogin };
   root = h('div', { class: 'bms bms-emb' });
   el.replaceChildren(root);
+  if (!schonErstellt()) document.documentElement.classList.add('bm-kopflos');   // Erst nur das Tutorial: Kopfleiste kommt, sobald das erste Ergebnis fertig ist
   document.documentElement.classList.add('bm-demo');   // Beispiele kosten nichts: keine KI-Aufrufe für Gäste, solange das Tutorial offen ist
   const weg = () => { if (root && !root.isConnected) { stopTutorial(); removeEventListener('hashchange', pruef); } };
   const pruef = () => setTimeout(weg, 60);
@@ -49,8 +50,18 @@ export async function mountTutorial(el, { onUpload, onLogin } = {}) {
   try { data = data || await (await fetch('/tutor/data/demo/start.json?v=1')).json(); } catch (e) { data = null; }
   if (root && root.isConnected) pickScript();
 }
+function schonErstellt() { try { return !!(localStorage.getItem('bm.gastErstellt') || localStorage.getItem('bm.gastGebaut')); } catch (e) { return false; } }
+// Erstes Ergebnis fertig: Kopfleiste einblenden (mit kurzem Auftritt) und merken
+function kopfZeigen(merken) {
+  const H = document.documentElement;
+  if (merken) try { localStorage.setItem('bm.gastErstellt', '1'); } catch (e) {}
+  if (!H.classList.contains('bm-kopflos')) return;
+  H.classList.remove('bm-kopflos');
+  if (merken && !RM) { H.classList.add('bm-kopf-neu'); setTimeout(() => H.classList.remove('bm-kopf-neu'), 1400); }
+}
 export function stopTutorial() {
   if (!EMB) return;
+  kopfZeigen(false);
   document.documentElement.classList.remove('bm-demo');
   cleanupView();
   if (S.doc && S.doc.demo) S.doc = null;
@@ -72,9 +83,10 @@ function helloEmb() {
   const hero = h('section', { class: 'bms-hero bmt-hero' },
     h('div', { class: 'bms-maxrow' }, fEl, h('div', { class: 'bms-bub' }, bubbleEl)),
     h('h1', {}, 'Schau dir an, was ich aus einem Skript baue.', h('span', {}, ' Erst am Beispiel – dann mit deinem.')),
-    h('div', { class: 'bmt-cta' },
-      h('button', { class: 'linkbtn', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto')));
-  root.append(h('main', { class: 'bms-main' }, hero, stepsEl, h('div', { class: 'bms-stage' })));
+    // Anmelden für Bestandskunden: schlichter Textlink statt eigener Knopf
+    h('button', { class: 'bmt-konto', type: 'button', onclick: () => EMB && EMB.onLogin ? EMB.onLogin() : cta('Gast: Anmelden', true) }, 'Ich hab schon ein Konto'));
+  // Die Schritte stehen groß ganz oben – an der Stelle der Kopfleiste, die erst nach dem ersten Ergebnis kommt
+  root.append(h('main', { class: 'bms-main' }, stepsEl, hero, h('div', { class: 'bms-stage' })));
   heroFace = face(fEl, {});
   setTimeout(() => heroFace && heroFace.pulse && heroFace.pulse('smug', 1500), 700);
   say('Kein Konto, kein Upload: Such dir ein Beispiel aus. In zwei Sekunden siehst du, was du bekommst.', 400);
@@ -265,6 +277,7 @@ function work(k) {
     more,
     band()));
   open(k); fortschritt(3);
+  if (EMB) setTimeout(() => { if (EMB) kopfZeigen(true); }, RM ? 0 : 2800);   // nach der „Max erstellt …“-Bühne
   if (EMB) { const t = root.getBoundingClientRect().top; if (t < 0 || t > innerHeight * .4) root.scrollIntoView({ block: 'start', behavior: 'auto' }); } else window.scrollTo({ top: 0, behavior: 'auto' });
 }
 function cleanupView() { try { viewClean && viewClean(); } catch (e) {} viewClean = null; }
@@ -283,10 +296,23 @@ async function open(k, arg) {
   // Vorab: kurz sichtbar „Max erstellt …“ (eigene Bühne in Bereichsfarbe), dann baut sich das Ergebnis auf
   if (fresh && !RM) {
     const NAME = { zettel: 'deinen Lernzettel', karten: 'deine Karteikarten', quiz: 'dein Quiz', podcast: 'deinen Podcast' }[k] || 'das';
-    const stage = h('div', { class: 'bms-mk' }, h('div', { class: 'bms-mk-c' + (f.ink === 'dark' ? ' ink-d' : ''), style: tint(f.c) },
-      h('span', { class: 'bms-mk-i', 'data-icn': '1', html: ico(f.ic) }), h('b', {}, `Max erstellt ${NAME} …`), h('small', {}, cur.titel), h('div', { class: 'bms-mk-bar' }, h('i'))));
+    const SCHR = { zettel: ['Skript lesen', 'Das Wichtigste rausziehen', 'Lernzettel mit Mindmap schreiben'], karten: ['Skript lesen', 'Klausurfragen finden', 'Karteikarten schreiben'], quiz: ['Skript lesen', 'Typische Klausurfragen bauen', 'Lösungen nachrechnen'], podcast: ['Skript lesen', 'Gespräch schreiben', 'Stimmen einsprechen'] }[k] || ['Skript lesen', 'Bauen', 'Prüfen'];
+    const mx = h('div', { class: 'bms-mk-face' });
+    const fun = h('div', { class: 'bms-mk-fun', 'aria-hidden': 'true' }, [0, 1, 2, 3, 4, 5].map(i => h('span', { style: { '--i': i }, 'data-icn': '1', html: ico(f.ic) })));
+    const liste = h('ul', { class: 'bms-mk-ls' }, SCHR.map((t, i) => h('li', { style: { '--i': i } }, h('span', { class: 'bms-mk-ck', 'data-icn': '1', html: ico('check') }), t)));
+    const card = h('div', { class: 'bms-mk-c' + (f.ink === 'dark' ? ' ink-d' : ''), style: tint(f.c) },
+      h('div', { class: 'bms-mk-top' }, fun, mx, h('span', { class: 'bms-mk-i', 'data-icn': '1', html: ico(f.ic) })),
+      h('b', {}, `Max erstellt ${NAME} …`), h('small', {}, cur.titel), liste, h('div', { class: 'bms-mk-bar' }, h('i')));
+    const stage = h('div', { class: 'bms-mk' }, card);
     ws.body.replaceChildren(stage);
-    await new Promise(r => setTimeout(r, 1300));
+    const mf = face(mx, { follow: false }); mf.set('think');
+    const li = [...liste.children];
+    const T = [0, 700, 1400];
+    T.forEach((t, i) => setTimeout(() => { if (my !== busy) return; li[i].classList.add('on'); if (i) li[i - 1].classList.add('ok'); mf.set(i === 2 ? 'talk' : 'think'); }, t));
+    await new Promise(r => setTimeout(r, 2100));
+    if (my !== busy) return;
+    li[2].classList.add('ok'); mf.set('happy'); card.classList.add('fertig');
+    await new Promise(r => setTimeout(r, 520));
     if (my !== busy) return;
   }
   ws.body.replaceChildren(inner);
