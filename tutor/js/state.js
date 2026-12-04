@@ -21,18 +21,29 @@ export function save(doc = S.doc) {
 export async function saveNow(doc = S.doc) { if (doc && !doc.demo) { clearTimeout(saveT); doc.used = Date.now(); await docs.put(doc); wrote(); } }
 
 // Ohne Anmeldung: Skripte, die zu einem Konto gehören (owner), bleiben verborgen – sie kommen beim Anmelden wieder
-const gast = () => { try { return !JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return true; } };
+const konto = () => { try { return JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return null; } };
+const gast = () => !konto();
+// Ältere Skripte haben kein owner-Feld (Konto-Abgleich lief nicht durch). Hat dieses Gerät schon einmal ein Konto gesehen,
+// gilt ohne Anmeldung: Was vor dem Gast-Zeitpunkt entstand, gehört zum Konto und bleibt verborgen; danach Angelegtes ist vom Gast.
+const kontoSpur = () => { try { return !!(Object.keys(JSON.parse(localStorage.getItem('tutor.sync') || '{}') || {}).length || localStorage.getItem('tutor.werke.info') || localStorage.getItem('tutor.lastEmail')); } catch (e) { return false; } };
+function gastSeit() {
+  let t = 0; try { t = +localStorage.getItem('tutor.gastSeit') || 0; } catch (e) {}
+  if (!t && kontoSpur()) { t = Date.now(); try { localStorage.setItem('tutor.gastSeit', String(t)); } catch (e) {} }
+  return t;
+}
+export const verborgen = d => !!d && gast() && !d.sample && (!!d.owner || (gastSeit() > 0 && (d.created || 0) < gastSeit()));
 export async function refreshList() {
-  S.list = (await docs.all()).filter(d => !(gast() && d.owner)).map(d => { const alt = d.name; migrate(d); if (d.name !== alt) { docs.put(d).catch(() => {}); wrote(); } return d; });
+  S.list = (await docs.all()).filter(d => !verborgen(d)).map(d => { const alt = d.name; migrate(d); if (d.name !== alt) { docs.put(d).catch(() => {}); wrote(); } return d; });
   emit(); return S.list;
 }
 export async function openDoc(id) {
   const d = await docs.get(id);
-  if (!d || (gast() && d.owner)) return null;
+  if (!d || verborgen(d)) return null;
   S.doc = migrate(d); kv.set('last', id); emit(); return S.doc;
 }
 export async function createDoc({ name, pages, chars, sample = false, generated = false, topic = '', extra = null }) {
   const d = migrate(Object.assign({ id: uid(), name, pages, chars, created: Date.now(), used: Date.now(), sample, generated, topic }, extra || {}));
+  { const a = konto(); if (a && a.email && !sample && !d.owner) d.owner = String(a.email).toLowerCase(); }   // mit Konto angelegt: gehört sofort zum Konto
   await docs.put(d); S.doc = d; kv.set('last', d.id); await refreshList(); wrote(); return d;
 }
 export async function removeDoc(id) { await docs.del(id); if (S.doc && S.doc.id === id) S.doc = null; await refreshList(); wrote({ del: id }); }

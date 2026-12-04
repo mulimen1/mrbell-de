@@ -163,7 +163,7 @@ export function startWerke() {
   // Browser bitten, die lokalen Daten nicht von selbst zu löschen (Safari räumt sonst nach 7 Tagen ohne Besuch auf)
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (e) {}
   docWrites.add(({ del } = {}) => { if (del) { const tb = tombs(); tb[del] = Date.now(); ls.set(TOMB, tb); } soon(); });
-  onAccount(a => { if (a) soon(800); else { if (S.doc && S.doc.owner) S.doc = null; refreshList().catch(() => {}); } });
+  onAccount(a => { if (a) { try { localStorage.removeItem('tutor.gastSeit'); } catch (e) {} soon(800); } else { if (S.doc && S.doc.owner) S.doc = null; refreshList().catch(() => {}); } });
   addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - lastRun > 60e3) soon(300); });
   addEventListener('pagehide', () => { if (t) { clearTimeout(t); syncWerke(); } });
 }
@@ -175,6 +175,7 @@ export async function abmeldenAufraeumen() {
   try { await Promise.race([syncWerke(), bis(5000)]); } catch (e) {}
   try { const M = await import('./me.js'); await Promise.race([M.pushNow(), bis(3000)]); } catch (e) {}
   try { for (const d of await docs.all()) if (d.owner) await docs.del(d.id); } catch (e) {}
+  try { localStorage.setItem('tutor.gastSeit', String(Date.now() + 1)); } catch (e) {}   // ältere Skripte ohne owner: verborgen (nicht gelöscht – evtl. nicht im Konto)
   // Persönliches im Browser: Fächer/Klausuren/Stundenplan (im Konto gesichert), Chatverlauf mit Max, Tafeln, Excel-Liste, letzte E-Mail
   for (const k of ['tutor.me', 'tutor.sync', 'tutor.assistant.chat', 'tutor.lib.boards', 'tutor.lib.boardsAt', 'tutor.xlgen.list', 'tutor.lastEmail', 'tutor.room.focus', 'tutor.room.continue', 'tutor.learn.doc', 'tutor.pendingAsk']) { try { localStorage.removeItem(k); } catch (e) {} }
   try { await kv.set('last', null); } catch (e) {}
