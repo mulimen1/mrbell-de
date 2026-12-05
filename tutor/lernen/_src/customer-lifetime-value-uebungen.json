@@ -1,0 +1,115 @@
+{
+ "slug": "customer-lifetime-value-uebungen",
+ "name": "Customer Lifetime Value Übungen",
+ "title": "Customer Lifetime Value berechnen: Übungen",
+ "meta": "Customer Lifetime Value berechnen: 5 Aufgaben mit Lösung – einfach, mit Abzinsung, Kundenbindungsrate, maximale Akquisekosten und Segmentvergleich.",
+ "h1": "Customer Lifetime Value berechnen: Übungen mit Lösungen",
+ "kurz": "Den Customer Lifetime Value berechnest du, indem du die Marge, die ein Kunde über die gesamte Beziehung erzeugt, auf heute abzinst. Mit Bindungsrate r gilt \\( \\text{CLV} = \\text{Marge} \\div (1 + \\text{i} - \\text{r}) \\). Hier findest du 5 Aufgaben mit Lösungsweg: einfacher CLV, Abzinsung, Kundenbindungsrate, maximale Akquisekosten und der Vergleich zweier Kundensegmente.",
+ "keywords": [
+  "Customer Lifetime Value berechnen",
+  "CLV Aufgaben mit Lösungen",
+  "Customer Lifetime Value Übungen",
+  "CLV Formel Kundenbindungsrate",
+  "maximale Akquisekosten berechnen",
+  "Kundenwert berechnen Beispiel",
+  "Customer Lifetime Value Beispiel"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln und wie du sie in der Klausur anwendest",
+   "html": "<p>Der Customer Lifetime Value (CLV) bewertet einen Kunden über die gesamte Dauer der Geschäftsbeziehung. Die Theorie dazu steht auf der Seite <a href=\"/lernen/customer-lifetime-value\">Customer Lifetime Value</a>. Für die Aufgaben brauchst du vier Bausteine, die aufeinander aufbauen:</p><table><thead><tr><th>Variante</th><th>Formel</th><th>Wann du sie brauchst</th></tr></thead><tbody><tr><td>Einfach</td><td>CLV = Jahresmarge × Kundendauer</td><td>Feste Dauer, keine Abzinsung verlangt</td></tr><tr><td>Mit Abzinsung</td><td>CLV = Jahresmarge × Rentenbarwertfaktor</td><td>Feste Dauer, Zinssatz gegeben</td></tr><tr><td>Mit Bindungsrate</td><td>\\( \\text{CLV} = \\text{Marge} \\div (1 + \\text{i} - \\text{r}) \\)</td><td>Kunde bleibt jedes Jahr nur mit Wahrscheinlichkeit r</td></tr><tr><td>Akquisegrenze</td><td>Akquisekosten je Neukunde ≤ CLV</td><td>Wie viel darf ein neuer Kunde höchstens kosten?</td></tr></tbody></table><div class=\"formel\">\\( CLV = \\sum_{t=1}^{T} \\frac{e_t - a_t}{(1+i)^t} \\)</div><p>Dabei ist \\( e_t - a_t \\) der Überschuss, den der Kunde im Jahr t erzeugt, also seine Einzahlungen abzüglich der kundenspezifischen Auszahlungen. Im Lehrbuch ist das die Grundform nach der Kapitalwertmethode. In der Klausur setzt du dafür meist die Jahresmarge ein: Umsatz mal Margenquote, also der Deckungsbeitrag je Kunde und Jahr.</p><div class=\"formel\">\\( CLV = \\frac{m}{1 + i - r} \\)</div><p>Die letzte Formel gilt für unbegrenzte Laufzeit mit konstanter Marge m, Bindungsrate r und Zinssatz i. Die Marge fällt am Jahresende an, im ersten Jahr ist der Kunde sicher da. Bindungsrate und Abwanderungsrate (Churn Rate) ergeben zusammen immer 100 %.</p><div class=\"merke\">Alle Aufgaben unten gehen von Margen am Jahresende aus. Fällt die Marge zu Jahresbeginn an, wird der Wert mit dem Faktor (1 + i) multipliziert. Lies deshalb in der Klausur die Annahme zum Zahlungszeitpunkt genau.</div>"
+  },
+  {
+   "h2": "CLV einfach: Marge mal Dauer (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Kundin der Online-Apotheke kauft im Jahr für durchschnittlich 600 €. Die Marge liegt bei 25 %. Erfahrungsgemäß bleibt eine Kundin 6 Jahre. Wie hoch ist ihr einfacher Customer Lifetime Value?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erst die Jahresmarge, dann mit der Dauer multiplizieren.</p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Jahresmarge</td><td>600 € × 25 %</td><td>150,00 €</td></tr><tr><td><strong>CLV</strong></td><td>150,00 € × 6 Jahre</td><td><strong>900,00 €</strong></td></tr></tbody></table><p>Über die gesamte Beziehung bringt die Kundin 900,00 €. Dieser Wert ignoriert den Zeitwert des Geldes. Er ist eine Obergrenze, die du in Aufgabe 2 korrigierst.</p></div>"
+  },
+  {
+   "h2": "CLV mit Abzinsung (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Ein Kunde erzeugt 5 Jahre lang jeweils 150 € Marge am Jahresende. Der Kalkulationszins beträgt 8 %. Berechne den CLV, einmal Jahr für Jahr und einmal mit dem Rentenbarwertfaktor.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jede Marge wird auf heute abgezinst.</p><table><thead><tr><th>Jahr</th><th>Marge</th><th>Abzinsungsfaktor 8 %</th><th>Barwert</th></tr></thead><tbody><tr><td>1</td><td>150 €</td><td>0,9259</td><td>138,89 €</td></tr><tr><td>2</td><td>150 €</td><td>0,8573</td><td>128,60 €</td></tr><tr><td>3</td><td>150 €</td><td>0,7938</td><td>119,07 €</td></tr><tr><td>4</td><td>150 €</td><td>0,7350</td><td>110,25 €</td></tr><tr><td>5</td><td>150 €</td><td>0,6806</td><td>102,09 €</td></tr><tr><td></td><td></td><td><strong>CLV</strong></td><td><strong>598,91 €</strong></td></tr></tbody></table><p>Schneller geht es mit dem <a href=\"/lernen/rentenbarwertfaktor\">Rentenbarwertfaktor</a>: \\( \\frac{1{,}08^5 - 1}{0{,}08 \\cdot 1{,}08^5} = 3{,}9927 \\), also 150 × 3,9927 = <strong>598,91 €</strong>.</p><p>Die Summe der nicht abgezinsten Margen wäre 750 €. Die Abzinsung kostet 151,09 € Wert. Wie das Abzinsen im Einzelnen funktioniert, erklärt die Seite <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>.</p></div>"
+  },
+  {
+   "h2": "CLV mit Kundenbindungsrate (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Streamingdienst verdient je Abonnent 200 € Marge im Jahr. Jedes Jahr bleiben 80 % der Abonnenten, der Rest kündigt. Zinssatz 10 %. Berechne die erwartete Kundendauer, den einfachen CLV und den CLV mit Bindungsrate.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Abwanderungsrate beträgt 20 %. Die erwartete Dauer ist \\( 1 \\div (1 - \\text{r}) = 1 \\div 0{,}20 \\) = <strong>5 Jahre</strong>. Einfacher CLV: 200 € × 5 = 1.000 €.</p><p>Mit Bindungsrate und Abzinsung zählt jede Marge nur mit der Wahrscheinlichkeit, dass der Kunde noch da ist:</p><table><thead><tr><th>Jahr</th><th>Kunde noch da</th><th>Erwartete Marge</th><th>Barwert</th></tr></thead><tbody><tr><td>1</td><td>100 %</td><td>200,00 €</td><td>181,82 €</td></tr><tr><td>2</td><td>80 %</td><td>160,00 €</td><td>132,23 €</td></tr><tr><td>3</td><td>64 %</td><td>128,00 €</td><td>96,17 €</td></tr><tr><td>4</td><td>51 %</td><td>102,40 €</td><td>69,94 €</td></tr><tr><td>ab 5</td><td>weiter fallend</td><td></td><td>186,51 €</td></tr><tr><td></td><td></td><td><strong>CLV</strong></td><td><strong>666,67 €</strong></td></tr></tbody></table><p>Die Reihe lässt sich geschlossen lösen: \\( CLV = \\frac{200}{1 + 0{,}10 - 0{,}80} = 666{,}67 \\) €. Der Wert liegt weit unter den 1.000 € der einfachen Rechnung, weil spätere Margen abgezinst werden und die Abwanderung sie unsicher macht.</p></div>"
+  },
+  {
+   "h2": "Maximale Akquisekosten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Für den Streamingdienst aus Aufgabe 3 plant das Marketing eine Kampagne für 50.000 €, die 100 Neukunden bringen soll. Rechnet sich die Kampagne? Wie viel dürfte ein Neukunde höchstens kosten, und wie hoch dürfte das Budget für 100 Kunden sein? Wie viel dürfte ein Neukunde kosten, wenn je Kunde 200 € Gewinn bleiben sollen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Akquisekosten sind eine Investition im Jahr 0. Sie lohnen sich, solange sie unter dem CLV liegen.</p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Akquisekosten je Kunde</td><td>\\( 50.000 \\div 100 \\) €</td><td>500,00 €</td></tr><tr><td>Nettowert je Kunde</td><td>666,67 € − 500,00 €</td><td>166,67 €</td></tr><tr><td>Nettowert der Kampagne</td><td>166,67 € × 100</td><td>16.667 €</td></tr><tr><td>Maximale Akquisekosten je Kunde</td><td>CLV</td><td>666,67 €</td></tr><tr><td>Maximales Budget</td><td>666,67 € × 100</td><td>66.667 €</td></tr><tr><td>Obergrenze bei 200 € Zielgewinn</td><td>666,67 € − 200 €</td><td>466,67 €</td></tr></tbody></table><p>Die Kampagne rechnet sich: Jeder Neukunde kostet 500,00 € und bringt 666,67 €. Bei 666,67 € je Kunde wäre die Gewinnschwelle erreicht, jeder Euro darüber vernichtet Wert. Die Grenze hängt allerdings vollständig an der Bindungsrate: Sinkt sie, sinkt auch der CLV und damit die Obergrenze.</p></div>"
+  },
+  {
+   "h2": "Zwei Kundensegmente vergleichen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Büroservice bedient Privatkunden und Firmenkunden. Privatkunden bringen 120 € Marge im Jahr, bleiben mit 70 % und kosten in der Gewinnung 150 €. Firmenkunden bringen 400 € Marge im Jahr, bleiben mit 85 % und kosten 900 €. Zinssatz 10 %. Welches Segment ist wertvoller?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du rechnest für beide Segmente den CLV mit Bindungsrate und stellst ihn den Akquisekosten gegenüber.</p><table><thead><tr><th>Größe</th><th>Privatkunden</th><th>Firmenkunden</th></tr></thead><tbody><tr><td>Marge je Jahr</td><td>120 €</td><td>400 €</td></tr><tr><td>Bindungsrate</td><td>70 %</td><td>85 %</td></tr><tr><td>\\( \\text{CLV} = \\text{m} \\div (1 + \\text{i} - \\text{r}) \\)</td><td>\\( 120 \\div 0{,}40 = 300{,}00 \\) €</td><td>\\( 400 \\div 0{,}25 = 1.600{,}00 \\) €</td></tr><tr><td>Akquisekosten</td><td>150 €</td><td>900 €</td></tr><tr><td>Nettowert je Kunde</td><td>150,00 €</td><td>700,00 €</td></tr><tr><td>\\( \\text{CLV} \\div \\text{Akquisekosten} \\)</td><td>2,00</td><td>1,78</td></tr></tbody></table><p>Firmenkunden bringen je Kunde mit 700,00 € den deutlich höheren Nettowert. Privatkunden haben aber das bessere Verhältnis von Wert zu Einsatz (2,00 gegen 1,78). Beide Segmente sind profitabel. Welches du ausbaust, hängt davon ab, was knapp ist: Kann das Unternehmen nur wenige Neukunden betreuen, zählt der Nettowert je Kunde. Ist das Werbebudget knapp, zählt das Verhältnis. Segmente sauber abzugrenzen, ist Thema der <a href=\"/lernen/marktsegmentierung\">Marktsegmentierung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Reihenfolge der Ergebnisse:</strong> Bei gleicher Marge und gleichem Zins ist der einfache CLV am größten, danach folgt der abgezinste, danach der mit Bindungsrate. Die Aufgaben 1 bis 3 verwenden aber verschiedene Daten, ihre Ergebnisse darfst du nicht untereinander vergleichen. Vergleiche nur Varianten mit denselben Eingaben.</li><li><strong>Nenner prüfen:</strong> In 1 + i − r muss der Nenner positiv und klein sein. Eine Bindungsrate nahe 100 % macht den CLV sehr groß, deshalb reagiert er empfindlich auf kleine Änderungen von r.</li><li><strong>Marge, nicht Umsatz:</strong> Der CLV rechnet mit dem, was nach den variablen Kosten übrig bleibt, nie mit dem Umsatz.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>CLV einfach</td><td>900,00 €</td></tr><tr><td>2</td><td>Mit Abzinsung</td><td>598,91 €</td></tr><tr><td>3</td><td>Mit Bindungsrate</td><td>666,67 € (Dauer 5 Jahre)</td></tr><tr><td>4</td><td>Maximale Akquisekosten</td><td>666,67 € je Kunde</td></tr><tr><td>5</td><td>Segmentvergleich</td><td>Privat 150,00 € · Firmen 700,00 € netto</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Mit dem Umsatz statt mit der Marge rechnen. Der CLV zählt nur, was nach den variablen Kosten übrig bleibt.",
+  "Die Abzinsung vergessen. Margen in fünf Jahren sind heute weniger wert, der einfache CLV überschätzt den Kundenwert.",
+  "Retention Rate und Churn Rate verwechseln. Die Bindungsrate ist der Anteil, der bleibt; die Abwanderungsrate ist 1 minus Bindungsrate.",
+  "Akquisekosten vom CLV abziehen und das Ergebnis dann nochmals mit den Akquisekosten vergleichen. Die Obergrenze für die Akquisekosten ist der CLV selbst, der Nettowert ist CLV minus Akquisekosten.",
+  "Segmente nur nach dem Verhältnis von CLV zu Akquisekosten beurteilen. Ein kleines Segment mit gutem Verhältnis kann absolut weniger Gewinn bringen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Customer Lifetime Value?",
+   "a": "Du zinst die Überschüsse, die ein Kunde über die Dauer der Beziehung erzeugt, auf heute ab und addierst sie. Bei konstanter Marge m, Bindungsrate r und Zinssatz i und langer Laufzeit gilt \\( \\text{CLV} = \\text{m} \\div (1 + \\text{i} - \\text{r}) \\)."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen CLV und Umsatz pro Kunde?",
+   "a": "Der Umsatz ignoriert Kosten und Zeitwert. Der CLV rechnet mit Margen, bezieht die erwartete Dauer der Beziehung ein und zinst künftige Beträge ab. Er bewertet deshalb die Rentabilität des Kunden."
+  },
+  {
+   "q": "Wie viel darf ein Neukunde höchstens kosten?",
+   "a": "Höchstens so viel wie sein CLV. Liegen die Akquisekosten darunter, ist der Nettowert positiv. Willst du je Kunde einen bestimmten Gewinn erzielen, ziehst du ihn vom CLV ab."
+  },
+  {
+   "q": "Wie hängen Bindungsrate und Kundendauer zusammen?",
+   "a": "Die erwartete Kundendauer ist \\( 1 \\div (1 - \\text{r}) \\). Bei 80 % Bindung sind das 5 Jahre, bei 90 % schon 10 Jahre. Kleine Verbesserungen der Bindung erhöhen den CLV deshalb stark."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Kunde kauft im Jahr für 400 € bei 30 % Marge und bleibt 5 Jahre. Wie hoch ist der einfache CLV?",
+   "o": [
+    "480 €",
+    "600 €",
+    "1.500 €",
+    "120 €"
+   ],
+   "r": 1,
+   "e": "Jahresmarge 400 × 0,30 = 120 €. Mal 5 Jahre ergibt 600 €."
+  },
+  {
+   "q": "Die Bindungsrate beträgt 75 %. Wie lang ist die erwartete Kundendauer?",
+   "o": [
+    "4 Jahre",
+    "3 Jahre",
+    "1,33 Jahre",
+    "75 Jahre"
+   ],
+   "r": 0,
+   "e": "\\( \\text{Dauer} = 1 \\div (1 - 0{,}75) = 1 \\div 0{,}25 = 4 \\) Jahre."
+  },
+  {
+   "q": "Marge 100 € im Jahr, Bindungsrate 60 %, Zinssatz 10 %. Wie hoch ist der CLV?",
+   "o": [
+    "160 €",
+    "250 €",
+    "150 €",
+    "200 €"
+   ],
+   "r": 3,
+   "e": "\\( \\text{CLV} = 100 \\div (1 + 0{,}10 - 0{,}60) = 100 \\div 0{,}50 = 200 \\) €."
+  }
+ ],
+ "verwandt": [
+  "customer-lifetime-value",
+  "barwert-abzinsen",
+  "rentenbarwertfaktor",
+  "marktsegmentierung",
+  "deckungsbeitrag"
+ ],
+ "ask": "den Customer Lifetime Value – mit Übungsaufgaben zu Abzinsung, Kundenbindungsrate, Akquisekosten und Segmentvergleich"
+}

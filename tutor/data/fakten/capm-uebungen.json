@@ -1,0 +1,191 @@
+{
+ "thema": "capm-uebungen",
+ "name": "CAPM üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "capm-uebungen-1",
+   "art": "definition",
+   "aussage": "Das CAPM (Capital Asset Pricing Model) ist ein kapitalmarkttheoretisches Modell: Die erwartete Rendite eines Wertpapiers ist eine lineare Funktion der Risikoprämie des Marktportfolios; je stärker ein Papier auf Marktschwankungen reagiert, desto höher die erwartete Rendite.",
+   "schlagworte": [
+    "CAPM",
+    "Marktportfolio",
+    "Risikoprämie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-2",
+   "art": "formel",
+   "aussage": "Wertpapierlinie (SML): E(R_i) = R_f + \\beta_i \\cdot \\left(E(R_m) - R_f\\right) mit R_f risikoloser Zins, E(R_m) erwartete Marktrendite, E(R_m) − R_f Marktrisikoprämie, β_i Beta des Papiers i.",
+   "schlagworte": [
+    "SML",
+    "Beta",
+    "Marktrisikoprämie",
+    "risikoloser Zins"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-3",
+   "art": "formel",
+   "aussage": "Beta: \\beta_i = \\frac{\\text{Cov}(R_i, R_m)}{\\sigma_m^2}; es misst das systematische (Markt-)Risiko; unsystematisches Risiko gilt als wegdiversifiziert.",
+   "schlagworte": [
+    "Beta",
+    "Kovarianz",
+    "systematisches Risiko"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Annahmen: risikoscheue Investoren, vollkommener Kapitalmarkt mit Anlage und Aufnahme zum risikolosen Zins, homogene Erwartungen; nach der Tobin-Separation besteht jedes effiziente Portfolio aus risikoloser Anlage und Marktportfolio.",
+   "schlagworte": [
+    "Annahmen",
+    "homogene Erwartungen",
+    "Tobin-Separation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Ein Papier, dessen erwartete Rendite unter der Wertpapierlinie liegt, gilt als überbewertet, eines darüber als unterbewertet.",
+   "schlagworte": [
+    "Überbewertung",
+    "Unterbewertung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Kritik: restriktive Annahmen (besonders homogene Erwartungen), Schätzung aus Vergangenheitsdaten, Marktportfolio nur durch Indizes (z. B. DAX) angenähert, Datenbasis nötig.",
+   "schlagworte": [
+    "Kritik",
+    "Marktportfolio-Proxy"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Die Eigenkapitalkosten können mit dem CAPM bestimmt werden (Opportunitätskostenansatz) und gehen in den WACC ein.",
+   "schlagworte": [
+    "Eigenkapitalkosten",
+    "WACC"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "capm-uebungen-8",
+   "art": "definition",
+   "aussage": "Der Beta-Koeffizient gibt an, um wie viel Prozent sich die Rendite eines Wertpapiers ändert, wenn sich die Rendite des Marktportefeuilles um ein Prozent ändert; er indiziert das Marktrisiko (systematische Risiko) eines Wertpapiers oder Investitionsobjekts.",
+   "schlagworte": [
+    "Beta",
+    "Marktrisiko",
+    "Sensitivität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Beta-Koeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/beta-koeffizient-29123",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-9",
+   "art": "formel",
+   "aussage": "Beispiel Wertpapierlinie: `R_f = 2{,}5\\,\\%`, `E(R_m) = 8\\,\\%`, `\\beta = 1{,}2` → `E(R_i) = 2{,}5 + 1{,}2 \\cdot (8 - 2{,}5) = 9{,}1\\,\\%`.",
+   "schlagworte": [
+    "Beispiel",
+    "SML"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "capm-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Interpretation: `\\beta = 1` schwankt wie der Markt, `\\beta > 1` stärker, `0 < \\beta < 1` schwächer als der Markt; eine risikolose Anlage hat `\\beta = 0`.",
+   "schlagworte": [
+    "Beta Interpretation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "capm-uebungen-11",
+   "art": "formel",
+   "aussage": "Das Beta eines Portfolios ist der gewichtete Durchschnitt der Einzelbetas: `\\beta_P = \\sum_i w_i \\beta_i` (w: Anteil am Portfoliowert).",
+   "schlagworte": [
+    "Portfoliobeta"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "capm-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Im CAPM gilt unsystematisches Risiko als wegdiversifizierbar; relevant ist nur das systematische Risiko (Beta). Effiziente Portfolios bestehen nach Tobin-Separation aus risikoloser Anlage und Marktportfolio.",
+   "schlagworte": [
+    "unsystematisches Risiko",
+    "Tobin-Separation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "capm-uebungen-13",
+   "art": "formel",
+   "aussage": "CAPM: `E(R_i) = R_f + (E(R_m) - R_f) \\cdot \\beta_i` mit `\\beta_i = \\frac{\\text{cov}_{im}}{\\sigma_m^2}`; der Beta-Faktor enthält nur das systematische Risiko, das unsystematische gilt als wegdiversifiziert.",
+   "schlagworte": [
+    "CAPM",
+    "Beta",
+    "systematisches Risiko"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

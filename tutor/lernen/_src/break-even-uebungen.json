@@ -1,0 +1,116 @@
+{
+ "slug": "break-even-uebungen",
+ "name": "Break-even-Übungen",
+ "title": "Break-even-Point berechnen: Übungen mit Lösungen",
+ "meta": "Break-even-Point berechnen: 6 Klausuraufgaben mit Lösung – Menge, Umsatz, Sicherheitsabstand, Preis- und Fixkostenänderung, Mehrproduktfall, Grafik.",
+ "h1": "Break-even-Point berechnen: Übungen mit Lösungen",
+ "kurz": "Die Break-even-Menge ist der Quotient aus Fixkosten und Stück-Deckungsbeitrag; multipliziert mit dem Preis ergibt sie den Break-even-Umsatz. Hier findest du 6 Klausuraufgaben mit vollständiger Lösung: Gewinnschwelle, Sicherheitsabstand, Wirkung von Preis- und Fixkostenänderungen, Mehrproduktfall mit gewichtetem Deckungsbeitrag und die grafische Deutung.",
+ "keywords": [
+  "Break-even-Point berechnen",
+  "Break-even Übungen",
+  "Break-even-Analyse Aufgaben mit Lösungen",
+  "Gewinnschwelle berechnen Übung",
+  "Sicherheitsabstand berechnen",
+  "Break-even Mehrproduktfall",
+  "Break-even-Menge Aufgabe",
+  "Break-even-Umsatz berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/break-even-point\">Break-even-Point einfach erklärt</a>. Der Break-even-Point (Gewinnschwelle) ist die Menge, bei der Erlös und Gesamtkosten gleich groß sind, der Gesamt-Deckungsbeitrag also genau die Fixkosten deckt. Die Rechnung setzt konstante Fixkosten, proportionale variable Kosten und einen konstanten Preis voraus. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Stück-Deckungsbeitrag</td><td>db = Preis − variable Stückkosten</td></tr><tr><td>Break-even-Menge</td><td>\\( \\text{Fixkosten} \\div \\text{db} \\)</td></tr><tr><td>Deckungsbeitragsquote</td><td>\\( \\text{db} \\div \\text{Preis} \\)</td></tr><tr><td>Break-even-Umsatz</td><td>\\( \\text{Fixkosten} \\div \\text{Deckungsbeitragsquote} \\)</td></tr><tr><td>Sicherheitsabstand</td><td>\\( (\\text{Istmenge} - \\text{Break-even-Menge}) \\div \\text{Istmenge} \\)</td></tr><tr><td>Mindestpreis bei Menge x</td><td>variable \\( \\text{Stückkosten} + \\text{Fixkosten} \\div \\text{x} \\)</td></tr><tr><td>Gewinnfunktion</td><td>G(x) = db × x − Fixkosten</td></tr><tr><td>Mehrproduktfall</td><td>\\( \\text{Fixkosten} \\div \\text{umsatzgewichtete} \\) Deckungsbeitragsquote</td></tr></tbody></table><div class=\"merke\">Unterhalb der Gewinnschwelle entsteht ein Verlust, oberhalb ein Gewinn. Eine Gewinnschwelle gibt es nur, wenn der Preis über den variablen Stückkosten liegt.</div>"
+  },
+  {
+   "h2": "Break-even-Menge, Umsatz und Sicherheitsabstand (Aufgaben 1–2)",
+   "html": "<p>Ein Hersteller von Rucksäcken verkauft ein Modell für 50 €. Die variablen Kosten betragen 30 € pro Stück, die Fixkosten 60.000 € im Jahr. Geplant ist ein Absatz von 4.000 Stück.</p><h3>Aufgabe 1</h3><p>Berechne Stück-Deckungsbeitrag, Break-even-Menge, Break-even-Umsatz und den Gewinn bei geplantem Absatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>db</td><td>50 − 30</td><td>20 €</td></tr><tr><td>Break-even-Menge</td><td>\\( 60.000 \\div 20 \\)</td><td>3.000 Stück</td></tr><tr><td>Break-even-Umsatz</td><td>3.000 × 50</td><td>150.000 €</td></tr><tr><td>Gewinn bei Plan</td><td>20 × 4.000 − 60.000</td><td>20.000 €</td></tr></tbody></table><p>Gegenprobe über die Deckungsbeitragsquote: \\( 20 \\div 50 = 40\\,\\% \\), also \\( 60.000 \\div 0{,}4 = 150.000 \\) €.</p></div><h3>Aufgabe 2</h3><p>Um wie viel Prozent darf der Absatz sinken, bevor das Unternehmen in die Verlustzone gerät? Rechne mit Menge und mit Umsatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Sicherheitsabstand \\( (\\text{Menge}) = (4.000 - 3.000) \\div 4.000 \\) = <strong>25 %</strong>. Mit Umsätzen: \\( (200.000 - 150.000) \\div 200.000 \\) = <strong>25 %</strong>. Bei konstantem Preis ist das Ergebnis identisch. Der Absatz darf also um 1.000 Stück fallen, ohne dass Verlust entsteht.</p></div>"
+  },
+  {
+   "h2": "Gewinnschwelle bei Preis- und Fixkostenänderung (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bestimme die neue Break-even-Menge, wenn (a) der Preis auf 55 € steigt, (b) die Fixkosten auf 75.000 € steigen (Preis bleibt 50 €), (c) der Preis auf 45 € sinkt. Beurteile jeweils die Lage gegenüber dem Plan von 4.000 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Fall</th><th>db</th><th>Rechnung</th><th>Break-even-Menge</th></tr></thead><tbody><tr><td>(a) Preis 55 €</td><td>25 €</td><td>\\( 60.000 \\div 25 \\)</td><td><strong>2.400 Stück</strong></td></tr><tr><td>(b) Fixkosten 75.000 €</td><td>20 €</td><td>\\( 75.000 \\div 20 \\)</td><td><strong>3.750 Stück</strong></td></tr><tr><td>(c) Preis 45 €</td><td>15 €</td><td>\\( 60.000 \\div 15 \\)</td><td><strong>4.000 Stück</strong></td></tr></tbody></table><p>(a) Der höhere db senkt die Schwelle um 600 Stück. (b) Die Fixkosten steigen um 25 %, und die Break-even-Menge steigt im gleichen Verhältnis; der Sicherheitsabstand sinkt auf 6,25 %. (c) Die Schwelle liegt genau beim geplanten Absatz von 4.000 Stück: Gewinn = 15 × 4.000 − 60.000 = 0 €, der Sicherheitsabstand beträgt null.</p></div><div class=\"merke\">Steigende Fixkosten erhöhen die Break-even-Menge proportional. Ein höherer Stück-Deckungsbeitrag senkt sie, und zwar überproportional: Bei Preis +10 % sinkt die Schwelle um 20 %.</div>"
+  },
+  {
+   "h2": "Mehrproduktfall mit gewichtetem Deckungsbeitrag (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Unternehmen stellt zwei Produkte her. Die gemeinsamen Fixkosten betragen 63.000 €. Berechne den Break-even-Umsatz und die Break-even-Mengen, wenn die Umsatzzusammensetzung konstant bleibt.</p><table><thead><tr><th>Produkt</th><th>Preis</th><th>variable Stückkosten</th><th>Absatz</th></tr></thead><tbody><tr><td>A</td><td>40 €</td><td>24 €</td><td>3.000</td></tr><tr><td>B</td><td>20 €</td><td>11 €</td><td>4.000</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Umsatz und Deckungsbeitrag je Produkt:</strong></p><table><thead><tr><th>Produkt</th><th>db</th><th>Umsatz</th><th>DB gesamt</th><th>Umsatzanteil</th></tr></thead><tbody><tr><td>A</td><td>16 €</td><td>120.000 €</td><td>48.000 €</td><td>60 %</td></tr><tr><td>B</td><td>9 €</td><td>80.000 €</td><td>36.000 €</td><td>40 %</td></tr><tr><td><strong>Summe</strong></td><td></td><td><strong>200.000 €</strong></td><td><strong>84.000 €</strong></td><td>100 %</td></tr></tbody></table><p><strong>Schritt 2: Durchschnittliche Deckungsbeitragsquote</strong> = \\( 84.000 \\div 200.000 \\) = <strong>42 %</strong>.</p><p><strong>Schritt 3: Break-even-Umsatz</strong> = \\( 63.000 \\div 0{,}42 \\) = <strong>150.000 €</strong>.</p><p><strong>Schritt 4: Aufteilen nach Umsatzanteil:</strong> A: 150.000 × 0,6 = 90.000 €, das sind 2.250 Stück. B: 150.000 × 0,4 = 60.000 €, das sind 3.000 Stück.</p><p>Probe: 2.250 × 16 + 3.000 × 9 = 63.000 € = Fixkosten. Der Sicherheitsabstand beträgt \\( (200.000 - 150.000) \\div 200.000 = 25\\,\\% \\).</p><p>Wer einfach den Durchschnitt der Quoten bildet (\\( (40\\,\\% + 45\\,\\%) \\div 2 = 42{,}5\\,\\% \\)), kommt auf 148.235 € und damit auf einen falschen Wert: Die Quoten müssen mit den Umsatzanteilen gewichtet werden. Ändert sich die Absatzmischung, ändert sich auch die Gewinnschwelle.</p></div>"
+  },
+  {
+   "h2": "Grafische Deutung und Mindestpreis (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Zeichne für das Rucksack-Beispiel aus Aufgabe 1 die Erlösgerade und die Gesamtkostengerade (Wertetabelle) und lies den Break-even-Point ab.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erlös E = 50 · x, Gesamtkosten K = 60.000 + 30 · x, Gewinn G = E − K.</p><table><thead><tr><th>Menge x</th><th>Erlös E</th><th>Gesamtkosten K</th><th>Gewinn G</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>60.000</td><td>−60.000</td></tr><tr><td>1.000</td><td>50.000</td><td>90.000</td><td>−40.000</td></tr><tr><td>2.000</td><td>100.000</td><td>120.000</td><td>−20.000</td></tr><tr><td>3.000</td><td>150.000</td><td>150.000</td><td>0</td></tr><tr><td>4.000</td><td>200.000</td><td>180.000</td><td>20.000</td></tr><tr><td>5.000</td><td>250.000</td><td>210.000</td><td>40.000</td></tr></tbody></table><p>Die Gesamtkostengerade startet bei den Fixkosten (60.000 €) auf der senkrechten Achse, die Erlösgerade im Nullpunkt. Sie schneiden sich bei 3.000 Stück und 150.000 €: das ist der Break-even-Point. Links davon liegen die Kosten über dem Erlös (Verlustzone), rechts davon der Erlös über den Kosten (Gewinnzone). Steigen die Fixkosten, verschiebt sich die Kostengerade parallel nach oben; sinkt der Preis, wird die Erlösgerade flacher. In beiden Fällen wandert der Schnittpunkt nach rechts. Mehr dazu unter <a href=\"/lernen/kostenfunktion\">Kostenfunktion</a> und <a href=\"/lernen/fixe-und-variable-kosten\">fixe und variable Kosten</a>.</p></div><h3>Aufgabe 6</h3><p>Die Fixkosten steigen auf 75.000 €. Zu welchem Mindestpreis kann der geplante Absatz von 4.000 Stück gerade noch ohne Verlust verkauft werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Mindestpreis} = 30 + 75.000 \\div 4.000 \\) = <strong>48,75 €</strong>. Das sind die Vollkosten je Stück bei 4.000 Stück. Probe: (48,75 − 30) × 4.000 = 75.000 € = Fixkosten. Verwandt ist die <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Plausibilität:</strong> Liegt die Break-even-Menge unter dem geplanten Absatz, muss der Gewinn positiv sein. Hier: 3.000 &lt; 4.000 und +20.000 €.</li><li><strong>Gegenprobe:</strong> Break-even-Menge × db muss genau die Fixkosten ergeben: 3.000 × 20 = 60.000 €.</li><li><strong>Umsatz und Menge:</strong> Break-even-Umsatz = Break-even-Menge × Preis. Beide Wege müssen übereinstimmen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>db, Break-even, Gewinn</td><td>20 € · 3.000 Stück · 150.000 € · 20.000 €</td></tr><tr><td>2</td><td>Sicherheitsabstand</td><td>25 %</td></tr><tr><td>3</td><td>Preis- und Fixkostenänderung</td><td>(a) 2.400 · (b) 3.750 · (c) 4.000 Stück</td></tr><tr><td>4</td><td>Mehrproduktfall</td><td>150.000 € · A 2.250 · B 3.000 Stück</td></tr><tr><td>5</td><td>Grafik</td><td>Schnittpunkt bei 3.000 Stück und 150.000 €</td></tr><tr><td>6</td><td>Mindestpreis</td><td>48,75 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Fixkosten durch den Preis statt durch den Stück-Deckungsbeitrag teilen. Die variablen Kosten decken sich schon aus dem Erlös, nur der db steht für die Fixkosten bereit.",
+  "Break-even-Menge und Break-even-Umsatz verwechseln. Die Menge wird in Stück angegeben, der Umsatz in Euro (Menge mal Preis).",
+  "Im Mehrproduktfall die Deckungsbeitragsquoten einfach mitteln. Sie müssen mit den Umsatzanteilen gewichtet werden, am einfachsten als Gesamt-Deckungsbeitrag geteilt durch Gesamtumsatz.",
+  "Den Sicherheitsabstand auf die Break-even-Menge statt auf die Istmenge beziehen. Der Nenner ist die Istmenge.",
+  "Bei einer Preissenkung die Fixkosten mitändern. Fixkosten bleiben konstant, nur der db und damit die Steigung der Erlösgeraden ändern sich."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Break-even-Point?",
+   "a": "\\( \\text{Break-even-Menge} = \\text{Fixkosten} \\div (\\text{Preis} - \\text{variable} \\text{Stückkosten}) \\). Der Nenner ist der Stück-Deckungsbeitrag. Multipliziert mit dem Preis erhältst du den Break-even-Umsatz."
+  },
+  {
+   "q": "Was bedeutet der Sicherheitsabstand?",
+   "a": "Er gibt in Prozent an, um wie viel der Absatz sinken darf, bevor Verlust entsteht: \\( (\\text{Istmenge} - \\text{Break-even-Menge}) \\div \\text{Istmenge} \\). Je größer, desto sicherer ist die Gewinnzone."
+  },
+  {
+   "q": "Wie wirken Preis- und Fixkostenänderungen auf den Break-even-Point?",
+   "a": "Höhere Fixkosten erhöhen die Break-even-Menge proportional. Ein höherer Preis oder niedrigere variable Stückkosten erhöhen den Deckungsbeitrag und senken die Schwelle."
+  },
+  {
+   "q": "Wie rechnet man den Break-even bei mehreren Produkten?",
+   "a": "Bei konstanter Umsatzzusammensetzung: \\( \\text{Break-even-Umsatz} = \\text{Fixkosten} \\div \\text{durchschnittliche} \\), umsatzgewichtete Deckungsbeitragsquote. Danach teilst du den Umsatz nach den Umsatzanteilen auf die Produkte auf."
+  },
+  {
+   "q": "Wo liegt der Break-even-Point in der Grafik?",
+   "a": "Im Schnittpunkt der Erlösgeraden mit der Gesamtkostengeraden. Links davon liegt die Verlustzone, rechts davon die Gewinnzone."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Preis 80 €, variable Kosten 50 €, Fixkosten 90.000 €. Wie hoch ist die Break-even-Menge?",
+   "o": [
+    "1.125 Stück",
+    "1.800 Stück",
+    "3.000 Stück",
+    "2.250 Stück"
+   ],
+   "r": 2,
+   "e": "db = 80 − 50 = 30 €. \\( \\text{Break-even} = 90.000 \\div 30 = 3.000 \\) Stück."
+  },
+  {
+   "q": "Istmenge 5.000 Stück, Break-even-Menge 4.000 Stück. Wie groß ist der Sicherheitsabstand?",
+   "o": [
+    "25 %",
+    "20 %",
+    "80 %",
+    "1.000 %"
+   ],
+   "r": 1,
+   "e": "\\( (5.000 - 4.000) \\div 5.000 = 20\\,\\% \\). Der Nenner ist die Istmenge."
+  },
+  {
+   "q": "Was passiert mit der Break-even-Menge, wenn die Fixkosten um 10 % steigen?",
+   "o": [
+    "Sie sinkt um 10 %",
+    "Sie steigt um 10 %",
+    "Sie bleibt gleich",
+    "Sie steigt um 20 %"
+   ],
+   "r": 1,
+   "e": "\\( \\text{x} = \\text{Fixkosten} \\div \\text{db} \\). Bei gleichem db steigt die Menge im gleichen Verhältnis wie die Fixkosten."
+  }
+ ],
+ "verwandt": [
+  "break-even-point",
+  "deckungsbeitrag",
+  "deckungsbeitrag-uebungen",
+  "fixe-und-variable-kosten",
+  "preisuntergrenze"
+ ],
+ "ask": "den Break-even-Point – mit Übungsaufgaben zu Gewinnschwelle, Sicherheitsabstand, Preisänderung und Mehrproduktfall"
+}

@@ -1,0 +1,200 @@
+{
+ "thema": "working-capital-uebungen",
+ "name": "Working Capital üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "working-capital-uebungen-1",
+   "art": "formel",
+   "aussage": "\\text{Working Capital} = \\text{Umlaufvermögen} - \\text{kurzfristige Verbindlichkeiten}\\quad(\\text{Beispiel: } 30.000 - 15.000 = 15.000)",
+   "schlagworte": [
+    "Formel",
+    "Umlaufvermögen",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Working Capital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/working-capital-50316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Ein positives und steigendes Working Capital zeigt eine verbesserte Liquidität an, ein fallendes eine verschlechterte.",
+   "schlagworte": [
+    "Interpretation",
+    "Liquidität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Working Capital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/working-capital-50316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-3",
+   "art": "formel",
+   "aussage": "Im Controlling wird oft das operative Working Capital verwendet: \\text{NOWC} = \\text{Vorräte} + \\text{Forderungen LuL} - \\text{Verbindlichkeiten LuL}; es misst das im Leistungsprozess gebundene Kapital.",
+   "schlagworte": [
+    "operatives Working Capital",
+    "Kapitalbindung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Grenze bilanzbasierter Liquiditätskennzahlen: Die Bilanz zeigt nur Stichtagsbestände; Zahlungen aus Dauerschuldverhältnissen, Ansprüche und Pflichten aus schwebenden Geschäften und kurzfristig mobilisierbare Finanzreserven sind nicht erkennbar.",
+   "schlagworte": [
+    "Stichtag",
+    "Grenzen",
+    "schwebende Geschäfte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Current Ratio",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/current-ratio-28028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-5",
+   "art": "methode",
+   "aussage": "Bei der indirekten Cashflow-Ermittlung mindert eine Zunahme von Vorräten oder Forderungen den operativen Cashflow (Kapital wird gebunden), eine Zunahme der Verbindlichkeiten aus Lieferungen und Leistungen erhöht ihn (Kapital wird freigesetzt); Abnahmen wirken jeweils umgekehrt.",
+   "schlagworte": [
+    "Veränderung Working Capital",
+    "operativer Cashflow",
+    "indirekte Methode"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-6",
+   "art": "formel",
+   "aussage": "Beispiel operatives Working Capital: Vorräte 40.000 € + Forderungen LuL 25.000 € − Verbindlichkeiten LuL 20.000 € = `45.000` €.",
+   "schlagworte": [
+    "NOWC",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-7",
+   "art": "formel",
+   "aussage": "Cash Conversion Cycle (Geldumschlagsdauer in Tagen): CCC = DIO + DSO - DPO, also Lagerdauer plus Forderungslaufzeit minus Lieferantenziel.",
+   "schlagworte": [
+    "CCC",
+    "DIO",
+    "DSO",
+    "DPO"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-8",
+   "art": "formel",
+   "aussage": "Lagerdauer (DIO) = \\frac{\\text{durchschnittlicher Vorratsbestand}}{\\text{Wareneinsatz bzw. Umsatzkosten}} \\cdot 365",
+   "schlagworte": [
+    "Days Inventory Outstanding",
+    "Lagerdauer"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-9",
+   "art": "formel",
+   "aussage": "Forderungslaufzeit (DSO) = \\frac{\\text{durchschnittliche Forderungen aus LuL}}{\\text{Umsatz}} \\cdot 365",
+   "schlagworte": [
+    "Days Sales Outstanding",
+    "Debitorenlaufzeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-10",
+   "art": "formel",
+   "aussage": "Lieferantenziel (DPO) = \\frac{\\text{durchschnittliche Verbindlichkeiten aus LuL}}{\\text{Wareneinsatz}} \\cdot 365",
+   "schlagworte": [
+    "Days Payables Outstanding",
+    "Kreditorenlaufzeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-11",
+   "art": "methode",
+   "aussage": "Der CCC gibt an, wie viele Tage zwischen der Bezahlung der Lieferanten und dem Zahlungseingang vom Kunden liegen, die das Unternehmen selbst finanzieren muss. Ein kürzerer Zyklus bedeutet weniger Kapitalbindung; er kann auch negativ sein.",
+   "schlagworte": [
+    "Kapitalbindung",
+    "Finanzierungsbedarf"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Das Zahlungsziel beim Lieferantenkredit beträgt üblicherweise ein bis drei Monate, teils bis zu sechs Monate; eine Verlängerung verkürzt rechnerisch den CCC (höheres DPO).",
+   "schlagworte": [
+    "Zahlungsziel",
+    "Lieferantenkredit",
+    "DPO"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lieferantenkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lieferantenkredit-37077/version-179997",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-13",
+   "art": "formel",
+   "aussage": "Beispiel: DIO 45 Tage, DSO 30 Tage, DPO 20 Tage ergeben `\\text{CCC} = 45 + 30 - 20 = 55` Tage.",
+   "schlagworte": [
+    "Beispiel",
+    "CCC"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "working-capital-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Der operative Zyklus (Operating Cycle) umfasst Lagerdauer plus Forderungslaufzeit (DIO + DSO); der Cash Conversion Cycle zieht davon die Lieferantenzieldauer ab: `\\text{CCC} = \\text{Operating Cycle} - \\text{DPO}`.",
+   "schlagworte": [
+    "Operating Cycle",
+    "operativer Zyklus"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

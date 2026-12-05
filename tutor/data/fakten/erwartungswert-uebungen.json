@@ -1,0 +1,178 @@
+{
+ "thema": "erwartungswert-uebungen",
+ "name": "Erwartungswert üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "erwartungswert-uebungen-1",
+   "art": "formel",
+   "aussage": "Diskrete Zufallsvariable: E(X) = \\sum_i x_i \\cdot f(x_i), sofern die Summe wohldefiniert ist.",
+   "schlagworte": [
+    "diskret",
+    "Wahrscheinlichkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-36155",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-2",
+   "art": "formel",
+   "aussage": "Linearität: E(a + bX) = a + b\\,E(X) für Konstanten a und b.",
+   "schlagworte": [
+    "Linearität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-36155",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-3",
+   "art": "definition",
+   "aussage": "Eine Zufallsvariable nimmt ihre Werte (Realisationen) mit bestimmten Wahrscheinlichkeiten an; sie entsteht z. B., indem jedem Ergebnis eines Zufallsvorgangs eine reelle Zahl zugeordnet wird. Diskrete Zufallsvariablen haben höchstens abzählbar viele Werte (Wahrscheinlichkeitsfunktion), stetige überabzählbar viele (Dichtefunktion).",
+   "schlagworte": [
+    "Zufallsvariable",
+    "diskret",
+    "stetig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zufallsvariable",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zufallsvariable-51013",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-4",
+   "art": "formel",
+   "aussage": "Die Varianz ist über den Erwartungswert definiert: `Var(X) = E\\big((X - E(X))^2\\big) = E(X^2) - (E(X))^2`.",
+   "schlagworte": [
+    "Varianz",
+    "Verschiebungssatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Im `\\mu`-`\\sigma`-Prinzip werden Alternativen nach Erwartungswert `\\mu` und Standardabweichung `\\sigma` des Ergebnisses beurteilt; nur risikoneutrale Entscheider berücksichtigen allein `\\mu`.",
+   "schlagworte": [
+    "Mu-Sigma-Prinzip",
+    "Risiko",
+    "Entscheidung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert-Varianz-Prinzip",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-varianz-prinzip-53962",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-6",
+   "art": "zahl",
+   "aussage": "Beispiel fairer Würfel (nachgerechnet): `E(X) = \\frac{1+2+3+4+5+6}{6} = 3{,}5` und `Var(X) = \\frac{35}{12} \\approx 2{,}92`; der Erwartungswert muss also kein möglicher Ausprägungswert sein.",
+   "schlagworte": [
+    "Würfel",
+    "Beispiel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-7",
+   "art": "definition",
+   "aussage": "Risiko im entscheidungstheoretischen Sinn liegt vor, wenn der Entscheider für die möglichen Ergebnisse bzw. Umweltzustände Eintrittswahrscheinlichkeiten angeben kann; bei Ungewissheit (Unsicherheit i. e. S.) sind keine Wahrscheinlichkeiten verfügbar.",
+   "schlagworte": [
+    "Risiko",
+    "Ungewissheit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Risiko",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/risiko-44896",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-8",
+   "art": "formel",
+   "aussage": "Für eine Zufallsvariable X: Var(X) = E\\big((X - E(X))^2\\big) = E(X^2) - (E(X))^2.",
+   "schlagworte": [
+    "Verschiebungssatz",
+    "Zufallsvariable"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-9",
+   "art": "definition",
+   "aussage": "Die Standardabweichung ist die positive Wurzel aus der Varianz: \\sigma = \\sqrt{\\sigma^2}; sie hat dieselbe Dimension wie die Merkmalswerte.",
+   "schlagworte": [
+    "Standardabweichung",
+    "Einheit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Standardabweichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/standardabweichung-43091",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-10",
+   "art": "formel",
+   "aussage": "Varianz einer diskreten Zufallsvariablen mit Ausprägungen `x_i`, Wahrscheinlichkeitsfunktion f und Erwartungswert E(X): `Var(X) = \\sum_i (x_i - E(X))^2 \\cdot f(x_i)`; bei stetigen Zufallsvariablen wird analog mit der Dichtefunktion integriert.",
+   "schlagworte": [
+    "diskret",
+    "Wahrscheinlichkeitsfunktion",
+    "stetig",
+    "Dichte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-11",
+   "art": "formel",
+   "aussage": "Lineare Transformation: `Var(a + bX) = b^2 \\cdot Var(X)` und `\\sigma_{a+bX} = |b| \\cdot \\sigma_X`; eine additive Konstante a verändert die Streuung nicht.",
+   "schlagworte": [
+    "lineare Transformation",
+    "Rechenregel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "erwartungswert-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Im Erwartungswert-Varianz-Prinzip (`\\mu`-`\\sigma`-Prinzip) dient die Varianz bzw. Standardabweichung des Ergebnisses als Risikomaß: Bei Risikoaversion geht `\\sigma` negativ, bei Risikofreude positiv in die Präferenzfunktion ein; risikoneutrale Entscheider beachten nur `\\mu`.",
+   "schlagworte": [
+    "Risiko",
+    "Mu-Sigma-Prinzip",
+    "Entscheidung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert-Varianz-Prinzip",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-varianz-prinzip-53962",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

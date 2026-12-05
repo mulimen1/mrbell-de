@@ -1,0 +1,179 @@
+{
+ "thema": "anzahlungen-uebungen",
+ "name": "Anzahlungen üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "anzahlungen-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Wird das Entgelt oder ein Teil davon vor Ausführung der Leistung vereinnahmt, entsteht die Umsatzsteuer insoweit bereits mit Ablauf des Voranmeldungszeitraums, in dem die Anzahlung vereinnahmt wird.",
+   "schlagworte": [
+    "Anzahlung",
+    "Entstehung der Umsatzsteuer",
+    "Voranmeldungszeitraum"
+   ],
+   "quelle": {
+    "name": "UStG § 13 Abs. 1 Nr. 1 Buchst. a Satz 4",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__13.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Der Empfänger kann die auf eine Anzahlung entfallende Vorsteuer abziehen, sobald die Rechnung vorliegt und er die Zahlung geleistet hat.",
+   "schlagworte": [
+    "Vorsteuerabzug",
+    "Anzahlung",
+    "Rechnung"
+   ],
+   "quelle": {
+    "name": "UStG § 15 Abs. 1 Nr. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__15.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Erhaltene Anzahlungen sind unter den Verbindlichkeiten gesondert auszuweisen, soweit sie nicht offen von den Vorräten abgesetzt werden.",
+   "schlagworte": [
+    "erhaltene Anzahlungen",
+    "Verbindlichkeiten",
+    "Bilanzausweis"
+   ],
+   "quelle": {
+    "name": "HGB § 268 Abs. 5",
+    "url": "https://www.gesetze-im-internet.de/hgb/__268.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-4",
+   "art": "methode",
+   "aussage": "Buchung beim Verkäufer bei Erhalt der Anzahlung (brutto): Bank an Erhaltene Anzahlungen (netto) und Umsatzsteuer. Bei der Schlussrechnung wird der Umsatz in voller Höhe als Erlös gebucht und die erhaltene Anzahlung gegen die Forderung aufgelöst; die bereits für die Anzahlung gebuchte Umsatzsteuer wird nicht doppelt erfasst.",
+   "schlagworte": [
+    "Buchungssatz",
+    "Verkäufer",
+    "Schlussrechnung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-5",
+   "art": "methode",
+   "aussage": "Buchung beim Käufer: Geleistete Anzahlungen und Vorsteuer an Bank; bei Lieferung wird die geleistete Anzahlung auf das Anlage- bzw. Wareneingangskonto umgebucht und der Restbetrag als Verbindlichkeit erfasst; die Vorsteuer wird nicht doppelt gebucht.",
+   "schlagworte": [
+    "Buchungssatz",
+    "Käufer",
+    "geleistete Anzahlung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-6",
+   "art": "methode",
+   "aussage": "Eine Anzahlung ist weder Umsatzerlös noch Ertrag, solange die Leistung nicht erbracht ist; sie wird bis zur Lieferung als Verbindlichkeit (erhaltene Anzahlung) geführt.",
+   "schlagworte": [
+    "Realisation",
+    "Verbindlichkeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-7",
+   "art": "definition",
+   "aussage": "Geleistete Anzahlungen sind getrennt nach Anlage- und Umlaufvermögen auszuweisen.",
+   "schlagworte": [
+    "geleistete Anzahlungen",
+    "Ausweis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anzahlung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anzahlung-27934",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-8",
+   "art": "gesetz",
+   "aussage": "Geleistete Anzahlungen stehen auf der Aktivseite bei den immateriellen Vermögensgegenständen (A.I.4), bei den Sachanlagen als „geleistete Anzahlungen und Anlagen im Bau“ (A.II.4) und bei den Vorräten (B.I.4).",
+   "schlagworte": [
+    "Bilanzposten",
+    "Anlagen im Bau",
+    "Vorräte"
+   ],
+   "quelle": {
+    "name": "HGB § 266",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-9",
+   "art": "gesetz",
+   "aussage": "Erhaltene Anzahlungen auf Bestellungen sind auf der Passivseite unter den Verbindlichkeiten (C.3) auszuweisen.",
+   "schlagworte": [
+    "erhaltene Anzahlungen",
+    "Verbindlichkeiten"
+   ],
+   "quelle": {
+    "name": "HGB § 266",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Der Vorsteuerabzug setzt eine ordnungsgemäße Rechnung voraus; bei Anzahlungen müssen Rechnung und Zahlung vorliegen.",
+   "schlagworte": [
+    "Rechnung",
+    "Vorsteuerabzug"
+   ],
+   "quelle": {
+    "name": "UStG § 15",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__15.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-11",
+   "art": "definition",
+   "aussage": "In der Endabrechnung ist kenntlich zu machen, dass über die Anzahlung bereits abgerechnet wurde, damit die Umsatzsteuer nicht doppelt als Vorsteuer abgezogen wird.",
+   "schlagworte": [
+    "Schlussrechnung",
+    "doppelter Vorsteuerabzug"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anzahlung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anzahlung-27934",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anzahlungen-uebungen-12",
+   "art": "gesetz",
+   "aussage": "Gewinne sind nur zu berücksichtigen, wenn sie am Abschlussstichtag realisiert sind; eine erhaltene Anzahlung ist vor Leistungserbringung deshalb kein Ertrag.",
+   "schlagworte": [
+    "Realisationsprinzip",
+    "kein Umsatz"
+   ],
+   "quelle": {
+    "name": "HGB § 252",
+    "url": "https://www.gesetze-im-internet.de/hgb/__252.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

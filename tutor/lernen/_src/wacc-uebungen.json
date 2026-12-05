@@ -1,0 +1,115 @@
+{
+ "slug": "wacc-uebungen",
+ "name": "WACC Übungen",
+ "title": "WACC berechnen: Übungen mit Lösungen",
+ "meta": "WACC berechnen: 5 Klausuraufgaben mit Lösung – Marktwertgewichte, Tax Shield, Eigenkapitalkosten aus CAPM, höhere Verschuldung und Kapitalwert. Kostenlos.",
+ "h1": "WACC berechnen: Übungen mit Lösungen",
+ "kurz": "Den WACC berechnest du als gewichteten Durchschnitt aus Eigenkapitalkosten und Fremdkapitalkosten nach Steuern, gewichtet mit den Marktwerten von Eigen- und Fremdkapital. Hier findest du 5 Klausuraufgaben mit vollständigem Lösungsweg: Gewichte, Tax Shield, Eigenkapitalkosten aus dem CAPM, Wirkung höherer Verschuldung und Kapitalwert mit dem WACC als Kalkulationszins.",
+ "keywords": [
+  "WACC berechnen Übung",
+  "WACC Aufgaben mit Lösungen",
+  "WACC Beispiel Rechnung",
+  "Fremdkapitalkosten nach Steuern",
+  "Tax Shield berechnen",
+  "Eigenkapitalkosten CAPM Aufgabe",
+  "gewichtete Kapitalkosten Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln für die Klausur",
+   "html": "<p>Die Theorie dahinter steht auf der Seite <a href=\"/lernen/wacc\">WACC (gewichtete Kapitalkosten)</a>. Für die Aufgaben brauchst du diese drei Bausteine:</p><div class=\"formel\">\\( WACC = \\frac{EK}{GK} \\cdot k_{EK} + \\frac{FK}{GK} \\cdot k_{FK} \\cdot (1 - s) \\)</div><p>EK und FK sind die Marktwerte von Eigen- und Fremdkapital, GK ist ihre Summe, s ist der Unternehmenssteuersatz. Die Eigenkapitalkosten bekommst du oft aus dem CAPM:</p><div class=\"formel\">\\( k_{EK} = r_f + \\beta \\cdot (r_m - r_f) \\)</div><table><thead><tr><th>Baustein</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Gewichte</td><td>Marktwert von EK bzw. FK geteilt durch das Gesamtkapital, nicht Buchwerte</td></tr><tr><td>Fremdkapitalkosten</td><td>Zinssatz × (1 − Steuersatz), weil Zinsen die Steuer mindern</td></tr><tr><td>Eigenkapitalkosten</td><td>Gegeben oder aus dem CAPM: risikoloser Zins + Beta × Marktrisikoprämie</td></tr><tr><td>Verwendung</td><td>Als Kalkulationszinssatz zum Abzinsen der Überschüsse</td></tr></tbody></table><div class=\"merke\">Der WACC ist der gewichtete Durchschnitt aus Eigen- und Fremdkapitalkosten. Er ist die Mindestrendite, die ein Projekt verdienen muss, damit alle Kapitalgeber auf ihre Kosten kommen.</div><p>Die Gewichte müssen zusammen 100 % ergeben. Das ist deine erste Kontrolle: Rechnest du mit Anteilen, muss die Summe genau 1 sein.</p>"
+  },
+  {
+   "h2": "WACC und Steuervorteil berechnen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Unternehmen hat einen Marktwert des Eigenkapitals von 60.000.000 € und Fremdkapital von 40.000.000 €. Die Eigenkapitalkosten betragen 10 %, der Fremdkapitalzins 5 %, der Steuersatz 30 %. Berechne den WACC.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Gesamtkapital</td><td>60.000.000 + 40.000.000</td><td>100.000.000 €</td></tr><tr><td>Gewicht EK</td><td>\\( 60.000.000 \\div 100.000.000 \\)</td><td>60 %</td></tr><tr><td>Gewicht FK</td><td>\\( 40.000.000 \\div 100.000.000 \\)</td><td>40 %</td></tr><tr><td>FK-Kosten nach Steuern</td><td>5 % × (1 − 0,30)</td><td>3,50 %</td></tr><tr><td><strong>WACC</strong></td><td>0,60 × 10 % + 0,40 × 3,5 %</td><td><strong>7,40 %</strong></td></tr></tbody></table><p>Jedes Projekt dieses Unternehmens mit durchschnittlichem Risiko muss mindestens 7,40 % verdienen.</p></div><h3>Aufgabe 2</h3><p>Das Unternehmen nimmt ein Darlehen über 2.000.000 € zu 6 % auf, der Steuersatz beträgt 30 %. Wie hoch sind die Fremdkapitalkosten nach Steuern, und wie viel Steuer spart es jährlich?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Zinsen pro Jahr</td><td>2.000.000 × 6 %</td><td>120.000,00 €</td></tr><tr><td>Steuerersparnis (Tax Shield)</td><td>120.000,00 × 30 %</td><td>36.000,00 €</td></tr><tr><td>Zinsbelastung nach Steuern</td><td>120.000,00 − 36.000,00</td><td>84.000,00 €</td></tr><tr><td>Kostensatz nach Steuern</td><td>6 % × (1 − 0,30)</td><td>4,20 %</td></tr></tbody></table><p>Der Staat trägt über die Steuer einen Teil der Zinsen. Deshalb ist Fremdkapital für das Unternehmen mit 4,20 % billiger, als der Zinssatz von 6 % vermuten lässt. Zahlungen an Eigenkapitalgeber wie Dividenden mindern die Steuer dagegen nicht.</p></div>"
+  },
+  {
+   "h2": "Eigenkapitalkosten aus dem CAPM (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Der risikolose Zins beträgt 3 %, die Marktrisikoprämie 5 %, das Beta der Aktie 1,2. Das Unternehmen ist zu 70 % mit Eigenkapital und zu 30 % mit Fremdkapital (Marktwerte) finanziert. Der Fremdkapitalzins beträgt 4 %, der Steuersatz 30 %. Berechne die Eigenkapitalkosten und den WACC.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erst das CAPM, dann der WACC.</p><div class=\"formel\">\\( k_{EK} = 3\\,\\% + 1{,}2 \\cdot 5\\,\\% = 9\\,\\% \\)</div><div class=\"formel\">\\( WACC = 0{,}70 \\cdot 9\\,\\% + 0{,}30 \\cdot 4\\,\\% \\cdot (1 - 0{,}30) = 6{,}30\\,\\% + 0{,}84\\,\\% = 7{,}14\\,\\% \\)</div><p>Die Eigenkapitalgeber verlangen 9 %, das Fremdkapital kostet nach Steuern nur 2,80 %. Der Mix ergibt <strong>7,14 %</strong>. Mehr zum Beta findest du unter <a href=\"/lernen/capm\">CAPM und Beta-Faktor</a>.</p></div>"
+  },
+  {
+   "h2": "Wirkung höherer Verschuldung (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Unternehmen prüft drei Kapitalstrukturen. Risikoloser Zins 3 %, Marktrisikoprämie 5 %, Steuersatz 30 %. Mit steigender Verschuldung steigen Beta und Fremdkapitalzins (siehe Tabelle). Berechne jeweils den WACC. Wie hoch wäre der WACC bei 40 % Fremdkapital, wenn Eigen- und Fremdkapitalkosten gleich blieben wie bei 20 % Fremdkapital (Eigenkapitalkosten 8 %, Fremdkapitalzins 4 %)?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>FK-Quote</th><th>Beta</th><th>kEK (CAPM)</th><th>kFK vor Steuern</th><th>WACC</th></tr></thead><tbody><tr><td>20 %</td><td>1,0</td><td>8 %</td><td>4 %</td><td><strong>6,96 %</strong></td></tr><tr><td>40 %</td><td>1,2</td><td>9 %</td><td>4,50 %</td><td><strong>6,66 %</strong></td></tr><tr><td>60 %</td><td>1,6</td><td>11 %</td><td>6 %</td><td><strong>6,92 %</strong></td></tr></tbody></table><p>Der WACC sinkt zunächst, weil das billigere Fremdkapital mit Steuervorteil stärker gewichtet wird. Bei 60 % Fremdkapital steigt er wieder, weil Eigen- und Fremdkapitalgeber wegen des höheren Risikos deutlich mehr verlangen. Das Minimum liegt hier bei 40 % Fremdkapital.</p><p>Bleiben die Kostensätze konstant, ergibt sich bei 40 % Fremdkapital: 0,60 × 8 % + 0,40 × 4 % × 0,70 = <strong>5,92 %</strong>. Diese Rechnung ist zu optimistisch, denn sie ignoriert, dass höhere Verschuldung das Risiko erhöht. Das Ergebnis passt zum Gedanken des <a href=\"/lernen/leverage-effekt\">Leverage-Effekts</a>: Mehr Fremdkapital hilft nur, solange die Risikokosten nicht überwiegen.</p></div>"
+  },
+  {
+   "h2": "Kapitalwert mit WACC (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Das Unternehmen aus Aufgabe 1 plant eine Anlage für 500.000 €. Sie bringt Überschüsse von 150.000 €, 180.000 €, 200.000 €, 160.000 €. Rechne mit dem WACC aus Aufgabe 1 als Kalkulationszins. Lohnt sich die Investition? Was ergäbe sich, wenn du fälschlich die Eigenkapitalkosten von 10 % nähmest?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>Überschuss</th><th>Abzinsungsfaktor 7,40 %</th><th>Barwert</th></tr></thead><tbody><tr><td>0</td><td>−500.000 €</td><td>1,0000</td><td>−500.000,00 €</td></tr><tr><td>1</td><td>150.000 €</td><td>0,9311</td><td>139.664,80 €</td></tr><tr><td>2</td><td>180.000 €</td><td>0,8669</td><td>156.050,06 €</td></tr><tr><td>3</td><td>200.000 €</td><td>0,8072</td><td>161.442,23 €</td></tr><tr><td>4</td><td>160.000 €</td><td>0,7516</td><td>120.254,92 €</td></tr><tr><td></td><td></td><td><strong>Kapitalwert</strong></td><td><strong>77.412,01 €</strong></td></tr></tbody></table><p>Der Kapitalwert ist positiv, die Anlage verdient mehr als die durchschnittlichen Kapitalkosten und lohnt sich. Mit 10 % würdest du nur 44.669,08 € erhalten und die Anlage unterbewerten. Der Kalkulationszins gehört zu den Kapitalgebern insgesamt, nicht nur zu den Eigentümern. Mehr zum Verfahren unter <a href=\"/lernen/kapitalwertmethode\">Kapitalwertmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Gewichte:</strong> Eigen- und Fremdkapitalanteil ergeben zusammen 100 %.</li><li><strong>Steuer nur beim Fremdkapital:</strong> Der Faktor (1 − s) gehört ausschließlich zu den Fremdkapitalkosten.</li><li><strong>Plausibilität:</strong> Der WACC liegt immer zwischen den Fremdkapitalkosten nach Steuern und den Eigenkapitalkosten. In Aufgabe 1 also zwischen 3,5 % und 10 %.</li><li><strong>Marktwerte:</strong> Gewichte aus Marktwerten, nicht aus Bilanzbuchwerten.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>WACC mit Marktwertgewichten</td><td>7,40 %</td></tr><tr><td>2</td><td>Tax Shield</td><td>36.000,00 € Ersparnis · 4,20 % nach Steuern</td></tr><tr><td>3</td><td>CAPM und WACC</td><td>kEK 9 % · WACC 7,14 %</td></tr><tr><td>4</td><td>Höhere Verschuldung</td><td>20 %: 6,96 % · 40 %: 6,66 % · 60 %: 6,92 %</td></tr><tr><td>5</td><td>Kapitalwert mit WACC</td><td>77.412,01 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Steuer auch auf die Eigenkapitalkosten anwenden. Der Faktor (1 − s) gilt nur für das Fremdkapital, weil nur Zinsen die Steuer mindern.",
+  "Mit Buchwerten statt Marktwerten gewichten. Maßgeblich sind die Marktwerte von Eigen- und Fremdkapital.",
+  "Den Fremdkapitalzins ohne Steuerkorrektur einsetzen. Dann ist der WACC zu hoch.",
+  "Die Eigenkapitalkosten gleich dem Fremdkapitalzins setzen. Eigenkapital trägt mehr Risiko und kostet mehr.",
+  "Bei höherer Verschuldung Beta und Zinssatz konstant lassen. Das macht Verschuldung scheinbar immer vorteilhaft."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den WACC?",
+   "a": "Du gewichtest die Eigenkapitalkosten mit dem Eigenkapitalanteil und die Fremdkapitalkosten nach Steuern mit dem Fremdkapitalanteil und addierst beides. Die Anteile ergeben sich aus den Marktwerten."
+  },
+  {
+   "q": "Warum werden die Fremdkapitalkosten nach Steuern gerechnet?",
+   "a": "Zinsen für Fremdkapital mindern die Steuerbemessungsgrundlage, Dividenden an Eigenkapitalgeber nicht. Deshalb trägt das Unternehmen nur den Teil der Zinsen, der nach der Steuerersparnis übrig bleibt."
+  },
+  {
+   "q": "Wie bestimmt man die Eigenkapitalkosten?",
+   "a": "Häufig mit dem CAPM: risikoloser Zins plus Beta mal Marktrisikoprämie. Eigenkapitalkosten sind Opportunitätskosten, also die Rendite, die Anleger bei gleichem Risiko anderswo erzielen könnten."
+  },
+  {
+   "q": "Wofür verwendet man den WACC?",
+   "a": "Als Kalkulationszinssatz in der Investitionsrechnung und als Diskontierungssatz bei der Unternehmensbewertung nach dem DCF-Verfahren. Ein Projekt ist vorteilhaft, wenn es mehr als den WACC verdient."
+  },
+  {
+   "q": "Sinkt der WACC immer, wenn man mehr Schulden aufnimmt?",
+   "a": "Nein. Zwar ist Fremdkapital nach Steuern billiger, aber mit steigender Verschuldung wachsen das Risiko der Eigentümer und der Zinssatz der Gläubiger. Ab einem Punkt steigt der WACC wieder."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "EK 50 %, FK 50 %, kEK 12 %, kFK 6 %, Steuersatz 50 %. Wie hoch ist der WACC?",
+   "o": [
+    "9,00 %",
+    "7,50 %",
+    "10,50 %",
+    "6,00 %"
+   ],
+   "r": 1,
+   "e": "0,5 × 12 % + 0,5 × 6 % × 0,5 = 6 % + 1,5 % = 7,5 %."
+  },
+  {
+   "q": "Welche Größe wird im WACC mit (1 − s) multipliziert?",
+   "o": [
+    "Die Fremdkapitalkosten",
+    "Die Eigenkapitalkosten",
+    "Das Gesamtkapital",
+    "Das Beta"
+   ],
+   "r": 0,
+   "e": "Nur Fremdkapitalzinsen mindern die Steuer, deshalb gilt der Faktor (1 − s) nur für sie."
+  },
+  {
+   "q": "Risikoloser Zins 2 %, Marktrisikoprämie 6 %, Beta 1,5. Wie hoch sind die Eigenkapitalkosten nach CAPM?",
+   "o": [
+    "9 %",
+    "8 %",
+    "11 %",
+    "12 %"
+   ],
+   "r": 2,
+   "e": "2 % + 1,5 × 6 % = 11 %."
+  }
+ ],
+ "verwandt": [
+  "wacc",
+  "capm",
+  "kapitalwertmethode",
+  "dcf-verfahren",
+  "leverage-effekt"
+ ],
+ "ask": "den WACC – mit Übungsaufgaben zu Marktwertgewichten, Tax Shield, CAPM, Verschuldung und Kapitalwert"
+}

@@ -1,0 +1,196 @@
+{
+ "thema": "haushaltsoptimum-uebungen",
+ "name": "Haushaltsoptimum üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "haushaltsoptimum-uebungen-1",
+   "art": "definition",
+   "aussage": "Das Haushaltsoptimum (Haushaltsgleichgewicht) ist das nutzenmaximale Güterbündel bei gegebenen Preisen, gegebenem Budget und gegebener Präferenzordnung.",
+   "schlagworte": [
+    "Haushaltsgleichgewicht",
+    "Nutzenmaximierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nachfragetheorie des Haushalts",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nachfragetheorie-des-haushalts-38130",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-2",
+   "art": "formel",
+   "aussage": "Optimalbedingung: GRS = \\frac{p_1}{p_2} = \\frac{\\partial U/\\partial x_1}{\\partial U/\\partial x_2}.",
+   "schlagworte": [
+    "GRS gleich Preisverhältnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nachfragetheorie des Haushalts",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nachfragetheorie-des-haushalts-38130",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-3",
+   "art": "formel",
+   "aussage": "Äquivalent (2. Gossensches Gesetz): \\frac{GN_1}{p_1} = \\frac{GN_2}{p_2} – der letzte Euro stiftet in jeder Verwendung den gleichen Grenznutzen.",
+   "schlagworte": [
+    "2. Gossensches Gesetz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gossensche Gesetze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gossensche-gesetze-34811",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-4",
+   "art": "formel",
+   "aussage": "Die Budgetgerade begrenzt den zulässigen Bereich: p_1 \\cdot x_1 + p_2 \\cdot x_2 = M.",
+   "schlagworte": [
+    "Budgetrestriktion"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzgerade",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzgerade-28637",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-5",
+   "art": "methode",
+   "aussage": "Eine Preisänderung lässt sich in Substitutionseffekt (Ersatz des relativ teurer gewordenen Gutes) und Einkommenseffekt (Änderung des Realeinkommens) zerlegen (Slutsky-Hicks).",
+   "schlagworte": [
+    "Substitutionseffekt",
+    "Einkommenseffekt",
+    "Slutsky"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nachfragetheorie des Haushalts",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nachfragetheorie-des-haushalts-38130",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-6",
+   "art": "methode",
+   "aussage": "Verbindet man die Haushaltsoptima bei einkommensbedingt parallel verschobener Budgetgerade, erhält man die Einkommenskonsumkurve; aus ihr lassen sich die Einkommensnachfragefunktionen (Engelkurven) ableiten.",
+   "schlagworte": [
+    "Einkommenskonsumkurve",
+    "Engelkurve"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Einkommenskonsumkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/einkommenskonsumkurve-33696",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-7",
+   "art": "formel",
+   "aussage": "Für `U = x^a y^{1-a}` (mit `0 < a < 1`) lauten die optimalen Mengen `x^* = \\frac{a \\cdot M}{p_x}` und `y^* = \\frac{(1-a) \\cdot M}{p_y}`; der Haushalt gibt den Anteil `a` seines Budgets für `x` aus.",
+   "schlagworte": [
+    "Cobb-Douglas Haushaltsoptimum",
+    "Nachfragefunktion herleiten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-8",
+   "art": "formel",
+   "aussage": "Bei `U = x \\cdot y` lautet das Optimum `x^* = \\frac{M}{2 p_x}` und `y^* = \\frac{M}{2 p_y}` (Spezialfall der Cobb-Douglas-Funktion mit `a = 0{,}5`).",
+   "schlagworte": [
+    "U = xy Optimum"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-9",
+   "art": "formel",
+   "aussage": "Nach y aufgelöst: y = \\frac{M}{p_y} - \\frac{p_x}{p_y} \\cdot x; die Steigung -p_x/p_y hängt nur vom Preisverhältnis ab, nicht vom Budget.",
+   "schlagworte": [
+    "Steigung",
+    "Preisverhältnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzgerade",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzgerade-28637",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-10",
+   "art": "formel",
+   "aussage": "Achsenabschnitte: x_{max} = M / p_x und y_{max} = M / p_y.",
+   "schlagworte": [
+    "Achsenabschnitte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzgerade",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzgerade-28637",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-11",
+   "art": "methode",
+   "aussage": "Steigt M, verschiebt sich die Budgetgerade parallel nach außen; steigt p_x, dreht sie sich um den y-Achsenabschnitt nach innen und wird steiler (nachgerechnet aus der Budgetgleichung).",
+   "schlagworte": [
+    "Parallelverschiebung",
+    "Drehung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-12",
+   "art": "definition",
+   "aussage": "Die Grenzrate der Substitution entspricht dem Steigungsmaß der Indifferenzkurve, deren Verlauf in der Regel als fallend angenommen wird.",
+   "schlagworte": [
+    "Steigung",
+    "GRS"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzrate der Substitution",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzrate-der-substitution-36661",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-13",
+   "art": "formel",
+   "aussage": "Bei `U = x \\cdot y` ist die Grenzrate der Substitution `GRS = \\frac{\\partial U/\\partial x}{\\partial U/\\partial y} = \\frac{y}{x}`; sie sinkt entlang der Indifferenzkurve mit steigendem `x`.",
+   "schlagworte": [
+    "GRS berechnen",
+    "Steigung Indifferenzkurve"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "haushaltsoptimum-uebungen-14",
+   "art": "definition",
+   "aussage": "Die Einkommenskonsumkurve verbindet die Haushaltsoptima bei parallel verschobener Budgetgerade (konstante Preise und Präferenzen); aus ihr leiten sich die Einkommensnachfragefunktionen (Engelkurven) ab.",
+   "schlagworte": [
+    "Einkommenskonsumkurve",
+    "Engelkurve"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Einkommenskonsumkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/einkommenskonsumkurve-33696",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

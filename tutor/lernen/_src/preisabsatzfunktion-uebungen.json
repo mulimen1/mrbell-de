@@ -1,0 +1,124 @@
+{
+ "slug": "preisabsatzfunktion-uebungen",
+ "name": "Preis-Absatz-Funktion Übungen",
+ "title": "Preis-Absatz-Funktion: Übungen mit Lösungen",
+ "meta": "Preis-Absatz-Funktion berechnen: 6 Aufgaben mit Lösung – lineare PAF aus zwei Punkten, Erlösfunktion, umsatzmaximaler und gewinnmaximaler Preis.",
+ "h1": "Preis-Absatz-Funktion und Preisoptimum: Übungen mit Lösungen",
+ "kurz": "Die lineare Preis-Absatz-Funktion x = a − b·p stellst du aus zwei Punkten über die Steigung auf. Der Erlös ist Preis mal Menge, der umsatzmaximale Preis liegt beim halben Höchstpreis. Den gewinnmaximalen Preis findest du über Grenzerlös gleich Grenzkosten. Hier findest du 6 Aufgaben mit vollständiger Lösung.",
+ "keywords": [
+  "Preis-Absatz-Funktion",
+  "Preisabsatzfunktion Aufgaben",
+  "Preisabsatzfunktion aufstellen",
+  "umsatzmaximaler Preis berechnen",
+  "gewinnmaximaler Preis berechnen",
+  "Erlösfunktion Aufgaben",
+  "Sättigungsmenge Höchstpreis",
+  "Cournot-Punkt Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so rechnest du jede Aufgabe zur Preis-Absatz-Funktion",
+   "html": "<p>Die Preis-Absatz-Funktion gibt an, welche Menge du bei welchem Preis absetzt. Sie ist die Grundlage der <a href=\"/lernen/monopol\">Monopolrechnung</a>. Für die Übungen brauchst du diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Vorgehen</th></tr></thead><tbody><tr><td>Lineare PAF</td><td>x = a − b·p; b ist der Mengenverlust je Euro Preiserhöhung</td></tr><tr><td>Sättigungsmenge</td><td>Absatz beim Preis null, also x = a</td></tr><tr><td>Höchstpreis (Prohibitivpreis)</td><td>Preis, bei dem der Absatz null ist: \\( \\text{p} = \\text{a} \\div \\text{b} \\)</td></tr><tr><td>Preis als Funktion der Menge</td><td>p = a/b − (1/b)·x (Umkehrfunktion)</td></tr><tr><td>Erlös</td><td>E = p · x, also E(p) = p·(a − b·p)</td></tr><tr><td>Grenzerlös</td><td>bei p = c − d·x ist GE = c − 2d·x (doppelte Steigung)</td></tr><tr><td>Umsatzmaximum</td><td>GE = 0, bei linearer PAF also bei halbem Höchstpreis</td></tr><tr><td>Gewinnmaximum</td><td>GE = GK, Preis aus der PAF ablesen (Cournot-Punkt)</td></tr></tbody></table><div class=\"merke\">Rechne immer erst die Menge aus (GE = GK oder GE = 0) und lies danach den Preis aus der Preis-Absatz-Funktion ab. Setze nie eine Menge dort ein, wo ein Preis verlangt ist.</div>"
+  },
+  {
+   "h2": "Lineare Preis-Absatz-Funktion aus zwei Punkten (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Anbieter beobachtet: Bei einem Preis von 40 € setzt er 20 Stück pro Woche ab, bei 20 € sind es 60 Stück. Stelle die lineare Preis-Absatz-Funktion x = a − b·p auf. Bestimme Höchstpreis und Sättigungsmenge und berechne den Absatz bei 35 €.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Steigung.</strong> Der Preis sinkt um 20 €, die Menge steigt um 40 Stück. Je Euro Preissenkung kommen also \\( 40 \\div 20 \\) = <strong>2 Stück</strong> dazu, es ist b = 2.</p><p><strong>Schritt 2: Achsenabschnitt.</strong> Punkt einsetzen: 20 = a − 2 × 40, also a = 20 + 80 = 100. Die Funktion lautet <strong>x = 100 − 2p</strong>. Probe mit dem zweiten Punkt: 100 − 2 × 20 = 60. ✓</p><p><strong>Schritt 3: Höchstpreis und Sättigungsmenge.</strong> Höchstpreis: 100 − 2p = 0, also \\( \\text{p} = 100 \\div 2 \\) = <strong>50 €</strong>. Darüber verkaufst du nichts. Sättigungsmenge: Beim Preis null ist x = <strong>100 Stück</strong>. Mehr würde selbst bei verschenkter Ware niemand nehmen.</p><p><strong>Schritt 4: Absatz bei 35 €.</strong> x = 100 − 2 × 35 = <strong>30 Stück</strong>.</p><p>Für die weiteren Aufgaben brauchst du auch die Umkehrfunktion: p = 50 − 0,5x. Die Mengenschreibweise ist praktisch für Preisaufgaben, die Preisschreibweise für Grenzerlös und Cournot-Punkt.</p></div>"
+  },
+  {
+   "h2": "Erlösfunktion (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Stelle mit der Funktion aus Aufgabe 1 die Erlösfunktion in Abhängigkeit vom Preis und von der Menge auf. Berechne den Erlös für die Preise 10, 20, 25, 30, 40 und 50 €.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erlös = Preis × Menge. In Abhängigkeit vom Preis: E(p) = p × (100 − 2p) = <strong>100p − 2p²</strong>. In Abhängigkeit von der Menge setzt du die Umkehrfunktion ein: E(x) = (50 − 0,5x) × x = <strong>50x − 0,5x²</strong>.</p><table><thead><tr><th>Preis</th><th>Absatz</th><th>Erlös</th></tr></thead><tbody><tr><td>10 €</td><td>80</td><td>800 €</td></tr><tr><td>20 €</td><td>60</td><td>1.200 €</td></tr><tr><td>25 €</td><td>50</td><td>1.250 €</td></tr><tr><td>30 €</td><td>40</td><td>1.200 €</td></tr><tr><td>40 €</td><td>20</td><td>800 €</td></tr><tr><td>50 €</td><td>0</td><td>0 €</td></tr></tbody></table><p>Der Erlös steigt zunächst und fällt dann wieder. Bei 20 € und bei 30 € ist er gleich hoch (1.200 €), das Maximum liegt dazwischen. Ein höherer Preis bringt nicht automatisch mehr Umsatz, weil die Menge sinkt.</p></div>"
+  },
+  {
+   "h2": "Umsatzmaximaler Preis (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bei welchem Preis und welcher Menge ist der Umsatz maximal? Wie hoch ist er? Berechne die Preiselastizität an dieser Stelle.</p><div class=\"beispiel\"><p><strong>Lösung über den Grenzerlös:</strong> Aus E(x) = 50x − 0,5x² folgt der Grenzerlös GE = 50 − 1x. Das Umsatzmaximum liegt bei GE = 0: 50 − x = 0, also <strong>x = 50 Stück</strong>. Preis aus der PAF: p = 50 − 0,5 × 50 = <strong>25 €</strong>. Umsatz: 25 × 50 = <strong>1.250 €</strong>.</p><p><strong>Kontrolle über den Preis:</strong> E(p) = 100p − 2p². Ableitung gleich null: 100 − 4p = 0, also p = 25. Bei linearer PAF liegt der umsatzmaximale Preis immer beim halben Höchstpreis (\\( 50 \\div 2 \\)).</p><p><strong>Elastizität:</strong> η = −\\( \\text{b} \\cdot \\text{p} \\div \\text{x} \\) = −\\( 2 \\cdot 25 \\div 50 \\) = <strong>−1</strong>. Im Umsatzmaximum ist die Nachfrage genau an der Grenze zwischen elastisch und unelastisch. Mehr dazu auf der Seite <a href=\"/lernen/preiselastizitaet\">Preiselastizität der Nachfrage</a>.</p></div>"
+  },
+  {
+   "h2": "Gewinnmaximaler Preis mit Kosten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Die Kosten betragen K(x) = 200 + 10x (fixe Kosten 200 €, variable Stückkosten 10 €). Bestimme gewinnmaximale Menge und gewinnmaximalen Preis und berechne den Gewinn.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Grenzgrößen.</strong> Grenzerlös GE = 50 − x, Grenzkosten GK = 10 (die Ableitung von K(x) ist 10). Gewinnmaximum bei GE = GK: 50 − x = 10, also <strong>x = 40 Stück</strong>.</p><p><strong>Schritt 2: Preis aus der PAF.</strong> p = 50 − 0,5 × 40 = <strong>30 €</strong>. Das ist der Cournot-Punkt.</p><p><strong>Schritt 3: Gewinn.</strong> Erlös 30 × 40 = 1.200 €, Kosten 200 + 10 × 40 = 600 €, Gewinn = <strong>600 €</strong>.</p><p><strong>Probe über den Preis:</strong> G(p) = (p − 10) × (100 − 2p) − 200. Die Ableitung ergibt \\( \\text{p} = (50 + 10) \\div 2 = 30 \\), derselbe Wert. Allgemein liegt der gewinnmaximale Preis bei linearer PAF und konstanten Grenzkosten in der Mitte zwischen Höchstpreis und Grenzkosten.</p><p>Die Fixkosten tauchen in GE = GK nicht auf. Steigen sie auf 300 €, bleiben Menge und Preis gleich, nur der Gewinn sinkt auf 500 €. Mehr zur Bedingung GE = GK findest du auf der Seite <a href=\"/lernen/grenzkosten\">Grenzkosten</a>.</p></div>"
+  },
+  {
+   "h2": "Umsatzmaximum oder Gewinnmaximum (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Vergleiche den umsatzmaximalen Preis aus Aufgabe 3 mit dem gewinnmaximalen Preis aus Aufgabe 4. Welcher Gewinn ergibt sich bei umsatzmaximalem Preis?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Beim Umsatzmaximum (25 €, 50 Stück) betragen die Kosten 200 + 10 × 50 = 700 €, der Gewinn 1.250 € − 700 € = <strong>550 €</strong>.</p><table><thead><tr><th>Ziel</th><th>Preis</th><th>Menge</th><th>Erlös</th><th>Kosten</th><th>Gewinn</th></tr></thead><tbody><tr><td>Umsatzmaximum</td><td>25 €</td><td>50</td><td>1.250 €</td><td>700 €</td><td>550 €</td></tr><tr><td>Gewinnmaximum</td><td>30 €</td><td>40</td><td>1.200 €</td><td>600 €</td><td>600 €</td></tr></tbody></table><p>Der Gewinn ist beim Gewinnmaximum um 50 € höher, obwohl der Erlös niedriger ist. Der Preis liegt höher und die Menge niedriger, weil jede zusätzliche Einheit 10 € kostet. Bei variablen Kosten von null fielen beide Ziele zusammen. Die Elastizität im Gewinnmaximum \\( \\text{beträgt} - 2 \\cdot 30 \\div 40 \\) = −1,5: Der Gewinnmaximierer bleibt im elastischen Bereich. Zur Abgrenzung der Ziele siehe <a href=\"/lernen/monopol\">Monopol</a>.</p></div>"
+  },
+  {
+   "h2": "Kostenänderung (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Die variablen Stückkosten steigen von 10 € auf 14 €, die Fixkosten bleiben bei 200 €. Wie ändern sich gewinnmaximaler Preis, Menge und Gewinn?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> GE = GK: 50 − x = 14, also <strong>x = 36 Stück</strong>. Preis: 50 − 0,5 × 36 = <strong>32 €</strong>. Erlös 1.152 €, Kosten 200 + 14 × 36 = 704 €, Gewinn <strong>448 €</strong>.</p><p>Die Kosten steigen um 4 € je Stück, der Preis aber nur um 2 €, also um die Hälfte. Den Rest trägt der Anbieter über einen geringeren Gewinn (von 600 € auf 448 €). Das folgt aus der Mitte-Regel: \\( \\text{p} = (\\text{Höchstpreis} + \\text{Stückkosten}) \\div 2. \\)</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Probe der PAF:</strong> Setze beide gegebenen Punkte in die Funktion ein. Beide müssen stimmen.</li><li><strong>Reihenfolge:</strong> Erst Menge aus GE = GK oder GE = 0, dann Preis aus der PAF, dann Erlös, Kosten und Gewinn.</li><li><strong>Gewinnprobe:</strong> Rechne den Gewinn bei einem etwas höheren und einem etwas niedrigeren Preis nach. Er muss kleiner sein.</li><li><strong>Plausibilität:</strong> Der umsatzmaximale Preis liegt bei halbem Höchstpreis, der gewinnmaximale Preis bei positiven Stückkosten darüber.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>PAF aus zwei Punkten</td><td>x = 100 − 2p · Höchstpreis 50 € · Sättigung 100</td></tr><tr><td>2</td><td>Erlösfunktion</td><td>E(p) = 100p − 2p²</td></tr><tr><td>3</td><td>Umsatzmaximum</td><td>p = 25 € · x = 50 · E = 1.250 €</td></tr><tr><td>4</td><td>Gewinnmaximum</td><td>p = 30 € · x = 40 · G = 600 €</td></tr><tr><td>5</td><td>Vergleich</td><td>Gewinn bei Umsatzmaximum 550 €</td></tr><tr><td>6</td><td>Stückkosten 14 €</td><td>p = 32 € · x = 36 · G = 448 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Steigung falsch herum bilden. Bei steigendem Preis fällt die Menge, b ist in x = a − b·p deshalb positiv.",
+  "Höchstpreis und Sättigungsmenge verwechseln. Der Höchstpreis gehört zur Menge null, die Sättigungsmenge zum Preis null.",
+  "Beim Grenzerlös die Steigung nicht verdoppeln. Bei p = c − d·x ist GE = c − 2d·x.",
+  "Aus GE = GK direkt den Preis ablesen. Das Ergebnis ist eine Menge, den Preis liest du erst danach aus der Preis-Absatz-Funktion ab.",
+  "Fixkosten in die Optimierung einbeziehen. Sie ändern Menge und Preis im Optimum nicht, nur den Gewinn."
+ ],
+ "faq": [
+  {
+   "q": "Wie stellt man eine lineare Preis-Absatz-Funktion aus zwei Punkten auf?",
+   "a": "Du berechnest die Steigung b als Mengenänderung geteilt durch die Preisänderung (mit umgekehrtem Vorzeichen) und setzt einen Punkt in x = a − b·p ein, um a zu erhalten. Die Probe mit dem zweiten Punkt zeigt, ob du richtig gerechnet hast."
+  },
+  {
+   "q": "Wie berechnet man den umsatzmaximalen Preis?",
+   "a": "Du setzt den Grenzerlös gleich null. Bei einer linearen Funktion x = a − b·p liegt der umsatzmaximale Preis bei \\( \\text{a} \\div (2 \\text{b}) \\), also beim halben Höchstpreis. Die Menge ist dann die halbe Sättigungsmenge."
+  },
+  {
+   "q": "Wie bestimmt man den gewinnmaximalen Preis?",
+   "a": "Du setzt Grenzerlös und Grenzkosten gleich und löst nach der Menge auf. Den Preis liest du anschließend aus der Preis-Absatz-Funktion ab. Dieser Punkt heißt Cournot-Punkt."
+  },
+  {
+   "q": "Warum liegt der gewinnmaximale Preis über dem umsatzmaximalen Preis?",
+   "a": "Der Gewinn berücksichtigt die Kosten je Stück. Eine zusätzliche Einheit kostet etwas, deshalb lohnt sich eine niedrigere Menge zu einem höheren Preis. Beim Umsatzmaximum bleiben die Kosten unberücksichtigt."
+  },
+  {
+   "q": "Was ändert sich im Optimum, wenn die Fixkosten steigen?",
+   "a": "Menge und Preis bleiben gleich, weil die Fixkosten im Grenzerlös und in den Grenzkosten nicht vorkommen. Nur der Gewinn sinkt um den Betrag der Fixkostenerhöhung."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Die PAF lautet x = 80 − 4p. Welcher Preis maximiert den Umsatz?",
+   "o": [
+    "5 €",
+    "20 €",
+    "10 €",
+    "40 €"
+   ],
+   "r": 2,
+   "e": "Umsatzmaximal ist der halbe Höchstpreis. Höchstpreis: \\( 80 \\div 4 = 20 \\) €, die Hälfte sind 10 €."
+  },
+  {
+   "q": "Gleiche Funktion x = 80 − 4p. Wie hoch ist der Höchstpreis?",
+   "o": [
+    "20 €",
+    "80 €",
+    "10 €",
+    "40 €"
+   ],
+   "r": 0,
+   "e": "Beim Höchstpreis ist der Absatz null: 80 − 4p = 0, also p = 20 €. Die 80 sind die Sättigungsmenge."
+  },
+  {
+   "q": "Gleiche Funktion, variable Stückkosten 4 €. Wie hoch ist der gewinnmaximale Preis?",
+   "o": [
+    "10 €",
+    "14 €",
+    "16 €",
+    "12 €"
+   ],
+   "r": 3,
+   "e": "Preis in der Mitte zwischen Höchstpreis und Stückkosten: \\( (20 + 4) \\div 2 = 12 \\) €. Die Menge beträgt 80 − 48 = 32."
+  }
+ ],
+ "verwandt": [
+  "monopol",
+  "preiselastizitaet",
+  "grenzkosten",
+  "kostenfunktion",
+  "preisuntergrenze"
+ ],
+ "ask": "die Preis-Absatz-Funktion – mit Übungen zu Erlösfunktion, umsatzmaximalem Preis und gewinnmaximalem Preis"
+}

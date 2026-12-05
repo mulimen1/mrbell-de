@@ -1,0 +1,177 @@
+{
+ "thema": "customer-lifetime-value-uebungen",
+ "name": "Customer Lifetime Value üben",
+ "kat": "Marketing",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "customer-lifetime-value-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Customer Lifetime Value (Kundenertragswert, investitionstheoretischer Kundenwert) dient zur Bestimmung der Rentabilität eines Kunden über die gesamte Dauer der Geschäftsbeziehung.",
+   "schlagworte": [
+    "CLV",
+    "Kundenwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Customer Lifetime Value (CLV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/customer-lifetime-value-clv-29548",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Hintergrund ist der Wechsel vom Transaktions- zum Beziehungsmarketing: bewertet wird nicht die einzelne Transaktion, sondern die ganze Kundenbeziehung.",
+   "schlagworte": [
+    "Relationship Marketing",
+    "Beziehungsmarketing"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Customer Lifetime Value (CLV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/customer-lifetime-value-clv-29548",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-3",
+   "art": "formel",
+   "aussage": "Grundform (Kapitalwertmethode): CLV = \\sum_{t} \\frac{e_t - a_t}{(1+i)^t} mit e_t = kundenspezifische Einzahlungen in t (z. B. Basis- und Cross-Selling-Umsatz), a_t = kundenspezifische Auszahlungen (z. B. Mailings, Beratung), i = Kalkulationszins, Summe über die erwartete Beziehungsdauer T.",
+   "schlagworte": [
+    "Formel",
+    "Kapitalwert",
+    "Kalkulationszins"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Customer Lifetime Value (CLV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/customer-lifetime-value-clv-29548",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Akquisitionsausgaben haben Investitionscharakter: Sie können sich erst im Laufe der Beziehung durch höhere künftige Einzahlungen amortisieren.",
+   "schlagworte": [
+    "Akquisitionskosten",
+    "Investition"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Customer Lifetime Value (CLV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/customer-lifetime-value-clv-29548",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-5",
+   "art": "formel",
+   "aussage": "In der CLV-Formel steht T für die erwartete Dauer der Geschäftsbeziehung, e_t für kundenspezifische Einzahlungen (z. B. Basis- und Cross-Selling-Umsatz), a_t für kundenspezifische Auszahlungen (z. B. Mailings, Beratung) und i für den Kalkulationszinssatz.",
+   "schlagworte": [
+    "Variablen",
+    "Kalkulationszins",
+    "Dauer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Customer Lifetime Value (CLV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/customer-lifetime-value-clv-29548",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-6",
+   "art": "formel",
+   "aussage": "Die Churn Rate (Abwanderungsrate) ist der Anteil abgewanderter Kunden einer Periode, bezogen auf den durchschnittlichen Kundenbestand; es gilt Churn Rate + Retention Rate = 1.",
+   "schlagworte": [
+    "Churn Rate",
+    "Retention Rate",
+    "Abwanderung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Churn Rate",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/churn-rate-31628",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "In umkämpften und gesättigten Märkten kann es profitabler sein, Beziehungen zu bestehenden Kunden zu intensivieren, als Neukunden zu gewinnen; im Zentrum des Retention Marketings stehen die profitablen Kunden.",
+   "schlagworte": [
+    "Retention Marketing",
+    "Bestandskunden"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Retention Marketing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/retention-marketing-44372",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-8",
+   "art": "methode",
+   "aussage": "Im Retention Marketing wird der Kundenstamm nach Rentabilität analysiert, profitable Kundengruppen werden identifiziert, in homogene Segmente gegliedert und mit spezifischen Maßnahmen langfristig gebunden.",
+   "schlagworte": [
+    "Kundenanalyse",
+    "Segmentierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Retention Marketing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/retention-marketing-44372",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-9",
+   "art": "zahl",
+   "aussage": "Rechenbeispiel: Jährlicher Überschuss `e_t - a_t = 500` € in den Jahren 1–3, i = 10 %: `CLV = 454{,}55 + 413{,}22 + 375{,}66 = 1.243{,}43` €; nach Abzug einer Akquisitionsausgabe von 300 € in t = 0 bleiben 943,43 €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Kapitalwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-10",
+   "art": "zahl",
+   "aussage": "Rechenbeispiel: 150 abgewanderte Kunden bei durchschnittlich 1.000 Kunden ergeben eine Churn Rate von 15 % und eine Retention Rate von 85 %.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Churn Rate"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-11",
+   "art": "zahl",
+   "aussage": "Bei positiven Überschüssen sinkt der CLV ceteris paribus mit steigendem Kalkulationszins (Beispiel 3 × 500 €: 1.361,62 € bei 5 %, 1.243,43 € bei 10 %).",
+   "schlagworte": [
+    "Kalkulationszins",
+    "Sensitivität"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "customer-lifetime-value-uebungen-12",
+   "art": "definition",
+   "aussage": "Der Deckungsbeitrag ist ein Bruttogewinn: Erlös minus die als variabel angesehenen Kosten.",
+   "schlagworte": [
+    "Deckungsbeitrag",
+    "Bruttogewinn",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

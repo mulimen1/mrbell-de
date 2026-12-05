@@ -1,0 +1,174 @@
+{
+ "thema": "binomialverteilung-uebungen",
+ "name": "Binomialverteilung üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "binomialverteilung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Binomialverteilung ist eine spezielle diskrete Wahrscheinlichkeitsverteilung mit den Parametern n (natürliche Zahl) und p (0 < p < 1).",
+   "schlagworte": [
+    "diskret",
+    "Parameter"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-2",
+   "art": "formel",
+   "aussage": "P(X = k) = b(k \\mid n; p) = \\binom{n}{k} p^k (1-p)^{n-k}, k = 0, 1, \\dots, n.",
+   "schlagworte": [
+    "Wahrscheinlichkeitsfunktion",
+    "Binomialkoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-3",
+   "art": "formel",
+   "aussage": "E(X) = n\\,p und Var(X) = n\\,p\\,(1-p).",
+   "schlagworte": [
+    "Erwartungswert",
+    "Varianz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Bei großem n lässt sich die Binomialverteilung durch die Normalverteilung approximieren (Stetigkeitskorrektur).",
+   "schlagworte": [
+    "Normalapproximation",
+    "Stetigkeitskorrektur"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-5",
+   "art": "methode",
+   "aussage": "Typisches Beispiel: Stichprobe vom Umfang n aus einer Produktion mit Ausschussanteil p; b(k|n;p) ist die Wahrscheinlichkeit für genau k defekte Teile.",
+   "schlagworte": [
+    "Ausschuss",
+    "Stichprobe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-6",
+   "art": "formel",
+   "aussage": "Binomialkoeffizient („n über k“): `\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}` mit `n! = n \\cdot (n-1) \\cdots 2 \\cdot 1` und `0! = 1`; er gibt die Anzahl der Möglichkeiten an, k Erfolge auf n Versuche zu verteilen.",
+   "schlagworte": [
+    "Binomialkoeffizient",
+    "Fakultät",
+    "Kombinatorik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialkoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialkoeffizient-27944",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-7",
+   "art": "formel",
+   "aussage": "Verteilungsfunktion: `F(k) = P(X \\le k) = \\sum_{i=0}^{k} \\binom{n}{i} p^i (1-p)^{n-i}`; bei diskreten Zufallsvariablen entsteht sie durch Kumulieren der Einzelwahrscheinlichkeiten.",
+   "schlagworte": [
+    "Verteilungsfunktion",
+    "kumuliert",
+    "höchstens"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Verteilungsfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/verteilungsfunktion-48954",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-8",
+   "art": "formel",
+   "aussage": "Gegenereignis: `P(X \\ge 1) = 1 - P(X = 0) = 1 - (1-p)^n`; allgemein `P(X \\ge k) = 1 - P(X \\le k-1)` und `P(X > k) = 1 - P(X \\le k)`.",
+   "schlagworte": [
+    "mindestens",
+    "Gegenwahrscheinlichkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Voraussetzungen der Binomialverteilung (Bernoulli-Kette): n unabhängige Versuche mit jeweils nur zwei Ausgängen (Erfolg/Misserfolg) und gleichbleibender Erfolgswahrscheinlichkeit p; zählt X die Erfolge, ist X binomialverteilt.",
+   "schlagworte": [
+    "Bernoulli-Kette",
+    "Voraussetzungen",
+    "Unabhängigkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die Binomialverteilung ist für p = 0,5 symmetrisch; für p < 0,5 ist sie rechtsschief (linkssteil), für p > 0,5 linksschief (rechtssteil).",
+   "schlagworte": [
+    "Symmetrie",
+    "Schiefe"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-11",
+   "art": "formel",
+   "aussage": "Binomialverteilung mit Parametern n und p: `E(X) = n\\,p`.",
+   "schlagworte": [
+    "Binomialverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "binomialverteilung-uebungen-12",
+   "art": "formel",
+   "aussage": "Binomialverteilung: `Var(X) = n\\,p\\,(1-p)`, also `\\sigma = \\sqrt{n\\,p\\,(1-p)}`.",
+   "schlagworte": [
+    "Binomialverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

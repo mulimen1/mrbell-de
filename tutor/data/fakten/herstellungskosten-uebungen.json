@@ -1,0 +1,196 @@
+{
+ "thema": "herstellungskosten-uebungen",
+ "name": "Herstellungskosten üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "herstellungskosten-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Herstellungskosten sind die Aufwendungen für den Verbrauch von Gütern und die Inanspruchnahme von Diensten für die Herstellung, Erweiterung oder wesentliche Verbesserung eines Vermögensgegenstands über seinen ursprünglichen Zustand hinaus.",
+   "schlagworte": [
+    "Herstellungskosten",
+    "Herstellung",
+    "Erweiterung"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Pflichtbestandteile (Wertuntergrenze): Materialkosten, Fertigungskosten, Sonderkosten der Fertigung sowie angemessene Teile der Material- und Fertigungsgemeinkosten und des fertigungsbedingten Werteverzehrs des Anlagevermögens.",
+   "schlagworte": [
+    "Materialeinzelkosten",
+    "Fertigungseinzelkosten",
+    "Sondereinzelkosten",
+    "Gemeinkosten"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Wahlrechte (Wertobergrenze): Angemessene Teile der Verwaltungskosten, der Aufwendungen für soziale Einrichtungen, freiwillige soziale Leistungen und betriebliche Altersversorgung, soweit sie auf den Herstellungszeitraum entfallen.",
+   "schlagworte": [
+    "Verwaltungskosten",
+    "Wahlrecht",
+    "Wertobergrenze"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Vertriebskosten und Forschungskosten dürfen nicht in die Herstellungskosten einbezogen werden.",
+   "schlagworte": [
+    "Vertriebskosten",
+    "Forschungskosten",
+    "Einbeziehungsverbot"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Zinsen für Fremdkapital gehören grundsätzlich nicht zu den Herstellungskosten; für Fremdkapital, das zur Herstellung eingesetzt wird, dürfen sie als Herstellungskosten angesetzt werden, soweit sie auf den Herstellungszeitraum entfallen (Wahlrecht).",
+   "schlagworte": [
+    "Fremdkapitalzinsen",
+    "Wahlrecht"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-6",
+   "art": "formel",
+   "aussage": "Wertuntergrenze: `HK_{min} = MEK + FEK + SEK + MGK_{angem.} + FGK_{angem.}` (Material-, Fertigungs- und Sondereinzelkosten plus angemessene Gemeinkosten); Wertobergrenze: `HK_{max} = HK_{min} + Verwaltung + Sozialkosten + FK\\text{-}Zinsen`.",
+   "schlagworte": [
+    "Wertuntergrenze",
+    "Wertobergrenze",
+    "Berechnung"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2 und 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-7",
+   "art": "definition",
+   "aussage": "In die Herstellungskosten dürfen nur tatsächlich angefallene Aufwendungen eingehen; kalkulatorische Kosten ohne Aufwandsentsprechung und der Wert der eigenen Arbeitskraft des Herstellers bleiben außer Ansatz.",
+   "schlagworte": [
+    "kalkulatorische Kosten",
+    "Unternehmerlohn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Herstellungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/herstellungskosten-33124",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-8",
+   "art": "definition",
+   "aussage": "Herstellungskosten sind der Bewertungsmaßstab für ganz oder teilweise im eigenen Betrieb erstellte Vermögensgegenstände; ermittelt werden sie mithilfe der Kostenrechnung.",
+   "schlagworte": [
+    "Bewertungsmaßstab",
+    "Kostenrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Herstellungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/herstellungskosten-33124",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-9",
+   "art": "gesetz",
+   "aussage": "Abziehbare Vorsteuer gehört nicht zu den Herstellungskosten.",
+   "schlagworte": [
+    "Vorsteuer"
+   ],
+   "quelle": {
+    "name": "EStG § 9b",
+    "url": "https://www.gesetze-im-internet.de/estg/__9b.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-10",
+   "art": "methode",
+   "aussage": "Rechenbeispiel: MEK 40.000, MGK 4.000, FEK 30.000, FGK 36.000, Sondereinzelkosten der Fertigung 2.000 → Wertuntergrenze `112.000` €; plus Verwaltungskosten 8.000 → Wertobergrenze `120.000` €; Vertriebskosten 6.000 € bleiben immer draußen.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Wertuntergrenze",
+    "Wertobergrenze"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Herstellkosten der Kostenrechnung und bilanzielle Herstellungskosten unterscheiden sich, weil die Kostenbegriffe verschieden sind: Kalkulatorische Kosten der Kostenrechnung dürfen nicht in die Herstellungskosten der Bilanz eingehen.",
+   "schlagworte": [
+    "Herstellkosten",
+    "Kostenrechnung",
+    "Abgrenzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Herstellungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/herstellungskosten-33124",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-12",
+   "art": "gesetz",
+   "aussage": "Vermögensgegenstände dürfen höchstens mit ihren Anschaffungs- oder Herstellungskosten, vermindert um Abschreibungen, bilanziert werden.",
+   "schlagworte": [
+    "Obergrenze",
+    "Bewertung"
+   ],
+   "quelle": {
+    "name": "HGB § 253",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "herstellungskosten-uebungen-13",
+   "art": "definition",
+   "aussage": "Anderskosten leiten sich unmittelbar aus Aufwendungen ab, werden aber in anderer Höhe angesetzt (bewertungsverschiedene, aufwandsungleiche Kosten), z. B. kalkulatorische statt bilanzieller Abschreibungen oder kalkulatorische Zinsen statt Fremdkapitalzinsen.",
+   "schlagworte": [
+    "Anderskosten",
+    "aufwandsungleich"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anderskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anderskosten-29278",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

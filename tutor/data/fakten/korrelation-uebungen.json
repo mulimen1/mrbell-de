@@ -1,0 +1,193 @@
+{
+ "thema": "korrelation-uebungen",
+ "name": "Korrelation üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "korrelation-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Korrelationskoeffizient misst die Stärke eines positiven oder negativen Zusammenhangs zwischen zwei quantitativen Merkmalen bzw. Zufallsvariablen.",
+   "schlagworte": [
+    "Korrelationskoeffizient",
+    "Zusammenhang"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-2",
+   "art": "formel",
+   "aussage": "Bravais-Pearson (Stichprobe): r_{xy} = \\frac{s_{xy}}{s_x \\cdot s_y} mit empirischer Kovarianz s_{xy} und Standardabweichungen s_x, s_y.",
+   "schlagworte": [
+    "Bravais-Pearson",
+    "Kovarianz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-3",
+   "art": "zahl",
+   "aussage": "Der Koeffizient liegt stets zwischen -1 und +1 (anders als die Kovarianz); r = +1 bzw. -1 bei Punkten exakt auf einer Geraden mit positiver bzw. negativer Steigung.",
+   "schlagworte": [
+    "Wertebereich",
+    "-1 bis +1"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-4",
+   "art": "formel",
+   "aussage": "Spearmans Rangkorrelation: r_S = 1 - \\frac{6\\sum_i (R(x_i) - R(y_i))^2}{n(n^2 - 1)} (bei paarweise verschiedenen Werten); sie ist auch für ordinalskalierte Merkmale berechenbar und gleich +1 bei streng monoton steigendem Zusammenhang.",
+   "schlagworte": [
+    "Spearman",
+    "Rang",
+    "ordinal"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Korrelation ist keine Kausalität: Ein hoher Koeffizient besagt nichts über Ursache und Wirkung; möglich sind umgekehrte Kausalität und Drittvariablen (Scheinkorrelation).",
+   "schlagworte": [
+    "Kausalität",
+    "Scheinkorrelation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-6",
+   "art": "definition",
+   "aussage": "Positive Korrelation liegt vor, wenn zu hohen Werten des einen Merkmals tendenziell hohe Werte des anderen gehören; negative Korrelation, wenn zu hohen Werten des einen tendenziell niedrige Werte des anderen gehören.",
+   "schlagworte": [
+    "positiv",
+    "negativ",
+    "Richtung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelation-40362",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Man unterscheidet Maßkorrelation (mindestens intervallskalierte Merkmale, gemessen mit dem Bravais-Pearson-Koeffizienten) und Rangkorrelation (Beurteilung nur über Rangwerte, z. B. mit dem Koeffizienten von Spearman).",
+   "schlagworte": [
+    "Maßkorrelation",
+    "Rangkorrelation",
+    "Skalenniveau"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Maßkorrelation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/masskorrelation-37709",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Kovarianz ist eine Kenngröße für den linearen Zusammenhang zweier quantitativer Merkmale bzw. Zufallsvariablen; sie kann beliebige Werte annehmen und bildet den Zähler des Bravais-Pearson-Korrelationskoeffizienten. Für Zufallsvariablen gilt `Cov(X,Y) = E\\big((X - E(X))(Y - E(Y))\\big)`.",
+   "schlagworte": [
+    "Kovarianz",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kovarianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kovarianz-39516",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-9",
+   "art": "formel",
+   "aussage": "Empirische Kovarianz: `s_{xy} = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})` (teils mit Divisor n-1); werden Kovarianz und Standardabweichungen mit demselben Divisor berechnet, ist r davon unabhängig.",
+   "schlagworte": [
+    "Kovarianz",
+    "Formel",
+    "Divisor"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Der Rangkorrelationskoeffizient nach Spearman ist der Bravais-Pearson-Koeffizient der Rangwerte; er ist +1 (−1), wenn alle Punktepaare auf einer streng monoton steigenden (fallenden) Kurve liegen, die Ränge also übereinstimmen (gegenläufig sind).",
+   "schlagworte": [
+    "Spearman",
+    "Ränge",
+    "monoton"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-11",
+   "art": "definition",
+   "aussage": "Scheinkorrelation: Korrelation zweier Merkmale, für die keine sinnvolle kausale Begründung besteht oder die durch ein drittes Merkmal hervorgerufen wird; in der Korrelationsanalyse ist daher auf einen sachlogischen Zusammenhang zu achten.",
+   "schlagworte": [
+    "Scheinkorrelation",
+    "Drittvariable"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Scheinkorrelation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/scheinkorrelation-46616",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "r = 0 bedeutet nicht Unabhängigkeit: Für x = −2, −1, 0, 1, 2 und `y = x^2` ist y vollständig durch x bestimmt, trotzdem ist r = 0. Umgekehrt folgt aus stochastischer Unabhängigkeit stets Kovarianz und Korrelation null.",
+   "schlagworte": [
+    "Unabhängigkeit",
+    "nichtlinear",
+    "r = 0"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "korrelation-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Der Korrelationskoeffizient ist dimensionslos und ändert sich nicht, wenn man die Merkmale mit positiven Faktoren umskaliert oder Konstanten addiert (z. B. Euro statt Cent); die Kovarianz hängt dagegen von den Maßeinheiten ab.",
+   "schlagworte": [
+    "Einheiten",
+    "Skalierung",
+    "Kovarianz"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "marktanteil-uebungen",
+ "name": "Marktanteil Übungen",
+ "title": "Marktanteil berechnen: Übungen mit Lösungen",
+ "meta": "Marktanteil und Marktvolumen berechnen: 6 Übungen mit Lösung zu relativem Marktanteil, Marktpotenzial, Sättigungsgrad, Wachstum und Umsatzanteil. Kostenlos.",
+ "h1": "Marktanteil und Marktvolumen berechnen: Übungen mit Lösungen",
+ "kurz": "Der Marktanteil ist dein Umsatz (oder Absatz) geteilt durch das Marktvolumen, mal 100 %. Der relative Marktanteil vergleicht deinen Umsatz mit dem des stärksten Konkurrenten. Hier findest du 6 Klausuraufgaben mit vollständiger Lösung, von Marktvolumen und Sättigungsgrad bis zu Wachstum in Prozent und Umsatz- gegen Mengenmarktanteil.",
+ "keywords": [
+  "Marktanteil berechnen",
+  "Marktanteil Übungen",
+  "relativer Marktanteil berechnen",
+  "Marktvolumen berechnen",
+  "Marktpotenzial berechnen",
+  "Sättigungsgrad berechnen",
+  "Marktanteil Aufgaben mit Lösungen",
+  "Marktanteil Formel"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Begriffe stehen ausführlich auf der Seite <a href=\"/lernen/marktvolumen-marktpotenzial\">Marktvolumen, Marktpotenzial und Marktanteil</a>. Für die Übungen genügen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Marktanteil (absolut)</td><td>eigener Umsatz \\( (\\text{Absatz}) \\div \\text{Marktvolumen} \\cdot 100\\,\\% \\)</td></tr><tr><td>Relativer Marktanteil</td><td>eigener \\( \\text{Umsatz} \\div \\text{Umsatz} \\) des stärksten Konkurrenten</td></tr><tr><td>Marktvolumen</td><td>tatsächlich realisierte Umsätze (Mengen) aller Anbieter</td></tr><tr><td>Marktpotenzial</td><td>mögliche Käufer × Bedarfsmenge je Käufer und Periode</td></tr><tr><td>Sättigungsgrad</td><td>\\( \\text{Marktvolumen} \\div \\text{Marktpotenzial} \\cdot 100\\,\\% \\)</td></tr><tr><td>Wachstum in Prozent</td><td>\\( (\\text{neuer} \\text{Wert} \\div \\text{alter} \\text{Wert} - 1) \\cdot 100\\,\\% \\)</td></tr><tr><td>Veränderung des Marktanteils</td><td>Differenz in Prozentpunkten</td></tr></tbody></table><div class=\"merke\">Das Marktpotenzial ist die Obergrenze des Marktvolumens. Der Sättigungsgrad kann deshalb nie über 100 % liegen. Der Marktanteil dagegen hängt vom Marktvolumen ab, nicht vom Potenzial.</div>"
+  },
+  {
+   "h2": "Absoluter und relativer Marktanteil (Aufgaben 1–2)",
+   "html": "<p>Auf dem Markt für Gartenmöbel wurden im Jahr 2023 insgesamt 80 Mio. € umgesetzt. Dein Unternehmen erzielte 12 Mio. €, der Marktführer A 18 Mio. €, der zweitgrößte Anbieter B 15 Mio. €. Der Rest verteilt sich auf viele kleine Anbieter.</p><h3>Aufgabe 1</h3><p>Berechne den absoluten Marktanteil deines Unternehmens und von A sowie den relativen Marktanteil deines Unternehmens und von A.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Marktanteil eigenes Unternehmen</td><td>\\( 12 \\div 80 \\cdot 100\\,\\% \\)</td><td>15 %</td></tr><tr><td>Marktanteil A</td><td>\\( 18 \\div 80 \\cdot 100\\,\\% \\)</td><td>22,5 %</td></tr><tr><td>Relativer Marktanteil eigenes Unternehmen</td><td>\\( 12 \\div 18 \\) (stärkster Konkurrent ist A)</td><td>0,67</td></tr><tr><td>Relativer Marktanteil A</td><td>\\( 18 \\div 15 \\) (stärkster Konkurrent ist B)</td><td>1,20</td></tr></tbody></table><p>Alle übrigen Anbieter zusammen setzen 35 Mio. € um (43,8 %). Ein relativer Marktanteil unter 1 bedeutet: Du bist nicht Marktführer. Für A gilt: Mit 1,20 liegt der Marktführer 20 % vor dem Zweiten. Wie du diese Kennzahl in der Portfolioplanung einsetzt, zeigt die <a href=\"/lernen/bcg-matrix\">BCG-Matrix</a>.</p></div><h3>Aufgabe 2</h3><p>Ein Anbieter erzielt 6 Mio. € Umsatz und hat damit 12,5 % Marktanteil. Wie groß ist das Marktvolumen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Formel wird nach dem Marktvolumen umgestellt: \\( \\text{Marktvolumen} = \\text{Umsatz} \\div \\text{Marktanteil} = 6 \\div 0{,}125 \\) = <strong>48 Mio. €</strong>.</p><p>Probe: \\( 6 \\div 48 = 0{,}125 = 12{,}5\\,\\% \\).</p></div>"
+  },
+  {
+   "h2": "Marktpotenzial und Sättigungsgrad (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>In einer Region gibt es 2.500.000 Haushalte, die Gartenmöbel kaufen könnten. Jeder Haushalt benötigt im Schnitt 4 Möbelstücke in der betrachteten Periode. Tatsächlich verkauft wurden 7.500.000 Stück. Berechne (a) das Marktpotenzial, (b) den Sättigungsgrad und (c) die Ausbaureserve. (d) Wie hoch ist der wertmäßige Sättigungsgrad, wenn das Marktpotenzial 120 Mio. € beträgt und das Marktvolumen 80 Mio. €?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Marktpotenzial = 2.500.000 × 4 = <strong>10.000.000 Stück</strong>.</p><p><strong>Lösung (b):</strong> \\( \\text{Sättigungsgrad} = 7.500.000 \\div 10.000.000 \\cdot 100\\,\\% \\) = <strong>75 %</strong>.</p><p><strong>Lösung (c):</strong> Ausbaureserve = 10.000.000 − 7.500.000 = <strong>2.500.000 Stück</strong>. Das sind 25 % des Potenzials.</p><p><strong>Lösung (d):</strong> \\( 80 \\div 120 \\cdot 100\\,\\% \\) = <strong>66,67 %</strong>.</p><p>Je näher der Sättigungsgrad an 100 % liegt, desto weniger Wachstum ist ohne Verdrängung der Konkurrenz möglich. Bei hohem Sättigungsgrad hilft vor allem Marktanteilsgewinn. Mehr zu Methoden der Datenbeschaffung findest du unter <a href=\"/lernen/marktforschung\">Marktforschung</a>.</p></div>"
+  },
+  {
+   "h2": "Wachstum in Prozent und Prozentpunkte (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Im Jahr 2024 wächst das Marktvolumen von 80 Mio. € auf 86,4 Mio. €. Dein Umsatz steigt von 12 Mio. € auf 12,6 Mio. €. Berechne das Marktwachstum, dein Umsatzwachstum, den neuen Marktanteil und seine Veränderung.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Marktwachstum</td><td>\\( (86{,}40 \\div 80 - 1) \\cdot 100\\,\\% \\)</td><td>8 %</td></tr><tr><td>Umsatzwachstum</td><td>\\( (12{,}60 \\div 12 - 1) \\cdot 100\\,\\% \\)</td><td>5 %</td></tr><tr><td>Marktanteil 2024</td><td>\\( 12{,}60 \\div 86{,}40 \\cdot 100\\,\\% \\)</td><td>14,58 %</td></tr><tr><td>Veränderung</td><td>14,58 − 15,0</td><td>−0,42 Prozentpunkte</td></tr></tbody></table><p>Du wächst mit 5 % langsamer als der Markt mit 8 %. Dein Marktanteil sinkt deshalb von 15 % auf 14,58 %. Die Änderung beträgt 0,42 <strong>Prozentpunkte</strong>. In Prozent des alten Anteils sind es −2,78 %. Die beiden Angaben dürfen nicht verwechselt werden.</p></div>"
+  },
+  {
+   "h2": "Umsatz- gegen Mengenmarktanteil (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Dein Unternehmen verkauft 150.000 Stück zu 80 €. Der gesamte Markt setzt 1.200.000 Stück um, der Marktumsatz beträgt 80 Mio. €. Berechne Mengenmarktanteil und Umsatzmarktanteil und deute den Unterschied.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Umsatz = 150.000 × 80 € = 12 Mio. €.</p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Mengenmarktanteil</td><td>\\( 150.000 \\div 1.200.000 \\cdot 100\\,\\% \\)</td><td>12,5 %</td></tr><tr><td>Umsatzmarktanteil</td><td>\\( 12 \\div 80 \\cdot 100\\,\\% \\)</td><td>15 %</td></tr><tr><td>Durchschnittspreis im Markt</td><td>\\( 80.000.000 \\div 1.200.000 \\)</td><td>66,67 €</td></tr></tbody></table><p>Der Umsatzanteil (15 %) liegt über dem Mengenanteil (12,5 %), weil dein Preis von 80 € über dem Marktdurchschnitt von 66,67 € liegt. Das Verhältnis beider Anteile ist 1,20 und entspricht genau dem Preisverhältnis \\( 80 \\div 66{,}67 = 1{,}20 \\). Du bist also im oberen Preissegment unterwegs. Wie Kunden auf Preisunterschiede reagieren, erklärt die <a href=\"/lernen/preiselastizitaet\">Preiselastizität</a>.</p></div>"
+  },
+  {
+   "h2": "Marktanteilsziel in Umsatz übersetzen (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Das Management will bei einem Marktvolumen von 86,4 Mio. € einen Marktanteil von 20 % erreichen. Dein Umsatz beträgt aktuell 12,6 Mio. €. Wie viel Umsatz ist nötig, und um wie viel Prozent muss er steigen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zielumsatz = 86,40 × 0,20 = <strong>17,28 Mio. €</strong>. Zusätzlich nötig: 17,28 − 12,60 = <strong>4,68 Mio. €</strong>. Das entspricht \\( 4{,}68 \\div 12{,}60 \\) = <strong>37,1 %</strong> mehr Umsatz.</p><p>Wächst der Markt weiter, steigt auch der Zielumsatz. Beim Ziel „Marktanteil halten“ muss dein Umsatz mindestens so stark wachsen wie der Markt.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Plausibilität:</strong> Die Marktanteile aller Anbieter eines Marktes ergeben zusammen 100 %. In Aufgabe 1: 15 % + 22,5 % + 18,75 % + 43,75 % = 100 %.</li><li><strong>Einheiten:</strong> Zähler und Nenner müssen dieselbe Einheit haben, also Umsatz durch Marktumsatz oder Menge durch Marktmenge.</li><li><strong>Sättigungsgrad:</strong> Er liegt zwischen 0 und 100 %. Ein Wert darüber weist auf einen Rechenfehler oder ein zu klein geschätztes Potenzial hin.</li><li><strong>Prozent oder Prozentpunkte:</strong> Anteile werden in Prozentpunkten verglichen, Wachstum in Prozent.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Marktanteil, relativer Marktanteil</td><td>15 % · RMA 0,67</td></tr><tr><td>2</td><td>Marktvolumen aus Anteil</td><td>48 Mio. €</td></tr><tr><td>3</td><td>Marktpotenzial, Sättigungsgrad</td><td>10.000.000 Stück · 75 %</td></tr><tr><td>4</td><td>Wachstum, Marktanteil 2024</td><td>Markt 8 % · Umsatz 5 % · 14,58 %</td></tr><tr><td>5</td><td>Umsatz- gegen Mengenanteil</td><td>15 % gegen 12,5 %</td></tr><tr><td>6</td><td>Marktanteilsziel</td><td>17,28 Mio. € · +37,1 % Umsatz</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Marktanteil durch das Marktpotenzial statt durch das Marktvolumen teilen. Das Potenzial ist nur die Obergrenze, der Marktanteil bezieht sich auf die tatsächlichen Umsätze.",
+  "Den relativen Marktanteil auf das Marktvolumen beziehen. Er vergleicht deinen Umsatz mit dem des stärksten Konkurrenten.",
+  "Prozentpunkte und Prozent verwechseln. Fällt der Marktanteil von 15 % auf 14,58 %, sind das −0,42 Prozentpunkte und nicht −0,42 %.",
+  "Umsatz im Zähler und Menge im Nenner mischen. Beide Größen müssen entweder Umsätze oder Mengen sein.",
+  "Den Sättigungsgrad mit dem Marktanteil verwechseln. Der Sättigungsgrad misst, wie weit der Markt ausgeschöpft ist, nicht deine Position darin."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Marktanteil?",
+   "a": "Marktanteil = eigener Umsatz \\( (\\text{oder} \\text{Absatz}) \\div \\text{Marktvolumen} \\cdot 100\\,\\% \\). Umsatz und Marktvolumen müssen dabei in derselben Einheit und für denselben Zeitraum angegeben sein."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen absolutem und relativem Marktanteil?",
+   "a": "Der absolute Marktanteil setzt deinen Umsatz ins Verhältnis zum gesamten Marktvolumen. Der relative Marktanteil vergleicht deinen Umsatz mit dem des stärksten Konkurrenten. Ein Wert über 1 kennzeichnet den Marktführer."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Marktvolumen und Marktpotenzial?",
+   "a": "Das Marktvolumen sind die tatsächlich realisierten Absatzmengen oder Umsätze, das Marktpotenzial die möglichen. Das Potenzial bildet die Obergrenze des Volumens."
+  },
+  {
+   "q": "Wie berechnet man den Sättigungsgrad?",
+   "a": "\\( \\text{Sättigungsgrad} = \\text{Marktvolumen} \\div \\text{Marktpotenzial} \\cdot 100\\,\\% \\). Je näher der Wert an 100 % liegt, desto weniger Wachstum ist ohne Verdrängung der Konkurrenz möglich."
+  },
+  {
+   "q": "Warum weichen Umsatz- und Mengenmarktanteil voneinander ab?",
+   "a": "Der Unterschied entsteht durch den Preis. Liegt dein Preis über dem Marktdurchschnitt, ist dein Umsatzanteil größer als dein Mengenanteil, bei niedrigerem Preis umgekehrt."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eigener Umsatz 9 Mio. €, Marktvolumen 60 Mio. €. Wie hoch ist der Marktanteil?",
+   "o": [
+    "6,7 %",
+    "15 %",
+    "9 %",
+    "85 %"
+   ],
+   "r": 1,
+   "e": "\\( 9 \\div 60 \\cdot 100\\,\\% = 15\\,\\% \\)."
+  },
+  {
+   "q": "Du setzt 10 Mio. € um, der stärkste Konkurrent 25 Mio. €. Wie hoch ist dein relativer Marktanteil?",
+   "o": [
+    "0,4",
+    "2,5",
+    "0,29",
+    "40 %"
+   ],
+   "r": 0,
+   "e": "Relativer \\( \\text{Marktanteil} = 10 \\div 25 = 0{,}4 \\). Du liegst deutlich hinter dem stärksten Konkurrenten."
+  },
+  {
+   "q": "Marktvolumen 45 Mio. €, Marktpotenzial 60 Mio. €. Wie hoch ist der Sättigungsgrad?",
+   "o": [
+    "133 %",
+    "25 %",
+    "75 %",
+    "45 %"
+   ],
+   "r": 2,
+   "e": "\\( 45 \\div 60 \\cdot 100\\,\\% = 75\\,\\% \\)."
+  }
+ ],
+ "verwandt": [
+  "marktvolumen-marktpotenzial",
+  "bcg-matrix",
+  "marktforschung",
+  "preiselastizitaet",
+  "marktsegmentierung"
+ ],
+ "ask": "den Marktanteil – mit Übungsaufgaben zu Marktvolumen, relativem Marktanteil, Sättigungsgrad und Wachstum"
+}

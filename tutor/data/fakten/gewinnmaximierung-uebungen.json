@@ -1,0 +1,204 @@
+{
+ "thema": "gewinnmaximierung-uebungen",
+ "name": "Gewinnmaximierung üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "gewinnmaximierung-uebungen-1",
+   "art": "definition",
+   "aussage": "Wegen ihres geringen Marktanteils sind Anbieter und Nachfrager Mengenanpasser: Der Preis ist für sie gegeben, Aktionsparameter ist nur die Menge.",
+   "schlagworte": [
+    "Mengenanpasser",
+    "Preisnehmer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: vollkommene Konkurrenz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vollkommene-konkurrenz-47894",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-2",
+   "art": "formel",
+   "aussage": "Gewinnmaximum des Mengenanpassers: G'(x) = p - K'(x) = 0 \\Rightarrow p = GK(x), weil der Grenzerlös gleich dem Preis ist.",
+   "schlagworte": [
+    "p = GK",
+    "Grenzerlös gleich Preis"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-3",
+   "art": "definition",
+   "aussage": "Mengenanpasser (Preisnehmer, Price Taker) akzeptieren den Preis als gegebenes Datum und verfolgen ihre Ziele allein über die Anpassung von Mengen; unter vollkommener Konkurrenz verhalten sich alle Wirtschaftssubjekte so.",
+   "schlagworte": [
+    "Mengenanpasser",
+    "Preisnehmer",
+    "Price Taker"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Mengenanpasser",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/mengenanpasser-41499",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-4",
+   "art": "methode",
+   "aussage": "Gewinnmaximierung führt beim Mengenanpasser zu Grenzkosten = Marktpreis; er passt sich entlang seiner Grenzkostenkurve an, sodass seine Angebotsmenge mit steigendem Marktpreis zunimmt.",
+   "schlagworte": [
+    "Grenzkostenkurve",
+    "Angebotskurve",
+    "p = GK"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: polypolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/polypolistische-preisbildung-46345",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-5",
+   "art": "formel",
+   "aussage": "Grenzkosten sind die Steigung der Gesamtkostenfunktion: GK = K'(x) = dK/dx, näherungsweise \\Delta K / \\Delta x.",
+   "schlagworte": [
+    "Ableitung",
+    "Steigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkosten-33270",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-6",
+   "art": "formel",
+   "aussage": "Die Grenzkosten ergeben sich aus der Ableitung der Gesamtkostenfunktion; Fixkosten sind konstant und gehen deshalb nicht in die Grenzkosten ein: GK = K'(x) = K_v'(x).",
+   "schlagworte": [
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-7",
+   "art": "methode",
+   "aussage": "Bei ertragsgesetzlichem Verlauf schneiden die Grenzkosten die variablen Stückkosten in deren Minimum (Betriebsminimum) und die gesamten Stückkosten in deren Minimum (Betriebsoptimum).",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Betriebsoptimum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptima",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptima-37269",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-8",
+   "art": "methode",
+   "aussage": "Bei vollständiger Konkurrenz entspricht der aufsteigende Ast der Grenzkostenkurve ab dem Minimum der durchschnittlichen variablen Kosten der Angebotskurve.",
+   "schlagworte": [
+    "Angebotskurve",
+    "vollständige Konkurrenz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkosten-33270",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-9",
+   "art": "definition",
+   "aussage": "Das Betriebsminimum ist das Minimum der durchschnittlichen variablen Kosten; es ist die kurzfristige (absolute) Preisuntergrenze. Liegt der Preis darunter, sollte die Produktion eingestellt werden; im Betriebsminimum entsteht ein Verlust in Höhe der Fixkosten.",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Produktionsschwelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsminimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsminimum-27316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-10",
+   "art": "definition",
+   "aussage": "Das Betriebsoptimum ist das Minimum der Durchschnittskosten (Stückkosten); ein Preis in dieser Höhe deckt gerade die Gesamtkosten, es ist die langfristige Preisuntergrenze.",
+   "schlagworte": [
+    "Betriebsoptimum",
+    "langfristige Preisuntergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptimum-27680",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-11",
+   "art": "formel",
+   "aussage": "Bei vollständiger Konkurrenz (Preis als Datum) liegt die gewinnmaximale Menge dort, wo `p = K'(x)` auf dem steigenden Ast der Grenzkostenkurve oberhalb des Betriebsminimums gilt.",
+   "schlagworte": [
+    "Gewinnmaximum",
+    "Preis gleich Grenzkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-12",
+   "art": "definition",
+   "aussage": "Das Betriebsminimum ist das Minimum der durchschnittlichen variablen Kosten (Shutdown-Punkt) und markiert die kurzfristige, absolute Preisuntergrenze. Bei einem Preis genau in Höhe des Betriebsminimums entsteht ein Verlust in Höhe der Fixkosten; darunter ist der Verlust bei Weiterproduktion größer als bei Stilllegung.",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Shutdown"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsminimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsminimum-27316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-13",
+   "art": "methode",
+   "aussage": "Sinkt der Marktpreis unter das Betriebsminimum, sollte die Produktion eingestellt werden, weil nicht einmal die variablen Kosten gedeckt sind; eine nur zeitweise Unterdeckung der Gesamtkosten rechtfertigt dagegen keine Stilllegung.",
+   "schlagworte": [
+    "Betriebsstilllegung",
+    "Produktionseinstellung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsstilllegung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsstilllegung-27263",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnmaximierung-uebungen-14",
+   "art": "methode",
+   "aussage": "Verläuft die Kostenfunktion zunächst unter-, dann überproportional (ertragsgesetzlich), sind Grenzkosten, durchschnittliche variable und gesamte Stückkosten u-förmig; die Durchschnittskosten erreichen ihr Minimum dort, wo sie von den Grenzkosten geschnitten werden.",
+   "schlagworte": [
+    "ertragsgesetzlich",
+    "u-förmig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "slug": "erwartungswert-uebungen",
+ "name": "Erwartungswert Übungen",
+ "title": "Erwartungswert berechnen: Übungen mit Lösungen",
+ "meta": "Erwartungswert und Varianz berechnen: 5 Aufgaben mit Lösung zu diskreten Zufallsvariablen, Glücksspiel fair, Projektentscheidung und Transformation.",
+ "h1": "Erwartungswert und Varianz berechnen: Übungen mit Lösungen",
+ "kurz": "Der Erwartungswert einer diskreten Zufallsvariable ist die Summe aller Werte, jeweils mit ihrer Wahrscheinlichkeit multipliziert. Die Varianz misst die Streuung um diesen Wert, die Standardabweichung ist ihre Wurzel. Hier findest du 5 Klausuraufgaben mit vollständigem Lösungsweg, vom Glücksspiel bis zur Entscheidung zwischen zwei Projekten.",
+ "keywords": [
+  "Erwartungswert berechnen Übungen",
+  "Erwartungswert Aufgaben mit Lösungen",
+  "Erwartungswert und Varianz Aufgaben",
+  "Glücksspiel fair Erwartungswert",
+  "Entscheidung unter Risiko Erwartungswert",
+  "Varianz Zufallsvariable berechnen",
+  "lineare Transformation Erwartungswert Varianz"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Formeln im Überblick: Erwartungswert, Varianz, lineare Transformation",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/erwartungswert\">Erwartungswert</a>. Für die Aufgaben brauchst du diese Bausteine. Eine Zufallsvariable X nimmt ihre Werte \\( x_i \\) mit bestimmten Wahrscheinlichkeiten \\( p_i \\) an. Bei einer diskreten Zufallsvariable gewichtest du jeden Wert mit seiner Wahrscheinlichkeit:</p><div class=\"formel\">\\( E(X) = \\sum_i x_i \\cdot p_i \\qquad Var(X) = \\sum_i (x_i - E(X))^2 \\cdot p_i = E(X^2) - (E(X))^2 \\qquad \\sigma = \\sqrt{Var(X)} \\)</div><p>Die Standardabweichung ist die positive Wurzel aus der Varianz und hat dieselbe Einheit wie X. Die Varianz misst, wie stark die Werte um den Erwartungswert streuen, und dient dir in der Entscheidungstheorie als Risikomaß. Wie du die Varianz bei Messdaten berechnest, steht auf der Seite <a href=\"/lernen/varianz-standardabweichung\">Varianz und Standardabweichung</a>.</p><table><thead><tr><th>Fall</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Erwartungswert</td><td>Jeden Wert mit seiner Wahrscheinlichkeit multiplizieren, alles addieren</td></tr><tr><td>Varianz nach Definition</td><td>Quadrierte Abweichung vom Erwartungswert mit Wahrscheinlichkeit gewichten, addieren</td></tr><tr><td>Varianz nach Verschiebungssatz</td><td>E(X²) minus (E(X))²</td></tr><tr><td>Fair</td><td>Erwartungswert des Gewinns gleich null (erwartete Auszahlung gleich Einsatz)</td></tr><tr><td>Lineare Transformation</td><td>E(a + bX) = a + b · E(X) und Var(a + bX) = b² · Var(X)</td></tr></tbody></table><div class=\"formel\">\\( E(a + bX) = a + b \\cdot E(X) \\qquad Var(a + bX) = b^2 \\cdot Var(X) \\qquad \\sigma_{a+bX} = |b| \\cdot \\sigma_X \\)</div><div class=\"merke\">Die Wahrscheinlichkeiten müssen sich zu 1 addieren. Prüfe das zuerst. Der Erwartungswert muss kein möglicher Wert von X sein: Beim Würfel ist er 3,5.</div><p>Alle Ergebnisse unten sind mit ungerundeten Zwischenwerten gerechnet und erst am Ende gerundet.</p>"
+  },
+  {
+   "h2": "Erwartungswert einer diskreten Zufallsvariable (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Kundenservice zählt die Reklamationen je Tag. Aus der Erfahrung ergibt sich: 0 Reklamationen mit 10 %, 1 Reklamationen mit 30 %, 2 Reklamationen mit 30 %, 3 Reklamationen mit 20 %, 4 Reklamationen mit 10 %. Berechne den Erwartungswert der täglichen Reklamationen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Prüfe zuerst die Summe der Wahrscheinlichkeiten: 1,00. Dann multiplizierst du jeden Wert mit seiner Wahrscheinlichkeit:</p><table><thead><tr><th>Reklamationen x</th><th>Wahrscheinlichkeit p</th><th>x · p</th></tr></thead><tbody><tr><td>0</td><td>0,10</td><td>0,00</td></tr><tr><td>1</td><td>0,30</td><td>0,30</td></tr><tr><td>2</td><td>0,30</td><td>0,60</td></tr><tr><td>3</td><td>0,20</td><td>0,60</td></tr><tr><td>4</td><td>0,10</td><td>0,40</td></tr><tr><td><strong>Summe</strong></td><td><strong>1,00</strong></td><td><strong>1,90</strong></td></tr></tbody></table><p>E(X) = <strong>1,9 Reklamationen je Tag</strong>. An einem einzelnen Tag gibt es nie genau 1,9 Reklamationen. Der Erwartungswert ist der Durchschnitt, den du bei sehr vielen Tagen erwarten kannst.</p></div>"
+  },
+  {
+   "h2": "Varianz und Standardabweichung (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Die Wochennachfrage nach einem Ersatzteil ist 10, 20, 30, 40 Stück mit den Wahrscheinlichkeiten 0,1, 0,4, 0,3, 0,2. Berechne Erwartungswert, Varianz und Standardabweichung, einmal nach Definition und einmal mit dem Verschiebungssatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erwartungswert: E(X) = 1 + 8 + 9 + 8 = <strong>26 Stück</strong>. Varianz nach Definition:</p><table><thead><tr><th>x</th><th>p</th><th>x − E(X)</th><th>(x − E(X))²</th><th>(x − E(X))² · p</th></tr></thead><tbody><tr><td>10</td><td>0,1</td><td>−16</td><td>256</td><td>25,6</td></tr><tr><td>20</td><td>0,4</td><td>−6</td><td>36</td><td>14,4</td></tr><tr><td>30</td><td>0,3</td><td>4</td><td>16</td><td>4,8</td></tr><tr><td>40</td><td>0,2</td><td>14</td><td>196</td><td>39,2</td></tr><tr><td></td><td></td><td></td><td><strong>Summe</strong></td><td><strong>84</strong></td></tr></tbody></table><p>Var(X) = <strong>84 Stück²</strong>, Standardabweichung σ = √84 = <strong>9,17 Stück</strong>.</p><p>Probe mit dem Verschiebungssatz: E(X²) = 10 + 160 + 270 + 320 = 760. Var(X) = 760 − 26² = 760 − 676 = 84. Beide Wege führen zum gleichen Ergebnis. Der Verschiebungssatz spart dir die Abweichungsspalte.</p></div>"
+  },
+  {
+   "h2": "Glücksspiel: fair oder nicht? (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bei einem Würfelspiel zahlt der Veranstalter bei einer 6 den Betrag von 9,00 € aus, bei einer 5 den Betrag von 3,00 €, sonst nichts. Der Einsatz beträgt 2,50 €. a) Ist das Spiel fair? b) Wie hoch müsste der Einsatz für ein faires Spiel sein? c) Wie hoch ist der erwartete Gesamtgewinn bei 100 Spielen? d) Berechne die Standardabweichung des Gewinns je Spiel.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erwartete Auszahlung: E(A) = 1/6 · 9 + 1/6 · 3 + 4/6 · 0 = <strong>2,00 €</strong>. Der erwartete Gewinn je Spiel ist Auszahlung minus Einsatz: E(G) = 2,00 − 2,50 = <strong>−0,50 €</strong>.</p><p><strong>a)</strong> Nein, das Spiel ist nicht fair. Der Spieler verliert im Durchschnitt 0,50 € je Spiel. <strong>b)</strong> Fair ist ein Spiel, wenn E(G) = 0 ist, also bei einem Einsatz von <strong>2,00 €</strong>. <strong>c)</strong> 100 · (−0,50) = <strong>−50,00 €</strong>, du erwartest also einen Verlust von 50,00 €.</p><p><strong>d)</strong> Gewinn je Ausgang (Auszahlung minus Einsatz):</p><table><thead><tr><th>Gewinn g</th><th>Wahrscheinlichkeit p</th><th>g − E(G)</th><th>(g − E(G))² · p</th></tr></thead><tbody><tr><td>6,50</td><td>0,1667</td><td>7,00</td><td>8,1667</td></tr><tr><td>0,50</td><td>0,1667</td><td>1,00</td><td>0,1667</td></tr><tr><td>−2,50</td><td>0,6667</td><td>−2,00</td><td>2,6667</td></tr><tr><td></td><td></td><td><strong>Summe</strong></td><td><strong>11,00</strong></td></tr></tbody></table><p>Var(G) = 11,00 €², σ = <strong>3,32 €</strong>. Der Gewinn schwankt also deutlich stärker, als der kleine Verlust im Mittel vermuten lässt. Der Erwartungswert beschreibt nur das langfristige Mittel, nicht das einzelne Spiel.</p></div>"
+  },
+  {
+   "h2": "Entscheidung unter Risiko: zwei Projekte (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Unternehmen wählt zwischen zwei Projekten. Der Gewinn in Tausend Euro hängt von der Marktlage ab: gut (30 %), normal (50 %), schlecht (20 %). Projekt A bringt 80, 50, 10, Projekt B bringt 120, 45, −30. Berechne Erwartungswert, Standardabweichung und Variationskoeffizient und entscheide.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erwartungswert und Varianz je Projekt, wie in Aufgabe 2:</p><table><thead><tr><th>Marktlage</th><th>p</th><th>Projekt A</th><th>Projekt B</th></tr></thead><tbody><tr><td>gut</td><td>0,3</td><td>80</td><td>120</td></tr><tr><td>normal</td><td>0,5</td><td>50</td><td>45</td></tr><tr><td>schlecht</td><td>0,2</td><td>10</td><td>−30</td></tr></tbody></table><p>E(A) = 24,0 + 25,0 + 2,0 = <strong>51,0 T€</strong>. E(B) = 36,0 + 22,5 + (−6,0) = <strong>52,5 T€</strong>.</p><p>Var(A) = 252,3 + 0,5 + 336,2 = 589 T€², σ(A) = <strong>24,27 T€</strong>. Var(B) = 1.366,88 + 28,13 + 1.361,25 = 2.756,25 T€², σ(B) = <strong>52,5 T€</strong>.</p><table><thead><tr><th>Kennzahl</th><th>Projekt A</th><th>Projekt B</th></tr></thead><tbody><tr><td>Erwartungswert</td><td>51,0 T€</td><td>52,5 T€</td></tr><tr><td>Standardabweichung</td><td>24,27 T€</td><td>52,5 T€</td></tr><tr><td>Variationskoeffizient (σ geteilt durch E)</td><td>0,48</td><td>1,00</td></tr></tbody></table><p><strong>Entscheidung:</strong> Projekt B hat den höheren Erwartungswert (52,5 gegen 51,0 T€), aber mehr als doppelt so viel Streuung und im schlechten Fall einen Verlust von 30 T€. Wer nur den Erwartungswert betrachtet (risikoneutral), nimmt B. Wer Risiko scheut und nach dem μ-σ-Prinzip entscheidet, wählt A: Der kleine Vorsprung von B rechtfertigt die deutlich höhere Streuung kaum. Eine Entscheidung unter Risiko liegt vor, weil du die Wahrscheinlichkeiten kennst. Wie du Zahlungsströme von Projekten bewertest, steht unter <a href=\"/lernen/kapitalwertmethode\">Kapitalwertmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Lineare Transformation (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Deckungsbeitrag je Ersatzteil beträgt 5 €, die wöchentlichen Fixkosten betragen 60 €. Die Nachfrage X ist die aus Aufgabe 2 mit E(X) = 26 und Var(X) = 84. Berechne Erwartungswert, Varianz und Standardabweichung des Wochengewinns Y = 5 · X − 60, ohne die Verteilung von Y neu aufzustellen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Gewinn ist eine lineare Transformation Y = a + b · X mit a = −60 und b = 5.</p><p>E(Y) = a + b · E(X) = −60 + 5 · 26 = <strong>70 €</strong>. Var(Y) = b² · Var(X) = 25 · 84 = <strong>2.100 €²</strong>. σ(Y) = |b| · σ(X) = 5 · 9,17 = <strong>45,83 €</strong>.</p><p>Die Fixkosten (a) verschieben nur den Erwartungswert, die Streuung ändern sie nicht. Der Faktor b wirkt auf die Varianz quadratisch und auf die Standardabweichung linear. Zur Probe: Y nimmt die Werte −10, 40, 90, 140 € an. Mit den Wahrscheinlichkeiten aus Aufgabe 2 ergibt das ebenfalls E(Y) = 70 und Var(Y) = 2.100. Wie sich Fixkosten und Deckungsbeitrag auf die Gewinnschwelle auswirken, steht unter <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Wahrscheinlichkeiten:</strong> Sie müssen sich zu 1 addieren, bevor du rechnest.</li><li><strong>Varianz:</strong> Sie ist nie negativ. Kommt beim Verschiebungssatz etwas Negatives heraus, hast du dich verrechnet.</li><li><strong>Einheiten:</strong> Die Varianz hat die quadrierte Einheit, die Standardabweichung die Einheit von X.</li><li><strong>Fair:</strong> Ein Spiel ist fair, wenn der erwartete Gewinn null beträgt, nicht wenn jeder gleich oft gewinnt.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Erwartungswert</td><td>E(X) = 1,9</td></tr><tr><td>2</td><td>Varianz, Standardabweichung</td><td>E(X) = 26 · Var = 84 · σ = 9,17</td></tr><tr><td>3</td><td>Glücksspiel</td><td>E(G) = −0,50 € · fairer Einsatz 2,00 €</td></tr><tr><td>4</td><td>Projekte</td><td>E(A) = 51,0 · E(B) = 52,5 T€ · σ(A) = 24,27 · σ(B) = 52,5</td></tr><tr><td>5</td><td>Lineare Transformation</td><td>E(Y) = 70 € · Var = 2.100 · σ = 45,83</td></tr></tbody></table><p>Bei Verteilungen mit festen Formeln geht es schneller: Bei der <a href=\"/lernen/binomialverteilung\">Binomialverteilung</a> gilt E(X) = n · p und Var(X) = n · p · (1 − p).</p>"
+  }
+ ],
+ "fehler": [
+  "Die Wahrscheinlichkeiten nicht auf Summe 1 prüfen. Dann ist schon der Erwartungswert falsch.",
+  "Beim Erwartungswert die Werte nur addieren und durch die Anzahl teilen. Das gilt nur bei gleich wahrscheinlichen Werten, sonst gewichtest du mit p.",
+  "Beim Glücksspiel Auszahlung und Gewinn verwechseln. Der Einsatz muss von der erwarteten Auszahlung abgezogen werden.",
+  "Bei der linearen Transformation den Faktor b nicht quadrieren. Die Varianz wächst mit b², die Standardabweichung mit |b|.",
+  "Nur nach dem Erwartungswert entscheiden und das Risiko ignorieren. Zwei Projekte mit ähnlichem Erwartungswert können sehr unterschiedlich streuen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Erwartungswert?",
+   "a": "Du multiplizierst jeden möglichen Wert mit seiner Wahrscheinlichkeit und addierst die Produkte. Die Wahrscheinlichkeiten müssen sich dabei zu 1 summieren."
+  },
+  {
+   "q": "Wann ist ein Glücksspiel fair?",
+   "a": "Wenn der erwartete Gewinn null beträgt, die erwartete Auszahlung also genau dem Einsatz entspricht."
+  },
+  {
+   "q": "Wie berechnet man die Varianz einer Zufallsvariable?",
+   "a": "Entweder als gewichtete Summe der quadrierten Abweichungen vom Erwartungswert oder einfacher als E(X²) minus (E(X))²."
+  },
+  {
+   "q": "Was ändert sich bei Y = a + b · X?",
+   "a": "Der Erwartungswert wird a + b · E(X), die Varianz b² · Var(X). Die Konstante a verschiebt nur, sie ändert die Streuung nicht."
+  },
+  {
+   "q": "Warum reicht der Erwartungswert bei Entscheidungen nicht?",
+   "a": "Er sagt nichts über das Risiko. Beim μ-σ-Prinzip beurteilst du Alternativen nach Erwartungswert und Standardabweichung, nur ein risikoneutraler Entscheider betrachtet allein den Erwartungswert."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Würfel wird einmal geworfen. Wie hoch ist der Erwartungswert der Augenzahl?",
+   "o": [
+    "3",
+    "3,5",
+    "4",
+    "21"
+   ],
+   "r": 1,
+   "e": "Die Summe 1 + 2 + … + 6 = 21, geteilt durch 6 ergibt 3,5. Der Erwartungswert muss kein möglicher Wert sein."
+  },
+  {
+   "q": "Es gilt E(X) = 10 und Var(X) = 4. Wie groß ist Var(3 · X + 5)?",
+   "o": [
+    "12",
+    "17",
+    "36",
+    "41"
+   ],
+   "r": 2,
+   "e": "Var(a + bX) = b² · Var(X) = 9 · 4 = 36. Die Konstante 5 ändert die Varianz nicht."
+  },
+  {
+   "q": "Ein Spiel zahlt mit Wahrscheinlichkeit 0,25 genau 8 € aus, sonst nichts. Bei welchem Einsatz ist es fair?",
+   "o": [
+    "1 €",
+    "2 €",
+    "4 €",
+    "8 €"
+   ],
+   "r": 1,
+   "e": "Erwartete Auszahlung 0,25 · 8 € = 2 €. Bei diesem Einsatz ist der erwartete Gewinn null."
+  }
+ ],
+ "verwandt": [
+  "erwartungswert",
+  "varianz-standardabweichung",
+  "binomialverteilung",
+  "normalverteilung",
+  "regression"
+ ],
+ "ask": "Erwartungswert und Varianz – mit Übungsaufgaben zu Zufallsvariablen, Glücksspiel, Entscheidung unter Risiko und linearer Transformation"
+}

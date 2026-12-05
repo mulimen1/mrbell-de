@@ -1,0 +1,116 @@
+{
+ "slug": "anschaffungskosten-uebungen",
+ "name": "Anschaffungskosten Übungen",
+ "title": "Anschaffungskosten berechnen: Übungen mit Lösungen",
+ "meta": "Anschaffungskosten berechnen: 8 Übungen mit Lösung zu Rabatt, Skonto, Nebenkosten, Vorsteuer, Grundstück mit Grunderwerbsteuer und Buchungssätzen.",
+ "h1": "Anschaffungskosten berechnen: Übungen mit Lösungen",
+ "kurz": "Die Anschaffungskosten sind der Listenpreis abzüglich Rabatt und in Anspruch genommenem Skonto, zuzüglich der Anschaffungsnebenkosten wie Fracht, Montage, Notar und Grunderwerbsteuer (§ 255 Abs. 1 HGB). Abziehbare Vorsteuer und Finanzierungskosten gehören nicht dazu. Hier findest du 8 Klausuraufgaben mit Lösung, von der Maschine bis zum Grundstückskauf, mit allen Buchungssätzen.",
+ "keywords": [
+  "Anschaffungskosten berechnen",
+  "Anschaffungskosten Übungen",
+  "Anschaffungskosten Aufgaben mit Lösungen",
+  "Anschaffungskosten Maschine",
+  "Anschaffungskosten Grundstück",
+  "Anschaffungsnebenkosten",
+  "Anschaffungskosten § 255 HGB",
+  "Anschaffungskosten buchen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie berechnest du die Anschaffungskosten? Das Schema",
+   "html": "<p>Die Grundlagen findest du auf der Seite <a href=\"/lernen/anschaffungskosten\">Anschaffungskosten berechnen</a>. Hier geht es ums Üben. Nach § 255 Abs. 1 HGB zählen zu den Anschaffungskosten alle Aufwendungen, die du für den Erwerb leistest und um den Gegenstand betriebsbereit zu machen, soweit du sie ihm einzeln zuordnen kannst. Das Schema läuft von oben nach unten:</p><table><thead><tr><th>Schritt</th><th>Posten</th></tr></thead><tbody><tr><td></td><td>Listenpreis (netto)</td></tr><tr><td>−</td><td>Rabatt, Bonus, Preisnachlass</td></tr><tr><td>=</td><td>Zieleinkaufspreis</td></tr><tr><td>−</td><td>in Anspruch genommenes Skonto</td></tr><tr><td>=</td><td>Bareinkaufspreis</td></tr><tr><td>+</td><td>Anschaffungsnebenkosten (Fracht, Montage, Notar …)</td></tr><tr><td>+</td><td>nachträgliche Anschaffungskosten</td></tr><tr><td><strong>=</strong></td><td><strong>Anschaffungskosten</strong></td></tr></tbody></table><div class=\"formel\">\\( \\text{AK} = \\text{Kaufpreis} - \\text{Preisminderungen} + \\text{Nebenkosten} \\)</div><p>Die Reihenfolge ist wichtig: Der Skonto wird vom Preis nach Rabatt berechnet, nicht vom Listenpreis. Die Vorsteuer steht in diesem Schema nicht, weil du sie als Forderung gegen das Finanzamt erstattet bekommst.</p><div class=\"merke\">Nur das, was du einzeln dem Gegenstand zuordnen kannst und was ihn erwirbt oder betriebsbereit macht, gehört in die Anschaffungskosten. Alles andere ist laufender Aufwand.</div>"
+  },
+  {
+   "h2": "Rabatt, Skonto und Nebenkosten (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Unternehmen kauft eine Maschine zum Listenpreis von netto 40.000 €. Der Lieferant gewährt 10 % Rabatt. Das Unternehmen zahlt rechtzeitig und zieht 2 % Skonto ab. Dazu kommen Fracht von 800 € und Montage von 1.200 €, jeweils netto. Berechne die Anschaffungskosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Listenpreis</td><td></td><td>40.000,00 €</td></tr><tr><td>− Rabatt</td><td>40.000 × 10 %</td><td>4.000,00 €</td></tr><tr><td>= Zieleinkaufspreis</td><td></td><td>36.000,00 €</td></tr><tr><td>− Skonto</td><td>36.000 × 2 %</td><td>720,00 €</td></tr><tr><td>= Bareinkaufspreis</td><td></td><td>35.280,00 €</td></tr><tr><td>+ Fracht</td><td></td><td>800,00 €</td></tr><tr><td>+ Montage</td><td></td><td>1.200,00 €</td></tr><tr><td><strong>= Anschaffungskosten</strong></td><td></td><td><strong>37.280,00 €</strong></td></tr></tbody></table><p>Die Maschine wird mit 37.280,00 € aktiviert. Auf diesen Betrag bezieht sich später die planmäßige Abschreibung (siehe <a href=\"/lernen/abschreibung\">Abschreibung</a>).</p></div><h3>Aufgabe 2</h3><p>Wie hoch sind die Anschaffungskosten in Aufgabe 1, wenn das Unternehmen den Skonto <strong>nicht</strong> in Anspruch nimmt und erst nach Ablauf der Skontofrist zahlt?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Nicht genutzter Skonto mindert die Anschaffungskosten nicht. Es bleibt beim Zieleinkaufspreis:</p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Zieleinkaufspreis</td><td>36.000,00 €</td></tr><tr><td>+ Fracht und Montage</td><td>2.000,00 €</td></tr><tr><td><strong>= Anschaffungskosten</strong></td><td><strong>38.000,00 €</strong></td></tr></tbody></table><p>Das sind 720,00 € mehr als in Aufgabe 1. Den Skonto hättest du nur durch tatsächliche Inanspruchnahme gespart. Mehr zur Buchung findest du unter <a href=\"/lernen/skonto-buchen\">Skonto buchen</a>.</p></div>"
+  },
+  {
+   "h2": "Was gehört nicht zu den Anschaffungskosten? (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Unternehmen kauft eine Maschine zum Listenpreis von netto 25.000 € und erhält 5 % Rabatt. Für Fracht zahlt es 400 €, für die Montage 600 € (jeweils netto). Die Mitarbeiter werden für 500 € geschult. Den Kauf finanziert ein Bankkredit; die Zinsen im ersten Jahr betragen 1.200 €. Auf die Anschaffung kommen 19 % Umsatzsteuer. Ermittle die Anschaffungskosten und ordne alle Posten ein.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th><th>Behandlung</th></tr></thead><tbody><tr><td>Listenpreis</td><td>25.000,00 €</td><td>Anschaffungskosten</td></tr><tr><td>Rabatt</td><td>−1.250,00 €</td><td>mindert die Anschaffungskosten</td></tr><tr><td>Fracht</td><td>400,00 €</td><td>Anschaffungsnebenkosten</td></tr><tr><td>Montage</td><td>600,00 €</td><td>Anschaffungsnebenkosten</td></tr><tr><td>Umsatzsteuer</td><td>4.702,50 €</td><td>abziehbare Vorsteuer, Forderung ans Finanzamt</td></tr><tr><td>Schulung</td><td>500,00 €</td><td>laufender Aufwand, nicht dem Gegenstand einzeln zuordenbar</td></tr><tr><td>Kreditzinsen</td><td>1.200,00 €</td><td>Finanzierungskosten, Zinsaufwand</td></tr></tbody></table><p>Anschaffungskosten: 25.000 − 1.250,00 + 400 + 600 = <strong>24.750,00 €</strong>. Die Vorsteuer beträgt 4.702,50 €, der Rechnungsbetrag brutto (ohne Schulung und Zinsen) 29.452,50 €.</p></div><div class=\"merke\">Nicht dazu gehören abziehbare Vorsteuer, Finanzierungskosten wie Kreditzinsen, allgemeine Gemeinkosten und nicht genutzter Skonto.</div><h3>Aufgabe 4</h3><p>Ein Unternehmen mit ausschließlich steuerfreien Umsätzen hat keinen Vorsteuerabzug. Es kauft ein Anlagegut für netto 10.000 € zuzüglich 19 % Umsatzsteuer. Wie hoch sind die Anschaffungskosten?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Nicht abziehbare Vorsteuer erhöht die Anschaffungskosten. Die Umsatzsteuer von 10.000 × 0,19 = 1.900,00 € bleibt am Gegenstand hängen.</p><p>Anschaffungskosten = 10.000 + 1.900 = <strong>11.900,00 €</strong>.</p></div>"
+  },
+  {
+   "h2": "Grundstück mit Grunderwerbsteuer und Notar (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Unternehmen kauft ein bebautes Grundstück für 200.000 €. Die Grunderwerbsteuer beträgt in dieser Aufgabe 5 % vom Kaufpreis (der Satz hängt vom Bundesland ab). Notar und Grundbuchamt berechnen zusammen 3.500 €, der Makler 6.000 €, die Vermessung 800 € (jeweils Endbeträge). Berechne die Anschaffungskosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei Grundstücken gehören Notar-, Gerichts- und Vermessungskosten, Makler und die Grunderwerbsteuer zu den Anschaffungsnebenkosten.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Kaufpreis</td><td></td><td>200.000,00 €</td></tr><tr><td>+ Grunderwerbsteuer</td><td>200.000 × 5 %</td><td>10.000,00 €</td></tr><tr><td>+ Notar und Grundbuch</td><td></td><td>3.500,00 €</td></tr><tr><td>+ Makler</td><td></td><td>6.000,00 €</td></tr><tr><td>+ Vermessung</td><td></td><td>800,00 €</td></tr><tr><td><strong>= Anschaffungskosten</strong></td><td></td><td><strong>220.300,00 €</strong></td></tr></tbody></table><p>Die Nebenkosten betragen 20.300,00 €, das sind 10,2 % des Kaufpreises.</p></div><h3>Aufgabe 6</h3><p>Der Kaufpreis aus Aufgabe 5 entfällt zu 60 % auf Grund und Boden und zu 40 % auf das Gebäude. Teile die gesamten Anschaffungskosten auf und berechne die jährliche lineare Abschreibung des Gebäudes bei 50 Jahren Nutzungsdauer.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Nebenkosten werden im selben Verhältnis wie der Kaufpreis aufgeteilt.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Grund und Boden</td><td>220.300 × 60 %</td><td>132.180,00 €</td></tr><tr><td>Gebäude</td><td>220.300 × 40 %</td><td>88.120,00 €</td></tr><tr><td><strong>Summe</strong></td><td></td><td><strong>220.300,00 €</strong></td></tr><tr><td>AfA Gebäude je Jahr</td><td>\\( 88.120 \\div 50 \\)</td><td>1.762,40 €</td></tr></tbody></table><p>Nur das Gebäude hat eine begrenzte Nutzungsdauer und wird planmäßig abgeschrieben. Grund und Boden bleibt mit seinen Anschaffungskosten stehen.</p></div><div class=\"merke\">Bei einem Kauf mit Gebäude werden Kaufpreis und Nebenkosten auf Grund und Boden und Gebäude aufgeteilt, weil nur das Gebäude abgeschrieben wird.</div>"
+  },
+  {
+   "h2": "Buchungssätze zu den Anschaffungskosten (Aufgaben 7–8)",
+   "html": "<h3>Aufgabe 7</h3><p>Buche den Maschinenkauf aus Aufgabe 1 (Umsatzsteuer 19 %): Eingangsrechnung auf Ziel nach Rabatt, Fracht und Montage per Bank, Zahlung des Lieferanten innerhalb der Skontofrist.</p><p><strong>1. Eingangsrechnung:</strong> Zieleinkaufspreis 36.000 € netto, Umsatzsteuer 6.840,00 €, Rechnungsbetrag 42.840,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Maschinen</td><td>36.000,00 €</td><td>Verbindlichkeiten a. LL</td><td>42.840,00 €</td></tr><tr><td>Vorsteuer</td><td>6.840,00 €</td><td></td><td></td></tr></tbody></table><p><strong>2. Fracht</strong> (800 € netto plus 152,00 € Umsatzsteuer):</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Maschinen</td><td>800,00 €</td><td>Bank</td><td>952,00 €</td></tr><tr><td>Vorsteuer</td><td>152,00 €</td><td></td><td></td></tr></tbody></table><p><strong>3. Montage</strong> (1.200 € netto plus 228,00 € Umsatzsteuer):</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Maschinen</td><td>1.200,00 €</td><td>Bank</td><td>1.428,00 €</td></tr><tr><td>Vorsteuer</td><td>228,00 €</td><td></td><td></td></tr></tbody></table><p><strong>4. Zahlung mit Skonto:</strong> Skonto brutto 42.840 × 2 % = 856,80 €. Davon sind 720,00 € netto und 136,80 € Umsatzsteuer. Das Nettoskonto mindert die Anschaffungskosten, der Steueranteil die Vorsteuer. Überwiesen werden 41.983,20 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Verbindlichkeiten a. LL</td><td>42.840,00 €</td><td>Bank</td><td>41.983,20 €</td></tr><tr><td></td><td></td><td>Maschinen</td><td>720,00 €</td></tr><tr><td></td><td></td><td>Vorsteuer</td><td>136,80 €</td></tr></tbody></table><p>Kontrolle: Das Maschinenkonto zeigt 36.000 + 800 + 1.200 − 720 = 37.280,00 €. Das ist genau die Lösung von Aufgabe 1. Die Vorsteuer beträgt insgesamt 7.083,20 €, also 37.280,00 € × 0,19.</p><h3>Aufgabe 8</h3><p>Buche den Grundstückskauf aus Aufgabe 5 und 6: Die gesamten Anschaffungskosten werden per Bank bezahlt.</p><p><strong>Lösung:</strong> Kaufpreis und Nebenkosten werden nicht als Aufwand, sondern auf den Anlagekonten aktiviert, aufgeteilt nach Grund und Boden und Gebäude.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Grundstücke</td><td>132.180,00 €</td><td>Bank</td><td>220.300,00 €</td></tr><tr><td>Gebäude</td><td>88.120,00 €</td><td></td><td></td></tr></tbody></table><p>Die Grunderwerbsteuer wird also nicht über ein Aufwandskonto gebucht. Sie erhöht die Anschaffungskosten und wirkt sich nur über die Abschreibung des Gebäudes auf das Ergebnis aus.</p>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Reihenfolge prüfen:</strong> erst Rabatt, dann Skonto vom Zieleinkaufspreis, dann Nebenkosten addieren.</li><li><strong>Netto rechnen:</strong> Steht die Umsatzsteuer in der Rechnung, bleibt sie bei abziehbarer Vorsteuer außen vor. Nur nicht abziehbare Vorsteuer kommt in die Anschaffungskosten.</li><li><strong>Skonto nur bei Inanspruchnahme:</strong> Zahlt der Kunde nach der Frist, gibt es keinen Abzug.</li><li><strong>Zuordnung prüfen:</strong> Zinsen, Schulungen und allgemeine Verwaltungskosten sind Aufwand, keine Anschaffungskosten.</li><li><strong>Probe am Konto:</strong> Das Anlagekonto muss nach allen Buchungen genau den Betrag der Anschaffungskosten zeigen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Rabatt, Skonto, Nebenkosten</td><td>37.280,00 €</td></tr><tr><td>2</td><td>Skonto nicht gezogen</td><td>38.000,00 €</td></tr><tr><td>3</td><td>Was gehört nicht dazu</td><td>24.750,00 €</td></tr><tr><td>4</td><td>Nicht abziehbare Vorsteuer</td><td>11.900,00 €</td></tr><tr><td>5</td><td>Grundstück mit Nebenkosten</td><td>220.300,00 €</td></tr><tr><td>6</td><td>Aufteilung Grund und Gebäude</td><td>132.180,00 € und 88.120,00 €</td></tr><tr><td>7</td><td>Buchungssätze Maschine</td><td>Maschinenkonto 37.280,00 €</td></tr><tr><td>8</td><td>Buchung Grundstückskauf</td><td>Grundstücke und Gebäude an Bank</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Skonto vom Listenpreis statt vom Zieleinkaufspreis berechnen. Erst kommt der Rabatt, dann der Skonto auf den Preis nach Rabatt.",
+  "Die abziehbare Vorsteuer in die Anschaffungskosten einrechnen. Sie ist eine Forderung gegen das Finanzamt und nur bei fehlendem Vorsteuerabzug Teil der Anschaffungskosten.",
+  "Kreditzinsen zu den Anschaffungskosten zählen. Finanzierungskosten sind Zinsaufwand und werden nicht aktiviert.",
+  "Skonto abziehen, obwohl nicht gezahlt wurde. Nicht genutzter Skonto mindert die Anschaffungskosten nicht.",
+  "Die Grunderwerbsteuer und die Notarkosten als Aufwand buchen. Sie gehören zu den Anschaffungsnebenkosten und werden aktiviert."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Anschaffungskosten?",
+   "a": "Vom Listenpreis ziehst du Rabatt und in Anspruch genommenen Skonto ab und addierst die Anschaffungsnebenkosten wie Fracht, Montage oder Notarkosten. Das Ergebnis sind die Anschaffungskosten. Abziehbare Vorsteuer bleibt außen vor."
+  },
+  {
+   "q": "Gehört die Vorsteuer zu den Anschaffungskosten?",
+   "a": "Abziehbare Vorsteuer gehört nicht dazu, weil sie als Forderung gegen das Finanzamt erstattet wird. Darf das Unternehmen die Vorsteuer nicht abziehen, erhöht sie dagegen die Anschaffungskosten."
+  },
+  {
+   "q": "Sind Finanzierungskosten Anschaffungskosten?",
+   "a": "Nein. Kreditzinsen für den Kauf sind Zinsaufwand und keine Anschaffungskosten, auch wenn der Kredit nur für diesen Kauf aufgenommen wurde."
+  },
+  {
+   "q": "Was gehört beim Grundstückskauf zu den Anschaffungskosten?",
+   "a": "Neben dem Kaufpreis zählen Notar-, Gerichts- und Vermessungskosten, Maklergebühren und die Grunderwerbsteuer zu den Anschaffungsnebenkosten. Bei bebauten Grundstücken teilst du die Summe auf Grund und Boden und Gebäude auf."
+  },
+  {
+   "q": "Wie bucht man den Kauf einer Maschine mit Skonto?",
+   "a": "Beim Einkauf: Maschinen und Vorsteuer an Verbindlichkeiten. Bei Zahlung mit Skonto: Verbindlichkeiten an Bank, Maschinen (Nettoskonto) und Vorsteuer (Steueranteil). Das Maschinenkonto zeigt danach die Anschaffungskosten."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Listenpreis 10.000 € netto, 10 % Rabatt, Fracht 500 € netto. Wie hoch sind die Anschaffungskosten (ohne Skonto)?",
+   "o": [
+    "9.500 €",
+    "9.000 €",
+    "10.500 €",
+    "9.500 € zuzüglich Vorsteuer"
+   ],
+   "r": 0,
+   "e": "Listenpreis 10.000 − Rabatt 1.000 = 9.000 € plus Fracht 500 € = 9.500 €. Die Vorsteuer gehört nicht dazu."
+  },
+  {
+   "q": "Welcher Posten gehört nicht zu den Anschaffungskosten einer Maschine?",
+   "o": [
+    "Montagekosten",
+    "Eingangsfracht",
+    "Zinsen für den Kredit zur Finanzierung",
+    "Fundamentierung"
+   ],
+   "r": 2,
+   "e": "Kreditzinsen sind Finanzierungskosten und damit Zinsaufwand. Fracht, Montage und Fundamentierung sind Anschaffungsnebenkosten."
+  },
+  {
+   "q": "Wie bucht man die Grunderwerbsteuer beim Grundstückskauf?",
+   "o": [
+    "Als Aufwand",
+    "Als Vorsteuer",
+    "Als sonstige Verbindlichkeit",
+    "Als Teil der Anschaffungskosten des Grundstücks"
+   ],
+   "r": 3,
+   "e": "Die Grunderwerbsteuer gehört zu den Anschaffungsnebenkosten und wird zusammen mit dem Kaufpreis aktiviert."
+  }
+ ],
+ "verwandt": [
+  "anschaffungskosten",
+  "skonto-buchen",
+  "abschreibung",
+  "herstellungskosten",
+  "umsatzsteuer-vorsteuer-buchen"
+ ],
+ "ask": "wie man Anschaffungskosten berechnet – mit Übungsaufgaben zu Rabatt, Skonto, Nebenkosten, Vorsteuer und Grundstückskauf"
+}

@@ -1,0 +1,205 @@
+{
+ "thema": "bestandsveraenderungen-uebungen",
+ "name": "Bestandsveränderungen üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bestandsveraenderungen-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Im Gesamtkostenverfahren werden Bestandsveränderungen an fertigen und unfertigen Erzeugnissen als eigener Posten (Posten 2) nach den Umsatzerlösen ausgewiesen; andere aktivierte Eigenleistungen folgen als Posten 3.",
+   "schlagworte": [
+    "Bestandsveränderungen",
+    "aktivierte Eigenleistungen",
+    "Gesamtkostenverfahren"
+   ],
+   "quelle": {
+    "name": "HGB § 275 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-2",
+   "art": "formel",
+   "aussage": "Die Bestandsveränderung ist die Differenz zwischen Schlussbestand und Anfangsbestand: `Bestandsveränderung = Schlussbestand - Anfangsbestand` (positiv = Bestandsmehrung, negativ = Bestandsminderung).",
+   "schlagworte": [
+    "Schlussbestand",
+    "Anfangsbestand",
+    "Mehrung",
+    "Minderung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-3",
+   "art": "methode",
+   "aussage": "Bestandsmehrung an fertigen Erzeugnissen: Fertige Erzeugnisse an Bestandsveränderungen (Ertrag im Haben); Bestandsminderung: Bestandsveränderungen (Aufwand im Soll) an Fertige Erzeugnisse.",
+   "schlagworte": [
+    "Buchungssatz",
+    "fertige Erzeugnisse",
+    "Bestandsveränderungen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Die Bestände werden mit Herstellungskosten bewertet; Vertriebs- und Forschungskosten sind nicht einbeziehbar.",
+   "schlagworte": [
+    "Herstellungskosten",
+    "Bewertung"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Der Wertansatz darf höchstens die Herstellungskosten betragen; im Umlaufvermögen ist auf den niedrigeren Börsen- oder Marktpreis bzw. beizulegenden Wert abzuschreiben (strenges Niederstwertprinzip).",
+   "schlagworte": [
+    "Niederstwertprinzip",
+    "Bewertung"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 1 und 4",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Als Bestandsveränderungen sind Mengen- und Wertänderungen zu erfassen; Abschreibungen auf die Bestände gehören nur hinein, soweit sie die im Unternehmen sonst üblichen Abschreibungen nicht überschreiten.",
+   "schlagworte": [
+    "Mengenänderung",
+    "Wertänderung",
+    "§ 277"
+   ],
+   "quelle": {
+    "name": "HGB § 277",
+    "url": "https://www.gesetze-im-internet.de/hgb/__277.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-7",
+   "art": "definition",
+   "aussage": "Eine Bestandszunahme wird auf der Ertragsseite, eine Bestandsabnahme auf der Aufwandsseite erfasst; entsprechend werden Bestandsveränderungen in der nach dem Gesamtkostenverfahren aufgestellten GuV behandelt.",
+   "schlagworte": [
+    "Ertragsseite",
+    "Aufwandsseite",
+    "GKV"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bestandsveränderungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bestandsveraenderungen-27597",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Im Umsatzkostenverfahren gibt es keinen Posten Bestandsveränderungen, weil die Aufwendungen für Bestandsmehrungen bereits aus den Aufwandsarten herausgerechnet werden (Nettoverfahren).",
+   "schlagworte": [
+    "UKV",
+    "Nettoverfahren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Umsatzkostenverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/umsatzkostenverfahren-48361",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-9",
+   "art": "formel",
+   "aussage": "Gesamtleistung: `Gesamtleistung = Umsatzerlöse + Bestandsmehrung - Bestandsminderung + aktivierte\\ Eigenleistungen`; Beispiel: `400.000 + 6.000 = 406.000`.",
+   "schlagworte": [
+    "Gesamtleistung",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-10",
+   "art": "methode",
+   "aussage": "Abschluss: Die Bestandskonten (fertige und unfertige Erzeugnisse) werden mit dem Inventurwert über das SBK abgeschlossen; der Unterschied zum Anfangsbestand wird auf das Konto Bestandsveränderungen gebucht, das über das GuV-Konto abgeschlossen wird.",
+   "schlagworte": [
+    "Kontenabschluss",
+    "SBK",
+    "GuV-Konto"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-11",
+   "art": "methode",
+   "aussage": "Beispiel: Fertige Erzeugnisse AB 30.000 €, SB 42.000 € → Mehrung 12.000 € (Fertige Erzeugnisse an Bestandsveränderungen); unfertige Erzeugnisse AB 15.000 €, SB 9.000 € → Minderung 6.000 € (Bestandsveränderungen an Unfertige Erzeugnisse); Saldo Mehrbestand 6.000 €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Buchungssätze"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-12",
+   "art": "methode",
+   "aussage": "Begründung: Im GKV stehen alle Aufwendungen der Periode in der GuV, auch für Produkte, die noch auf Lager liegen; die Bestandsmehrung als Ertrag gleicht das aus, eine Bestandsminderung erfasst umgekehrt den Aufwand für verkaufte Vorjahresproduktion.",
+   "schlagworte": [
+    "Begründung",
+    "Periodengerechtigkeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Zu den Herstellungskosten der Bestände gehören zwingend Materialkosten, Fertigungskosten, Sonderkosten der Fertigung sowie angemessene Teile der Material- und Fertigungsgemeinkosten und des fertigungsbedingten Werteverzehrs.",
+   "schlagworte": [
+    "Herstellungskosten",
+    "Pflichtbestandteile"
+   ],
+   "quelle": {
+    "name": "HGB § 255",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bestandsveraenderungen-uebungen-14",
+   "art": "definition",
+   "aussage": "Das GKV stellt den gesamten Aufwendungen der Periode die gesamten Erträge gegenüber, einschließlich der Erträge aus Bestandserhöhungen an unfertigen und fertigen Erzeugnissen.",
+   "schlagworte": [
+    "GKV",
+    "Bestandserhöhung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gesamtkostenverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gesamtkostenverfahren-35681",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

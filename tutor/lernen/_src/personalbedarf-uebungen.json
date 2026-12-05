@@ -1,0 +1,116 @@
+{
+ "slug": "personalbedarf-uebungen",
+ "name": "Personalbedarf Übungen",
+ "title": "Personalbedarf berechnen: Übungen mit Lösungen",
+ "meta": "Personalbedarf berechnen: 7 Klausuraufgaben mit Lösung – Brutto- und Nettopersonalbedarf, Ausfallquote, Schichtbetrieb und Fluktuationsrate. Kostenlos.",
+ "h1": "Personalbedarf berechnen: Übungen mit Lösungen",
+ "kurz": "Der Bruttopersonalbedarf ergibt sich aus der Arbeitsmenge geteilt durch die Anwesenheitszeit je Mitarbeiter; der Nettopersonalbedarf ist der Bruttobedarf minus (Bestand − Abgänge + feststehende Zugänge). Hier findest du 7 Klausuraufgaben mit vollständiger Lösung zu Ausfallquote, Brutto- und Nettobedarf, Schichtbetrieb und Fluktuationsrate.",
+ "keywords": [
+  "Personalbedarf berechnen",
+  "Bruttopersonalbedarf berechnen",
+  "Nettopersonalbedarf Aufgaben",
+  "Personalbedarf Schichtbetrieb",
+  "Fluktuationsrate berechnen",
+  "Ausfallquote Personalbedarf",
+  "Personalbedarf Übungen mit Lösungen",
+  "Personalbedarfsplanung Klausur"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Den Hintergrund zu Zielen, Methoden und Maßnahmen der Planung findest du auf der Seite <a href=\"/lernen/personalbedarfsplanung\">Personalbedarfsplanung</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Einsatzbedarf</td><td>Arbeitsmenge × Zeit je Einheit / Arbeitszeit je Vollzeitkraft</td></tr><tr><td>Ausfallquote (Fehlzeitenquote)</td><td>Fehlzeiten / Sollarbeitszeit × 100 %</td></tr><tr><td>Anwesenheitszeit je Kraft</td><td>Sollarbeitszeit − Fehlzeiten</td></tr><tr><td>Bruttopersonalbedarf</td><td>Arbeitsmenge × Zeit je Einheit / Anwesenheitszeit</td></tr><tr><td>Bruttobedarf mit Reservezuschlag z</td><td>Einsatzbedarf × (1 + z)</td></tr><tr><td>Nettopersonalbedarf</td><td>Brutto − (Bestand − Abgänge + feststehende Zugänge)</td></tr><tr><td>Fluktuationsquote</td><td>mitarbeiterseitige Abgänge / durchschnittlicher Personalbestand × 100 %</td></tr></tbody></table><p>Der Einsatzbedarf sagt, wie viele Vollzeitkräfte du rechnerisch brauchst, wenn jede Kraft ihre gesamte Sollarbeitszeit am Arbeitsplatz steht. Weil Urlaub, Krankheit und Fortbildung Zeit kosten, liegt der Bruttobedarf höher. Der Nettobedarf stellt den Bruttobedarf dem Personal gegenüber, das du künftig tatsächlich hast.</p><div class=\"merke\">Brutto heißt: Wie viele Köpfe brauche ich insgesamt? Netto heißt: Wie viele muss ich zusätzlich beschaffen oder abbauen? Ein positiver Nettobedarf ist ein Beschaffungsbedarf, ein negativer ein Freisetzungsbedarf.</div>"
+  },
+  {
+   "h2": "Einsatzbedarf, Ausfallquote und Bruttopersonalbedarf (Aufgaben 1–3)",
+   "html": "<p>Ein Metallverarbeiter fertigt im Planjahr 72.000 Teile. Jedes Teil braucht 0,5 Arbeitsstunden. Eine Vollzeitkraft hat eine Sollarbeitszeit von 1.800 Stunden im Jahr (nach Abzug der Feiertage).</p><h3>Aufgabe 1</h3><p>Berechne die Arbeitsmenge in Stunden und den Einsatzbedarf in Vollzeitkräften.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Arbeitsmenge = 72.000 × 0,5 = <strong>36.000 Stunden</strong>. \\( \\text{Einsatzbedarf} = 36.000 \\div 1.800 \\) = <strong>20 Vollzeitkräfte</strong>.</p></div><h3>Aufgabe 2</h3><p>Je Mitarbeiter fallen im Jahr durchschnittlich 240 Stunden Urlaub, 96 Stunden Krankheit und 24 Stunden Fortbildung an. Berechne die Ausfallquote und die Anwesenheitszeit.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Fehlzeiten = 240 + 96 + 24 = 360 Stunden. \\( \\text{Ausfallquote} = 360 \\div 1.800 \\) = <strong>20 %</strong>. Anwesenheitszeit = 1.800 − 360 = <strong>1.440 Stunden</strong> je Kraft.</p></div><h3>Aufgabe 3</h3><p>Wie hoch ist der Bruttopersonalbedarf?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Bruttobedarf} = 36.000 \\div 1.440 \\) = <strong>25 Mitarbeiter</strong>. Der Einsatzbedarf von 20 reicht also nicht: Es müssen 5 Personen mehr eingeplant werden, um die Ausfälle aufzufangen.</p><p>Gleiches Ergebnis mit Reservezuschlag: Der Zuschlag beträgt \\( \\text{z} = 20\\,\\% \\div 80\\,\\% = 25\\,\\% \\), also 20 × 1,25 = 25. Rechnest du dagegen 20 × 1,2 = 24, bekommst du zu wenig, denn die Ausfallquote bezieht sich auf die Sollarbeitszeit und nicht auf den Einsatzbedarf.</p></div><div class=\"merke\">Teile die Arbeitsmenge durch die Anwesenheitszeit, nicht durch die Sollarbeitszeit. Das ist der sicherste Weg zum Bruttobedarf. Einen Reservezuschlag musst du aus der Ausfallquote erst umrechnen.</div>"
+  },
+  {
+   "h2": "Nettopersonalbedarf mit Abgängen und Zugängen (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Der Betrieb hat aktuell 22 Mitarbeiter. Im Planjahr scheiden 3 aus (zwei Renteneintritte, eine Eigenkündigung), und eine Auszubildende wird fest übernommen (1 feststehender Zugang). Berechne den Nettopersonalbedarf für den Bruttobedarf aus Aufgabe 3.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Voraussichtlicher Bestand = 22 − 3 + 1 = 20. Nettobedarf = 25 − 20 = <strong>+5</strong>.</p><p>Der Betrieb muss also <strong>5 Mitarbeiter zusätzlich beschaffen</strong>. Offene Stellen entstehen nicht nur durch Wachstum: Von den 5 Stellen ersetzen 2 nur den Personalabgang, den die Übernahme nicht ausgleicht.</p></div><h3>Aufgabe 5</h3><p>Im nächsten Jahr bricht der Absatz ein, es werden nur noch 51.840 Teile gefertigt (minus 28 %). Abgänge und Zugänge bleiben gleich. Wie hoch ist der Nettobedarf, und welche Maßnahmen kommen infrage?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Arbeitsmenge = 51.840 × 0,5 = 25.920 Stunden. \\( \\text{Bruttobedarf} = 25.920 \\div 1.440 = 18. \\) Nettobedarf = 18 − 20 = <strong>−2</strong>.</p><p>Das Ergebnis ist negativ, es liegt also ein <strong>Freisetzungsbedarf von 2 Personen</strong> vor. Die 3 Abgänge sind schon eingerechnet, es bleiben trotzdem 2 Personen Überhang. Diesen baut der Betrieb ab, indem er frei werdende Stellen nicht neu besetzt, die Übernahme der Auszubildenden überdenkt, Überstunden abbaut, die Arbeitszeit verkürzt oder Kurzarbeit nutzt. Entlassungen sind nur das letzte Mittel. Mehr zu Fixkostenwirkung und Anpassung findest du unter <a href=\"/lernen/sprungfixe-kosten\">sprungfixe Kosten</a>.</p></div>"
+  },
+  {
+   "h2": "Personalbedarf im Schichtbetrieb (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>An einer Fertigungslinie sind 4 Arbeitsplätze ständig zu besetzen. Es wird an 300 Tagen im Jahr gearbeitet, eine Schicht dauert 8 Stunden. Die Anwesenheitszeit je Kraft beträgt 1.440 Stunden (Aufgabe 2). Wie viele Mitarbeiter brauchst du im Dreischichtbetrieb, wie viele im Zweischichtbetrieb?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Dreischichtbetrieb</th><th>Zweischichtbetrieb</th></tr></thead><tbody><tr><td>Betriebsstunden je Jahr</td><td>3 × 8 × 300 = 7.200</td><td>2 × 8 × 300 = 4.800</td></tr><tr><td>Besetzungsstunden</td><td>4 × 7.200 = 28.800</td><td>4 × 4.800 = 19.200</td></tr><tr><td>Bedarf rechnerisch</td><td>\\( 28.800 \\div 1.440 = 20 \\)</td><td>\\( 19.200 \\div 1.440 = 13{,}33 \\)</td></tr><tr><td><strong>Mitarbeiter</strong></td><td><strong>20</strong></td><td><strong>14</strong> (aufgerundet)</td></tr></tbody></table><p>Gegenprobe im Dreischichtbetrieb: Eine Kraft leistet \\( 1.440 \\div 8 = 180 \\) Schichten im Jahr. Zu besetzen sind 4 × 3 × 300 = 3.600 Schichten. \\( 3.600 \\div 180 = 20 \\) Mitarbeiter.</p><p>Beim Zweischichtbetrieb rundest du auf 14 auf, denn 13,33 Personen gibt es nicht und eine Abrundung würde Arbeitsplätze unbesetzt lassen. Der Dreischichtbetrieb braucht 6 Mitarbeiter mehr, liefert aber 50 % mehr Betriebszeit. Wie sich eine zusätzliche Schicht auf die Kosten auswirkt, zeigt die Seite zu <a href=\"/lernen/fixe-und-variable-kosten\">fixen und variablen Kosten</a>.</p></div><div class=\"merke\">Im Schichtbetrieb zählst du Besetzungsstunden: Arbeitsplätze × Betriebsstunden. Erst dann teilst du durch die Anwesenheitszeit je Kraft. Das Ergebnis rundest du immer auf.</div>"
+  },
+  {
+   "h2": "Fluktuationsrate (Aufgabe 7)",
+   "html": "<h3>Aufgabe 7</h3><p>Ein Unternehmen hatte am Jahresanfang 84 und am Jahresende 76 Mitarbeiter. Im Jahr gab es 6 Eigenkündigungen und 2 Renteneintritte. Außerdem hat der Arbeitgeber 2 Mitarbeitern gekündigt. Berechne die Fluktuationsquote, und schätze die Abgänge für das nächste Jahr bei einem Bestand von 90 Mitarbeitern.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Durchschnittlicher \\( \\text{Bestand} = (84 + 76) \\div 2 = 80. \\) Mitarbeiterseitige Abgänge = 6 + 2 = 8. Die Kündigungen des Arbeitgebers zählen nach der BDA-Formel nicht mit.</p><p>\\( \\text{Fluktuationsquote} = 8 \\div 80 \\cdot 100\\,\\% \\) = <strong>10 %</strong>.</p><p>Bei einem Bestand von 90 Mitarbeitern und gleicher Quote erwartest du 90 × 0,10 = <strong>9 Abgänge</strong>. Diese Zahl gehört in die Nettobedarfsrechnung als Abgang. Zählst du die Arbeitgeberkündigungen mit, kommst du auf 12,5 %; das ist dann die gesamte Abgangsquote und nicht die Fluktuationsquote. Beachte, dass solche Kennzahlen nur quantitative Vorgänge erfassen. Sie sagen nicht, warum Mitarbeiter gehen. Einordnung und Zusammenspiel mit der Planung findest du unter <a href=\"/lernen/personalbedarfsplanung\">Personalbedarfsplanung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Brutto größer als Einsatz:</strong> Der Bruttobedarf muss bei positiver Ausfallquote immer über dem Einsatzbedarf liegen, hier 25 gegenüber 20.</li><li><strong>Gegenprobe Brutto:</strong> Bruttobedarf × Anwesenheitszeit muss die Arbeitsmenge ergeben: 25 × 1.440 = 36.000 Stunden.</li><li><strong>Vorzeichen Netto:</strong> Positiv heißt beschaffen, negativ heißt freisetzen. Prüfe, ob Abgänge abgezogen und Zugänge addiert sind.</li><li><strong>Schichtbetrieb:</strong> Rechne mit Besetzungsstunden, und runde das Ergebnis auf ganze Personen auf.</li><li><strong>Fluktuation:</strong> Nur mitarbeiterseitige Abgänge im Zähler, der durchschnittliche Bestand im Nenner.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Einsatzbedarf</td><td>36.000 Stunden · 20 Kräfte</td></tr><tr><td>2</td><td>Ausfallquote</td><td>20 % · 1.440 Stunden anwesend</td></tr><tr><td>3</td><td>Bruttopersonalbedarf</td><td>25 Mitarbeiter</td></tr><tr><td>4</td><td>Nettopersonalbedarf</td><td>+5 (Beschaffung)</td></tr><tr><td>5</td><td>Absatzrückgang</td><td>−2 (Freisetzung)</td></tr><tr><td>6</td><td>Schichtbetrieb</td><td>20 (drei Schichten) · 14 (zwei Schichten)</td></tr><tr><td>7</td><td>Fluktuationsquote</td><td>10 %</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Arbeitsmenge durch die Sollarbeitszeit statt durch die Anwesenheitszeit teilen. Dann fehlen die Ausfälle im Bruttobedarf.",
+  "Die Ausfallquote einfach auf den Einsatzbedarf aufschlagen (20 × 1,2). Richtig ist, durch die Anwesenheitszeit zu teilen oder den Reservezuschlag aus der Ausfallquote umzurechnen.",
+  "Beim Nettobedarf die Abgänge addieren und die Zugänge abziehen. Richtig ist: Bestand − Abgänge + feststehende Zugänge.",
+  "Im Schichtbetrieb die Zahl der Arbeitsplätze nicht mit der Zahl der Schichten multiplizieren oder das Ergebnis abrunden.",
+  "In die Fluktuationsquote auch Kündigungen des Arbeitgebers einrechnen oder mit dem Anfangsbestand statt dem durchschnittlichen Bestand rechnen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Bruttopersonalbedarf?",
+   "a": "Du multiplizierst die Arbeitsmenge mit der Zeit je Einheit und teilst durch die Anwesenheitszeit je Mitarbeiter. Die Anwesenheitszeit ist die Sollarbeitszeit abzüglich der Fehlzeiten durch Urlaub, Krankheit und Fortbildung."
+  },
+  {
+   "q": "Wie berechnet man den Nettopersonalbedarf?",
+   "a": "Nettopersonalbedarf = Bruttopersonalbedarf − (aktueller Bestand − Abgänge + feststehende Zugänge). Ist das Ergebnis positiv, besteht Beschaffungsbedarf, ist es negativ, besteht Freisetzungsbedarf."
+  },
+  {
+   "q": "Wie berechnet man die Fluktuationsquote?",
+   "a": "Du teilst die mitarbeiterseitigen Abgänge (Eigenkündigungen, Ruhestand, Tod) durch den durchschnittlichen Personalbestand und multiplizierst mit 100 %. Kündigungen durch den Arbeitgeber zählen nicht mit."
+  },
+  {
+   "q": "Warum rundet man den Personalbedarf im Schichtbetrieb auf?",
+   "a": "Es gibt keine Bruchteile von Mitarbeitern. Würdest du abrunden, blieben Arbeitsplätze in einzelnen Schichten unbesetzt oder du müsstest dauerhaft Überstunden anordnen."
+  },
+  {
+   "q": "Was bedeutet ein negativer Nettopersonalbedarf?",
+   "a": "Der künftige Personalbestand liegt über dem Bedarf, es besteht ein Personalüberhang. Der Betrieb kann ihn etwa durch Nichtersetzen natürlicher Abgänge, Abbau von Überstunden oder Arbeitszeitverkürzung abbauen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Arbeitsmenge 28.800 Stunden, Sollarbeitszeit 1.800 Stunden, Fehlzeiten 360 Stunden je Kraft. Wie hoch ist der Bruttopersonalbedarf?",
+   "o": [
+    "16 Mitarbeiter",
+    "20 Mitarbeiter",
+    "24 Mitarbeiter",
+    "18 Mitarbeiter"
+   ],
+   "r": 1,
+   "e": "Anwesenheitszeit = 1.800 − 360 = 1.440 Stunden. \\( \\text{Bruttobedarf} = 28.800 \\div 1.440 = 20 \\) Mitarbeiter."
+  },
+  {
+   "q": "Bruttobedarf 30, Bestand 28, Abgänge 4, feststehende Zugänge 2. Wie hoch ist der Nettopersonalbedarf?",
+   "o": [
+    "+4",
+    "−2",
+    "+8",
+    "+4 (Freisetzung)"
+   ],
+   "r": 0,
+   "e": "Voraussichtlicher Bestand = 28 − 4 + 2 = 26. Nettobedarf = 30 − 26 = +4, also Beschaffungsbedarf."
+  },
+  {
+   "q": "Durchschnittlicher Bestand 200, davon 12 Eigenkündigungen, 8 Renteneintritte und 5 Entlassungen durch den Arbeitgeber. Wie hoch ist die Fluktuationsquote?",
+   "o": [
+    "10 %",
+    "12,5 %",
+    "6 %",
+    "8,5 %"
+   ],
+   "r": 0,
+   "e": "Mitarbeiterseitige Abgänge = 12 + 8 = 20. \\( \\text{Quote} = 20 \\div 200 \\cdot 100\\,\\% = 10\\,\\% \\). Die Entlassungen zählen nicht mit."
+  }
+ ],
+ "verwandt": [
+  "personalbedarfsplanung",
+  "sprungfixe-kosten",
+  "fixe-und-variable-kosten",
+  "budgetierung",
+  "organisationsformen"
+ ],
+ "ask": "den Personalbedarf – mit Übungsaufgaben zu Bruttobedarf, Nettobedarf, Schichtbetrieb und Fluktuationsrate"
+}

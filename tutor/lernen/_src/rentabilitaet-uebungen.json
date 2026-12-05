@@ -1,0 +1,116 @@
+{
+ "slug": "rentabilitaet-uebungen",
+ "name": "Rentabilität Übungen",
+ "title": "Rentabilität berechnen: Übungen mit Lösungen",
+ "meta": "Rentabilität berechnen: 6 Klausuraufgaben mit Lösung – Eigenkapital-, Gesamtkapital-, Umsatzrentabilität, ROI nach DuPont, Unternehmensvergleich.",
+ "h1": "Rentabilität berechnen: Übungen mit Lösungen",
+ "kurz": "Rentabilität setzt einen Erfolg ins Verhältnis zum Kapital oder Umsatz, zum Beispiel die Eigenkapitalrentabilität als Jahresüberschuss geteilt durch Eigenkapital. Hier rechnest du Eigenkapital-, Gesamtkapital- und Umsatzrentabilität, zerlegst den ROI nach DuPont, rechnest die Fremdkapitalzinsen richtig hinzu und vergleichst zwei Unternehmen. Alle 6 Aufgaben haben eine vollständige Lösung.",
+ "keywords": [
+  "Rentabilität berechnen",
+  "Rentabilität Übungen",
+  "Rentabilität Aufgaben mit Lösungen",
+  "Eigenkapitalrentabilität berechnen Aufgabe",
+  "Gesamtkapitalrentabilität Aufgabe",
+  "Umsatzrentabilität Übung",
+  "ROI DuPont Aufgabe",
+  "Kapitalumschlag berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Rentabilitätskennzahlen im Überblick",
+   "html": "<p>Rentabilität setzt einen Erfolg ins Verhältnis zum Kapital oder zum Umsatz derselben Periode. Die Grundlagen stehen unter <a href=\"/lernen/rentabilitaet\">Rentabilität</a> und <a href=\"/lernen/eigenkapitalrentabilitaet\">Eigenkapitalrentabilität</a>. Für die Übungen brauchst du diese Formeln:</p><table><thead><tr><th>Kennzahl</th><th>Formel</th><th>Aussage</th></tr></thead><tbody><tr><td>Eigenkapitalrentabilität</td><td>\\( \\text{Jahresüberschuss} \\div \\text{Eigenkapital} \\cdot 100 \\)</td><td>Verzinsung des Eigenkapitals</td></tr><tr><td>Gesamtkapitalrentabilität</td><td>\\( (\\text{Jahresüberschuss} + \\text{Fremdkapitalzinsen}) \\div \\text{Gesamtkapital} \\cdot 100 \\)</td><td>Verzinsung des gesamten Kapitals</td></tr><tr><td>Umsatzrentabilität (netto)</td><td>\\( \\text{Jahresüberschuss} \\div \\text{Umsatzerlöse} \\cdot 100 \\)</td><td>Gewinn je 100 € Umsatz nach Zinsen</td></tr><tr><td>Umsatzrentabilität (brutto)</td><td>\\( (\\text{Jahresüberschuss} + \\text{Fremdkapitalzinsen}) \\div \\text{Umsatzerlöse} \\cdot 100 \\)</td><td>Gewinn je 100 € Umsatz vor Zinsen</td></tr><tr><td>Kapitalumschlag</td><td>\\( \\text{Umsatzerlöse} \\div \\text{Gesamtkapital} \\)</td><td>Umsatz je Euro eingesetztes Kapital</td></tr><tr><td>ROI nach DuPont</td><td>Umsatzrentabilität (brutto) × Kapitalumschlag</td><td>Zerlegung der Gesamtkapitalrentabilität</td></tr></tbody></table><div class=\"merke\">Die Zinsen entscheiden, welche Kennzahl du rechnest: Im Zähler der Eigenkapitalrentabilität sind sie bereits als Aufwand abgezogen. Bei der Gesamtkapitalrentabilität bleiben sie im Erfolg enthalten, weil sie das Entgelt der Fremdkapitalgeber sind. Steuern lassen wir in allen Aufgaben außen vor.</div>"
+  },
+  {
+   "h2": "Die drei Grundrentabilitäten (Aufgaben 1–2)",
+   "html": "<p>Die Müller AG hat zum Jahresende diese Daten:</p><table><thead><tr><th>Position</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital</td><td>600.000 €</td></tr><tr><td>Fremdkapital</td><td>1.400.000 €</td></tr><tr><td>Gesamtkapital</td><td>2.000.000 €</td></tr><tr><td>Umsatzerlöse</td><td>4.200.000 €</td></tr><tr><td>Zinsaufwendungen</td><td>84.000 €</td></tr><tr><td>Jahresüberschuss (nach Zinsen)</td><td>126.000 €</td></tr></tbody></table><h3>Aufgabe 1</h3><p>Berechne Eigenkapitalrentabilität, Gesamtkapitalrentabilität und Umsatzrentabilität.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kennzahl</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Eigenkapitalrentabilität</td><td>\\( 126.000 \\div 600.000 \\cdot 100 \\)</td><td><strong>21 %</strong></td></tr><tr><td>Gesamtkapitalrentabilität</td><td>\\( (126.000 + 84.000) \\div 2.000.000 \\cdot 100 \\)</td><td><strong>10,5 %</strong></td></tr><tr><td>Umsatzrentabilität (netto)</td><td>\\( 126.000 \\div 4.200.000 \\cdot 100 \\)</td><td><strong>3 %</strong></td></tr></tbody></table><p><strong>Beurteilung:</strong> Das Eigenkapital verzinst sich mit 21 %, das gesamte Kapital mit 10,5 %. Von 100 € Umsatz bleiben 3 € als Jahresüberschuss. Die Eigenkapitalrentabilität liegt über der Gesamtkapitalrentabilität, weil das Fremdkapital weniger kostet (6 % Zins), als es erwirtschaftet (<a href=\"/lernen/leverage-effekt\">Leverage-Effekt</a>).</p><p>Ein häufiger Fehler: Wer die Zinsen nicht hinzurechnet, kommt auf \\( 126.000 \\div 2.000.000 \\cdot 100 = 6{,}3\\,\\% \\) und unterschätzt die Gesamtkapitalrentabilität deutlich.</p></div><h3>Aufgabe 2</h3><p>Die Handels GmbH hat ein Eigenkapital von 200.000 € und ein Fremdkapital von 300.000 €. Sie zahlt 15.000 € Zinsen und weist einen Jahresüberschuss von 45.000 € aus. Berechne beide Kapitalrentabilitäten und prüfe, ob sich das Fremdkapital lohnt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gesamtkapital = 200.000 + 300.000 = 500.000 €. Der Jahresüberschuss ist schon nach Zinsen, deshalb bleibt er für die Eigenkapitalrentabilität unverändert. Für das Gesamtkapital rechnest du die Zinsen wieder dazu.</p><table><thead><tr><th>Kennzahl</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Eigenkapitalrentabilität</td><td>\\( 45.000 \\div 200.000 \\cdot 100 \\)</td><td><strong>22,5 %</strong></td></tr><tr><td>Gesamtkapitalrentabilität</td><td>\\( (45.000 + 15.000) \\div 500.000 \\cdot 100 \\)</td><td><strong>12 %</strong></td></tr><tr><td>Fremdkapitalzins</td><td>\\( 15.000 \\div 300.000 \\cdot 100 \\)</td><td>5 %</td></tr></tbody></table><p><strong>Beurteilung:</strong> Ohne die Zinsen im Zähler käme man nur auf 9 %. Richtig sind 12 %. Weil die Gesamtkapitalrentabilität über dem Fremdkapitalzins von 5 % liegt, lohnt sich das Fremdkapital: Die Eigenkapitalrentabilität von 22,5 % liegt klar über 12 %.</p></div>"
+  },
+  {
+   "h2": "ROI nach DuPont (Aufgabe 3)",
+   "html": "<p>Das DuPont-System zerlegt die Gesamtkapitalrentabilität in zwei Stellschrauben: Wie viel bleibt vom Umsatz hängen (Marge), und wie oft wird das Kapital im Jahr durch Umsatz „umgeschlagen“?</p><h3>Aufgabe 3</h3><p>Zerlege die Gesamtkapitalrentabilität der Müller AG nach DuPont in Umsatzrentabilität und Kapitalumschlag.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Für den ROI nimmst du den Erfolg vor Zinsen, also 126.000 + 84.000 = 210.000 €.</p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Umsatzrentabilität (brutto)</td><td>\\( 210.000 \\div 4.200.000 \\cdot 100 \\)</td><td><strong>5 %</strong></td></tr><tr><td>Kapitalumschlag</td><td>\\( 4.200.000 \\div 2.000.000 \\)</td><td><strong>2,1</strong></td></tr><tr><td>ROI</td><td>5 % × 2,1</td><td><strong>10,5 %</strong></td></tr></tbody></table><p><strong>Probe:</strong> Das Ergebnis stimmt mit der Gesamtkapitalrentabilität aus Aufgabe 1 überein (10,5 %), denn der Umsatz kürzt sich aus dem Produkt heraus. Der Kapitalumschlag von 2,1 sagt: Jeder Euro Gesamtkapital erzeugt im Jahr 2,1 € Umsatz. Die Zerlegung zeigt aber auch, dass die Netto-Umsatzrendite von 3 % aus Aufgabe 1 hier nicht passt, weil sie nach Zinsen gerechnet ist.</p></div><div class=\"merke\">ROI = Umsatzrentabilität × Kapitalumschlag. Die Umsatzrentabilität muss mit dem Erfolg vor Zinsen gerechnet werden (der Kapitalumschlag ist erfolgsunabhängig), sonst stimmt das Produkt nicht mit der Gesamtkapitalrentabilität überein.</div>"
+  },
+  {
+   "h2": "Zwei Unternehmen im Vergleich (Aufgaben 4–5)",
+   "html": "<p>Die Alpha Handels GmbH und die Beta Maschinenbau GmbH sollen verglichen werden (Beträge in €):</p><table><thead><tr><th>Position</th><th>Alpha (Handel)</th><th>Beta (Industrie)</th></tr></thead><tbody><tr><td>Umsatzerlöse</td><td>6.000.000</td><td>1.500.000</td></tr><tr><td>Erfolg vor Zinsen</td><td>120.000</td><td>180.000</td></tr><tr><td>Zinsaufwendungen</td><td>30.000</td><td>37.500</td></tr><tr><td>Eigenkapital</td><td>250.000</td><td>750.000</td></tr><tr><td>Fremdkapital</td><td>750.000</td><td>750.000</td></tr><tr><td>Gesamtkapital</td><td>1.000.000</td><td>1.500.000</td></tr></tbody></table><h3>Aufgabe 4</h3><p>Berechne für beide Unternehmen Umsatzrentabilität (vor Zinsen), Kapitalumschlag und Gesamtkapitalrentabilität. Was fällt auf?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kennzahl</th><th>Alpha</th><th>Beta</th></tr></thead><tbody><tr><td>Umsatzrentabilität</td><td>\\( 120.000 \\div 6.000.000 = 2\\,\\% \\)</td><td>\\( 180.000 \\div 1.500.000 = 12\\,\\% \\)</td></tr><tr><td>Kapitalumschlag</td><td>\\( 6.000.000 \\div 1.000.000 = 6{,}0 \\)</td><td>\\( 1.500.000 \\div 1.500.000 = 1{,}0 \\)</td></tr><tr><td>Gesamtkapitalrentabilität</td><td>2 % × 6 = <strong>12 %</strong></td><td>12 % × 1 = <strong>12 %</strong></td></tr></tbody></table><p><strong>Beurteilung:</strong> Beide Unternehmen erreichen 12 % Gesamtkapitalrentabilität, aber auf völlig verschiedenen Wegen. Alpha lebt von hohem Umschlag bei kleiner Marge, Beta von hoher Marge bei langsamem Umschlag. Das ist typisch für Handel und kapitalintensive Industrie.</p></div><h3>Aufgabe 5</h3><p>Berechne für beide Unternehmen die Eigenkapitalrentabilität. Welches Unternehmen ist für die Eigentümer attraktiver und warum?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst der Jahresüberschuss nach Zinsen: Alpha 120.000 − 30.000 = 90.000 €, Beta 180.000 − 37.500 = 142.500 €.</p><table><thead><tr><th>Kennzahl</th><th>Alpha</th><th>Beta</th></tr></thead><tbody><tr><td>Eigenkapitalrentabilität</td><td>\\( 90.000 \\div 250.000 \\cdot 100 \\) = <strong>36 %</strong></td><td>\\( 142.500 \\div 750.000 \\cdot 100 \\) = <strong>19 %</strong></td></tr><tr><td>Fremdkapitalzins</td><td>\\( 30.000 \\div 750.000 = 4\\,\\% \\)</td><td>\\( 37.500 \\div 750.000 = 5\\,\\% \\)</td></tr><tr><td>Verschuldungsgrad (\\( \\text{FK} \\div \\text{EK} \\))</td><td>3,0</td><td>1,0</td></tr><tr><td>Umsatzrentabilität (netto)</td><td>1,5 %</td><td>9,5 %</td></tr></tbody></table><p><strong>Beurteilung:</strong> Bei gleicher Gesamtkapitalrentabilität liegt Alpha mit 36 % deutlich vor Beta mit 19 %. Der Grund ist der Leverage-Effekt: Alpha arbeitet mit dreimal so viel Fremd- wie Eigenkapital, und das Fremdkapital kostet nur 4 %. Probe für Alpha: 12 % + (12 % − 4 %) × 3 = 36 %. Der Preis dafür ist ein höheres Risiko: Sinkt die Gesamtkapitalrentabilität unter 4 %, wirkt der Hebel ins Negative. Die Netto-Umsatzrendite ist wegen der Zinsen niedriger als die Brutto-Umsatzrendite und ändert nichts am Ergebnis.</p></div>"
+  },
+  {
+   "h2": "Welche Stellschraube hilft? (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Beide Unternehmen wollen ihre Gesamtkapitalrentabilität auf 15 % steigern. Alpha versucht es über die Marge (2,5 % statt 2 %), Beta über den Kapitalumschlag (1,25 statt 1). Welcher Erfolg vor Zinsen beziehungsweise welcher Umsatz ist dafür nötig?</p><div class=\"beispiel\"><p><strong>Lösung Alpha:</strong> Der Umschlag bleibt 6. Die Gesamtkapitalrentabilität steigt auf 2,5 % × 6 = <strong>15 %</strong>. Dafür muss der Erfolg vor Zinsen bei 6.000.000 € Umsatz auf 2,5 % × 6.000.000 = <strong>150.000 €</strong> wachsen, also um 30.000 €.</p><p><strong>Lösung Beta:</strong> Die Marge bleibt 12 %. Die Gesamtkapitalrentabilität steigt auf 12 % × 1,25 = <strong>15 %</strong>. Bei unverändertem Gesamtkapital von 1.500.000 € braucht Beta dafür einen Umsatz von 1,25 × 1.500.000 = <strong>1.875.000 €</strong>. Der Erfolg vor Zinsen steigt dann auf 225.000 €.</p><p><strong>Beurteilung:</strong> Alpha muss vom selben Umsatz mehr behalten (Preise, Einkauf, Kosten). Beta muss mehr Umsatz mit demselben Kapital erzielen (Auslastung, weniger gebundenes Vermögen). Das DuPont-System zeigt, an welcher Stelle der Hebel sitzt.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Zinsen zuordnen:</strong> Eigenkapitalrentabilität mit dem Jahresüberschuss nach Zinsen, Gesamtkapitalrentabilität und ROI mit dem Erfolg vor Zinsen.</li><li><strong>Proben:</strong> Umsatzrentabilität (brutto) × Kapitalumschlag muss die Gesamtkapitalrentabilität ergeben. Mit der Leverage-Formel muss sich die Eigenkapitalrentabilität bestätigen lassen.</li><li><strong>Bezugsgröße:</strong> Eigenkapital, Gesamtkapital und Umsatz nicht verwechseln. Rentabilitäten sind Prozentwerte, der Kapitalumschlag ist eine Verhältniszahl.</li><li><strong>Vergleichbarkeit:</strong> Vergleiche nur Unternehmen derselben Branche oder erkläre Unterschiede durch Marge und Umschlag. Ergebnisse hängen auch von Bewertungsspielräumen in der Bilanz ab, mehr dazu unter <a href=\"/lernen/bilanzanalyse\">Bilanzanalyse</a>.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Müller AG: EKR · GKR · Umsatzrentabilität</td><td>21 % · 10,5 % · 3 %</td></tr><tr><td>2</td><td>Handels GmbH: Zinsen richtig</td><td>GKR 12 % (nicht 9 %) · EKR 22,5 %</td></tr><tr><td>3</td><td>DuPont Müller AG</td><td>5 % × 2,1 = 10,5 %</td></tr><tr><td>4</td><td>Alpha und Beta: GKR</td><td>beide 12 %</td></tr><tr><td>5</td><td>Alpha und Beta: EKR</td><td>Alpha 36 % · Beta 19 %</td></tr><tr><td>6</td><td>Stellschrauben auf 15 %</td><td>Alpha EBIT 150.000 € · Beta Umsatz 1.875.000 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Bei der Gesamtkapitalrentabilität die Fremdkapitalzinsen nicht zum Jahresüberschuss addieren. Sie sind das Entgelt der Fremdkapitalgeber und gehören in den Zähler.",
+  "Bei der Eigenkapitalrentabilität die Zinsen zusätzlich hinzurechnen. Der Jahresüberschuss ist bereits nach Zinsen, im Zähler darf nichts mehr addiert werden.",
+  "Für den DuPont-ROI die Umsatzrendite nach Zinsen verwenden. Dann stimmt das Produkt aus Umsatzrentabilität und Kapitalumschlag nicht mit der Gesamtkapitalrentabilität überein.",
+  "Eigenkapitalrentabilität und Gesamtkapitalrentabilität verwechseln. Die erste bezieht sich auf das Eigenkapital, die zweite auf Eigen- plus Fremdkapital.",
+  "Zwei Unternehmen allein an der Umsatzrendite messen. Eine niedrige Marge kann durch einen hohen Kapitalumschlag ausgeglichen werden."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Eigenkapitalrentabilität?",
+   "a": "\\( \\text{Eigenkapitalrentabilität} = \\text{Jahresüberschuss} \\div \\text{Eigenkapital} \\cdot 100. \\) Im Zähler stehen die Fremdkapitalzinsen bereits als Aufwand abgezogen. Die Kennzahl zeigt, wie sich das Eigenkapital in der Periode verzinst."
+  },
+  {
+   "q": "Warum werden bei der Gesamtkapitalrentabilität die Zinsen hinzugerechnet?",
+   "a": "Das Gesamtkapital besteht aus Eigen- und Fremdkapital. Die Zinsen sind das Entgelt der Fremdkapitalgeber und gehören deshalb zum Erfolg des Gesamtkapitals. Der Zähler ist also der Erfolg vor Zinsen."
+  },
+  {
+   "q": "Was besagt der ROI nach DuPont?",
+   "a": "Der ROI zerlegt die Gesamtkapitalrentabilität in Umsatzrentabilität mal Kapitalumschlag. So siehst du, ob eine hohe Rendite aus einer hohen Marge oder aus einem schnellen Umschlag des Kapitals stammt."
+  },
+  {
+   "q": "Wann ist die Eigenkapitalrentabilität höher als die Gesamtkapitalrentabilität?",
+   "a": "Wenn die Gesamtkapitalrentabilität über dem Fremdkapitalzins liegt. Dann steigt die Eigenkapitalrentabilität mit dem Verschuldungsgrad (positiver Leverage-Effekt). Liegt sie darunter, ist es umgekehrt."
+  },
+  {
+   "q": "Kann man Unternehmen verschiedener Branchen über die Rentabilität vergleichen?",
+   "a": "Nur eingeschränkt. Kennzahlen dienen als Maßstab im Zeit- und zwischenbetrieblichen Vergleich, hängen aber von Bewertungsspielräumen und der Branche ab. Handel und Industrie haben typischerweise unterschiedliche Margen und Umschlagshäufigkeiten."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Jahresüberschuss 80.000 €, Eigenkapital 800.000 €. Wie hoch ist die Eigenkapitalrentabilität?",
+   "o": [
+    "1 %",
+    "10 %",
+    "100 %",
+    "8 %"
+   ],
+   "r": 1,
+   "e": "\\( 80.000 \\div 800.000 \\cdot 100 = 10\\,\\% \\). Die Zinsen sind im Jahresüberschuss schon abgezogen."
+  },
+  {
+   "q": "Jahresüberschuss 30.000 €, Fremdkapitalzinsen 20.000 €, Gesamtkapital 500.000 €. Wie hoch ist die Gesamtkapitalrentabilität?",
+   "o": [
+    "6 %",
+    "4 %",
+    "10 %",
+    "12 %"
+   ],
+   "r": 2,
+   "e": "\\( (30.000 + 20.000) \\div 500.000 \\cdot 100 = 10\\,\\% \\). Die 6 % ergäben sich nur ohne Zinsen im Zähler."
+  },
+  {
+   "q": "Umsatzrentabilität 4 %, Kapitalumschlag 2,5. Wie hoch ist der ROI?",
+   "o": [
+    "10 %",
+    "1,6 %",
+    "6,5 %",
+    "0,1 %"
+   ],
+   "r": 0,
+   "e": "ROI = 4 % × 2,5 = 10 %. Der ROI ist das Produkt aus Umsatzrentabilität und Kapitalumschlag."
+  }
+ ],
+ "verwandt": [
+  "rentabilitaet",
+  "eigenkapitalrentabilitaet",
+  "leverage-effekt",
+  "bilanzanalyse",
+  "eigenkapitalquote"
+ ],
+ "ask": "Rentabilität – mit Übungsaufgaben zu Eigenkapital-, Gesamtkapital- und Umsatzrentabilität und ROI nach DuPont"
+}

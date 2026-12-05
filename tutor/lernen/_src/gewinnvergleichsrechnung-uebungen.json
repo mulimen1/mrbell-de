@@ -1,0 +1,111 @@
+{
+ "slug": "gewinnvergleichsrechnung-uebungen",
+ "name": "Gewinnvergleichsrechnung Übungen",
+ "title": "Gewinnvergleichsrechnung Übungen mit Lösungen",
+ "meta": "Gewinnvergleichsrechnung üben: 6 Klausuraufgaben mit Lösung zu Durchschnittsgewinn, kritischer Menge, Erweiterung, Ersatz und Grenzen der Methode.",
+ "h1": "Gewinnvergleichsrechnung: Übungen mit Lösungen",
+ "kurz": "Bei der Gewinnvergleichsrechnung bestimmst du für jede Investition den durchschnittlichen Gewinn je Periode: Erlöse minus Kosten inklusive kalkulatorischer Abschreibung und Zinsen. Gewählt wird die Alternative mit dem höchsten Gewinn. Hier findest du 6 Klausuraufgaben mit Lösungsweg zu Durchschnittsgewinn, kritischer Menge, Erweiterungs- und Ersatzinvestition und zu den Grenzen der statischen Methode.",
+ "keywords": [
+  "Gewinnvergleichsrechnung Übungen mit Lösungen",
+  "Gewinnvergleichsrechnung Aufgaben",
+  "Gewinnvergleichsrechnung Beispiel",
+  "durchschnittlicher Gewinn Investition berechnen",
+  "kritische Menge Gewinnvergleich",
+  "Ersatzinvestition Gewinnvergleich Aufgabe",
+  "statische Investitionsrechnung Aufgaben"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: Gewinn je Periode und kritische Menge",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/gewinnvergleichsrechnung\">Gewinnvergleichsrechnung</a>. Für die Aufgaben brauchst du nur dieses Schema. Du rechnest für ein repräsentatives Durchschnittsjahr: Erlöse minus Kosten, wobei die Kosten fixe und variable Bestandteile sowie kalkulatorische Abschreibung und Zinsen enthalten.</p><div class=\"formel\">\\( G = x \\cdot p - (K_f + k_v \\cdot x) \\quad\\text{mit}\\quad K_f = \\text{fixe Kosten} + \\frac{AK - RW}{n} + \\frac{AK + RW}{2} \\cdot i \\)</div><table><thead><tr><th>Baustein</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (\\text{Anschaffungskosten} - \\text{Restwert}) \\div \\text{Nutzungsdauer} \\)</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (\\text{Anschaffungskosten} + \\text{Restwert}) \\div 2 \\cdot \\text{Zinssatz} \\)</td></tr><tr><td>Gewinn je Periode</td><td>Erlöse − variable Kosten − fixe Kosten (inkl. Abschreibung und Zinsen)</td></tr><tr><td>Gewinnschwelle</td><td>\\( \\text{Fixkosten} \\div (\\text{Preis} - \\text{variable} \\text{Stückkosten}) \\)</td></tr><tr><td>Kritische Menge</td><td>Gewinn A = Gewinn B nach x auflösen</td></tr></tbody></table><div class=\"merke\">Absolut vorteilhaft ist eine Investition mit positivem Durchschnittsgewinn. Von mehreren Alternativen wählst du die mit dem höchsten Durchschnittsgewinn. Haben beide Alternativen dieselben Erlöse, führt der Gewinnvergleich zum gleichen Ergebnis wie der <a href=\"/lernen/kostenvergleichsrechnung\">Kostenvergleich</a>.</div><p>In allen Aufgaben gilt ein Kalkulationszins von 8 % und ein Verkaufspreis von 12 € je Stück. Die kalkulatorischen Zinsen werden auf das durchschnittlich gebundene Kapital gerechnet, die Zinsen stecken also schon in den Kosten.</p>"
+  },
+  {
+   "h2": "Durchschnittsgewinn zweier Investitionen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Betrieb kann Maschine A oder Maschine B kaufen. Beide Nutzungsdauern betragen 5 Jahre. Maschine A: Anschaffungskosten 120.000 €, Restwert 20.000 €, fixe Betriebskosten 9.000 € pro Jahr, variable Kosten 4,00 € je Stück. Maschine B: Anschaffungskosten 200.000 €, Restwert 40.000 €, fixe Betriebskosten 12.000 € pro Jahr, variable Kosten 2,50 € je Stück. Beide Maschinen stellen 10.000 Stück pro Jahr her, der Preis beträgt 12 €. Welche Maschine bringt den höheren Gewinn?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst die fixen Kosten je Maschine, dann Kosten und Gewinn.</p><table><thead><tr><th>Posten</th><th>Maschine A</th><th>Maschine B</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>20.000,00 €</td><td>32.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>5.600,00 €</td><td>9.600,00 €</td></tr><tr><td>Fixe Betriebskosten</td><td>9.000,00 €</td><td>12.000,00 €</td></tr><tr><td><strong>Fixkosten gesamt</strong></td><td><strong>34.600,00 €</strong></td><td><strong>53.600,00 €</strong></td></tr><tr><td>Variable Kosten</td><td>40.000,00 €</td><td>25.000,00 €</td></tr><tr><td>Gesamtkosten</td><td>74.600,00 €</td><td>78.600,00 €</td></tr><tr><td>Erlöse</td><td>120.000,00 €</td><td>120.000,00 €</td></tr><tr><td><strong>Gewinn je Jahr</strong></td><td><strong>45.400,00 €</strong></td><td><strong>41.400,00 €</strong></td></tr></tbody></table><p>Beide Maschinen sind vorteilhaft, A liefert aber 4.000,00 € mehr Gewinn. Entscheidung: <strong>Maschine A</strong>. Weil die Erlöse gleich sind, ist der Unterschied genau der Kostenunterschied.</p></div><h3>Aufgabe 2</h3><p>Wie Aufgabe 1, aber Maschine B ist leistungsfähiger und stellt 14.000 Stück pro Jahr her, Maschine A weiter 10.000 Stück. Der Absatz reicht für beide Mengen. Welche Maschine ist jetzt besser?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jetzt unterscheiden sich die Erlöse, deshalb reicht der Kostenvergleich nicht mehr.</p><table><thead><tr><th>Posten</th><th>Maschine A</th><th>Maschine B</th></tr></thead><tbody><tr><td>Erlöse</td><td>10.000 × 12 = 120.000,00 €</td><td>14.000 × 12 = 168.000,00 €</td></tr><tr><td>Gesamtkosten</td><td>74.600,00 €</td><td>53.600 + 2,50 × 14.000 = 88.600,00 €</td></tr><tr><td><strong>Gewinn je Jahr</strong></td><td><strong>45.400,00 €</strong></td><td><strong>79.400,00 €</strong></td></tr></tbody></table><p>Entscheidung: <strong>Maschine B</strong>, denn der Mehrerlös von 48.000 € übersteigt die Mehrkosten von 14.000 € deutlich. Der Kostenvergleich je Periode hätte A bevorzugt und die Leistung ausgeblendet.</p></div>"
+  },
+  {
+   "h2": "Kritische Menge und Gewinnschwelle (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Die Maschinen aus Aufgabe 1 können beide jede Menge herstellen, der Preis ist gleich. a) Bei welcher Menge sind die Gewinne gleich? b) Wie hoch ist der Gewinn dort? c) Welche Maschine ist bei 11.000 und bei 15.000 Stück besser? d) Wo liegt jeweils die Gewinnschwelle?</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Gewinn A gleich Gewinn B. Weil der Preis gleich ist, fällt er heraus:</p><div class=\"formel\">\\( 34.600 + 4x = 53.600 + 2{,}50x \\;\\Rightarrow\\; x = \\frac{53.600 - 34.600}{4 - 2{,}50} = 12.666{,}67 \\)</div><p>Die kritische Menge beträgt rund <strong>12.667 Stück</strong>.</p><p><strong>b):</strong> Gewinn = 12 × 12.666,67 − (34.600 + 4,00 × 12.666,67) = <strong>66.733,33 €</strong>, bei beiden Maschinen gleich.</p><p><strong>c):</strong></p><table><thead><tr><th>Menge</th><th>Gewinn A</th><th>Gewinn B</th><th>Besser</th></tr></thead><tbody><tr><td>11.000</td><td>53.400,00 €</td><td>50.900,00 €</td><td>A</td></tr><tr><td>15.000</td><td>85.400,00 €</td><td>88.900,00 €</td><td>B</td></tr></tbody></table><p>Unterhalb der kritischen Menge gewinnt die Maschine mit den niedrigeren Fixkosten (A), darüber die mit den niedrigeren variablen Stückkosten (B).</p><p><strong>d):</strong> Gewinnschwelle A: \\( 34.600 \\div (12 - 4) \\) = <strong>4.325 Stück</strong>. Gewinnschwelle B: \\( 53.600 \\div (12 - 2{,}50) \\) = <strong>5.642 Stück</strong>. Mehr dazu unter <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div>"
+  },
+  {
+   "h2": "Erweiterungs- und Ersatzinvestition (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4: Erweiterung</h3><p>Ein Betrieb will mit einer zusätzlichen Anlage 8.000 Stück pro Jahr mehr absetzen. Anschaffungskosten 90.000 €, Restwert 10.000 €, Nutzungsdauer 4 Jahre, fixe Betriebskosten 6.000 € pro Jahr, variable Kosten 5 € je Stück, Preis 12 €. Lohnt sich die Erweiterung?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei einer Erweiterung rechnest du nur mit den zusätzlichen Erlösen und Kosten.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (90.000 - 10.000) \\div 4 \\)</td><td>20.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (90.000 + 10.000) \\div 2 \\cdot 8\\,\\% \\)</td><td>4.000,00 €</td></tr><tr><td>Fixkosten gesamt</td><td>20.000 + 4.000 + 6.000</td><td>30.000,00 €</td></tr><tr><td>Variable Kosten</td><td>5 × 8.000</td><td>40.000,00 €</td></tr><tr><td>Erlöse</td><td>12 × 8.000</td><td>96.000,00 €</td></tr><tr><td><strong>Zusätzlicher Gewinn</strong></td><td></td><td><strong>26.000,00 €</strong></td></tr></tbody></table><p>Der Gewinn ist positiv, die Erweiterung ist absolut vorteilhaft. Die Gewinnschwelle liegt bei \\( 30.000 \\div (12 - 5) = 4.286 \\) Stück, geplant sind 8.000. Es bleibt also ein deutlicher Puffer.</p></div><h3>Aufgabe 5: Ersatz</h3><p>Eine vorhandene Maschine hat noch 3 Jahre Restnutzungsdauer, bringt heute beim Verkauf 30.000 € und am Ende keinen Restwert. Fixe Betriebskosten 8.000 €, variable Kosten 6 € je Stück. Die Ersatzmaschine kostet 75.000 €, hat einen Restwert von 15.000 € nach 3 Jahren, fixe Betriebskosten 6.000 € und variable Kosten 4 € je Stück. Menge in beiden Fällen 10.000 Stück, Preis 12 €. Soll ersetzt werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Für die alte Maschine setzt du als Kapitalbindung den Betrag an, den du heute durch Verkauf erlösen könntest (Liquidationserlös), nicht den Buchwert.</p><table><thead><tr><th>Posten</th><th>Alte Maschine</th><th>Neue Maschine</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>10.000,00 €</td><td>20.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>1.200,00 €</td><td>3.600,00 €</td></tr><tr><td>Fixe Betriebskosten</td><td>8.000,00 €</td><td>6.000,00 €</td></tr><tr><td>Variable Kosten</td><td>60.000,00 €</td><td>40.000,00 €</td></tr><tr><td>Gesamtkosten</td><td>79.200,00 €</td><td>69.600,00 €</td></tr><tr><td>Erlöse</td><td>120.000,00 €</td><td>120.000,00 €</td></tr><tr><td><strong>Gewinn je Jahr</strong></td><td><strong>40.800,00 €</strong></td><td><strong>50.400,00 €</strong></td></tr></tbody></table><p>Die neue Maschine bringt 9.600,00 € mehr Gewinn pro Jahr. Ersetzen lohnt sich nach diesem Verfahren, weil die niedrigeren variablen Kosten die höheren Fixkosten mehr als ausgleichen.</p></div>"
+  },
+  {
+   "h2": "Grenzen der statischen Methode (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Zwei Projekte erwirtschaften in drei Jahren diese Gewinne: Projekt X 10.000 €, 20.000 €, 30.000 €, Projekt Y 30.000 €, 20.000 €, 10.000 €. Welches ist nach der Gewinnvergleichsrechnung besser? Prüfe das Ergebnis kritisch mit dem Zinssatz 8 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Durchschnittsgewinn X: \\( 60.000 \\div 3 = 20.000 \\) €. Durchschnittsgewinn Y: \\( 60.000 \\div 3 = 20.000 \\) €. Nach dem Verfahren sind beide <strong>gleich gut</strong>.</p><table><thead><tr><th>Jahr</th><th>Gewinn X</th><th>Barwert X</th><th>Gewinn Y</th><th>Barwert Y</th></tr></thead><tbody><tr><td>1</td><td>10.000 €</td><td>9.259,26 €</td><td>30.000 €</td><td>27.777,78 €</td></tr><tr><td>2</td><td>20.000 €</td><td>17.146,78 €</td><td>20.000 €</td><td>17.146,78 €</td></tr><tr><td>3</td><td>30.000 €</td><td>23.814,97 €</td><td>10.000 €</td><td>7.938,32 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>60.000 €</strong></td><td><strong>50.221,01 €</strong></td><td><strong>60.000 €</strong></td><td><strong>52.862,88 €</strong></td></tr></tbody></table><p>Projekt Y liefert die Gewinne früher, der Barwert ist um 2.641,87 € höher. Die statische Methode sieht diesen Unterschied nicht, weil sie nur mit Durchschnitten rechnet und den Zeitpunkt ausblendet. Ein zweiter Mangel: Der Gewinn sagt nichts über das eingesetzte Kapital. In Aufgabe 1 bindet Maschine A durchschnittlich \\( (120.000 + 20.000) \\div 2 = 70.000 \\) €, Maschine B 120.000 €. Dafür gibt es die <a href=\"/lernen/rentabilitaet\">Rentabilität</a> als Ergänzung, für den Zeitverlauf die dynamischen Verfahren. Mehr zum Unterschied unter <a href=\"/lernen/statische-dynamische-investitionsrechnung\">statische und dynamische Investitionsrechnung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Kosten vollständig:</strong> Abschreibung und Zinsen gehören in die Fixkosten, sonst ist der Gewinn zu hoch.</li><li><strong>Kritische Menge:</strong> An dieser Stelle müssen beide Gewinne gleich sein. Setze sie zur Probe in beide Gleichungen ein.</li><li><strong>Vergleichbarkeit:</strong> Unterschiedliche Nutzungsdauern oder Kapitaleinsätze machen den Vergleich unsicher.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Gleiche Menge</td><td>A 45.400 € · B 41.400 € → A</td></tr><tr><td>2</td><td>Unterschiedliche Menge</td><td>A 45.400 € · B 79.400 € → B</td></tr><tr><td>3</td><td>Kritische Menge</td><td>12.667 Stück, Gewinn 66.733 €</td></tr><tr><td>4</td><td>Erweiterung</td><td>26.000 € zusätzlich</td></tr><tr><td>5</td><td>Ersatz</td><td>alt 40.800 € · neu 50.400 € → ersetzen</td></tr><tr><td>6</td><td>Grenzen</td><td>gleicher Durchschnitt 20.000 €, Barwerte verschieden</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Kalkulatorische Abschreibung und Zinsen vergessen. Beide gehören in die Fixkosten der Alternative.",
+  "Die Zinsen auf die volle Anschaffung rechnen. Richtig ist das durchschnittlich gebundene Kapital \\( (\\text{AK} + \\text{RW}) \\div 2. \\)",
+  "Bei unterschiedlichen Mengen nur die Kosten vergleichen. Dann ist der Gewinnvergleich nötig, weil sich die Erlöse unterscheiden.",
+  "Bei der Ersatzinvestition den Buchwert der alten Anlage statt des Liquidationserlöses ansetzen.",
+  "Das Ergebnis für zeitlich sehr verschieden verteilte Gewinne unkritisch übernehmen. Die statische Methode ignoriert den Zeitpunkt der Gewinne."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den durchschnittlichen Gewinn je Periode?",
+   "a": "Du ziehst von den Erlösen (Menge mal Preis) die Gesamtkosten ab. Die Gesamtkosten bestehen aus variablen Kosten, fixen Betriebskosten, kalkulatorischer Abschreibung und kalkulatorischen Zinsen."
+  },
+  {
+   "q": "Wann reicht der Kostenvergleich, wann brauche ich den Gewinnvergleich?",
+   "a": "Der Kostenvergleich genügt, wenn alle Alternativen dieselben Erlöse bringen. Unterscheiden sich Menge oder Preis, brauchst du den Gewinnvergleich, weil er die Erlöse einbezieht."
+  },
+  {
+   "q": "Wie berechnet man die kritische Menge im Gewinnvergleich?",
+   "a": "Du setzt die Gewinnfunktionen beider Alternativen gleich und löst nach x auf. Bei gleichem Preis ergibt sich dieselbe kritische Menge wie im Kostenvergleich."
+  },
+  {
+   "q": "Was ist der wichtigste Nachteil der Gewinnvergleichsrechnung?",
+   "a": "Sie rechnet mit Durchschnittswerten und blendet die zeitliche Verteilung der Rückflüsse aus. Außerdem sind die Ergebnisse nur vergleichbar, wenn Nutzungsdauer und Kapitaleinsatz ähnlich sind."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Erlöse 100.000 €, variable Kosten 40.000 €, Fixkosten 35.000 € (inkl. Abschreibung und Zinsen). Wie hoch ist der Gewinn?",
+   "o": [
+    "60.000 €",
+    "25.000 €",
+    "65.000 €",
+    "35.000 €"
+   ],
+   "r": 1,
+   "e": "100.000 − 40.000 − 35.000 = 25.000 €."
+  },
+  {
+   "q": "Preis 10 €, variable Kosten 6 €, Fixkosten 20.000 €. Wo liegt die Gewinnschwelle?",
+   "o": [
+    "2.000 Stück",
+    "3.333 Stück",
+    "5.000 Stück",
+    "20.000 Stück"
+   ],
+   "r": 2,
+   "e": "\\( 20.000 \\div (10 - 6) = 5.000 \\) Stück."
+  },
+  {
+   "q": "Welche Grenze hat die Gewinnvergleichsrechnung?",
+   "o": [
+    "Sie berücksichtigt keine Erlöse",
+    "Sie rechnet mit Durchschnitten und ignoriert den Zeitpunkt der Gewinne",
+    "Sie ist nur für Erweiterungen zulässig",
+    "Sie rechnet mit Barwerten"
+   ],
+   "r": 1,
+   "e": "Als statisches Verfahren nutzt sie Durchschnittsgrößen; zeitliche Unterschiede der Gewinne bleiben unberücksichtigt."
+  }
+ ],
+ "verwandt": [
+  "gewinnvergleichsrechnung",
+  "kostenvergleichsrechnung",
+  "break-even-point",
+  "amortisationsrechnung",
+  "statische-dynamische-investitionsrechnung"
+ ],
+ "ask": "die Gewinnvergleichsrechnung – mit Übungsaufgaben zu Durchschnittsgewinn, kritischer Menge, Erweiterung, Ersatz und Grenzen"
+}

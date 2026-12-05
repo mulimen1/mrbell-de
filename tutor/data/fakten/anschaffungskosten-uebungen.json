@@ -1,0 +1,221 @@
+{
+ "thema": "anschaffungskosten-uebungen",
+ "name": "Anschaffungskosten üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "anschaffungskosten-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Anschaffungskosten sind die Aufwendungen, die für den Erwerb eines Vermögensgegenstands und seine Versetzung in einen betriebsbereiten Zustand geleistet werden, soweit sie dem Gegenstand einzeln zugeordnet werden können.",
+   "schlagworte": [
+    "Anschaffungskosten",
+    "Betriebsbereitschaft",
+    "Einzelkosten"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Zu den Anschaffungskosten gehören auch die Anschaffungsnebenkosten und die nachträglichen Anschaffungskosten.",
+   "schlagworte": [
+    "Anschaffungsnebenkosten",
+    "nachträgliche Anschaffungskosten"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Vermögensgegenstände dürfen höchstens mit ihren Anschaffungs- oder Herstellungskosten (vermindert um Abschreibungen) bilanziert werden; die Anschaffungskosten sind die Wertobergrenze (Anschaffungskostenprinzip).",
+   "schlagworte": [
+    "Anschaffungskostenprinzip",
+    "Wertobergrenze"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-4",
+   "art": "methode",
+   "aussage": "Typische Anschaffungsnebenkosten: Transport, Montage, Fundamentierung, Zölle, Notar- und Grundbuchkosten; typische Anschaffungspreisminderungen: Rabatt, Bonus, in Anspruch genommenes Skonto. Allgemeine Gemeinkosten, Finanzierungskosten und Skonto, das nicht genutzt wird, gehören nicht dazu.",
+   "schlagworte": [
+    "Nebenkosten",
+    "Skonto",
+    "Rabatt"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-5",
+   "art": "methode",
+   "aussage": "Abziehbare Vorsteuer ist kein Teil der Anschaffungskosten, weil sie als Forderung gegen das Finanzamt erstattet wird; nicht abziehbare Vorsteuer erhöht dagegen die Anschaffungskosten.",
+   "schlagworte": [
+    "Vorsteuer",
+    "Umsatzsteuer"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-6",
+   "art": "definition",
+   "aussage": "Typische Anschaffungsnebenkosten sind Maklergebühren, Provisionen, Eingangsfrachten, Speditionskosten, Zölle, bei Maschinen Einbau und Montage, bei Grundstücken Vermessungs-, Notar- und Gerichtskosten sowie die Grunderwerbsteuer.",
+   "schlagworte": [
+    "Anschaffungsnebenkosten",
+    "Grunderwerbsteuer",
+    "Montage"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anschaffungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anschaffungskosten-29431",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-7",
+   "art": "definition",
+   "aussage": "Nachträgliche Anschaffungskosten sind den ursprünglichen Anschaffungskosten hinzuzurechnen, zum Beispiel Erschließungsbeiträge für die Erstanlage einer Straße oder den Erstanschluss an die Kanalisation.",
+   "schlagworte": [
+    "nachträgliche Anschaffungskosten",
+    "Erschließung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anschaffungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anschaffungskosten-29431",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Anschaffungskosten mindern sich um Skonti, Rabatte, Preisnachlässe und Zahlungsabzüge; für nicht rückzahlbare Zuschüsse der öffentlichen Hand besteht ein Wahlrecht.",
+   "schlagworte": [
+    "Anschaffungspreisminderung",
+    "Zuschüsse"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anschaffungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anschaffungskosten-29431",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-9",
+   "art": "zahl",
+   "aussage": "Anschaffungsnahe Herstellungskosten: Instandsetzungs- und Modernisierungsaufwand innerhalb von drei Jahren nach Anschaffung eines Gebäudes gehört zu dessen Herstellungskosten, wenn er ohne Umsatzsteuer 15 % der Gebäude-Anschaffungskosten übersteigt; jährlich übliche Erhaltungsarbeiten zählen nicht mit.",
+   "schlagworte": [
+    "anschaffungsnahe Herstellungskosten",
+    "15 %",
+    "drei Jahre"
+   ],
+   "quelle": {
+    "name": "EStG § 6",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-10",
+   "art": "methode",
+   "aussage": "Rechenbeispiel: Listenpreis 20.000 €, Rabatt 10 % (2.000 €), Skonto 2 % auf 18.000 € (360 €), Transport 500 €, Montage 800 €: `AK = 20.000 - 2.000 - 360 + 500 + 800 = 18.940` €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Kalkulation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-11",
+   "art": "methode",
+   "aussage": "Skonto mindert die Anschaffungskosten nur, wenn es tatsächlich in Anspruch genommen wird; Finanzierungskosten wie Kreditzinsen für den Kauf sind keine Anschaffungskosten, sondern Zinsaufwand.",
+   "schlagworte": [
+    "Skonto",
+    "Finanzierungskosten",
+    "Zinsen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-12",
+   "art": "definition",
+   "aussage": "Anschaffungskosten sind Grundlage und Obergrenze der Bewertung in Handelsbilanz und Steuerbilanz.",
+   "schlagworte": [
+    "Obergrenze",
+    "Handelsbilanz",
+    "Steuerbilanz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anschaffungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anschaffungskosten-29431",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-13",
+   "art": "methode",
+   "aussage": "In Anspruch genommenes Skonto zählt zu den Anschaffungspreisminderungen und mindert die Anschaffungskosten; nicht genutztes Skonto mindert weder Anschaffungskosten noch Umsatzsteuer.",
+   "schlagworte": [
+    "nicht genutztes Skonto",
+    "Anschaffungskosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Liefererskonti sind Anschaffungspreisminderungen und werden direkt bei den betreffenden Vorräten oder Anlagen abgesetzt (§ 255 Abs. 1 HGB); Kundenskonti sind Erlösschmälerungen und werden von den Umsatzerlösen abgezogen (§ 277 Abs. 1 HGB).",
+   "schlagworte": [
+    "Liefererskonto",
+    "Kundenskonto",
+    "Anschaffungspreisminderung",
+    "Erlösschmälerung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Skonto",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/skonto-46462",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "anschaffungskosten-uebungen-15",
+   "art": "gesetz",
+   "aussage": "Abziehbare Vorsteuer gehört nicht zu den Anschaffungs- oder Herstellungskosten des Wirtschaftsguts.",
+   "schlagworte": [
+    "Vorsteuer",
+    "Anschaffungskosten"
+   ],
+   "quelle": {
+    "name": "EStG § 9b",
+    "url": "https://www.gesetze-im-internet.de/estg/__9b.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

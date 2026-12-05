@@ -1,0 +1,116 @@
+{
+ "slug": "liquiditaetsgrade-uebungen",
+ "name": "Liquiditätsgrade Übungen",
+ "title": "Liquiditätsgrade berechnen: Übungen mit Lösungen",
+ "meta": "Liquiditätsgrade berechnen: 7 Aufgaben mit Lösung – Liquidität 1., 2. und 3. Grades, Richtwerte, Working Capital, Geschäftsvorfälle. Kostenlos.",
+ "h1": "Liquiditätsgrade berechnen: Übungen mit Lösungen",
+ "kurz": "Die Liquiditätsgrade setzen liquide Mittel, Forderungen und Vorräte ins Verhältnis zu den kurzfristigen Verbindlichkeiten. Hier rechnest du an einer Beispielbilanz die Liquidität 1., 2. und 3. Grades, beurteilst sie, berechnest das Working Capital und untersuchst die Wirkung von Geschäftsvorfällen. Alle 7 Aufgaben haben eine vollständige Lösung.",
+ "keywords": [
+  "Liquiditätsgrade berechnen",
+  "Liquiditätsgrade Übungen",
+  "Liquidität 1. 2. 3. Grades Aufgaben",
+  "Liquidität 2. Grades Aufgabe mit Lösung",
+  "Working Capital Aufgabe",
+  "Liquiditätskennzahlen Beispiel",
+  "Bilanzanalyse Liquidität Übung",
+  "Window Dressing Liquidität"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Liquiditätsgrade im Überblick",
+   "html": "<p>Liquiditätsgrade zeigen, wie gut kurzfristige Schulden durch Vermögen gedeckt sind, das schnell zu Geld wird. Die Theorie dazu steht unter <a href=\"/lernen/liquiditaetsgrade\">Liquiditätsgrade</a> und <a href=\"/lernen/working-capital\">Working Capital</a>; hier rechnest du daran. Diese Formeln brauchst du:</p><table><thead><tr><th>Kennzahl</th><th>Formel</th><th>Zähler enthält</th></tr></thead><tbody><tr><td>Liquidität 1. Grades</td><td>liquide \\( \\text{Mittel} \\div \\text{kurzfristige} \\) Verbindlichkeiten × 100</td><td>Kasse, Bank, Schecks</td></tr><tr><td>Liquidität 2. Grades</td><td>\\( (\\text{liquide} \\text{Mittel} + \\text{Forderungen}) \\div \\text{kurzfristige} \\) Verbindlichkeiten × 100</td><td>zusätzlich kurzfristige Forderungen</td></tr><tr><td>Liquidität 3. Grades</td><td>\\( (\\text{liquide} \\text{Mittel} + \\text{Forderungen} + \\text{Vorräte}) \\div \\text{kurzfristige} \\) Verbindlichkeiten × 100</td><td>das ganze Umlaufvermögen</td></tr><tr><td>Working Capital</td><td>Umlaufvermögen − kurzfristige Verbindlichkeiten</td><td>Differenz in Euro</td></tr><tr><td>Working Capital Ratio</td><td>\\( \\text{Umlaufvermögen} \\div \\text{kurzfristige} \\) Verbindlichkeiten</td><td>entspricht der Liquidität 3. Grades</td></tr></tbody></table><div class=\"merke\">Alle drei Grade haben denselben Nenner, die kurzfristigen Verbindlichkeiten. Mit jedem Grad kommen Posten dazu, die erst noch in Geld umgewandelt werden müssen: Forderungen müssen eingezogen, Vorräte verkauft werden. Liquidität 1 ≤ Liquidität 2 ≤ Liquidität 3.</div>"
+  },
+  {
+   "h2": "Ausgangsdaten, Berechnung und Beurteilung (Aufgaben 1–2)",
+   "html": "<p>Die Müller Haustechnik GmbH legt zum 31.12. diese Bilanz vor (Beträge in €). Als kurzfristig gelten Verbindlichkeiten mit einer Restlaufzeit bis zu einem Jahr:</p><table><thead><tr><th>Aktiva</th><th>€</th><th>Passiva</th><th>€</th></tr></thead><tbody><tr><td>Grundstücke und Gebäude</td><td>500.000</td><td>Eigenkapital</td><td>540.000</td></tr><tr><td>Betriebs- und Geschäftsausstattung</td><td>150.000</td><td>Langfristiges Bankdarlehen</td><td>300.000</td></tr><tr><td><strong>Anlagevermögen</strong></td><td><strong>650.000</strong></td><td>Verbindlichkeiten aus Lieferungen und Leistungen</td><td>160.000</td></tr><tr><td>Vorräte</td><td>200.000</td><td>Kurzfristige Bankverbindlichkeiten</td><td>40.000</td></tr><tr><td>Forderungen aus Lieferungen und Leistungen</td><td>140.000</td><td></td><td></td></tr><tr><td>Kasse und Bankguthaben</td><td>50.000</td><td></td><td></td></tr><tr><td><strong>Umlaufvermögen</strong></td><td><strong>390.000</strong></td><td></td><td></td></tr><tr><td><strong>Summe</strong></td><td><strong>1.040.000</strong></td><td><strong>Summe</strong></td><td><strong>1.040.000</strong></td></tr></tbody></table><h3>Aufgabe 1</h3><p>Berechne die Liquidität 1., 2. und 3. Grades.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Kurzfristige Verbindlichkeiten = 160.000 + 40.000 = 200.000 €. Das langfristige Bankdarlehen gehört nicht in den Nenner.</p><table><thead><tr><th>Kennzahl</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Liquidität 1. Grades</td><td>\\( 50.000 \\div 200.000 \\cdot 100 \\)</td><td><strong>25 %</strong></td></tr><tr><td>Liquidität 2. Grades</td><td>\\( (50.000 + 140.000) \\div 200.000 \\cdot 100 \\)</td><td><strong>95 %</strong></td></tr><tr><td>Liquidität 3. Grades</td><td>\\( (50.000 + 140.000 + 200.000) \\div 200.000 \\cdot 100 \\)</td><td><strong>195 %</strong></td></tr></tbody></table></div><h3>Aufgabe 2</h3><p>Beurteile die Werte. Als Orientierung werden oft diese Faustwerte genannt: Liquidität 1 mindestens etwa 20 %, Liquidität 2 etwa 100 %, Liquidität 3 etwa 200 %. Im Vorjahr betrugen die Werte 30 %, 105 % und 210 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Liquidität 1. Grades von 25 % liegt über dem Faustwert. Die Liquidität 2. Grades erreicht mit 95 % die 100 % knapp nicht, und die Liquidität 3. Grades liegt mit 195 % knapp unter 200 %. Die kurzfristigen Schulden sind also noch nicht ganz aus Kasse, Bank und Forderungen gedeckt, aber das gesamte Umlaufvermögen beträgt fast das Doppelte der kurzfristigen Schulden.</p><p>Im Vergleich zum Vorjahr hat sich jeder Grad verschlechtert (30 % → 25 %, 105 % → 95 %, 210 % → 195 %). Das ist ein Warnsignal, aber keine Katastrophe. Feste Normwerte gibt es nicht, weil Finanzdisposition und Vermögensaufbau selbst innerhalb einer Branche sehr verschieden sind. Die Kennzahlen haben vor allem Signalfunktion im Zeit- und Betriebsvergleich.</p></div>"
+  },
+  {
+   "h2": "Working Capital (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne Working Capital und Working Capital Ratio der GmbH. Zeige, dass das Working Capital auch aus der Kapital- und Vermögensseite folgt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Working Capital = Umlaufvermögen − kurzfristige Verbindlichkeiten = 390.000 − 200.000 = <strong>190.000 €</strong>. Die Working Capital Ratio ist \\( 390.000 \\div 200.000 \\) = <strong>1,95</strong>, also die Liquidität 3. Grades von 195 %.</p><p>Alternativ gilt: Working Capital = (Eigenkapital + langfristiges Fremdkapital) − Anlagevermögen = (540.000 + 300.000) − 650.000 = 190.000 €. Ein positives Working Capital bedeutet, dass das langfristige Kapital das Anlagevermögen übersteigt. Das passt zum Anlagendeckungsgrad II von \\( 840.000 \\div 650.000 \\cdot 100 = 129{,}2\\,\\% \\) (<a href=\"/lernen/goldene-bilanzregel\">goldene Bilanzregel</a>).</p><p><strong>Beurteilung:</strong> Ein positives und steigendes Working Capital zeigt eine verbesserte Liquidität an, ein fallendes eine verschlechterte. Hier ist es positiv: Ein Teil des Umlaufvermögens ist langfristig finanziert und wird nicht zur Deckung kurzfristiger Schulden benötigt (Liquiditätspuffer).</p></div>"
+  },
+  {
+   "h2": "Geschäftsvorfälle und Finanzierung (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Wie verändern sich Liquidität 1., 2. und 3. Grades sowie das Working Capital durch die folgenden Geschäftsvorfälle? Betrachte jeden Vorfall einzeln, ausgehend von der Bilanz oben.</p><ol><li><strong>(a)</strong> Ein Kunde zahlt eine Rechnung über 50.000 € per Banküberweisung.</li><li><strong>(b)</strong> Die GmbH kauft Waren für 40.000 € auf Ziel (Umsatzsteuer bleibt außer Ansatz).</li><li><strong>(c)</strong> Die GmbH überweist 30.000 € an einen Lieferanten.</li><li><strong>(d)</strong> Die GmbH nimmt ein langfristiges Darlehen über 100.000 € auf, das auf dem Bankkonto eingeht.</li><li><strong>(e)</strong> Die GmbH kauft für 40.000 € eine Maschine und zahlt per Bank.</li></ol><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst bestimmst du, welche Posten sich ändern:</p><ul><li><strong>(a)</strong> Aktivtausch: Forderungen − 50.000, Bank + 50.000</li><li><strong>(b)</strong> Bilanzverlängerung: Vorräte + 40.000, Verbindlichkeiten + 40.000</li><li><strong>(c)</strong> Bilanzverkürzung: Bank − 30.000, Verbindlichkeiten − 30.000</li><li><strong>(d)</strong> Bilanzverlängerung: Bank + 100.000, langfristiges Darlehen + 100.000</li><li><strong>(e)</strong> Aktivtausch: Bank − 40.000, Maschinen + 40.000</li></ul><table><thead><tr><th>Vorfall</th><th>Liquidität 1</th><th>Liquidität 2</th><th>Liquidität 3</th><th>Working Capital</th></tr></thead><tbody><tr><td><strong>Ausgangslage</strong></td><td>25 %</td><td>95 %</td><td>195 %</td><td>190.000 €</td></tr><tr><td>(a)</td><td>50 %</td><td>95 %</td><td>195 %</td><td>190.000 €</td></tr><tr><td>(b)</td><td>20,8 %</td><td>79,2 %</td><td>179,2 %</td><td>190.000 €</td></tr><tr><td>(c)</td><td>11,8 %</td><td>94,1 %</td><td>211,8 %</td><td>190.000 €</td></tr><tr><td>(d)</td><td>75 %</td><td>145 %</td><td>245 %</td><td>290.000 €</td></tr><tr><td>(e)</td><td>5 %</td><td>75 %</td><td>175 %</td><td>150.000 €</td></tr></tbody></table><p><strong>Beurteilung:</strong> (a) Nur die Zusammensetzung des Umlaufvermögens ändert sich: Die Liquidität 1 steigt, Liquidität 2 und 3 bleiben gleich. (b) Der Nenner wächst, der Zähler nicht gleich stark: Alle Grade sinken, obwohl das Working Capital gleich bleibt. (c) Wer Schulden aus liquiden Mitteln tilgt, senkt die Liquidität 1 und 2, erhöht aber die Liquidität 3, weil der Nenner schrumpft. (d) Langfristiges Kapital stärkt alle Grade und erhöht das Working Capital um den Darlehensbetrag. (e) Eine Anlageninvestition aus liquiden Mitteln senkt alle Grade und das Working Capital, weil Umlaufvermögen in Anlagevermögen wandert.</p></div><h3>Aufgabe 5</h3><p>Die GmbH kauft zum Jahresende eine Maschine für 100.000 € auf Kredit. Vergleiche einen kurzfristigen Bankkredit mit einem langfristigen Darlehen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Das Anlagevermögen steigt auf 750.000 €. Beim kurzfristigen Kredit wachsen die kurzfristigen Verbindlichkeiten auf 300.000 €, das Umlaufvermögen bleibt gleich. Beim langfristigen Darlehen bleibt der Nenner unverändert.</p><table><thead><tr><th>Kennzahl</th><th>kurzfristiger Kredit</th><th>langfristiges Darlehen</th></tr></thead><tbody><tr><td>Liquidität 1. Grades</td><td>\\( 50.000 \\div 300.000 = 16{,}7\\,\\% \\)</td><td>25 %</td></tr><tr><td>Liquidität 2. Grades</td><td>\\( 190.000 \\div 300.000 = 63{,}3\\,\\% \\)</td><td>95 %</td></tr><tr><td>Liquidität 3. Grades</td><td>\\( 390.000 \\div 300.000 = 130\\,\\% \\)</td><td>195 %</td></tr><tr><td>Working Capital</td><td>390.000 − 300.000 = 90.000 €</td><td>(940.000) − 750.000 = 190.000 €</td></tr></tbody></table><p><strong>Beurteilung:</strong> Mit kurzfristigem Kredit sinken alle Liquiditätsgrade stark, das Working Capital halbiert sich fast. Mit langfristigem Darlehen bleiben alle Werte unverändert. Die Frist des Kapitals sollte zur Nutzungsdauer des Vermögens passen.</p></div>"
+  },
+  {
+   "h2": "Grenzen stichtagsbezogener Kennzahlen (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Kurz vor dem Bilanzstichtag nimmt die GmbH einen kurzfristigen Kredit über 100.000 € auf, der auf dem Bankkonto eingeht und nach dem Stichtag zurückgezahlt wird. Wie verändern sich die Kennzahlen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bank und kurzfristige Verbindlichkeiten steigen um je 100.000 €: Kasse und Bank 150.000 €, kurzfristige Verbindlichkeiten 300.000 €.</p><table><thead><tr><th>Kennzahl</th><th>vorher</th><th>nachher</th></tr></thead><tbody><tr><td>Liquidität 1. Grades</td><td>25 %</td><td>\\( 150.000 \\div 300.000 = 50\\,\\% \\)</td></tr><tr><td>Liquidität 2. Grades</td><td>95 %</td><td>\\( 290.000 \\div 300.000 = 96{,}7\\,\\% \\)</td></tr><tr><td>Liquidität 3. Grades</td><td>195 %</td><td>\\( 490.000 \\div 300.000 = 163{,}3\\,\\% \\)</td></tr><tr><td>Working Capital</td><td>190.000 €</td><td>190.000 €</td></tr></tbody></table><p><strong>Beurteilung:</strong> Liquidität 1 und 2 sehen besser aus, die Liquidität 3 ist schlechter, und das Working Capital ändert sich nicht. Solche Umschichtungen vor dem Stichtag heißen Window Dressing (Bilanzkosmetik). Sie sind erlaubt, verbessern aber nur das Bilanzbild, nicht die tatsächliche Zahlungsfähigkeit.</p></div><h3>Aufgabe 7</h3><p>Im Januar sind Lieferantenrechnungen über 110.000 € und der kurzfristige Bankkredit über 40.000 € fällig. Erwartet werden Kundenzahlungen von 70.000 €. Ist die GmbH trotz einer Liquidität 3. Grades von 195 % sicher zahlungsfähig?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Liquide Mittel zu Beginn plus Einzahlungen minus Auszahlungen: 50.000 + 70.000 − (110.000 + 40.000) = <strong>−30.000 €</strong>. Im Januar fehlen 30.000 €, obwohl die Kennzahlen am Stichtag solide aussehen.</p><p><strong>Beurteilung:</strong> Die Bilanz zeigt nur Stichtagsbestände. Zahlungsströme, Fälligkeiten und kurzfristig mobilisierbare Finanzreserven wie nicht genutzte Kreditlinien fehlen. Die Vorräte sind noch nicht verkauft, und auch die Forderungen zahlen die Kunden erst später. Für die Zahlungsfähigkeit der kommenden Monate brauchst du einen Finanzplan mit Ein- und Auszahlungen je Periode (<a href=\"/lernen/liquiditaetsplanung\">Liquiditätsplanung</a>). Er ist zukunftsbezogen, die Liquiditätsgrade beziehen sich auf einen vergangenen Stichtag.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtiger Nenner:</strong> Nur kurzfristige Verbindlichkeiten (Restlaufzeit bis zu einem Jahr) gehören in den Nenner, nie das langfristige Darlehen.</li><li><strong>Reihenfolge:</strong> Liquidität 1 ≤ Liquidität 2 ≤ Liquidität 3, denn der Zähler wächst von Grad zu Grad.</li><li><strong>Working Capital:</strong> Umlaufvermögen − kurzfristige Verbindlichkeiten muss gleich (Eigenkapital + langfristiges Fremdkapital) − Anlagevermögen sein.</li><li><strong>Vorfälle:</strong> Zahlung aus liquiden Mitteln und Kauf auf Ziel verändern den Nenner, Aktivtausch ändert nur den Zähler. Prüfe immer beide.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Liquidität 1/2/3</td><td>25 % · 95 % · 195 %</td></tr><tr><td>2</td><td>Beurteilung</td><td>Liquidität 1 gut, Liquidität 2 und 3 knapp unter dem Faustwert, Vorjahr besser</td></tr><tr><td>3</td><td>Working Capital</td><td>190.000 € · Ratio 1,95</td></tr><tr><td>4</td><td>Geschäftsvorfälle</td><td>z. B. (d) Darlehen: 75 % · 145 % · 245 %</td></tr><tr><td>5</td><td>Maschine auf Kredit</td><td>kurzfristig: Working Capital 90.000 €, langfristig: 190.000 €</td></tr><tr><td>6</td><td>Window Dressing</td><td>Liquidität 1: 50 %, Liquidität 3: 163,3 %</td></tr><tr><td>7</td><td>Stichtag und Plan</td><td>Januar-Saldo −30.000 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Das langfristige Darlehen in den Nenner nehmen. Der Nenner aller drei Grade besteht nur aus kurzfristigen Verbindlichkeiten mit einer Restlaufzeit bis zu einem Jahr.",
+  "Bei der Liquidität 1. Grades Forderungen mitzählen oder bei der Liquidität 2. Grades die Vorräte. Jeder Grad hat einen eigenen Zähler.",
+  "Working Capital und Liquidität 3. Grades verwechseln. Das Working Capital ist eine Differenz in Euro, die Working Capital Ratio und die Liquidität 3. Grades sind ein Verhältnis.",
+  "Aus einem hohen Liquiditätsgrad am Stichtag auf sichere Zahlungsfähigkeit schließen. Fälligkeiten, Zahlungseingänge und Kreditlinien zeigt nur ein Finanzplan.",
+  "Die Faustwerte als feste Normen behandeln. Sie schwanken je Branche, die Kennzahlen taugen vor allem für den Zeit- und Betriebsvergleich."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Liquidität 2. Grades?",
+   "a": "Liquidität 2. \\( \\text{Grades} = (\\text{liquide} \\text{Mittel} + \\text{kurzfristige} \\text{Forderungen}) \\div \\text{kurzfristige} \\) Verbindlichkeiten × 100. Sie wird auch Quick Ratio genannt."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen den drei Liquiditätsgraden?",
+   "a": "Alle haben die kurzfristigen Verbindlichkeiten im Nenner. Im Zähler stehen beim 1. Grad die liquiden Mittel, beim 2. Grad zusätzlich die Forderungen und beim 3. Grad zusätzlich die Vorräte. Mit jedem Grad kommen Posten dazu, die erst noch in Geld umgewandelt werden müssen."
+  },
+  {
+   "q": "Wie hängen Working Capital und Liquidität 3. Grades zusammen?",
+   "a": "Das Working Capital ist Umlaufvermögen minus kurzfristige Verbindlichkeiten. Teilst du stattdessen das Umlaufvermögen durch die kurzfristigen Verbindlichkeiten, erhältst du die Working Capital Ratio, also die Liquidität 3. Grades."
+  },
+  {
+   "q": "Gibt es feste Richtwerte für Liquiditätsgrade?",
+   "a": "Nein. Es gibt Faustwerte als Orientierung, aber feste Normwerte lassen sich nicht ableiten, weil Finanzdisposition und Vermögensaufbau selbst innerhalb einer Branche zu verschieden sind. Die Kennzahlen haben vor allem Signalfunktion im Zeit- und Betriebsvergleich."
+  },
+  {
+   "q": "Warum sind Liquiditätsgrade nur begrenzt aussagekräftig?",
+   "a": "Die Bilanz zeigt nur Stichtagsbestände. Zahlungsströme, Fälligkeiten und mobilisierbare Finanzreserven fehlen. Für die künftige Zahlungsfähigkeit brauchst du einen Finanzplan."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Liquide Mittel 30.000 €, kurzfristige Verbindlichkeiten 120.000 €. Wie hoch ist die Liquidität 1. Grades?",
+   "o": [
+    "4 %",
+    "40 %",
+    "25 %",
+    "75 %"
+   ],
+   "r": 2,
+   "e": "\\( 30.000 \\div 120.000 \\cdot 100 = 25\\,\\% \\)."
+  },
+  {
+   "q": "Umlaufvermögen 250.000 €, kurzfristige Verbindlichkeiten 100.000 €. Wie hoch ist das Working Capital?",
+   "o": [
+    "150.000 €",
+    "350.000 €",
+    "250.000 €",
+    "2,5 €"
+   ],
+   "r": 0,
+   "e": "Working Capital = 250.000 − 100.000 = 150.000 €. Die Working Capital Ratio wäre \\( 250.000 \\div 100.000 = 2{,}5 \\) (250 %)."
+  },
+  {
+   "q": "Liquide Mittel 20.000 €, Forderungen 80.000 €, Vorräte 60.000 €, kurzfristige Verbindlichkeiten 100.000 €. Wie hoch ist die Liquidität 2. Grades?",
+   "o": [
+    "20 %",
+    "160 %",
+    "80 %",
+    "100 %"
+   ],
+   "r": 3,
+   "e": "\\( (20.000 + 80.000) \\div 100.000 \\cdot 100 = 100\\,\\% \\). Die Vorräte zählen erst bei der Liquidität 3. Grades (160 %)."
+  }
+ ],
+ "verwandt": [
+  "liquiditaetsgrade",
+  "working-capital",
+  "bilanzanalyse",
+  "goldene-bilanzregel",
+  "liquiditaetsplanung"
+ ],
+ "ask": "Liquiditätsgrade – mit Übungsaufgaben zu Liquidität 1., 2. und 3. Grades und Working Capital"
+}

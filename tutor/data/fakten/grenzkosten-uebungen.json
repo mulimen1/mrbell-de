@@ -1,0 +1,203 @@
+{
+ "thema": "grenzkosten-uebungen",
+ "name": "Grenzkosten üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "grenzkosten-uebungen-1",
+   "art": "definition",
+   "aussage": "Grenzkosten sind die zusätzlichen Kosten je weiterer Produktionseinheit.",
+   "schlagworte": [
+    "Grenzkosten",
+    "Marginalkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkosten-33270",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-2",
+   "art": "formel",
+   "aussage": "Grenzkosten sind die Steigung der Gesamtkostenfunktion: GK = K'(x) = dK/dx, näherungsweise \\Delta K / \\Delta x.",
+   "schlagworte": [
+    "Ableitung",
+    "Steigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkosten-33270",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-3",
+   "art": "formel",
+   "aussage": "Die Grenzkosten ergeben sich aus der Ableitung der Gesamtkostenfunktion; Fixkosten sind konstant und gehen deshalb nicht in die Grenzkosten ein: GK = K'(x) = K_v'(x).",
+   "schlagworte": [
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-4",
+   "art": "formel",
+   "aussage": "Bei linearem (proportionalem) Kostenverlauf sind Grenzkosten und variable Stückkosten gleich und konstant: GK = k_v.",
+   "schlagworte": [
+    "linear",
+    "proportional"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-5",
+   "art": "methode",
+   "aussage": "Bei ertragsgesetzlichem Verlauf schneiden die Grenzkosten die variablen Stückkosten in deren Minimum (Betriebsminimum) und die gesamten Stückkosten in deren Minimum (Betriebsoptimum).",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Betriebsoptimum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptima",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptima-37269",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-6",
+   "art": "formel",
+   "aussage": "Gesamtkostenfunktion: `K(x) = K_f + K_v(x)`; fixe Kosten variieren nicht mit der Produktion, variable Kosten (z. B. Rohstoffe, Energie, Fertigungsarbeit) hängen von der Menge ab.",
+   "schlagworte": [
+    "Kostenfunktion",
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-7",
+   "art": "methode",
+   "aussage": "Steigen die (variablen) Kosten überproportional, steigen variable Durchschnittskosten und Grenzkosten und es gilt `GK > k_v`; bei unterproportionalem Verlauf fallen beide und es gilt `k_v > GK`.",
+   "schlagworte": [
+    "überproportional",
+    "unterproportional"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-8",
+   "art": "formel",
+   "aussage": "Durchschnitts- bzw. Stückkosten: `k(x) = \\frac{K(x)}{x} = \\frac{K_f}{x} + \\frac{K_v(x)}{x} = k_f + k_v`.",
+   "schlagworte": [
+    "Stückkosten",
+    "Durchschnittskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-9",
+   "art": "definition",
+   "aussage": "Das Betriebsminimum ist das Minimum der durchschnittlichen variablen Kosten; es ist die kurzfristige (absolute) Preisuntergrenze. Liegt der Preis darunter, sollte die Produktion eingestellt werden; im Betriebsminimum entsteht ein Verlust in Höhe der Fixkosten.",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Produktionsschwelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsminimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsminimum-27316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-10",
+   "art": "definition",
+   "aussage": "Das Betriebsoptimum ist das Minimum der Durchschnittskosten (Stückkosten); ein Preis in dieser Höhe deckt gerade die Gesamtkosten, es ist die langfristige Preisuntergrenze.",
+   "schlagworte": [
+    "Betriebsoptimum",
+    "langfristige Preisuntergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptimum-27680",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-11",
+   "art": "definition",
+   "aussage": "Kurzfristige Preisuntergrenze sind die variablen Kosten, langfristige die Durchschnittskosten einschließlich der fixen Kosten.",
+   "schlagworte": [
+    "Preisuntergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-12",
+   "art": "formel",
+   "aussage": "Bei vollständiger Konkurrenz (Preis als Datum) liegt die gewinnmaximale Menge dort, wo `p = K'(x)` auf dem steigenden Ast der Grenzkostenkurve oberhalb des Betriebsminimums gilt.",
+   "schlagworte": [
+    "Gewinnmaximum",
+    "Preis gleich Grenzkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-13",
+   "art": "methode",
+   "aussage": "Grenzkosten entsprechen der Steigung der Gesamtkostenfunktion; der aufsteigende Ast der Grenzkostenkurve ab dem Minimum der durchschnittlichen variablen Kosten ist bei vollständiger Konkurrenz die Angebotskurve.",
+   "schlagworte": [
+    "Grenzkosten",
+    "Angebotskurve"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkosten-33270",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "grenzkosten-uebungen-14",
+   "art": "methode",
+   "aussage": "Bei ertragsgesetzlichem Kostenverlauf liegt das Betriebsminimum im Schnittpunkt von Grenzkosten und variablen Stückkosten, das Betriebsoptimum (langfristige Untergrenze) im Schnittpunkt von Grenzkosten und gesamten Stückkosten.",
+   "schlagworte": [
+    "Betriebsoptimum",
+    "Grenzkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptima",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptima-37269",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

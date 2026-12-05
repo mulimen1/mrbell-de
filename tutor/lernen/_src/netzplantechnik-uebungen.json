@@ -1,0 +1,120 @@
+{
+ "slug": "netzplantechnik-uebungen",
+ "name": "Netzplan Übungen",
+ "title": "Netzplan berechnen: Übungen mit Lösungen",
+ "meta": "Netzplan berechnen: 6 Klausuraufgaben mit Lösung – früheste und späteste Zeitpunkte, Gesamtpuffer, freier Puffer, kritischer Pfad, Verzögerung. Kostenlos.",
+ "h1": "Netzplan berechnen: Übungen mit Lösungen",
+ "kurz": "Beim Berechnen eines Netzplans ermittelst du in der Vorwärtsrechnung die frühesten und in der Rückwärtsrechnung die spätesten Zeitpunkte jedes Vorgangs. Aus der Differenz ergeben sich die Puffer, die Vorgänge ohne Gesamtpuffer bilden den kritischen Pfad. Hier findest du 6 Aufgaben mit vollständiger Lösung, von der Projektdauer bis zur Wirkung einer Verzögerung.",
+ "keywords": [
+  "Netzplan berechnen",
+  "Netzplantechnik Übungen",
+  "Netzplan Aufgaben mit Lösungen",
+  "kritischer Pfad berechnen",
+  "Gesamtpuffer freier Puffer berechnen",
+  "Vorwärtsrechnung Rückwärtsrechnung Netzplan",
+  "Netzplan Beispiel",
+  "Projektdauer berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Grundlagen und die verschiedenen Netzplantypen findest du auf der Seite <a href=\"/lernen/netzplantechnik\">Netzplantechnik</a>. Für die Übungen reichen diese Bausteine. Alle Vorgänge folgen hier der Normalfolge: Ein Vorgang beginnt erst, wenn alle Vorgänger beendet sind.</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Frühester Anfangszeitpunkt</td><td>FAZ = größtes FEZ aller Vorgänger (Startvorgang: 0)</td></tr><tr><td>Frühester Endzeitpunkt</td><td>FEZ = FAZ + D</td></tr><tr><td>Spätester Endzeitpunkt</td><td>SEZ = kleinstes SAZ aller Nachfolger (letzter Vorgang: Projektende)</td></tr><tr><td>Spätester Anfangszeitpunkt</td><td>SAZ = SEZ − D</td></tr><tr><td>Gesamtpuffer</td><td>GP = SAZ − FAZ = SEZ − FEZ</td></tr><tr><td>Freier Puffer</td><td>FP = kleinstes FAZ aller Nachfolger − FEZ</td></tr></tbody></table><p>Dabei ist D die Dauer des Vorgangs. Die Vorwärtsrechnung liefert die frühesten Zeitpunkte und die Projektdauer, die Rückwärtsrechnung die spätesten Zeitpunkte. Aus der Differenz ergeben sich die Pufferzeiten.</p><div class=\"merke\">Vorwärts nimmst du bei mehreren Vorgängern das Maximum, rückwärts bei mehreren Nachfolgern das Minimum. Dieser Satz entscheidet die meisten Fehler.</div>"
+  },
+  {
+   "h2": "Vorwärtsrechnung: früheste Zeitpunkte und Projektdauer (Aufgabe 1)",
+   "html": "<p>Ein Unternehmen führt ein neues Warenwirtschaftssystem ein. Das Projekt ist in acht Vorgänge zerlegt:</p><table><thead><tr><th>Vorgang</th><th>Tätigkeit</th><th>Dauer (Tage)</th><th>Vorgänger</th></tr></thead><tbody><tr><td>A</td><td>Anforderungen festlegen</td><td>4</td><td>–</td></tr><tr><td>B</td><td>Software auswählen</td><td>3</td><td>A</td></tr><tr><td>C</td><td>Schulungskonzept erstellen</td><td>5</td><td>A</td></tr><tr><td>D</td><td>Server aufbauen</td><td>6</td><td>B</td></tr><tr><td>E</td><td>Testdaten vorbereiten</td><td>2</td><td>B, C</td></tr><tr><td>F</td><td>Schulungsräume einrichten</td><td>4</td><td>C</td></tr><tr><td>G</td><td>Systemtest durchführen</td><td>3</td><td>D, E</td></tr><tr><td>H</td><td>Mitarbeiter schulen</td><td>2</td><td>E, F</td></tr></tbody></table><h3>Aufgabe 1</h3><p>Berechne für alle Vorgänge den frühesten Anfangs- und Endzeitpunkt. Wie lang ist die Projektdauer?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du gehst von A nach H vor. Bei Vorgängen mit mehreren Vorgängern zählt das späteste Ende: E beginnt erst, wenn B (Ende 7) <em>und</em> C (Ende 9) fertig sind, also bei 9. G wartet auf D (Ende 13) und E (Ende 11), beginnt also bei 13.</p><table><thead><tr><th>Vorgang</th><th>Dauer</th><th>FAZ</th><th>Rechnung FEZ</th><th>FEZ</th></tr></thead><tbody><tr><td>A</td><td>4</td><td>0</td><td>0 + 4</td><td>4</td></tr><tr><td>B</td><td>3</td><td>4</td><td>4 + 3</td><td>7</td></tr><tr><td>C</td><td>5</td><td>4</td><td>4 + 5</td><td>9</td></tr><tr><td>D</td><td>6</td><td>7</td><td>7 + 6</td><td>13</td></tr><tr><td>E</td><td>2</td><td>9</td><td>9 + 2</td><td>11</td></tr><tr><td>F</td><td>4</td><td>9</td><td>9 + 4</td><td>13</td></tr><tr><td>G</td><td>3</td><td>13</td><td>13 + 3</td><td>16</td></tr><tr><td>H</td><td>2</td><td>13</td><td>13 + 2</td><td>15</td></tr></tbody></table><p>Das größte FEZ hat G mit 16. Die <strong>Projektdauer beträgt 16 Tage</strong>.</p></div>"
+  },
+  {
+   "h2": "Rückwärtsrechnung: späteste Zeitpunkte (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Berechne für das Projekt aus Aufgabe 1 die spätesten Anfangs- und Endzeitpunkte. Das Projekt soll nach der berechneten Projektdauer enden.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du startest am Ende bei 16 und gehst von H nach A zurück. G und H haben keinen Nachfolger, ihr SEZ ist das Projektende 16. Bei Vorgängen mit mehreren Nachfolgern gilt das kleinste SAZ: E hat die Nachfolger G (SAZ 13) und H (SAZ 14), also SEZ = 13. C hat die Nachfolger E (SAZ 11) und F (SAZ 10), also SEZ = 10.</p><table><thead><tr><th>Vorgang</th><th>Dauer</th><th>SEZ</th><th>Rechnung SAZ</th><th>SAZ</th></tr></thead><tbody><tr><td>H</td><td>2</td><td>16</td><td>16 − 2</td><td>14</td></tr><tr><td>G</td><td>3</td><td>16</td><td>16 − 3</td><td>13</td></tr><tr><td>F</td><td>4</td><td>14</td><td>14 − 4</td><td>10</td></tr><tr><td>E</td><td>2</td><td>13</td><td>13 − 2</td><td>11</td></tr><tr><td>D</td><td>6</td><td>13</td><td>13 − 6</td><td>7</td></tr><tr><td>C</td><td>5</td><td>10</td><td>10 − 5</td><td>5</td></tr><tr><td>B</td><td>3</td><td>7</td><td>7 − 3</td><td>4</td></tr><tr><td>A</td><td>4</td><td>4</td><td>4 − 4</td><td>0</td></tr></tbody></table><p>Probe: A muss bei SAZ = 0 beginnen. Sonst ist beim Zurückrechnen ein Fehler passiert, denn der Startvorgang liegt immer auf dem kritischen Weg.</p></div>"
+  },
+  {
+   "h2": "Gesamtpuffer und freier Puffer (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bestimme für jeden Vorgang den Gesamtpuffer und den freien Puffer. Erkläre den Unterschied am Vorgang C.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Gesamtpuffer ist SAZ − FAZ. Beim freien Puffer vergleichst du das FEZ des Vorgangs mit dem kleinsten FAZ seiner Nachfolger.</p><table><thead><tr><th>Vorgang</th><th>Gesamtpuffer</th><th>Rechnung freier Puffer</th><th>Freier Puffer</th></tr></thead><tbody><tr><td>A</td><td>0 − 0 = 0</td><td>4 − 4</td><td>0</td></tr><tr><td>B</td><td>4 − 4 = 0</td><td>7 − 7</td><td>0</td></tr><tr><td>C</td><td>5 − 4 = 1</td><td>9 − 9</td><td>0</td></tr><tr><td>D</td><td>7 − 7 = 0</td><td>13 − 13</td><td>0</td></tr><tr><td>E</td><td>11 − 9 = 2</td><td>13 − 11</td><td>2</td></tr><tr><td>F</td><td>10 − 9 = 1</td><td>13 − 13</td><td>0</td></tr><tr><td>G</td><td>13 − 13 = 0</td><td>16 − 16</td><td>0</td></tr><tr><td>H</td><td>14 − 13 = 1</td><td>16 − 15</td><td>1</td></tr></tbody></table><p>C hat einen Gesamtpuffer von 1 Tag, aber einen freien Puffer von 0. Wenn C einen Tag später endet, kann F nicht mehr zum frühesten Zeitpunkt 9 beginnen, denn F wartet auf C. Der Gesamtpuffer gehört nicht C allein: C und F teilen sich den einen Tag. Wer ihn zuerst verbraucht, nimmt ihn dem anderen weg. Beim freien Puffer verschiebst du dagegen keinen Nachfolger.</p></div>"
+  },
+  {
+   "h2": "Kritischer Pfad und Projektdauer (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Bestimme den kritischen Pfad. Prüfe die Projektdauer, indem du alle Pfade von A bis zum Ende addierst.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Kritisch sind alle Vorgänge mit Gesamtpuffer 0: A, B, D, G. Der kritische Pfad ist <strong>A–B–D–G</strong> mit 4 + 3 + 6 + 3 = 16 Tagen.</p><table><thead><tr><th>Pfad</th><th>Rechnung</th><th>Länge</th></tr></thead><tbody><tr><td>A–B–D–G</td><td>4 + 3 + 6 + 3</td><td>16 Tage</td></tr><tr><td>A–B–E–G</td><td>4 + 3 + 2 + 3</td><td>12 Tage</td></tr><tr><td>A–B–E–H</td><td>4 + 3 + 2 + 2</td><td>11 Tage</td></tr><tr><td>A–C–E–G</td><td>4 + 5 + 2 + 3</td><td>14 Tage</td></tr><tr><td>A–C–E–H</td><td>4 + 5 + 2 + 2</td><td>13 Tage</td></tr><tr><td>A–C–F–H</td><td>4 + 5 + 4 + 2</td><td>15 Tage</td></tr></tbody></table><p>Der längste Pfad ist 16 Tage lang und damit identisch mit der Projektdauer. Der Pfad A–C–F–H ist mit 15 Tagen nur einen Tag kürzer; deshalb haben C, F und H genau einen Tag Gesamtpuffer. Jede Verzögerung eines kritischen Vorgangs verschiebt das Projektende um dieselbe Zeit.</p></div>"
+  },
+  {
+   "h2": "Verzögerung eines Vorgangs (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Wie wirkt sich auf die Projektdauer aus, wenn (a) D zwei Tage länger dauert, (b) E drei Tage länger dauert, (c) C zwei Tage länger dauert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><ul><li><strong>(a) D + 2:</strong> D ist kritisch, der Puffer beträgt 0. Die Projektdauer steigt auf 18 Tage (+2).</li><li><strong>(b) E + 3:</strong> E hat 2 Tage Puffer. Davon sind 2 aufgebraucht, der Rest von 1 Tag verschiebt das Ende. Neue Projektdauer 17 Tage (+1).</li><li><strong>(c) C + 2:</strong> C hat 1 Tag Puffer, also wirkt 2 − 1 = 1 Tag auf das Ende. Neue Projektdauer 17 Tage (+1).</li></ul><p>Regel: Die Projektdauer wächst um Verzögerung minus Gesamtpuffer, höchstens aber um die Verzögerung selbst. Bei Verzögerungen im Puffer ändert sich der Endtermin nicht.</p></div><h3>Aufgabe 6</h3><p>C dauert nur einen Tag länger. Ändert sich die Projektdauer? Was ändert sich im Netzplan?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Projektdauer bleibt bei 16 Tagen, weil C einen Tag Gesamtpuffer hat. Der Puffer ist aber verbraucht: C, F und H haben jetzt Gesamtpuffer 0. Es gibt einen zweiten kritischen Pfad, A–C–F–H mit 4 + 6 + 4 + 2 = 16 Tagen. Ab jetzt verschiebt jede weitere Verzögerung dieser Vorgänge das Projektende. Das ist der Nutzen der Pufferberechnung: Vor Projektbeginn zeigt sie, welche Tätigkeiten du besonders überwachst, während des Projekts, wie sich eingetretene Verzögerungen auswirken. Ein ähnliches Prinzip, Zeitreserven zu planen, nutzt der <a href=\"/lernen/bestellpunktverfahren\">Sicherheitsbestand</a> in der Lagerhaltung.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Maximum und Minimum:</strong> Vorwärts nimmst du das größte FEZ der Vorgänger, rückwärts das kleinste SAZ der Nachfolger.</li><li><strong>Startprobe:</strong> Beim Startvorgang muss SAZ = FAZ = 0 sein.</li><li><strong>Endprobe:</strong> Beim letzten kritischen Vorgang gilt FEZ = SEZ = Projektdauer (16 Tage).</li><li><strong>Pfadprobe:</strong> Die Dauern der Vorgänge mit Gesamtpuffer 0 müssen die Projektdauer ergeben: 4 + 3 + 6 + 3 = 16.</li><li><strong>Puffer nie negativ:</strong> Der freie Puffer ist nie größer als der Gesamtpuffer. Ist er es doch, hast du dich verrechnet. Welche Vorgänge du zuerst im Blick behältst, kannst du außerdem mit der <a href=\"/lernen/abc-analyse\">ABC-Analyse</a> für Material vergleichen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Vorwärtsrechnung</td><td>Projektdauer 16 Tage</td></tr><tr><td>2</td><td>Rückwärtsrechnung</td><td>SAZ von A = 0, von H = 14</td></tr><tr><td>3</td><td>Puffer</td><td>GP: C 1, E 2, F 1, H 1 · FP: E 2, H 1, C 0</td></tr><tr><td>4</td><td>Kritischer Pfad</td><td>A–B–D–G</td></tr><tr><td>5</td><td>Verzögerung</td><td>D + 2: 18 · E + 3: 17 · C + 2: 17 Tage</td></tr><tr><td>6</td><td>C + 1 Tag</td><td>Dauer 16 Tage, zweiter kritischer Pfad</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Bei mehreren Vorgängern das Minimum statt des Maximums der Endzeitpunkte nehmen. Vorwärts zählt immer das späteste Ende.",
+  "Rückwärts bei mehreren Nachfolgern das größte statt des kleinsten spätesten Anfangs wählen.",
+  "Gesamtpuffer und freien Puffer verwechseln. Der freie Puffer ist nie größer als der Gesamtpuffer und bezieht sich nur auf die frühesten Anfangszeiten der Nachfolger.",
+  "Den kritischen Pfad nur nach dem längsten Einzelvorgang suchen, statt die Pfade zu addieren oder die Vorgänge mit Gesamtpuffer 0 zu verbinden.",
+  "Bei einer Verzögerung die ganze Verspätung auf die Projektdauer aufschlagen, obwohl ein Teil im Gesamtpuffer verschwindet."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man einen Netzplan?",
+   "a": "Zuerst die Vorwärtsrechnung: FAZ ist das größte FEZ aller Vorgänger, FEZ = FAZ + Dauer. Dann die Rückwärtsrechnung vom Projektende: SEZ ist das kleinste SAZ aller Nachfolger, SAZ = SEZ − Dauer. Aus der Differenz ergeben sich die Puffer."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Gesamtpuffer und freiem Puffer?",
+   "a": "Der Gesamtpuffer ist der Spielraum, wenn alle Vorgänger frühestmöglich und alle Nachfolger spätestmöglich beginnen. Der freie Puffer ist der Spielraum, wenn Vorgänger und Nachfolger frühestmöglich beginnen. Der Gesamtpuffer kann von mehreren Vorgängen geteilt werden, der freie Puffer verschiebt keinen Nachfolger."
+  },
+  {
+   "q": "Wie findet man den kritischen Pfad?",
+   "a": "Der kritische Pfad besteht ausschließlich aus Vorgängen mit Gesamtpuffer null. Er führt vom Start zum Ende des Netzplans, und seine Länge ist mit der minimalen Projektdauer identisch."
+  },
+  {
+   "q": "Was passiert bei Verzögerung eines Vorgangs?",
+   "a": "Bei einem kritischen Vorgang verschiebt sich das Projektende um die gesamte Verzögerung. Bei einem Vorgang mit Puffer ändert sich der Endtermin nur um den Teil, der den Gesamtpuffer übersteigt."
+  },
+  {
+   "q": "Kann es mehrere kritische Pfade geben?",
+   "a": "Ja. Haben zwei Pfade dieselbe Länge, sind beide kritisch. Auch durch eine Verzögerung im Puffer kann ein zweiter kritischer Pfad entstehen, wenn ein Vorgang seinen Gesamtpuffer aufbraucht."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Vorgang hat zwei Vorgänger mit FEZ 6 und FEZ 9. Wie hoch ist sein FAZ?",
+   "o": [
+    "6",
+    "15",
+    "9",
+    "7,5"
+   ],
+   "r": 2,
+   "e": "Vorwärts zählt das größte FEZ der Vorgänger, also FAZ = 9."
+  },
+  {
+   "q": "Ein Vorgang hat FAZ 5, Dauer 4 und SEZ 12. Wie hoch ist sein Gesamtpuffer?",
+   "o": [
+    "3 Tage",
+    "2 Tage",
+    "8 Tage",
+    "7 Tage"
+   ],
+   "r": 0,
+   "e": "FEZ = 5 + 4 = 9, GP = SEZ − FEZ = 12 − 9 = 3 Tage."
+  },
+  {
+   "q": "Ein Vorgang mit Gesamtpuffer 2 verzögert sich um 5 Tage. Um wie viele Tage verschiebt sich das Projektende?",
+   "o": [
+    "5 Tage",
+    "2 Tage",
+    "7 Tage",
+    "3 Tage"
+   ],
+   "r": 3,
+   "e": "Zwei Tage verschwinden im Puffer, 5 − 2 = 3 Tage verschieben das Ende."
+  }
+ ],
+ "verwandt": [
+  "netzplantechnik",
+  "abc-analyse",
+  "just-in-time",
+  "bestellpunktverfahren",
+  "lagerkennzahlen"
+ ],
+ "ask": "das Berechnen eines Netzplans – mit Übungsaufgaben zu Vorwärts- und Rückwärtsrechnung, Puffern, kritischem Pfad und Verzögerung"
+}

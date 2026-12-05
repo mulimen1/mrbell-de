@@ -1,0 +1,174 @@
+{
+ "thema": "kostenfunktion-uebungen",
+ "name": "Kostenfunktion üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kostenfunktion-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Kostenfunktion setzt Produktionsmenge und anfallende Kosten in Beziehung (Gesamtkostenfunktion K = F(x) bei gegebenen Faktorpreisen und Produktionsfunktion).",
+   "schlagworte": [
+    "Kostenfunktion",
+    "Gesamtkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Intervallfixe Kosten führen zu einer treppenförmigen Kostenfunktion.",
+   "schlagworte": [
+    "treppenförmig",
+    "intervallfix"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: intervallfixe Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/intervallfixe-kosten-41367",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Nach ihrem Verhalten zur Beschäftigung unterscheidet man absolut-fixe Kosten (allein durch die Existenz des Betriebs, z. B. Mieten, Zinsen), intervallfixe bzw. sprungfixe Kosten und abbaufähige fixe Kosten.",
+   "schlagworte": [
+    "absolut-fixe Kosten",
+    "intervallfixe Kosten",
+    "abbaufähige Fixkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: fixe Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fixe-kosten-33359",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-4",
+   "art": "formel",
+   "aussage": "Gesamtkostenfunktion: `K(x) = K_f + K_v(x)`; fixe Kosten variieren nicht mit der Produktion, variable Kosten (z. B. Rohstoffe, Energie, Fertigungsarbeit) hängen von der Menge ab.",
+   "schlagworte": [
+    "Kostenfunktion",
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-5",
+   "art": "definition",
+   "aussage": "Sprungfixe (intervallfixe) Kosten reagieren nicht auf jede kleine Änderung der Bezugsgröße (z. B. der Beschäftigung), sondern ändern sich erst bei größeren Veränderungsquanten.",
+   "schlagworte": [
+    "sprungfixe Kosten",
+    "intervallfixe Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: intervallfixe Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/intervallfixe-kosten-41367",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-6",
+   "art": "methode",
+   "aussage": "Bei sprungfixen Kosten ist die Break-even-Analyse intervallweise durchzuführen, da sich Fixkosten und damit die Gewinnschwelle je Intervall unterscheiden.",
+   "schlagworte": [
+    "Break-even",
+    "Intervall"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-7",
+   "art": "formel",
+   "aussage": "Mehrere Gewinnschwellen: Mit p = 20 EUR, k_v = 12 EUR (db = 8 EUR) und 5.000 EUR Fixkosten je 1.000-Stück-Intervall liegt die Gewinnschwelle im 1. Intervall bei 625 Stück und im 2. Intervall bei 1.250 Stück; bei 1.001 Stück entsteht wieder ein Verlust von 1.992 EUR. Im 3. Intervall (ab 2.001 Stück) wird durchgehend Gewinn erzielt, da die rechnerische Schwelle 1.875 außerhalb des Intervalls liegt.",
+   "schlagworte": [
+    "mehrere Break-even-Punkte",
+    "Gewinnschwelle intervallweise"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-8",
+   "art": "definition",
+   "aussage": "Intervallfixe (sprungfixe) Kosten ändern sich nicht bei jeder kleinen Beschäftigungsänderung, sondern nur bei größeren Veränderungsquanten (z. B. zusätzliche Schicht oder Maschine); ihr Verlauf ist treppenförmig. In der Kostenrechnungspraxis werden sie meist nicht gesondert berücksichtigt.",
+   "schlagworte": [
+    "intervallfixe Kosten",
+    "sprungfixe Kosten",
+    "Treppenfunktion"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: intervallfixe Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/intervallfixe-kosten-41367",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-9",
+   "art": "formel",
+   "aussage": "Gewinnfunktion bei linearem Kosten- und Erlösverlauf: `G(x) = (p - k_v) \\cdot x - K_f`; im Break-even-Point gilt `G = 0`.",
+   "schlagworte": [
+    "Gewinnfunktion",
+    "Gewinngleichung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-10",
+   "art": "methode",
+   "aussage": "Unterhalb der Gewinnschwelle entsteht ein Verlust, oberhalb ein Gewinn.",
+   "schlagworte": [
+    "Verlust",
+    "Gewinn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Break-Even-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/break-even-analyse-31893",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-11",
+   "art": "formel",
+   "aussage": "Kurzfristige Preisuntergrenze: p_{min} = k_v (variable Stückkosten); langfristige: p_{min} = k = K/x (Stückkosten inklusive fixer Anteile).",
+   "schlagworte": [
+    "Formel",
+    "Stückkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenfunktion-uebungen-12",
+   "art": "formel",
+   "aussage": "Kritische Absatzmenge (Gewinnschwelle) bei linearen Verläufen: `x_{krit} = \\frac{K_f}{p - k_v}`.",
+   "schlagworte": [
+    "kritische Absatzmenge",
+    "Break-even"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

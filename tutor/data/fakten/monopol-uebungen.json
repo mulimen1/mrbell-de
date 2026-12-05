@@ -1,0 +1,188 @@
+{
+ "thema": "monopol-uebungen",
+ "name": "Monopol üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "monopol-uebungen-1",
+   "art": "definition",
+   "aussage": "Ein (Angebots-)Monopol ist eine Marktform mit nur einem Anbieter, dem viele kleine Nachfrager gegenüberstehen; seine Preisabsatzfunktion ist die Gesamtnachfragefunktion des Marktes.",
+   "schlagworte": [
+    "Angebotsmonopol",
+    "Preisabsatzfunktion"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopol",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopol-38487",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-2",
+   "art": "formel",
+   "aussage": "Gewinnmaximierungsbedingung des Monopolisten: Grenzerlös = Grenzkosten (GE = GK); sein Aktionsparameter ist entweder der Preis oder die Menge.",
+   "schlagworte": [
+    "GE = GK",
+    "Gewinnmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopol",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopol-38487",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Dass der Monopolpreis über dem Konkurrenzpreis liegt, gilt nur bei gleichen Kostenfunktionen; ein natürliches Monopol kann wegen Skalenerträgen auch langfristig darunter liegen.",
+   "schlagworte": [
+    "Monopolpreis",
+    "natürliches Monopol",
+    "Skalenerträge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopolpreis",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolpreis-41167",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-4",
+   "art": "formel",
+   "aussage": "Bei linearer Preisabsatzfunktion p = a - bx ist der Grenzerlös GE = a - 2bx: gleicher Achsenabschnitt, doppelte Steigung.",
+   "schlagworte": [
+    "Grenzerlös",
+    "lineare PAF"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "monopol-uebungen-5",
+   "art": "formel",
+   "aussage": "Bei linearer Preisabsatzfunktion im Monopol `x = a - b p` ist `a` die Sättigungsmenge (Absatz beim Preis null) und `p_h = \\frac{a}{b}` der Prohibitivpreis (Absatz null).",
+   "schlagworte": [
+    "Sättigungsmenge",
+    "Prohibitivpreis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisabsatzfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisabsatzfunktion-42915",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-6",
+   "art": "definition",
+   "aussage": "Der Grenzerlös ist der Erlöszuwachs aus dem Verkauf einer zusätzlichen Mengeneinheit; im Monopol verläuft die Grenzerlöskurve unterhalb der Preisabsatzkurve, beim Mengenanpasser ist der Grenzerlös konstant gleich dem Marktpreis.",
+   "schlagworte": [
+    "Grenzerlös",
+    "Grenzumsatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzerlös",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzerloes-35383",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-7",
+   "art": "methode",
+   "aussage": "Den Cournot-Punkt kann man grafisch auch über den maximalen Abstand zwischen Erlös- und Kostenkurve bestimmen: Dort verlaufen die Tangenten an beide Kurven parallel, d. h. Grenzerlös = Grenzkosten.",
+   "schlagworte": [
+    "Cournot-Punkt grafisch",
+    "Gewinnmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolistische-preisbildung-41281",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-8",
+   "art": "formel",
+   "aussage": "Lerner-Index: `L = \\frac{p - GK}{p}`; im Gewinnmaximum des Monopolisten gilt `L = -\\frac{1}{\\varepsilon}` (folgt aus der Amoroso-Robinson-Relation).",
+   "schlagworte": [
+    "Lerner-Index",
+    "Marktmacht messen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "monopol-uebungen-9",
+   "art": "definition",
+   "aussage": "Monopole zählen zu den Ursachen von Wohlfahrtsverlusten, weil sie die Optimalitätsbedingungen der vollkommenen Konkurrenz verletzen.",
+   "schlagworte": [
+    "Wohlfahrtsverlust Monopol"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wohlfahrtsverlust",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wohlfahrtsverlust-49780",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-10",
+   "art": "formel",
+   "aussage": "Bei linearer Nachfrage `p = a - b x` und konstanten Grenzkosten `c` ist die Monopolmenge `x_M = \\frac{a - c}{2b}` halb so groß wie die Konkurrenzmenge `x_W = \\frac{a - c}{b}` (Preis = Grenzkosten).",
+   "schlagworte": [
+    "Monopolmenge",
+    "Konkurrenzmenge",
+    "Vergleich"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "monopol-uebungen-11",
+   "art": "formel",
+   "aussage": "Wohlfahrtsverlust des Monopols bei linearer Nachfrage und konstanten Grenzkosten GK: `WV = \\frac{1}{2} \\cdot (x_K - x_M) \\cdot (p_M - GK)` mit Konkurrenzmenge `x_K` (Preis = GK) und Monopolmenge `x_M` (Grenzerlös = GK).",
+   "schlagworte": [
+    "Harberger-Dreieck",
+    "Monopol Wohlfahrtsverlust berechnen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "monopol-uebungen-12",
+   "art": "methode",
+   "aussage": "Gewinnmaximierung im Monopol: Grenzumsatz (Grenzerlös) = Grenzkosten; der Schnittpunkt bestimmt die Cournot-Menge, der zugehörige Preis ergibt sich aus der Preisabsatzfunktion.",
+   "schlagworte": [
+    "Cournot",
+    "Grenzerlös",
+    "Monopol"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: monopolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolistische-preisbildung-41281",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "monopol-uebungen-13",
+   "art": "definition",
+   "aussage": "Wohlfahrtsverlust (nach Marshall): Verringerung der Konsumentenrente, wenn die Optimalitätsbedingungen der vollkommenen Konkurrenz verletzt sind, z. B. durch starre Preise, externe Effekte, Monopole oder monopolistische Konkurrenz.",
+   "schlagworte": [
+    "Wohlfahrtsverlust",
+    "Deadweight Loss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wohlfahrtsverlust",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wohlfahrtsverlust-49780",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

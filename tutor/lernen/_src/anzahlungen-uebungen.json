@@ -1,0 +1,120 @@
+{
+ "slug": "anzahlungen-uebungen",
+ "name": "Anzahlungen Übungen",
+ "title": "Anzahlungen buchen: Übungen mit Lösungen",
+ "meta": "Anzahlungen buchen: 7 Übungen mit Lösung – geleistete und erhaltene Anzahlung mit Umsatzsteuer, Schlussrechnung, Anlagen und Bilanzausweis. Kostenlos.",
+ "h1": "Anzahlungen buchen: Übungen mit Lösungen",
+ "kurz": "Bei einer Anzahlung bucht der Verkäufer „Bank an Erhaltene Anzahlungen und Umsatzsteuer“, der Käufer „Geleistete Anzahlungen und Vorsteuer an Bank“. In der Schlussrechnung wird der volle Preis abgerechnet, die Anzahlung verrechnet und die Steuer nur noch mit dem Rest gebucht. Hier findest du 7 Klausuraufgaben mit Lösung, von der Anzahlung bis zum Bilanzausweis.",
+ "keywords": [
+  "Anzahlungen buchen Übung",
+  "Anzahlung buchen Aufgaben",
+  "Erhaltene Anzahlungen buchen",
+  "Geleistete Anzahlungen buchen",
+  "Anzahlung Umsatzsteuer Schlussrechnung",
+  "Anzahlung Anlagevermögen buchen",
+  "Anzahlungen Rechnungswesen Übungen",
+  "Anzahlungen Buchungssatz"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie läuft eine Anzahlung buchhalterisch ab? Das Schema",
+   "html": "<p>Die Regeln dahinter erklärt die Seite <a href=\"/lernen/anzahlungen-buchen\">Anzahlungen buchen</a>. Hier rechnest und buchst du. Eine Anzahlung durchläuft immer drei Stationen:</p><ol><li><strong>Zahlung vor der Leistung:</strong> Der Käufer überweist einen Teil des Preises. Die Umsatzsteuer entsteht beim Verkäufer schon jetzt, der Käufer darf die Vorsteuer abziehen, sobald Rechnung und Zahlung vorliegen.</li><li><strong>Schwebezustand:</strong> Beim Verkäufer ist die Anzahlung eine Verbindlichkeit (erhaltene Anzahlung), beim Käufer ein Vermögensgegenstand (geleistete Anzahlung). Umsatzerlös oder Aufwand gibt es noch nicht.</li><li><strong>Schlussrechnung:</strong> Mit der Lieferung wird der Gesamtpreis abgerechnet. Die Anzahlung wird verrechnet, Umsatzsteuer und Vorsteuer werden nicht doppelt erfasst.</li></ol><div class=\"formel\">\\( \\text{Restforderung} = \\text{Gesamtpreis brutto} - \\text{Anzahlung brutto} \\)</div><table><thead><tr><th>Seite</th><th>Bei Zahlung der Anzahlung</th><th>Bei der Schlussrechnung</th></tr></thead><tbody><tr><td>Verkäufer</td><td>Bank an Erhaltene Anzahlungen (netto) und Umsatzsteuer</td><td>Forderungen und Erhaltene Anzahlungen an Umsatzerlöse und Umsatzsteuer (nur Rest)</td></tr><tr><td>Käufer</td><td>Geleistete Anzahlungen und Vorsteuer an Bank</td><td>Anlage- oder Wareneingangskonto und Vorsteuer (nur Rest) an Geleistete Anzahlungen und Verbindlichkeiten</td></tr></tbody></table><div class=\"merke\">Eine Anzahlung ist weder Umsatzerlös noch Ertrag, solange die Leistung nicht erbracht ist. Sie steht bis zur Lieferung als Verbindlichkeit in der Bilanz.</div>"
+  },
+  {
+   "h2": "Erhaltene Anzahlung und Schlussrechnung beim Verkäufer (Aufgaben 1–2)",
+   "html": "<p>Für alle Aufgaben gilt ein Umsatzsteuersatz von 19 %, ordnungsgemäße Rechnungen und Sollversteuerung.</p><h3>Aufgabe 1</h3><p>Ein Maschinenbauer erhält von einem Kunden vor Lieferung eine Anzahlung von 11.900 € brutto auf sein Bankkonto. Buche den Eingang.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Anzahlung enthält Umsatzsteuer, und diese entsteht schon mit der Vereinnahmung. Netto: \\( 11.900 \\div 1{,}19 = 10.000{,}00 \\) €, Steuer: 1.900,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>11.900,00 €</td><td>Erhaltene Anzahlungen</td><td>10.000,00 €</td></tr><tr><td></td><td></td><td>Umsatzsteuer</td><td>1.900,00 €</td></tr></tbody></table><p>Es entsteht noch kein Umsatzerlös. Die Anzahlung ist eine Verbindlichkeit gegenüber dem Kunden.</p></div><h3>Aufgabe 2</h3><p>Der Maschinenbauer liefert die Maschine und stellt die Schlussrechnung über netto 50.000 € zuzüglich 19 % Umsatzsteuer. Die Anzahlung aus Aufgabe 1 wird verrechnet. Buche die Ausgangsrechnung und anschließend den Zahlungseingang des Restbetrags.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Nettopreis</td><td></td><td>50.000,00 €</td></tr><tr><td>+ Umsatzsteuer 19 %</td><td>50.000 × 0,19</td><td>9.500,00 €</td></tr><tr><td><strong>Gesamtpreis brutto</strong></td><td></td><td><strong>59.500,00 €</strong></td></tr><tr><td>− Anzahlung brutto</td><td></td><td>11.900,00 €</td></tr><tr><td><strong>= Restforderung</strong></td><td></td><td><strong>47.600,00 €</strong></td></tr><tr><td>Umsatzsteuer noch zu buchen</td><td>9.500,00 − 1.900,00 (bereits bei Anzahlung gebucht)</td><td>7.600,00 €</td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Forderungen aus Lieferungen und Leistungen</td><td>47.600,00 €</td><td>Umsatzerlöse</td><td>50.000,00 €</td></tr><tr><td>Erhaltene Anzahlungen</td><td>10.000,00 €</td><td>Umsatzsteuer</td><td>7.600,00 €</td></tr></tbody></table><p>Der Umsatzerlös wird in voller Höhe gebucht, die Umsatzsteuer nur mit dem Rest von 7.600,00 €. Zusammen mit den 1.900,00 € aus der Anzahlung ergeben sich die 9.500,00 € der Schlussrechnung. Bei Zahlung des Rests:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>47.600,00 €</td><td>Forderungen aus Lieferungen und Leistungen</td><td>47.600,00 €</td></tr></tbody></table></div>"
+  },
+  {
+   "h2": "Geleistete Anzahlung beim Käufer (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Händler bestellt Waren für netto 40.000 € und überweist 20 % des Nettopreises als Anzahlung, dazu die Umsatzsteuer. Später werden die Waren geliefert. Buche die Anzahlung und die Eingangsrechnung.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Anzahlung 40.000 × 0,20 = 8.000,00 €, Vorsteuer 8.000,00 × 0,19 = 1.520,00 €, Überweisung 9.520,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Geleistete Anzahlungen</td><td>8.000,00 €</td><td>Bank</td><td>9.520,00 €</td></tr><tr><td>Vorsteuer</td><td>1.520,00 €</td><td></td><td></td></tr></tbody></table><p><strong>Schritt 2:</strong> Die Eingangsrechnung lautet auf netto 40.000 € und Umsatzsteuer 7.600,00 €, zusammen 47.600,00 €. Davon sind 9.520,00 € bereits bezahlt, offen bleiben 38.080,00 €. Die Vorsteuer steht schon mit 1.520,00 € in den Büchern, gebucht wird nur der Rest von 6.080,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Wareneingang</td><td>40.000,00 €</td><td>Geleistete Anzahlungen</td><td>8.000,00 €</td></tr><tr><td>Vorsteuer</td><td>6.080,00 €</td><td>Verbindlichkeiten aus Lieferungen und Leistungen</td><td>38.080,00 €</td></tr></tbody></table></div>"
+  },
+  {
+   "h2": "Anzahlung in Prozent und Schlussrechnung (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Werbestudio vereinbart einen Auftrag über netto 80.000 €. Vertraglich fällig sind 30 % des Nettopreises als Anzahlung, die der Auftraggeber zuzüglich Umsatzsteuer überweist. Buche den Eingang der Anzahlung und die Schlussrechnung.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Anzahlung netto 80.000 × 0,30 = 24.000,00 €, Umsatzsteuer 24.000,00 × 0,19 = 4.560,00 €, Zahlungseingang 28.560,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>28.560,00 €</td><td>Erhaltene Anzahlungen</td><td>24.000,00 €</td></tr><tr><td></td><td></td><td>Umsatzsteuer</td><td>4.560,00 €</td></tr></tbody></table><p><strong>Schritt 2:</strong> Schlussrechnung: netto 80.000 € + Umsatzsteuer 15.200,00 € = 95.200,00 € brutto. Abzüglich der Anzahlung von 28.560,00 € bleibt eine Forderung von 66.640,00 €. Die restliche Umsatzsteuer beträgt 15.200,00 − 4.560,00 = 10.640,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Forderungen aus Lieferungen und Leistungen</td><td>66.640,00 €</td><td>Umsatzerlöse</td><td>80.000,00 €</td></tr><tr><td>Erhaltene Anzahlungen</td><td>24.000,00 €</td><td>Umsatzsteuer</td><td>10.640,00 €</td></tr></tbody></table><p>Kontrolle: Beide Seiten ergeben 90.640,00 €. Eine Buchung, die Forderung und Anzahlung nicht gemeinsam erfasst, bleibt unausgeglichen.</p></div>"
+  },
+  {
+   "h2": "Anzahlung auf Anlagen: Maschine im Bau (Aufgabe 5)",
+   "html": "<p>Bei Anlagegütern buchst du die Anzahlung nicht auf ein Warenkonto, sondern auf „Geleistete Anzahlungen“. In der Bilanz steht sie bei den Sachanlagen als „geleistete Anzahlungen und Anlagen im Bau“.</p><h3>Aufgabe 5</h3><p>Ein Unternehmen bestellt eine Fertigungsmaschine für netto 120.000 €. Bei Auftragserteilung werden 25 % des Nettopreises zuzüglich Umsatzsteuer angezahlt. Nach der Lieferung wird der Rest per Rechnung beglichen. Buche beide Vorgänge.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Anzahlung 120.000 × 0,25 = 30.000,00 €, Vorsteuer 30.000,00 × 0,19 = 5.700,00 €, Zahlung 35.700,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Geleistete Anzahlungen</td><td>30.000,00 €</td><td>Bank</td><td>35.700,00 €</td></tr><tr><td>Vorsteuer</td><td>5.700,00 €</td><td></td><td></td></tr></tbody></table><p><strong>Schritt 2:</strong> Die Maschine wird geliefert. Rechnung: netto 120.000 €, Vorsteuer 22.800,00 €, brutto 142.800,00 €. Nach Abzug der Anzahlung von 35.700,00 € bleibt eine Verbindlichkeit von 107.100,00 €. Vorsteuer wird nur noch mit 17.100,00 € gebucht.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Technische Anlagen und Maschinen</td><td>120.000,00 €</td><td>Geleistete Anzahlungen</td><td>30.000,00 €</td></tr><tr><td>Vorsteuer</td><td>17.100,00 €</td><td>Verbindlichkeiten aus Lieferungen und Leistungen</td><td>107.100,00 €</td></tr></tbody></table><p>Die Anschaffungskosten der Maschine betragen 120.000 € netto, nicht nur der Restbetrag. Die Anzahlung gehört zum Kaufpreis und wird mit umgebucht. Mehr zur Bewertung findest du unter <a href=\"/lernen/anschaffungskosten\">Anschaffungskosten berechnen</a>.</p></div>"
+  },
+  {
+   "h2": "Bilanzausweis und Zahllast (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Zum 31. Dezember bestehen folgende Anzahlungen: für die Maschine aus Aufgabe 5 sind 30.000 € bezahlt, die Maschine ist noch nicht geliefert. Auf bestellte Waren sind 8.000 € angezahlt. Ein Kunde hat 10.000 € netto auf einen noch nicht ausgelieferten Auftrag angezahlt. Wo erscheinen die Beträge in der Bilanz?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Sachverhalt</th><th>Bilanzposten</th><th>Seite</th><th>Betrag</th></tr></thead><tbody><tr><td>Anzahlung auf Maschine</td><td>Sachanlagen: geleistete Anzahlungen und Anlagen im Bau (A.II.4)</td><td>Aktiva</td><td>30.000,00 €</td></tr><tr><td>Anzahlung auf Waren</td><td>Vorräte: geleistete Anzahlungen (B.I.4)</td><td>Aktiva</td><td>8.000,00 €</td></tr><tr><td>Anzahlung des Kunden</td><td>Verbindlichkeiten: erhaltene Anzahlungen auf Bestellungen (C.3)</td><td>Passiva</td><td>10.000,00 €</td></tr></tbody></table><p>Geleistete Anzahlungen werden getrennt nach Anlage- und Umlaufvermögen ausgewiesen. Die erhaltene Anzahlung ist kein Ertrag, denn der Gewinn ist am Stichtag noch nicht realisiert. Die darin enthaltene Umsatzsteuer steht auf dem Umsatzsteuerkonto und fließt in die Zahllast.</p></div><h3>Aufgabe 7</h3><p>Im Dezember erhält ein Unternehmen die Anzahlung von 11.900 € brutto aus Aufgabe 1. Die Lieferung erfolgt erst im Februar. Daneben verkauft es im Dezember Waren für netto 20.000 € und kauft Waren für netto 8.000 € ein. Wie hoch ist die Zahllast für Dezember?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Umsatzsteuer auf die Anzahlung</td><td>\\( 11.900 \\cdot 19 \\div 119 \\)</td><td>1.900,00 €</td></tr><tr><td>Umsatzsteuer auf die Verkäufe</td><td>20.000 × 0,19</td><td>3.800,00 €</td></tr><tr><td><strong>Umsatzsteuer gesamt</strong></td><td></td><td><strong>5.700,00 €</strong></td></tr><tr><td>− Vorsteuer</td><td>8.000 × 0,19</td><td>1.520,00 €</td></tr><tr><td><strong>= Zahllast</strong></td><td></td><td><strong>4.180,00 €</strong></td></tr></tbody></table><p>Die Umsatzsteuer der Anzahlung gehört schon in die Voranmeldung des Dezembers, obwohl erst im Februar geliefert wird. Die Rechnung dazu findest du ausführlich bei den <a href=\"/lernen/umsatzsteuer-zahllast-uebungen\">Übungen zur Zahllast</a>.</p></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Gesamtbetrag prüfen:</strong> Anzahlung und Rest müssen zusammen den Bruttopreis der Schlussrechnung ergeben.</li><li><strong>Umsatzsteuer nicht doppelt buchen:</strong> In der Schlussrechnung steht nur der Steuerrest, nicht die volle Steuer. Das gilt für Umsatzsteuer und Vorsteuer.</li><li><strong>Beide Seiten gleich:</strong> Bei der Schlussrechnung des Verkäufers muss Forderung plus Anzahlung gleich Erlös plus Steuerrest sein. Beim Käufer gilt dasselbe für Kaufpreis plus Vorsteuerrest gegen Anzahlung plus Verbindlichkeit.</li><li><strong>Seite im Blick behalten:</strong> Geleistete Anzahlung = Aktiva, erhaltene Anzahlung = Passiva.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Erhaltene Anzahlung brutto</td><td>Erhaltene Anzahlungen 10.000 €, Umsatzsteuer 1.900 €</td></tr><tr><td>2</td><td>Schlussrechnung Verkäufer</td><td>Restforderung 47.600 €, Steuerrest 7.600 €</td></tr><tr><td>3</td><td>Geleistete Anzahlung Ware</td><td>Verbindlichkeit 38.080 €, Vorsteuerrest 6.080 €</td></tr><tr><td>4</td><td>Anzahlung 30 %</td><td>Restforderung 66.640 €, Steuerrest 10.640 €</td></tr><tr><td>5</td><td>Anzahlung auf Anlage</td><td>Verbindlichkeit 107.100 €, Vorsteuerrest 17.100 €</td></tr><tr><td>6</td><td>Bilanzausweis</td><td>A.II.4, B.I.4 (Aktiva), C.3 (Passiva)</td></tr><tr><td>7</td><td>Zahllast Dezember</td><td>4.180,00 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die erhaltene Anzahlung als Umsatzerlös buchen. Solange nicht geliefert ist, ist sie eine Verbindlichkeit, kein Ertrag.",
+  "Die Anzahlung brutto auf „Erhaltene Anzahlungen“ buchen. Auf das Anzahlungskonto gehört der Nettobetrag, die Umsatzsteuer wird getrennt gebucht.",
+  "In der Schlussrechnung die volle Umsatzsteuer oder Vorsteuer noch einmal buchen. Es bleibt nur der Rest nach Abzug der Steuer aus der Anzahlung.",
+  "Die Anzahlung bei der Anschaffung der Maschine vergessen. Die Anschaffungskosten sind der gesamte Nettopreis, nicht nur der Restbetrag.",
+  "Geleistete Anzahlungen ohne Unterscheidung ausweisen. Sie stehen je nach Zweck bei den Sachanlagen (A.II.4) oder bei den Vorräten (B.I.4)."
+ ],
+ "faq": [
+  {
+   "q": "Wie bucht man eine erhaltene Anzahlung?",
+   "a": "Der Verkäufer bucht bei Zahlungseingang „Bank an Erhaltene Anzahlungen (netto) und Umsatzsteuer“. Die Anzahlung ist bis zur Lieferung eine Verbindlichkeit und kein Umsatzerlös. Die Umsatzsteuer entsteht schon mit der Vereinnahmung."
+  },
+  {
+   "q": "Wie bucht man eine geleistete Anzahlung?",
+   "a": "Der Käufer bucht „Geleistete Anzahlungen und Vorsteuer an Bank“. Den Vorsteuerabzug hat er, sobald ihm die Rechnung vorliegt und er gezahlt hat. Bei Lieferung wird die Anzahlung auf das Anlage- oder Wareneingangskonto umgebucht."
+  },
+  {
+   "q": "Wie wird die Anzahlung in der Schlussrechnung berücksichtigt?",
+   "a": "Der volle Preis wird als Umsatzerlös gebucht. Die erhaltene Anzahlung wird gegen die Forderung aufgelöst, die bereits gebuchte Umsatzsteuer wird nicht doppelt erfasst. In der Endabrechnung muss kenntlich sein, dass über die Anzahlung schon abgerechnet wurde."
+  },
+  {
+   "q": "Wo stehen Anzahlungen in der Bilanz?",
+   "a": "Geleistete Anzahlungen stehen auf der Aktivseite, getrennt nach Anlage- und Umlaufvermögen, etwa als „geleistete Anzahlungen und Anlagen im Bau“ bei den Sachanlagen oder bei den Vorräten. Erhaltene Anzahlungen auf Bestellungen stehen passiv unter den Verbindlichkeiten."
+  },
+  {
+   "q": "Wann entsteht die Umsatzsteuer bei einer Anzahlung?",
+   "a": "Wird das Entgelt oder ein Teil davon vor Ausführung der Leistung vereinnahmt, entsteht die Umsatzsteuer insoweit schon mit Ablauf des Voranmeldungszeitraums, in dem die Anzahlung vereinnahmt wird."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Kunde zahlt 5.950 € brutto an (19 %). Wie hoch ist der Betrag auf dem Konto „Erhaltene Anzahlungen“?",
+   "o": [
+    "5.950 €",
+    "5.000 €",
+    "4.819,50 €",
+    "1.130,50 €"
+   ],
+   "r": 1,
+   "e": "\\( 5.950 \\div 1{,}19 = 5.000 \\) € netto. Dieser Betrag steht auf dem Anzahlungskonto, die Umsatzsteuer von 950 € wird getrennt gebucht."
+  },
+  {
+   "q": "Wie wird eine erhaltene Anzahlung vor der Lieferung behandelt?",
+   "o": [
+    "Als Umsatzerlös",
+    "Als sonstiger Ertrag",
+    "Als Verbindlichkeit",
+    "Als Forderung"
+   ],
+   "r": 2,
+   "e": "Solange die Leistung nicht erbracht ist, gibt es keinen Ertrag. Die erhaltene Anzahlung steht als Verbindlichkeit (C.3) auf der Passivseite."
+  },
+  {
+   "q": "Wohin gehört eine Anzahlung auf eine noch nicht gelieferte Maschine in der Bilanz?",
+   "o": [
+    "Sachanlagen: geleistete Anzahlungen und Anlagen im Bau",
+    "Vorräte",
+    "Verbindlichkeiten",
+    "Eigenkapital"
+   ],
+   "r": 0,
+   "e": "Geleistete Anzahlungen stehen aktiv, bei Anlagegütern unter den Sachanlagen (A.II.4), bei Waren unter den Vorräten (B.I.4)."
+  }
+ ],
+ "verwandt": [
+  "anzahlungen-buchen",
+  "umsatzsteuer-vorsteuer-buchen",
+  "umsatzsteuer-zahllast-uebungen",
+  "buchungssaetze-uebungen",
+  "bilanz"
+ ],
+ "ask": "wie man Anzahlungen bucht – mit Übungsaufgaben zu erhaltenen und geleisteten Anzahlungen, Umsatzsteuer, Schlussrechnung und Bilanzausweis"
+}

@@ -1,0 +1,179 @@
+{
+ "thema": "ebit-ebitda-uebungen",
+ "name": "EBIT und EBITDA üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "ebit-ebitda-uebungen-1",
+   "art": "definition",
+   "aussage": "EBIT ist der Gewinn (Ergebnis der gewöhnlichen Geschäftstätigkeit) vor Zinsen bzw. Finanzergebnis und Ertragsteuern (Operating Income). Er zeigt die operative Ertragskraft unabhängig von der Finanzierung und erleichtert den Vergleich von Unternehmen mit unterschiedlicher Verschuldung.",
+   "schlagworte": [
+    "EBIT",
+    "Operating Income",
+    "Ertragskraft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Earnings before Interest and Taxes (EBIT)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/earnings-interest-and-taxes-ebit-33227",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "EBIT ähnelt dem in Deutschland üblichen Betriebsergebnis. EBT (Earnings before Taxes) ist dagegen nach Zinsen, aber vor Steuern gemessen.",
+   "schlagworte": [
+    "Betriebsergebnis",
+    "EBT"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Earnings before Interest and Taxes (EBIT)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/earnings-interest-and-taxes-ebit-33227",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-3",
+   "art": "definition",
+   "aussage": "EBITDA ist das Ergebnis vor Zinsen, Steuern sowie Abschreibungen auf Sachanlagen und immaterielle Vermögensgegenstände. Es neutralisiert Unterschiede in Abschreibungspolitik, Verschuldung und Steuereffekten.",
+   "schlagworte": [
+    "EBITDA",
+    "Abschreibungen",
+    "Vergleichbarkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Earnings before Interest, Taxes, Depreciation and Amortization (EBITDA)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/earnings-interest-taxes-depreciation-and-amortization-ebitda-35471",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Die Bausteine stehen in der GuV nach § 275 Abs. 2 HGB (Gesamtkostenverfahren) einzeln: Abschreibungen (Nr. 7), Zinsen und ähnliche Aufwendungen (Nr. 13), Steuern vom Einkommen und vom Ertrag (Nr. 14), Jahresüberschuss (Nr. 17).",
+   "schlagworte": [
+    "§ 275 HGB",
+    "GuV",
+    "Zinsaufwand"
+   ],
+   "quelle": {
+    "name": "HGB § 275",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "EBITDA ist keine Zahlungsgröße: Investitionen, Steuerzahlungen und Veränderungen des Working Capital sind darin nicht berücksichtigt; der Cashflow ist als Einzahlungsüberschuss definiert.",
+   "schlagworte": [
+    "Cashflow",
+    "Kritik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-6",
+   "art": "formel",
+   "aussage": "Das EBT (Earnings before Taxes) ergibt sich, indem vom EBIT der Saldo aus Zinserträgen und Zinsaufwendungen abgezogen wird; es soll Ertragskraft-Vergleiche ohne Verzerrung durch unterschiedliche Steuersysteme ermöglichen: `\\text{EBT} = \\text{EBIT} - (\\text{Zinsaufwand} - \\text{Zinserträge})`.",
+   "schlagworte": [
+    "EBT",
+    "Zinssaldo"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Earnings before Taxes (EBT)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/ebt-35201",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-7",
+   "art": "definition",
+   "aussage": "Die EBIT-Marge wird auch als Brutto-Umsatzrentabilität bezeichnet.",
+   "schlagworte": [
+    "EBIT-Marge",
+    "Umsatzrentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: EBIT-Marge",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/ebit-marge-54483",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-8",
+   "art": "formel",
+   "aussage": "`\\text{EBIT-Marge} = \\frac{\\text{EBIT}}{\\text{Umsatzerlöse}} \\cdot 100`; Beispiel: EBIT 490.000 € bei 4.900.000 € Umsatz ergibt 10 %. Analog: `\\text{EBITDA-Marge} = \\frac{\\text{EBITDA}}{\\text{Umsatzerlöse}} \\cdot 100`.",
+   "schlagworte": [
+    "EBIT-Marge",
+    "EBITDA-Marge",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-9",
+   "art": "formel",
+   "aussage": "Beispiel (retrograd): Jahresüberschuss 300.000 € + Ertragsteuern 120.000 € = EBT 420.000 €; + Zinsaufwand 80.000 € − Zinserträge 10.000 € = EBIT 490.000 €; + Abschreibungen 150.000 € = EBITDA 640.000 €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "retrograde Ermittlung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Die Gliederung der GuV in § 275 HGB enthält keine Posten „EBIT“ oder „EBITDA“; diese Kennzahlen werden aus den gesetzlichen Posten abgeleitet und sind nicht gesetzlich normiert.",
+   "schlagworte": [
+    "keine HGB-Kennzahl",
+    "Ableitung"
+   ],
+   "quelle": {
+    "name": "HGB § 275",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Beim Umsatzkostenverfahren stecken die Abschreibungen in den Funktionskosten (Herstellungs-, Vertriebs-, Verwaltungskosten); für das EBITDA müssen sie aus anderen Angaben, etwa dem Anlagenspiegel, ergänzt werden.",
+   "schlagworte": [
+    "Umsatzkostenverfahren",
+    "Abschreibungen",
+    "EBITDA"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "ebit-ebitda-uebungen-12",
+   "art": "methode",
+   "aussage": "In der Erfolgsanalyse werden zunächst ordentliche, wiederkehrende Ergebnisse von einmaligen und periodenfremden Posten getrennt; danach beurteilt man Rentabilitätskennzahlen (Eigenkapital-, Gesamtkapital-, Umsatzrentabilität) im Zeit- und Betriebsvergleich.",
+   "schlagworte": [
+    "Erfolgsanalyse",
+    "Bereinigung",
+    "Rentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzanalyse-30674",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "thema": "mittelwert-median-uebungen",
+ "name": "Mittelwert Median üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "mittelwert-median-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Erwartungswert ist ein Grundbegriff der Wahrscheinlichkeitsrechnung und ein Lagemaß der Wahrscheinlichkeitsverteilung.",
+   "schlagworte": [
+    "Lagemaß",
+    "Wahrscheinlichkeitsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-36155",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Bei Gleichverteilung auf endlich vielen Ausprägungen entspricht der Erwartungswert dem arithmetischen Mittel.",
+   "schlagworte": [
+    "arithmetisches Mittel",
+    "Gleichverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungswert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungswert-36155",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Bei der Normalverteilung ist der Parameter `\\mu` der Erwartungswert; er fällt mit Modus und Median zusammen, weil die Dichte symmetrisch zu `x = \\mu` ist.",
+   "schlagworte": [
+    "Normalverteilung",
+    "Median",
+    "Modus"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Bei asymmetrischen Verteilungen fallen Erwartungswert und Median auseinander: Bei linkssteilen (rechtsschiefen) Verteilungen ist der Median kleiner als der Erwartungswert, bei rechtssteilen (linksschiefen) ist es umgekehrt.",
+   "schlagworte": [
+    "Schiefe",
+    "Median",
+    "linkssteil"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Schiefe",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/schiefe-45767",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Die Dichte ist glockenförmig und symmetrisch zu x = \\mu; \\mu ist zugleich Modus und Median; die Wendepunkte liegen bei \\mu \\pm \\sigma.",
+   "schlagworte": [
+    "Symmetrie",
+    "Wendepunkte",
+    "Median"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Spannweite ist die Differenz aus größter und kleinster Ausprägung eines quantitativen Merkmals; sie ist ein einfaches Streuungsmaß, reagiert aber stark auf Ausreißer.",
+   "schlagworte": [
+    "Spannweite",
+    "Ausreißer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spannweite",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spannweite-43726",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-7",
+   "art": "definition",
+   "aussage": "Die durchschnittliche absolute Abweichung ist der Durchschnitt der Beträge der Abweichungen vom Median (teils auch vom arithmetischen Mittel), `d = \\frac{1}{n}\\sum_{i=1}^{n} |x_i - m|`; sie ist für einen Datensatz stets kleiner oder gleich der empirischen Standardabweichung.",
+   "schlagworte": [
+    "mittlere absolute Abweichung",
+    "Median"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: durchschnittliche absolute Abweichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/durchschnittliche-absolute-abweichung-34083",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-8",
+   "art": "formel",
+   "aussage": "Empirische Varianz: s_x^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2.",
+   "schlagworte": [
+    "empirisch",
+    "Mittelwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-9",
+   "art": "definition",
+   "aussage": "Preisindizes sind gewogene arithmetische Mittel von Preismesszahlen einzelner Waren und Dienstleistungen (Basisjahr = 100); Genauigkeit sollen ein repräsentativer Warenkorb und ein möglichst aktuelles Wägungsschema sichern.",
+   "schlagworte": [
+    "Preisindex",
+    "Messzahl",
+    "Warenkorb",
+    "Wägungsschema"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisindex",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisindex-45424",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-10",
+   "art": "formel",
+   "aussage": "Der durchschnittliche Lagerbestand ist im einfachsten Fall das arithmetische Mittel der Eckbestände, z. B. (AB + EB)/2; genauer sind Mittel aus Monats- oder Quartalsendbeständen, exakt nur das gewogene Mittel aller tatsächlichen Bestände.",
+   "schlagworte": [
+    "Durchschnittsbestand"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Durchschnittsbestand",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/durchschnittsbestand-33671",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-11",
+   "art": "definition",
+   "aussage": "Als armutsgefährdet gilt, wessen Nettoäquivalenzeinkommen weniger als 60 % des Medianeinkommens beträgt; die Schwelle hängt von Anzahl und Alter der Haushaltsmitglieder ab.",
+   "schlagworte": [
+    "Armutsgefährdung",
+    "60 % des Medians",
+    "Armutsgefährdungsquote"
+   ],
+   "quelle": {
+    "name": "Destatis: Lebensbedingungen und Armutsgefährdung",
+    "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Lebensbedingungen-Armutsgefaehrdung/_inhalt.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "mittelwert-median-uebungen-12",
+   "art": "definition",
+   "aussage": "Der WACC (Weighted Average Cost of Capital) ist ein gewichteter Gesamtkapitalkostensatz, das gewichtete arithmetische Mittel aus Eigenkapital- und Fremdkapitalkostensatz; Gewichte sind die Anteile von Eigen- und Fremdkapital am Gesamtkapital.",
+   "schlagworte": [
+    "WACC",
+    "Gesamtkapitalkostensatz",
+    "Gewichtung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: WACC",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wacc-50279",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "slug": "kostenaufloesung-uebungen",
+ "name": "Kostenauflösung Übungen",
+ "title": "Kostenauflösung: Fixe und variable Kosten – Übungen",
+ "meta": "Fixe und variable Kosten trennen: 7 Übungen mit Lösung – Hoch-Tief-Methode, Kostenfunktion, Stückkosten, Fixkostendegression, Mischkosten. Kostenlos.",
+ "h1": "Fixe und variable Kosten trennen: Übungen mit Lösungen",
+ "kurz": "Bei der Kostenauflösung teilst du die Gesamtkosten in fixe und variable Kosten. Mit der Hoch-Tief-Methode rechnest du \\(k_{v}\\) = (\\(K_{2}\\) − \\(K_{1}\\)) \\(\\div\\) (\\(x_{2}\\) − \\(x_{1}\\)) und \\(K_{f}\\) = \\(K_{1}\\) − \\(k_{v}\\) · \\(x_{1}\\). Hier findest du 7 Aufgaben mit Lösung zu Kostenfunktion, Stückkosten, Fixkostendegression und Mischkosten.",
+ "keywords": [
+  "Kostenauflösung Übungen",
+  "fixe und variable Kosten trennen",
+  "Hoch-Tief-Methode Aufgaben",
+  "Differenzenquotient Kostenauflösung",
+  "Kostenfunktion aufstellen Übung",
+  "Fixkostendegression Aufgaben",
+  "Mischkosten Beispiel",
+  "Stückkosten berechnen Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: Kosten in fix und variabel zerlegen",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/fixe-und-variable-kosten\">Fixe und variable Kosten</a>. Für die Übungen brauchst du nur diese Bausteine:</p><ul><li><strong>Gesamtkosten:</strong> K(x) = \\(K_{f}\\) + \\(k_{v}\\) · x. Die Fixkosten \\(K_{f}\\) hängen nicht von der Menge ab, die variablen Stückkosten \\(k_{v}\\) sind bei proportionalem Verlauf konstant.</li><li><strong>Kostenauflösung aus zwei Beobachtungen</strong> (\\(x_{1}\\), \\(K_{1}\\)) und (\\(x_{2}\\), \\(K_{2}\\)): \\(k_{v}\\) = (\\(K_{2}\\) − \\(K_{1}\\)) \\(\\div\\) (\\(x_{2}\\) − \\(x_{1}\\)) und \\(K_{f}\\) = \\(K_{1}\\) − \\(k_{v}\\) · \\(x_{1}\\). Der Bruch heißt Differenzenquotient.</li><li><strong>Hoch-Tief-Methode:</strong> Du nimmst als zwei Beobachtungen den Monat mit der höchsten und den mit der niedrigsten Menge.</li><li><strong>Stückkosten:</strong> k = K \\(\\div\\) x = \\(K_{f}\\) \\(\\div\\) x + \\(k_{v}\\). Die fixen Stückkosten \\(K_{f}\\) \\(\\div\\) x sinken mit wachsender Menge (Fixkostendegression).</li></ul><div class=\"merke\">Erst die variablen Stückkosten (Steigung) bestimmen, dann die Fixkosten (Achsenabschnitt). Nie in umgekehrter Reihenfolge.</div>"
+  },
+  {
+   "h2": "Kostenauflösung mit der Hoch-Tief-Methode (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Betrieb hat in sechs Monaten diese Mengen und Gesamtkosten erfasst. Löse die Kosten mit der Hoch-Tief-Methode in fixe und variable Kosten auf.</p><table><thead><tr><th>Monat</th><th>Menge (Stück)</th><th>Gesamtkosten (€)</th></tr></thead><tbody><tr><td>Januar</td><td>800</td><td>36.400</td></tr><tr><td>Februar</td><td>1.000</td><td>38.000</td></tr><tr><td>März</td><td>1.400</td><td>41.200</td></tr><tr><td>April</td><td>1.800</td><td>44.400</td></tr><tr><td>Mai</td><td>1.200</td><td>39.600</td></tr><tr><td>Juni</td><td>1.600</td><td>42.800</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Höchste Menge: April mit 1.800 Stück und 44.400 €. Niedrigste Menge: Januar mit 800 Stück und 36.400 €.</p><p>Variable Stückkosten: \\(k_{v}\\) = (44.400 − 36.400) \\(\\div\\) (1.800 − 800) = 8.000 \\(\\div\\) 1.000 = <strong>8 €</strong> pro Stück.</p><p>Fixkosten: \\(K_{f}\\) = 44.400 − 8 · 1.800 = <strong>30.000 €</strong>. Probe mit dem Tiefpunkt: 36.400 − 8 · 800 = 30.000. Beide Wege müssen dasselbe ergeben.</p></div>"
+  },
+  {
+   "h2": "Kostenfunktion aufstellen und anwenden (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Stelle mit dem Ergebnis aus Aufgabe 1 die Kostenfunktion auf. Wie hoch sind die Gesamtkosten bei 2.200 und bei 1.500 Stück? Bei welcher Menge betragen die Gesamtkosten 54.000 €?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Kostenfunktion lautet <strong>K(x) = 30.000 + 8 · x</strong>. Mehr dazu auf der Seite <a href=\"/lernen/kostenfunktion\">Kostenfunktion</a>.</p><ul><li>K(2.200) = 30.000 + 8 · 2.200 = <strong>47.600 €</strong></li><li>K(1.500) = 30.000 + 8 · 1.500 = <strong>42.000 €</strong></li><li>Menge bei 54.000 €: (54.000 − 30.000) \\(\\div\\) 8 = <strong>3.000 Stück</strong></li></ul></div>"
+  },
+  {
+   "h2": "Stückkosten bei verschiedenen Mengen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne die Stückkosten bei 500, 1.000, 2.000, 3.000 und 4.000 Stück, getrennt nach fixen und variablen Anteilen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> k = \\(K_{f}\\) \\(\\div\\) x + \\(k_{v}\\)</p><table><thead><tr><th>Menge</th><th>Fixe Stückkosten</th><th>Variable Stückkosten</th><th>Stückkosten</th></tr></thead><tbody><tr><td>500</td><td>60,00 €</td><td>8,00 €</td><td><strong>68,00 €</strong></td></tr><tr><td>1.000</td><td>30,00 €</td><td>8,00 €</td><td><strong>38,00 €</strong></td></tr><tr><td>2.000</td><td>15,00 €</td><td>8,00 €</td><td><strong>23,00 €</strong></td></tr><tr><td>3.000</td><td>10,00 €</td><td>8,00 €</td><td><strong>18,00 €</strong></td></tr><tr><td>4.000</td><td>7,50 €</td><td>8,00 €</td><td><strong>15,50 €</strong></td></tr></tbody></table><p>Die variablen Stückkosten bleiben bei jeder Menge gleich. Nur der fixe Anteil sinkt, und er bestimmt den Verlauf der gesamten Stückkosten.</p></div>"
+  },
+  {
+   "h2": "Fixkostendegression, Leer- und Nutzkosten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>(a) Um wie viel Euro sinken die Stückkosten, wenn die Menge von 1.000 auf 2.000 Stück steigt? (b) Die Kapazität beträgt 4.000 Stück, produziert werden 3.000. Wie hoch sind Leer- und Nutzkosten?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Fixe Stückkosten bei 1.000 Stück: 30.000 \\(\\div\\) 1.000 = 30 €. Bei 2.000 Stück: 30.000 \\(\\div\\) 2.000 = 15 €. Die Stückkosten sinken um <strong>15 €</strong>. Das ist reine Fixkostendegression, die variablen Stückkosten ändern sich nicht.</p><p><strong>Lösung (b):</strong> Nutzkosten = \\(K_{f}\\) · x \\(\\div\\) \\(x_{max}\\) = 30.000 · 3.000 \\(\\div\\) 4.000 = <strong>22.500 €</strong>. Leerkosten = \\(K_{f}\\) · (\\(x_{max}\\) − x) \\(\\div\\) \\(x_{max}\\) = 30.000 · 1.000 \\(\\div\\) 4.000 = <strong>7.500 €</strong>. Zusammen ergeben sie wieder die Fixkosten von 30.000 €.</p></div>"
+  },
+  {
+   "h2": "Mischkosten erkennen und auflösen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>(a) Ordne zu, ob die Kosten fix, variabel oder Mischkosten sind: Fertigungsmaterial, Miete der Halle, Stromrechnung mit Grundgebühr und Verbrauchspreis, Stücklohn, Gehalt des Meisters, Wartungsvertrag mit Pauschale plus Abrechnung nach Betriebsstunden. (b) Die Stromrechnung betrug bei 4.000 kWh 1.800 € und bei 10.000 kWh 3.600 €. Löse sie auf und berechne die Kosten für 7.000 kWh.</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong></p><table><thead><tr><th>Kostenart</th><th>Verhalten</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td>variabel</td></tr><tr><td>Miete der Halle</td><td>fix</td></tr><tr><td>Stromrechnung mit Grundgebühr</td><td>Mischkosten</td></tr><tr><td>Stücklohn</td><td>variabel</td></tr><tr><td>Gehalt des Meisters</td><td>fix</td></tr><tr><td>Wartungsvertrag mit Pauschale und Betriebsstunden</td><td>Mischkosten</td></tr></tbody></table><p><strong>Lösung (b):</strong> \\(k_{v}\\) = (3.600 − 1.800) \\(\\div\\) (10.000 − 4.000) = 1.800 \\(\\div\\) 6.000 = <strong>0,30 € je kWh</strong>. \\(K_{f}\\) = 1.800 − 0,30 · 4.000 = <strong>600 €</strong> Grundgebühr. Für 7.000 kWh: 600 + 0,30 · 7.000 = <strong>2.700 €</strong>.</p></div><div class=\"merke\">Mischkosten sind keine eigene Rechenart: Du löst sie wie jede andere Kostenart mit zwei Beobachtungen auf und teilst sie dann auf.</div>"
+  },
+  {
+   "h2": "Anwendung und Grenzen (Aufgaben 6 und 7)",
+   "html": "<h3>Aufgabe 6</h3><p>Das Produkt wird für 14 € verkauft. Berechne mit den Ergebnissen aus Aufgabe 1 den Deckungsbeitrag je Stück, die Break-even-Menge, den Break-even-Umsatz und den Gewinn bei 6.000 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> db = 14 − 8 = <strong>6 €</strong>. Break-even-Menge = 30.000 \\(\\div\\) 6 = <strong>5.000 Stück</strong>, Umsatz 5.000 · 14 = <strong>70.000 €</strong>. Gewinn bei 6.000 Stück: 6 · 6.000 − 30.000 = <strong>6.000 €</strong>. Mehr dazu unter <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div><h3>Aufgabe 7</h3><p>Im Januar (Tiefpunkt) sind einmalig 500 € Reparaturkosten angefallen, die in den 36.400 € nicht enthalten waren. Der Buchhalter rechnet den Monat mit 36.900 € in die Hoch-Tief-Methode. Wie ändert sich das Ergebnis, und welche Abweichung ergibt sich bei 1.400 Stück?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\(k_{v}\\) = (44.400 − 36.900) \\(\\div\\) 1.000 = <strong>7,50 €</strong>, \\(K_{f}\\) = 44.400 − 7,50 · 1.800 = <strong>30.900 €</strong>. Prognose für 1.400 Stück: 41.400 €, tatsächlich 41.200 €, Abweichung <strong>200 €</strong>.</p><p>Die Hoch-Tief-Methode nutzt nur zwei Werte. Ein Ausreißer an einem der beiden Punkte verfälscht das gesamte Ergebnis. Sie setzt außerdem voraus, dass die Kostenbeziehungen im Zeitablauf konstant bleiben. Bei sprungfixen Kosten (siehe <a href=\"/lernen/sprungfixe-kosten\">Sprungfixe Kosten</a>) liegen die Punkte womöglich in verschiedenen Stufen. Verlässlicher ist die Regression über viele Beobachtungen.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Probe mit beiden Punkten:</strong> Setze Hoch- und Tiefpunkt in K(x) ein. Beide Gesamtkosten müssen genau herauskommen.</li><li><strong>Stückkosten-Plausibilität:</strong> Die Stückkosten liegen immer über den variablen Stückkosten und nähern sich ihnen bei wachsender Menge an.</li><li><strong>Einheiten:</strong> \\(k_{v}\\) ist ein Betrag je Stück, \\(K_{f}\\) ein Betrag je Periode.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Hoch-Tief-Methode</td><td>\\(k_{v}\\) = 8 € · \\(K_{f}\\) = 30.000 €</td></tr><tr><td>2</td><td>Kostenfunktion</td><td>K(x) = 30.000 + 8x · 47.600 € · 42.000 € · 3.000 Stück</td></tr><tr><td>3</td><td>Stückkosten</td><td>68,00 € · 38,00 € · 23,00 € · 18,00 € · 15,50 €</td></tr><tr><td>4</td><td>Degression, Leer-/Nutzkosten</td><td>−15 € · 7.500 € · 22.500 €</td></tr><tr><td>5</td><td>Mischkosten (Strom)</td><td>0,30 € je kWh · 600 € · 2.700 €</td></tr><tr><td>6</td><td>Break-even</td><td>5.000 Stück · 70.000 € · Gewinn 6.000 €</td></tr><tr><td>7</td><td>Grenzen der Methode</td><td>Abweichung 200 € bei 1.400 Stück</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Fixkosten vor den variablen Stückkosten berechnen. Du brauchst \\(k_{v}\\) als Steigung, um daraus \\(K_{f}\\) zu bestimmen.",
+  "Bei der Hoch-Tief-Methode die höchsten Kosten statt der höchsten Menge wählen. Maßgeblich sind die Beschäftigungswerte, nicht die Kostenwerte.",
+  "Die Stückkosten bei einer anderen Menge mit den alten Stückkosten hochrechnen. Nur die variablen Stückkosten bleiben konstant, die fixen Stückkosten ändern sich mit der Menge.",
+  "Mischkosten komplett als fix oder variabel einordnen. Sie enthalten beide Anteile und müssen aufgespalten werden.",
+  "Einen Ausreißer an Hoch- oder Tiefpunkt unkritisch übernehmen. Prüfe die Datenpunkte auf Sonderfälle, bevor du rechnest."
+ ],
+ "faq": [
+  {
+   "q": "Was ist die Kostenauflösung?",
+   "a": "Die Kostenauflösung teilt die Gesamtkosten in fixe und variable Bestandteile. Sie ist die Voraussetzung, um Kostenrechnungsdaten für Entscheidungen und Kontrolle zu nutzen, etwa in der Deckungsbeitragsrechnung."
+  },
+  {
+   "q": "Wie funktioniert die Hoch-Tief-Methode?",
+   "a": "Du nimmst die Beobachtung mit der höchsten und die mit der niedrigsten Menge. Die variablen Stückkosten sind der Kostenunterschied geteilt durch den Mengenunterschied, die Fixkosten erhältst du, indem du die variablen Kosten eines der beiden Punkte von dessen Gesamtkosten abziehst."
+  },
+  {
+   "q": "Was sind Mischkosten?",
+   "a": "Mischkosten bestehen aus fixen und variablen Bestandteilen, die nicht getrennt erfasst werden, zum Beispiel Strom mit Grundgebühr und Verbrauchspreis. Für Planungszwecke werden sie näherungsweise aufgespalten."
+  },
+  {
+   "q": "Was bedeutet Fixkostendegression?",
+   "a": "Die fixen Kosten pro Stück sinken, wenn die Menge steigt, weil sich die Fixkosten auf mehr Einheiten verteilen. Die variablen Stückkosten ändern sich dabei nicht."
+  },
+  {
+   "q": "Wo liegen die Grenzen der mathematischen Kostenauflösung?",
+   "a": "Die Genauigkeit hängt davon ab, dass die Kostenbeziehungen im Zeitablauf konstant bleiben. Mit nur zwei Werten wirken Ausreißer stark; Regressionsverfahren beziehen mehr Beobachtungen und auch nicht lineare Verläufe ein."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bei 1.000 Stück betragen die Kosten 20.000 €, bei 3.000 Stück 32.000 €. Wie hoch sind die variablen Stückkosten?",
+   "o": [
+    "4 €",
+    "6 €",
+    "10 €",
+    "12 €"
+   ],
+   "r": 1,
+   "e": "\\(k_{v}\\) = (32.000 − 20.000) \\(\\div\\) (3.000 − 1.000) = 12.000 \\(\\div\\) 2.000 = 6 €."
+  },
+  {
+   "q": "Fixkosten 30.000 €, variable Stückkosten 8 €. Wie hoch sind die Stückkosten bei 2.000 Stück?",
+   "o": [
+    "8 €",
+    "15 €",
+    "38 €",
+    "23 €"
+   ],
+   "r": 3,
+   "e": "k = 30.000 \\(\\div\\) 2.000 + 8 = 15 + 8 = 23 €."
+  },
+  {
+   "q": "Was passiert bei steigender Menge mit den Stückkosten, wenn die variablen Kosten proportional verlaufen?",
+   "o": [
+    "Sie sinken, weil die fixen Stückkosten abnehmen",
+    "Sie steigen, weil die Gesamtkosten steigen",
+    "Sie bleiben gleich",
+    "Sie sinken auf null"
+   ],
+   "r": 0,
+   "e": "Die variablen Stückkosten sind konstant, die fixen Stückkosten \\(K_{f}\\) \\(\\div\\) x sinken: Fixkostendegression."
+  }
+ ],
+ "verwandt": [
+  "fixe-und-variable-kosten",
+  "kostenfunktion",
+  "sprungfixe-kosten",
+  "break-even-point",
+  "deckungsbeitrag"
+ ],
+ "ask": "die Kostenauflösung – mit Übungsaufgaben zu Hoch-Tief-Methode, Kostenfunktion, Stückkosten und Mischkosten"
+}

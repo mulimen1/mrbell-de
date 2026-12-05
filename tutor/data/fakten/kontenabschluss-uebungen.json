@@ -1,0 +1,216 @@
+{
+ "thema": "kontenabschluss-uebungen",
+ "name": "Konten abschließen üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kontenabschluss-uebungen-1",
+   "art": "definition",
+   "aussage": "Erfolgskonten erfassen Aufwendungen und Erträge und werden über das GuV-Konto abgeschlossen; dessen Saldo (Jahresüberschuss/-fehlbetrag) erhöht oder mindert das Eigenkapital.",
+   "schlagworte": [
+    "Erfolgskonto",
+    "Aufwand",
+    "Ertrag",
+    "GuV-Konto"
+   ],
+   "quelle": {
+    "name": "HGB § 242 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__242.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-2",
+   "art": "methode",
+   "aussage": "Aktivkonten: Anfangsbestand im Soll, Mehrungen im Soll, Minderungen im Haben. Passivkonten: Anfangsbestand im Haben, Mehrungen im Haben, Minderungen im Soll.",
+   "schlagworte": [
+    "Anfangsbestand",
+    "Mehrung",
+    "Minderung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-3",
+   "art": "formel",
+   "aussage": "Endbestand eines Aktivkontos: `SB = AB + Zugänge - Abgänge`; bei Passivkonten gilt dieselbe Rechnung auf der Habenseite.",
+   "schlagworte": [
+    "Schlussbestand",
+    "Saldo"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-4",
+   "art": "methode",
+   "aussage": "Aufwandskonten haben ihren Normalbestand im Soll, Ertragskonten im Haben; ihr Saldo wird in das GuV-Konto übertragen.",
+   "schlagworte": [
+    "Aufwandskonto",
+    "Ertragskonto",
+    "Abschluss"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-5",
+   "art": "definition",
+   "aussage": "Erfolgskonten nehmen Geschäftsvorfälle auf, die als Aufwand oder Ertrag den Erfolg berühren; sie werden über das Gewinn- und Verlustkonto abgeschlossen, das Gewinn oder Verlust ausweist.",
+   "schlagworte": [
+    "Erfolgskonten",
+    "Aufwand",
+    "Ertrag",
+    "GuV-Konto"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erfolgskonten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erfolgskonten-32562",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-6",
+   "art": "methode",
+   "aussage": "Aufwands- und Ertragskonten sind Unterkonten des Eigenkapitals und haben keinen Anfangsbestand. Erträge (Eigenkapitalmehrung) stehen wie Mehrungen des Eigenkapitals im Haben, Aufwendungen (Eigenkapitalminderung) im Soll. Erfolgsvorgänge direkt auf dem Eigenkapitalkonto zu erfassen, wäre unübersichtlich und wenig informativ.",
+   "schlagworte": [
+    "Unterkonten Eigenkapital",
+    "kein Anfangsbestand",
+    "Soll Haben"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Doppelte Buchhaltung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/doppelte-buchhaltung-34658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-7",
+   "art": "methode",
+   "aussage": "Bestandskonten werden über das Schlussbilanzkonto abgeschlossen: Der Saldo steht auf der wertmäßig kleineren Seite und wird im Schlussbilanzkonto gegengebucht.",
+   "schlagworte": [
+    "Schlussbilanzkonto",
+    "Abschluss Bestandskonto",
+    "Saldo"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Doppelte Buchhaltung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/doppelte-buchhaltung-34658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-8",
+   "art": "methode",
+   "aussage": "Der Saldo des Gewinn- und Verlustkontos wird auf das Eigenkapitalkonto übertragen: ein Gewinn als Mehrung im Haben, ein Verlust als Minderung im Soll. Der Endbestand des Eigenkapitals geht anschließend in das Schlussbilanzkonto.",
+   "schlagworte": [
+    "GuV-Konto",
+    "Eigenkapitalkonto",
+    "Gewinn",
+    "Verlust"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Doppelte Buchhaltung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/doppelte-buchhaltung-34658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-9",
+   "art": "definition",
+   "aussage": "Das Privatkonto nimmt Entnahmen und Einlagen eines Einzelunternehmers oder Personengesellschafters auf und wird als Unterkonto über das Kapitalkonto abgeschlossen.",
+   "schlagworte": [
+    "Privatkonto",
+    "Kapitalkonto",
+    "Entnahmen",
+    "Einlagen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Privatkonto",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/privatkonto-43459",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-10",
+   "art": "methode",
+   "aussage": "Im Gewinn- und Verlustkonto steht ein Gewinnsaldo (Erträge > Aufwendungen) zum Ausgleich im Soll, ein Verlustsaldo (Aufwendungen > Erträge) im Haben. Bei Kapitalgesellschaften erscheint der Saldo als Jahresüberschuss/Jahresfehlbetrag gesondert auf der Passivseite.",
+   "schlagworte": [
+    "GuV-Konto",
+    "Gewinnsaldo",
+    "Jahresüberschuss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Buchführung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/buchfuehrung-31266",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-11",
+   "art": "methode",
+   "aussage": "Eröffnungsbilanzkonto (EBK) und Schlussbilanzkonto (SBK) sind Hilfskonten: Eröffnung: Aktivkonten an EBK, EBK an Passivkonten. Abschluss: SBK an Aktivkonten, Passivkonten an SBK.",
+   "schlagworte": [
+    "EBK",
+    "SBK",
+    "Eröffnungsbuchung",
+    "Abschlussbuchung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-12",
+   "art": "methode",
+   "aussage": "Erfolgskonten haben keinen Anfangsbestand: Sie werden über das GuV-Konto abgeschlossen, dessen Saldo (Gewinn oder Verlust) auf das Eigenkapitalkonto übertragen wird; erst danach wird das Eigenkapital über das SBK abgeschlossen.",
+   "schlagworte": [
+    "Erfolgskonten",
+    "GuV-Konto",
+    "Abschluss"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-13",
+   "art": "formel",
+   "aussage": "Eigenkapitalentwicklung beim Einzelunternehmen: `EK_{Schluss} = EK_{Anfang} + Gewinn - Entnahmen + Einlagen`; Beispiel: `120.000 + 30.000 - 18.000 + 5.000 = 137.000`.",
+   "schlagworte": [
+    "Eigenkapital",
+    "Entnahmen",
+    "Einlagen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kontenabschluss-uebungen-14",
+   "art": "methode",
+   "aussage": "Abschluss eines Bestandskontos: Der Endbestand (Anfangsbestand + Zugänge − Abgänge) wird als Saldo auf der wertmäßig kleineren Seite eingetragen, sodass Soll und Haben ausgeglichen sind; die Gegenbuchung erfolgt auf dem Schlussbilanzkonto.",
+   "schlagworte": [
+    "Abschluss",
+    "Saldo",
+    "Schlussbilanzkonto"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Doppelte Buchhaltung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/doppelte-buchhaltung-34658",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

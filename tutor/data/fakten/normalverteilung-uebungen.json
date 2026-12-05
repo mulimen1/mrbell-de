@@ -1,0 +1,176 @@
+{
+ "thema": "normalverteilung-uebungen",
+ "name": "Normalverteilung üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "normalverteilung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Gaußsche Normalverteilung hat die Parameter Erwartungswert \\mu und Varianz \\sigma^2 > 0; ihre Dichte ist f(x) = \\frac{1}{\\sqrt{2\\pi}\\,\\sigma} \\exp\\!\\left(-\\frac{(x-\\mu)^2}{2\\sigma^2}\\right).",
+   "schlagworte": [
+    "Dichte",
+    "Parameter",
+    "Gauß"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-2",
+   "art": "methode",
+   "aussage": "Standardisierung: Ist X normalverteilt mit \\mu und \\sigma^2, so ist Z = \\frac{X-\\mu}{\\sigma} standardnormalverteilt (\\mu = 0, \\sigma^2 = 1); Tabellen der Standardnormalverteilung genügen daher für alle Normalverteilungen.",
+   "schlagworte": [
+    "Standardisierung",
+    "z-Wert",
+    "Standardnormalverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Die Dichte ist glockenförmig und symmetrisch zu x = \\mu; \\mu ist zugleich Modus und Median; die Wendepunkte liegen bei \\mu \\pm \\sigma.",
+   "schlagworte": [
+    "Symmetrie",
+    "Wendepunkte",
+    "Median"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-4",
+   "art": "zahl",
+   "aussage": "Sigma-Regeln: P(\\mu \\pm \\sigma) \\approx 0{,}6827, P(\\mu \\pm 2\\sigma) \\approx 0{,}9545, P(\\mu \\pm 3\\sigma) \\approx 0{,}9973.",
+   "schlagworte": [
+    "68-95-99,7",
+    "Sigma-Regel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalverteilung-39769",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-5",
+   "art": "zahl",
+   "aussage": "Häufig genutzte Quantile der Standardnormalverteilung: z_{0{,}95} \\approx 1{,}645 (einseitig 95 %), z_{0{,}975} \\approx 1{,}960 (zweiseitig 95 %), z_{0{,}995} \\approx 2{,}576.",
+   "schlagworte": [
+    "Quantile",
+    "1,96"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Standardnormalverteilung ist die spezielle Normalverteilung mit Erwartungswert 0 und Varianz 1; für ihre Dichte- und Verteilungsfunktion gibt es Tabellen, mit denen sich Werte beliebiger Normalverteilungen ermitteln lassen.",
+   "schlagworte": [
+    "Standardnormalverteilung",
+    "Tabelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Standardnormalverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/standardnormalverteilung-42272",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-7",
+   "art": "definition",
+   "aussage": "Für eine stetige Verteilung ist das p-Quantil der Wert, an dem die Verteilungsfunktion den Wert p annimmt; der Median ist das 0,5-Quantil, die Quartile sind das 0,25- und 0,75-Quantil.",
+   "schlagworte": [
+    "Quantil",
+    "Median",
+    "Quartil"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: p-Quantil",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/p-quantil-46248",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-8",
+   "art": "formel",
+   "aussage": "Symmetrie der Standardnormalverteilung: `\\Phi(-z) = 1 - \\Phi(z)`; damit genügen Tabellen für `z \\ge 0`, z. B. `\\Phi(-1) = 1 - 0{,}8413 = 0{,}1587`.",
+   "schlagworte": [
+    "Phi",
+    "Symmetrie",
+    "Tabelle"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-9",
+   "art": "formel",
+   "aussage": "Für stetige Zufallsvariablen ist `P(X = x) = 0`; für `X \\sim N(\\mu, \\sigma^2)` gilt `P(a \\le X \\le b) = \\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right) - \\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right)`, wobei es egal ist, ob die Grenzen mit < oder ≤ angegeben sind.",
+   "schlagworte": [
+    "Intervallwahrscheinlichkeit",
+    "Phi"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-10",
+   "art": "formel",
+   "aussage": "Quantil einer Normalverteilung: `x_p = \\mu + z_p \\cdot \\sigma` mit dem p-Quantil `z_p` der Standardnormalverteilung.",
+   "schlagworte": [
+    "Quantil",
+    "Rückrechnung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-11",
+   "art": "zahl",
+   "aussage": "Rechenbeispiel (nachgerechnet): Für `X \\sim N(100;\\,15^2)` gilt `P(X \\le 130) = \\Phi(2) \\approx 0{,}9772`, `P(X > 120) = 1 - \\Phi(4/3) \\approx 0{,}0912` und das 95-%-Quantil ist `100 + 1{,}645 \\cdot 15 \\approx 124{,}67`.",
+   "schlagworte": [
+    "Beispiel",
+    "Rechnung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "normalverteilung-uebungen-12",
+   "art": "methode",
+   "aussage": "Standardtransformation (Standardisierung): Vom Wert wird das arithmetische Mittel bzw. der Erwartungswert abgezogen und das Ergebnis durch die Standardabweichung geteilt; das transformierte Merkmal hat Mittel 0 und Varianz 1.",
+   "schlagworte": [
+    "Standardisierung",
+    "z-Wert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Standardtransformation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/standardtransformation-42828",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

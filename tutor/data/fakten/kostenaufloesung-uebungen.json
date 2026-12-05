@@ -1,0 +1,175 @@
+{
+ "thema": "kostenaufloesung-uebungen",
+ "name": "Kostenauflösung üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kostenaufloesung-uebungen-1",
+   "art": "definition",
+   "aussage": "Fixe Kosten sind von der betrachteten Einflussgröße (meist der Beschäftigung) unabhängig und ändern sich mit ihr nicht.",
+   "schlagworte": [
+    "fixe Kosten",
+    "Beschäftigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: fixe Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fixe-kosten-33359",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-2",
+   "art": "definition",
+   "aussage": "Variable Kosten sind der Teil der Gesamtkosten, dessen Höhe vom Beschäftigungsgrad abhängt, z. B. Einzelmaterial und Fertigungslöhne.",
+   "schlagworte": [
+    "variable Kosten",
+    "Beschäftigungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: variable Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/variable-kosten-49242",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-3",
+   "art": "formel",
+   "aussage": "Stückkosten: k = K/x, zerlegt in fixe Stückkosten K_f/x und variable Stückkosten K_v(x)/x. Bei proportionalen variablen Kosten sind die variablen Stückkosten konstant, die fixen Stückkosten sinken mit wachsender Menge (Fixkostendegression).",
+   "schlagworte": [
+    "Stückkosten",
+    "Fixkostendegression"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenfunktion-38949",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-4",
+   "art": "methode",
+   "aussage": "Die Kostenauflösung (Aufspaltung in fixe und variable Kosten) ist zentrale Voraussetzung, um Kostenrechnungsdaten für Entscheidungen und Kontrolle zu nutzen; eine Auflösung nur nach Kostenarten (Material variabel, Miete fix) liefert lediglich Richtwerte.",
+   "schlagworte": [
+    "Kostenauflösung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenauflösung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenaufloesung-38939",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-5",
+   "art": "formel",
+   "aussage": "Mathematische Kostenauflösung mit zwei Beobachtungen (x_1, K_1) und (x_2, K_2): k_v = (K_2 - K_1)/(x_2 - x_1) und K_f = K_1 - k_v \\cdot x_1.",
+   "schlagworte": [
+    "Kostenauflösung",
+    "zwei Punkte"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-6",
+   "art": "definition",
+   "aussage": "Fixkostendegression bezeichnet die Abnahme der anteiligen fixen Kosten pro Stück bei steigender Ausbringungsmenge.",
+   "schlagworte": [
+    "Fixkostendegression",
+    "fixe Stückkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Fixkostendegression",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fixkostendegression-33649",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-7",
+   "art": "formel",
+   "aussage": "Leerkosten sind der Teil der Fixkosten, der auf ungenutzte Kapazität entfällt: `K_L = K_f \\cdot \\frac{x_m - x}{x_m}` (x_m = Kapazität, x = Istausbringung); sie fallen linear von `K_f` bei `x = 0` auf 0 bei Vollauslastung.",
+   "schlagworte": [
+    "Leerkosten",
+    "Kapazität",
+    "Auslastung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leerkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leerkosten-41315",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-8",
+   "art": "formel",
+   "aussage": "Nutzkosten sind der Teil der Fixkosten, der auf genutzte Kapazität entfällt: `K_N = K_f \\cdot \\frac{x}{x_m}`; es gilt `K_N + K_L = K_f`.",
+   "schlagworte": [
+    "Nutzkosten",
+    "Kapazität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzkosten-44454",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-9",
+   "art": "definition",
+   "aussage": "Mischkosten bestehen aus fixen und variablen Bestandteilen, die nicht getrennt erfasst werden (z. B. Energie zum Warmhalten eines Glühofens und zum Aufheizen der Werkstücke); sie lassen sich für Planungszwecke näherungsweise aufspalten.",
+   "schlagworte": [
+    "Mischkosten",
+    "semivariable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Mischkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/mischkosten-41228",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die Genauigkeit der mathematischen Kostenauflösung hängt davon ab, dass die Kostenabhängigkeiten im Zeitablauf konstant bleiben; Regressionsverfahren können mehr Beobachtungswerte und auch nicht lineare Verläufe einbeziehen.",
+   "schlagworte": [
+    "mathematische Kostenauflösung",
+    "Regression"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenauflösung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenaufloesung-38939",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-11",
+   "art": "formel",
+   "aussage": "Mathematische Kostenauflösung aus zwei Beobachtungen: `k_v = \\frac{K_2 - K_1}{x_2 - x_1}` und `K_f = K_1 - k_v \\cdot x_1`; die Genauigkeit hängt von der Konstanz der Kostenbeziehungen im Zeitablauf ab.",
+   "schlagworte": [
+    "Kostenauflösung",
+    "Differenzen-Quotienten-Verfahren",
+    "proportionaler Satz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenauflösung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenaufloesung-38939",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenaufloesung-uebungen-12",
+   "art": "formel",
+   "aussage": "Rechenbeispiel Kostenauflösung: 50.000 EUR bei 2.000 Stück und 62.000 EUR bei 3.000 Stück → k_v = 12.000 / 1.000 = 12 EUR, K_f = 50.000 − 12 · 2.000 = 26.000 EUR. Leer- und Nutzkosten: K_f = 50.000 EUR, Kapazität 10.000 Stück, Istmenge 8.000 Stück → Leerkosten 50.000 · 2.000/10.000 = 10.000 EUR, Nutzkosten 40.000 EUR.",
+   "schlagworte": [
+    "Rechenbeispiel Kostenauflösung",
+    "Leerkosten Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

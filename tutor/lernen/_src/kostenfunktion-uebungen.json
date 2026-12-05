@@ -1,0 +1,120 @@
+{
+ "slug": "kostenfunktion-uebungen",
+ "name": "Kostenfunktion Übungen",
+ "title": "Kostenfunktion aufstellen: Übungen mit Lösungen",
+ "meta": "Kostenfunktion aufstellen: 5 Klausuraufgaben mit Lösung – aus zwei Punkten, Stückkosten, Erlös- und Gewinnfunktion, Gewinnschwelle, sprungfixe Kosten.",
+ "h1": "Kostenfunktion aufstellen: Übungen mit Lösungen",
+ "kurz": "Die lineare Kostenfunktion lautet K(x) = Kf + kv × x: Fixkosten plus variable Stückkosten mal Menge. Hier findest du 5 Klausuraufgaben mit vollständiger Lösung: Funktion aus zwei Punkten, Stückkosten, Erlös- und Gewinnfunktion, Gewinnschwelle und die Wirkung sprungfixer Kosten.",
+ "keywords": [
+  "Kostenfunktion aufstellen",
+  "Kostenfunktion Übungen",
+  "Kostenfunktion Aufgaben mit Lösungen",
+  "lineare Kostenfunktion aus zwei Punkten",
+  "Gewinnfunktion aufstellen",
+  "Stückkosten berechnen Übung",
+  "sprungfixe Kosten Aufgabe",
+  "Gewinnschwelle berechnen Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Werkzeug: die Kostenfunktion und ihre Bausteine",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/kostenfunktion\">Kostenfunktion</a>. Für die Übungen brauchst du nur diese Bausteine. Gerechnet wird durchgehend mit der linearen Kostenfunktion, die in Klausuren der Standardfall ist.</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Gesamtkostenfunktion</td><td>K(x) = Kf + kv × x</td></tr><tr><td>Variable Stückkosten</td><td>\\( \\text{kv} = (\\text{K₂} - \\text{K₁}) \\div (\\text{x₂} - \\text{x₁}) \\)</td></tr><tr><td>Fixkosten</td><td>Kf = K₁ − kv × x₁</td></tr><tr><td>Gesamte Stückkosten</td><td>k(x) = K\\( (\\text{x}) \\div \\text{x} = \\text{Kf} \\div \\text{x} + \\text{kv} \\)</td></tr><tr><td>Erlösfunktion</td><td>E(x) = p × x</td></tr><tr><td>Gewinnfunktion</td><td>G(x) = E(x) − K(x) = (p − kv) × x − Kf</td></tr><tr><td>Gewinnschwelle</td><td>\\( \\text{xBE} = \\text{Kf} \\div (\\text{p} - \\text{kv}) \\)</td></tr></tbody></table><div class=\"merke\">Die Steigung der Kostenfunktion sind die variablen Stückkosten, der Achsenabschnitt sind die Fixkosten. Die Fixkosten pro Stück sinken mit steigender Menge, die variablen Stückkosten bleiben gleich.</div><p>Wichtig ist der Unterschied zwischen Gesamtkosten K(x), gesamten Stückkosten k(x) und variablen Stückkosten kv. Fast jeder Rechenfehler in diesem Themenfeld entsteht, weil diese drei Größen vermischt werden. Mehr zur Trennung der Kosten findest du unter <a href=\"/lernen/fixe-und-variable-kosten\">Fixe und variable Kosten</a>.</p>"
+  },
+  {
+   "h2": "Kostenfunktion aus zwei Punkten aufstellen (Aufgabe 1)",
+   "html": "<p>Ein Betrieb weiß aus der Kostenrechnung: Bei 500 Stück betragen die Gesamtkosten 12.000 €, bei 1.500 Stück 24.000 €. Der Kostenverlauf ist linear.</p><h3>Aufgabe 1</h3><p>Stelle die Kostenfunktion auf und berechne die Gesamtkosten bei 1.000 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Variable Stückkosten</td><td>\\( (24.000 - 12.000) \\div (1.500 - 500) \\)</td><td>12 €</td></tr><tr><td>Fixkosten</td><td>12.000 − 12 × 500</td><td>6.000 €</td></tr><tr><td>Kostenfunktion</td><td>K(x) = Kf + kv × x</td><td>K(x) = 6.000 + 12 x</td></tr></tbody></table><p>Probe mit dem zweiten Punkt: 6.000 + 12 × 1.500 = 24.000 €. Bei 1.000 Stück: 6.000 + 12 × 1.000 = <strong>18.000 €</strong>.</p></div><div class=\"merke\">Rechne immer zuerst die Steigung (variable Stückkosten) und setze erst dann in einen der beiden Punkte ein. Die Probe mit dem anderen Punkt kostet zehn Sekunden und deckt Rechenfehler sofort auf.</div>"
+  },
+  {
+   "h2": "Stückkosten und variable Stückkosten (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Berechne mit der Kostenfunktion aus Aufgabe 1 die gesamten Stückkosten bei 500, 1.000 und 1.500 Stück und zerlege sie in fixe und variable Anteile. Wie hoch sind sie bei 3.000 Stück?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Menge</th><th>Gesamtkosten</th><th>Fixkosten je Stück</th><th>Variable Stückkosten</th><th>Gesamte Stückkosten</th></tr></thead><tbody><tr><td>500</td><td>12.000 €</td><td>\\( 6.000 \\div 500 = 12{,}00 \\) €</td><td>12 €</td><td><strong>24,00 €</strong></td></tr><tr><td>1.000</td><td>18.000 €</td><td>\\( 6.000 \\div 1.000 = 6{,}00 \\) €</td><td>12 €</td><td><strong>18,00 €</strong></td></tr><tr><td>1.500</td><td>24.000 €</td><td>\\( 6.000 \\div 1.500 = 4{,}00 \\) €</td><td>12 €</td><td><strong>16,00 €</strong></td></tr></tbody></table><p>Bei 3.000 Stück: \\( 42.000 \\div 3.000 \\) = <strong>14,00 €</strong>. Die Fixkostenanteile sinken von 12 € auf 2 €, die variablen Stückkosten bleiben bei 12 €. Das nennt man Fixkostendegression. Die Stückkosten nähern sich den variablen Stückkosten an, erreichen sie aber nie.</p></div>"
+  },
+  {
+   "h2": "Erlös- und Gewinnfunktion (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Das Produkt wird für 20 € je Stück verkauft. Stelle die Erlös- und die Gewinnfunktion auf. Wie hoch ist der Gewinn bei 500, 1.200 und 1.500 Stück?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erlösfunktion E(x) = 20 x. Gewinnfunktion G(x) = E(x) − K(x) = 20 x − (6.000 + 12 x) = <strong>8 x − 6.000</strong>.</p><table><thead><tr><th>Menge</th><th>Erlös</th><th>Kosten</th><th>Gewinn</th></tr></thead><tbody><tr><td>500</td><td>10.000 €</td><td>12.000 €</td><td><strong>−2.000 €</strong></td></tr><tr><td>1.200</td><td>24.000 €</td><td>20.400 €</td><td><strong>3.600 €</strong></td></tr><tr><td>1.500</td><td>30.000 €</td><td>24.000 €</td><td><strong>6.000 €</strong></td></tr></tbody></table><p>Bei 500 Stück liegt der Erlös unter den Kosten, es entsteht ein Verlust von 2.000 €. Jedes weitere Stück bringt 8 € Stück-Deckungsbeitrag. Das ist die Steigung der Gewinnfunktion.</p></div>"
+  },
+  {
+   "h2": "Gewinnschwelle und Gewinnziel (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Berechne die Gewinnschwelle in Stück und in Euro Umsatz. Wie viele Stück müssen für einen Gewinn von 5.000 € verkauft werden? Wie groß ist der Sicherheitsabstand bei einem Plan von 1.500 Stück?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gewinnschwelle: G(x) = 0, also 8 x = 6.000 und \\( \\text{x} = 6.000 \\div 8 \\) = <strong>750 Stück</strong>. Umsatz an der Schwelle: 750 × 20 = <strong>15.000 €</strong>.</p><p>Gewinnziel: \\( (6.000 + 5.000) \\div 8 \\) = <strong>1.375 Stück</strong>.</p><p>Sicherheitsabstand: 1.500 − 750 = 750 Stück, das sind 50 % der geplanten Menge. Der Absatz darf um die Hälfte einbrechen, bevor das Unternehmen Verlust macht. Den Rechenweg mit Grafik findest du unter <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div><p>Zusatzfrage: Der Preis sinkt auf 18 €. Wie ändert sich die Gewinnschwelle?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Stück-Deckungsbeitrag fällt auf 18 − 12 = 6 €. Neue Schwelle: \\( 6.000 \\div 6 \\) = <strong>1.000 Stück</strong>. Der Gewinn bei 1.500 Stück beträgt dann nur noch 6 × 1.500 − 6.000 = 3.000 € statt 6.000 €.</p></div>"
+  },
+  {
+   "h2": "Sprungfixe Kosten (Aufgabe 5)",
+   "html": "<p>Bisher waren die Fixkosten über den ganzen Bereich konstant. In der Praxis stimmt das nur innerhalb der Kapazität. Ist die Maschine voll ausgelastet, braucht man eine zweite, und die Fixkosten springen. Die Kostenfunktion wird treppenförmig. Mehr dazu unter <a href=\"/lernen/sprungfixe-kosten\">Sprungfixe Kosten</a>.</p><h3>Aufgabe 5</h3><p>Eine Maschine schafft bis zu 1.000 Stück und verursacht 6.000 € Fixkosten. Ab dem 1.001. Stück ist eine zweite Maschine nötig, die Fixkosten steigen dann auf insgesamt 10.000 € (Kapazität bis 2.000 Stück). Die variablen Stückkosten betragen 12 €, der Preis 20 €. Bestimme die Gewinnschwellen, den Gewinn bei 1.000, 1.001 und 2.000 Stück und beurteile die Entscheidung, über 1.000 Stück hinaus zu produzieren.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Gewinnschwelle wird für jedes Intervall getrennt gerechnet.</p><table><thead><tr><th>Intervall</th><th>Fixkosten</th><th>Rechnung</th><th>Gewinnschwelle</th></tr></thead><tbody><tr><td>1 bis 1.000 Stück</td><td>6.000 €</td><td>\\( 6.000 \\div 8 \\)</td><td>750 Stück (im Intervall)</td></tr><tr><td>1.001 bis 2.000 Stück</td><td>10.000 €</td><td>\\( 10.000 \\div 8 \\)</td><td>1.250 Stück (im Intervall)</td></tr></tbody></table><p>Gewinn an den Intervallgrenzen:</p><table><thead><tr><th>Menge</th><th>Erlös</th><th>Kosten</th><th>Gewinn</th></tr></thead><tbody><tr><td>1.000</td><td>20.000 €</td><td>18.000 €</td><td><strong>2.000 €</strong></td></tr><tr><td>1.001</td><td>20.020 €</td><td>22.012 €</td><td><strong>−1.992 €</strong></td></tr><tr><td>1.250</td><td>25.000 €</td><td>25.000 €</td><td><strong>0 €</strong></td></tr><tr><td>2.000</td><td>40.000 €</td><td>34.000 €</td><td><strong>6.000 €</strong></td></tr></tbody></table><p>Beim 1.001. Stück springen die Gesamtkosten von 18.000 € auf 22.012 €, die gesamten Stückkosten von 18 € auf 21,99 €. Der Gewinn kippt von 2.000 € auf −1.992 €. Erst ab 1.250 Stück macht die zweite Stufe überhaupt Gewinn; besser als die Produktion von nur 1.000 Stück ist sie erst ab 1.500 Stück (G = 2.000 €). Bei 2.000 Stück ist der Gewinn mit 6.000 € am größten. Wer nur 1.001 bis 1.500 Stück absetzen kann, produziert besser nur 1.000 Stück.</p></div><div class=\"merke\">Bei sprungfixen Kosten gibt es mehrere Gewinnschwellen. Rechne jedes Intervall einzeln und prüfe, ob die errechnete Menge überhaupt im Intervall liegt.</div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Probe zur Kostenfunktion:</strong> Beide gegebenen Punkte müssen die Funktion erfüllen. Hier: 6.000 + 12 × 500 = 12.000 und 6.000 + 12 × 1.500 = 24.000.</li><li><strong>Stückkosten:</strong> Sie liegen immer über den variablen Stückkosten und sinken mit der Menge. Liegen sie darunter, ist ein Rechenfehler passiert.</li><li><strong>Gewinnschwelle:</strong> Setze die Menge in G(x) ein. Das Ergebnis muss null sein. Hier: 8 × 750 − 6.000 = 0.</li><li><strong>Sprungfixe Kosten:</strong> Liegt die Schwelle außerhalb des Intervalls, gilt sie nicht.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Kostenfunktion aus zwei Punkten</td><td>K(x) = 6.000 + 12 x</td></tr><tr><td>2</td><td>Stückkosten</td><td>24 € · 18 € · 16 € · 14 € bei 3.000</td></tr><tr><td>3</td><td>Erlös und Gewinn</td><td>G(x) = 8 x − 6.000</td></tr><tr><td>4</td><td>Gewinnschwelle</td><td>750 Stück · 15.000 € · Ziel 1.375 Stück</td></tr><tr><td>5</td><td>Sprungfixe Kosten</td><td>Schwellen 750 und 1.250 Stück · Gewinn bei 1.001: −1.992 €</td></tr></tbody></table><p>Wer die Preisuntergrenze zur Kostenfunktion vertiefen will, findet sie bei <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>: Kurzfristig liegt sie bei 12 €, langfristig bei den gesamten Stückkosten, hier 16 € bei 1.500 Stück.</p>"
+  }
+ ],
+ "fehler": [
+  "Fixkosten und variable Kosten vertauschen. Die Steigung der Kostenfunktion sind die variablen Stückkosten, der Achsenabschnitt sind die Fixkosten.",
+  "Gesamte Stückkosten und variable Stückkosten gleichsetzen. Die gesamten Stückkosten K\\( (\\text{x}) \\div \\text{x} \\) enthalten auch den Fixkostenanteil und sinken mit der Menge.",
+  "Die Fixkosten in den Stück-Deckungsbeitrag einrechnen. Die Gewinnschwelle ist \\( \\text{Fixkosten} \\div (\\text{Preis} - \\text{variable} \\text{Stückkosten}) \\), nicht \\( \\text{Fixkosten} \\div \\text{Preis} \\).",
+  "Die Probe mit dem zweiten Punkt vergessen. Ein Rechenfehler bei der Steigung fällt sonst erst im Ergebnis auf.",
+  "Bei sprungfixen Kosten mit einer einzigen Gewinnschwelle rechnen. Jedes Intervall hat eigene Fixkosten und damit eine eigene Schwelle, die im Intervall liegen muss."
+ ],
+ "faq": [
+  {
+   "q": "Wie stellt man eine Kostenfunktion aus zwei Punkten auf?",
+   "a": "Zuerst die variablen Stückkosten als Steigung berechnen: \\( (\\text{K₂} - \\text{K₁}) \\div (\\text{x₂} - \\text{x₁}) \\). Dann die Fixkosten aus einem Punkt bestimmen: Kf = K₁ − kv × x₁. Die Funktion lautet K(x) = Kf + kv × x."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Stückkosten und variablen Stückkosten?",
+   "a": "Die variablen Stückkosten sind konstant und enthalten nur mengenabhängige Kosten. Die gesamten Stückkosten sind K\\( (\\text{x}) \\div \\text{x} \\) und enthalten zusätzlich die auf das Stück verteilten Fixkosten. Sie sinken mit steigender Menge."
+  },
+  {
+   "q": "Wie lautet die Gewinnfunktion?",
+   "a": "G(x) = E(x) − K(x) = p × x − Kf − kv × x = (p − kv) × x − Kf. Im Break-even-Point ist G(x) gleich null."
+  },
+  {
+   "q": "Wie berechnet man die Gewinnschwelle?",
+   "a": "\\( \\text{Gewinnschwelle} = \\text{Fixkosten} \\div (\\text{Preis} - \\text{variable} \\text{Stückkosten}) \\). Multipliziert mit dem Preis ergibt sich der Umsatz an der Gewinnschwelle."
+  },
+  {
+   "q": "Was bedeuten sprungfixe Kosten für die Gewinnschwelle?",
+   "a": "Die Fixkosten steigen stufenweise, sobald die Kapazität erreicht ist. Die Break-even-Analyse wird deshalb für jedes Intervall getrennt gerechnet, und es kann mehrere Gewinnschwellen geben."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Bei 200 Stück betragen die Kosten 5.000 €, bei 400 Stück 8.000 €. Wie hoch sind die Fixkosten?",
+   "o": [
+    "2.000 €",
+    "2.500 €",
+    "5.000 €",
+    "1.500 €"
+   ],
+   "r": 0,
+   "e": "\\( \\text{kv} = (8.000 - 5.000) \\div (400 - 200) = 15 \\) €. Kf = 5.000 − 15 × 200 = 2.000 €."
+  },
+  {
+   "q": "K(x) = 3.000 + 10 x. Wie hoch sind die gesamten Stückkosten bei 500 Stück?",
+   "o": [
+    "10 €",
+    "6 €",
+    "16 €",
+    "13 €"
+   ],
+   "r": 2,
+   "e": "K(500) = 3.000 + 5.000 = 8.000 €. \\( \\text{Stückkosten} = 8.000 \\div 500 = 16 \\) €."
+  },
+  {
+   "q": "Preis 25 €, variable Stückkosten 15 €, Fixkosten 8.000 €. Wie hoch ist die Gewinnschwelle?",
+   "o": [
+    "800 Stück",
+    "320 Stück",
+    "533 Stück",
+    "1.000 Stück"
+   ],
+   "r": 0,
+   "e": "db = 25 − 15 = 10 €. \\( \\text{Gewinnschwelle} = 8.000 \\div 10 = 800 \\) Stück."
+  }
+ ],
+ "verwandt": [
+  "kostenfunktion",
+  "break-even-point",
+  "sprungfixe-kosten",
+  "fixe-und-variable-kosten",
+  "deckungsbeitrag-uebungen"
+ ],
+ "ask": "die Kostenfunktion – mit Übungsaufgaben zu Stückkosten, Gewinnfunktion, Gewinnschwelle und sprungfixen Kosten"
+}

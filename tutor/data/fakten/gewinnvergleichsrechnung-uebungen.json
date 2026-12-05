@@ -1,0 +1,187 @@
+{
+ "thema": "gewinnvergleichsrechnung-uebungen",
+ "name": "Gewinnvergleichsrechnung üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Gewinnvergleichsrechnung ist ein statisches Verfahren, das den durchschnittlichen Periodengewinn aus der Differenz von Erlösen und Kosten bewertet.",
+   "schlagworte": [
+    "statisch",
+    "Durchschnittsgewinn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinnvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinnvergleichsrechnung-32388",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-2",
+   "art": "methode",
+   "aussage": "Absolute Vorteilhaftigkeit: Ein Projekt mit positivem durchschnittlichem Gewinn ist vorteilhaft. Relative Vorteilhaftigkeit: Von mehreren Alternativen wird die mit dem höchsten durchschnittlichen Jahresgewinn gewählt.",
+   "schlagworte": [
+    "absolut",
+    "relativ",
+    "Entscheidungsregel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinnvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinnvergleichsrechnung-32388",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-3",
+   "art": "formel",
+   "aussage": "Die Erlöse ergeben sich als Absatzmenge mal Stückpreis; die Kosten umfassen variable und fixe Kosten sowie kalkulatorische Abschreibungen und Zinsen: G = x \\cdot p - K.",
+   "schlagworte": [
+    "Gewinn",
+    "Erlöse",
+    "Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinnvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinnvergleichsrechnung-32388",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Vorteil: geringer Informationsbedarf, einfache Durchführung. Nachteil: periodisierte Durchschnittsgrößen, zeitlicher Zahlungsverlauf bleibt unberücksichtigt.",
+   "schlagworte": [
+    "Vorteile",
+    "Nachteile"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinnvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinnvergleichsrechnung-32388",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Bei gleichen Erlösen aller Alternativen führen Kosten- und Gewinnvergleich zum gleichen Ergebnis; der Gewinnvergleich ist nötig, wenn sich Erlöse (Menge oder Preis) unterscheiden.",
+   "schlagworte": [
+    "Kostenvergleich",
+    "Erlöse"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-6",
+   "art": "formel",
+   "aussage": "Durchschnittsgewinn bei linearem Kosten- und Erlösverlauf: `G = (p - k_v) \\cdot x - K_f`; `K_f` enthält laufende fixe Kosten, kalkulatorische Abschreibungen und kalkulatorische Zinsen.",
+   "schlagworte": [
+    "Gewinnformel",
+    "Deckungsbeitrag"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-7",
+   "art": "formel",
+   "aussage": "Gewinnschwelle (Break-even-Menge) bei linearen Verläufen: `x_{BE} = \\frac{K_f}{p - k_v}`.",
+   "schlagworte": [
+    "Break-even-Menge",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-8",
+   "art": "formel",
+   "aussage": "Kritische Menge zweier Alternativen im Gewinnvergleich: `G_A(x) = G_B(x)` nach x auflösen; bei gleichem Absatzpreis beider Alternativen ergibt sich dieselbe kritische Menge wie im Kostenvergleich.",
+   "schlagworte": [
+    "kritische Menge",
+    "Gewinnvergleich"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Statische Verfahren wie die Gewinnvergleichsrechnung führen beim Alternativenvergleich nur dann zu sinnvollen Ergebnissen, wenn die Alternativen bei Nutzungsdauer oder Kapitaleinsatz vergleichbar sind.",
+   "schlagworte": [
+    "Vergleichbarkeit",
+    "Kritik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die Durchschnittsbetrachtung ist eine starke Vereinfachung, weil alle Informationen über die zeitliche Verteilung der Rückflüsse ausgeblendet werden.",
+   "schlagworte": [
+    "Durchschnittsjahr",
+    "zeitliche Verteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-11",
+   "art": "methode",
+   "aussage": "Statische Verfahren sind wegen geringer Komplexität und geringen Informationsbedarfs noch praxisrelevant, insbesondere bei Ersatzinvestitionen mit begrenztem Volumen.",
+   "schlagworte": [
+    "Praxis",
+    "Ersatzinvestition"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-12",
+   "art": "formel",
+   "aussage": "Durchschnittlich gebundenes Kapital bei linearer Abschreibung mit Restwert: `\\varnothing\\,KB = \\frac{AK + RW}{2}`; es ist zugleich Basis der kalkulatorischen Zinsen.",
+   "schlagworte": [
+    "durchschnittlich gebundenes Kapital",
+    "Restwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "gewinnvergleichsrechnung-uebungen-13",
+   "art": "definition",
+   "aussage": "Ersatzinvestitionen ersetzen vorhandene Anlagen durch neue Investitionsobjekte; sie dienen der Aufrechterhaltung (Reinvestition) oder der Erhöhung der Leistungsfähigkeit (Erweiterungs- bzw. Rationalisierungsinvestition).",
+   "schlagworte": [
+    "Ersatzinvestition",
+    "Reinvestition"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Ersatzinvestition",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/ersatzinvestition-34995",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

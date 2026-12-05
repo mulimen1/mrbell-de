@@ -1,0 +1,224 @@
+{
+ "thema": "privatentnahme-uebungen",
+ "name": "Privatentnahmen üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "privatentnahme-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Entnahmen sind alle Wirtschaftsgüter (Barentnahmen, Waren, Erzeugnisse, Nutzungen und Leistungen), die der Steuerpflichtige dem Betrieb für sich, seinen Haushalt oder andere betriebsfremde Zwecke entnimmt.",
+   "schlagworte": [
+    "Entnahme",
+    "Nutzungsentnahme",
+    "Sachentnahme"
+   ],
+   "quelle": {
+    "name": "EStG § 4 Abs. 1 Satz 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Einlagen sind Wirtschaftsgüter (Bargeld und sonstige Wirtschaftsgüter), die der Steuerpflichtige dem Betrieb im Laufe des Wirtschaftsjahrs zuführt.",
+   "schlagworte": [
+    "Einlage",
+    "Privateinlage"
+   ],
+   "quelle": {
+    "name": "EStG § 4 Abs. 1 Satz 8",
+    "url": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-3",
+   "art": "formel",
+   "aussage": "Gewinn bei Einzelunternehmen: `Gewinn = EK_{Ende} - EK_{Anfang} + Privatentnahmen - Privateinlagen`.",
+   "schlagworte": [
+    "Gewinnformel",
+    "Eigenkapitalvergleich"
+   ],
+   "quelle": {
+    "name": "EStG § 4 Abs. 1 Satz 1",
+    "url": "https://www.gesetze-im-internet.de/estg/__4.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Entnahmen für private Zwecke sind grundsätzlich mit dem Teilwert anzusetzen.",
+   "schlagworte": [
+    "Teilwert",
+    "Sachentnahme"
+   ],
+   "quelle": {
+    "name": "EStG § 6 Abs. 1 Nr. 4",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-5",
+   "art": "methode",
+   "aussage": "Geldentnahme: Privatentnahmen an Kasse/Bank. Sachentnahme von Waren: Privatentnahmen an Erlöse aus Entnahmen und Umsatzsteuer. Einlage: Kasse/Bank an Privateinlagen. Am Jahresende werden Privatentnahmen und Privateinlagen über das Eigenkapitalkonto abgeschlossen.",
+   "schlagworte": [
+    "Buchungssatz",
+    "Privatkonto",
+    "Eigenkapital"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Umsatzsteuerlich wird die Entnahme eines Gegenstands aus dem Unternehmen für unternehmensfremde Zwecke einer Lieferung gegen Entgelt gleichgestellt, wenn der Gegenstand oder seine Bestandteile zum Vorsteuerabzug berechtigt haben.",
+   "schlagworte": [
+    "unentgeltliche Wertabgabe",
+    "Umsatzsteuer",
+    "Vorsteuerabzug"
+   ],
+   "quelle": {
+    "name": "UStG § 3",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__3.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-7",
+   "art": "gesetz",
+   "aussage": "Bemessungsgrundlage der Gegenstandsentnahme ist der Einkaufspreis zuzüglich Nebenkosten zum Zeitpunkt der Entnahme, mangels Einkaufspreis die Selbstkosten.",
+   "schlagworte": [
+    "Bemessungsgrundlage",
+    "Einkaufspreis",
+    "Selbstkosten"
+   ],
+   "quelle": {
+    "name": "UStG § 10",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__10.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-8",
+   "art": "gesetz",
+   "aussage": "Die private Verwendung eines dem Unternehmen zugeordneten Gegenstands, der zum Vorsteuerabzug berechtigt hat, wird einer sonstigen Leistung gegen Entgelt gleichgestellt (Nutzungsentnahme).",
+   "schlagworte": [
+    "Nutzungsentnahme",
+    "sonstige Leistung"
+   ],
+   "quelle": {
+    "name": "UStG § 3",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__3.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-9",
+   "art": "gesetz",
+   "aussage": "Bemessungsgrundlage der Nutzungsentnahme sind die entstandenen Ausgaben, soweit sie zum Vorsteuerabzug berechtigt haben.",
+   "schlagworte": [
+    "Bemessungsgrundlage",
+    "Nutzungsentnahme"
+   ],
+   "quelle": {
+    "name": "UStG § 10",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__10.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Statt der 1-%-Regel kann die private Kfz-Nutzung mit den auf Privatfahrten entfallenden Aufwendungen angesetzt werden, wenn Gesamtkosten belegt sind und ein ordnungsgemäßes Fahrtenbuch geführt wird.",
+   "schlagworte": [
+    "Fahrtenbuch",
+    "Kfz"
+   ],
+   "quelle": {
+    "name": "EStG § 6",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-11",
+   "art": "gesetz",
+   "aussage": "Einlagen werden mit dem Teilwert zum Zeitpunkt der Zuführung angesetzt, höchstens jedoch mit den Anschaffungs- oder Herstellungskosten, wenn das Wirtschaftsgut innerhalb der letzten drei Jahre angeschafft oder hergestellt wurde.",
+   "schlagworte": [
+    "Einlage",
+    "Teilwert",
+    "drei Jahre"
+   ],
+   "quelle": {
+    "name": "EStG § 6",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-12",
+   "art": "definition",
+   "aussage": "Zu den Entnahmen gehören auch aus Betriebsmitteln gezahlte private Steuern wie Einkommen-, Kirchen- oder Erbschaftsteuer.",
+   "schlagworte": [
+    "Einkommensteuer",
+    "private Steuern"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Entnahme",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/entnahme-32528",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-13",
+   "art": "methode",
+   "aussage": "Beispiel Warenentnahme: Einkaufspreis zum Entnahmezeitpunkt 500 € netto, 19 % USt = 95 € → Privat 595 € an Entnahme von Waren (unentgeltliche Wertabgaben) 500 € und Umsatzsteuer 95 €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Warenentnahme",
+    "Buchungssatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-14",
+   "art": "methode",
+   "aussage": "Abschluss der Privatkonten: Eigenkapital an Privatentnahmen; Privateinlagen an Eigenkapital (bzw. bei einem gemeinsamen Privatkonto nur der Saldo).",
+   "schlagworte": [
+    "Abschluss",
+    "Privatkonto",
+    "Buchungssatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "privatentnahme-uebungen-15",
+   "art": "definition",
+   "aussage": "Das Privatkonto nimmt Entnahmen und Einlagen eines Einzelunternehmers oder Personengesellschafters auf und wird als Unterkonto über das Kapitalkonto abgeschlossen.",
+   "schlagworte": [
+    "Privatkonto",
+    "Kapitalkonto",
+    "Entnahmen",
+    "Einlagen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Privatkonto",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/privatkonto-43459",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

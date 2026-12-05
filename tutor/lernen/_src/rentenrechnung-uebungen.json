@@ -1,0 +1,119 @@
+{
+ "slug": "rentenrechnung-uebungen",
+ "name": "Rentenrechnung Übungen",
+ "title": "Rentenrechnung Übungen mit Lösungen",
+ "meta": "Rentenrechnung üben: 7 Aufgaben mit Lösung zu Rentenendwert, Rentenbarwert, vor- und nachschüssig, Sparrate, Laufzeit mit Logarithmus und ewiger Rente.",
+ "h1": "Rentenrechnung: Übungen mit Lösungen",
+ "kurz": "In der Rentenrechnung berechnest du Rentenendwert, Rentenbarwert, Rate oder Laufzeit einer Folge gleich hoher Zahlungen. Nachschüssig fließt die Rate am Periodenende, vorschüssig am Anfang; vorschüssig multiplizierst du das nachschüssige Ergebnis einmal mit dem Zinsfaktor q. Hier findest du 7 Aufgaben mit vollständigem Lösungsweg.",
+ "keywords": [
+  "Rentenrechnung Übungen mit Lösungen",
+  "Rentenrechnung Aufgaben",
+  "Rentenendwert berechnen Aufgabe",
+  "Rentenbarwert berechnen Beispiel",
+  "vorschüssige nachschüssige Rente Aufgabe",
+  "Sparplan Rate berechnen",
+  "ewige Rente Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln der Rentenrechnung im Überblick",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/rentenbarwertfaktor\">Rentenbarwertfaktor</a>. Eine Rente ist eine Folge gleich hoher Raten in regelmäßigen Abständen. Bei der nachschüssigen Rente ist die Rate am Ende, bei der vorschüssigen zu Beginn jeder Periode fällig. Mit dem Zinsfaktor \\( q = 1 + i \\) brauchst du nur diese Formeln:</p><table><thead><tr><th>Gesucht</th><th>nachschüssig</th><th>vorschüssig</th></tr></thead><tbody><tr><td>Rentenendwert \\( R_n \\)</td><td>\\( r \\cdot \\frac{q^n - 1}{q - 1} \\)</td><td>\\( r \\cdot q \\cdot \\frac{q^n - 1}{q - 1} \\)</td></tr><tr><td>Rentenbarwert \\( R_0 \\)</td><td>\\( r \\cdot \\frac{q^n - 1}{q^n \\cdot (q - 1)} \\)</td><td>\\( r \\cdot q \\cdot \\frac{q^n - 1}{q^n \\cdot (q - 1)} \\)</td></tr><tr><td>Ewige Rente</td><td>\\( R_0 = \\frac{r}{i} \\)</td><td>\\( R_0 = r + \\frac{r}{i} \\)</td></tr></tbody></table><div class=\"formel\">\\( R_0 = \\frac{R_n}{q^n} \\)</div><div class=\"merke\">Vorschüssig heißt: Jede Rate wird eine Periode länger verzinst, also einmal mit q multiplizieren. Rente nachschüssig rechnen, dann mal q, mehr ist es nicht.</div><p>Die Raten sind so lange konstant, wie Zinssatz und Rate unverändert bleiben. Gerundet wird erst am Ende. Für Aufgaben mit Zinseszins ohne Raten hilft die Seite <a href=\"/lernen/zinseszins\">Zinseszins</a>.</p>"
+  },
+  {
+   "h2": "Rentenendwert berechnen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Du zahlst 10 Jahre lang jeweils 3.000 € auf einen Sparplan mit 4 % Zinsen. Wie hoch ist das Guthaben nach 10 Jahren, wenn du (a) am Jahresende, (b) am Jahresanfang einzahlst?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst der Rentenendwertfaktor: \\( \\frac{1{,}04^{10} - 1}{0{,}04} = 12{,}0061 \\).</p><table><thead><tr><th>Fall</th><th>Rechnung</th><th>Endwert</th></tr></thead><tbody><tr><td>(a) nachschüssig</td><td>3.000 × 12,0061</td><td>36.018,32 €</td></tr><tr><td>(b) vorschüssig</td><td>3.000 × 1,04 × 12,0061</td><td>37.459,05 €</td></tr></tbody></table><p>Eingezahlt hast du insgesamt 30.000 €. Die Zinsen betragen bei (a) 6.018,32 €. Bei (b) wird jede Rate ein Jahr länger verzinst; insgesamt bringt das 1.440,73 € mehr.</p></div>"
+  },
+  {
+   "h2": "Rentenbarwert berechnen (Aufgaben 2–3)",
+   "html": "<h3>Aufgabe 2</h3><p>Ein Versorgungswerk zahlt dir 8 Jahre lang jährlich 12.000 €. Der Zins beträgt 5 %. Welchen Einmalbetrag entspricht das heute, wenn die Zahlung (a) am Jahresende, (b) am Jahresanfang erfolgt?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Rentenbarwertfaktor: \\( \\frac{1{,}05^{8} - 1}{0{,}05 \\cdot 1{,}05^{8}} = 6{,}4632 \\).</p><table><thead><tr><th>Fall</th><th>Rechnung</th><th>Barwert</th></tr></thead><tbody><tr><td>(a) nachschüssig</td><td>12.000 × 6,4632</td><td>77.558,55 €</td></tr><tr><td>(b) vorschüssig</td><td>12.000 × 1,05 × 6,4632</td><td>81.436,48 €</td></tr></tbody></table><p>Die vorschüssige Rente ist mehr wert, weil jede Rate eine Periode früher fließt und weniger abgezinst wird.</p></div><h3>Aufgabe 3</h3><p>Du hast die Wahl: 80.000 € sofort oder 10 Jahre lang zu Beginn jedes Jahres 10.000 €. Kalkulationszins 5 %. Was ist besser?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Rentenbarwertfaktor für 5 %, 10 Jahre: 7,7217. Vorschüssig: 10.000 × 1,05 × 7,7217 = <strong>81.078,22 €</strong>.</p><p>Die Rente ist heute 1.078,22 € mehr wert als die Einmalzahlung. Entscheidung: <strong>Rente</strong>. Das ist derselbe Gedanke wie beim <a href=\"/lernen/barwert-abzinsen\">Barwert</a>: Nur Zahlungen mit gleichem Zeitpunkt sind vergleichbar.</p></div>"
+  },
+  {
+   "h2": "Rate gesucht: der Sparplan (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Du willst in 8 Jahren 50.000 € für ein Auto angespart haben. Der Zins beträgt 3 %. Wie hoch muss die jährliche Rate sein, wenn du (a) am Jahresende, (b) am Jahresanfang sparst?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Endwertformel wird nach r aufgelöst.</p><div class=\"formel\">\\( r = \\frac{R_n \\cdot (q - 1)}{q^n - 1} \\)</div><table><thead><tr><th>Fall</th><th>Rechnung</th><th>Rate</th></tr></thead><tbody><tr><td>(a) nachschüssig</td><td>\\( \\frac{50.000 \\cdot 0{,}03}{1{,}03^8 - 1} \\)</td><td>5.622,82 €</td></tr><tr><td>(b) vorschüssig</td><td>\\( \\frac{50.000 \\cdot 0{,}03}{1{,}03 \\cdot (1{,}03^8 - 1)} \\)</td><td>5.459,05 €</td></tr></tbody></table><p>Wer am Anfang einzahlt, braucht 163,77 € weniger pro Jahr. Probe: 5.622,82 × 8,8923 ergibt wieder 50.000.</p></div>"
+  },
+  {
+   "h2": "Laufzeit gesucht mit dem Logarithmus (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Du sparst jährlich nachschüssig 5.000 € bei 4 % Zinsen und willst 50.000 € erreichen. Wie viele Jahre dauert das?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Endwertformel wird nach n aufgelöst:</p><div class=\"formel\">\\( n = \\frac{\\ln\\left(1 + \\frac{R_n \\cdot i}{r}\\right)}{\\ln q} = \\frac{\\ln\\left(1 + \\frac{50.000 \\cdot 0{,}04}{5.000}\\right)}{\\ln 1{,}04} = \\frac{\\ln 1{,}4}{\\ln 1{,}04} = 8{,}58 \\)</div><p>Nach 8 Jahren hast du erst 46.071,13 €, nach 9 Jahren 52.913,98 €. Du brauchst also <strong>9 Raten</strong>; der Zielbetrag wird im neunten Jahr überschritten.</p></div><h3>Aufgabe 6</h3><p>Du legst 100.000 € an und entnimmst am Jahresende jeweils 12.000 €. Der Zins beträgt 4 %. Wie lange reicht das Kapital?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Barwertformel wird nach n aufgelöst:</p><div class=\"formel\">\\( n = \\frac{-\\ln\\left(1 - \\frac{R_0 \\cdot i}{r}\\right)}{\\ln q} = \\frac{-\\ln\\left(1 - \\frac{100.000 \\cdot 0{,}04}{12.000}\\right)}{\\ln 1{,}04} = 10{,}34 \\)</div><p>Zehn volle Entnahmen sind möglich (Barwert 97.330,75 €). Die elfte Entnahme wäre nicht mehr in voller Höhe gedeckt, denn dafür bräuchtest du 105.125,72 €. Der Logarithmus existiert nur, wenn die Rate größer ist als die Zinsen \\( R_0 \\cdot i \\). Sonst reicht das Kapital ewig.</p></div>"
+  },
+  {
+   "h2": "Die ewige Rente (Aufgabe 7)",
+   "html": "<h3>Aufgabe 7</h3><p>Eine Stiftung soll dauerhaft 18.000 € pro Jahr ausschütten. Der Zins beträgt 3 %. (a) Welches Kapital ist nötig, wenn die erste Zahlung in einem Jahr erfolgt? (b) Und wenn sie sofort erfolgt? (c) Welche jährliche Rente liefert ein Kapital von 250.000 € bei 3,5 %?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Teil</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>(a) nachschüssig</td><td>\\( 18.000 \\div 0{,}03 \\)</td><td>600.000,00 €</td></tr><tr><td>(b) vorschüssig</td><td>\\( 18.000 + 18.000 \\div 0{,}03 \\)</td><td>618.000,00 €</td></tr><tr><td>(c) Rente</td><td>250.000 × 0,035</td><td>8.750,00 €</td></tr></tbody></table><p>Bei der ewigen Rente werden nur die Zinsen ausgezahlt, das Kapital bleibt erhalten. Die vorschüssige Variante ist die erste Rate zusätzlich, weil sie sofort fließt und nicht verzinst wird. Dasselbe Prinzip steckt im Restwert bei der <a href=\"/lernen/annuitaetenmethode\">Annuitätenmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Vor- oder nachschüssig:</strong> Lies im Text nach, wann die Rate fließt. „Zu Beginn des Jahres“ bedeutet vorschüssig.</li><li><strong>Grobprobe Endwert:</strong> Der Endwert liegt über der Summe der Raten, der Barwert darunter.</li><li><strong>Laufzeit:</strong> Das Ergebnis des Logarithmus ist selten eine ganze Zahl. Prüfe die benachbarten ganzen Jahre mit der Rentenformel und runde sinnvoll.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Rentenendwert</td><td>36.018,32 € nachschüssig · 37.459,05 € vorschüssig</td></tr><tr><td>2</td><td>Rentenbarwert</td><td>77.558,55 € · 81.436,48 €</td></tr><tr><td>3</td><td>Angebotsvergleich</td><td>Rente 81.078,22 € gegen 80.000 €</td></tr><tr><td>4</td><td>Rate gesucht</td><td>5.622,82 € · 5.459,05 €</td></tr><tr><td>5</td><td>Laufzeit Sparplan</td><td>8,58 Jahre → 9 Raten</td></tr><tr><td>6</td><td>Laufzeit Entnahme</td><td>10,34 Jahre → 10 volle Raten</td></tr><tr><td>7</td><td>Ewige Rente</td><td>600.000 € · 618.000 € · 8.750 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Vorschüssig und nachschüssig verwechseln. Steht die Zahlung am Jahresanfang, wird das nachschüssige Ergebnis noch mit q multipliziert.",
+  "Zinssatz in Prozent statt als Dezimalzahl: 3 statt 0,03.",
+  "Den Rentenendwert mit dem Barwertfaktor rechnen oder umgekehrt. Der Endwert liegt immer über der Summe der Raten, der Barwert darunter.",
+  "Bei der Laufzeit das Ergebnis des Logarithmus einfach abrunden. Prüfe stattdessen die benachbarten ganzen Jahre mit der Rentenformel.",
+  "Bei der ewigen Rente die Laufzeit mitrechnen. Es gilt nur Rate geteilt durch Zinssatz, und bei sofortiger Zahlung kommt die erste Rate noch hinzu."
+ ],
+ "faq": [
+  {
+   "q": "Was ist der Unterschied zwischen Rentenendwert und Rentenbarwert?",
+   "a": "Der Rentenendwert ist der Wert aller Raten am Ende der Laufzeit einschließlich Zinsen. Der Rentenbarwert ist der Wert aller Raten heute. Beide hängen über \\( R_0 = R_n \\div q^n \\) zusammen."
+  },
+  {
+   "q": "Wie rechne ich eine vorschüssige Rente?",
+   "a": "Du rechnest die nachschüssige Rente und multiplizierst das Ergebnis einmal mit dem Zinsfaktor q. Das gilt für Endwert und Barwert, weil jede Rate eine Periode früher fließt."
+  },
+  {
+   "q": "Wie berechne ich die Sparrate für ein Sparziel?",
+   "a": "Du löst die Endwertformel nach r auf: Zielbetrag mal Zinssatz geteilt durch (q hoch n minus 1). Bei vorschüssigem Sparen teilst du zusätzlich durch q."
+  },
+  {
+   "q": "Wann brauche ich den Logarithmus in der Rentenrechnung?",
+   "a": "Wenn die Laufzeit n gesucht ist, denn n steht im Exponenten von q. Du bildest den Logarithmus von Zielwert-Ausdruck und Zinsfaktor und teilst: n = ln\\( (1 + \\text{Rn} \\text{i} \\div \\text{r}) \\div \\text{ln} \\) q."
+  },
+  {
+   "q": "Wie berechnet man eine ewige Rente?",
+   "a": "Der Barwert ist die Rate geteilt durch den Zinssatz. Zahlt die Rente schon sofort, kommt die erste Rate noch dazu."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Welche Rente hat bei gleicher Rate und gleichem Zins den höheren Endwert?",
+   "o": [
+    "Die vorschüssige",
+    "Die nachschüssige",
+    "Beide gleich",
+    "Das hängt nur von der Laufzeit ab"
+   ],
+   "r": 0,
+   "e": "Bei der vorschüssigen Rente wird jede Rate eine Periode länger verzinst, der Endwert ist um den Faktor q höher."
+  },
+  {
+   "q": "Wie hoch ist der Barwert einer ewigen nachschüssigen Rente von 2.000 € bei 4 %?",
+   "o": [
+    "80.000 €",
+    "50.000 €",
+    "48.000 €",
+    "52.000 €"
+   ],
+   "r": 1,
+   "e": "\\( 2.000 \\div 0{,}04 = 50.000 \\) €."
+  },
+  {
+   "q": "Welche Formel liefert die Laufzeit eines Sparplans mit Endwert Rn und Rate r?",
+   "o": [
+    "\\( \\text{n} = \\text{Rn} \\div \\text{r} \\)",
+    "n = q^Rn",
+    "n = ln\\( (1 + \\text{Rn} \\text{i} \\div \\text{r}) \\div \\text{ln} \\) q",
+    "n = ln \\( \\text{q} \\div \\text{ln} \\)(Rn)"
+   ],
+   "r": 2,
+   "e": "Aus der Endwertformel folgt q^n = 1 + Rn · \\( \\text{i} \\div \\text{r} \\), durch Logarithmieren n = ln\\( (1 + \\text{Rn} \\text{i} \\div \\text{r}) \\div \\text{ln} \\) q."
+  }
+ ],
+ "verwandt": [
+  "rentenbarwertfaktor",
+  "zinseszins",
+  "barwert-abzinsen",
+  "annuitaetenmethode",
+  "tilgungsplan"
+ ],
+ "ask": "die Rentenrechnung – mit Übungsaufgaben zu Rentenendwert, Rentenbarwert, Sparrate, Laufzeit und ewiger Rente"
+}

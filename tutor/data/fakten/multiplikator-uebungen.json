@@ -1,0 +1,213 @@
+{
+ "thema": "multiplikator-uebungen",
+ "name": "Multiplikator üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "multiplikator-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Multiplikator gibt an, um wie viel das Einkommen steigt, wenn eine autonome Nachfragegröße marginal zunimmt; ohne Verdrängungseffekte ist er größer als eins.",
+   "schlagworte": [
+    "Multiplikator",
+    "autonome Nachfrage"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Multiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/multiplikator-39042",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-2",
+   "art": "formel",
+   "aussage": "Einfaches Modell: \\Delta Y = \\frac{1}{1-c}\\,\\Delta A = \\frac{1}{s}\\,\\Delta A mit marginaler Konsumquote c (0 < c < 1) und marginaler Sparquote s = 1 - c.",
+   "schlagworte": [
+    "Investitionsmultiplikator",
+    "marginale Konsumquote",
+    "marginale Sparquote"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Multiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/multiplikator-39042",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-3",
+   "art": "formel",
+   "aussage": "Offene Volkswirtschaft mit Staat: dY = \\frac{dI + dG + dEx}{1 - c(1-t) + m} mit Steuersatz t und Importquote m; Steuern und Importe verkleinern den Multiplikator.",
+   "schlagworte": [
+    "Importquote",
+    "Steuersatz",
+    "offene Volkswirtschaft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Multiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/multiplikator-39042",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-4",
+   "art": "formel",
+   "aussage": "Staatsausgabenmultiplikator bei proportionaler Einkommensteuer: \\frac{dY}{dG} = \\frac{1}{1-b(1-t)} (b = marginale Konsumquote).",
+   "schlagworte": [
+    "Staatsausgabenmultiplikator"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Staatsausgabenmultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/staatsausgabenmultiplikator-44543",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Der Staatsausgabenmultiplikator ist größer als Steuer- und Transfermultiplikator, weil Staatskäufe direkt nachfragewirksam sind, Steuer- und Transferänderungen dagegen teilweise in die Ersparnis gehen.",
+   "schlagworte": [
+    "Steuermultiplikator",
+    "Transfermultiplikator"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Staatsausgabenmultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/staatsausgabenmultiplikator-44543",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-6",
+   "art": "methode",
+   "aussage": "Annahmen: Partialanalyse des Gütermarkts ohne Zins-, Preis- und Wechselkurseffekte und konstante Parameter; Zinsanstieg, Preiseffekte und Wechselkurs-Crowding-out verringern den Multiplikator.",
+   "schlagworte": [
+    "Annahmen",
+    "Partialanalyse",
+    "Crowding-out"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Multiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/multiplikator-39042",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-7",
+   "art": "formel",
+   "aussage": "Haavelmo-Theorem (geschlossene Volkswirtschaft, Pauschalsteuer): Erhöhen Staatsausgaben und Steuern sich um denselben Betrag, steigt Y um genau diesen Betrag: \\frac{1}{1-c} - \\frac{c}{1-c} = 1.",
+   "schlagworte": [
+    "Haavelmo",
+    "balanced budget"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-8",
+   "art": "formel",
+   "aussage": "Elementarer Investitionsmultiplikator: `dY = \\frac{1}{s}\\,dI` mit marginaler Sparquote s. Beispiel: c = 0,8, also s = 0,2; steigen die Investitionen dauerhaft um 100, steigt das Volkseinkommen um 500.",
+   "schlagworte": [
+    "Investitionsmultiplikator",
+    "1/s",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsmultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsmultiplikator-37798",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-9",
+   "art": "methode",
+   "aussage": "Multiplikatorprozess: Die zusätzliche Nachfrage von 100 erhöht zunächst Produktion und Einkommen um 100; davon werden bei c = 0,8 80 wieder ausgegeben, in der nächsten Runde 64 usw. Die Summe dieser Runden ergibt die gesamte Einkommenssteigerung.",
+   "schlagworte": [
+    "Multiplikatorprozess",
+    "Runden",
+    "Konsumquote"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsmultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsmultiplikator-37798",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-10",
+   "art": "definition",
+   "aussage": "Die marginale Konsumquote `c = \\frac{dC}{dY}` gibt an, um wie viel der Konsum steigt, wenn das Einkommen um eine Einheit steigt; sie liegt in der Regel unter 1. Marginale Konsum- und Sparquote ergänzen sich (ohne Hortung) zu 1.",
+   "schlagworte": [
+    "marginale Konsumquote",
+    "marginale Sparquote",
+    "c + s = 1"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Konsumquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/konsumquote-37467",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-11",
+   "art": "formel",
+   "aussage": "Lineare Konsumfunktion: `C = C_0 + c \\cdot Y` mit autonomem Konsum `C_0 > 0` und 0 < c < 1. Nach Keynes' „fundamentalem psychologischem Gesetz“ steigt der Konsum mit dem Einkommen, aber unterproportional; bei positivem `C_0` sinkt `\\frac{C}{Y}` mit steigendem Einkommen.",
+   "schlagworte": [
+    "Konsumfunktion",
+    "autonomer Konsum",
+    "psychologisches Gesetz",
+    "Keynes"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Konsumfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/konsumfunktion-38408",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Der Steuermultiplikator ist betragsgleich mit dem Transfermultiplikator; ohne einkommensabhängige Steuer (t = 0) ist er betragsmäßig genau um 1 kleiner als der Staatsausgabenmultiplikator, weil Steuersenkungen nur mittelbar über den Konsum nachfragewirksam werden.",
+   "schlagworte": [
+    "Steuermultiplikator",
+    "Transfermultiplikator",
+    "Staatsausgabenmultiplikator"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Steuermultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/steuermultiplikator-44205",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-13",
+   "art": "methode",
+   "aussage": "Der Multiplikator sinkt, wenn neben der Ersparnis weitere Sickerverluste wie Steuerzahlungen berücksichtigt werden und – über den Gütermarkt hinaus – Verdrängungseffekte durch Zinsanstieg und Aufwertung der heimischen Währung auftreten.",
+   "schlagworte": [
+    "Sickerverluste",
+    "Steuern",
+    "Crowding-out",
+    "Aufwertung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsmultiplikator",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsmultiplikator-37798",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "multiplikator-uebungen-14",
+   "art": "methode",
+   "aussage": "Eine Ausgabenerhöhung bei unveränderten Steuern wirkt stärker als eine Steuersenkung bei unveränderten Ausgaben, weil der Staatsausgabenmultiplikator größer ist als der Steuermultiplikator.",
+   "schlagworte": [
+    "Staatsausgabenmultiplikator",
+    "Steuermultiplikator"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deficit Spending",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deficit-spending-31450",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

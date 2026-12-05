@@ -1,0 +1,209 @@
+{
+ "thema": "preisabsatzfunktion-uebungen",
+ "name": "Preis-Absatz-Funktion üben",
+ "kat": "Marketing",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "preisabsatzfunktion-uebungen-1",
+   "art": "formel",
+   "aussage": "Gewinnmaximierungsbedingung des Monopolisten: Grenzerlös = Grenzkosten (GE = GK); sein Aktionsparameter ist entweder der Preis oder die Menge.",
+   "schlagworte": [
+    "GE = GK",
+    "Gewinnmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopol",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopol-38487",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-2",
+   "art": "definition",
+   "aussage": "Senkrecht über der Menge mit GE = GK liegt auf der Preisabsatzkurve der Cournot-Punkt; sein Preis ist der gewinnmaximale Cournot-Preis, die zugehörige Menge die Cournot-Menge.",
+   "schlagworte": [
+    "Cournot-Punkt",
+    "Cournot-Preis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: monopolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolistische-preisbildung-41281",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-3",
+   "art": "formel",
+   "aussage": "Bei linearer Preisabsatzfunktion p = a - bx ist der Grenzerlös GE = a - 2bx: gleicher Achsenabschnitt, doppelte Steigung.",
+   "schlagworte": [
+    "Grenzerlös",
+    "lineare PAF"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-4",
+   "art": "formel",
+   "aussage": "Bei linearer Preisabsatzfunktion im Monopol `x = a - b p` ist `a` die Sättigungsmenge (Absatz beim Preis null) und `p_h = \\frac{a}{b}` der Prohibitivpreis (Absatz null).",
+   "schlagworte": [
+    "Sättigungsmenge",
+    "Prohibitivpreis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisabsatzfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisabsatzfunktion-42915",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-5",
+   "art": "definition",
+   "aussage": "Der Grenzerlös ist der Erlöszuwachs aus dem Verkauf einer zusätzlichen Mengeneinheit; im Monopol verläuft die Grenzerlöskurve unterhalb der Preisabsatzkurve, beim Mengenanpasser ist der Grenzerlös konstant gleich dem Marktpreis.",
+   "schlagworte": [
+    "Grenzerlös",
+    "Grenzumsatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzerlös",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzerloes-35383",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-6",
+   "art": "formel",
+   "aussage": "Amoroso-Robinson-Relation: Im Preisoptimum gilt `p^* = \\frac{\\varepsilon}{1 + \\varepsilon} \\cdot K'` mit der (negativen) Preiselastizität `\\varepsilon` und den Grenzkosten `K'`; äquivalent ist `GE = p \\left(1 + \\frac{1}{\\varepsilon}\\right)`.",
+   "schlagworte": [
+    "Amoroso-Robinson",
+    "Preiselastizität",
+    "Aufschlag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amoroso-Robinson-Relation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amoroso-robinson-relation-51372",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-7",
+   "art": "methode",
+   "aussage": "Den Cournot-Punkt kann man grafisch auch über den maximalen Abstand zwischen Erlös- und Kostenkurve bestimmen: Dort verlaufen die Tangenten an beide Kurven parallel, d. h. Grenzerlös = Grenzkosten.",
+   "schlagworte": [
+    "Cournot-Punkt grafisch",
+    "Gewinnmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolistische-preisbildung-41281",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-8",
+   "art": "zahl",
+   "aussage": "Der Elastizitätswert entspricht der Umsatzreaktion: `\\eta > -1` ↔ dU/dp > 0, `\\eta = -1` ↔ dU/dp = 0, `\\eta < -1` ↔ dU/dp < 0.",
+   "schlagworte": [
+    "Umsatz",
+    "dU/dp",
+    "Umsatzmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-9",
+   "art": "formel",
+   "aussage": "Gewinn ist die Differenz aus Umsatz und Kosten: `G = U - K`; Umsatzmaximierung und Kostenminimierung sind Teilziele der Gewinnmaximierung.",
+   "schlagworte": [
+    "Gewinn",
+    "Gewinnmaximierung",
+    "Teilziele"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinnmaximierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinnmaximierung-34434",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-10",
+   "art": "methode",
+   "aussage": "Gewinnmaximierung im Monopol: Grenzumsatz (Grenzerlös) = Grenzkosten; der Schnittpunkt bestimmt die Cournot-Menge, der zugehörige Preis ergibt sich aus der Preisabsatzfunktion.",
+   "schlagworte": [
+    "Cournot",
+    "Grenzerlös",
+    "Monopol"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: monopolistische Preisbildung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopolistische-preisbildung-41281",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-11",
+   "art": "definition",
+   "aussage": "Angebotsmonopol: Einem einzigen Verkäufer stehen viele kleine Nachfrager gegenüber. Die Preisabsatzfunktion des Monopolisten ist zugleich die Gesamtnachfragefunktion des Marktes; er kann den Preis oder die Menge als Aktionsparameter wählen und maximiert seinen Gewinn bei Grenzerlös = Grenzkosten.",
+   "schlagworte": [
+    "Monopol",
+    "Angebotsmonopol",
+    "Grenzerlös gleich Grenzkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monopol",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monopol-38487",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Die Preisuntergrenze ergibt sich aus der Kalkulation; auf polypolistischen Märkten kann ein Anbieter den Preis nur bei unvollkommenem Markt beeinflussen, wofür die Preis-Absatz-Funktion maßgeblich ist.",
+   "schlagworte": [
+    "Preisuntergrenze",
+    "Preis-Absatz-Funktion",
+    "Polypol"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preispolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preispolitik-42094",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-13",
+   "art": "definition",
+   "aussage": "Die Nachfragefunktion ordnet dem Preis eines Gutes die nachgefragte Menge zu, wobei alle übrigen Einflussgrößen konstant gehalten werden (ceteris paribus).",
+   "schlagworte": [
+    "Nachfragefunktion",
+    "ceteris paribus"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nachfragefunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nachfragefunktion-39785",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisabsatzfunktion-uebungen-14",
+   "art": "formel",
+   "aussage": "Die direkte Preiselastizität der Nachfrage setzt die relative Mengenänderung ins Verhältnis zur auslösenden relativen Preisänderung: `\\eta_{x,p} = \\frac{\\Delta x / x}{\\Delta p / p}`. Im Normalfall ist sie negativ; oft wird sie mit -1 multipliziert, wodurch die Vorzeicheninformation verloren geht.",
+   "schlagworte": [
+    "Preiselastizität",
+    "Elastizität berechnen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

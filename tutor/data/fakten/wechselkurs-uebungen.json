@@ -1,0 +1,213 @@
+{
+ "thema": "wechselkurs-uebungen",
+ "name": "Wechselkurs üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "wechselkurs-uebungen-1",
+   "art": "definition",
+   "aussage": "Ein flexibler Wechselkurs ist ein nominaler Wechselkurs, der sich ohne wirtschaftspolitisch motivierte Devisenmarktinterventionen aus Angebot und Nachfrage am Devisenmarkt bildet.",
+   "schlagworte": [
+    "flexibler Wechselkurs",
+    "Devisenmarkt",
+    "Floating"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: flexibler Wechselkurs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/flexibler-wechselkurs-32132",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-2",
+   "art": "definition",
+   "aussage": "Ein fixer Wechselkurs ist auf einem bestimmten Niveau festgelegt (im Rahmen eines Währungssystems oder einseitig); um ihn zu halten, sind Devisenmarktinterventionen nötig.",
+   "schlagworte": [
+    "fixer Wechselkurs",
+    "Intervention"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: fixer Wechselkurs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fixer-wechselkurs-35920",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-3",
+   "art": "formel",
+   "aussage": "Terms of Trade: ToT = \\frac{P_{Export}}{P_{Import}}; steigen sie, erhält das Inland mehr Importgüter je Exporteinheit.",
+   "schlagworte": [
+    "Terms of Trade"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Terms of Trade",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/terms-trade-48931",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Mengennotierung (im Euroraum üblich): Fremdwährungseinheiten je 1 Euro, z. B. 1,10 USD/EUR; steigt der Kurs, wertet der Euro auf. Bei Preisnotierung (Euro je Fremdwährungseinheit) ist es umgekehrt.",
+   "schlagworte": [
+    "Mengennotierung",
+    "Preisnotierung",
+    "Aufwertung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-5",
+   "art": "definition",
+   "aussage": "Der nominelle Wechselkurs ist das Wertverhältnis zweier Währungen; in Preisnotiz ist er der Preis ausländischer Währungseinheiten in heimischer Währung, der Kehrwert ist die Mengennotiz. Steigt der Kurs in Preisnotierung, wertet die heimische Währung ab.",
+   "schlagworte": [
+    "Preisnotierung",
+    "Mengennotierung",
+    "Kehrwert",
+    "Abwertung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wechselkurs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wechselkurs-50469",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-6",
+   "art": "definition",
+   "aussage": "Kassakurs gilt, wenn Abschluss und Durchführung des Devisengeschäfts zusammenfallen; der Terminkurs gilt, wenn heute ein Währungstausch für einen künftigen Zeitpunkt vereinbart wird.",
+   "schlagworte": [
+    "Kassakurs",
+    "Terminkurs",
+    "Devisentermingeschäft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wechselkurs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wechselkurs-50469",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-7",
+   "art": "formel",
+   "aussage": "Realer Wechselkurs: `\\frac{w \\cdot P^*}{P}` mit nominellem Wechselkurs w (Preisnotierung), Auslandspreis `P^*` und Inlandspreis P; für ein homogenes Gut ohne Transportkosten wäre er bei Freihandel gleich 1 (Law of One Price). Mit Preisindizes (z. B. Verbraucherpreise, Lohnstückkosten) misst er die preisliche Wettbewerbsfähigkeit.",
+   "schlagworte": [
+    "realer Wechselkurs",
+    "Law of One Price",
+    "Preisindizes"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wechselkurs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wechselkurs-50469",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-8",
+   "art": "formel",
+   "aussage": "Absolute Kaufkraftparität: `P = w \\cdot P^*` (w in Preisnotierung); die Kaufkraft beider Währungen ist dann gleich. Bei festem Wechselkurs folgt daraus, dass sich das Inland Preisniveauschocks aus dem Ausland nicht entziehen kann.",
+   "schlagworte": [
+    "absolute Kaufkraftparität",
+    "Formel",
+    "Law of One Price"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kaufkraftparität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kaufkraftparitaet-40272",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-9",
+   "art": "formel",
+   "aussage": "Relative Kaufkraftparität: Die Veränderungsrate des nominellen Wechselkurses in Preisnotierung entspricht der Inflationsdifferenz zwischen Inland und Ausland; sie kann auch gelten, wenn Transportkosten, Handelshemmnisse oder nicht handelbare Güter die absolute Parität verhindern.",
+   "schlagworte": [
+    "relative Kaufkraftparität",
+    "Inflationsdifferenz",
+    "Abwertung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kaufkraftparität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kaufkraftparitaet-40272",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Kritik an der Kaufkraftparitätentheorie: Devisenangebot und -nachfrage hängen nicht nur von Preisen und Güterströmen ab, sondern wesentlich auch von Spekulation, Zinsdifferenzen, Konjunktur und politischen Faktoren; nationale (nicht handelbare) Güter beeinflussen das Preisniveau, aber nicht den Wechselkurs.",
+   "schlagworte": [
+    "Kritik Kaufkraftparität",
+    "Spekulation",
+    "Zinsdifferenzen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kaufkraftparitätentheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kaufkraftparitaetentheorie-41492",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Es gibt keine bedingungslose Überlegenheit fester oder flexibler Wechselkurse: Flexible Kurse begründen ein Wechselkursrisiko mit Absicherungskosten (Hedging), was für feste Kurse spricht; die Gewichtung der Vor- und Nachteile hängt vom Einzelfall ab (Idee des optimalen Währungsraums).",
+   "schlagworte": [
+    "feste vs flexible Wechselkurse",
+    "Wechselkursrisiko",
+    "Hedging",
+    "optimaler Währungsraum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wechselkurspolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wechselkurspolitik-48692",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-12",
+   "art": "formel",
+   "aussage": "Kaufkraftparitätenkurs aus einem Warenpreis: Kostet ein identisches Gut im Inland 5,00 € und im Ausland 5,50 USD, ergibt `w = \\frac{P}{P^*} = \\frac{5{,}00}{5{,}50} \\approx 0{,}9091` €/USD (Preisnotierung) bzw. 1,10 USD/€ (Mengennotierung).",
+   "schlagworte": [
+    "Kaufkraftparität berechnen",
+    "Big-Mac",
+    "Beispiel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-13",
+   "art": "definition",
+   "aussage": "Importierte Inflation ist die Übertragung ausländischer Inflation auf das Inland; häufig tritt sie bei einer Abwertung der eigenen Währung auf, die Importgüter in heimischer Währung verteuert.",
+   "schlagworte": [
+    "importierte Inflation",
+    "Abwertung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Importierte Inflation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/importierte-inflation-34336",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wechselkurs-uebungen-14",
+   "art": "formel",
+   "aussage": "Die Inflationsrate ist die prozentuale Veränderung des Verbraucherpreisindex gegenüber dem Vorjahresmonat bzw. Vorjahr: \\pi = (VPI_t - VPI_{t-1}) / VPI_{t-1} \\cdot 100.",
+   "schlagworte": [
+    "Inflationsrate berechnen",
+    "Teuerungsrate"
+   ],
+   "quelle": {
+    "name": "Destatis: Verbraucherpreisindex und Inflationsrate",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+    "typ": "amtlich"
+   }
+  }
+ ]
+}

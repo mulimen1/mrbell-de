@@ -1,0 +1,191 @@
+{
+ "thema": "optimales-produktionsprogramm-uebungen",
+ "name": "Optimales Produktionsprogramm üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "optimales-produktionsprogramm-uebungen-1",
+   "art": "methode",
+   "aussage": "Reichen die Kapazitäten für alle Aufträge und Prognosen, wird der gesamte Bedarf erzeugt, sofern der Deckungsbeitrag positiv ist.",
+   "schlagworte": [
+    "kein Engpass",
+    "positiver Deckungsbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktionsprogrammplanung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktionsprogrammplanung-42402",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-2",
+   "art": "methode",
+   "aussage": "Bei genau einem Engpass ist der engpassbezogene Deckungsbeitrag das Entscheidungskriterium; die knappe Kapazität geht zuerst an das Produkt mit dem höchsten Deckungsbeitrag je Engpasseinheit.",
+   "schlagworte": [
+    "Engpass",
+    "Rangfolge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktionsprogrammplanung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktionsprogrammplanung-42402",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-3",
+   "art": "formel",
+   "aussage": "Engpassbezogener Deckungsbeitrag: db_{eng} = db / a, mit a = Beanspruchung des Engpasses je Stück (z. B. Minuten je Stück).",
+   "schlagworte": [
+    "Formel",
+    "Engpassbelastung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: engpassbezogener Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/engpassbezogener-deckungsbeitrag-33758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-4",
+   "art": "methode",
+   "aussage": "Vorgehen bei einem Engpass: Produkte nach absteigendem db_{eng} reihen, in dieser Reihenfolge bis zur Absatzhöchstmenge einplanen, bis die Engpasskapazität verbraucht ist.",
+   "schlagworte": [
+    "Rangfolge",
+    "Absatzgrenze"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Der Stückdeckungsbeitrag allein ist zum Vergleich von Alternativen nicht geeignet; ausgenommen sind Leistungen, die sich 1:1 ersetzen und bei denen die Menge der Engpass ist.",
+   "schlagworte": [
+    "Stückdeckungsbeitrag",
+    "Vergleich"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-6",
+   "art": "methode",
+   "aussage": "Liegen keine Kapazitätsengpässe vor, sind alle Produkte mit positivem Deckungsbeitrag ins Programm aufzunehmen.",
+   "schlagworte": [
+    "kein Engpass",
+    "positiver Deckungsbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-7",
+   "art": "methode",
+   "aussage": "Bei einem oder mehreren voneinander unabhängigen Engpässen werden die knappen Kapazitäten den Produkten mit dem höchsten Deckungsbeitrag je Engpasseinheit zugewiesen; bei mehreren voneinander abhängigen Engpässen kann lineare Optimierung eingesetzt werden.",
+   "schlagworte": [
+    "Engpass",
+    "lineare Optimierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-8",
+   "art": "definition",
+   "aussage": "Der absolute Deckungsbeitrag (Einzelerlöse minus Einzelkosten) zeigt die absolute Vorteilhaftigkeit; ein Kundenauftrag mit positivem Deckungsbeitrag ist prinzipiell anzunehmen. Konkurrieren Aufträge um knappe Kapazität, ist mit relativen (engpassbezogenen) Deckungsbeiträgen zu rechnen.",
+   "schlagworte": [
+    "absoluter Deckungsbeitrag",
+    "Zusatzauftrag",
+    "relativer Deckungsbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: absoluter Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/absoluter-deckungsbeitrag-28799",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-9",
+   "art": "formel",
+   "aussage": "Restriktionen bei einem Engpass: `\\sum_i a_i \\cdot x_i \\le \\text{Kapazität}` und `0 \\le x_i \\le x_{i,max}` (a_i = Engpassbedarf je Stück, x_{i,max} = Absatzhöchstmenge).",
+   "schlagworte": [
+    "Kapazitätsrestriktion",
+    "Absatzrestriktion"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-10",
+   "art": "formel",
+   "aussage": "Engpassbezogener Deckungsbeitrag = Deckungsbeitrag je Einheit des Engpassfaktors, z. B. je Maschinenminute: db_{eng} = db / a (a = Engpassbeanspruchung je Stück).",
+   "schlagworte": [
+    "engpassbezogener Deckungsbeitrag",
+    "Maschinenminute"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: engpassbezogener Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/engpassbezogener-deckungsbeitrag-33758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Der Stückbeitrag eignet sich nur dann zum Vergleich alternativer Leistungen, wenn diese sich im Verhältnis 1:1 ersetzen und die verfügbare oder nachgefragte Menge selbst der Engpass ist.",
+   "schlagworte": [
+    "Stückbeitrag",
+    "Vergleich",
+    "Engpass"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-12",
+   "art": "methode",
+   "aussage": "Liegen mehrere Engpässe gleichzeitig vor, reicht der engpassbezogene Deckungsbeitrag nicht aus; dann ist mathematische Programmierung (Optimierungsrechnung) geboten.",
+   "schlagworte": [
+    "mehrere Engpässe",
+    "mathematische Programmierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "optimales-produktionsprogramm-uebungen-13",
+   "art": "formel",
+   "aussage": "Der engpassbezogene (spezifische) Deckungsbeitrag ist der Deckungsbeitrag je Einheit des Engpasses, z. B. je Maschinenminute: `db_{rel} = \\frac{db}{\\text{Engpassbeanspruchung je Stück}}`. Ist nur ein Engpass relevant, bestimmt er die Rangfolge im Produktionsprogramm.",
+   "schlagworte": [
+    "engpassbezogener Deckungsbeitrag",
+    "relativer Deckungsbeitrag",
+    "Programmplanung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Engpassbezogener Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/engpassbezogener-deckungsbeitrag-33758",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

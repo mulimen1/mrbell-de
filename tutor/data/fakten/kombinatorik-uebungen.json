@@ -1,0 +1,164 @@
+{
+ "thema": "kombinatorik-uebungen",
+ "name": "Kombinatorik üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kombinatorik-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Binomialverteilung ist eine spezielle diskrete Wahrscheinlichkeitsverteilung mit den Parametern n (natürliche Zahl) und p (0 < p < 1).",
+   "schlagworte": [
+    "diskret",
+    "Parameter"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-2",
+   "art": "formel",
+   "aussage": "P(X = k) = b(k \\mid n; p) = \\binom{n}{k} p^k (1-p)^{n-k}, k = 0, 1, \\dots, n.",
+   "schlagworte": [
+    "Wahrscheinlichkeitsfunktion",
+    "Binomialkoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-3",
+   "art": "methode",
+   "aussage": "Sachverhalt: Zwei Sorten von Elementen mit Anteilen p und 1-p, n Ziehungen mit Zurücklegen; b(k|n;p) ist die Wahrscheinlichkeit für genau k Elemente der ersten Sorte.",
+   "schlagworte": [
+    "Urnenmodell",
+    "Zurücklegen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Bei Ziehen ohne Zurücklegen gilt die hypergeometrische Verteilung, die bei kleinem Auswahlsatz näherungsweise durch die Binomialverteilung ersetzt werden kann.",
+   "schlagworte": [
+    "hypergeometrisch",
+    "ohne Zurücklegen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-5",
+   "art": "methode",
+   "aussage": "Typisches Beispiel: Stichprobe vom Umfang n aus einer Produktion mit Ausschussanteil p; b(k|n;p) ist die Wahrscheinlichkeit für genau k defekte Teile.",
+   "schlagworte": [
+    "Ausschuss",
+    "Stichprobe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-6",
+   "art": "definition",
+   "aussage": "Eine Bernoulli-Variable (Indikatorvariable) nimmt nur die Werte 1 und 0 mit den Wahrscheinlichkeiten p bzw. 1-p an; die Summe von n stochastisch unabhängigen, identisch verteilten Bernoulli-Variablen ist binomialverteilt.",
+   "schlagworte": [
+    "Bernoulli",
+    "Indikatorvariable",
+    "Summe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bernoulli-Variable",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bernoulli-variable-27658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-7",
+   "art": "formel",
+   "aussage": "Binomialkoeffizient („n über k“): `\\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!}` mit `n! = n \\cdot (n-1) \\cdots 2 \\cdot 1` und `0! = 1`; er gibt die Anzahl der Möglichkeiten an, k Erfolge auf n Versuche zu verteilen.",
+   "schlagworte": [
+    "Binomialkoeffizient",
+    "Fakultät",
+    "Kombinatorik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialkoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialkoeffizient-27944",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-8",
+   "art": "formel",
+   "aussage": "Hypergeometrische Verteilung (n Ziehungen ohne Zurücklegen aus N Elementen, davon M der ersten Sorte): `E(X) = n \\cdot \\frac{M}{N}`; die Varianz enthält gegenüber der Binomialverteilung den Korrekturfaktor `\\frac{N-n}{N-1}`. Anwendung z. B. bei der Gut-/Schlecht-Prüfung in der Qualitätskontrolle.",
+   "schlagworte": [
+    "hypergeometrisch",
+    "ohne Zurücklegen",
+    "Korrekturfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: hypergeometrische Verteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/hypergeometrische-verteilung-33402",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-9",
+   "art": "formel",
+   "aussage": "Verteilungsfunktion: `F(k) = P(X \\le k) = \\sum_{i=0}^{k} \\binom{n}{i} p^i (1-p)^{n-i}`; bei diskreten Zufallsvariablen entsteht sie durch Kumulieren der Einzelwahrscheinlichkeiten.",
+   "schlagworte": [
+    "Verteilungsfunktion",
+    "kumuliert",
+    "höchstens"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Verteilungsfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/verteilungsfunktion-48954",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Voraussetzungen der Binomialverteilung (Bernoulli-Kette): n unabhängige Versuche mit jeweils nur zwei Ausgängen (Erfolg/Misserfolg) und gleichbleibender Erfolgswahrscheinlichkeit p; zählt X die Erfolge, ist X binomialverteilt.",
+   "schlagworte": [
+    "Bernoulli-Kette",
+    "Voraussetzungen",
+    "Unabhängigkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "kombinatorik-uebungen-11",
+   "art": "formel",
+   "aussage": "Binomialverteilung mit Parametern n und p: `E(X) = n\\,p`.",
+   "schlagworte": [
+    "Binomialverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

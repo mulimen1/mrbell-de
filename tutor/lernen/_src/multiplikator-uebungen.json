@@ -1,0 +1,120 @@
+{
+ "slug": "multiplikator-uebungen",
+ "name": "Multiplikator Übungen",
+ "title": "Multiplikator berechnen: Übungen mit Lösungen",
+ "meta": "Multiplikator berechnen: 6 Aufgaben mit Lösung – Konsumfunktion, Gleichgewichtseinkommen, Investitions-, Staatsausgaben- und Steuermultiplikator, Steuersatz.",
+ "h1": "Multiplikator berechnen: Übungen mit Lösungen",
+ "kurz": "Den Multiplikator berechnest du als \\( 1 \\div (1 - \\text{c}) \\) mit der marginalen Konsumquote c. Er zeigt, um das Wievielfache eine zusätzliche autonome Ausgabe das Einkommen steigen lässt. Hier findest du 6 Klausuraufgaben mit vollständiger Lösung: Konsumfunktion, Gleichgewichtseinkommen, Investitions-, Staatsausgaben- und Steuermultiplikator, Multiplikator mit Steuersatz und Deutung.",
+ "keywords": [
+  "Multiplikator berechnen",
+  "Multiplikator Übungen",
+  "Investitionsmultiplikator berechnen",
+  "Staatsausgabenmultiplikator",
+  "Steuermultiplikator berechnen",
+  "Gleichgewichtseinkommen berechnen",
+  "Konsumfunktion Aufgaben",
+  "Keynesianischer Multiplikator Aufgaben mit Lösungen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so rechnest du jede Multiplikatoraufgabe",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/multiplikator\">Multiplikator (Keynes)</a>. Für die Übungen genügt ein einfaches Modell des Gütermarkts mit festem Preisniveau, in dem die Nachfrage die Produktion bestimmt. Du brauchst diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Konsumfunktion</td><td>C = C₀ + c × Y (c = marginale Konsumquote, 0 &lt; c &lt; 1)</td></tr><tr><td>Sparquote</td><td>s = 1 − c (ohne Hortung)</td></tr><tr><td>Gleichgewicht ohne Staat</td><td>Y = C + I, also \\( \\text{Y} = (\\text{C₀} + \\text{I}) \\div (1 - \\text{c}) \\)</td></tr><tr><td>Investitions- und Staatsausgabenmultiplikator</td><td>\\( 1 \\div (1 - \\text{c}) = 1 \\div \\text{s} \\)</td></tr><tr><td>Steuermultiplikator (Pauschalsteuer)</td><td>−\\( \\text{c} \\div (1 - \\text{c}) \\)</td></tr><tr><td>Multiplikator mit Steuersatz t</td><td>1 / (1 − c × (1 − t))</td></tr><tr><td>Wirkung</td><td>ΔY = Multiplikator × Δ autonome Größe</td></tr></tbody></table><div class=\"merke\">Der Multiplikator gilt für autonome Größen, also für Ausgaben, die nicht vom Einkommen abhängen. Jede zusätzliche Ausgabe wird zu Einkommen, davon wird der Anteil c wieder ausgegeben, und so weiter. Die Summe aller Runden ist der Multiplikator.</div>"
+  },
+  {
+   "h2": "Konsumfunktion und Gleichgewichtseinkommen (Aufgaben 1–2)",
+   "html": "<p>Die Konsumfunktion einer Volkswirtschaft lautet C = 200 + 0,8 × Y, die Investitionen betragen I = 300 (alle Angaben in Mrd. €). Staat und Ausland bleiben zunächst außen vor.</p><h3>Aufgabe 1</h3><p>Berechne Konsum, Ersparnis und durchschnittliche Konsumquote bei Y = 2000. Gib die Sparfunktion an und bestimme das Einkommen, bei dem nichts gespart wird.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Konsum: C = 200 + 0,8 × 2000 = <strong>1.800</strong>. Ersparnis: S = Y − C = 2000 − 1.800 = <strong>200</strong>. Durchschnittliche Konsumquote: \\( 1.800 \\div 2000 \\) = <strong>0,9</strong>.</p><p>Sparfunktion: S = Y − 200 − 0,8Y = <strong>−200 + 0,2 × Y</strong>. Probe: −200 + 0,2 × 2000 = 200. Die Ersparnis ist null, wenn C = Y gilt: 0,2 × Y = 200, also <strong>Y = 1.000</strong>. Darunter wird entspart, darüber gespart.</p><p>Die marginale Konsumquote c = 0,8 sagt, dass von jedem zusätzlichen Euro Einkommen 80 Cent konsumiert werden. Die durchschnittliche Quote \\( \\text{C} \\div \\text{Y} \\) liegt bei Y = 2.000 mit 0,9 höher, weil der autonome Konsum mitzählt.</p></div><h3>Aufgabe 2</h3><p>Berechne das Gleichgewichtseinkommen und prüfe es.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Im Gleichgewicht gilt Y = C + I. Einsetzen: Y = 200 + 0,8Y + 300. Umstellen: 0,2Y = 500, also <strong>Y* = \\( 500 \\div 0{,}2 = 2.500 \\)</strong>.</p><p>Probe: C = 200 + 0,8 × 2.500 = 2.200. Y = C + I = 2.200 + 300 = 2.500. Zugleich gilt S = I: 300 = 300. Geplante Ersparnis und geplante Investitionen stimmen überein, das ist die zweite Gleichgewichtsbedingung.</p></div>"
+  },
+  {
+   "h2": "Investitionsmultiplikator 1 ÷ (1 − c) (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Die Investitionen steigen dauerhaft um ΔI = 50. Berechne den Multiplikator, die Einkommensänderung und das neue Gleichgewichtseinkommen. Zeige außerdem die ersten Runden des Multiplikatorprozesses.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Multiplikator.</strong> \\( \\text{k} = 1 \\div (1 - 0{,}8) = 1 \\div 0{,}2 \\) = <strong>5</strong>. Gleichwertig: \\( 1 \\div \\text{s} \\).</p><p><strong>Schritt 2: Einkommenswirkung.</strong> ΔY = 5 × 50 = <strong>250</strong>. Das neue Gleichgewichtseinkommen beträgt 2.500 + 250 = <strong>2.750</strong>.</p><p><strong>Schritt 3: Runden.</strong> Die Zusatzinvestition ist zunächst Einkommen, davon wird der Anteil c ausgegeben:</p><table><thead><tr><th>Runde</th><th>Rechnung</th><th>Zusätzliche Nachfrage</th></tr></thead><tbody><tr><td>1</td><td>50</td><td>50,0</td></tr><tr><td>2</td><td>50 × 0,8</td><td>40,0</td></tr><tr><td>3</td><td>50 × 0,8²</td><td>32,0</td></tr><tr><td>4</td><td>50 × 0,8³</td><td>25,6</td></tr><tr><td><strong>Summe Runden 1–4</strong></td><td></td><td><strong>147,6</strong></td></tr></tbody></table><p>Nach vier Runden sind erst 147,6 von 250 erreicht. Die Summe der unendlichen geometrischen Reihe 50 × (1 + 0,8 + 0,8² + …) ergibt \\( 50 \\div (1 - 0{,}8) = 250. \\)</p></div>"
+  },
+  {
+   "h2": "Staatsausgaben- und Steuermultiplikator (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Jetzt gibt es einen Staat mit Ausgaben G = 250 und einer Pauschalsteuer T = 250, die nicht vom Einkommen abhängt. Der Konsum richtet sich nach dem verfügbaren Einkommen: C = 200 + 0,8 × (Y − T). Berechne das Gleichgewichtseinkommen sowie den Staatsausgaben- und den Steuermultiplikator. Was passiert bei ΔG = 50, bei ΔT = 50 und bei beidem zugleich?</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Gleichgewicht.</strong> Y = 200 + 0,8(Y − 250) + 300 + 250. Ausmultipliziert: 0,2Y = 200 − 200 + 300 + 250 = 550. Also <strong>Y* = 2.750</strong>.</p><p><strong>Schritt 2: Multiplikatoren.</strong> Staatsausgaben: \\( \\text{kG} = 1 \\div (1 - 0{,}8) \\) = <strong>5</strong>. Steuern: kT = −\\( 0{,}8 \\div (1 - 0{,}8) \\) = <strong>−4</strong>. Der Staat kauft direkt Güter, bei einer Steuersenkung wird dagegen nur der Anteil c des zusätzlichen verfügbaren Einkommens ausgegeben, der Rest wird gespart.</p><p><strong>Schritt 3: Wirkungen.</strong></p><table><thead><tr><th>Maßnahme</th><th>Rechnung</th><th>ΔY</th></tr></thead><tbody><tr><td>ΔG = +50</td><td>5 × 50</td><td>250</td></tr><tr><td>ΔT = +50 (Steuererhöhung)</td><td>−4 × 50</td><td>−200</td></tr><tr><td><strong>beides zugleich</strong></td><td>250 − 200</td><td><strong>50</strong></td></tr></tbody></table><p>Das ist das Haavelmo-Theorem: Erhöhen sich Staatsausgaben und Pauschalsteuer um denselben Betrag, steigt Y um genau diesen Betrag, denn 5 − 4 = 1. Das neue Gleichgewicht liegt bei 2.800. Ein ausgeglichener Haushalt ist also nicht wirkungslos. Mehr zur Politik dahinter steht unter <a href=\"/lernen/fiskalpolitik\">Fiskalpolitik</a>.</p></div>"
+  },
+  {
+   "h2": "Multiplikator mit Steuersatz (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Staat erhebt nun eine proportionale Einkommensteuer mit Steuersatz t = 25 %. Die Konsumfunktion lautet C = 200 + 0,8 × (1 − 0,25) × Y, Investitionen I = 300, Staatsausgaben G = 250. Berechne Multiplikator und Gleichgewichtseinkommen. Um wie viel steigt Y bei ΔG = 100, und wie viel davon fließt als Steuer an den Staat zurück?</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Multiplikator.</strong> Von jedem zusätzlichen Euro Einkommen bleiben nach Steuer 0,75 Euro, davon wird der Anteil c ausgegeben: 0,8 × 0,75 = 0,6. Damit gilt \\( \\text{k} = 1 \\div (1 - 0{,}6) = 1 \\div 0{,}4 \\) = <strong>2,5</strong>. Ohne Steuer waren es 5.</p><p><strong>Schritt 2: Gleichgewicht.</strong> \\( \\text{Y} = (200 + 300 + 250) \\div 0{,}4 = 750 \\div 0{,}4 \\) = <strong>1.875</strong>.</p><p><strong>Schritt 3: Wirkung von ΔG = 100.</strong> ΔY = 2,5 × 100 = <strong>250</strong>. Die Steuereinnahmen steigen um 0,25 × 250 = <strong>62,5</strong>. Der Staat finanziert damit 62,5 % seiner Mehrausgaben selbst, das Defizit wächst nur um 100 − 62,5 = 37,5.</p><p>Der Steuermultiplikator für eine Pauschalsteuer beträgt \\( \\text{hier} - 0{,}8 \\div 0{,}4 \\) = −2, eine Erhöhung um 50 senkt Y also um 100. Die Einkommensteuer wirkt als automatischer Stabilisator: Sie dämpft den Aufschwung wie den Abschwung, weil sie den Multiplikator verkleinert.</p></div>"
+  },
+  {
+   "h2": "Deutung und Grenzen (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Berechne den Multiplikator für c = 0,5, c = 0,8 und c = 0,9, und deute die Ergebnisse. Wie ändert sich der Multiplikator aus Aufgabe 5, wenn zusätzlich 10 % jedes Einkommenseuros für Importe ausgegeben werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Konsumquote c</th><th>Sparquote s</th><th>Multiplikator \\( 1 \\div (1 - \\text{c}) \\)</th></tr></thead><tbody><tr><td>0,5</td><td>0,5</td><td>2</td></tr><tr><td>0,8</td><td>0,2</td><td>5</td></tr><tr><td>0,9</td><td>0,1</td><td>10</td></tr></tbody></table><p>Je höher die Konsumquote, desto weniger Kaufkraft versickert in der Ersparnis und desto stärker schaukelt sich der Impuls auf. Bei c = 0,9 löst jeder zusätzliche Euro 10 Euro Einkommen aus.</p><p>Mit Importquote m = 0,1 und Steuersatz t = 0,25 lautet der Multiplikator \\( 1 \\div (1 - 0{,}6 + 0{,}1) = 1 \\div 0{,}5 \\) = <strong>2</strong>. Steuern, Ersparnis und Importe sind Sickerverluste: Sie fließen aus dem Kreislauf ab und verkleinern den Multiplikator von 5 auf 2.</p><p>Die Rechnung gilt nur im einfachen Gütermarktmodell. Steigt durch höhere Staatsnachfrage der Zins, verdrängt das private Investitionen (Crowding-out), und der Multiplikator fällt kleiner aus. Wie das im Zusammenspiel von Güter- und Geldmarkt aussieht, zeigt das <a href=\"/lernen/is-lm-modell\">IS-LM-Modell</a>. Außerdem unterstellt das Modell freie Kapazitäten: Ist die Wirtschaft ausgelastet, steigen die Preise statt der Produktion (siehe <a href=\"/lernen/konjunkturzyklus\">Konjunkturzyklus</a>).</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Gleichgewicht prüfen:</strong> Setze Y* in die Konsumfunktion ein. Dann muss Y = C + I (+ G) gelten, und die Ersparnis muss den Investitionen entsprechen.</li><li><strong>Multiplikator größer als 1:</strong> Bei 0 &lt; c &lt; 1 ist \\( 1 \\div (1 - \\text{c}) \\) immer größer als 1. Ein Ergebnis darunter ist ein Rechenfehler.</li><li><strong>Vorzeichen:</strong> Der Steuermultiplikator ist negativ. Steuererhöhung senkt Y, Steuersenkung steigert Y.</li><li><strong>Differenzprobe:</strong> Staatsausgabenmultiplikator plus Steuermultiplikator ergibt bei Pauschalsteuer genau 1 (5 − 4 = 1).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Konsum- und Sparfunktion</td><td>C = 1.800 · S = 200 · Konsumquote 0,9 · S(Y) = −200 + 0,2Y</td></tr><tr><td>2</td><td>Gleichgewicht</td><td>Y* = 2.500 · C = 2.200 · S = I = 300</td></tr><tr><td>3</td><td>Investitionsmultiplikator</td><td>k = 5 · ΔY = 250 · Y = 2.750</td></tr><tr><td>4</td><td>Staat und Pauschalsteuer</td><td>Y* = 2.750 · kG = 5 · kT = −4 · gleichzeitig +50</td></tr><tr><td>5</td><td>Steuersatz 25 %</td><td>k = 2,5 · Y* = 1.875 · ΔY = 250 · Rückfluss 62,5</td></tr><tr><td>6</td><td>Deutung</td><td>c = 0,5 / 0,8 / 0,9: k = 2 / 5 / 10 · mit Importen k = 2</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die marginale Konsumquote c mit der durchschnittlichen Konsumquote \\( \\text{C} \\div \\text{Y} \\) verwechseln. In den Multiplikatorformeln steht immer die marginale Quote.",
+  "Den Multiplikator mit der Konsumquote statt mit der Sparquote im Nenner rechnen. Richtig ist \\( 1 \\div (1 - \\text{c}) = 1 \\div \\text{s} \\), nicht \\( 1 \\div \\text{c} \\).",
+  "Den Steuermultiplikator mit positivem Vorzeichen oder ohne den Faktor c rechnen. Er \\( \\text{lautet} - \\text{c} \\div (1 - \\text{c}) \\) und ist betragsmäßig um 1 kleiner als der Staatsausgabenmultiplikator.",
+  "Bei einkommensabhängiger Steuer den Steuersatz vergessen. Dann steht im Nenner 1 − c × (1 − t), und der Multiplikator fällt kleiner aus.",
+  "Den Multiplikator auf Konsumausgaben anwenden, die vom Einkommen abhängen. Er gilt für autonome Größen wie Investitionen oder Staatsausgaben."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Multiplikator?",
+   "a": "Im einfachen Modell als \\( 1 \\div (1 - \\text{c}) \\) mit der marginalen Konsumquote c, gleichbedeutend mit \\( 1 \\div \\text{s} \\) bei Sparquote s. Bei c = 0,8 ergibt sich 5: Eine zusätzliche autonome Ausgabe von 100 erhöht das Einkommen um 500."
+  },
+  {
+   "q": "Was sagt der Multiplikator aus?",
+   "a": "Er gibt an, um wie viel das Gleichgewichtseinkommen steigt, wenn sich eine autonome Nachfragegröße um eine Einheit erhöht. Die Ausgabe wird zu Einkommen, davon wird der Anteil c wieder ausgegeben, und so weiter. Die Summe dieser Runden ist der Multiplikator."
+  },
+  {
+   "q": "Warum ist der Staatsausgabenmultiplikator größer als der Steuermultiplikator?",
+   "a": "Staatsausgaben sind direkt nachfragewirksam. Bei einer Steuersenkung wird dagegen nur der Anteil c des zusätzlichen verfügbaren Einkommens ausgegeben, der Rest wird gespart. Bei Pauschalsteuer liegt der Unterschied genau bei 1."
+  },
+  {
+   "q": "Wie verändert ein Steuersatz den Multiplikator?",
+   "a": "Er verkleinert ihn, weil von jedem zusätzlichen Euro Einkommen nur der Anteil 1 − t beim Haushalt bleibt. Der Nenner des Multiplikators lautet 1 − c × (1 − t). Bei c = 0,8 und t = 25 % sinkt er von 5 auf 2,5."
+  },
+  {
+   "q": "Wo liegen die Grenzen des Multiplikatormodells?",
+   "a": "Das Modell unterstellt freie Kapazitäten, feste Preise und konstante Parameter. Zinsanstieg, Preiseffekte und Aufwertung der Währung verringern den Multiplikator, ebenso Sickerverluste wie Steuern, Ersparnis und Importe."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Die marginale Konsumquote beträgt 0,75. Wie hoch ist der Multiplikator?",
+   "o": [
+    "3",
+    "4",
+    "0,25",
+    "7,5"
+   ],
+   "r": 1,
+   "e": "\\( \\text{k} = 1 \\div (1 - 0{,}75) = 1 \\div 0{,}25 = 4. \\) Die Sparquote ist 0,25."
+  },
+  {
+   "q": "c = 0,75, die Investitionen steigen um 20. Um wie viel steigt das Einkommen?",
+   "o": [
+    "15",
+    "20",
+    "60",
+    "80"
+   ],
+   "r": 3,
+   "e": "ΔY = 4 × 20 = 80. Die zusätzliche Investition von 20 wird in mehreren Runden zu 80 Einkommen."
+  },
+  {
+   "q": "c = 0,75 und Steuersatz t = 20 %. Wie hoch ist der Multiplikator?",
+   "o": [
+    "2,5",
+    "4",
+    "1,25",
+    "3,75"
+   ],
+   "r": 0,
+   "e": "c × (1 − t) = 0,75 × 0,8 = 0,6. Also \\( \\text{k} = 1 \\div (1 - 0{,}6) = 2{,}5 \\)."
+  }
+ ],
+ "verwandt": [
+  "multiplikator",
+  "fiskalpolitik",
+  "is-lm-modell",
+  "konjunkturzyklus",
+  "arbeitslosigkeit"
+ ],
+ "ask": "den Multiplikator – mit Übungsaufgaben zu Konsumfunktion, Gleichgewichtseinkommen, Investitionsmultiplikator, Staatsausgaben- und Steuermultiplikator"
+}

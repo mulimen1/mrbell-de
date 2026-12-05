@@ -1,0 +1,188 @@
+{
+ "thema": "lieferantenkredit-uebungen",
+ "name": "Lieferantenkredit üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "lieferantenkredit-uebungen-1",
+   "art": "definition",
+   "aussage": "Beim Lieferantenkredit gewähren Lieferanten ihren Kunden ein Zahlungsziel; er ist eine typische Form kurzfristiger Kreditierung.",
+   "schlagworte": [
+    "Lieferantenkredit",
+    "Zahlungsziel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lieferantenkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lieferantenkredit-37077/version-179997",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Bei vorzeitiger Zahlung kann der Kunde meist Skonto abziehen; wegen dieses Abzugs kann es sich lohnen, einen Bankkredit aufzunehmen, um Skonto zu nutzen.",
+   "schlagworte": [
+    "Skonto",
+    "Bankkredit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lieferantenkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lieferantenkredit-37077/version-179997",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Die Kosten des Lieferantenkredits (Zinsen) sind im Preis der Ware enthalten und werden nicht gesondert ausgewiesen.",
+   "schlagworte": [
+    "Kosten",
+    "im Preis enthalten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lieferantenkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lieferantenkredit-37077/version-179997",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-4",
+   "art": "formel",
+   "aussage": "Jahreszins des Skontoverzichts: i = \\frac{s}{1 - s} \\cdot \\frac{360}{Z - T} (s: Skontosatz als Dezimalzahl, Z: Zahlungsziel in Tagen, T: Skontofrist in Tagen). Beispiel 2 % bei 10 Tagen Skontofrist und 30 Tagen Ziel: 0{,}02/0{,}98 \\cdot 360/20 \\approx 36{,}7\\,\\%.",
+   "schlagworte": [
+    "Skontoverzicht",
+    "Effektivzins",
+    "Skontosatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-5",
+   "art": "definition",
+   "aussage": "Ein Zahlungsziel ist ein in der Zukunft liegender Zeitpunkt, zu dem eine Geldschuld bezahlt werden soll; seine Gewährung ist die typische Form des kurzfristigen Lieferantenkredits. Häufig darf der Kunde wählen, ob er das Zahlungsziel nutzt oder bei früher Zahlung Skonto abzieht.",
+   "schlagworte": [
+    "Zahlungsziel",
+    "Stundung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zahlungsziel",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zahlungsziel-47552",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-6",
+   "art": "definition",
+   "aussage": "Skonto ist ein prozentualer Nachlass auf den Rechnungsbetrag bei Zahlung innerhalb einer bestimmten Frist, oft gestaffelt, z. B. „zahlbar in drei Monaten netto, binnen einem Monat 2 %, binnen zehn Tagen 3 % Skonto“.",
+   "schlagworte": [
+    "Skonto",
+    "Zahlungsbedingungen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Skonto",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/skonto-46462",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Wirtschaftlich ist Skonto der Preis für die mit dem Zahlungsziel eingeräumte Kreditnutzung bzw. Vorfinanzierung; er enthält anteilige Zins- und Verwaltungskosten sowie eine Prämie für das Kreditrisiko und gibt dem Käufer einen Anreiz zur schnellen Zahlung.",
+   "schlagworte": [
+    "Skonto",
+    "Kreditpreis",
+    "Risikoprämie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Skonto",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/skonto-46462",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-8",
+   "art": "formel",
+   "aussage": "Vergleich Skonto vs. Bankkredit: Rechnung 50.000 €, 2 % Skonto bei Zahlung in 10 Tagen, Ziel 30 Tage. Skontoertrag 1.000 €; finanziert man 49.000 € für 20 Tage mit 9 % p. a., kostet das `49.000 \\cdot 0{,}09 \\cdot \\frac{20}{360} = 245` € – die Skontoziehung spart 755 €.",
+   "schlagworte": [
+    "Skonto vs Kredit",
+    "Rechenbeispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-9",
+   "art": "formel",
+   "aussage": "Mit Zinseszins (exponentiell) gerechnet ergibt sich für 2 % Skonto, 10 Tage Skontofrist und 30 Tage Ziel `\\left(1 + \\frac{0{,}02}{0{,}98}\\right)^{360/20} - 1 \\approx 43{,}86\\,\\%` p. a.; die einfache Formel liefert rund 36,73 %.",
+   "schlagworte": [
+    "exponentielle Rechnung",
+    "Skontozins"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-10",
+   "art": "formel",
+   "aussage": "Effektiver Jahreszins des Skontos (kaufmännisch 360 Tage): `i = \\frac{s}{1 - s} \\cdot \\frac{360}{ZZ - SF}` (ZZ = Zahlungsziel, SF = Skontofrist in Tagen).",
+   "schlagworte": [
+    "Skonto Effektivzins",
+    "Lieferantenkredit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-11",
+   "art": "methode",
+   "aussage": "Liegt der effektive Jahreszins des Skontos über dem Zinssatz eines Kredits, mit dem die vorzeitige Zahlung finanziert werden kann (z. B. Kontokorrentkredit), lohnt sich die Skontoziehung finanziell.",
+   "schlagworte": [
+    "Skonto Kredit Vergleich",
+    "Kontokorrentkredit",
+    "Finanzierungsentscheidung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-12",
+   "art": "formel",
+   "aussage": "Näherungsformel für den Skonto-Jahreszins: `i \\approx s \\cdot \\frac{360}{ZZ - SF}` (s = Skontosatz, ZZ = Zahlungsziel, SF = Skontofrist in Tagen); sie unterschätzt den genauen Wert leicht, weil sie den Skonto auf den vollen statt auf den verminderten Zahlbetrag bezieht.",
+   "schlagworte": [
+    "Skontozins Näherung",
+    "Faustformel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "lieferantenkredit-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Kosten: Zinsen auf den tatsächlich in Anspruch genommenen Betrag, Überziehungszinsen bei Überschreiten der Kreditlinie sowie Kontoführungs- und anlassbezogene Bearbeitungsgebühren.",
+   "schlagworte": [
+    "Zinsen",
+    "Überziehungszinsen",
+    "Gebühren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kontokorrentkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kontokorrentkredit-39156/version-203228",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

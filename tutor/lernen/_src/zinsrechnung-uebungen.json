@@ -1,0 +1,112 @@
+{
+ "slug": "zinsrechnung-uebungen",
+ "name": "Zinsrechnung Übungen",
+ "title": "Zinsrechnung Übungen mit Lösungen",
+ "meta": "Zinsrechnung üben: 6 Aufgaben mit Lösung – einfache Zinsen, Tageszinsen 30/360, Zinssatz und Kapital rückwärts, Zinseszins-Vergleich, Dispozins.",
+ "h1": "Zinsrechnung: Übungen mit Lösungen",
+ "kurz": "Einfache Zinsen berechnest du mit Z = K · p · \\( \\text{t} \\div (100 360) \\), wobei t die Zinstage nach der 30/360-Methode sind. Für Zinssatz, Laufzeit oder Kapital stellst du dieselbe Formel um. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg: Zinsen, Tageszinsen, Rückwärtsrechnen, Vergleich von einfachem Zins und Zinseszins und ein Dispozins-Beispiel.",
+ "keywords": [
+  "Zinsrechnung Übungen mit Lösungen",
+  "Zinsrechnung Aufgaben",
+  "Tageszinsen berechnen Aufgabe",
+  "Zinsen berechnen 30/360",
+  "Zinssatz berechnen Aufgabe",
+  "Kapital berechnen Zinsen Aufgabe",
+  "Einfache Zinsen Zinseszins Vergleich",
+  "Dispozins berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln und wie du sie in der Klausur anwendest",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/zinsrechnung\">Zinsrechnung</a>. Für die Aufgaben brauchst du diese Bausteine. Dabei ist K das Kapital, p der Zinssatz in Prozent, n die Laufzeit in Jahren und t die Laufzeit in Zinstagen:</p><div class=\"formel\">\\( Z = \\frac{K \\cdot p \\cdot n}{100} \\qquad Z = \\frac{K \\cdot p \\cdot t}{100 \\cdot 360} \\)</div><table><thead><tr><th>Gesucht</th><th>Umgestellte Formel</th></tr></thead><tbody><tr><td>Zinsen Z</td><td>\\( \\text{K} \\cdot \\text{p} \\cdot \\text{t} \\div (100 \\cdot 360) \\)</td></tr><tr><td>Kapital K</td><td>\\( \\text{Z} \\cdot 100 \\cdot 360 \\div (\\text{p} \\cdot \\text{t}) \\)</td></tr><tr><td>Zinssatz p</td><td>\\( \\text{Z} \\cdot 100 \\cdot 360 \\div (\\text{K} \\cdot \\text{t}) \\)</td></tr><tr><td>Laufzeit t in Tagen</td><td>\\( \\text{Z} \\cdot 100 \\cdot 360 \\div (\\text{K} \\cdot \\text{p}) \\)</td></tr></tbody></table><div class=\"merke\">Nach der deutschen Methode (30/360) hat jeder Monat 30 Tage und das Jahr 360 Tage. Zinstage zählst du so: (Monat2 − Monat1) × 30 + (Tag2 − Tag1).</div><p>Bei einfacher Verzinsung werden die Zinsen nicht mitverzinst. Bei mehreren Jahren wächst das Kapital dann linear: \\( K_n = K_0 \\cdot (1 + i \\cdot n) \\). Beim Zinseszins werden die Zinsen dem Kapital zugeschlagen: \\( K_n = K_0 \\cdot q^n \\) mit \\( q = 1 + \\frac{p}{100} \\). Wenn nichts anderes vereinbart ist, gilt der gesetzliche Zinssatz von 4 % pro Jahr, bei beiderseitigen Handelsgeschäften 5 %. In Klausuren ist der Zinssatz aber fast immer vorgegeben.</p><p>Rechne Zinsen immer erst bis zum Ende aus und runde dann auf Cent. Wer zwischendurch rundet, verschenkt Punkte.</p>"
+  },
+  {
+   "h2": "Einfache Zinsen und Tageszinsen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Unternehmen legt 8.000 € zu 3,5 % für 3 Jahre an (einfache Verzinsung). Wie hoch sind die Zinsen? Und wie hoch sind die Zinsen auf 12.000 € zu 4 % für 9 Monate?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jahre: \\( Z = \\frac{8.000 \\cdot 3{,}5 \\cdot 3}{100} = \\) <strong>840,00 €</strong>.</p><p>Monate: Ein Monat ist \\( \\frac{1}{12} \\) Jahr. \\( Z = \\frac{12.000 \\cdot 4 \\cdot 9}{100 \\cdot 12} = \\) <strong>360,00 €</strong>.</p></div><h3>Aufgabe 2</h3><p>Ein Kunde zahlt eine fällige Rechnung über 15.000 € erst spät. Das Kapital ist vom 12.03. bis zum 28.09. mit 4,8 % zu verzinsen. Berechne die Zinsen nach 30/360. Wie hoch wären sie vom 20.11. bis zum 15.02. des Folgejahres?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zinstage vom 12.03. bis 28.09.: (9 − 3) × 30 + (28 − 12) = 180 + 16 = <strong>196 Tage</strong>.</p><div class=\"formel\">\\( Z = \\frac{15.000 \\cdot 4{,}8 \\cdot 196}{100 \\cdot 360} = 392{,}00\\,€ \\)</div><p>Vom 20.11. bis 15.02. des nächsten Jahres: (2 − 11) × 30 + (15 − 20) + 360 = −270 − 5 + 360 = 85 Tage. Zinsen: \\( 15.000 \\cdot 4{,}8 \\cdot 85 \\div 36.000 \\) = <strong>170,00 €</strong>. Der Jahreswechsel wird durch die Addition von 360 Tagen abgefangen.</p></div>"
+  },
+  {
+   "h2": "Zinssatz, Laufzeit und Kapital rückwärts (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Auf einem Konto mit 20.000 € Guthaben werden in 270 Tagen 450 € Zinsen gutgeschrieben. Welcher Zinssatz gilt? Wie lange dauert es, bis 6.000 € bei 2,5 % 300 € Zinsen bringen? Wie viele Tage braucht 24.000 € bei 3 % für 180 € Zinsen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Stelle die Formel nach der gesuchten Größe um.</p><div class=\"formel\">\\( p = \\frac{Z \\cdot 100 \\cdot 360}{K \\cdot t} = \\frac{450 \\cdot 36.000}{20.000 \\cdot 270} = 3{,}0\\,\\% \\)</div><div class=\"formel\">\\( n = \\frac{Z \\cdot 100}{K \\cdot p} = \\frac{300 \\cdot 100}{6.000 \\cdot 2{,}5} = 2\\ \\text{Jahre} \\)</div><div class=\"formel\">\\( t = \\frac{Z \\cdot 36.000}{K \\cdot p} = \\frac{180 \\cdot 36.000}{24.000 \\cdot 3} = 90\\ \\text{Tage} \\)</div><p>Der Zinssatz beträgt <strong>3 %</strong>, die Laufzeit <strong>2 Jahre</strong> bzw. <strong>90 Tage</strong> (= 3 Monate).</p></div><h3>Aufgabe 4</h3><p>Ein Sparer erhält bei 4,5 % in einem Jahr 630 € Zinsen. Welches Kapital hat er angelegt? Ein zweiter Sparer bekommt bei 3 % in 150 Tagen 262,50 € Zinsen. Wie hoch ist sein Kapital?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><div class=\"formel\">\\( K = \\frac{Z \\cdot 100}{p \\cdot n} = \\frac{630 \\cdot 100}{4{,}5 \\cdot 1} = 14.000\\,€ \\)</div><div class=\"formel\">\\( K = \\frac{Z \\cdot 36.000}{p \\cdot t} = \\frac{262{,}50 \\cdot 36.000}{3 \\cdot 150} = 21.000\\,€ \\)</div><p>Probe: \\( 21.000 \\cdot 3 \\cdot 150 \\div 36.000 = 262{,}50 \\) €. Das passt zur Angabe. Mehr zu Kapital, Laufzeit und Barwert findest du unter <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>.</p></div>"
+  },
+  {
+   "h2": "Einfacher Zins und Zinseszins vergleichen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Du legst 10.000 € zu 4 % an. Vergleiche das Endkapital bei einfacher Verzinsung und bei Zinseszins nach 1, 5, 10 und 20 Jahren.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Einfach: \\( K_n = 10.000 \\cdot (1 + 0{,}04 \\cdot n) \\). Zinseszins: \\( K_n = 10.000 \\cdot 1{,}04^n \\).</p><table><thead><tr><th>Jahre</th><th>Einfache Verzinsung</th><th>Zinseszins</th><th>Unterschied</th></tr></thead><tbody><tr><td>1</td><td>10.400,00 €</td><td>10.400,00 €</td><td>0,00 €</td></tr><tr><td>5</td><td>12.000,00 €</td><td>12.166,53 €</td><td>166,53 €</td></tr><tr><td>10</td><td>14.000,00 €</td><td>14.802,44 €</td><td>802,44 €</td></tr><tr><td>20</td><td>18.000,00 €</td><td>21.911,23 €</td><td>3.911,23 €</td></tr></tbody></table><p>Im ersten Jahr sind beide Werte gleich, weil es noch keine Zinsen auf Zinsen gibt. Danach läuft der Zinseszins davon: Nach 10 Jahren liegt er um 802,44 € höher, nach 20 Jahren um 3.911,23 €. Bei der einfachen Verzinsung kommen jedes Jahr gleich viel Zinsen dazu (400 €), beim Zinseszins werden es jedes Jahr mehr. Vertiefung: <a href=\"/lernen/zinseszins\">Zinseszins</a>.</p></div>"
+  },
+  {
+   "h2": "Dispozins im Alltag (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Girokonto ist mit einem Dispozins von 11,5 % belastet (angenommener Wert). Berechne die Zinsen, wenn das Konto 20 Tage lang mit 2.400 € im Minus steht. Dann schwankt der Kontostand: 1.800 € für 10 Tage, 3.000 € für 15 Tage, 500 € für 5 Tage im Minus. Zuletzt: Du bist 90 Tage mit 3.000 € überzogen. Ein Ratenkredit würde 6,9 % kosten. Was sparst du?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Konstanter Betrag: \\( Z = \\frac{2.400 \\cdot 11{,}5 \\cdot 20}{100 \\cdot 360} = \\) <strong>15,33 €</strong>.</p><p>Bei schwankendem Kontostand rechnest du jeden Zeitraum einzeln (Staffelmethode) und addierst:</p><table><thead><tr><th>Betrag im Minus</th><th>Tage</th><th>Zinsen</th></tr></thead><tbody><tr><td>1.800 €</td><td>10</td><td>5,75 €</td></tr><tr><td>3.000 €</td><td>15</td><td>14,38 €</td></tr><tr><td>500 €</td><td>5</td><td>0,80 €</td></tr><tr><td></td><td><strong>Summe</strong></td><td><strong>20,92 €</strong></td></tr></tbody></table><p>Hinweis: Die Teilbeträge sind nur zur Anzeige gerundet. Gerundet wird erst am Ende: 5,75 + 14,375 + 0,7986 = 20,9236, also 20,92 €. Die Summe der gerundeten Werte (20,93 €) wäre ein Rundungsfehler.</p><p>Dauerhafte Überziehung: Dispo \\( 3.000 \\cdot 11{,}5 \\cdot 90 \\div 36.000 = 86{,}25 \\) €. Ratenkredit: \\( 3.000 \\cdot 6{,}9 \\cdot 90 \\div 36.000 = 51{,}75 \\) €. Ersparnis: <strong>34,50 €</strong> in 90 Tagen. Der Dispo ist praktisch für kurze Lücken, bei längerem Bedarf lohnt sich ein günstigerer Kredit. Bei Unternehmen heißt die Überziehung auf dem laufenden Konto <a href=\"/lernen/kontokorrentkredit\">Kontokorrentkredit</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Tage zählen:</strong> Nach 30/360 hat jeder Monat 30 Tage, auch der Februar. Der 31. wird in der Klausur meist wie der 30. behandelt.</li><li><strong>Einheiten:</strong> Zinssatz als Prozentzahl in die Formel mit 100 im Nenner, nicht zusätzlich als Dezimalzahl.</li><li><strong>Probe:</strong> Setze das Ergebnis in die Ausgangsformel ein. Bei Rückwärtsaufgaben müssen genau die gegebenen Zinsen herauskommen.</li><li><strong>Plausibilität:</strong> Zinsen für ein halbes Jahr sind etwa halb so hoch wie für ein ganzes Jahr, und der Zinseszins liegt ab einer Laufzeit von einem Jahr nie unter der einfachen Verzinsung.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Einfache Zinsen</td><td>840,00 € · 360,00 €</td></tr><tr><td>2</td><td>Tageszinsen 30/360</td><td>196 Tage: 392,00 € · 85 Tage: 170,00 €</td></tr><tr><td>3</td><td>Zinssatz und Laufzeit</td><td>3 % · 2 Jahre · 90 Tage</td></tr><tr><td>4</td><td>Kapital gesucht</td><td>14.000 € · 21.000 €</td></tr><tr><td>5</td><td>Einfach gegen Zinseszins</td><td>Nach 10 Jahren 14.000,00 € gegen 14.802,44 €</td></tr><tr><td>6</td><td>Dispozins</td><td>15,33 € · Staffel 20,92 € · Ersparnis 34,50 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Zinstage kalendergenau zählen. In der Klausur gilt meist 30/360: Jeder Monat hat 30 Tage, das Jahr 360.",
+  "Mit 365 Tagen rechnen, wenn die deutsche Methode verlangt ist. Der Nenner ist 36.000 (100 × 360).",
+  "Monate nicht durch 12 teilen. Bei Monatsangaben steht im Nenner 100 × 12.",
+  "Bei Rückwärtsaufgaben die Formel falsch umstellen. Prüfe immer mit einer Probe, ob die gegebenen Zinsen herauskommen.",
+  "Einfache Verzinsung und Zinseszins verwechseln. Bei mehreren Jahren wird beim Zinseszins mit dem Zinsfaktor hoch n gerechnet, nicht mit 1 + p × n."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechne ich Tageszinsen nach 30/360?",
+   "a": "Zähle die Zinstage mit (Monat2 − Monat1) × 30 + (Tag2 − Tag1) und setze sie in Z = K · p · \\( \\text{t} \\div 36.000 \\) ein. Jeder Monat zählt also 30 Tage, das Jahr 360 Tage."
+  },
+  {
+   "q": "Wie stelle ich die Zinsformel nach dem Zinssatz um?",
+   "a": "Aus Z = K · p · \\( \\text{t} \\div 36.000 \\) folgt p = Z · \\( 36.000 \\div (\\text{K} \\text{t}) \\). Auf dieselbe Weise erhältst du Kapital oder Laufzeit; die Probe zeigt, ob die Umstellung stimmt."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen einfachen Zinsen und Zinseszins?",
+   "a": "Bei einfachen Zinsen werden die Zinsen nicht mitverzinst, das Kapital wächst linear. Beim Zinseszins werden die Zinsen dem Kapital zugeschlagen und tragen selbst Zinsen. Nach dem ersten Jahr liegt der Zinseszins deshalb immer höher."
+  },
+  {
+   "q": "Wie rechne ich Zinsen bei schwankendem Kontostand?",
+   "a": "Mit der Staffelmethode: Du berechnest für jeden Zeitraum mit gleichem Kontostand die Zinsen einzeln und addierst die Teilergebnisse."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wie hoch sind die Zinsen auf 5.000 € bei 3 % für 6 Monate (einfache Verzinsung)?",
+   "o": [
+    "150 €",
+    "15 €",
+    "75 €",
+    "750 €"
+   ],
+   "r": 2,
+   "e": "\\( 5.000 \\cdot 3 \\cdot 6 \\div (100 \\cdot 12) = 75 \\) €. Ein halbes Jahr bringt die Hälfte der Jahreszinsen von 150 €."
+  },
+  {
+   "q": "Wie viele Zinstage liegen nach 30/360 zwischen dem 15.03. und dem 15.06.?",
+   "o": [
+    "92",
+    "91",
+    "89",
+    "90"
+   ],
+   "r": 3,
+   "e": "(6 − 3) × 30 + (15 − 15) = 90 Tage."
+  },
+  {
+   "q": "Ein Kapital von 10.000 € bringt in einem Jahr 250 € Zinsen. Wie hoch ist der Zinssatz?",
+   "o": [
+    "2,5 %",
+    "25 %",
+    "0,25 %",
+    "4 %"
+   ],
+   "r": 0,
+   "e": "\\( \\text{p} = 250 \\cdot 100 \\div (10.000 \\cdot 1) = 2{,}5\\,\\% \\)."
+  }
+ ],
+ "verwandt": [
+  "zinsrechnung",
+  "zinseszins",
+  "effektivzins",
+  "kontokorrentkredit",
+  "tilgungsplan"
+ ],
+ "ask": "die Zinsrechnung – mit Übungsaufgaben zu einfachen Zinsen, Tageszinsen, Rückwärtsrechnen, Zinseszins und Dispozins"
+}

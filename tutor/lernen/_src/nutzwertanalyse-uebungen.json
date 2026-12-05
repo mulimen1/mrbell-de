@@ -1,0 +1,115 @@
+{
+ "slug": "nutzwertanalyse-uebungen",
+ "name": "Nutzwertanalyse Übungen",
+ "title": "Nutzwertanalyse Übungen mit Lösungen und Beispielen",
+ "meta": "Nutzwertanalyse üben: 6 Aufgaben mit Lösung – Kriterien gewichten, Punkte vergeben, Nutzwert, Rangfolge, Sensitivität und Kritik. Kostenlos.",
+ "h1": "Nutzwertanalyse Übungen mit Lösungen",
+ "kurz": "Bei der Nutzwertanalyse gewichtest du Kriterien (Summe 100 %), vergibst Punkte je Alternative, multiplizierst Gewicht mal Punkte und addierst zum Nutzwert. Die Alternative mit dem höchsten Nutzwert steht auf Rang 1. Hier findest du 6 Aufgaben mit vollständigem Lösungsweg, von der Gewichtung bis zur Sensitivitätsanalyse und zur Kritik an der Methode.",
+ "keywords": [
+  "Nutzwertanalyse Übungen",
+  "Nutzwertanalyse Aufgaben mit Lösungen",
+  "Nutzwertanalyse Beispiel berechnen",
+  "Nutzwertanalyse Klausuraufgabe",
+  "Nutzwert berechnen",
+  "Scoring-Modell Übung",
+  "Nutzwertanalyse Sensitivität"
+ ],
+ "abschnitte": [
+  {
+   "h2": "So läuft eine Nutzwertanalyse",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/nutzwertanalyse\">Nutzwertanalyse</a>. Hier rechnest du sie an einem durchgehenden Beispiel. Die Abfolge ist in jeder Klausur gleich:</p><ol><li><strong>Kriterien festlegen und gewichten:</strong> Die Gewichte ergeben zusammen 100 % (oder 1).</li><li><strong>Punkte vergeben:</strong> Jede Alternative erhält je Kriterium einen Erfüllungsgrad, meist auf einer Skala von 0 bis 10.</li><li><strong>Gewichtete Punkte berechnen:</strong> Gewicht mal Punkte, für jedes Kriterium und jede Alternative.</li><li><strong>Nutzwert bilden:</strong> Die gewichteten Punkte je Alternative werden addiert.</li><li><strong>Rangfolge bilden und prüfen:</strong> Der höchste Nutzwert gewinnt. Danach testest du mit anderen Gewichten, ob die Entscheidung stabil ist.</li></ol><table><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Formel</th></tr></thead><tbody><tr><td>Gewicht g</td><td>Bedeutung des Kriteriums</td><td>Summe aller g = 100 %</td></tr><tr><td>Punkte e</td><td>Erfüllungsgrad der Alternative</td><td>meist 0 bis 10</td></tr><tr><td>Zielwert</td><td>gewichtete Punkte</td><td>g × e</td></tr><tr><td>Nutzwert N</td><td>Summe der Zielwerte</td><td>N = Σ g × e</td></tr></tbody></table><div class=\"merke\">Nutzwert N = Σ (Gewicht × Punkte). Bei Gewichten in Prozent teilst du durch 100, damit der Nutzwert wieder auf der Punkteskala liegt. Die Nutzwertanalyse arbeitet nicht mit Geldbeträgen, sondern bewertet auch nicht monetäre Kriterien.</div>"
+  },
+  {
+   "h2": "Kriterien gewichten (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Verpackungsbetrieb wählt zwischen drei Maschinen (Alpha, Beta, Gamma). Die Geschäftsleitung vergibt für fünf Kriterien Wichtigkeitspunkte von 0 bis 10 (die Summe ist frei wählbar): Anschaffungskosten 6, Qualität 5, Energieverbrauch 3, Service 4, Lieferzeit 2. Rechne die Punkte in Gewichte um, die zusammen 100 % ergeben.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst addierst du alle Wichtigkeitspunkte: 6 + 5 + 3 + 4 + 2 = 20. Dann teilst du jeden Wert durch die Summe.</p><table><thead><tr><th>Kriterium</th><th>Wichtigkeit (0–10)</th><th>Gewicht</th></tr></thead><tbody><tr><td>Anschaffungskosten</td><td>6</td><td>\\( 6 \\div 20 = 30\\,\\% \\)</td></tr><tr><td>Qualität</td><td>5</td><td>\\( 5 \\div 20 = 25\\,\\% \\)</td></tr><tr><td>Energieverbrauch</td><td>3</td><td>\\( 3 \\div 20 = 15\\,\\% \\)</td></tr><tr><td>Service</td><td>4</td><td>\\( 4 \\div 20 = 20\\,\\% \\)</td></tr><tr><td>Lieferzeit</td><td>2</td><td>\\( 2 \\div 20 = 10\\,\\% \\)</td></tr><tr><td><strong>Summe</strong></td><td><strong>20</strong></td><td><strong>100 %</strong></td></tr></tbody></table><p>Probe: 30 % + 25 % + 15 % + 20 % + 10 % = 100 %. Die Gewichte sind die Stelle, an der die Geschäftsleitung die relative Bedeutung der Ziele in Zahlen fasst. Die Anschaffungskosten sind mit 30 % das wichtigste Kriterium, die Lieferzeit mit 10 % das unwichtigste.</p></div>"
+  },
+  {
+   "h2": "Punkte vergeben (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Für die Anschaffungskosten gilt diese Bewertungsregel: 300.000 € ergeben 0 Punkte, 100.000 € ergeben 10 Punkte, dazwischen wird linear interpoliert. Die Maschinen kosten Alpha 140.000 €, Beta 180.000 €, Gamma 220.000 €. Bestimme die Punkte und trage sie zusammen mit den übrigen Urteilen in die Bewertungsmatrix ein.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Skala umfasst 200.000 € für 10 Punkte, also 20.000 € je Punkt. \\( \\text{Punkte} = (300.000 - \\text{Preis}) \\div 20.000. \\)</p><ul><li>Alpha: \\( (300.000 - 140.000) \\div 20.000 \\) = <strong>8 Punkte</strong></li><li>Beta: \\( (300.000 - 180.000) \\div 20.000 \\) = <strong>6 Punkte</strong></li><li>Gamma: \\( (300.000 - 220.000) \\div 20.000 \\) = <strong>4 Punkte</strong></li></ul><p>Die übrigen Punkte stammen aus Urteilen des Einkaufsteams (Probelauf, Referenzbesuche, Angebote). Die Bewertungsmatrix hat die Kriterien in den Zeilen und die Alternativen in den Spalten:</p><table><thead><tr><th>Kriterium</th><th>Gewicht</th><th>Maschine Alpha</th><th>Maschine Beta</th><th>Maschine Gamma</th></tr></thead><tbody><tr><td>Anschaffungskosten</td><td>30 %</td><td>8</td><td>6</td><td>4</td></tr><tr><td>Qualität</td><td>25 %</td><td>5</td><td>8</td><td>9</td></tr><tr><td>Energieverbrauch</td><td>15 %</td><td>6</td><td>7</td><td>5</td></tr><tr><td>Service</td><td>20 %</td><td>4</td><td>7</td><td>8</td></tr><tr><td>Lieferzeit</td><td>10 %</td><td>9</td><td>6</td><td>5</td></tr></tbody></table><p>Wichtig: Bei Kosten gilt „billig = viele Punkte“, bei der Qualität „gut = viele Punkte“. Alle Kriterien müssen in dieselbe Richtung zeigen, sonst addierst du Gegensätzliches.</p></div>"
+  },
+  {
+   "h2": "Gewichtete Punkte und Nutzwert (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne mit den Gewichten aus Aufgabe 1 und den Punkten aus Aufgabe 2 die gewichteten Punkte und den Nutzwert jeder Maschine.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jedes Gewicht wird mit den Punkten multipliziert. Bei Prozentgewichten rechnest du mit dem Dezimalwert, zum Beispiel 30 % × 8 = 0,3 × 8 = 2,4.</p><table><thead><tr><th>Kriterium</th><th>Gewicht</th><th>Maschine Alpha</th><th>Maschine Beta</th><th>Maschine Gamma</th></tr></thead><tbody><tr><td>Anschaffungskosten</td><td>30 %</td><td>30 % × 8 = 2,40</td><td>30 % × 6 = 1,80</td><td>30 % × 4 = 1,20</td></tr><tr><td>Qualität</td><td>25 %</td><td>25 % × 5 = 1,25</td><td>25 % × 8 = 2,00</td><td>25 % × 9 = 2,25</td></tr><tr><td>Energieverbrauch</td><td>15 %</td><td>15 % × 6 = 0,90</td><td>15 % × 7 = 1,05</td><td>15 % × 5 = 0,75</td></tr><tr><td>Service</td><td>20 %</td><td>20 % × 4 = 0,80</td><td>20 % × 7 = 1,40</td><td>20 % × 8 = 1,60</td></tr><tr><td>Lieferzeit</td><td>10 %</td><td>10 % × 9 = 0,90</td><td>10 % × 6 = 0,60</td><td>10 % × 5 = 0,50</td></tr><tr><td><strong>Nutzwert</strong></td><td><strong>100 %</strong></td><td><strong>6,25</strong></td><td><strong>6,85</strong></td><td><strong>6,30</strong></td></tr></tbody></table><p>Nutzwerte: Alpha 6,25, Beta 6,85, Gamma 6,30 Punkte von höchstens 10.</p></div><h3>Aufgabe 4</h3><p>Bilde die Rangfolge und beurteile den Abstand der Alternativen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der höchste Nutzwert steht auf Rang 1.</p><table><thead><tr><th>Rang</th><th>Alternative</th><th>Nutzwert</th><th>Zielerreichung (von 10)</th></tr></thead><tbody><tr><td>1</td><td>Maschine Beta</td><td>6,85</td><td>68,5 %</td></tr><tr><td>2</td><td>Maschine Gamma</td><td>6,30</td><td>63 %</td></tr><tr><td>3</td><td>Maschine Alpha</td><td>6,25</td><td>62,5 %</td></tr></tbody></table><p>Beta liegt vorn. Der Abstand zu Gamma beträgt nur 0,55 Punkte, Alpha folgt mit 0,60 Punkten Abstand. Beta ist also nicht die beste Maschine in jedem Kriterium: Bei den Anschaffungskosten ist Alpha besser, bei Qualität und Service Gamma. Beta gewinnt als ausgewogener Kompromiss. Bei so knappem Vorsprung solltest du das Ergebnis testen, bevor du entscheidest.</p></div>"
+  },
+  {
+   "h2": "Sensitivität bei geänderter Gewichtung (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Betrieb gerät unter Kostendruck. Die Gewichte werden geändert: Anschaffungskosten 50 %, Qualität 15 %, Energieverbrauch 15 %, Service 10 %, Lieferzeit 10 %. Die Punkte bleiben gleich. a) Berechne die neuen Nutzwerte. b) Ab welchem Gewicht der Anschaffungskosten ändert sich die Rangfolge von Alpha und Beta, wenn die übrigen Gewichte im Verhältnis 25 : 15 : 20 : 10 mitsinken oder mitsteigen?</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Die Sensitivitätsanalyse variiert die Gewichte und prüft, ob die Rangfolge stabil bleibt. Zuerst die neuen Gewichte im Überblick:</p><table><thead><tr><th>Kriterium</th><th>Gewicht alt</th><th>Gewicht neu</th></tr></thead><tbody><tr><td>Anschaffungskosten</td><td>30 %</td><td>50 %</td></tr><tr><td>Qualität</td><td>25 %</td><td>15 %</td></tr><tr><td>Energieverbrauch</td><td>15 %</td><td>15 %</td></tr><tr><td>Service</td><td>20 %</td><td>10 %</td></tr><tr><td>Lieferzeit</td><td>10 %</td><td>10 %</td></tr></tbody></table><table><thead><tr><th>Kriterium</th><th>Gewicht</th><th>Maschine Alpha</th><th>Maschine Beta</th><th>Maschine Gamma</th></tr></thead><tbody><tr><td>Anschaffungskosten</td><td>50 %</td><td>4,00</td><td>3,00</td><td>2,00</td></tr><tr><td>Qualität</td><td>15 %</td><td>0,75</td><td>1,20</td><td>1,35</td></tr><tr><td>Energieverbrauch</td><td>15 %</td><td>0,90</td><td>1,05</td><td>0,75</td></tr><tr><td>Service</td><td>10 %</td><td>0,40</td><td>0,70</td><td>0,80</td></tr><tr><td>Lieferzeit</td><td>10 %</td><td>0,90</td><td>0,60</td><td>0,50</td></tr><tr><td><strong>Nutzwert</strong></td><td><strong>100 %</strong></td><td><strong>6,95</strong></td><td><strong>6,55</strong></td><td><strong>5,40</strong></td></tr></tbody></table><p>Jetzt führt Alpha mit 6,95 vor Beta mit 6,55 und Gamma mit 5,40. Die Rangfolge hat sich gedreht: Die Entscheidung hängt von der Gewichtung ab.</p><p><strong>Lösung b):</strong> Das Kostengewicht sei x (in %). Die übrigen vier Kriterien teilen sich 100 − x im alten Verhältnis, das ursprünglich zusammen 70 % ausmacht. Für die vier übrigen Kriterien erreicht Alpha bisher 385, Beta 505 gewichtete Punktehundertstel (Gewicht in % mal Punkte). Damit gilt:</p><p>Alpha: 8 · \\( \\text{x} + (100 - \\text{x}) \\div 70 \\) · 385 · Beta: 6 · \\( \\text{x} + (100 - \\text{x}) \\div 70 \\) · 505</p><p>Beide Ausdrücke gleichsetzen und nach x auflösen ergibt <strong>x ≈ 46,2 %</strong>. Bei 30 % erhältst du die Ausgangswerte 625 und 685 (also 6,25 und 6,85). Unterhalb von etwa 46 % Kostengewicht liegt Beta vorn, darüber Alpha.</p><p>Fazit: Die Rangfolge ist nicht robust. Der Kostenvorteil von Alpha reicht erst bei einem deutlich höheren Kostengewicht aus. Wer die Entscheidung begründen will, nennt dieses Gewicht dem Entscheidungsgremium. Das ist die Aufgabe der <a href=\"/lernen/sensitivitaetsanalyse\">Sensitivitätsanalyse</a>.</p></div>"
+  },
+  {
+   "h2": "Kritik an der Methode (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Nenne Vorteile und Schwächen der Nutzwertanalyse und zeige an einem Zahlenbeispiel, dass ein sehr schlechtes Kriterium durch gute andere ausgeglichen werden kann.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Methode ist heuristisch, nachvollziehbar und überprüfbar. Sie ist oft das einzige Hilfsmittel, wenn sich kein monetärer Projektwert bestimmen lässt oder viele Ziele gleichzeitig zählen. Ihre Schwächen:</p><ul><li><strong>Subjektivität:</strong> Gewichte und Punkte beruhen auf Urteilen. Wer anders gewichtet, kommt zu einem anderen Ergebnis (Aufgabe 5).</li><li><strong>Annahmen der Addition:</strong> Die Teilnutzen müssen kardinal messbar und voneinander unabhängig sein. Das ist in der Praxis selten voll erfüllt.</li><li><strong>Kompensation:</strong> Eine Schwäche lässt sich durch Stärken an anderer Stelle ausgleichen.</li><li><strong>Scheingenauigkeit:</strong> Nutzwerte mit zwei Nachkommastellen wirken exakter, als die Punktevergabe es zulässt.</li><li><strong>Konflikte:</strong> Bei Entscheidungen mehrerer Personen streiten alle über Gewichte und Punkte.</li></ul><p>Beispiel Kompensation: Eine Maschine Delta erhält überall 10 Punkte, nur beim Service 0 Punkte. Ihr Nutzwert: 30 % × 10 + 25 % × 10 + 15 % × 10 + 20 % × 0 + 10 % × 10 = 8,00. Das ist mehr als jede der drei Maschinen aus Aufgabe 4, obwohl es keinen Service gibt. Gegenmittel sind K.-o.-Kriterien (Mindestpunktzahl je Kriterium) und die Sensitivitätsanalyse. Die Methode ersetzt außerdem keine Wirtschaftlichkeitsrechnung: Monetäre Ziele prüfst du ergänzend mit der <a href=\"/lernen/kapitalwertmethode-uebungen\">Kapitalwertmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Gewichte addieren:</strong> Die Summe muss genau 100 % (oder 1) ergeben.</li><li><strong>Richtung prüfen:</strong> Mehr Punkte heißt immer besser, auch bei Kosten und Lieferzeit.</li><li><strong>Zeile für Zeile rechnen:</strong> Gewicht mal Punkte, erst danach addieren. Wer Punkte addiert und dann gewichtet, rechnet falsch.</li><li><strong>Plausibilität:</strong> Der Nutzwert liegt zwischen der kleinsten und der größten Punktzahl der Skala.</li><li><strong>Stabilität testen:</strong> Bei knappem Vorsprung die Gewichte ändern und die Rangfolge neu bilden.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Gewichte</td><td>30 % · 25 % · 15 % · 20 % · 10 %</td></tr><tr><td>2</td><td>Punkte Anschaffungskosten</td><td>8 · 6 · 4</td></tr><tr><td>3</td><td>Nutzwerte</td><td>Alpha 6,25 · Beta 6,85 · Gamma 6,30</td></tr><tr><td>4</td><td>Rangfolge</td><td>Beta vor Gamma vor Alpha</td></tr><tr><td>5</td><td>Sensitivität</td><td>Alpha 6,95 · Beta 6,55 · Gamma 5,40, Wechsel bei ca. 46,2 %</td></tr><tr><td>6</td><td>Kritik</td><td>Delta 8,00 trotz Service 0</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Gewichte, die nicht 100 % ergeben. Prüfe die Summe immer, bevor du rechnest.",
+  "Punkte nicht gewichten und nur addieren. Der Nutzwert ist die Summe aus Gewicht mal Punkte.",
+  "Kosten falsch herum bewerten. Eine teure Alternative muss weniger Punkte erhalten als eine günstige.",
+  "Das Ergebnis ohne Sensitivitätsprüfung als sicher darstellen. Bei knappem Abstand kippt die Rangfolge oft schon bei kleinen Gewichtsänderungen.",
+  "Die Kritik vergessen. In der Klausur gehören Subjektivität, Kompensation und unabhängige Teilnutzen fast immer dazu."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Nutzwert?",
+   "a": "Du multiplizierst für jedes Kriterium das Gewicht mit den vergebenen Punkten und addierst die Ergebnisse je Alternative. Bei Gewichten in Prozent teilst du das Produkt durch 100, damit der Nutzwert auf der Punkteskala (meist 0 bis 10) liegt."
+  },
+  {
+   "q": "Müssen die Gewichte 100 % ergeben?",
+   "a": "Ja, üblich ist eine Gewichtssumme von 100 % beziehungsweise 1. Vergibst du zuerst Wichtigkeitspunkte, teilst du jeden Wert durch die Summe aller Punkte und erhältst Gewichte, die zusammen 100 % betragen."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Nutzwertanalyse und Kapitalwertmethode?",
+   "a": "Die Kapitalwertmethode bewertet nur monetäre Zahlungen. Die Nutzwertanalyse bewertet auch nicht monetäre Kriterien wie Qualität oder Service und fasst sie in Punkten zusammen."
+  },
+  {
+   "q": "Wozu dient die Sensitivitätsanalyse bei der Nutzwertanalyse?",
+   "a": "Du änderst Gewichte oder Punkte und prüfst, ob die Rangfolge gleich bleibt. Bleibt sie stabil, ist die Entscheidung robust. Kippt sie schon bei kleinen Änderungen, hängt das Ergebnis stark von subjektiven Annahmen ab."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Kriterium hat 25 % Gewicht, die Alternative erhält 8 Punkte. Wie hoch sind die gewichteten Punkte?",
+   "o": [
+    "33",
+    "0,32",
+    "2,0",
+    "200"
+   ],
+   "r": 2,
+   "e": "25 % × 8 = 0,25 × 8 = 2,0 gewichtete Punkte."
+  },
+  {
+   "q": "Welche Summe müssen die Gewichte der Kriterien ergeben?",
+   "o": [
+    "10",
+    "50 %",
+    "1.000",
+    "100 %"
+   ],
+   "r": 3,
+   "e": "Die Gewichte ergeben zusammen 100 % beziehungsweise 1."
+  },
+  {
+   "q": "Die Rangfolge bleibt auch bei deutlich geänderten Gewichten gleich. Was heißt das?",
+   "o": [
+    "Die Entscheidung ist robust",
+    "Die Methode ist fehlerhaft",
+    "Die Punkte sind falsch vergeben",
+    "Es gibt keinen Gewinner"
+   ],
+   "r": 0,
+   "e": "Eine stabile Rangfolge zeigt, dass das Ergebnis nicht von einzelnen Gewichten abhängt."
+  }
+ ],
+ "verwandt": [
+  "nutzwertanalyse",
+  "sensitivitaetsanalyse",
+  "statische-dynamische-investitionsrechnung",
+  "kapitalwertmethode-uebungen",
+  "kostenvergleichsrechnung"
+ ],
+ "ask": "die Nutzwertanalyse – mit Übungsaufgaben zu Gewichtung, Punktevergabe, Nutzwert, Rangfolge, Sensitivität und Kritik"
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "nash-gleichgewicht-uebungen",
+ "name": "Nash-Gleichgewicht Übungen",
+ "title": "Nash-Gleichgewicht bestimmen: Übungen mit Lösungen",
+ "meta": "Nash-Gleichgewicht bestimmen: 5 Aufgaben mit Lösung – dominante Strategien, Unterstreichmethode, Gefangenendilemma, Koordinationsspiel, gemischte Strategien.",
+ "h1": "Nash-Gleichgewicht bestimmen: Übungen mit Lösungen",
+ "kurz": "Ein Nash-Gleichgewicht findest du, indem du für jeden Spieler die beste Antwort auf jede Strategie des anderen bestimmst. Zellen, in denen beide Spieler eine beste Antwort spielen, sind Gleichgewichte. Hier findest du 5 Klausuraufgaben mit vollständiger Lösung, von dominanten Strategien über das Gefangenendilemma bis zum Spiel ohne Gleichgewicht in reinen Strategien.",
+ "keywords": [
+  "Nash-Gleichgewicht bestimmen",
+  "Nash-Gleichgewicht Aufgaben mit Lösungen",
+  "Nash-Gleichgewicht berechnen",
+  "Dominante Strategie Aufgabe",
+  "Gefangenendilemma Aufgabe",
+  "Koordinationsspiel Nash-Gleichgewicht",
+  "Spieltheorie Übungen",
+  "Auszahlungsmatrix Aufgaben"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so findest du ein Nash-Gleichgewicht",
+   "html": "<p>Die Grundlagen stehen auf den Seiten <a href=\"/lernen/spieltheorie\">Spieltheorie</a> und <a href=\"/lernen/nash-gleichgewicht\">Nash-Gleichgewicht</a>. Für die Übungen brauchst du diese Bausteine: Zwei Spieler wählen gleichzeitig eine Strategie, und die Auszahlungen stehen in einer Matrix. In jeder Zelle steht zuerst die Auszahlung des Zeilenspielers, dann die des Spaltenspielers.</p><table><thead><tr><th>Begriff</th><th>Bedeutung und Vorgehen</th></tr></thead><tbody><tr><td>Normalform</td><td>Das Spiel als Bimatrix: Spieler, Strategien und Auszahlungen je Strategiekombination</td></tr><tr><td>Dominante Strategie</td><td>Sie ist gegen jede Strategie des Mitspielers besser als alle eigenen Alternativen. Prüfe Spalte für Spalte (bzw. Zeile für Zeile)</td></tr><tr><td>Beste Antwort</td><td>Die Strategie mit der höchsten eigenen Auszahlung, wenn du die Strategie des Mitspielers als gegeben nimmst</td></tr><tr><td>Nash-Gleichgewicht</td><td>Kombination, in der beide Spieler eine beste Antwort spielen. Keiner will einseitig abweichen</td></tr><tr><td>Unterstreichen</td><td>Zeilenspieler: in jeder Spalte die höchste Zeilenauszahlung unterstreichen. Spaltenspieler: in jeder Zeile die höchste Spaltenauszahlung unterstreichen. Zellen mit zwei Strichen sind Gleichgewichte. In den Tabellen hier erscheint der Unterstrich als Fettdruck</td></tr><tr><td>Pareto-Vergleich</td><td>Gibt es eine andere Zelle, in der beide mindestens so gut und einer besser dasteht, ist das Gleichgewicht nicht pareto-optimal</td></tr></tbody></table><div class=\"merke\">Eine dominante Strategie ist immer eine beste Antwort. Spielen alle Spieler dominante Strategien, liegt deshalb ein Gleichgewicht vor. Umgekehrt braucht ein Gleichgewicht keine dominanten Strategien.</div>"
+  },
+  {
+   "h2": "Dominante Strategien erkennen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Zwei Hersteller, Alpha (Zeile) und Beta (Spalte), entscheiden gleichzeitig, ob sie ein neues Modell einführen oder beim alten bleiben. Die Gewinne stehen in Mio. € in der Matrix (Alpha | Beta).</p><table><thead><tr><th>Alpha ↓ / Beta →</th><th>Neu</th><th>Alt</th></tr></thead><tbody><tr><td><strong>Neu</strong></td><td>(4 | 3)</td><td>(5 | 1)</td></tr><tr><td><strong>Alt</strong></td><td>(2 | 2)</td><td>(3 | 4)</td></tr></tbody></table><p>Bestimme für beide Spieler, ob eine dominante Strategie existiert, und gib das Gleichgewicht an.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> <strong>Alpha:</strong> Spielt Beta „Neu“, bringt „Neu“ 4 gegenüber 2. Spielt Beta „Alt“, bringt „Neu“ 5 gegenüber 3. „Neu“ ist in beiden Fällen besser, also ist „Neu“ <strong>strikt dominant</strong>.</p><p><strong>Beta:</strong> Spielt Alpha „Neu“, ist „Neu“ mit 3 besser als „Alt“ mit 1. Spielt Alpha „Alt“, ist dagegen „Alt“ mit 4 besser als „Neu“ mit 2. Beta hat <strong>keine dominante Strategie</strong>.</p><p>Alpha ist rational und spielt „Neu“. Beta weiß das und wählt die beste Antwort auf „Neu“, also ebenfalls „Neu“ (3 statt 1). Das <strong>Nash-Gleichgewicht ist (Neu | Neu)</strong> mit den Gewinnen 4 und 3 Mio. €.</p></div>"
+  },
+  {
+   "h2": "Nash-Gleichgewicht durch Unterstreichen (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Gegeben ist ein Spiel mit je drei Strategien. Bestimme alle Nash-Gleichgewichte in reinen Strategien mit der Unterstreichmethode.</p><table><thead><tr><th>Zeile ↓ / Spalte →</th><th>B1</th><th>B2</th><th>B3</th></tr></thead><tbody><tr><td><strong>A1</strong></td><td>(3 | 2)</td><td>(1 | 3)</td><td>(2 | 1)</td></tr><tr><td><strong>A2</strong></td><td>(2 | 4)</td><td>(5 | 5)</td><td>(1 | 2)</td></tr><tr><td><strong>A3</strong></td><td>(1 | 1)</td><td>(2 | 2)</td><td>(4 | 0)</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Zeilenspieler, Spalte für Spalte: Bei B1 ist 3 am höchsten (A1), bei B2 ist 5 am höchsten (A2), bei B3 ist 4 am höchsten (A3). Spaltenspieler, Zeile für Zeile: Bei A1 ist 3 am höchsten, bei A2 ist 5 am höchsten, bei A3 ist 2 am höchsten, jedes Mal bei B2.</p><p>Die Matrix mit allen Unterstreichungen:</p><table><thead><tr><th>Zeile ↓ / Spalte →</th><th>B1</th><th>B2</th><th>B3</th></tr></thead><tbody><tr><td><strong>A1</strong></td><td>(<strong>3</strong> | 2)</td><td>(1 | <strong>3</strong>)</td><td>(2 | 1)</td></tr><tr><td><strong>A2</strong></td><td>(2 | 4)</td><td>(<strong>5</strong> | <strong>5</strong>)</td><td>(1 | 2)</td></tr><tr><td><strong>A3</strong></td><td>(1 | 1)</td><td>(2 | <strong>2</strong>)</td><td>(<strong>4</strong> | 0)</td></tr></tbody></table><p>Nur die Zelle (A2 | B2) trägt zwei Striche. Das einzige <strong>Nash-Gleichgewicht ist (A2 | B2)</strong> mit den Auszahlungen 5 | 5. Dort weicht niemand einseitig ab: Zeile würde mit A1 oder A3 nur 1 bzw. 2 erhalten, Spalte mit B1 oder B3 nur 4 bzw. 2.</p></div>"
+  },
+  {
+   "h2": "Gefangenendilemma als Kartellspiel (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Zwei Anbieter können ihren Preis hoch halten (Kartellabsprache einhalten) oder senken. Die Gewinne in Mio. € stehen in der Matrix (Anbieter X | Anbieter Y).</p><table><thead><tr><th>X ↓ / Y →</th><th>Preis hoch</th><th>Preis niedrig</th></tr></thead><tbody><tr><td><strong>Preis hoch</strong></td><td>(8 | 8)</td><td>(2 | 10)</td></tr><tr><td><strong>Preis niedrig</strong></td><td>(10 | 2)</td><td>(4 | 4)</td></tr></tbody></table><p>Bestimme das Nash-Gleichgewicht, prüfe auf dominante Strategien und beurteile das Ergebnis.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Hält Y den Preis hoch, erhält X mit „Preis niedrig“ 10 statt 8. Senkt Y den Preis, erhält X mit „Preis niedrig“ 4 statt 2. „Preis niedrig“ ist also <strong>dominante Strategie</strong>. Das Spiel ist symmetrisch, für Y gilt dasselbe.</p><table><thead><tr><th>X ↓ / Y →</th><th>Preis hoch</th><th>Preis niedrig</th></tr></thead><tbody><tr><td><strong>Preis hoch</strong></td><td>(8 | 8)</td><td>(2 | <strong>10</strong>)</td></tr><tr><td><strong>Preis niedrig</strong></td><td>(<strong>10</strong> | 2)</td><td>(<strong>4</strong> | <strong>4</strong>)</td></tr></tbody></table><p>Das <strong>Nash-Gleichgewicht ist (Preis niedrig | Preis niedrig)</strong> mit je 4 Mio. €. Gemeinsam „Preis hoch“ brächte je 8 Mio. €. Beide stünden also besser da, das Gleichgewicht ist <strong>nicht pareto-optimal</strong>. Die Summe der Gewinne sinkt von 16 auf 8 Mio. €.</p><p>Die Auszahlungsordnung T = 10 &gt; R = 8 &gt; P = 4 &gt; S = 2 ist typisch für das Gefangenendilemma. Mehr dazu auf der Seite <a href=\"/lernen/gefangenendilemma\">Gefangenendilemma</a>. Eine Kartellabsprache ist ohne Sanktionen oder wiederholte Interaktion nicht stabil, weil jeder Einzelne durch Abweichen kurzfristig gewinnt.</p></div>"
+  },
+  {
+   "h2": "Koordinationsspiel mit zwei Gleichgewichten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Zwei Unternehmen müssen sich für einen technischen Standard entscheiden. Passen die Standards nicht zusammen, entstehen kaum Gewinne. Die Auszahlungen (Unternehmen 1 | Unternehmen 2):</p><table><thead><tr><th>U1 ↓ / U2 →</th><th>Standard A</th><th>Standard B</th></tr></thead><tbody><tr><td><strong>Standard A</strong></td><td>(5 | 3)</td><td>(1 | 1)</td></tr><tr><td><strong>Standard B</strong></td><td>(1 | 1)</td><td>(3 | 5)</td></tr></tbody></table><p>Bestimme alle Nash-Gleichgewichte in reinen Strategien und beurteile, ob die Theorie eine eindeutige Vorhersage liefert.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Unterstreichen ergibt zwei Zellen mit je zwei Strichen:</p><table><thead><tr><th>U1 ↓ / U2 →</th><th>Standard A</th><th>Standard B</th></tr></thead><tbody><tr><td><strong>Standard A</strong></td><td>(<strong>5</strong> | <strong>3</strong>)</td><td>(1 | 1)</td></tr><tr><td><strong>Standard B</strong></td><td>(1 | 1)</td><td>(<strong>3</strong> | <strong>5</strong>)</td></tr></tbody></table><p>Es gibt <strong>zwei Nash-Gleichgewichte: (A | A) mit 5 | 3 und (B | B) mit 3 | 5</strong>. Keine Strategie ist dominant, denn die beste Antwort hängt vom Verhalten des anderen ab. In beiden Gleichgewichten ist „Abweichen“ unattraktiv, weil dann nur 1 | 1 herauskommt.</p><p>Welches Gleichgewicht sich einstellt, sagt die Theorie nicht. Unternehmen 1 bevorzugt A, Unternehmen 2 bevorzugt B. Hilfreich sind Absprachen, ein Vorreiter oder ein naheliegender „Fokalpunkt“. Zusätzlich existiert ein Gleichgewicht in gemischten Strategien: Unternehmen 1 wählt A mit Wahrscheinlichkeit 2/3, Unternehmen 2 wählt A mit Wahrscheinlichkeit 1/3. Es ist instabil und liefert schlechte Ergebnisse, weil Fehlkoordination vorkommt.</p></div>"
+  },
+  {
+   "h2": "Kein Gleichgewicht in reinen Strategien (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Beim Elfmeter wählen Schütze (Zeile) und Torwart (Spalte) gleichzeitig eine Ecke. Der Schütze erhält 1 bei einem Tor und −1, wenn der Torwart die richtige Ecke wählt. Die Auszahlung des Torwarts ist jeweils das Gegenteil.</p><table><thead><tr><th>Schütze ↓ / Torwart →</th><th>Links</th><th>Rechts</th></tr></thead><tbody><tr><td><strong>Links</strong></td><td>(−1 | 1)</td><td>(1 | −1)</td></tr><tr><td><strong>Rechts</strong></td><td>(1 | −1)</td><td>(−1 | 1)</td></tr></tbody></table><p>Gibt es ein Nash-Gleichgewicht in reinen Strategien? Wie sieht das Gleichgewicht sonst aus?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Unterstreichen ergibt für den Schützen die Zellen (Links | Rechts) und (Rechts | Links), für den Torwart (Links | Links) und (Rechts | Rechts). Keine Zelle hat zwei Striche:</p><table><thead><tr><th>Schütze ↓ / Torwart →</th><th>Links</th><th>Rechts</th></tr></thead><tbody><tr><td><strong>Links</strong></td><td>(−1 | <strong>1</strong>)</td><td>(<strong>1</strong> | −1)</td></tr><tr><td><strong>Rechts</strong></td><td>(<strong>1</strong> | −1)</td><td>(−1 | <strong>1</strong>)</td></tr></tbody></table><p>Es gibt <strong>kein Nash-Gleichgewicht in reinen Strategien</strong>. Jede Kombination lädt einen Spieler zum Abweichen ein. Die Summe der Auszahlungen ist in jeder Zelle null, es handelt sich um ein Nullsummenspiel.</p><p>Nach dem Satz von Nash besitzt jedes endliche Spiel mindestens ein Gleichgewicht in gemischten Strategien. Hier wählen beide jede Ecke mit der Wahrscheinlichkeit 1/2. Der erwartete Wert für den Schützen ist dann 0, keiner kann sich durch Abweichen verbessern. Wer ein erkennbares Muster spielt, wird ausgenutzt.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<p>Prüfe deine Lösungen mit dieser Checkliste:</p><ol><li><strong>Spieler zuordnen:</strong> Die erste Zahl in der Zelle gehört immer dem Zeilenspieler, die zweite dem Spaltenspieler.</li><li><strong>Richtig unterstreichen:</strong> Der Zeilenspieler vergleicht innerhalb einer Spalte (senkrecht), der Spaltenspieler innerhalb einer Zeile (waagerecht).</li><li><strong>Abweichungstest:</strong> Frage für jedes gefundene Gleichgewicht: Kann einer allein durch Wechseln seiner Strategie gewinnen? Wenn ja, ist es keins.</li><li><strong>Dominanz und Gleichgewicht trennen:</strong> Dominante Strategien führen zum Gleichgewicht, aber nicht jedes Gleichgewicht entsteht aus dominanten Strategien.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Dominante Strategie</td><td>Alpha: „Neu“ dominant · Beta nicht · Gleichgewicht (Neu | Neu)</td></tr><tr><td>2</td><td>Unterstreichen 3×3</td><td>Gleichgewicht (A2 | B2) mit 5 | 5</td></tr><tr><td>3</td><td>Gefangenendilemma</td><td>(Preis niedrig | Preis niedrig) mit 4 | 4 · Kooperation brächte 8 | 8</td></tr><tr><td>4</td><td>Koordinationsspiel</td><td>zwei Gleichgewichte (A | A) und (B | B) · gemischt 2/3 und 1/3</td></tr><tr><td>5</td><td>Elfmeter</td><td>kein Gleichgewicht in reinen Strategien · gemischt 1/2 und 1/2</td></tr></tbody></table><p>Wie sich das Verhalten in Märkten mit wenigen Anbietern auswirkt, erfährst du auf der Seite <a href=\"/lernen/oligopol\">Oligopol</a>.</p>"
+  }
+ ],
+ "fehler": [
+  "Die Zahlen in der Zelle vertauschen: Die erste Auszahlung gehört dem Zeilenspieler, die zweite dem Spaltenspieler.",
+  "Beim Unterstreichen in der falschen Richtung vergleichen. Der Zeilenspieler vergleicht senkrecht innerhalb einer Spalte, der Spaltenspieler waagerecht innerhalb einer Zeile.",
+  "Das Gleichgewicht mit dem gemeinsamen Optimum verwechseln. Im Gefangenendilemma ist das Gleichgewicht für beide schlechter als die Kooperation.",
+  "Nur eine dominante Strategie suchen und aufhören. Ohne dominante Strategien kann es dennoch ein oder mehrere Gleichgewichte geben, wie beim Koordinationsspiel.",
+  "Nach „kein Gleichgewicht“ aufgeben. Es gibt nur keins in reinen Strategien, in gemischten Strategien existiert nach Nash immer eines."
+ ],
+ "faq": [
+  {
+   "q": "Wie bestimmt man ein Nash-Gleichgewicht?",
+   "a": "Du bestimmst für jeden Spieler die beste Antwort auf jede Strategie des Mitspielers, in der Matrix durch Unterstreichen der höchsten Auszahlung. Eine Zelle, in der beide Auszahlungen unterstrichen sind, ist ein Nash-Gleichgewicht: Keiner kann sich durch einseitiges Abweichen verbessern."
+  },
+  {
+   "q": "Was ist eine dominante Strategie?",
+   "a": "Eine Strategie ist dominant, wenn sie gegen jede Strategie des Mitspielers eine höhere Auszahlung bringt als jede andere eigene Strategie. Sie ist immer eine beste Antwort. Spielen alle Spieler dominante Strategien, liegt ein Nash-Gleichgewicht vor."
+  },
+  {
+   "q": "Warum ist das Gleichgewicht im Gefangenendilemma nicht optimal?",
+   "a": "Jeder Spieler hat einen Anreiz, von der Kooperation abzuweichen, und deshalb wählen beide die dominante Strategie. Wären beide bei der Kooperation geblieben, ginge es beiden besser. Individuelle und kollektive Rationalität fallen auseinander."
+  },
+  {
+   "q": "Kann ein Spiel mehrere Nash-Gleichgewichte haben?",
+   "a": "Ja. Bei Koordinationsspielen gibt es mehrere Gleichgewichte in reinen Strategien. Die Theorie sagt dann nicht, welches eintritt. Absprachen, Gewohnheiten oder Fokalpunkte entscheiden darüber."
+  },
+  {
+   "q": "Gibt es immer ein Nash-Gleichgewicht?",
+   "a": "In reinen Strategien nicht immer, etwa beim Elfmeter oder bei „Kopf oder Zahl“. Nach dem Satz von Nash besitzt aber jedes endliche Spiel mindestens ein Gleichgewicht, wenn du gemischte Strategien zulässt."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Spiel hat die Auszahlungen (Oben | Links) = (2 | 1), (Oben | Rechts) = (0 | 0), (Unten | Links) = (0 | 0), (Unten | Rechts) = (1 | 2). Wie viele Nash-Gleichgewichte in reinen Strategien hat es?",
+   "o": [
+    "0",
+    "2",
+    "1",
+    "4"
+   ],
+   "r": 1,
+   "e": "Bei (Oben | Links) und bei (Unten | Rechts) ist jede Strategie beste Antwort auf die andere. Bei den anderen Zellen würde jemand abweichen. Es gibt also zwei Gleichgewichte."
+  },
+  {
+   "q": "Was gilt im Gefangenendilemma für das Nash-Gleichgewicht?",
+   "o": [
+    "Beide spielen eine dominante Strategie, obwohl beide mit Kooperation besser stünden",
+    "Es ist pareto-optimal",
+    "Es existiert kein Gleichgewicht",
+    "Nur ein Spieler hat eine dominante Strategie"
+   ],
+   "r": 0,
+   "e": "Abweichen ist für jeden dominant. Das Gleichgewicht (beide weichen ab) ist schlechter als die gemeinsame Kooperation und deshalb nicht pareto-optimal."
+  },
+  {
+   "q": "Beim Elfmeter gewinnt der Schütze, wenn er die andere Ecke wählt als der Torwart, der Torwart bei gleicher Ecke. Gibt es ein Gleichgewicht in reinen Strategien?",
+   "o": [
+    "Ja, (Links | Links)",
+    "Ja, (Rechts | Rechts)",
+    "Ja, jede Kombination",
+    "Nein, nur in gemischten Strategien"
+   ],
+   "r": 3,
+   "e": "In jeder Zelle will einer der beiden abweichen. Es gibt kein Gleichgewicht in reinen Strategien, nur das gemischte mit jeweils 1/2."
+  }
+ ],
+ "verwandt": [
+  "spieltheorie",
+  "nash-gleichgewicht",
+  "gefangenendilemma",
+  "oligopol",
+  "marktformen"
+ ],
+ "ask": "das Nash-Gleichgewicht – mit Übungsaufgaben zu dominanten Strategien, Gefangenendilemma, Koordinationsspiel und Spielen ohne Gleichgewicht"
+}

@@ -1,0 +1,120 @@
+{
+ "slug": "grenzkosten-uebungen",
+ "name": "Grenzkosten Übungen",
+ "title": "Grenzkosten berechnen: Übungen mit Lösungen",
+ "meta": "Grenzkosten berechnen: 6 Klausuraufgaben mit Lösung – aus Kostentabelle, als Ableitung, Stückkostenminimum, Preis gleich Grenzkosten. Kostenlos.",
+ "h1": "Grenzkosten berechnen: Übungen mit Lösungen",
+ "kurz": "Grenzkosten sind die zusätzlichen Kosten der nächsten Produktionseinheit. Du berechnest sie aus einer Tabelle als Kostenzuwachs geteilt durch Mengenzuwachs oder als Ableitung der Kostenfunktion. Hier findest du 6 Aufgaben mit vollständiger Lösung: von der Kostentabelle über Stückkostenminimum und Preis gleich Grenzkosten bis zum Unterschied zu den Durchschnittskosten.",
+ "keywords": [
+  "Grenzkosten berechnen",
+  "Grenzkosten Übungen",
+  "Grenzkosten Aufgaben mit Lösungen",
+  "Grenzkosten Ableitung Kostenfunktion",
+  "Betriebsoptimum berechnen",
+  "Preis gleich Grenzkosten",
+  "Grenzkosten und Durchschnittskosten Unterschied",
+  "Stückkostenminimum berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/grenzkosten\">Grenzkosten einfach erklärt</a>. Für die Übungen reichen diese Bausteine:</p><ul><li><strong>Grenzkosten</strong> sind die zusätzlichen Kosten je weiterer Produktionseinheit. Aus einer Tabelle: Kostenzuwachs geteilt durch Mengenzuwachs.</li><li><strong>Ableitung:</strong> GK = K′(x). Fixkosten sind konstant und fallen beim Ableiten weg.</li><li><strong>Stückkosten (Durchschnittskosten):</strong> k(x) = K\\( (\\text{x}) \\div \\text{x} = \\text{Kf} \\div \\text{x} + \\text{kv} \\)(x).</li><li><strong>Proportionale Kosten:</strong> Grenzkosten und variable Stückkosten sind gleich und konstant (GK = kv).</li><li><strong>Betriebsminimum und Betriebsoptimum:</strong> Die Grenzkosten schneiden die variablen Stückkosten in deren Minimum und die gesamten Stückkosten in deren Minimum.</li><li><strong>Gewinnmaximum bei vollständiger Konkurrenz:</strong> Preis = Grenzkosten auf dem steigenden Ast der Grenzkostenkurve.</li></ul><div class=\"merke\">Grenzkosten fragen: Was kostet die nächste Einheit? Durchschnittskosten fragen: Was kostet eine Einheit im Schnitt? Das ist nicht dasselbe.</div>"
+  },
+  {
+   "h2": "Grenzkosten aus einer Kostentabelle (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Betrieb hat bei verschiedenen Mengen folgende Gesamtkosten ermittelt. Berechne die Grenzkosten je Stück zwischen den Stufen und die Stückkosten. Was fällt dir auf?</p><table><thead><tr><th>Menge x (Stück)</th><th>Gesamtkosten K (€)</th></tr></thead><tbody><tr><td>0</td><td>2.000</td></tr><tr><td>100</td><td>2.600</td></tr><tr><td>200</td><td>3.100</td></tr><tr><td>300</td><td>3.500</td></tr><tr><td>400</td><td>4.000</td></tr><tr><td>500</td><td>4.800</td></tr><tr><td>600</td><td>5.800</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Grenzkosten je Stück sind der Kostenzuwachs geteilt durch den Mengenzuwachs.</p><table><thead><tr><th>Stufe</th><th>Grenzkosten GK</th><th>Stückkosten k an der oberen Stufe</th></tr></thead><tbody><tr><td>0 → 100</td><td>\\( 600 \\div 100 = 6{,}00 \\) €</td><td>\\( 2.600 \\div 100 = 26{,}00 \\) €</td></tr><tr><td>100 → 200</td><td>\\( 500 \\div 100 = 5{,}00 \\) €</td><td>\\( 3.100 \\div 200 = 15{,}50 \\) €</td></tr><tr><td>200 → 300</td><td>\\( 400 \\div 100 = 4{,}00 \\) €</td><td>\\( 3.500 \\div 300 = 11{,}67 \\) €</td></tr><tr><td>300 → 400</td><td>\\( 500 \\div 100 = 5{,}00 \\) €</td><td>\\( 4.000 \\div 400 = 10{,}00 \\) €</td></tr><tr><td>400 → 500</td><td>\\( 800 \\div 100 = 8{,}00 \\) €</td><td>\\( 4.800 \\div 500 = 9{,}60 \\) €</td></tr><tr><td>500 → 600</td><td>\\( 1.000 \\div 100 = 10{,}00 \\) €</td><td>\\( 5.800 \\div 600 = 9{,}67 \\) €</td></tr></tbody></table><p>Die Grenzkosten sinken zunächst bis 4,00 € und steigen dann an. Die Stückkosten fallen, solange die Grenzkosten darunter liegen, und steigen wieder, sobald die Grenzkosten darüber liegen. Der Wechsel passiert zwischen 500 und 600 Stück: Die Grenzkosten von 10,00 € liegen über den Stückkosten von 9,60 €. Die Fixkosten von 2.000 € (Kosten bei Menge 0) stecken in keiner Grenzkostenzahl.</p></div>"
+  },
+  {
+   "h2": "Grenzkosten als Ableitung (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Die Gesamtkostenfunktion eines Betriebs lautet K(x) = x³ − 12x² + 60x + 256. Dabei ist x die Menge in 1.000 Stück und K in 1.000 €; ein Grenzkostenwert von 60 bedeutet also 60 € je Stück. Bestimme die Grenzkostenfunktion und berechne GK bei x = 4, x = 8 und x = 10. Bei welcher Menge sind die Grenzkosten am kleinsten?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Fixkosten von 256 sind konstant und fallen beim Ableiten weg:</p><p>GK(x) = K′(x) = <strong>3x² − 24x + 60</strong>.</p><table><thead><tr><th>x</th><th>Rechnung</th><th>GK</th></tr></thead><tbody><tr><td>4</td><td>3 × 4² − 24 × 4 + 60</td><td><strong>12</strong></td></tr><tr><td>8</td><td>3 × 8² − 24 × 8 + 60</td><td><strong>60</strong></td></tr><tr><td>10</td><td>3 × 10² − 24 × 10 + 60</td><td><strong>120</strong></td></tr></tbody></table><p>Minimum der Grenzkosten: GK′(x) = 6x − 24 = 0, also <strong>x = 4</strong> (4.000 Stück) mit GK = 12 €. Das ist der Wendepunkt der Kostenfunktion: Davor wachsen die Kosten unterproportional, danach überproportional. Mehr zur Form der Funktion findest du unter <a href=\"/lernen/kostenfunktion\">Kostenfunktion</a>.</p></div>"
+  },
+  {
+   "h2": "Stückkostenminimum, Betriebsminimum und Betriebsoptimum (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bestimme für die Funktion aus Aufgabe 2 das Minimum der Stückkosten (Betriebsoptimum) und das Minimum der variablen Stückkosten (Betriebsminimum).</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Stückkosten k(x) = x² − 12\\( \\text{x} + 60 + 256 \\div \\text{x} \\). Im Minimum der Stückkosten sind Grenzkosten und Stückkosten gleich:</p><p>3x² − 24x + 60 = x² − 12\\( \\text{x} + 60 + 256 \\div \\text{x} \\). Umformen ergibt 2x³ − 12x² − 256 = 0, also x³ − 6x² − 128 = 0. Probe mit x = 8: 512 − 384 − 128 = 0 ✓.</p><table><thead><tr><th>x</th><th>GK</th><th>Stückkosten k</th></tr></thead><tbody><tr><td>6</td><td>24 €</td><td>66,67 €</td></tr><tr><td>7</td><td>39 €</td><td>61,57 €</td></tr><tr><td>8</td><td>60 €</td><td>60,00 €</td></tr><tr><td>9</td><td>87 €</td><td>61,44 €</td></tr><tr><td>10</td><td>120 €</td><td>65,60 €</td></tr></tbody></table><p><strong>Betriebsoptimum:</strong> x = 8 (8.000 Stück), k = GK = 60 €. Bis dahin liegen die Grenzkosten unter den Stückkosten, danach darüber.</p><p><strong>Betriebsminimum:</strong> kv(x) = x² − 12x + 60. Ableiten: 2x − 12 = 0, also x = 6 mit kv = 24 €. Auch dort gilt GK = kv = 24 €. Das ist die kurzfristige Preisuntergrenze, das Betriebsoptimum die langfristige (siehe <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>).</p></div>"
+  },
+  {
+   "h2": "Grenzkosten gleich Preis (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Der Betrieb aus Aufgabe 2 verkauft bei vollständiger Konkurrenz zum Marktpreis von 120 € je Stück. (a) Welche Menge maximiert den Gewinn, und wie hoch ist er? (b) Bei welcher Menge ist der Gewinn null, wenn der Preis nur 60 € beträgt?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Gewinnmaximum bei Preis = Grenzkosten: 3x² − 24x + 60 = 120, also x² − 8x − 20 = 0. Mit der p-q-Formel: x = 4 + √36 = <strong>10</strong> (die zweite Lösung x = −2 entfällt).</p><p>Gewinn = Erlös − Kosten = 120 × 10 − K(10) = 1.200 − 656 = <strong>544 €</strong> (in 1.000 €, also 544.000 €). Probe: bei x = 9 ist der Gewinn 527 €, bei x = 11 nur 525 €.</p><p><strong>Lösung (b):</strong> 3x² − 24x + 60 = 60 führt auf x² − 8x = 0, also x = 8 (die Lösung x = 0 liegt auf dem fallenden Ast und gilt nicht). Gewinn = 60 × 8 − K(8) = 480 − 480 = 0 €. Der Preis entspricht dem Minimum der Stückkosten, der Betrieb arbeitet im Betriebsoptimum gerade kostendeckend.</p></div><div class=\"merke\">Preis = Grenzkosten gilt als Gewinnbedingung nur dort, wo die Grenzkostenkurve steigt, und nur, wenn der Preis mindestens das Betriebsminimum erreicht.</div>"
+  },
+  {
+   "h2": "Grenzkosten und Durchschnittskosten im Vergleich (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Betrieb aus Aufgabe 2 produziert 10.000 Stück. Ein Kunde möchte zusätzlich 1.000 Stück zu 100 € je Stück kaufen. Ein Mitarbeiter meint: „Die Stückkosten liegen nur bei 65,60 €, das lohnt sich.“ Stimmt das?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Stückkosten bei 10.000 Stück sind \\( 656 \\div 10 = 65{,}60 \\) €. Für den Zusatzauftrag zählen aber die zusätzlichen Kosten: K(11) − K(10) = 795 − 656 = 139 (in 1.000 €) für 1.000 Stück, also <strong>139,00 € je Stück</strong>. Der Erlös beträgt 100, der Auftrag bringt also −39 € (1.000 €), das sind −39.000 €. <strong>Ablehnen.</strong> Die Ableitung GK(10) = 120 liegt darunter: Sie ist der Zuwachs für eine unendlich kleine Einheit an der Stelle 10, der Quotient aus Kostenzuwachs und Mengenzuwachs dagegen der durchschnittliche Zuwachs über das ganze Intervall von 10 bis 11, in dem die Grenzkosten weiter steigen.</p></div><h3>Aufgabe 6</h3><p>Bei proportionalen Kosten gilt K(x) = 20.000 + 12x. Berechne Stückkosten und Grenzkosten bei 1.000 und bei 2.000 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> GK = K′(x) = <strong>12 €</strong>, bei jeder Menge gleich. Stückkosten: bei 1.000 Stück \\( (20.000 + 12.000) \\div 1.000 \\) = <strong>32 €</strong>, bei 2.000 Stück \\( (20.000 + 24.000) \\div 2.000 \\) = <strong>22 €</strong>. Die Stückkosten sinken durch Fixkostendegression, nähern sich aber nur den Grenzkosten von 12 € an. Bei linearem Verlauf sind Grenzkosten und variable Stückkosten gleich. Mit diesen Größen rechnest du auch beim <a href=\"/lernen/deckungsbeitrag-uebungen\">Deckungsbeitrag</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Fixkosten raus:</strong> In keiner Grenzkostenzahl dürfen Fixkosten stecken. Rechne bei Tabellen mit Differenzen.</li><li><strong>Schnittpunktregel:</strong> Im Minimum der Stückkosten gilt GK = k. Liegen die Grenzkosten unter den Stückkosten, sinken diese, liegen sie darüber, steigen sie.</li><li><strong>Einheiten:</strong> Bei x in 1.000 Stück und K in 1.000 € sind die Grenzkosten direkt Euro je Stück.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Grenzkosten aus Tabelle</td><td>GK je Stück: 6 · 5 · 4 · 5 · 8 · 10 €</td></tr><tr><td>2</td><td>Ableitung</td><td>GK = 3x² − 24x + 60; GK(4) = 12, GK(8) = 60, GK(10) = 120</td></tr><tr><td>3</td><td>Stückkostenminimum</td><td>Betriebsoptimum x = 8, k = 60 €; Betriebsminimum x = 6, kv = 24 €</td></tr><tr><td>4</td><td>Preis = Grenzkosten</td><td>x = 10, Gewinn 544 € (1.000 €); bei p = 60: x = 8, Gewinn 0</td></tr><tr><td>5</td><td>GK gegen Durchschnittskosten</td><td>139,00 € je Stück statt 65,60 €: ablehnen</td></tr><tr><td>6</td><td>Linearer Verlauf</td><td>GK = 12 €; k = 32 € bzw. 22 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Fixkosten in die Grenzkosten einrechnen. Sie sind konstant und fallen beim Ableiten und beim Bilden der Differenz weg.",
+  "Grenzkosten und Stückkosten verwechseln. Die Stückkosten sind \\( \\text{K} \\div \\text{x} \\), die Grenzkosten der Zuwachs für die nächste Einheit.",
+  "Das Stückkostenminimum durch Nullsetzen der Grenzkosten suchen. Richtig ist der Schnittpunkt GK = k; das Minimum der Grenzkosten liegt weiter links.",
+  "Bei Preis = Grenzkosten den fallenden Ast mitnehmen. Gewinnmaximal ist nur die Lösung auf dem steigenden Ast der Grenzkostenkurve.",
+  "Einen Zusatzauftrag mit den Durchschnittskosten beurteilen. Entscheidend sind die zusätzlichen Kosten, also die Grenzkosten."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man Grenzkosten?",
+   "a": "Aus einer Tabelle als Kostenzuwachs geteilt durch Mengenzuwachs. Bei einer Kostenfunktion leitest du sie nach der Menge ab: GK = K′(x). Fixkosten fallen dabei weg."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Grenzkosten und Durchschnittskosten?",
+   "a": "Durchschnittskosten sind die Gesamtkosten geteilt durch die Menge. Grenzkosten sind die Kosten der nächsten Einheit. Liegen die Grenzkosten unter den Durchschnittskosten, sinken diese, liegen sie darüber, steigen sie."
+  },
+  {
+   "q": "Wo liegt das Stückkostenminimum?",
+   "a": "Dort, wo die Grenzkosten die Stückkosten schneiden, also bei GK = k. Diesen Punkt nennt man Betriebsoptimum; der Preis deckt dort gerade die Gesamtkosten."
+  },
+  {
+   "q": "Warum gilt Preis gleich Grenzkosten im Gewinnmaximum?",
+   "a": "Solange der Preis über den Grenzkosten liegt, bringt jede weitere Einheit Gewinn. Liegt er darunter, kostet sie mehr, als sie einbringt. Bei vollständiger Konkurrenz liegt das Optimum daher bei p = GK auf dem steigenden Ast."
+  },
+  {
+   "q": "Sind Grenzkosten und variable Stückkosten gleich?",
+   "a": "Nur bei linearem Kostenverlauf. Bei ertragsgesetzlichem Verlauf sind sie verschieden und schneiden sich im Minimum der variablen Stückkosten, dem Betriebsminimum."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "K(x) = 500 + 8x. Wie hoch sind die Grenzkosten?",
+   "o": [
+    "500",
+    "8",
+    "8,50 bei x = 100",
+    "Das hängt von x ab"
+   ],
+   "r": 1,
+   "e": "GK = K′(x) = 8. Die Fixkosten von 500 fallen beim Ableiten weg, und bei linearem Verlauf sind die Grenzkosten konstant."
+  },
+  {
+   "q": "Die Grenzkosten liegen bei 30 €, die Stückkosten bei 40 €. Was passiert mit den Stückkosten bei höherer Menge?",
+   "o": [
+    "Sie steigen",
+    "Sie bleiben gleich",
+    "Sie sind dann 30 €",
+    "Sie sinken"
+   ],
+   "r": 3,
+   "e": "Die nächste Einheit kostet weniger als der bisherige Durchschnitt, also zieht sie den Durchschnitt nach unten."
+  },
+  {
+   "q": "K(x) = x² + 25, Preis 16 €. Welche Menge maximiert den Gewinn?",
+   "o": [
+    "8",
+    "16",
+    "4",
+    "25"
+   ],
+   "r": 0,
+   "e": "GK = 2x = 16, also x = 8. Gewinn: 16 × 8 − (64 + 25) = 39."
+  }
+ ],
+ "verwandt": [
+  "grenzkosten",
+  "kostenfunktion",
+  "preisuntergrenze",
+  "fixe-und-variable-kosten",
+  "break-even-point"
+ ],
+ "ask": "Grenzkosten – mit Übungsaufgaben zu Kostentabelle, Ableitung, Stückkostenminimum und Preis gleich Grenzkosten"
+}

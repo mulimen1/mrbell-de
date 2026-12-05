@@ -1,0 +1,120 @@
+{
+ "slug": "cobb-douglas-uebungen",
+ "name": "Cobb-Douglas Übungen",
+ "title": "Cobb-Douglas-Produktionsfunktion: Übungen mit Lösungen",
+ "meta": "Cobb-Douglas-Produktionsfunktion: 6 Aufgaben mit Lösung – Output, Grenzprodukte, Skalenerträge, Produktionselastizitäten und Minimalkostenkombination.",
+ "h1": "Cobb-Douglas-Produktionsfunktion: Übungen mit Lösungen",
+ "kurz": "Die Cobb-Douglas-Produktionsfunktion Y = A · L^α · K^β verknüpft Arbeit und Kapital multiplikativ. Den Output berechnest du durch Einsetzen, die Skalenerträge liest du an der Exponentensumme α + β ab. Hier findest du 6 Aufgaben mit Lösung: Output, Grenzprodukte, Skalenerträge, Produktionselastizitäten und Minimalkostenkombination.",
+ "keywords": [
+  "Cobb-Douglas-Produktionsfunktion Aufgaben",
+  "Cobb-Douglas Übungen mit Lösungen",
+  "Skalenerträge berechnen",
+  "Grenzprodukt Cobb-Douglas",
+  "Produktionselastizität berechnen",
+  "Minimalkostenkombination berechnen",
+  "Cobb-Douglas Output berechnen",
+  "Produktionsfunktion Aufgaben"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so rechnest du jede Cobb-Douglas-Aufgabe",
+   "html": "<p>Die Grundlagen stehen auf der Seite <a href=\"/lernen/produktionsfunktion\">Produktionsfunktion</a>. Für die Übungen brauchst du die Cobb-Douglas-Funktion Y = A · L^α · K^β und diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Vorgehen</th></tr></thead><tbody><tr><td>Output</td><td>L und K in Y = A · L^α · K^β einsetzen und ausrechnen</td></tr><tr><td>Grenzprodukt der Arbeit</td><td>α · \\( \\text{Y} \\div \\text{L} \\) (partielle Ableitung nach L)</td></tr><tr><td>Grenzprodukt des Kapitals</td><td>β · \\( \\text{Y} \\div \\text{K} \\) (partielle Ableitung nach K)</td></tr><tr><td>Produktionselastizität</td><td>α für die Arbeit, β für das Kapital: Outputänderung in Prozent bei 1 % mehr vom jeweiligen Faktor</td></tr><tr><td>Skalenerträge</td><td>Exponentensumme α + β: größer 1 steigend, gleich 1 konstant, kleiner 1 sinkend</td></tr><tr><td>Skalenfaktor</td><td>Alle Faktoren mal λ: Der Output wird mit λ^(α + β) multipliziert</td></tr><tr><td>Grenzrate der Substitution</td><td>Grenzprodukt der \\( \\text{Arbeit} \\div \\text{Grenzprodukt} \\) des \\( \\text{Kapitals} = (\\div) \\) · (\\( \\text{K} \\div \\text{L} \\))</td></tr><tr><td>Minimalkostenkombination</td><td>Grenzproduktverhältnis = Faktorpreisverhältnis, dazu die Outputbedingung</td></tr></tbody></table><div class=\"merke\">Der Faktor A (Technologieniveau) verschiebt den Output nach oben, ändert aber weder die Exponenten noch die Skalenerträge noch das optimale Faktorverhältnis. Die Substitutionselastizität einer Cobb-Douglas-Funktion ist konstant gleich 1.</div>"
+  },
+  {
+   "h2": "Output berechnen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Betrieb produziert mit der Funktion Y = 2 · L^0,5 · K^0,5. L sind Arbeitsstunden, K Maschinenstunden. Berechne den Output bei a) L = 100, K = 25 und b) L = 64, K = 16.</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Y = 2 × 100^0,5 × 25^0,5 = 2 × √100 × √25 = 2 × 10 × 5 = <strong>100 Einheiten</strong>.</p><p><strong>Lösung b):</strong> Y = 2 × √64 × √16 = 2 × 8 × 4 = <strong>64 Einheiten</strong>.</p><p>Ein Exponent von 0,5 bedeutet Wurzelziehen. Bei anderen Exponenten rechnest du mit der Potenztaste des Taschenrechners.</p></div>"
+  },
+  {
+   "h2": "Grenzprodukte und Grenzrate der Substitution (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Gegeben ist die Funktion aus Aufgabe 1 bei L = 100 und K = 25 (Output 100). Berechne die beiden Grenzprodukte und die Grenzrate der Substitution. Wie verändert sich das Grenzprodukt der Arbeit, wenn du L auf 200 erhöhst?</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Grenzprodukte.</strong> Grenzprodukt der Arbeit = α · \\( \\text{Y} \\div \\text{L} = 0{,}5 \\cdot 100 \\div 100 \\) = <strong>0,5</strong>. Grenzprodukt des Kapitals = β · \\( \\text{Y} \\div \\text{K} = 0{,}5 \\cdot 100 \\div 25 \\) = <strong>2</strong>.</p><p><strong>Probe:</strong> Eine zusätzliche Arbeitsstunde bringt tatsächlich nur etwa 0,50 Einheiten mehr (Y = 100,50), eine zusätzliche Maschinenstunde etwa 1,98 (Y = 101,98). Die Ableitung gilt für kleine Änderungen, deshalb weichen die Werte leicht ab.</p><p><strong>Schritt 2: Grenzrate der Substitution.</strong> \\( \\text{GRS} = 0{,}5 \\div 2 \\) = <strong>0,25</strong>. Gegenprobe über die Formel: α geteilt durch β mal K geteilt durch \\( \\text{L} = 1 \\cdot 25 \\div 100 = 0{,}25 \\). Um eine Maschinenstunde zu ersetzen, brauchst du also vier Arbeitsstunden, ohne dass der Output sinkt. Mehr dazu auf der Seite <a href=\"/lernen/grenzrate-der-substitution\">Grenzrate der Substitution</a>.</p><p><strong>Schritt 3: abnehmende Grenzerträge.</strong> Bei L = 200 ist Y = 141,42, das Grenzprodukt der Arbeit beträgt \\( 0{,}5 \\cdot 141{,}42 \\div 200 \\) = <strong>0,3536</strong>. Es ist kleiner als 0,5: Jede weitere Arbeitsstunde bringt bei festem Kapital weniger.</p></div>"
+  },
+  {
+   "h2": "Skalenerträge aus der Exponentensumme (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bestimme für die drei Funktionen die Skalenerträge, und überprüfe das Ergebnis, indem du bei L = K = 100 beide Faktoren verdoppelst.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du addierst die Exponenten. Der Output wächst bei einer Verdopplung aller Faktoren auf das 2^(α + β)-fache.</p><table><thead><tr><th>Funktion</th><th>α + β</th><th>Skalenerträge</th><th>Output bei (100|100)</th><th>Output bei (200|200)</th><th>Faktor</th></tr></thead><tbody><tr><td>Y = L^0,3 · K^0,4</td><td>0,7</td><td>sinkend</td><td>25,1</td><td>40,8</td><td>1,6245</td></tr><tr><td>Y = 2 · L^0,5 · K^0,5</td><td>1,0</td><td>konstant</td><td>200,0</td><td>400,0</td><td>2,0000</td></tr><tr><td>Y = L^0,7 · K^0,6</td><td>1,3</td><td>steigend</td><td>398,1</td><td>980,3</td><td>2,4623</td></tr></tbody></table><p>Bei α + β = 0,7 steigt der Output bei doppeltem Einsatz nur um 62,5 %, bei α + β = 1 um genau 100 %, bei α + β = 1,3 um 146,2 %. Der Faktor A in der zweiten Funktion ändert daran nichts. Eine Funktion mit α + β = 1 ist linear-homogen: Die Verdopplung aller Faktoren verdoppelt den Output.</p></div>"
+  },
+  {
+   "h2": "Produktionselastizitäten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Unternehmen produziert mit Y = 10 · L^0,6 · K^0,4. Bei L = K = 100 ist Y = 1.000. Berechne die Produktionselastizitäten über die Grenzprodukte, und bestimme die Outputänderung, wenn a) nur die Arbeit, b) nur das Kapital, c) beide Faktoren um 10 % steigen.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Grenzprodukte.</strong> Grenzprodukt der \\( \\text{Arbeit} = 0{,}6 \\cdot 1.000 \\div 100 = 6 \\), Grenzprodukt des \\( \\text{Kapitals} = 0{,}4 \\cdot 1.000 \\div 100 = 4. \\)</p><p><strong>Schritt 2: Elastizitäten.</strong> \\( \\text{Produktionselastizität} = \\text{Grenzprodukt} \\cdot \\text{Einsatz} \\div \\text{Output} \\). Arbeit: \\( 6 \\cdot 100 \\div 1.000 \\) = <strong>0,6</strong>. Kapital: \\( 4 \\cdot 100 \\div 1.000 \\) = <strong>0,4</strong>. Das sind genau die Exponenten α und β.</p><p><strong>Schritt 3: Wirkung von 10 % mehr.</strong> Näherung: 10 % × 0,6 = 6 % bei der Arbeit und 10 % × 0,4 = 4 % beim Kapital. Exakt gerechnet ergibt a) Y = 1.058,9, also 5,89 %, b) Y = 1.038,9, also 3,89 %. Die Näherung gilt für kleine Änderungen.</p><p>c) Beide Faktoren um 10 %: Y = 10 × 110^0,6 × 110^0,4 = 10 × 110 = <strong>1.100</strong>, also <strong>10 %</strong> mehr. Die Elastizitäten addieren sich zu 1, die Skalenerträge sind konstant.</p></div>"
+  },
+  {
+   "h2": "Minimalkostenkombination (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Betrieb produziert mit Y = 2 · L^0,5 · K^0,5. Eine Arbeitsstunde kostet 40 €, eine Maschinenstunde 10 €. Bestimme die kostenminimale Faktorkombination für einen Output von 180 Einheiten und die Kosten.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Bedingung.</strong> Im Optimum gilt: Grenzprodukt der \\( \\text{Arbeit} \\div \\text{Grenzprodukt} \\) des Kapitals = Preis der \\( \\text{Arbeit} \\div \\text{Preis} \\) des Kapitals. Bei Cobb-Douglas ist die linke Seite α geteilt durch β mal K geteilt durch L. Also: \\( \\text{K} \\div \\text{L} = 40 \\div 10 \\) = <strong>4</strong>, das heißt K = 4 · L. Die teurere Arbeit wird sparsamer eingesetzt.</p><p><strong>Schritt 2: Outputbedingung.</strong> 180 = 2 × √(L × 4L) = 2 × 2 × L = 4L. Damit ist <strong>L = 45</strong> und <strong>K = 180</strong>.</p><p><strong>Schritt 3: Kosten.</strong> 40 × 45 + 10 × 180 = 1.800 + 1.800 = <strong>3.600 €</strong>.</p><p><strong>Vergleich:</strong> Die Kombination L = K = 90 liefert denselben Output (180), kostet aber 40 × 90 + 10 × 90 = 4.500 €. Sie ist damit teurer, die Tangentialbedingung ist verletzt. Die Grundidee steht auch bei den <a href=\"/lernen/produktionsfaktoren\">Produktionsfaktoren</a>.</p></div><h3>Aufgabe 6</h3><p>Der Lohn steigt von 40 € auf 90 € je Stunde, der Kapitalpreis bleibt bei 10 €. Bestimme die neue Minimalkostenkombination für 180 Einheiten. Um wie viel würde es teurer, wenn der Betrieb seine bisherige Kombination beibehielte?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{K} \\div \\text{L} = 90 \\div 10 = 9 \\), also K = 9L. Output: 180 = 2 × √(9) × L = 6L, also <strong>L = 30</strong> und <strong>K = 270</strong>. Kosten: 90 × 30 + 10 × 270 = <strong>5.400 €</strong>.</p><p>Hielte der Betrieb an L = 45 und K = 180 fest, kostete das 90 × 45 + 10 × 180 = 5.850 €. Die Anpassung spart 450 €. Der Betrieb ersetzt Arbeit durch Kapital: von 45 auf 30 Arbeitsstunden und von 180 auf 270 Maschinenstunden. Wer die Bedingung mit Nebenbedingung formal herleiten will, nutzt die <a href=\"/lernen/lagrange\">Lagrange-Methode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Exponentensumme:</strong> Der Faktor A zählt bei den Skalenerträgen nicht mit, nur α + β.</li><li><strong>Grenzprodukt:</strong> Rechne α · \\( \\text{Y} \\div \\text{L} \\) und β · \\( \\text{Y} \\div \\text{K} \\). Der Output Y muss dabei der Wert an derselben Stelle (L, K) sein.</li><li><strong>Elastizitäten:</strong> \\( \\text{Grenzprodukt} \\cdot \\text{Einsatz} \\div \\text{Output} \\) ergibt wieder den Exponenten.</li><li><strong>Minimalkostenkombination:</strong> Setze K in die Produktionsfunktion ein, löse nach L, und prüfe zuletzt, ob der Zieloutput tatsächlich erreicht wird.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Output</td><td>a) 100 · b) 64</td></tr><tr><td>2</td><td>Grenzprodukte</td><td>Grenzprodukt Arbeit 0,5 · Grenzprodukt Kapital 2 · GRS 0,25</td></tr><tr><td>3</td><td>Skalenerträge</td><td>α + β = 0,7 sinkend · 1,0 konstant · 1,3 steigend</td></tr><tr><td>4</td><td>Elastizitäten</td><td>0,6 und 0,4 · +10 % bei beiden Faktoren: +10 %</td></tr><tr><td>5</td><td>Minimalkosten</td><td>L = 45 · K = 180 · Kosten 3.600 €</td></tr><tr><td>6</td><td>Lohn 90 €</td><td>L = 30 · K = 270 · Kosten 5.400 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Skalenerträge am Faktor A ablesen. Entscheidend ist allein die Exponentensumme α + β.",
+  "Beim Grenzprodukt den falschen Output einsetzen oder durch den falschen Faktor teilen: Das Grenzprodukt der Arbeit ist α · \\( \\text{Y} \\div \\text{L} \\), das des Kapitals β · \\( \\text{Y} \\div \\text{K} \\).",
+  "Die Produktionselastizität mit dem Grenzprodukt verwechseln. Das Grenzprodukt ist eine Mengenänderung, die Elastizität eine prozentuale Änderung.",
+  "Bei der Minimalkostenkombination nur die Tangentialbedingung lösen und die Outputbedingung vergessen. Dann kennst du nur das Verhältnis \\( \\text{K} \\div \\text{L} \\), nicht die Mengen.",
+  "Das Faktorpreisverhältnis auf den Kopf stellen. Die teurere Arbeit wird sparsamer eingesetzt, \\( \\text{K} \\div \\text{L} \\) steigt also, wenn der Lohn steigt."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Output bei Cobb-Douglas?",
+   "a": "Du setzt die Einsatzmengen von Arbeit und Kapital in die Funktion Y = A · L^α · K^β ein. Bei Exponenten von 0,5 ziehst du Wurzeln, bei anderen Exponenten nutzt du die Potenztaste des Taschenrechners."
+  },
+  {
+   "q": "Wie erkennt man die Skalenerträge?",
+   "a": "Du addierst die Exponenten. Ist α + β größer als 1, liegen steigende Skalenerträge vor, bei genau 1 konstante, bei weniger als 1 sinkende. Verdoppelst du alle Faktoren, wächst der Output auf das 2^(α + β)-fache."
+  },
+  {
+   "q": "Was sagen die Exponenten α und β aus?",
+   "a": "Sie sind die partiellen Produktionselastizitäten von Arbeit und Kapital. Steigt der Einsatz der Arbeit um 1 %, wächst der Output näherungsweise um α %, beim Kapital entsprechend um β %."
+  },
+  {
+   "q": "Wie bestimmt man die Minimalkostenkombination?",
+   "a": "Im Optimum entspricht das Verhältnis der Grenzprodukte dem Verhältnis der Faktorpreise. Daraus folgt das Faktorverhältnis \\( \\text{K} \\div \\text{L} \\). Setzt du es in die Produktionsfunktion für den gewünschten Output ein, erhältst du die Mengen und die minimalen Kosten."
+  },
+  {
+   "q": "Warum nehmen die Grenzprodukte bei Cobb-Douglas ab?",
+   "a": "Erhöhst du einen Faktor bei konstantem anderem Faktor, steigt der Output unterproportional, solange der Exponent kleiner als 1 ist. Das Grenzprodukt der Arbeit α · \\( \\text{Y} \\div \\text{L} \\) sinkt deshalb mit wachsendem L."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Welche Skalenerträge hat Y = L^0,4 · K^0,3?",
+   "o": [
+    "Steigende",
+    "Sinkende",
+    "Konstante",
+    "Keine Aussage möglich"
+   ],
+   "r": 1,
+   "e": "Die Exponentensumme beträgt 0,4 + 0,3 = 0,7 und liegt unter 1. Die Skalenerträge sind sinkend."
+  },
+  {
+   "q": "Y = 4 · L^0,5 · K^0,5. Wie hoch ist der Output bei L = K = 3?",
+   "o": [
+    "6",
+    "36",
+    "12",
+    "24"
+   ],
+   "r": 2,
+   "e": "Y = 4 × √3 × √3 = 4 × 3 = 12."
+  },
+  {
+   "q": "Bei Y = L^0,75 · K^0,25 beträgt der Output 80 bei L = 100. Wie hoch ist das Grenzprodukt der Arbeit?",
+   "o": [
+    "0,6",
+    "60",
+    "0,75",
+    "1,33"
+   ],
+   "r": 0,
+   "e": "Grenzprodukt der Arbeit = α · \\( \\text{Y} \\div \\text{L} = 0{,}75 \\cdot 80 \\div 100 = 0{,}6 \\)."
+  }
+ ],
+ "verwandt": [
+  "produktionsfunktion",
+  "produktionsfaktoren",
+  "grenzrate-der-substitution",
+  "lagrange",
+  "haushaltsoptimum"
+ ],
+ "ask": "die Cobb-Douglas-Produktionsfunktion – mit Übungsaufgaben zu Output, Grenzprodukten, Skalenerträgen, Produktionselastizitäten und Minimalkostenkombination"
+}

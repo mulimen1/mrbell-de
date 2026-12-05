@@ -1,0 +1,190 @@
+{
+ "thema": "rentabilitaetsvergleichsrechnung-uebungen",
+ "name": "Rentabilitätsvergleichsrechnung üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-1",
+   "art": "abgrenzung",
+   "aussage": "Die Rentabilitätsvergleichsrechnung setzt den Gewinn ins Verhältnis zum durchschnittlich gebundenen Kapital; die Gewinnvergleichsrechnung liefert dafür die Gewinngröße.",
+   "schlagworte": [
+    "Rentabilität",
+    "gebundenes Kapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilitätsvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaetsvergleichsrechnung-53801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-2",
+   "art": "definition",
+   "aussage": "Die Rentabilitätsvergleichsrechnung ist ein statisches Verfahren für ein repräsentatives Durchschnittsjahr; bevorzugt wird die Alternative mit der höchsten Rentabilität.",
+   "schlagworte": [
+    "Rentabilitätsvergleichsrechnung",
+    "statisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilitätsvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaetsvergleichsrechnung-53801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-3",
+   "art": "formel",
+   "aussage": "Rentabilität im Rentabilitätsvergleich: `R = \\frac{G}{\\varnothing\\,\\text{gebundenes Kapital}}`, also Gewinn (aus der Gewinnvergleichsrechnung) geteilt durch das durchschnittlich gebundene Kapital.",
+   "schlagworte": [
+    "Rentabilität",
+    "durchschnittlich gebundenes Kapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilitätsvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaetsvergleichsrechnung-53801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Der Gewinn ist eine absolute Zielgröße in Euro; die Rentabilitätsvergleichsrechnung liefert eine relative Zielgröße in Prozent, die zusätzlich das investierte Kapital berücksichtigt.",
+   "schlagworte": [
+    "absolut",
+    "relativ",
+    "Prozent"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Unterscheidet sich der Kapitaleinsatz der Alternativen, können Gewinnvergleich und Rentabilitätsvergleich zu unterschiedlichen Rangfolgen führen (Beispiel nachgerechnet: höherer Gewinn bei niedrigerer Rentabilität).",
+   "schlagworte": [
+    "Rangfolge",
+    "Kapitaleinsatz"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Statische Verfahren wie die Gewinnvergleichsrechnung führen beim Alternativenvergleich nur dann zu sinnvollen Ergebnissen, wenn die Alternativen bei Nutzungsdauer oder Kapitaleinsatz vergleichbar sind.",
+   "schlagworte": [
+    "Vergleichbarkeit",
+    "Kritik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Zu den statischen Verfahren zählen Kostenvergleichs-, Gewinnvergleichs-, Rentabilitätsvergleichs- und Amortisationsrechnung.",
+   "schlagworte": [
+    "statische Verfahren",
+    "Überblick"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-8",
+   "art": "formel",
+   "aussage": "Durchschnittlich gebundenes Kapital bei linearer Abschreibung mit Restwert: `\\varnothing\\,KB = \\frac{AK + RW}{2}`; es ist zugleich Basis der kalkulatorischen Zinsen.",
+   "schlagworte": [
+    "durchschnittlich gebundenes Kapital",
+    "Restwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Kritik an statischen Verfahren: starke Vereinfachung durch Durchschnittsbetrachtung; ein Alternativenvergleich ist nur bei vergleichbarer Nutzungsdauer und vergleichbarem Kapitaleinsatz sinnvoll.",
+   "schlagworte": [
+    "Kritik",
+    "statisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Statische Verfahren periodisieren Einmalzahlungen, z. B. Anschaffungsauszahlungen über Abschreibungen, und gewichten gleich hohe Zahlungen gleich, auch wenn sie zu verschiedenen Zeitpunkten anfallen.",
+   "schlagworte": [
+    "Periodisierung",
+    "Abschreibungen",
+    "Zeitpunkt"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-11",
+   "art": "methode",
+   "aussage": "Zielgrößen der statischen Verfahren: Kosten pro Jahr (minimieren), Gewinn pro Jahr (maximieren), Rentabilität in Prozent (maximieren), Amortisationszeit (minimieren).",
+   "schlagworte": [
+    "Zielgrößen",
+    "statisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Der Kalkulationszinssatz ist eine Vorgabe (Mindestverzinsung), der interne Zinsfuß ein Rechenergebnis; verglichen werden beide.",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Abgrenzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulationszinssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulationszinssatz-39911",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaetsvergleichsrechnung-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Weil statische Verfahren von der zeitlichen Struktur abstrahieren, werden gleich hohe Zahlungen gleich gewichtet, auch wenn sie zu unterschiedlichen Zeitpunkten anfallen.",
+   "schlagworte": [
+    "Zeitpunkt",
+    "Durchschnittsjahr"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

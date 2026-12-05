@@ -1,0 +1,112 @@
+{
+ "slug": "bestandsveraenderungen-uebungen",
+ "name": "Bestandsveränderungen Übungen",
+ "title": "Bestandsveränderungen buchen: Übungen mit Lösungen",
+ "meta": "Bestandsveränderungen buchen: 7 Übungen mit Lösung – Mehr- und Minderbestand an fertigen und unfertigen Erzeugnissen, GuV-Wirkung, Inventurwert.",
+ "h1": "Bestandsveränderungen buchen: Übungen mit Lösungen",
+ "kurz": "Eine Bestandsveränderung ist die Differenz zwischen Schlussbestand laut Inventur und Anfangsbestand der fertigen und unfertigen Erzeugnisse. Ein Mehrbestand wird als Ertrag gebucht (Erzeugnisse an Bestandsveränderungen), ein Minderbestand als Aufwand (Bestandsveränderungen an Erzeugnisse). Hier findest du 7 Klausuraufgaben mit Lösung, von der Buchung über die Wirkung auf die GuV bis zum richtigen Inventurwert.",
+ "keywords": [
+  "Bestandsveränderungen buchen Übung",
+  "Bestandsveränderungen Aufgaben",
+  "Mehrbestand Minderbestand buchen",
+  "Bestandsveränderungen fertige unfertige Erzeugnisse",
+  "Bestandsveränderungen GuV",
+  "Bestandsveränderungen Beispiel",
+  "Bestandsveränderungen Übungen mit Lösungen",
+  "Inventurwert Erzeugnisse"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie rechnest du eine Bestandsveränderung? Das Schema",
+   "html": "<p>Die Grundlagen findest du auf der Seite <a href=\"/lernen/bestandsveraenderungen-buchen\">Bestandsveränderungen buchen</a>. Hier geht es ums Rechnen und Buchen. Hergestellte, aber noch nicht verkaufte Erzeugnisse liegen auf Lager. Ihre Kosten stehen trotzdem schon in der Gewinn- und Verlustrechnung. Damit der Erfolg stimmt, gleicht das Konto Bestandsveränderungen den Unterschied zwischen Anfangs- und Schlussbestand aus.</p><div class=\"formel\">\\( \\text{Bestandsveränderung} = \\text{Schlussbestand (Inventur)} - \\text{Anfangsbestand} \\)</div><p>Ein positives Ergebnis ist ein <strong>Mehrbestand</strong> (Bestandsmehrung), ein negatives ein <strong>Minderbestand</strong> (Bestandsminderung). Für fertige und unfertige Erzeugnisse rechnest du jeweils getrennt. Das Bestandskonto wird dabei auf den Inventurwert gebracht, die Gegenbuchung läuft über das Konto Bestandsveränderungen.</p><table><thead><tr><th>Fall</th><th>Buchungssatz</th><th>Wirkung in der GuV</th></tr></thead><tbody><tr><td>Mehrbestand</td><td>Fertige (oder Unfertige) Erzeugnisse an Bestandsveränderungen</td><td>Ertrag (Haben)</td></tr><tr><td>Minderbestand</td><td>Bestandsveränderungen an Fertige (oder Unfertige) Erzeugnisse</td><td>Aufwand (Soll)</td></tr></tbody></table><p>Am Ende wird das Konto Bestandsveränderungen über das GuV-Konto abgeschlossen, die Bestandskonten über das Schlussbilanzkonto. Mehr zum GuV-Aufbau steht auf der Seite <a href=\"/lernen/gewinn-und-verlustrechnung\">Gewinn- und Verlustrechnung</a>. Bei einer Aufstellung nach dem Gesamtkostenverfahren erscheint die Bestandsveränderung als eigener Posten direkt nach den Umsatzerlösen.</p><div class=\"merke\">Merke: Mehrbestand = Ertrag, Minderbestand = Aufwand. Gebucht wird immer die Differenz zwischen Inventurwert und Anfangsbestand, nie der Bestand selbst.</div>"
+  },
+  {
+   "h2": "Mehrbestand, Minderbestand und Saldo (Aufgaben 1–3)",
+   "html": "<p>Alle Bestände sind mit Herstellungskosten bewertet. Der Schlussbestand ist der Wert aus der Inventur.</p><h3>Aufgabe 1</h3><p>Der Bestand an fertigen Erzeugnissen beträgt laut Eröffnungsbilanz 30.000 €. Die Inventur zum 31.12. ergibt 42.000 €. Berechne die Bestandsveränderung und buche sie.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Schlussbestand (Inventur)</td><td>42.000,00 €</td></tr><tr><td>− Anfangsbestand</td><td>30.000,00 €</td></tr><tr><td><strong>= Bestandsveränderung</strong></td><td><strong>+12.000,00 €</strong></td></tr></tbody></table><p>Es liegt ein Mehrbestand von 12.000,00 € vor. Das Bestandskonto steigt, die Gegenbuchung ist ein Ertrag:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertige Erzeugnisse</td><td>12.000,00 €</td><td>Bestandsveränderungen</td><td>12.000,00 €</td></tr></tbody></table></div><h3>Aufgabe 2</h3><p>Die unfertigen Erzeugnisse standen am Jahresanfang mit 15.000 € zu Buche. Zum Jahresende ergibt die Inventur 9.000 €. Wie lautet der Buchungssatz?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><p>9.000 − 15.000 = −6.000,00 €. Das ist ein Minderbestand von 6.000,00 €. Das Bestandskonto sinkt, die Gegenbuchung ist ein Aufwand:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bestandsveränderungen</td><td>6.000,00 €</td><td>Unfertige Erzeugnisse</td><td>6.000,00 €</td></tr></tbody></table></div><h3>Aufgabe 3</h3><p>Fasse die Aufgaben 1 und 2 zusammen: Wie hoch ist die gesamte Bestandsveränderung, und wie wird das Konto Bestandsveränderungen abgeschlossen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertige Erzeugnisse</td><td>42.000 − 30.000</td><td>+12.000,00 €</td></tr><tr><td>Unfertige Erzeugnisse</td><td>9.000 − 15.000</td><td>−6.000,00 €</td></tr><tr><td><strong>= Gesamte Bestandsveränderung</strong></td><td>12.000 − 6.000</td><td><strong>+6.000,00 €</strong></td></tr></tbody></table><p>Auf dem Konto Bestandsveränderungen steht im Soll 6.000,00 € (Minderung) und im Haben 12.000,00 € (Mehrung). Der Saldo von 6.000,00 € steht im Soll zum Ausgleich und ist ein Ertrag. Er wird ins GuV-Konto übertragen:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bestandsveränderungen</td><td>6.000,00 €</td><td>GuV-Konto</td><td>6.000,00 €</td></tr></tbody></table><p>Die Bestandskonten Fertige und Unfertige Erzeugnisse schließt du mit dem Inventurwert über das Schlussbilanzkonto ab. Mehr zum Abschluss steht auf der Seite <a href=\"/lernen/bestandskonten-erfolgskonten\">Bestandskonten und Erfolgskonten</a>.</p></div>"
+  },
+  {
+   "h2": "Wirkung auf die GuV (Aufgaben 4 und 5)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Unternehmen erzielt Umsatzerlöse von 400.000 €. Die Aufwendungen betragen: Materialaufwand 150.000 €, Personalaufwand 140.000 €, Abschreibungen 30.000 €, sonstige Aufwendungen 25.000 €. Die Bestandsveränderung aus Aufgabe 3 beträgt +6.000 €. Wie hoch sind Gesamtleistung und Jahresüberschuss? Was wäre ohne Berücksichtigung der Bestandsveränderung herausgekommen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Umsatzerlöse</td><td>400.000,00 €</td></tr><tr><td>+ Mehrbestand an Erzeugnissen</td><td>6.000,00 €</td></tr><tr><td><strong>= Gesamtleistung</strong></td><td><strong>406.000,00 €</strong></td></tr><tr><td>− Materialaufwand</td><td>150.000,00 €</td></tr><tr><td>− Personalaufwand</td><td>140.000,00 €</td></tr><tr><td>− Abschreibungen</td><td>30.000,00 €</td></tr><tr><td>− sonstige Aufwendungen</td><td>25.000,00 €</td></tr><tr><td><strong>= Jahresüberschuss</strong></td><td><strong>61.000,00 €</strong></td></tr></tbody></table><p>Ohne die Bestandsveränderung ergäbe sich nur 400.000 − 345.000 = 55.000,00 €. Das wäre zu niedrig: Material und Löhne für die Lagerproduktion von 6.000 € stehen schon als Aufwand in der GuV, ihnen steht aber noch kein Umsatz gegenüber. Der Mehrbestand stellt den Wert der Lagerproduktion als Ertrag ein. Die Gesamtleistung ist 406.000 € statt 400.000 €.</p></div><h3>Aufgabe 5</h3><p>Im Folgejahr werden mehr Erzeugnisse verkauft als hergestellt. Fertige Erzeugnisse: Anfangsbestand 50.000 €, Inventurwert 38.000 €. Unfertige Erzeugnisse: Anfangsbestand 8.000 €, Inventurwert 11.000 €. Die Umsatzerlöse betragen 380.000 €, die gesamten Aufwendungen 350.000 €. Buche die Veränderungen und ermittle den Jahresüberschuss.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertige Erzeugnisse</td><td>38.000 − 50.000</td><td>−12.000,00 €</td></tr><tr><td>Unfertige Erzeugnisse</td><td>11.000 − 8.000</td><td>+3.000,00 €</td></tr><tr><td><strong>= Gesamte Bestandsveränderung</strong></td><td>−12.000 + 3.000</td><td><strong>−9.000,00 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bestandsveränderungen</td><td>12.000,00 €</td><td>Fertige Erzeugnisse</td><td>12.000,00 €</td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Unfertige Erzeugnisse</td><td>3.000,00 €</td><td>Bestandsveränderungen</td><td>3.000,00 €</td></tr></tbody></table><p>Auf dem Konto Bestandsveränderungen stehen 12.000,00 € im Soll und 3.000,00 € im Haben. Der Saldo von 9.000,00 € steht im Haben zum Ausgleich und ist ein Aufwand:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>GuV-Konto</td><td>9.000,00 €</td><td>Bestandsveränderungen</td><td>9.000,00 €</td></tr></tbody></table><p>Die Gesamtleistung sinkt auf 380.000 − 9.000 = 371.000,00 €. Jahresüberschuss: 371.000 − 350.000 = 21.000,00 € statt 30.000 € ohne Bestandsminderung. Der Minderbestand zeigt: Ein Teil der verkauften Erzeugnisse wurde im Vorjahr hergestellt, ihr Aufwand steckt in der alten Periode.</p></div>"
+  },
+  {
+   "h2": "Inventurwerte richtig ansetzen (Aufgaben 6 und 7)",
+   "html": "<p>Die Höhe der Bestände ergibt sich aus der Inventur zum Geschäftsjahresende, siehe <a href=\"/lernen/inventur-inventar\">Inventur und Inventar</a>. Bewertet wird höchstens mit den Herstellungskosten. Vertriebskosten dürfen nicht einbezogen werden, mehr dazu auf der Seite <a href=\"/lernen/herstellungskosten\">Herstellungskosten (HGB)</a>.</p><h3>Aufgabe 6</h3><p>Ein Hersteller hat je Stück folgende Kosten: Fertigungsmaterial 55 €, Fertigungslöhne 40 €, Materialgemeinkosten 8 €, Fertigungsgemeinkosten 22 €, Vertriebsgemeinkosten 14 €. Am Jahresanfang lagen 320 Stück fertige Erzeugnisse auf Lager, am Jahresende ergibt die Inventur 360 Stück. Berechne den Inventurwert und die Bestandsveränderung.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag je Stück</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td></td><td>55,00 €</td></tr><tr><td>Fertigungslöhne</td><td></td><td>40,00 €</td></tr><tr><td>Materialgemeinkosten</td><td></td><td>8,00 €</td></tr><tr><td>Fertigungsgemeinkosten</td><td></td><td>22,00 €</td></tr><tr><td><strong>= Herstellungskosten</strong></td><td>55 + 40 + 8 + 22</td><td><strong>125,00 €</strong></td></tr></tbody></table><p>Die Vertriebsgemeinkosten von 14 € gehören nicht dazu. Anfangsbestand: 320 × 125 = 40.000,00 €. Schlussbestand: 360 × 125 = 45.000,00 €. Bestandsveränderung: 45.000 − 40.000 = +5.000,00 € (Mehrbestand).</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertige Erzeugnisse</td><td>5.000,00 €</td><td>Bestandsveränderungen</td><td>5.000,00 €</td></tr></tbody></table><p>Wer die Vertriebskosten fälschlich einrechnet, bewertet mit 139 € je Stück: 360 × 139 = 50.040,00 €. Die Bestandsveränderung läge bei 10.040,00 €, der Gewinn wäre um 5.040,00 € zu hoch ausgewiesen.</p></div><h3>Aufgabe 7</h3><p>Unfertige Erzeugnisse: Anfangsbestand 20.000 €. Die Inventur ergibt zu Herstellungskosten 18.000 €. Wegen eines Preisverfalls liegt der beizulegende Wert zum Stichtag nur bei 15.000 €. Mit welchem Wert setzt du den Bestand an, und wie lautet die Buchung?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><p>Im Umlaufvermögen gilt das strenge Niederstwertprinzip: Du setzt den niedrigeren Wert an, also 15.000 €. Die Bestandsveränderung ist 15.000 − 20.000 = −5.000,00 € statt −2.000,00 € bei Ansatz zu Herstellungskosten. Der Unterschied von 3.000 € ist der Verlust aus der Abwertung.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bestandsveränderungen</td><td>5.000,00 €</td><td>Unfertige Erzeugnisse</td><td>5.000,00 €</td></tr></tbody></table></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Richtung prüfen:</strong> Schlussbestand größer als Anfangsbestand = Mehrbestand = Ertrag. Kleiner = Minderbestand = Aufwand.</li><li><strong>Beide Erzeugnisarten getrennt rechnen:</strong> Fertige und unfertige Erzeugnisse bekommen jeweils eigene Buchungen. Erst danach bildest du den Saldo.</li><li><strong>Kontoseite des Saldos:</strong> Beim Abschluss steht der Saldo auf der Seite mit dem kleineren Betrag. Ein Ertragssaldo steht im Soll, ein Aufwandssaldo im Haben.</li><li><strong>Grobprobe über die Gesamtleistung:</strong> Umsatzerlöse plus Mehrbestand beziehungsweise minus Minderbestand. In Aufgabe 4 gilt 400.000 + 6.000 = 406.000.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Mehrbestand fertige Erzeugnisse</td><td>+12.000,00 €</td></tr><tr><td>2</td><td>Minderbestand unfertige Erzeugnisse</td><td>−6.000,00 €</td></tr><tr><td>3</td><td>Saldo und Abschluss</td><td>+6.000,00 €, Bestandsveränderungen an GuV-Konto</td></tr><tr><td>4</td><td>Jahresüberschuss mit Mehrbestand</td><td>61.000,00 €</td></tr><tr><td>5</td><td>Minderbestand insgesamt, Jahresüberschuss</td><td>−9.000,00 €, 21.000,00 €</td></tr><tr><td>6</td><td>Inventurwert ohne Vertriebskosten</td><td>45.000,00 €, +5.000,00 €</td></tr><tr><td>7</td><td>Niederstwert</td><td>−5.000,00 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Schlussbestand statt der Differenz buchen. Auf das Konto Bestandsveränderungen gehört nur der Unterschied zwischen Inventurwert und Anfangsbestand.",
+  "Mehrbestand und Minderbestand vertauschen. Ein Mehrbestand ist ein Ertrag im Haben, ein Minderbestand ein Aufwand im Soll.",
+  "Fertige und unfertige Erzeugnisse in einer Rechnung vermischen. Jede Bestandsart bekommt ihre eigene Buchung, erst der Saldo geht ins GuV-Konto.",
+  "Vertriebskosten in den Inventurwert einrechnen. Bestände dürfen höchstens mit den Herstellungskosten bewertet werden, Vertriebskosten gehören nicht dazu.",
+  "Den niedrigeren beizulegenden Wert am Stichtag ignorieren. Im Umlaufvermögen gilt das strenge Niederstwertprinzip."
+ ],
+ "faq": [
+  {
+   "q": "Wie bucht man Bestandsveränderungen?",
+   "a": "Du berechnest Schlussbestand minus Anfangsbestand. Bei einem Mehrbestand buchst du Fertige (oder Unfertige) Erzeugnisse an Bestandsveränderungen, bei einem Minderbestand Bestandsveränderungen an Fertige (oder Unfertige) Erzeugnisse. Das Konto Bestandsveränderungen wird über das GuV-Konto abgeschlossen."
+  },
+  {
+   "q": "Ist ein Mehrbestand Aufwand oder Ertrag?",
+   "a": "Ein Mehrbestand an fertigen und unfertigen Erzeugnissen ist ein Ertrag und steht im Haben des Kontos Bestandsveränderungen. Er gleicht aus, dass die Herstellkosten schon als Aufwand in der GuV stehen, die Erzeugnisse aber noch nicht verkauft sind."
+  },
+  {
+   "q": "Warum gibt es Bestandsveränderungen in der GuV?",
+   "a": "Im Gesamtkostenverfahren stehen alle Aufwendungen der Periode in der GuV, auch für Produkte, die noch auf Lager liegen. Die Bestandsmehrung als Ertrag gleicht das aus, eine Bestandsminderung erfasst umgekehrt den Aufwand für verkaufte Vorjahresproduktion."
+  },
+  {
+   "q": "Womit werden fertige und unfertige Erzeugnisse bewertet?",
+   "a": "Mit den Herstellungskosten, also Material-, Fertigungs- und Sonderkosten der Fertigung sowie angemessenen Teilen der Gemeinkosten. Vertriebs- und Forschungskosten dürfen nicht einbezogen werden. Ist der beizulegende Wert am Stichtag niedriger, wird dieser angesetzt."
+  },
+  {
+   "q": "Gibt es Bestandsveränderungen auch im Umsatzkostenverfahren?",
+   "a": "Nein. Im Umsatzkostenverfahren gibt es keinen Posten Bestandsveränderungen, weil die Aufwendungen für Bestandsmehrungen schon aus den Aufwandsarten herausgerechnet werden."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Fertige Erzeugnisse: Anfangsbestand 20.000 €, Inventurwert 26.000 €. Wie buchst du?",
+   "o": [
+    "Bestandsveränderungen an Fertige Erzeugnisse 6.000 €",
+    "Fertige Erzeugnisse an Bestandsveränderungen 6.000 €",
+    "Fertige Erzeugnisse an Bestandsveränderungen 26.000 €",
+    "Bestandsveränderungen an Fertige Erzeugnisse 26.000 €"
+   ],
+   "r": 1,
+   "e": "Schlussbestand − Anfangsbestand = 26.000 − 20.000 = +6.000 €. Das ist ein Mehrbestand: Fertige Erzeugnisse an Bestandsveränderungen, Betrag 6.000 €."
+  },
+  {
+   "q": "Wie wirkt ein Minderbestand an Erzeugnissen in der GuV?",
+   "o": [
+    "Als Ertrag, der den Gewinn erhöht",
+    "Als Aufwand, der den Gewinn mindert",
+    "Gar nicht, er betrifft nur die Bilanz",
+    "Als Eigenkapitalmehrung"
+   ],
+   "r": 1,
+   "e": "Ein Minderbestand wird als Aufwand im Soll des Kontos Bestandsveränderungen gebucht und mindert in der GuV den Jahresüberschuss."
+  },
+  {
+   "q": "Welcher Kostenbestandteil darf nicht in den Inventurwert der Erzeugnisse eingehen?",
+   "o": [
+    "Fertigungsmaterial",
+    "Fertigungslöhne",
+    "Fertigungsgemeinkosten",
+    "Vertriebskosten"
+   ],
+   "r": 3,
+   "e": "Vertriebs- und Forschungskosten dürfen nicht in die Herstellungskosten einbezogen werden. Material, Fertigungslöhne und Fertigungsgemeinkosten gehören dazu."
+  }
+ ],
+ "verwandt": [
+  "bestandsveraenderungen-buchen",
+  "gewinn-und-verlustrechnung",
+  "herstellungskosten",
+  "inventur-inventar",
+  "buchungssaetze-uebungen"
+ ],
+ "ask": "wie man Bestandsveränderungen an fertigen und unfertigen Erzeugnissen bucht – mit Übungsaufgaben zu Mehrbestand, Minderbestand und GuV"
+}

@@ -1,0 +1,115 @@
+{
+ "slug": "bayes-uebungen",
+ "name": "Bayes Übungen",
+ "title": "Satz von Bayes: Aufgaben mit Lösungen",
+ "meta": "Satz von Bayes verständlich üben: 6 Aufgaben mit Lösung zu bedingter Wahrscheinlichkeit, Vierfeldertafel, totaler Wahrscheinlichkeit und Unabhängigkeit.",
+ "h1": "Satz von Bayes: Aufgaben mit Lösungen",
+ "kurz": "Der Satz von Bayes dreht eine bedingte Wahrscheinlichkeit um: P(A | B) = P(B | A) · P\\( (\\text{A}) \\div \\text{P} \\)(B). Den Nenner bestimmst du mit der totalen Wahrscheinlichkeit. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg: bedingte Wahrscheinlichkeit, Vierfeldertafel, totale Wahrscheinlichkeit, Bayes bei der Qualitätsprüfung und Unabhängigkeit.",
+ "keywords": [
+  "Satz von Bayes Aufgaben",
+  "Satz von Bayes Aufgaben mit Lösungen",
+  "bedingte Wahrscheinlichkeit Übungen",
+  "Vierfeldertafel Aufgaben",
+  "totale Wahrscheinlichkeit Beispiel",
+  "Unabhängigkeit Wahrscheinlichkeit prüfen",
+  "Bayes Qualitätsprüfung Beispiel"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Formeln im Überblick: bedingte Wahrscheinlichkeit, totale Wahrscheinlichkeit, Bayes",
+   "html": "<p>Du rechnest in diesen Aufgaben mit Ereignissen A und B. Wichtig ist immer, was gegeben ist und was gesucht wird. P(A | B) liest du als „Wahrscheinlichkeit von A, wenn B schon eingetreten ist“. Die Bausteine:</p><div class=\"formel\">\\( P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\qquad P(A \\cap B) = P(A \\mid B) \\cdot P(B) \\)</div><div class=\"formel\">\\( P(B) = \\sum_{i} P(B \\mid A_i) \\cdot P(A_i) \\qquad P(A_i \\mid B) = \\frac{P(B \\mid A_i) \\cdot P(A_i)}{P(B)} \\)</div><p>Die erste Zeile ist die Definition der bedingten Wahrscheinlichkeit und der Multiplikationssatz. Die zweite Zeile ist die totale Wahrscheinlichkeit und darunter der Satz von Bayes. Er dreht die Bedingung um: Aus „Wie oft ist ein Teil defekt, wenn es von Maschine 1 kommt?“ wird „Wie wahrscheinlich kommt ein defektes Teil von Maschine 1?“. Die Teilmengen Aᵢ müssen sich gegenseitig ausschließen und zusammen alle Fälle abdecken.</p><table><thead><tr><th>Frage in der Aufgabe</th><th>Werkzeug</th></tr></thead><tbody><tr><td>Anteil von A innerhalb von B gesucht</td><td>Bedingte Wahrscheinlichkeit P(A | B)</td></tr><tr><td>Gemeinsame und einzelne Wahrscheinlichkeiten geordnet darstellen</td><td>Vierfeldertafel</td></tr><tr><td>Gesamtwahrscheinlichkeit über mehrere Quellen</td><td>Totale Wahrscheinlichkeit, Pfadregel im Baum</td></tr><tr><td>Ursache gesucht, nachdem die Wirkung beobachtet wurde</td><td>Satz von Bayes</td></tr><tr><td>Beeinflusst B die Wahrscheinlichkeit von A?</td><td>Test auf Unabhängigkeit: P(A ∩ B) = P(A) · P(B)</td></tr></tbody></table><div class=\"merke\">P(A | B) und P(B | A) sind verschiedene Zahlen. Wer sie vertauscht, macht den häufigsten Denkfehler in der Wahrscheinlichkeitsrechnung.</div><p>Wenn du lieber mit Anzahlen rechnest, stelle dir 10.000 Teile vor und verteile sie auf die Pfade. Das ergibt dieselben Ergebnisse und ist oft anschaulicher. Alle Werte unten sind in Python mit ungerundeten Zwischenwerten gerechnet und erst am Ende gerundet.</p>"
+  },
+  {
+   "h2": "Bedingte Wahrscheinlichkeit und Vierfeldertafel (Aufgabe 1 und 2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Onlinehändler wertet 500 Bestellungen aus. 300 Bestellungen kamen über den Webshop (Ereignis A), 80 Lieferungen waren verspätet (Ereignis B), und 30 Bestellungen waren beides: Webshop und verspätet. Berechne P(B | A) und P(A | B) und vergleiche.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gemeinsame Wahrscheinlichkeit: P\\( (\\text{A} \\text{B}) = 30 \\div 500 = 0{,}06 \\). Einzelwahrscheinlichkeiten: P\\( (\\text{A}) = 300 \\div 500 = 0{,}60 \\) und P\\( (\\text{B}) = 80 \\div 500 = 0{,}16 \\).</p><p>P\\( (\\text{B} \\text{A}) = 0{,}06 \\div 0{,}60 \\) = <strong>0,10</strong>, also 10 % der Webshop-Bestellungen kommen zu spät. P\\( (\\text{A} \\text{B}) = 0{,}06 \\div 0{,}16 \\) = <strong>0,375</strong>, also stammen 37,5 % der verspäteten Lieferungen aus dem Webshop. Beide Werte unterscheiden sich, weil der Bezugsrahmen (300 gegen 80 Bestellungen) ein anderer ist.</p></div><h3>Aufgabe 2</h3><p>In einer Fertigung gilt: 40 % der Teile kommen aus der Frühschicht (A), 12 % aller Teile sind fehlerhaft (B), und 6 % aller Teile sind aus der Frühschicht und fehlerhaft. Fülle die Vierfeldertafel aus und berechne P(B | A), P(B | nicht A) und P(A | B).</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du trägst die drei gegebenen Werte ein und ergänzt die übrigen Felder, weil jede Zeile und Spalte zur Randsumme addiert:</p><table><thead><tr><th></th><th>B (fehlerhaft)</th><th>nicht B (fehlerfrei)</th><th>Summe</th></tr></thead><tbody><tr><td>A (Frühschicht)</td><td>0,06</td><td>0,34</td><td>0,40</td></tr><tr><td>nicht A (Spätschicht)</td><td>0,06</td><td>0,54</td><td>0,60</td></tr><tr><td><strong>Summe</strong></td><td>0,12</td><td>0,88</td><td><strong>1,00</strong></td></tr></tbody></table><p>Rechnung der Randfelder: P(A ∩ nicht B) = 0,40 − 0,06 = 0,34. P(nicht A ∩ B) = 0,12 − 0,06 = 0,06. P(nicht A ∩ nicht B) = 0,60 − 0,06 = 0,54.</p><p>P\\( (\\text{B} \\text{A}) = 0{,}06 \\div 0{,}40 \\) = <strong>0,15</strong>. P\\( (\\text{B} \\text{nicht} \\text{A}) = 0{,}06 \\div 0{,}60 \\) = <strong>0,10</strong>. P\\( (\\text{A} \\text{B}) = 0{,}06 \\div 0{,}12 \\) = <strong>0,50</strong>. Die Frühschicht hat mit 15 % die höhere Fehlerquote als die Spätschicht mit 10 %.</p></div>"
+  },
+  {
+   "h2": "Totale Wahrscheinlichkeit und Satz von Bayes bei drei Maschinen (Aufgabe 3 und 4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Zulieferer fertigt auf drei Maschinen. Maschine 1 liefert 50 % der Teile, Maschine 2 liefert 30 %, Maschine 3 liefert 20 %. Der Ausschussanteil beträgt 2 %, 3 % bzw. 5 %. Mit welcher Wahrscheinlichkeit ist ein zufällig gezogenes Teil Ausschuss?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du multiplizierst entlang jedes Pfades (Pfadregel) und addierst die Pfade, die zu Ausschuss führen:</p><table><thead><tr><th>Maschine</th><th>Anteil P(M)</th><th>Ausschuss P(A | M)</th><th>Pfad P(M) · P(A | M)</th></tr></thead><tbody><tr><td>Maschine 1</td><td>0,50</td><td>0,02</td><td>0,010</td></tr><tr><td>Maschine 2</td><td>0,30</td><td>0,03</td><td>0,009</td></tr><tr><td>Maschine 3</td><td>0,20</td><td>0,05</td><td>0,010</td></tr><tr><td><strong>Summe</strong></td><td><strong>1,00</strong></td><td></td><td><strong>0,029</strong></td></tr></tbody></table><p>P(Ausschuss) = 0,010 + 0,009 + 0,010 = <strong>0,029</strong>, also 2,9 % Ausschuss insgesamt.</p></div><h3>Aufgabe 4</h3><p>Ein zufällig gezogenes Teil aus Aufgabe 3 ist Ausschuss. Mit welcher Wahrscheinlichkeit stammt es von Maschine 1, 2 bzw. 3?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jetzt ist die Wirkung bekannt und die Ursache gesucht. Das ist der Satz von Bayes: Der Pfad der jeweiligen Maschine wird durch die totale Wahrscheinlichkeit geteilt.</p><table><thead><tr><th>Maschine</th><th>Rechnung</th><th>P(M | Ausschuss)</th></tr></thead><tbody><tr><td>Maschine 1</td><td>\\( 0{,}010 \\div 0{,}029 \\)</td><td>0,3448</td></tr><tr><td>Maschine 2</td><td>\\( 0{,}009 \\div 0{,}029 \\)</td><td>0,3103</td></tr><tr><td>Maschine 3</td><td>\\( 0{,}010 \\div 0{,}029 \\)</td><td>0,3448</td></tr><tr><td><strong>Summe</strong></td><td></td><td><strong>≈ 1</strong> (0,9999 wegen Rundung; ungerundet exakt 1)</td></tr></tbody></table><p>Maschine 3 liefert nur 20 % der Teile, verursacht aber 34,5 % des Ausschusses. Maschine 1 liefert die Hälfte der Teile und ebenfalls 34,5 % des Ausschusses. Die Summe der drei Werte ist 1 (die gerundeten Werte ergeben 0,9999), das ist deine Kontrolle.</p></div>"
+  },
+  {
+   "h2": "Satz von Bayes beim Prüfautomaten (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Prüfautomat kontrolliert Bauteile. 2 % der Teile sind defekt. Der Automat schlägt bei defekten Teilen mit 95 % Wahrscheinlichkeit Alarm. Bei einwandfreien Teilen löst er fälschlich mit 4 % Wahrscheinlichkeit Alarm aus. Ein Teil löst Alarm aus. Wie wahrscheinlich ist es wirklich defekt? Berechne auch die Wahrscheinlichkeit, dass ein Teil defekt ist, obwohl kein Alarm kam.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erst die totale Wahrscheinlichkeit für Alarm, dann Bayes. Die beiden Pfade zum Alarm:</p><table><thead><tr><th>Pfad</th><th>Rechnung</th><th>Wahrscheinlichkeit</th></tr></thead><tbody><tr><td>defekt und Alarm</td><td>0,02 · 0,95</td><td>0,0190</td></tr><tr><td>einwandfrei und Alarm</td><td>0,98 · 0,04</td><td>0,0392</td></tr><tr><td><strong>Alarm insgesamt</strong></td><td></td><td><strong>0,0582</strong></td></tr></tbody></table><p>P\\( (\\text{defekt} \\text{Alarm}) = 0{,}0190 \\div 0{,}0582 \\) = <strong>0,3265</strong>, also nur 32,6 %. Obwohl der Automat gut arbeitet, ist ein Alarm mehr als zwei Mal so oft falsch wie richtig. Der Grund: Defekte Teile sind selten, die große Menge einwandfreier Teile erzeugt viele Fehlalarme.</p><p>Kein Alarm bedeutet: P(defekt | kein Alarm) = 0,02 · \\( 0{,}05 \\div (1 - 0{,}0582) = 0{,}001 \\div 0{,}9418 \\) = <strong>0,00106</strong>, das sind 0,11 %. Ein Teil ohne Alarm ist also praktisch sicher in Ordnung.</p><p>Die Probe mit Anzahlen: Von 10.000 Teilen sind 200 defekt und 9.800 einwandfrei. Der Automat meldet 190 der defekten Teile und 392 der einwandfreien, zusammen 582 Alarme. Davon sind 190 echt: \\( 190 \\div 582 = 0{,}3265 \\).</p></div><table><thead><tr><th></th><th>Alarm</th><th>kein Alarm</th><th>Summe</th></tr></thead><tbody><tr><td>defekt</td><td>190</td><td>10</td><td>200</td></tr><tr><td>einwandfrei</td><td>392</td><td>9.408</td><td>9.800</td></tr><tr><td><strong>Summe</strong></td><td><strong>582</strong></td><td><strong>9.418</strong></td><td><strong>10.000</strong></td></tr></tbody></table>"
+  },
+  {
+   "h2": "Unabhängigkeit prüfen (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Versandhändler untersucht, ob die Versandart die Reklamationen beeinflusst. Zwei Auswertungen liegen vor. Prüfe jeweils, ob die Ereignisse A (Expressversand) und B (Reklamation) stochastisch unabhängig sind.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> A und B sind unabhängig, wenn P(A ∩ B) = P(A) · P(B) gilt. Gleichwertig ist P(A | B) = P(A): Die Information über B ändert nichts an A.</p><table><thead><tr><th>Auswertung</th><th>P(A)</th><th>P(B)</th><th>P(A) · P(B)</th><th>P(A ∩ B)</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Filiale Nord</td><td>0,50</td><td>0,20</td><td>0,10</td><td>0,10</td><td><strong>unabhängig</strong></td></tr><tr><td>Filiale Süd</td><td>0,40</td><td>0,25</td><td>0,10</td><td>0,15</td><td><strong>abhängig</strong></td></tr></tbody></table><p>Filiale Nord: 0,50 · 0,20 = 0,10 entspricht P(A ∩ B) = 0,10. Die Probe über die bedingte Wahrscheinlichkeit: P\\( (\\text{A} \\text{B}) = 0{,}10 \\div 0{,}20 = 0{,}50 = \\text{P} \\)(A). Express hat hier keinen Einfluss auf Reklamationen.</p><p>Filiale Süd: 0,40 · 0,25 = 0,10, aber P(A ∩ B) = 0,15. Die Werte sind verschieden, also sind A und B abhängig. P\\( (\\text{A} \\text{B}) = 0{,}15 \\div 0{,}25 = 0{,}60 \\) und damit größer als P(A) = 0,40. Bei Reklamationen ist Express überdurchschnittlich häufig dabei.</p><p>Achte auf den Unterschied zu „sich ausschließend“: Zwei Ereignisse mit positiver Wahrscheinlichkeit, die nie zusammen auftreten, sind nie unabhängig, denn dann ist P(A ∩ B) = 0, aber P(A) · P(B) größer als 0. Auch die Fertigung aus Aufgabe 2 ist abhängig: P(B | A) = 0,15 ist ungleich P(B) = 0,12.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Bedingung prüfen:</strong> Der Wert hinter dem senkrechten Strich ist der Nenner. P(A | B) hat P(B) im Nenner.</li><li><strong>Summenprobe:</strong> Alle Felder der Vierfeldertafel ergeben 1, die Bayes-Wahrscheinlichkeiten über alle Ursachen ergeben ebenfalls 1.</li><li><strong>Plausibilität:</strong> Die totale Wahrscheinlichkeit liegt zwischen der kleinsten und der größten bedingten Wahrscheinlichkeit (Aufgabe 3: 0,029 zwischen 0,02 und 0,05).</li><li><strong>Seltene Ereignisse:</strong> Ist die Grundrate klein, ist ein positives Signal trotz guter Prüfung oft falsch (Aufgabe 5).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Bedingte Wahrscheinlichkeit</td><td>P(B | A) = 0,10 · P(A | B) = 0,375</td></tr><tr><td>2</td><td>Vierfeldertafel</td><td>P(B | A) = 0,15 · P(B | nicht A) = 0,10 · P(A | B) = 0,50</td></tr><tr><td>3</td><td>Totale Wahrscheinlichkeit</td><td>P(Ausschuss) = 0,029</td></tr><tr><td>4</td><td>Satz von Bayes (Maschinen)</td><td>0,3448 · 0,3103 · 0,3448</td></tr><tr><td>5</td><td>Satz von Bayes (Prüfautomat)</td><td>P(defekt | Alarm) = 0,3265</td></tr><tr><td>6</td><td>Unabhängigkeit</td><td>Nord unabhängig · Süd abhängig</td></tr></tbody></table><p>Zur Verteilung von Erfolgen in Serien gehst du weiter bei der <a href=\"/lernen/binomialverteilung\">Binomialverteilung</a>. Wie du Wahrscheinlichkeiten zu einem Mittelwert verdichtest, steht unter <a href=\"/lernen/erwartungswert\">Erwartungswert</a>. Fehlentscheidungen bei Prüfungen behandelt der <a href=\"/lernen/hypothesentest\">Hypothesentest</a> mit dem Fehler 1. und 2. Art.</p>"
+  }
+ ],
+ "fehler": [
+  "P(A | B) und P(B | A) vertauschen. Im Nenner steht immer das Ereignis hinter dem senkrechten Strich.",
+  "Bei Bayes den Nenner vergessen oder nur einen Pfad einsetzen. Du brauchst die totale Wahrscheinlichkeit über alle Pfade, die zum beobachteten Ergebnis führen.",
+  "Die Grundrate ignorieren. Ein guter Prüfautomat bedeutet nicht, dass ein Alarm fast sicher stimmt, wenn defekte Teile selten sind.",
+  "Unabhängig mit sich ausschließend verwechseln. Ausschließende Ereignisse mit positiver Wahrscheinlichkeit sind immer abhängig.",
+  "Wahrscheinlichkeiten in der Vierfeldertafel nicht auf die Randsummen prüfen. Die Summe aller vier Felder muss 1 ergeben."
+ ],
+ "faq": [
+  {
+   "q": "Wie lautet der Satz von Bayes?",
+   "a": "P(A | B) = P(B | A) · P\\( (\\text{A}) \\div \\text{P} \\)(B). Mit mehreren Ursachen A1, A2, … besteht der Nenner aus der Summe aller Produkte P(B | Ai) · P(Ai)."
+  },
+  {
+   "q": "Wann wende ich Bayes an?",
+   "a": "Wenn die Wirkung beobachtet ist und du auf die Ursache schließen willst, zum Beispiel: Ein Teil ist defekt, von welcher Maschine stammt es?"
+  },
+  {
+   "q": "Was ist die totale Wahrscheinlichkeit?",
+   "a": "Die Gesamtwahrscheinlichkeit eines Ereignisses über alle möglichen Ursachen: Du multiplizierst jeden Anteil mit der zugehörigen bedingten Wahrscheinlichkeit und addierst."
+  },
+  {
+   "q": "Wann sind zwei Ereignisse unabhängig?",
+   "a": "Wenn P(A ∩ B) = P(A) · P(B) gilt. Gleichwertig ändert die Kenntnis von B die Wahrscheinlichkeit von A nicht: P(A | B) = P(A)."
+  },
+  {
+   "q": "Was bringt die Vierfeldertafel?",
+   "a": "Sie ordnet gemeinsame und einzelne Wahrscheinlichkeiten übersichtlich an. Aus drei bekannten Werten kannst du alle übrigen und alle bedingten Wahrscheinlichkeiten ablesen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Es ist P(A ∩ B) = 0,06 und P(B) = 0,24. Wie groß ist P(A | B)?",
+   "o": [
+    "0,25",
+    "0,06",
+    "0,18",
+    "0,40"
+   ],
+   "r": 0,
+   "e": "P(A | B) = P\\( (\\text{A} \\text{B}) \\div \\text{P} \\)\\( (\\text{B}) = 0{,}06 \\div 0{,}24 = 0{,}25 \\)."
+  },
+  {
+   "q": "Welcher Rechenschritt bildet den Nenner im Satz von Bayes?",
+   "o": [
+    "Die Differenz der Anteile",
+    "Die totale Wahrscheinlichkeit des beobachteten Ereignisses",
+    "Das Produkt aus P(A) und P(B)",
+    "Die Wahrscheinlichkeit des Gegenereignisses"
+   ],
+   "r": 1,
+   "e": "Im Nenner steht P(B), berechnet als Summe aller Pfade P(B | Ai) · P(Ai)."
+  },
+  {
+   "q": "Es gilt P(A) = 0,5, P(B) = 0,2 und P(A ∩ B) = 0,1. Was folgt?",
+   "o": [
+    "A und B schließen sich aus",
+    "A und B sind abhängig",
+    "P(B | A) ist größer als P(B)",
+    "A und B sind unabhängig"
+   ],
+   "r": 3,
+   "e": "0,5 · 0,2 = 0,1 = P(A ∩ B). Damit sind A und B unabhängig, ausschließende Ereignisse wären es nicht."
+  }
+ ],
+ "verwandt": [
+  "binomialverteilung",
+  "erwartungswert",
+  "hypothesentest",
+  "normalverteilung",
+  "korrelation"
+ ],
+ "ask": "Satz von Bayes – mit Übungsaufgaben zu bedingter Wahrscheinlichkeit, Vierfeldertafel, totaler Wahrscheinlichkeit, Qualitätsprüfung und Unabhängigkeit"
+}

@@ -1,0 +1,119 @@
+{
+ "slug": "mittelwert-median-uebungen",
+ "name": "Mittelwert Median Übungen",
+ "title": "Mittelwert, Median, Modus berechnen: Übungen",
+ "meta": "Mittelwert, Median und Modus berechnen: 6 Aufgaben mit Lösung zu gewichtetem Mittel, geometrischem Mittel für Wachstumsraten und Ausreißern.",
+ "h1": "Mittelwert, Median und Modus berechnen: Übungen mit Lösungen",
+ "kurz": "Das arithmetische Mittel ist die Summe geteilt durch die Anzahl, der Median der mittlere Wert der geordneten Reihe, der Modus der häufigste Wert. Wachstumsraten mittelst du geometrisch über die Wachstumsfaktoren. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg.",
+ "keywords": [
+  "Mittelwert berechnen Übungen",
+  "Median berechnen Aufgaben",
+  "Modus berechnen Beispiel",
+  "gewichtetes arithmetisches Mittel Aufgabe",
+  "geometrisches Mittel Wachstumsraten Übung",
+  "Median gerade ungerade Anzahl",
+  "Lagemaße Aufgaben mit Lösungen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Lagemaße im Überblick: Mittelwert, Median, Modus",
+   "html": "<p>Lagemaße fassen eine Datenreihe in einer einzigen Zahl zusammen. Die Streuung um diese Zahl behandelt die Seite <a href=\"/lernen/varianz-standardabweichung\">Varianz und Standardabweichung</a>. Hier geht es um die Mitte der Daten. Du brauchst drei Maße und ein viertes für Wachstumsraten:</p><div class=\"formel\">\\( \\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i \\qquad \\bar{x}_{gew} = \\frac{\\sum x_j \\cdot h_j}{\\sum h_j} \\qquad \\bar{x}_{geo} = \\sqrt[n]{q_1 \\cdot q_2 \\cdots q_n} \\)</div><table><thead><tr><th>Maß</th><th>Bedeutung</th><th>Wann du es nimmst</th></tr></thead><tbody><tr><td>Arithmetisches Mittel</td><td>Summe aller Werte geteilt durch ihre Anzahl</td><td>Metrische Daten ohne extreme Ausreißer</td></tr><tr><td>Median</td><td>Mittlerer Wert der geordneten Reihe</td><td>Schiefe Verteilungen, Ausreißer, Ordinaldaten</td></tr><tr><td>Modus</td><td>Häufigster Wert</td><td>Auch bei Kategorien, etwa Größen oder Farben</td></tr><tr><td>Gewichtetes Mittel</td><td>Mittelwert mit Häufigkeiten als Gewichten</td><td>Häufigkeitstabellen</td></tr><tr><td>Geometrisches Mittel</td><td>n-te Wurzel aus dem Produkt der Wachstumsfaktoren</td><td>Durchschnittliche Wachstumsrate</td></tr></tbody></table><p>Beim Median ordnest du zuerst die Werte der Größe nach. Bei ungerader Anzahl n ist es der Wert an Position \\( (\\text{n} + 1) \\div 2. \\) Bei gerader Anzahl bildest du das Mittel der beiden mittleren Werte. Der Modus kann mehrfach vorkommen (mehrgipflig) oder fehlen, wenn alle Werte gleich oft auftreten.</p><div class=\"merke\">Bei symmetrischen Verteilungen liegen Mittelwert, Median und Modus beieinander. Bei schiefen Verteilungen fallen sie auseinander. Genau daran erkennst du in Aufgabe 6 die Wirkung von Ausreißern.</div><p>Alle Ergebnisse unten sind mit ungerundeten Zwischenwerten gerechnet und erst am Ende gerundet.</p>"
+  },
+  {
+   "h2": "Arithmetisches Mittel (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Imbiss notiert die Tageseinnahmen einer Woche (in €) an fünf Öffnungstagen: 120, 135, 150, 110, 135. Berechne die durchschnittliche Tageseinnahme.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Summe = 120 + 135 + 150 + 110 + 135 = 650 €.</p><p>\\( \\text{Mittelwert} = 650 \\div 5 \\) = <strong>130 € je Tag</strong>.</p><p>Kontrolle: Die Abweichungen vom Mittelwert (−10, +5, +20, −20, +5) summieren sich zu null. Das gilt für jedes arithmetische Mittel.</p></div>"
+  },
+  {
+   "h2": "Median bei ungerader und gerader Anzahl (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>a) Sieben Aufträge brauchten in der Bearbeitung (in Minuten): 14, 9, 21, 12, 17, 11, 15. Bestimme den Median.<br>b) Sechs Lieferungen kamen nach (in Tagen): 3, 8, 5, 4, 6, 10. Bestimme den Median.</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Erst ordnen: 9, 11, 12, 14, 15, 17, 21. Bei n = 7 liegt der Median an Position \\( (7 + 1) \\div 2 = 4. \\) Das ist der Wert <strong>14 Minuten</strong>.</p><p><strong>Lösung b):</strong> Geordnet: 3, 4, 5, 6, 8, 10. Bei n = 6 sind die Positionen 3 und 4 die mittleren: 5 und 6. \\( \\text{Median} = (5 + 6) \\div 2 \\) = <strong>5,5 Tage</strong>.</p><p>Bei gerader Anzahl muss der Median kein Wert aus der Reihe sein. Zum Vergleich: Der Mittelwert in b) wäre \\( 36 \\div 6 = 6 \\) Tage, also nicht dasselbe wie der Median 5,5.</p></div>"
+  },
+  {
+   "h2": "Modus (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Schuhgeschäft verkauft an einem Tag Paare in den Größen 38, 40, 39, 40, 41, 40, 38, 42, 39, 40. a) Welche Größe ist der Modus? b) Bestimme den Modus der Reihe 1, 2, 2, 3, 3, 4.</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Zähle zuerst, wie oft jede Größe vorkommt:</p><table><thead><tr><th>Größe</th><th>Anzahl</th></tr></thead><tbody><tr><td>38</td><td>2</td></tr><tr><td>39</td><td>2</td></tr><tr><td>40</td><td>4</td></tr><tr><td>41</td><td>1</td></tr><tr><td>42</td><td>1</td></tr><tr><td><strong>Summe</strong></td><td><strong>10</strong></td></tr></tbody></table><p>Am häufigsten ist Größe <strong>40</strong> mit 4 Paaren. Das ist der Modus. Mittelwert und Median wären hier wenig hilfreich, denn der Händler will wissen, welche Größe er nachbestellen muss.</p><p><strong>Lösung b):</strong> Die Werte 2 und 3 kommen je 2-mal vor, alle anderen nur einmal. Die Reihe hat <strong>zwei Modi (2 und 3)</strong> und ist damit zweigipflig.</p></div>"
+  },
+  {
+   "h2": "Gewichtetes Mittel aus einer Häufigkeitstabelle (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>In einem Betrieb mit 50 Beschäftigten gelten vier Stundenlöhne. Berechne den durchschnittlichen Stundenlohn und bestimme Median und Modus.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jeder Lohn zählt so oft, wie er vorkommt. Du brauchst die Spalte x · h und die kumulierte Häufigkeit:</p><table><thead><tr><th>Stundenlohn x (€)</th><th>Beschäftigte h</th><th>x · h</th><th>kumuliert</th></tr></thead><tbody><tr><td>12</td><td>10</td><td>120</td><td>10</td></tr><tr><td>15</td><td>20</td><td>300</td><td>30</td></tr><tr><td>18</td><td>15</td><td>270</td><td>45</td></tr><tr><td>24</td><td>5</td><td>120</td><td>50</td></tr><tr><td><strong>Summe</strong></td><td><strong>50</strong></td><td><strong>810</strong></td><td></td></tr></tbody></table><p>Gewichtetes \\( \\text{Mittel} = 810 \\div 50 \\) = <strong>16,20 € je Stunde</strong>. Der einfache Mittelwert der vier Löhne (17,25 €) wäre falsch, weil er die Häufigkeiten ignoriert.</p><p>Median: Bei n = 50 sind die Positionen 25 und 26 gefragt. Beide liegen in der Gruppe mit 15 €, denn bis dahin sind es kumuliert 30 Beschäftigte (vorher nur 10). Median = <strong>15 €</strong>. Der Modus ist der Lohn mit der größten Häufigkeit (20 Beschäftigte): <strong>15 €</strong>.</p><p>Ein gewichtetes Mittel nutzen auch Preisindizes, wie auf der Seite <a href=\"/lernen/verbraucherpreisindex\">Verbraucherpreisindex</a> beschrieben.</p></div>"
+  },
+  {
+   "h2": "Geometrisches Mittel für Wachstumsraten (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Umsatz eines Unternehmens steigt im ersten Jahr um 60 % und sinkt im zweiten Jahr um 10 %. Anfangsumsatz: 100.000 €. Berechne die durchschnittliche jährliche Wachstumsrate und prüfe sie.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Wachstumsraten mittelst du nicht arithmetisch, sondern über die Wachstumsfaktoren q = 1 + g:</p><p>q₁ = 1,60, q₂ = 0,90. Produkt = 1,60 · 0,90 = 1,44. Geometrisches Mittel = √1,44 = <strong>1,20</strong>, also im Schnitt <strong>20 % Wachstum pro Jahr</strong>.</p><p>Probe: 100.000 € · 1,20² = <strong>144.000 €</strong>. Das stimmt mit dem tatsächlichen Endumsatz überein (100.000 € · 1,60 = 160.000 €, danach · 0,90 = 144.000 €).</p><p>Das arithmetische Mittel der Raten wäre \\( (60\\,\\% - 10\\,\\%) \\div 2 = 25\\,\\% \\). Damit ergäbe die Probe 156.250 € und läge um 12.250 € zu hoch. Das geometrische Mittel ist immer kleiner oder gleich dem arithmetischen. Dieselbe Aufzinsungslogik steckt im <a href=\"/lernen/zinseszins\">Zinseszins</a>.</p></div>"
+  },
+  {
+   "h2": "Wirkung von Ausreißern (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>In einem kleinen Betrieb verdienen fünf Beschäftigte monatlich (in €) 2.800, 3.000, 3.200, 3.400, 3.600. Dann kommt ein Geschäftsführer mit 18.000 € dazu. Berechne Mittelwert und Median vor und nach dem Neuzugang und beurteile.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Vorher: \\( \\text{Mittelwert} = 16.000 \\div 5 = 3.200 \\) €, Median = mittlerer Wert = 3.200 €. Beide stimmen überein.</p><p>Nachher (n = 6): \\( \\text{Mittelwert} = 34.000 \\div 6 \\) = <strong>5.666,67 €</strong>. \\( \\text{Median} = (3.200 + 3.400) \\div 2 \\) = <strong>3.300 €</strong>.</p><table><thead><tr><th></th><th>Mittelwert</th><th>Median</th></tr></thead><tbody><tr><td>Ohne Geschäftsführer</td><td>3.200 €</td><td>3.200 €</td></tr><tr><td>Mit Geschäftsführer</td><td>5.666,67 €</td><td>3.300 €</td></tr><tr><td>Veränderung</td><td>2.466,67 €</td><td>100 €</td></tr></tbody></table><p>Ein einziger Ausreißer hebt den Mittelwert um 2.466,67 €, den Median aber nur um 100 €. Fünf von sechs Beschäftigten verdienen weniger als den „Durchschnitt“. Der Median ist robust gegenüber Ausreißern. Solche rechtsschiefen Verteilungen haben einen Median unter dem Mittelwert. Deshalb wird bei Einkommen meist der Median genannt, wie bei der <a href=\"/lernen/lorenzkurve-gini-koeffizient\">Lorenzkurve und dem Gini-Koeffizienten</a> in der Armutsgrenze.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Median:</strong> Immer erst sortieren. Der häufigste Fehler ist, die Reihe in der Originalreihenfolge zu halbieren.</li><li><strong>Häufigkeitstabelle:</strong> Wenn Häufigkeiten gegeben sind, gewichte. Die Summe der Häufigkeiten ist n.</li><li><strong>Wachstumsraten:</strong> Rechne mit Faktoren und nimm das geometrische Mittel. Das arithmetische Mittel überschätzt (Aufgabe 5: 25 % gegen 20 %).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Arithmetisches Mittel</td><td>x̄ = 130 €</td></tr><tr><td>2</td><td>Median</td><td>a) 14 Minuten · b) 5,5 Tage</td></tr><tr><td>3</td><td>Modus</td><td>a) Größe 40 · b) 2 und 3</td></tr><tr><td>4</td><td>Gewichtetes Mittel</td><td>x̄ = 16,20 € · Median 15 € · Modus 15 €</td></tr><tr><td>5</td><td>Geometrisches Mittel</td><td>q = 1,20 · 20 % p. a.</td></tr><tr><td>6</td><td>Ausreißer</td><td>Mittelwert 3.200 € → 5.666,67 € · Median 3.200 € → 3.300 €</td></tr></tbody></table><p>Wie du aus Wahrscheinlichkeiten einen Mittelwert bildest, steht unter <a href=\"/lernen/erwartungswert\">Erwartungswert</a>.</p>"
+  }
+ ],
+ "fehler": [
+  "Den Median ohne vorheriges Sortieren bestimmen. Du musst die Werte erst der Größe nach ordnen.",
+  "Bei gerader Anzahl einen der beiden mittleren Werte nehmen, statt beide zu mitteln.",
+  "In einer Häufigkeitstabelle den einfachen Mittelwert der Merkmalswerte bilden und die Häufigkeiten ignorieren.",
+  "Wachstumsraten arithmetisch mitteln. Richtig ist das geometrische Mittel der Wachstumsfaktoren, von dem du am Ende 1 abziehst.",
+  "Bei Ausreißern den Mittelwert als typischen Wert angeben. Der Median ist dann aussagekräftiger."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Median?",
+   "a": "Du ordnest die Werte der Größe nach. Bei ungerader Anzahl ist der mittlere Wert der Median, bei gerader Anzahl das Mittel der beiden mittleren Werte."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Mittelwert und Median?",
+   "a": "Der Mittelwert summiert alle Werte und reagiert auf Ausreißer. Der Median ist der mittlere Wert der geordneten Reihe und bleibt von Extremwerten fast unberührt."
+  },
+  {
+   "q": "Wann nimmt man das geometrische Mittel?",
+   "a": "Bei durchschnittlichen Wachstumsraten oder anderen Faktoren, die sich multiplizieren. Du bildest die n-te Wurzel aus dem Produkt der Faktoren und ziehst 1 ab."
+  },
+  {
+   "q": "Kann es mehrere Modi geben?",
+   "a": "Ja. Kommen mehrere Werte gleich oft am häufigsten vor, hat die Reihe mehrere Modi. Kommen alle Werte gleich oft vor, gibt es keinen sinnvollen Modus."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Welchen Median haben die Werte 3, 9, 4, 8?",
+   "o": [
+    "6,5",
+    "6",
+    "4",
+    "8"
+   ],
+   "r": 1,
+   "e": "Geordnet: 3, 4, 8, 9. Die mittleren Werte sind 4 und 8, ihr Mittel ist 6."
+  },
+  {
+   "q": "Der Umsatz wächst um 50 % und fällt dann um 50 %. Was gilt für den Endwert gegenüber dem Start?",
+   "o": [
+    "Er ist 25 % niedriger",
+    "Er ist gleich",
+    "Er ist 25 % höher",
+    "Er ist 50 % niedriger"
+   ],
+   "r": 0,
+   "e": "Die Faktoren sind 1,5 und 0,5, Produkt 0,75. Das geometrische Mittel ist kleiner als 1, das arithmetische Mittel der Raten (0 %) täuscht."
+  },
+  {
+   "q": "Warum ist bei Einkommensdaten oft der Median aussagekräftiger?",
+   "o": [
+    "Er ist leichter zu berechnen",
+    "Er hängt nur von den höchsten Werten ab",
+    "Er ist immer größer als der Mittelwert",
+    "Er reagiert kaum auf Ausreißer"
+   ],
+   "r": 3,
+   "e": "Wenige sehr hohe Einkommen ziehen den Mittelwert nach oben, der Median bleibt stabil."
+  }
+ ],
+ "verwandt": [
+  "varianz-standardabweichung",
+  "erwartungswert",
+  "normalverteilung",
+  "verbraucherpreisindex",
+  "zinseszins"
+ ],
+ "ask": "Mittelwert, Median und Modus – mit Übungsaufgaben zu gewichtetem Mittel, geometrischem Mittel und Ausreißern"
+}

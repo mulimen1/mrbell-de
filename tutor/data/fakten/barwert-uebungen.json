@@ -1,0 +1,168 @@
+{
+ "thema": "barwert-uebungen",
+ "name": "Barwert üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "barwert-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Barwert ist der heutige Wert zukünftiger Zahlungen bei einem bestimmten Zinssatz; dadurch werden Zahlungen zu verschiedenen Zeitpunkten vergleichbar.",
+   "schlagworte": [
+    "Barwert",
+    "Gegenwartswert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Barwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/barwert-27685",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "barwert-uebungen-2",
+   "art": "formel",
+   "aussage": "Diskontierung einer Einzelzahlung: K_0 = \\frac{K_n}{q^n} mit Zinsfaktor q = 1 + \\frac{p}{100}; der Faktor 1/q^n heißt Abzinsungs- bzw. Diskontierungsfaktor.",
+   "schlagworte": [
+    "Abzinsungsfaktor",
+    "Zinsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "barwert-uebungen-3",
+   "art": "methode",
+   "aussage": "Je weiter eine Zahlung in der Zukunft liegt und je höher der Zinssatz, desto niedriger ist ihr Barwert (ceteris paribus).",
+   "schlagworte": [
+    "Zeitwert des Geldes",
+    "Zinssatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Barwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/barwert-27685",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "barwert-uebungen-4",
+   "art": "methode",
+   "aussage": "Die Diskontierung ermöglicht Vergleiche zwischen Kapitalbeträgen, die zu verschiedenen Zeitpunkten fällig sind.",
+   "schlagworte": [
+    "Vergleichbarkeit",
+    "Diskontierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "barwert-uebungen-5",
+   "art": "formel",
+   "aussage": "Bei positivem Zinssatz ist der Abzinsungsfaktor `\\frac{1}{(1+i)^t}` für t ≥ 1 kleiner als 1; Beispiel nachgerechnet: `\\frac{1}{1{,}05^3} \\approx 0{,}8638`.",
+   "schlagworte": [
+    "Abzinsungsfaktor",
+    "Beispiel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "barwert-uebungen-6",
+   "art": "formel",
+   "aussage": "Barwert einer ewigen Rente (konstante Zahlung C am Ende jeder Periode ohne Ende): `BW_0 = \\frac{C}{i}`.",
+   "schlagworte": [
+    "ewige Rente",
+    "Barwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "barwert-uebungen-7",
+   "art": "formel",
+   "aussage": "Rentenbarwert nachschüssig: R_0 = r \\cdot \\frac{q^n - 1}{q^n (q - 1)}; der Bruch ist der Rentenbarwertfaktor.",
+   "schlagworte": [
+    "nachschüssig",
+    "Barwertfaktor"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "barwert-uebungen-8",
+   "art": "formel",
+   "aussage": "Ewige Rente: R_0 = \\frac{r}{i} (für n \\to \\infty).",
+   "schlagworte": [
+    "ewige Rente",
+    "Perpetuität"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "barwert-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Bei positivem Zins ist der Rentenbarwertfaktor kleiner als die Zahl der Raten n, weil jede Rate abgezinst wird.",
+   "schlagworte": [
+    "RBF kleiner n"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "barwert-uebungen-10",
+   "art": "formel",
+   "aussage": "Der Rentenbarwertfaktor ist die Summe der Abzinsungsfaktoren: `RBF(i,n) = \\sum_{t=1}^{n} (1+i)^{-t}`.",
+   "schlagworte": [
+    "Summe Abzinsungsfaktoren",
+    "Herleitung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "barwert-uebungen-11",
+   "art": "formel",
+   "aussage": "Diskontierung (Abzinsung): `K_0 = \\frac{K_n}{q^n}`; `\\frac{1}{q^n}` heißt Diskontierungs- bzw. Abzinsungsfaktor. Die Abzinsung macht zu verschiedenen Zeitpunkten fällige Beträge vergleichbar.",
+   "schlagworte": [
+    "Diskontierung",
+    "Abzinsungsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "barwert-uebungen-12",
+   "art": "formel",
+   "aussage": "Abzinsungsfaktor für eine Zahlung im Zeitpunkt t: `(1+i)^{-t}`; für t = 0 ist er 1, die Anschaffungsauszahlung in t = 0 wird also nicht abgezinst.",
+   "schlagworte": [
+    "Abzinsungsfaktor",
+    "t = 0"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

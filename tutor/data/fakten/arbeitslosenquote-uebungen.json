@@ -1,0 +1,195 @@
+{
+ "thema": "arbeitslosenquote-uebungen",
+ "name": "Arbeitslosenquote üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "arbeitslosenquote-uebungen-1",
+   "art": "definition",
+   "aussage": "Unfreiwillige Arbeitslosigkeit liegt vor, wenn das Arbeitsangebot beim herrschenden Lohn die Arbeitsnachfrage übersteigt; freiwillig arbeitslos ist, wer seine Arbeitskraft dem Markt nicht anbietet.",
+   "schlagworte": [
+    "unfreiwillig",
+    "freiwillig",
+    "Arbeitsangebot"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-2",
+   "art": "methode",
+   "aussage": "Arten: friktionell (Sucharbeitslosigkeit beim Stellenwechsel), saisonal (jahreszeitlich, z. B. Bau, Tourismus), konjunkturell (zyklische Nachfrageschwäche), strukturell (Mismatch bei Qualifikation, Region, Beruf, Alter).",
+   "schlagworte": [
+    "friktionell",
+    "saisonal",
+    "konjunkturell",
+    "strukturell",
+    "Mismatch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-3",
+   "art": "definition",
+   "aussage": "Natürliche Arbeitslosigkeit (Friedman) ist der Sockel, der auch bei guter Konjunktur nicht abgebaut werden kann; heute wird sie über die NAIRU erfasst, die Arbeitslosenquote mit stabiler Inflationsrate.",
+   "schlagworte": [
+    "natürliche Arbeitslosigkeit",
+    "NAIRU",
+    "Friedman"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Registriert arbeitslos nach § 16 SGB III ist, wer vorübergehend nicht beschäftigt ist, eine versicherungspflichtige Beschäftigung sucht, der Vermittlung zur Verfügung steht und sich arbeitslos gemeldet hat; Teilnehmer an aktiven Arbeitsmarktmaßnahmen zählen nicht.",
+   "schlagworte": [
+    "SGB III",
+    "registrierte Arbeitslose",
+    "§ 16"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-5",
+   "art": "formel",
+   "aussage": "Arbeitslosenquote = \\frac{\\text{registrierte Arbeitslose}}{\\text{Erwerbspersonen}} \\cdot 100; die Bundesagentur berichtet vorrangig die Quote auf Basis aller zivilen Erwerbspersonen (inkl. Selbstständige und mithelfende Familienangehörige); ältere Bezugsgröße sind die abhängigen zivilen Erwerbspersonen.",
+   "schlagworte": [
+    "Arbeitslosenquote",
+    "zivile Erwerbspersonen",
+    "Bundesagentur für Arbeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosenquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosenquote-31583",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-6",
+   "art": "methode",
+   "aussage": "Die amtliche Zahl unterschätzt das Ausmaß u. a. wegen der stillen Reserve und weil Kurzarbeit nicht in Stunden erfasst wird.",
+   "schlagworte": [
+    "stille Reserve",
+    "Kurzarbeit",
+    "Unterschätzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-7",
+   "art": "zahl",
+   "aussage": "Okunsches Gesetz: Sinkt das reale BIP um rund 2 %, steigt die Arbeitslosenquote um etwa einen Prozentpunkt; eine empirische Regelmäßigkeit, kein Naturgesetz.",
+   "schlagworte": [
+    "Okun",
+    "Okunsches Gesetz",
+    "BIP"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Okunsches Gesetz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/okunsches-gesetz-45148",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-8",
+   "art": "formel",
+   "aussage": "Erwerbslosenquote = `\\frac{\\text{Erwerbslose}}{\\text{Erwerbspersonen}} \\cdot 100` mit Erwerbspersonen = Erwerbstätige + Erwerbslose; sie wird vom Statistischen Bundesamt nach ILO-Kriterien ermittelt und dient dem internationalen Vergleich.",
+   "schlagworte": [
+    "Erwerbslosenquote",
+    "Formel",
+    "ILO",
+    "Statistisches Bundesamt"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwerbslosenquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwerbslosenquote-53490",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Die Erwerbslosenquote (ILO) liegt meist deutlich unter der Arbeitslosenquote der Bundesagentur, vor allem weil nach ILO schon eine Stunde bezahlte Arbeit pro Woche als erwerbstätig zählt, während die BA Personen mit weniger als 15 Wochenstunden noch als arbeitslos führen kann; dafür erfasst die ILO-Erhebung auch nicht gemeldete Arbeitsuchende.",
+   "schlagworte": [
+    "Erwerbslosenquote",
+    "Arbeitslosenquote",
+    "Unterschied",
+    "15 Stunden",
+    "eine Stunde"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwerbslosenquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwerbslosenquote-53490",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-10",
+   "art": "definition",
+   "aussage": "Die Stille Reserve ist der Teil des Erwerbspersonenpotenzials, der nicht als arbeitslos erfasst wird: im engeren Sinn nicht gemeldete Arbeitsuchende und Entmutigte, die die Suche aufgegeben haben; im weiteren Sinn auch Personen in Warteschleifen bzw. arbeitsmarktpolitischen Maßnahmen und Frühverrentete.",
+   "schlagworte": [
+    "Stille Reserve",
+    "verdeckte Arbeitslosigkeit",
+    "Entmutigte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Stille Reserve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/stille-reserve-43276",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-11",
+   "art": "methode",
+   "aussage": "Konjunkturelle Arbeitslosigkeit entsteht durch zyklische Schwankungen der Kapazitätsauslastung und verteilt sich weitgehend gleichmäßig auf Branchen und Regionen; keynesianisch liegt die Ursache in einem Nachfragemangel, der durch antizyklische Geld- und Fiskalpolitik ausgeglichen werden kann. Sie gilt grundsätzlich als vorübergehend.",
+   "schlagworte": [
+    "konjunkturelle Arbeitslosigkeit",
+    "Nachfragemangel",
+    "antizyklisch",
+    "Keynes"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "arbeitslosenquote-uebungen-12",
+   "art": "methode",
+   "aussage": "Lohnkosteninduzierte (klassische bzw. Mindestlohn-)Arbeitslosigkeit: Liegt der Reallohn über dem Vollbeschäftigungsreallohn, entsteht ein Angebotsüberhang am Arbeitsmarkt; Neoklassiker sehen die Ursache in zu hohen und zu wenig flexiblen Löhnen.",
+   "schlagworte": [
+    "klassische Arbeitslosigkeit",
+    "Mindestlohnarbeitslosigkeit",
+    "Reallohn",
+    "Neoklassik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Arbeitslosigkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/arbeitslosigkeit-27801",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

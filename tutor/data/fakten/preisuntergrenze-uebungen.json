@@ -1,0 +1,199 @@
+{
+ "thema": "preisuntergrenze-uebungen",
+ "name": "Preisuntergrenze üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "preisuntergrenze-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Preisuntergrenze ist die untere Grenze der Preissetzung, also der niedrigste Preis, zu dem ein Unternehmen anbieten sollte.",
+   "schlagworte": [
+    "Preisuntergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-2",
+   "art": "formel",
+   "aussage": "Kurzfristige Preisuntergrenze: p_{min} = k_v (variable Stückkosten); langfristige: p_{min} = k = K/x (Stückkosten inklusive fixer Anteile).",
+   "schlagworte": [
+    "Formel",
+    "Stückkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-3",
+   "art": "definition",
+   "aussage": "Das Betriebsminimum ist das Minimum der durchschnittlichen variablen Kosten (Shutdown-Punkt) und markiert die kurzfristige, absolute Preisuntergrenze. Bei einem Preis genau in Höhe des Betriebsminimums entsteht ein Verlust in Höhe der Fixkosten; darunter ist der Verlust bei Weiterproduktion größer als bei Stilllegung.",
+   "schlagworte": [
+    "Betriebsminimum",
+    "Shutdown"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsminimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsminimum-27316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-4",
+   "art": "methode",
+   "aussage": "Bei einem Engpass muss die Preisuntergrenze die Opportunitätskosten, also den entgehenden Deckungsbeitrag der besten Alternative, berücksichtigen.",
+   "schlagworte": [
+    "Engpass",
+    "Opportunitätskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Opportunitätskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/opportunitaetskosten-42091",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-5",
+   "art": "formel",
+   "aussage": "Preisuntergrenze bei Engpass: p_{min} = k_v + db_{eng,Alt} \\cdot a (db_{eng,Alt} = engpassbezogener Deckungsbeitrag der besten Alternative, a = Engpassbeanspruchung je Stück).",
+   "schlagworte": [
+    "Engpass",
+    "Opportunitätskosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-6",
+   "art": "definition",
+   "aussage": "Das Betriebsoptimum ist das Minimum der durchschnittlichen (gesamten) Stückkosten; der Marktpreis deckt dort gerade die Gesamtkosten, weshalb es als langfristige Preisuntergrenze gilt.",
+   "schlagworte": [
+    "Betriebsoptimum",
+    "langfristige Preisuntergrenze",
+    "Stückkostenminimum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsoptimum",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsoptimum-27680",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-7",
+   "art": "definition",
+   "aussage": "Die Grenzkostenkalkulation dient der Ermittlung der absoluten kostenwirtschaftlichen Preisuntergrenze bei Unterbeschäftigung.",
+   "schlagworte": [
+    "Grenzkostenkalkulation",
+    "Unterbeschäftigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzkostenkalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzkostenkalkulation-33955",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-8",
+   "art": "methode",
+   "aussage": "Für liquiditätsorientierte Überlegungen werden die ausgabenwirksamen Kosten (z. B. Löhne, Mieten) herangezogen, also die Kosten, die in der Periode zu Ausgaben führen; diese Trennung ersetzt aber keine Finanzplanung.",
+   "schlagworte": [
+    "ausgabenwirksame Kosten",
+    "liquiditätsorientierte Preisuntergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: ausgabenwirksame Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/ausgabenwirksame-kosten-29702",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-9",
+   "art": "formel",
+   "aussage": "Liquiditätsorientierte Preisuntergrenze: Preis, der gerade die ausgabenwirksamen Kosten je Stück deckt; nicht ausgabenwirksame Kosten (z. B. kalkulatorische Abschreibungen) bleiben dabei außer Ansatz.",
+   "schlagworte": [
+    "liquiditätsorientierte Preisuntergrenze",
+    "Ausgaben"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-10",
+   "art": "formel",
+   "aussage": "Zusatzauftrag bei freier Kapazität (ohne Rückwirkung auf übrige Preise): annehmen, wenn `p > k_v`; Erfolgsänderung `\\Delta G = x_Z \\cdot (p - k_v)`. Beispiel: 500 Stück zu 45 EUR bei k_v = 40 EUR → +2.500 EUR.",
+   "schlagworte": [
+    "Zusatzauftrag",
+    "Annahme Zusatzauftrag"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-11",
+   "art": "formel",
+   "aussage": "Annahme eines Zusatzauftrags bei freier Kapazität: lohnend, wenn `p_Z > k_v` (positiver Stückdeckungsbeitrag); Periodengewinn = Summe der Deckungsbeiträge `- K_f`.",
+   "schlagworte": [
+    "Zusatzauftrag",
+    "Periodengewinn"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-12",
+   "art": "formel",
+   "aussage": "Zusatzauftrag bei freier Kapazität und unveränderten Fixkosten: Ergebnisänderung `\\Delta G = (p_Z - k_v) \\cdot x_Z`; der Auftrag verbessert das Ergebnis, wenn der Zusatzpreis über den variablen Stückkosten liegt.",
+   "schlagworte": [
+    "Zusatzauftrag",
+    "freie Kapazität",
+    "Annahme"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-13",
+   "art": "methode",
+   "aussage": "Bei genau einem Engpass ist der engpassbezogene Deckungsbeitrag das Entscheidungskriterium; die knappe Kapazität geht zuerst an das Produkt mit dem höchsten Deckungsbeitrag je Engpasseinheit.",
+   "schlagworte": [
+    "Engpass",
+    "Rangfolge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktionsprogrammplanung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktionsprogrammplanung-42402",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preisuntergrenze-uebungen-14",
+   "art": "definition",
+   "aussage": "Opportunitätskosten sind in der Kostenrechnung die entgehenden Deckungsbeiträge einer nicht gewählten Handlungsmöglichkeit; bei Engpässen sind sie Vergleichsmaßstab, z. B. bei der Programmwahl.",
+   "schlagworte": [
+    "Opportunitätskosten",
+    "Programmwahl"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Opportunitätskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/opportunitaetskosten-42091",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

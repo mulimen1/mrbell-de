@@ -1,0 +1,111 @@
+{
+ "slug": "dcf-uebungen",
+ "name": "DCF-Verfahren Übungen",
+ "title": "DCF-Verfahren Aufgaben mit Lösungen",
+ "meta": "DCF-Verfahren Aufgaben mit Lösungen: WACC, Free Cashflows abzinsen, Terminal Value, Unternehmenswert, Equity Value und Wert je Aktie. Kostenlos.",
+ "h1": "DCF-Verfahren: Aufgaben mit Lösungen",
+ "kurz": "Beim DCF-Verfahren zinst du die künftigen Free Cashflows mit dem WACC auf heute ab und addierst den abgezinsten Terminal Value. Das Ergebnis ist der Unternehmenswert. Zieht man davon die Nettofinanzschulden ab, erhält man den Equity Value, geteilt durch die Aktienzahl den Wert je Aktie. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg.",
+ "keywords": [
+  "DCF-Verfahren Aufgaben mit Lösungen",
+  "DCF Übungen",
+  "Unternehmenswert berechnen Aufgabe",
+  "Terminal Value berechnen",
+  "Equity Value berechnen",
+  "Free Cashflow abzinsen",
+  "Wert je Aktie berechnen DCF"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: So rechnest du ein DCF in der Klausur",
+   "html": "<p>Die Theorie dazu steht auf der Seite <a href=\"/lernen/dcf-verfahren\">DCF-Verfahren</a>. Die DCF-Verfahren ermitteln den Unternehmenswert, indem zukünftige Cashflows diskontiert werden. Für die Aufgaben brauchst du fünf Schritte, die in dieser Reihenfolge abgearbeitet werden:</p><table><thead><tr><th>Schritt</th><th>Was du rechnest</th></tr></thead><tbody><tr><td>1</td><td>Kapitalkostensatz (WACC) bestimmen</td></tr><tr><td>2</td><td>Free Cashflows der Detailplanung abzinsen</td></tr><tr><td>3</td><td>Terminal Value (Fortführungswert) am Ende der Detailphase berechnen und auf heute abzinsen</td></tr><tr><td>4</td><td>Barwerte addieren: Unternehmenswert (Gesamtkapitalwert)</td></tr><tr><td>5</td><td>Nettofinanzschulden abziehen: Equity Value; durch Aktienzahl teilen: Wert je Aktie</td></tr></tbody></table><div class=\"formel\">\\( V_0 = \\sum_{t=1}^{n} \\frac{FCF_t}{(1+k)^t} + \\frac{TV}{(1+k)^n} \\)</div><div class=\"formel\">\\( TV = \\frac{FCF_{n+1}}{k - g} \\)</div><p>Dabei ist k der WACC und g die ewige Wachstumsrate; der Restwert als wachsende ewige Rente ist nur für k größer als g sinnvoll. Ohne Wachstum gilt \\( TV = FCF_{n+1} \\div k \\). Die Zwei-Phasen-Struktur ist üblich: Detailplanung für einige Jahre, danach ein pauschal ermittelter Fortführungswert.</p><div class=\"merke\">Der WACC-Ansatz ist ein Entity-Verfahren: Du diskontierst die Free Cashflows aller Kapitalgeber und erhältst zuerst den Wert des Gesamtkapitals. Erst danach ziehst du das Fremdkapital ab und kommst zum Eigenkapitalwert.</div>"
+  },
+  {
+   "h2": "WACC und Free Cashflows abzinsen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Unternehmen strebt eine Zielkapitalstruktur von 60 % Eigenkapital und 40 % Fremdkapital an (Zielgewichte, nicht die tatsächliche Kapitalstruktur des Unternehmens aus den Aufgaben 2–5). Die Eigenkapitalkosten betragen 11 %, die Fremdkapitalzinsen 5 %, der Steuersatz 30 %. Berechne den WACC.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Zielgewichte sind 60 % Eigenkapital und 40 % Fremdkapital. Die Fremdkapitalzinsen werden mit (1 − Steuersatz) angesetzt, weil sie die Steuer mindern (Tax Shield):</p><div class=\"formel\">\\( WACC = 0{,}6 \\cdot 11\\,\\% + 0{,}4 \\cdot 5\\,\\% \\cdot (1 - 0{,}3) = 6{,}6000\\,\\% + 1{,}4000\\,\\% = 8{,}0000\\,\\% \\)</div></div><h3>Aufgabe 2</h3><p>Die Detailplanung erwartet Free Cashflows von 2.000.000 €, 2.400.000 €, 2.800.000 €, 3.000.000 €, 3.200.000 € in den Jahren 1 bis 5. Zinse sie mit dem WACC aus Aufgabe 1 ab.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>Free Cashflow</th><th>Abzinsungsfaktor 8 %</th><th>Barwert</th></tr></thead><tbody><tr><td>1</td><td>2.000.000 €</td><td>0,9259</td><td>1.851.851,85 €</td></tr><tr><td>2</td><td>2.400.000 €</td><td>0,8573</td><td>2.057.613,17 €</td></tr><tr><td>3</td><td>2.800.000 €</td><td>0,7938</td><td>2.222.730,27 €</td></tr><tr><td>4</td><td>3.000.000 €</td><td>0,7350</td><td>2.205.089,56 €</td></tr><tr><td>5</td><td>3.200.000 €</td><td>0,6806</td><td>2.177.866,23 €</td></tr><tr><td></td><td></td><td><strong>Summe</strong></td><td><strong>10.515.151,08 €</strong></td></tr></tbody></table><p>Das ist der Barwert der Detailphase. Die Zeit danach fehlt noch: Dafür brauchst du den Terminal Value.</p></div>"
+  },
+  {
+   "h2": "Terminal Value und Unternehmenswert (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ab Jahr 6 wächst der Free Cashflow dauerhaft um 2 % pro Jahr. Berechne den Terminal Value am Ende von Jahr 5 und seinen Barwert.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst brauchst du den Free Cashflow des ersten Jahres nach der Detailphase: \\( FCF_6 = 3\\,200\\,000 \\cdot 1{,}02 = 3\\,264\\,000 \\) €.</p><div class=\"formel\">\\( TV = \\frac{3\\,264\\,000}{0{,}08 - 0{,}02} = 54\\,400\\,000 \\) €</div><p>Der Terminal Value liegt am Ende von Jahr 5 und wird deshalb fünf Jahre abgezinst: \\( 54.400.000 \\div 1{,}08 \\)^5 = <strong>37.023.725,92 €</strong>. Der Abzinsungsfaktor ist \\( 1 \\div 1{,}08 \\)^5 = 0,680583… und wird hier ungerundet verwendet; mit dem auf vier Stellen gerundeten Faktor 0,6806 käme ein etwas anderer Wert heraus (37.024.640 €).</p></div><h3>Aufgabe 4</h3><p>Bestimme den Unternehmenswert und den Anteil des Terminal Value daran.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Barwert der Free Cashflows (Jahr 1–5)</td><td>10.515.151,08 €</td></tr><tr><td>+ Barwert des Terminal Value</td><td>37.023.725,92 €</td></tr><tr><td><strong>= Unternehmenswert (Gesamtkapitalwert)</strong></td><td><strong>47.538.877,00 €</strong></td></tr></tbody></table><p>Der Terminal Value macht 77,9 % des Unternehmenswerts aus. Das ist typisch: Der größte Teil des Werts hängt an der Annahme über die ferne Zukunft.</p></div>"
+  },
+  {
+   "h2": "Equity Value und Wert je Aktie (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Das Unternehmen hat Finanzschulden von 12.000.000 € und liquide Mittel von 2.000.000 €. Es hat 2.500.000 Aktien ausgegeben. Berechne Equity Value und Wert je Aktie.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Nettofinanzschulden sind Finanzschulden minus liquide Mittel. Den Unternehmenswert aus Aufgabe 4 teilen sich Fremd- und Eigenkapitalgeber; was nach Abzug der Schulden bleibt, gehört den Aktionären.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Nettofinanzschulden</td><td>12.000.000 − 2.000.000</td><td>10.000.000,00 €</td></tr><tr><td>Unternehmenswert</td><td></td><td>47.538.877,00 €</td></tr><tr><td>− Nettofinanzschulden</td><td></td><td>10.000.000,00 €</td></tr><tr><td><strong>= Equity Value</strong></td><td></td><td><strong>37.538.877,00 €</strong></td></tr><tr><td><strong>Wert je Aktie</strong></td><td>\\( 37.538.877{,}00 \\div 2.500.000 \\)</td><td><strong>15,02 €</strong></td></tr></tbody></table><p>Liegt der Börsenkurs unter diesem Wert, wäre die Aktie nach dem Modell unterbewertet. Die Aussage ist nur so gut wie die Planung dahinter. Verwandte Kennzahlen findest du unter <a href=\"/lernen/free-cashflow\">Free Cashflow</a>.</p></div>"
+  },
+  {
+   "h2": "Sensitivität: WACC und Wachstum ändern (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Prüfe, wie stark der Wert je Aktie reagiert, wenn der WACC auf 9 % steigt oder das ewige Wachstum auf 3 % bzw. 1 % abweicht. Alle anderen Annahmen bleiben gleich.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jeweils alle fünf Free Cashflows und den Terminal Value neu abzinsen, dann Nettofinanzschulden abziehen und durch die Aktienzahl teilen:</p><table><thead><tr><th>Fall</th><th>WACC</th><th>Wachstum g</th><th>Unternehmenswert</th><th>Wert je Aktie</th><th>Anteil TV</th></tr></thead><tbody><tr><td>Ausgangsfall</td><td>8 %</td><td>2 %</td><td>47.538.877 €</td><td>15,02 €</td><td>77,9 %</td></tr><tr><td>WACC 9 %</td><td>9 %</td><td>2 %</td><td>40.527.436 €</td><td>12,21 €</td><td>74,8 %</td></tr><tr><td>Wachstum 3 %</td><td>8 %</td><td>3 %</td><td>55.379.195 €</td><td>18,15 €</td><td>81 %</td></tr><tr><td>Wachstum 1 %</td><td>8 %</td><td>1 %</td><td>41.938.650 €</td><td>12,78 €</td><td>74,9 %</td></tr></tbody></table><p>Schon ein Prozentpunkt mehr WACC senkt den Wert je Aktie deutlich. Ein Prozentpunkt mehr Wachstum erhöht ihn stark. Deshalb zeigt man in der Praxis immer eine Bandbreite statt einer einzigen Zahl. Wie der Kapitalkostensatz zustande kommt, erklärt <a href=\"/lernen/wacc\">WACC</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Terminal Value abzinsen:</strong> Er steht am Ende von Jahr 5 und wird mit demselben Faktor wie der Free Cashflow des Jahres 5 abgezinst. Ohne Abzinsen wäre der Unternehmenswert um mehr als 17 Mio. € zu hoch.</li><li><strong>Nächstes Jahr verwenden:</strong> Im Zähler des Terminal Value steht \\( FCF_{n+1} \\), also der Free Cashflow mit Wachstum, nicht der des letzten Planjahrs.</li><li><strong>Plausibilität:</strong> Der WACC muss größer sein als g, sonst ist die Formel unbrauchbar. Ein Anteil des Terminal Value von rund drei Vierteln ist normal.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>WACC</td><td>8 %</td></tr><tr><td>2</td><td>Barwert der Free Cashflows</td><td>10.515.151,08 €</td></tr><tr><td>3</td><td>Terminal Value (Barwert)</td><td>54.400.000 € (37.023.725,92 €)</td></tr><tr><td>4</td><td>Unternehmenswert</td><td>47.538.877,00 €</td></tr><tr><td>5</td><td>Equity Value · je Aktie</td><td>37.538.877,00 € · 15,02 €</td></tr><tr><td>6</td><td>Wert je Aktie bei WACC 9 % / g 3 % / g 1 %</td><td>12,21 € / 18,15 € / 12,78 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Terminal Value nicht abzinsen. Er liegt am Ende der Detailphase und muss mit dem Faktor des letzten Planjahrs auf heute abgezinst werden.",
+  "Im Zähler des Terminal Value den Free Cashflow des letzten Planjahrs statt des Folgejahrs verwenden. Bei Wachstum g gehört FCF mal (1 + g) in den Zähler.",
+  "Ein Wachstum g größer oder gleich dem WACC annehmen. Die Formel für die ewige Rente ist dann nicht anwendbar.",
+  "Die Fremdkapitalzinsen im WACC ohne den Faktor (1 − Steuersatz) ansetzen und so den Steuervorteil der Verschuldung vergessen.",
+  "Den Unternehmenswert direkt durch die Aktienzahl teilen. Vorher müssen die Nettofinanzschulden abgezogen werden, sonst gehört der Wert nicht den Aktionären."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Unternehmenswert mit dem DCF-Verfahren?",
+   "a": "Du zinst die Free Cashflows der Detailplanung mit dem WACC ab, berechnest den Terminal Value am Ende der Planung, zinst ihn ebenfalls ab und addierst alle Barwerte. Das Ergebnis ist der Gesamtkapitalwert."
+  },
+  {
+   "q": "Wie berechnet man den Terminal Value?",
+   "a": "Als wachsende ewige Rente: Free Cashflow des ersten Jahres nach der Detailphase geteilt durch WACC minus Wachstumsrate. Das setzt voraus, dass der WACC größer als die Wachstumsrate ist."
+  },
+  {
+   "q": "Wie kommt man vom Unternehmenswert zum Equity Value?",
+   "a": "Beim WACC-Ansatz ziehst du vom Gesamtkapitalwert den Marktwert des Fremdkapitals ab. In der Praxis rechnet man mit den Nettofinanzschulden, also Finanzschulden minus liquide Mittel."
+  },
+  {
+   "q": "Warum ist der Anteil des Terminal Value so hoch?",
+   "a": "Er bildet alle Jahre nach der Detailphase in einer Zahl ab. Weil das Unternehmen dauerhaft fortgeführt wird, steckt dort meist der größte Teil des Werts, und kleine Änderungen von WACC oder Wachstum wirken stark."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FCF im Jahr 6 beträgt 1.000.000 €, WACC 10 %, Wachstum 2 %. Wie hoch ist der Terminal Value?",
+   "o": [
+    "10.000.000 €",
+    "12.500.000 €",
+    "8.333.333 €",
+    "12.250.000 €"
+   ],
+   "r": 1,
+   "e": "\\( \\text{TV} = 1.000.000 \\div (0{,}10 - 0{,}02) = 12.500.000 \\) €."
+  },
+  {
+   "q": "Was wird vom Unternehmenswert (Gesamtkapitalwert) abgezogen, um den Equity Value zu erhalten?",
+   "o": [
+    "Die Steuern",
+    "Das Eigenkapital",
+    "Die Abschreibungen",
+    "Die Nettofinanzschulden"
+   ],
+   "r": 3,
+   "e": "Der Wert gehört zuerst allen Kapitalgebern. Nach Abzug der Nettofinanzschulden bleibt der Wert für die Eigentümer."
+  },
+  {
+   "q": "Was passiert mit dem Unternehmenswert, wenn der WACC steigt?",
+   "o": [
+    "Er steigt",
+    "Er bleibt gleich",
+    "Er sinkt",
+    "Er wird negativ"
+   ],
+   "r": 2,
+   "e": "Ein höherer WACC bedeutet stärkeres Abzinsen. Alle Barwerte und der Terminal Value sinken."
+  }
+ ],
+ "verwandt": [
+  "dcf-verfahren",
+  "free-cashflow",
+  "wacc",
+  "kapitalwertmethode",
+  "barwert-abzinsen"
+ ],
+ "ask": "das DCF-Verfahren – mit Übungsaufgaben zu WACC, Free Cashflows, Terminal Value, Unternehmenswert und Wert je Aktie"
+}

@@ -1,0 +1,211 @@
+{
+ "thema": "leasing-uebungen",
+ "name": "Leasing oder Kredit üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "leasing-uebungen-1",
+   "art": "definition",
+   "aussage": "Leasing ist ein mietähnlicher Vertrag über Investitions- und Konsumgüter („Anlagenmiete“). Beim indirekten Leasing kauft eine Leasinggesellschaft das Objekt vom Hersteller und überlässt es dem Leasingnehmer, beim direkten Leasing (Herstellerleasing) verleast der Produzent selbst.",
+   "schlagworte": [
+    "Leasing",
+    "direktes Leasing",
+    "indirektes Leasing"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Operate Leasing ähnelt einer normalen Miete, ist meist mit Frist kündbar, und der Leasinggeber trägt das Investitionsrisiko. Finance Leasing hat eine unkündbare Grundmietzeit, danach meist Verlängerungs- oder Kaufoption, und der Leasingnehmer trägt das Investitionsrisiko.",
+   "schlagworte": [
+    "Operate Leasing",
+    "Finance Leasing",
+    "Investitionsrisiko"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Vollamortisation (Full-pay-out): Laufzeit und Raten sind so bemessen, dass der Leasinggeber seine Anschaffungskosten im Wesentlichen aus den Raten deckt; bei Teilamortisation deckt er den Rest über Verwertung, Anschlussvermietung oder Eigennutzung.",
+   "schlagworte": [
+    "Vollamortisation",
+    "Teilamortisation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Financial-Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/financial-leasing-57875/version-347195",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Nach HGB gehört das Objekt in die Bilanz des wirtschaftlichen Eigentümers. Steuerlich gilt: Bleibt der Leasinggeber wirtschaftlicher Eigentümer, wird das Leasing wie normale Miete behandelt; liegt das wirtschaftliche Eigentum beim Leasingnehmer, wird es wie ein Ratenkauf behandelt (Aktivierung und Verbindlichkeit).",
+   "schlagworte": [
+    "wirtschaftliches Eigentum",
+    "Zurechnung",
+    "Ratenkauf"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Vorteile: schont die Liquidität, Leasinggeber stellen oft geringere Bonitätsanforderungen als Banken. Nachteile: Die Summe der Leasingraten übersteigt den Kaufpreis (Zinsen eingerechnet); Leasingverpflichtungen sind bei Kreditanträgen offenzulegen.",
+   "schlagworte": [
+    "Vorteile",
+    "Nachteile",
+    "Liquidität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Nach den Leasingerlassen des BMF (zitiert im Gabler) wird bei Vollamortisationsverträgen ohne Optionsrecht das Leasingobjekt dem Leasinggeber zugerechnet, wenn die Grundmietzeit zwischen 40 und 90 % der betriebsgewöhnlichen Nutzungsdauer liegt; sonst dem Leasingnehmer.",
+   "schlagworte": [
+    "Leasingerlass",
+    "40 bis 90 Prozent",
+    "Zurechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-7",
+   "art": "methode",
+   "aussage": "Das rechtliche Eigentum verbleibt stets beim Leasinggeber. Gilt der Leasingnehmer als wirtschaftlicher Eigentümer, wird der Vertrag wie ein Ratenkauf behandelt: Der Leasingnehmer aktiviert das Objekt zu Anschaffungskosten (Barwert der Raten), passiviert eine Verbindlichkeit in gleicher Höhe und schreibt das Objekt ab. Bleibt das wirtschaftliche Eigentum beim Leasinggeber, sind die Raten beim Leasingnehmer laufender Aufwand.",
+   "schlagworte": [
+    "wirtschaftliches Eigentum",
+    "Ratenkauf",
+    "Aktivierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Ob Leasing gegenüber Kauf mit Eigen- oder Fremdfinanzierung vorteilhaft ist, muss im Einzelfall anhand eines Finanzplans mit allen Ein- und Auszahlungen der Alternativen geprüft werden; das Argument, Leasing erweitere den Verschuldungsspielraum, sieht die Literatur kritisch.",
+   "schlagworte": [
+    "Vorteilhaftigkeit",
+    "Leasing vs Kauf",
+    "Verschuldungsspielraum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leasing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leasing-40697",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-9",
+   "art": "formel",
+   "aussage": "Prüfung der Grundmietzeit (Vollamortisation ohne Option): Nutzungsdauer 10 Jahre, Grundmietzeit 5 Jahre → `\\frac{5}{10} = 50\\,\\%` (zwischen 40 und 90 %) → Zurechnung beim Leasinggeber; Grundmietzeit 3 Jahre → 30 % → beim Leasingnehmer.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Grundmietzeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leasing-uebungen-10",
+   "art": "formel",
+   "aussage": "Barwertvergleich (vor Steuern): drei nachschüssige Leasingraten von je 20.000 € bei 6 % Kalkulationszins haben den Barwert `\\sum_{t=1}^{3} \\frac{20.000}{1{,}06^t} \\approx 53.460{,}24` €; liegt der Kaufpreis bei 50.000 € (ohne Restwert), ist der Kauf in diesem Vergleich günstiger.",
+   "schlagworte": [
+    "Barwert",
+    "Leasing vs Kauf",
+    "Rechenbeispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leasing-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Beim Annuitätendarlehen sinkt mit der laufenden Tilgung die zinspflichtige Schuld: Der Zinsanteil nimmt ab, der Tilgungsanteil steigt um die ersparten Zinsen.",
+   "schlagworte": [
+    "ersparte Zinsen",
+    "Annuitätendarlehen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätendarlehen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetendarlehen-52796",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Das Annuitätendarlehen hat für den Schuldner den Vorteil einer konstanten Liquiditätsbelastung; weil die Schuld später zurückgeführt wird, zahlt er insgesamt aber mehr Zinsen als bei einem Ratenkredit.",
+   "schlagworte": [
+    "Annuitätendarlehen",
+    "Ratenkredit",
+    "Zinslast"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaet-27107",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-13",
+   "art": "methode",
+   "aussage": "In der Kreditfinanzierung liefert der Wiedergewinnungsfaktor die konstante jährliche Annuität, mit der ein Annuitätenkredit einschließlich Zinsen während der Laufzeit vollständig zurückgezahlt wird.",
+   "schlagworte": [
+    "Annuitätenkredit",
+    "Tilgung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wiedergewinnungsfaktor",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wiedergewinnungsfaktor-49017",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leasing-uebungen-14",
+   "art": "definition",
+   "aussage": "Der Barwert ist der heutige Wert zukünftiger Zahlungen bei einem bestimmten Zinssatz; dadurch werden Zahlungen zu verschiedenen Zeitpunkten vergleichbar.",
+   "schlagworte": [
+    "Barwert",
+    "Gegenwartswert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Barwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/barwert-27685",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

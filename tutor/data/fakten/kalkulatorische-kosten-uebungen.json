@@ -1,0 +1,195 @@
+{
+ "thema": "kalkulatorische-kosten-uebungen",
+ "name": "Kalkulatorische Kosten üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kalkulatorische-kosten-uebungen-1",
+   "art": "definition",
+   "aussage": "Kalkulatorische Kosten sind der Oberbegriff für Anderskosten und Zusatzkosten.",
+   "schlagworte": [
+    "kalkulatorische Kosten",
+    "Anderskosten",
+    "Zusatzkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorische Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-kosten-37324",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Zusatzkosten sind Kosten ohne Aufwandscharakter (in der Finanzbuchhaltung nicht als Aufwand gebucht), z. B. kalkulatorischer Unternehmerlohn und kalkulatorische Zinsen auf Eigenkapital.",
+   "schlagworte": [
+    "Zusatzkosten",
+    "Unternehmerlohn",
+    "Eigenkapitalzinsen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kosten-39327",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Anderskosten sind Kosten, denen Aufwand mit abweichendem Wertansatz gegenübersteht, z. B. kalkulatorische Abschreibungen, Zinsen auf Fremdkapital und Wagnisse.",
+   "schlagworte": [
+    "Anderskosten",
+    "Wagnisse"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kosten-39327",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-4",
+   "art": "methode",
+   "aussage": "Kalkulatorische Abschreibungen weichen von den bilanziellen ab: Wertansatz sind die Wiederbeschaffungskosten statt der Anschaffungskosten, der Verlauf ist proportional (nicht z. B. degressiv), und der Zeitraum ist die tatsächliche Einsatzdauer statt der steuerlichen Nutzungsdauer.",
+   "schlagworte": [
+    "kalkulatorische Abschreibung",
+    "Wiederbeschaffungskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorische Abschreibungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-abschreibungen-37394",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-5",
+   "art": "formel",
+   "aussage": "Lineare kalkulatorische Abschreibung je Periode = (Wiederbeschaffungswert - Restwert) / betriebsgewöhnliche Nutzungsdauer.",
+   "schlagworte": [
+    "Formel",
+    "linear"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-6",
+   "art": "formel",
+   "aussage": "Kalkulatorische Zinsen = (betriebsnotwendiges Vermögen - Abzugskapital) \\cdot Kalkulationszinssatz; betriebsfremde Vermögensteile (z. B. unbebaute Grundstücke, Wertpapiere) werden vorher ausgesondert, Abzugskapital sind zinsfrei geltende Mittel wie Lieferantenkredite.",
+   "schlagworte": [
+    "Abzugskapital",
+    "betriebsnotwendig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorische Zinsen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-zinsen-40705",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-7",
+   "art": "definition",
+   "aussage": "Der kalkulatorische Unternehmerlohn ist eine Zusatzkostenart für die leitende Tätigkeit von Unternehmern ohne feste Entlohnung (z. B. Einzelkaufleute, Gesellschafter-Geschäftsführer in Personengesellschaften); auch ohne feste Entlohnung mitarbeitende Angehörige können kalkulatorisch berücksichtigt werden.",
+   "schlagworte": [
+    "Unternehmerlohn",
+    "Einzelkaufmann",
+    "Personengesellschaft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorischer Unternehmerlohn",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorischer-unternehmerlohn-39725",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-8",
+   "art": "methode",
+   "aussage": "Der kalkulatorische Unternehmerlohn erfasst den Nutzenentgang, weil der Unternehmer anderswo tätig sein könnte (Opportunitätskosten); nach den LSP bemisst er sich am Durchschnittsgehalt eines Angestellten mit gleichwertiger Tätigkeit in einem Unternehmen gleichen Standorts, Geschäftszweigs und gleicher Bedeutung.",
+   "schlagworte": [
+    "Unternehmerlohn",
+    "Opportunitätskosten",
+    "LSP"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorischer Unternehmerlohn",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorischer-unternehmerlohn-39725",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Eine kalkulatorische Miete entfällt, wenn für die genutzten Räume bereits anteilig kalkulatorische Abschreibungen, kalkulatorische Zinsen, Erhaltungsaufwand und Gebäudeversicherung verrechnet werden.",
+   "schlagworte": [
+    "kalkulatorische Miete",
+    "Doppelverrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kalkulatorische Miete",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-miete-53044",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Das allgemeine Unternehmerwagnis wird durch den Unternehmergewinn abgegolten; als kalkulatorische Wagnisse werden nur kalkulierbare Einzelwagnisse verrechnet, deren Ursache und Höhe sich ermitteln lassen.",
+   "schlagworte": [
+    "Wagnisse",
+    "Unternehmerwagnis",
+    "Einzelwagnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wagnisse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wagnisse-47400",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-11",
+   "art": "methode",
+   "aussage": "Kalkulatorische Einzelwagnisse und typische Bezugsbasen: Ausschusswagnis (Erfahrungssätze in % des Wareneinsatzes), Beständewagnis (in % des Warenumschlags), Debitorenwagnis (in % des mittleren Forderungsbestands), Entwicklungs- und Gewährleistungswagnis (in % der Herstellkosten).",
+   "schlagworte": [
+    "Beständewagnis",
+    "Debitorenwagnis",
+    "Gewährleistungswagnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wagnisse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wagnisse-47400",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-12",
+   "art": "formel",
+   "aussage": "Betriebsnotwendiges Kapital: `BNK = \\text{betriebsnotwendiges Vermögen} - \\text{Abzugskapital}`; Abzugskapital sind zinsfrei überlassene Mittel wie Verbindlichkeiten aus Lieferungen und Leistungen und erhaltene Anzahlungen.",
+   "schlagworte": [
+    "betriebsnotwendiges Kapital",
+    "Abzugskapital",
+    "Anzahlungen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: betriebsnotwendiges Kapital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsnotwendiges-kapital-31582",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kalkulatorische-kosten-uebungen-13",
+   "art": "formel",
+   "aussage": "Überleitung: `\\text{Kosten} = \\text{Aufwand} - \\text{neutraler Aufwand} - \\text{Aufwand für Anderskosten} + \\text{Anderskosten} + \\text{Zusatzkosten}`.",
+   "schlagworte": [
+    "Überleitung",
+    "Kosten aus Aufwand"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

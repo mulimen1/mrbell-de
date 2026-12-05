@@ -52,6 +52,10 @@ export const LERNEN = {
 "Annuitätenmethode",
 "die Annuitätenmethode – mit einem Investitionsvergleich und dem Kapitalwiedergewinnungsfaktor"
 ],
+"anschaffungskosten-uebungen": [
+"Anschaffungskosten Übungen",
+"wie man Anschaffungskosten berechnet – mit Übungsaufgaben zu Rabatt, Skonto, Nebenkosten, Vorsteuer und Grundstückskauf"
+],
 "anschaffungskosten": [
 "Anschaffungskosten berechnen",
 "die Berechnung von Anschaffungskosten nach § 255 HGB – mit Rabatt, Skonto, Nebenkosten und den passenden Buchungssätzen an einem Beispiel"
@@ -63,6 +67,14 @@ export const LERNEN = {
 "anzahlungen-buchen": [
 "Anzahlungen buchen",
 "das Buchen von geleisteten und erhaltenen Anzahlungen – mit Umsatzsteuer, Schlussrechnung und einem durchgerechneten Beispiel"
+],
+"anzahlungen-uebungen": [
+"Anzahlungen Übungen",
+"wie man Anzahlungen bucht – mit Übungsaufgaben zu erhaltenen und geleisteten Anzahlungen, Umsatzsteuer, Schlussrechnung und Bilanzausweis"
+],
+"arbeitslosenquote-uebungen": [
+"Arbeitslosenquote Übungen",
+"die Arbeitslosenquote – mit Übungsaufgaben zu Erwerbsquote, Prozentpunkten und Arten der Arbeitslosigkeit"
 ],
 "arbeitslosigkeit": [
 "Arten der Arbeitslosigkeit",
@@ -88,6 +100,18 @@ export const LERNEN = {
 "Barwert und Abzinsen",
 "den Barwert und das Abzinsen – mit Abzinsungsfaktor, Rentenbarwertfaktor und Beispielen"
 ],
+"barwert-uebungen": [
+"Barwert Übungen",
+"den Barwert – mit Übungsaufgaben zu Abzinsen, Rentenbarwertfaktor, ewiger Rente, Angebotsvergleich und Abzinsungstabelle"
+],
+"bayes-uebungen": [
+"Bayes Übungen",
+"Satz von Bayes – mit Übungsaufgaben zu bedingter Wahrscheinlichkeit, Vierfeldertafel, totaler Wahrscheinlichkeit, Qualitätsprüfung und Unabhängigkeit"
+],
+"bcg-matrix-uebungen": [
+"BCG-Matrix Übungen",
+"die BCG-Matrix – mit Übungsaufgaben zu relativem Marktanteil, Marktwachstum, Einordnung in Stars, Cash Cows, Question Marks und Poor Dogs und Normstrategien"
+],
 "bcg-matrix": [
 "BCG-Matrix",
 "die BCG-Matrix – mit einem Portfolio-Beispiel, der Berechnung des relativen Marktanteils und den Normstrategien"
@@ -104,6 +128,10 @@ export const LERNEN = {
 "Bestandsveränderungen buchen",
 "das Buchen von Bestandsveränderungen – Mehr- und Minderbestand an fertigen und unfertigen Erzeugnissen und den Abschluss über die GuV an einem Beispiel"
 ],
+"bestandsveraenderungen-uebungen": [
+"Bestandsveränderungen Übungen",
+"wie man Bestandsveränderungen an fertigen und unfertigen Erzeugnissen bucht – mit Übungsaufgaben zu Mehrbestand, Minderbestand und GuV"
+],
 "bestellpunktverfahren": [
 "Bestellpunktverfahren und Sicherheitsbestand",
 "das Bestellpunktverfahren – Meldebestand, Sicherheitsbestand und Höchstbestand an einem durchgerechneten Lagerbeispiel"
@@ -112,9 +140,17 @@ export const LERNEN = {
 "Betriebsabrechnungsbogen (BAB)",
 "den Betriebsabrechnungsbogen – mit einem Beispiel zur Verteilung der Gemeinkosten und zur Berechnung der Zuschlagssätze"
 ],
+"betriebsergebnis-uebungen": [
+"Betriebsergebnis Übungen",
+"das Betriebsergebnis – mit Übungsaufgaben zur Abgrenzungsrechnung, Ergebnistabelle und zu Gesamt- und Umsatzkostenverfahren"
+],
 "betriebsergebnis": [
 "Betriebsergebnis",
 "das Betriebsergebnis – Berechnung in der Kostenrechnung mit Ergebnistabelle und aus der GuV an einem durchgerechneten Beispiel"
+],
+"bezugsrecht-uebungen": [
+"Bezugsrecht Übungen",
+"die Kapitalerhöhung und das Bezugsrecht – mit Übungsaufgaben zu Bezugsverhältnis, Bezugsrechtswert, Mischkurs und Opération blanche"
 ],
 "bilanz-uebungen": [
 "Bilanz Übungen",
@@ -132,6 +168,10 @@ export const LERNEN = {
 "Bilanzkennzahlen Übungen",
 "Bilanzkennzahlen – mit Übungsaufgaben zu Eigenkapitalquote, Anlagendeckung, Liquidität und Rentabilität"
 ],
+"binomialverteilung-uebungen": [
+"Binomialverteilung Übungen",
+"Binomialverteilung – mit Übungsaufgaben zu P(X = k), P(X ≤ k), mindestens einmal, Erwartungswert, Varianz und Qualitätskontrolle"
+],
 "binomialverteilung": [
 "Binomialverteilung",
 "die Binomialverteilung – mit Formel, Erwartungswert, Varianz und einem durchgerechneten Beispiel aus dem Vertrieb"
@@ -143,6 +183,10 @@ export const LERNEN = {
 "break-even": [
 "Break-even-Point",
 "den Break-even-Point – mit Formel, durchgerechnetem Beispiel und der grafischen Lösung"
+],
+"break-even-uebungen": [
+"Break-even-Übungen",
+"den Break-even-Point – mit Übungsaufgaben zu Gewinnschwelle, Sicherheitsabstand, Preisänderung und Mehrproduktfall"
 ],
 "bruttoinlandsprodukt": [
 "Bruttoinlandsprodukt (BIP)",
@@ -168,6 +212,10 @@ export const LERNEN = {
 "Businessplan",
 "den Aufbau eines Businessplans und den Finanzplan – Kapitalbedarf, Finanzierung, Rentabilitätsvorschau und Liquiditätsplan an einem Gründungsbeispiel"
 ],
+"capm-uebungen": [
+"CAPM Übungen",
+"das CAPM – mit Übungsaufgaben zu erwarteter Rendite, Beta, Wertpapierlinie und Portfolio-Beta"
+],
 "capm": [
 "CAPM und Beta-Faktor",
 "das CAPM und den Beta-Faktor – mit Beta-Berechnung aus Renditen, Wertpapiermarktlinie und einem durchgerechneten Beispiel"
@@ -188,6 +236,10 @@ export const LERNEN = {
 "Change Management",
 "Change Management – das 3-Phasen-Modell nach Lewin, die 8 Stufen nach Kotter und den Umgang mit Widerstand an einem Beispiel mit Kraftfeldanalyse"
 ],
+"cobb-douglas-uebungen": [
+"Cobb-Douglas Übungen",
+"die Cobb-Douglas-Produktionsfunktion – mit Übungsaufgaben zu Output, Grenzprodukten, Skalenerträgen, Produktionselastizitäten und Minimalkostenkombination"
+],
 "controlling": [
 "Controlling",
 "Controlling – mit Regelkreis, operativem und strategischem Controlling und einem Soll-Ist-Vergleich mit Abweichungsanalyse und Forecast"
@@ -196,9 +248,17 @@ export const LERNEN = {
 "Customer Journey",
 "die Customer Journey – mit Phasen, Touchpoints, Conversion-Raten und Attribution an einem durchgerechneten Beispiel"
 ],
+"customer-lifetime-value-uebungen": [
+"Customer Lifetime Value Übungen",
+"den Customer Lifetime Value – mit Übungsaufgaben zu Abzinsung, Kundenbindungsrate, Akquisekosten und Segmentvergleich"
+],
 "customer-lifetime-value": [
 "Customer Lifetime Value (CLV)",
 "den Customer Lifetime Value – mit Bindungsrate, Abzinsung und Akquisekosten an einem durchgerechneten Beispiel"
+],
+"dcf-uebungen": [
+"DCF-Verfahren Übungen",
+"das DCF-Verfahren – mit Übungsaufgaben zu WACC, Free Cashflows, Terminal Value, Unternehmenswert und Wert je Aktie"
 ],
 "dcf-verfahren": [
 "DCF-Verfahren (Unternehmensbewertung)",
@@ -236,9 +296,17 @@ export const LERNEN = {
 "Doppelte Buchführung",
 "die doppelte Buchführung – mit einem Beispiel von der Eröffnungsbilanz bis zur Schlussbilanz"
 ],
+"ebit-ebitda-uebungen": [
+"EBIT und EBITDA Übungen",
+"EBIT und EBITDA – mit Übungsaufgaben zu Margen, EV/EBITDA und bereinigten Kennzahlen"
+],
 "ebit-ebitda": [
 "EBIT und EBITDA",
 "EBIT und EBITDA – Berechnung von oben und unten an einer Beispiel-GuV, inklusive Margen und bereinigtem EBIT"
+],
+"effektivzins-uebungen": [
+"Effektivzins Übungen",
+"den Effektivzins – mit Übungsaufgaben zu Disagio, unterjähriger Verzinsung, Gebühren, Angebotsvergleich und Skonto"
 ],
 "effektivzins": [
 "Effektivzins",
@@ -264,9 +332,17 @@ export const LERNEN = {
 "Eröffnungsbilanz und Schlussbilanz",
 "die Eröffnungsbilanz und die Schlussbilanz – mit Bilanzidentität, EBK und SBK an einem durchgerechneten Geschäftsjahr"
 ],
+"erwartungswert-uebungen": [
+"Erwartungswert Übungen",
+"Erwartungswert und Varianz – mit Übungsaufgaben zu Zufallsvariablen, Glücksspiel, Entscheidung unter Risiko und linearer Transformation"
+],
 "erwartungswert": [
 "Erwartungswert",
 "den Erwartungswert – mit Formel, Rechenregeln und einem durchgerechneten Beispiel zu einer Entscheidung unter Unsicherheit"
+],
+"externe-effekte-uebungen": [
+"Externe Effekte Übungen",
+"externe Effekte – mit Übungsaufgaben zu sozialen Grenzkosten, sozialem Optimum, Wohlfahrtsverlust, Pigou-Steuer und Subvention"
 ],
 "externe-effekte": [
 "Externe Effekte",
@@ -304,6 +380,10 @@ export const LERNEN = {
 "Geldpolitik der EZB",
 "die Geldpolitik der EZB – Leitzinsen, Instrumente, Transmissionsmechanismus und die Taylor-Regel an einem Beispiel"
 ],
+"geldschoepfung-uebungen": [
+"Geldschöpfung Übungen",
+"die Geldschöpfung – mit Übungsaufgaben zu Multiplikator, Mindestreserve, Bargeldquote und M1 bis M3"
+],
 "geringwertige-wirtschaftsgueter": [
 "Geringwertige Wirtschaftsgüter (GWG)",
 "geringwertige Wirtschaftsgüter – die GWG-Grenzen, den Sammelposten und das Wahlrecht an einem durchgerechneten Beispiel"
@@ -316,13 +396,29 @@ export const LERNEN = {
 "Gewinn- und Verlustrechnung (GuV)",
 "die Gewinn- und Verlustrechnung – mit einem Beispiel zu Gesamt- und Umsatzkostenverfahren"
 ],
+"gewinnmaximierung-uebungen": [
+"Gewinnmaximierung Übungen",
+"die Gewinnmaximierung – mit Übungsaufgaben zu Preis gleich Grenzkosten, Betriebsminimum, Betriebsoptimum und Angebotskurve"
+],
+"gewinnvergleichsrechnung-uebungen": [
+"Gewinnvergleichsrechnung Übungen",
+"die Gewinnvergleichsrechnung – mit Übungsaufgaben zu Durchschnittsgewinn, kritischer Menge, Erweiterung, Ersatz und Grenzen"
+],
 "gewinnvergleichsrechnung": [
 "Gewinnvergleichsrechnung",
 "die Gewinnvergleichsrechnung – mit einem durchgerechneten Anlagenvergleich und dem Unterschied zur Kostenvergleichsrechnung"
 ],
+"gini-koeffizient-uebungen": [
+"Gini-Koeffizient Übungen",
+"Lorenzkurve und Gini-Koeffizient – mit Übungsaufgaben zu kumulierten Anteilen, Trapezflächen, Deutung und Ländervergleich"
+],
 "goldene-bilanzregel": [
 "Goldene Bilanzregel und Anlagendeckungsgrad",
 "die goldene Bilanzregel und die Anlagendeckungsgrade I bis III – an einer Beispielbilanz durchgerechnet und interpretiert"
+],
+"grenzkosten-uebungen": [
+"Grenzkosten Übungen",
+"Grenzkosten – mit Übungsaufgaben zu Kostentabelle, Ableitung, Stückkostenminimum und Preis gleich Grenzkosten"
 ],
 "grenzkosten": [
 "Grenzkosten",
@@ -356,9 +452,17 @@ export const LERNEN = {
 "Handelsspanne und Kalkulationsfaktor",
 "die Handelsspanne, den Kalkulationszuschlag und den Kalkulationsfaktor – mit Umrechnung zwischen den Kennzahlen an einem Beispiel"
 ],
+"haushaltsoptimum-uebungen": [
+"Haushaltsoptimum Übungen",
+"das Haushaltsoptimum – mit Übungsaufgaben zu Budgetgerade, Grenzrate der Substitution, Cobb-Douglas-Optimum, Preis- und Einkommensänderung"
+],
 "haushaltsoptimum": [
 "Haushaltsoptimum (Nutzenmaximierung)",
 "das Haushaltsoptimum und die Nutzenmaximierung – mit Tangentialbedingung, 2. Gossenschem Gesetz und einem durchgerechneten Beispiel"
+],
+"herstellungskosten-uebungen": [
+"Herstellungskosten Übungen",
+"die Herstellungskosten nach HGB – mit Übungsaufgaben zu Wertuntergrenze, Wertobergrenze, Wahlrechten und Vertriebskosten"
 ],
 "herstellungskosten": [
 "Herstellungskosten (HGB)",
@@ -367,6 +471,10 @@ export const LERNEN = {
 "herzberg-zwei-faktoren-theorie": [
 "Zwei-Faktoren-Theorie nach Herzberg",
 "die Zwei-Faktoren-Theorie nach Herzberg – Hygienefaktoren und Motivatoren, Unterschied zu Maslow und Kritik an einem Praxisbeispiel"
+],
+"hypothesentest-uebungen": [
+"Hypothesentest Übungen",
+"Hypothesentest – mit Übungsaufgaben zu H₀ und H₁, Gauß-Test, kritischem Wert, Fehler 1. und 2. Art und p-Wert"
 ],
 "hypothesentest": [
 "Hypothesentest",
@@ -416,6 +524,10 @@ export const LERNEN = {
 "Kaizen",
 "Kaizen – mit PDCA-Zyklus, Abgrenzung zu KVP und Innovation und einem durchgerechneten Verbesserungsbeispiel"
 ],
+"kalkulatorische-kosten-uebungen": [
+"Kalkulatorische Kosten Übungen",
+"die kalkulatorischen Kosten – mit Übungsaufgaben zu Abschreibung, Zinsen, Unternehmerlohn, Miete, Wagnissen und Abgrenzung"
+],
 "kalkulatorische-kosten": [
 "Kalkulatorische Kosten",
 "kalkulatorische Kosten – Abschreibung, Zinsen, Unternehmerlohn, Miete und Wagnisse sowie den Unterschied zwischen Anderskosten und Zusatzkosten an einem Beispiel"
@@ -427,6 +539,10 @@ export const LERNEN = {
 "kapitalerhoehung": [
 "Kapitalerhöhung",
 "die Kapitalerhöhung – Arten nach Aktiengesetz, Bezugsverhältnis, Mischkurs und Wert des Bezugsrechts sowie die Buchung mit Agio an einem Beispiel"
+],
+"kapitalkonsolidierung-uebungen": [
+"Kapitalkonsolidierung Übungen",
+"wie die Kapitalkonsolidierung funktioniert – mit Übungsaufgaben zu Firmenwert, stillen Reserven, Minderheiten und Konzernbilanz"
 ],
 "kapitalwertmethode-uebungen": [
 "Kapitalwertmethode Übungen",
@@ -440,6 +556,10 @@ export const LERNEN = {
 "Kernkompetenzen",
 "Kernkompetenzen nach Prahalad und Hamel – die drei Kriterien, VRIO und eine Bewertung von Fähigkeiten an einem Beispielunternehmen"
 ],
+"kombinatorik-uebungen": [
+"Kombinatorik Übungen",
+"Kombinatorik – mit Übungsaufgaben zu Permutation, Variation, Kombination, Lotto und dem Entscheidungsbaum zur Formelwahl"
+],
 "kommunikationspolitik": [
 "Kommunikationspolitik",
 "die Kommunikationspolitik – Instrumente, Werbeplanung, Budgetmethoden, TKP und ROAS an einem durchgerechneten Kampagnenbeispiel"
@@ -447,6 +567,14 @@ export const LERNEN = {
 "komparativer-kostenvorteil": [
 "Komparativer Kostenvorteil (Ricardo)",
 "den komparativen Kostenvorteil nach Ricardo – absoluter vs. komparativer Vorteil, Opportunitätskosten, Terms of Trade und Handelsgewinn an einem Zwei-Länder-Beispiel"
+],
+"komparativer-vorteil-uebungen": [
+"Komparativer Vorteil Übungen",
+"den komparativen Kostenvorteil – mit Übungsaufgaben zu Opportunitätskosten, Spezialisierung, Tauschverhältnis und Handelsgewinn"
+],
+"konfidenzintervall-uebungen": [
+"Konfidenzintervall Übungen",
+"Konfidenzintervall – mit Übungsaufgaben zu Mittelwert, Stichprobenstandardabweichung, Anteilswert, Stichprobenumfang und Konfidenzniveau"
 ],
 "konfidenzintervall": [
 "Konfidenzintervall",
@@ -460,6 +588,10 @@ export const LERNEN = {
 "Konsumentenrente und Produzentenrente",
 "Konsumentenrente und Produzentenrente – mit einem durchgerechneten Beispiel zu Wohlfahrt und Wohlfahrtsverlust"
 ],
+"kontenabschluss-uebungen": [
+"Kontenabschluss Übungen",
+"wie man Konten abschließt – Bestandskonten über das Schlussbilanzkonto, Erfolgskonten über die GuV und das Eigenkapital – mit Übungsaufgaben"
+],
 "kontokorrentkredit": [
 "Kontokorrentkredit",
 "den Kontokorrentkredit – Kreditlinie, Zinsberechnung nach Tagen mit Überziehungszins und den Vergleich zum Darlehen an einem Beispiel"
@@ -468,6 +600,10 @@ export const LERNEN = {
 "Konzernabschluss und Kapitalkonsolidierung",
 "den Konzernabschluss und die Kapitalkonsolidierung nach der Neubewertungsmethode – mit Firmenwert, latenten Steuern und Minderheiten an einem durchgerechneten Beispiel"
 ],
+"korrelation-uebungen": [
+"Korrelationskoeffizient Übungen",
+"den Korrelationskoeffizienten – mit Übungsaufgaben zu Kovarianz, Bravais-Pearson, Spearman und Scheinkorrelation"
+],
 "korrelation": [
 "Korrelation",
 "die Korrelation – den Korrelationskoeffizienten nach Bravais-Pearson und Spearman an einem Beispiel berechnen und richtig interpretieren"
@@ -475,6 +611,14 @@ export const LERNEN = {
 "kostenartenrechnung": [
 "Kostenartenrechnung",
 "die Kostenartenrechnung – Einteilung der Kostenarten und die Ermittlung des Materialverbrauchs per Inventur-, Skontrations- und retrograder Methode an einem Beispiel"
+],
+"kostenaufloesung-uebungen": [
+"Kostenauflösung Übungen",
+"die Kostenauflösung – mit Übungsaufgaben zu Hoch-Tief-Methode, Kostenfunktion, Stückkosten und Mischkosten"
+],
+"kostenfunktion-uebungen": [
+"Kostenfunktion Übungen",
+"die Kostenfunktion – mit Übungsaufgaben zu Stückkosten, Gewinnfunktion, Gewinnschwelle und sprungfixen Kosten"
 ],
 "kostenfunktion": [
 "Kostenfunktion",
@@ -500,13 +644,25 @@ export const LERNEN = {
 "Kostenvergleichsrechnung",
 "die Kostenvergleichsrechnung – mit kalkulatorischen Zinsen, Abschreibung und kritischer Menge an einem Beispiel"
 ],
+"lagerkennzahlen-uebungen": [
+"Lagerkennzahlen Übungen",
+"Lagerkennzahlen – mit Übungsaufgaben zu Lagerbestand, Umschlagshäufigkeit, Lagerdauer, Lagerzinsen und Meldebestand"
+],
 "lagerkennzahlen": [
 "Lagerumschlagshäufigkeit und Lagerkennzahlen",
 "die Lagerumschlagshäufigkeit mit durchschnittlichem Lagerbestand, Lagerdauer, Lagerzinssatz und Reichweite an einem durchgerechneten Beispiel"
 ],
+"lagrange-uebungen": [
+"Lagrange-Methode Übungen",
+"die Lagrange-Methode – mit Übungsaufgaben zu Lagrange-Funktion, Nutzenmaximierung, Kostenminimierung und Multiplikator"
+],
 "lagrange": [
 "Lagrange-Methode (Optimierung unter Nebenbedingungen)",
 "die Lagrange-Methode – Lagrange-Funktion aufstellen, Gleichungssystem lösen und den Multiplikator λ als Schattenpreis deuten an einem Wiwi-Beispiel"
+],
+"latente-steuern-uebungen": [
+"Latente Steuern Übungen",
+"wie man latente Steuern berechnet und bucht – mit Übungsaufgaben zu aktiven und passiven latenten Steuern, Steuersatz und Saldierung"
 ],
 "latente-steuern": [
 "Latente Steuern",
@@ -515,6 +671,10 @@ export const LERNEN = {
 "lean-management": [
 "Lean Management",
 "Lean Management – mit den fünf Prinzipien, den sieben Verschwendungsarten und einer durchgerechneten Wertstromanalyse mit Kundentakt und Durchlaufzeit"
+],
+"leasing-uebungen": [
+"Leasing oder Kredit Übungen",
+"Leasing oder Kredit – mit Übungsaufgaben zu Leasingraten, Tilgungsplan, Barwertvergleich, Restwert und Liquidität"
 ],
 "leasing": [
 "Leasing (Finanzierung)",
@@ -528,13 +688,25 @@ export const LERNEN = {
 "Leverage-Effekt",
 "den Leverage-Effekt – mit einem Beispiel, wie sich die Eigenkapitalrentabilität bei steigender Verschuldung verändert"
 ],
+"lieferantenkredit-uebungen": [
+"Lieferantenkredit Übungen",
+"den Lieferantenkredit – mit Übungsaufgaben zu Skonto als Jahreszins, Vergleich mit dem Kontokorrent und Entscheidung"
+],
 "lieferantenkredit": [
 "Lieferantenkredit (Skonto als Zins)",
 "den Lieferantenkredit – wie man aus Skonto den Jahreszins berechnet und entscheidet, ob sich Skontoziehen mit Bankkredit lohnt"
 ],
+"liquiditaetsgrade-uebungen": [
+"Liquiditätsgrade Übungen",
+"Liquiditätsgrade – mit Übungsaufgaben zu Liquidität 1., 2. und 3. Grades und Working Capital"
+],
 "liquiditaetsgrade": [
 "Liquiditätsgrade",
 "die Liquiditätsgrade 1., 2. und 3. Grades – mit einem Bilanzbeispiel, das ich selbst berechne und interpretiere"
+],
+"liquiditaetsplanung-uebungen": [
+"Liquiditätsplan Übungen",
+"den Liquiditätsplan – mit Übungsaufgaben zu Einzahlungen, Auszahlungen, Unterdeckung, Kreditbedarf und Maßnahmen"
 ],
 "liquiditaetsplanung": [
 "Liquiditätsplanung",
@@ -559,6 +731,10 @@ export const LERNEN = {
 "marketing-mix": [
 "Marketing-Mix (4P)",
 "den Marketing-Mix mit den 4P und 7P – mit einem durchgespielten Beispiel einer Produkteinführung"
+],
+"marktanteil-uebungen": [
+"Marktanteil Übungen",
+"den Marktanteil – mit Übungsaufgaben zu Marktvolumen, relativem Marktanteil, Sättigungsgrad und Wachstum"
 ],
 "marktformen": [
 "Marktformen",
@@ -600,29 +776,61 @@ export const LERNEN = {
 "Mindestpreis und Höchstpreis",
 "Mindestpreis und Höchstpreis – Wirksamkeit, Überschuss, Mangel und Wohlfahrtsverlust an einem durchgerechneten Marktbeispiel"
 ],
+"mittelwert-median-uebungen": [
+"Mittelwert Median Übungen",
+"Mittelwert, Median und Modus – mit Übungsaufgaben zu gewichtetem Mittel, geometrischem Mittel und Ausreißern"
+],
+"monopol-uebungen": [
+"Monopol Übungen",
+"das Monopol – mit Übungsaufgaben zu Grenzerlös, Cournot-Punkt, Monopolgewinn und Wohlfahrtsverlust"
+],
 "monopol": [
 "Monopol",
 "das Monopol – mit Cournot-Punkt, Grenzerlös gleich Grenzkosten und Wohlfahrtsverlust an einem durchgerechneten Beispiel"
+],
+"multiplikator-uebungen": [
+"Multiplikator Übungen",
+"den Multiplikator – mit Übungsaufgaben zu Konsumfunktion, Gleichgewichtseinkommen, Investitionsmultiplikator, Staatsausgaben- und Steuermultiplikator"
 ],
 "multiplikator": [
 "Multiplikator (Keynes)",
 "den keynesianischen Multiplikator – mit Ausgaben- und Steuermultiplikator und dem Haavelmo-Theorem an einem durchgerechneten Beispiel"
 ],
+"nash-gleichgewicht-uebungen": [
+"Nash-Gleichgewicht Übungen",
+"das Nash-Gleichgewicht – mit Übungsaufgaben zu dominanten Strategien, Gefangenendilemma, Koordinationsspiel und Spielen ohne Gleichgewicht"
+],
 "nash-gleichgewicht": [
 "Nash-Gleichgewicht",
 "das Nash-Gleichgewicht – mit Unterstreichmethode, mehreren Gleichgewichten und der Berechnung gemischter Strategien an einem durchgerechneten Beispiel"
+],
+"netzplantechnik-uebungen": [
+"Netzplan Übungen",
+"das Berechnen eines Netzplans – mit Übungsaufgaben zu Vorwärts- und Rückwärtsrechnung, Puffern, kritischem Pfad und Verzögerung"
 ],
 "netzplantechnik": [
 "Netzplantechnik",
 "die Netzplantechnik – mit Vorwärts- und Rückwärtsrechnung, Gesamtpuffer, freiem Puffer und kritischem Pfad an einem durchgerechneten Projekt"
 ],
+"niederstwertprinzip-uebungen": [
+"Niederstwertprinzip Übungen",
+"wie das Niederstwertprinzip im Umlaufvermögen und Anlagevermögen angewendet wird – mit Übungen zu Abschreibung, Wertaufholung und Wertpapieren"
+],
 "niederstwertprinzip": [
 "Niederstwertprinzip",
 "das Niederstwertprinzip – strenges und gemildertes Niederstwertprinzip, außerplanmäßige Abschreibung und Wertaufholung an einem Beispiel"
 ],
+"normalverteilung-uebungen": [
+"Normalverteilung Übungen",
+"Normalverteilung – mit Übungsaufgaben zu z-Wert, Tabelle, Intervall, Quantil, Anteil über Grenzwert und Sigma-Regeln"
+],
 "normalverteilung": [
 "Normalverteilung",
 "die Normalverteilung – mit Standardisierung, Φ-Tabelle und Quantilen an einem durchgerechneten Beispiel"
+],
+"nutzwertanalyse-uebungen": [
+"Nutzwertanalyse Übungen",
+"die Nutzwertanalyse – mit Übungsaufgaben zu Gewichtung, Punktevergabe, Nutzwert, Rangfolge, Sensitivität und Kritik"
 ],
 "nutzwertanalyse": [
 "Nutzwertanalyse",
@@ -656,6 +864,10 @@ export const LERNEN = {
 "Optimale Bestellmenge (Andler-Formel)",
 "die optimale Bestellmenge mit der Andler-Formel – mit einem durchgerechneten Beispiel und dem Vergleich von Bestell- und Lagerhaltungskosten"
 ],
+"optimales-produktionsprogramm-uebungen": [
+"Optimales Produktionsprogramm Übungen",
+"das optimale Produktionsprogramm – mit Übungsaufgaben zu Engpass, relativem Deckungsbeitrag und Gewinn"
+],
 "optimales-produktionsprogramm": [
 "Optimales Produktionsprogramm (Engpass)",
 "das optimale Produktionsprogramm – mit und ohne Engpass, inklusive relativem Deckungsbeitrag an einem Beispiel"
@@ -663,6 +875,10 @@ export const LERNEN = {
 "organisationsformen": [
 "Organisationsformen (Linien-, Stab-, Matrixorganisation)",
 "die Organisationsformen Einlinien-, Mehrlinien-, Stablinien-, Sparten- und Matrixorganisation – mit Vor- und Nachteilen an einem Unternehmensbeispiel"
+],
+"personalbedarf-uebungen": [
+"Personalbedarf Übungen",
+"den Personalbedarf – mit Übungsaufgaben zu Bruttobedarf, Nettobedarf, Schichtbetrieb und Fluktuationsrate"
 ],
 "personalbedarfsplanung": [
 "Personalbedarfsplanung",
@@ -688,9 +904,17 @@ export const LERNEN = {
 "Porters Five Forces",
 "Porters Five Forces – mit einer durchgespielten Branchenanalyse an einem Beispiel"
 ],
+"portfolio-uebungen": [
+"Portfoliotheorie Übungen",
+"die Portfoliotheorie – mit Übungsaufgaben zu Portfoliorendite, Varianz mit Korrelation, Diversifikation und Sharpe-Ratio"
+],
 "portfoliotheorie": [
 "Portfoliotheorie (Markowitz)",
 "die Portfoliotheorie nach Markowitz – mit Portfoliorisiko, Korrelation und Minimum-Varianz-Portfolio an einem durchgerechneten Zwei-Anlagen-Beispiel"
+],
+"preisabsatzfunktion-uebungen": [
+"Preis-Absatz-Funktion Übungen",
+"die Preis-Absatz-Funktion – mit Übungen zu Erlösfunktion, umsatzmaximalem Preis und gewinnmaximalem Preis"
 ],
 "preisdifferenzierung": [
 "Preisdifferenzierung",
@@ -708,6 +932,10 @@ export const LERNEN = {
 "Preisstrategien (Skimming und Penetration)",
 "die Preisstrategien Skimming und Penetration – mit Voraussetzungen, Vor- und Nachteilen und einem Deckungsbeitragsvergleich über mehrere Jahre"
 ],
+"preisuntergrenze-uebungen": [
+"Preisuntergrenze Übungen",
+"die Preisuntergrenze – mit Übungsaufgaben zu Zusatzauftrag, Engpass und Liquidität"
+],
 "preisuntergrenze": [
 "Preisuntergrenze (kurz- und langfristig)",
 "die Preisuntergrenze – kurzfristig, langfristig, liquiditätsorientiert und bei Engpass mit Opportunitätskosten an einem durchgerechneten Beispiel"
@@ -715,6 +943,10 @@ export const LERNEN = {
 "privatentnahme-buchen": [
 "Privatentnahme und Privateinlage buchen",
 "das Buchen von Privatentnahmen und Privateinlagen – Geld- und Warenentnahme mit Umsatzsteuer, Abschluss des Privatkontos und Eigenkapitalvergleich an einem Beispiel"
+],
+"privatentnahme-uebungen": [
+"Privatentnahme Übungen",
+"wie man Privatentnahmen und Privateinlagen bucht – mit Übungsaufgaben zu Warenentnahme, Nutzungsentnahme, Abschluss und Eigenkapitalvergleich"
 ],
 "produktionsfaktoren": [
 "Produktionsfaktoren",
@@ -727,6 +959,10 @@ export const LERNEN = {
 "produktionsmoeglichkeitenkurve": [
 "Produktionsmöglichkeitenkurve",
 "die Produktionsmöglichkeitenkurve – effiziente Punkte, Opportunitätskosten als Steigung, konkaver Verlauf und Verschiebungen an einem Rechenbeispiel"
+],
+"produktivitaet-uebungen": [
+"Produktivität Übungen",
+"Produktivität, Wirtschaftlichkeit und Rentabilität – mit Übungsaufgaben zu den Kennzahlen und ihrem Unterschied"
 ],
 "produktlebenszyklus": [
 "Produktlebenszyklus",
@@ -768,13 +1004,25 @@ export const LERNEN = {
 "Lineare Regression",
 "die lineare Regression – mit Methode der kleinsten Quadrate, Bestimmtheitsmaß und einem durchgerechneten Beispiel zu Werbung und Umsatz"
 ],
+"rentabilitaet-uebungen": [
+"Rentabilität Übungen",
+"Rentabilität – mit Übungsaufgaben zu Eigenkapital-, Gesamtkapital- und Umsatzrentabilität und ROI nach DuPont"
+],
 "rentabilitaet": [
 "Rentabilität (ROI und Umsatzrendite)",
 "die Rentabilitätskennzahlen und den ROI nach DuPont – mit einem Beispiel, in dem ich EKR, GKR, Umsatzrendite und ROI selbst berechne"
 ],
+"rentabilitaetsvergleichsrechnung-uebungen": [
+"Rentabilitätsvergleichsrechnung Übungen",
+"die Rentabilitätsvergleichsrechnung – mit Übungsaufgaben zu Rentabilität, durchschnittlich gebundenem Kapital, Zinsen und Mindestrendite"
+],
 "rentenbarwertfaktor": [
 "Rentenbarwertfaktor",
 "den Rentenbarwertfaktor – mit Formel, vorschüssiger und ewiger Rente und einem durchgerechneten Beispiel"
+],
+"rentenrechnung-uebungen": [
+"Rentenrechnung Übungen",
+"die Rentenrechnung – mit Übungsaufgaben zu Rentenendwert, Rentenbarwert, Sparrate, Laufzeit und ewiger Rente"
 ],
 "ruecklagen": [
 "Rücklagen (Kapital- und Gewinnrücklagen)",
@@ -803,6 +1051,10 @@ export const LERNEN = {
 "skonto-buchen": [
 "Skonto buchen",
 "das Buchen von Skonto – mit einem Beispiel zu Liefererskonto, Kundenskonto und der Umsatzsteuer-Korrektur"
+],
+"skonto-uebungen": [
+"Skonto Übungen",
+"wie man Skonto bucht und berechnet – mit Übungen zu Einkauf, Verkauf, Steuerkorrektur, Jahreszins und der Entscheidung"
 ],
 "smart-ziele": [
 "SMART-Ziele",
@@ -843,6 +1095,10 @@ export const LERNEN = {
 "target-costing": [
 "Target Costing (Zielkostenrechnung)",
 "Target Costing – mit Allowable Costs, Drifting Costs, Zielkostenspaltung und Zielkostenindex an einem durchgerechneten Beispiel"
+],
+"teilkostenrechnung-uebungen": [
+"Vollkosten und Teilkostenrechnung Übungen",
+"Vollkosten- und Teilkostenrechnung – mit Übungsaufgaben zu Verlustbringern, Produkt streichen, mehrstufiger Deckungsbeitragsrechnung und Lagerbestand"
 ],
 "tilgungsplan-uebungen": [
 "Tilgungsplan Übungen",
@@ -896,9 +1152,17 @@ export const LERNEN = {
 "Vollkostenrechnung und Teilkostenrechnung",
 "den Unterschied zwischen Vollkostenrechnung und Teilkostenrechnung – mit einem Beispiel, warum ein Produkt mit Vollkostenverlust nicht gestrichen werden sollte"
 ],
+"wacc-uebungen": [
+"WACC Übungen",
+"den WACC – mit Übungsaufgaben zu Marktwertgewichten, Tax Shield, CAPM, Verschuldung und Kapitalwert"
+],
 "wacc": [
 "WACC (gewichtete Kapitalkosten)",
 "den WACC – mit einem durchgerechneten Beispiel von den CAPM-Eigenkapitalkosten bis zum gewichteten Kapitalkostensatz"
+],
+"wechselkurs-uebungen": [
+"Wechselkurs Übungen",
+"den Wechselkurs – mit Übungsaufgaben zu Notierung, Auf- und Abwertung, Exportpreisen und Kaufkraftparität"
 ],
 "wechselkurs": [
 "Wechselkurs",
@@ -915,6 +1179,10 @@ export const LERNEN = {
 "wirtschaftskreislauf": [
 "Wirtschaftskreislauf",
 "den Wirtschaftskreislauf – einfacher und erweiterter Kreislauf mit Staat, Banken und Ausland sowie das Kreislaufaxiom an einem Rechenbeispiel"
+],
+"working-capital-uebungen": [
+"Working Capital Übungen",
+"Working Capital – mit Übungsaufgaben zu Net Working Capital, Cash Conversion Cycle und Zahlungszielen"
 ],
 "working-capital": [
 "Working Capital",
@@ -935,6 +1203,10 @@ export const LERNEN = {
 "zinseszins": [
 "Zinseszins",
 "den Zinseszins – mit einem Beispiel zu jährlicher und monatlicher Verzinsung und der Rule of 72"
+],
+"zinsrechnung-uebungen": [
+"Zinsrechnung Übungen",
+"die Zinsrechnung – mit Übungsaufgaben zu einfachen Zinsen, Tageszinsen, Rückwärtsrechnen, Zinseszins und Dispozins"
 ],
 "zinsrechnung": [
 "Zinsrechnung",

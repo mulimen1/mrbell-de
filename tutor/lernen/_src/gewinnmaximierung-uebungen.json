@@ -1,0 +1,120 @@
+{
+ "slug": "gewinnmaximierung-uebungen",
+ "name": "Gewinnmaximierung Übungen",
+ "title": "Gewinnmaximierung berechnen: Übungen mit Lösungen",
+ "meta": "Gewinnmaximierung berechnen: 6 Aufgaben mit Lösung – Preis gleich Grenzkosten, Betriebsminimum, Betriebsoptimum, Preisuntergrenze, Angebotskurve.",
+ "h1": "Gewinnmaximierung berechnen: Übungen mit Lösungen",
+ "kurz": "Bei vollkommener Konkurrenz maximierst du den Gewinn, indem du den Preis den Grenzkosten gleichsetzt (p = GK) und die Menge auf dem steigenden Ast der Grenzkosten wählst. Hier findest du 6 Klausuraufgaben mit vollständiger Lösung: Betriebsminimum, Betriebsoptimum, Gewinn bei gegebenem Preis, kurzfristige Preisuntergrenze und Angebotskurve.",
+ "keywords": [
+  "Gewinnmaximierung berechnen",
+  "Gewinnmaximum Aufgaben",
+  "Preis gleich Grenzkosten",
+  "Betriebsminimum berechnen",
+  "Betriebsoptimum berechnen",
+  "Preisuntergrenze kurzfristig",
+  "Angebotskurve herleiten",
+  "Gewinnmaximierung vollkommene Konkurrenz"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so findest du das Gewinnmaximum",
+   "html": "<p>Bei vollkommener Konkurrenz ist der Preis für jeden Anbieter gegeben. Er ist Mengenanpasser, seine einzige Entscheidung ist die Menge. Die Grundlagen stehen auf den Seiten <a href=\"/lernen/vollkommener-wettbewerb\">Vollkommener Wettbewerb</a> und <a href=\"/lernen/grenzkosten\">Grenzkosten</a>. Für die Aufgaben brauchst du diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Vorgehen</th></tr></thead><tbody><tr><td>Erlös</td><td>E(x) = p × x, die Erlösgerade steigt mit dem Preis als Steigung</td></tr><tr><td>Grenzerlös</td><td>GE = p, weil jede weitere Einheit denselben Preis bringt</td></tr><tr><td>Gewinnmaximum</td><td>p = GK(x) lösen, nur auf dem steigenden Ast der Grenzkostenkurve oberhalb des Betriebsminimums</td></tr><tr><td>Gewinn</td><td>G = p × x − K(x), mit den Gesamtkosten K(x) = Kf + Kv(x)</td></tr><tr><td>Betriebsminimum</td><td>Minimum der variablen Stückkosten kv(x); dort schneiden die Grenzkosten kv(x)</td></tr><tr><td>Betriebsoptimum</td><td>Minimum der Stückkosten k(x) = K\\( (\\text{x}) \\div \\text{x} \\); dort schneiden die Grenzkosten k(x)</td></tr><tr><td>Angebotskurve</td><td>steigender Ast der Grenzkostenkurve ab dem Betriebsminimum, darunter ist die Menge null</td></tr></tbody></table><div class=\"merke\">Die Bedingung „Preis gleich Grenzkosten“ ist nur notwendig. Ob wirklich ein Gewinnmaximum vorliegt, entscheidet der steigende Ast der Grenzkosten (zweite Ableitung des Gewinns negativ). Ob sich Produzieren überhaupt lohnt, entscheidet der Vergleich mit dem Betriebsminimum.</div>"
+  },
+  {
+   "h2": "Die Kostenfunktion und das Betriebsminimum (Aufgabe 1)",
+   "html": "<p>Alle Aufgaben 1 bis 6 gehören zu einem Anbieter auf einem vollkommenen Markt. Seine Gesamtkostenfunktion lautet K(x) = x³ − 6x² + 14x + 32. Dabei ist x die Menge in Stück pro Tag und K in Euro. Der Verlauf ist ertragsgesetzlich, mehr dazu auf der Seite <a href=\"/lernen/kostenfunktion\">Kostenfunktion</a>.</p><h3>Aufgabe 1</h3><p>Bestimme die Grenzkosten, die variablen Stückkosten und das Betriebsminimum. Wie hoch ist dort der Verlust?</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Funktionen aufstellen.</strong> Die Fixkosten betragen Kf = 32 €. Die variablen Kosten sind Kv(x) = x³ − 6x² + 14x. Daraus folgen:</p><table><thead><tr><th>Größe</th><th>Funktion</th></tr></thead><tbody><tr><td>Grenzkosten (Ableitung)</td><td>GK(x) = 3x² − 12x + 14</td></tr><tr><td>variable Stückkosten</td><td>kv(x) = Kv\\( (\\text{x}) \\div \\text{x} = \\text{x²} - 6 \\)x + 14</td></tr><tr><td>Stückkosten</td><td>k(x) = x² − 6\\( \\text{x} + 14 + 32 \\div \\text{x} \\)</td></tr></tbody></table><p><strong>Schritt 2: Minimum von kv.</strong> Die Ableitung von kv ist 2x − 6. Sie ist null bei <strong>x = 3</strong>. Dort ist kv(3) = 9 − 18 + 14 = <strong>5 €</strong>. Zur Probe: GK(3) = 3 × 9 − 12 × 3 + 14 = 5, die Grenzkosten schneiden die variablen Stückkosten tatsächlich in ihrem Minimum.</p><p><strong>Schritt 3: Verlust.</strong> Bei einem Preis von 5 € und 3 Stück ist der Erlös 15 €, die Gesamtkosten sind K(3) = 47 €. Der Verlust beträgt 32 €, also genau die Fixkosten. Das Betriebsminimum ist die kurzfristige Preisuntergrenze, denn dort decken die Erlöse gerade die variablen Kosten.</p></div>"
+  },
+  {
+   "h2": "Betriebsoptimum (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Bestimme das Betriebsoptimum und den Preis, bei dem der Anbieter gerade seine Gesamtkosten deckt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Im Betriebsoptimum schneiden die Grenzkosten die Stückkosten. Setze GK(x) = k(x): 3x² − 12x + 14 = x² − 6\\( \\text{x} + 14 + 32 \\div \\text{x} \\). Umstellen ergibt 2x² − 6\\( \\text{x} = 32 \\div \\text{x} \\), mit x multipliziert 2x³ − 6x² − 32 = 0, also x³ − 3x² − 16 = 0.</p><p>Probiere x = 4: 64 − 48 − 16 = 0. Das Betriebsoptimum liegt also bei <strong>x = 4 Stück</strong>. Stückkosten: k\\( (4) = 56 \\div 4 \\) = <strong>14 €</strong>. Zur Probe: GK(4) = 14, die Grenzkosten sind gleich den Stückkosten.</p><p>Gegenprobe: k(3) ≈ 15,67 € und k(5) = 15,40 € liegen beide höher als 14 €. Bei einem Preis von 14 € deckt der Anbieter genau seine Gesamtkosten, der Gewinn ist null. Das ist die langfristige Preisuntergrenze, mehr dazu unter <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>.</p></div>"
+  },
+  {
+   "h2": "Gewinnmaximum und Gewinn bei gegebenem Preis (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Der Marktpreis beträgt 29 €. Bestimme die gewinnmaximale Menge, den Erlös, die Gesamtkosten und den Gewinn.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Preis gleich Grenzkosten.</strong> 3x² − 12x + 14 = 29, also 3x² − 12x − 15 = 0. Durch 3 geteilt: x² − 4x − 5 = 0. Mit der Lösungsformel ist x = 2 ± √(4 + 5) = 2 ± 3. Das ergibt x = 5.0 oder x = −1. Negative Mengen scheiden aus, also <strong>x* = 5.0 Stück</strong>.</p><p><strong>Schritt 2: Bedingung prüfen.</strong> 5.0 liegt oberhalb des Betriebsminimums von 3 Stück, also auf dem steigenden Ast der Grenzkosten. Die zweite Ableitung des Gewinns ist −(6x − 12) = −18.0, also negativ. Es liegt ein Maximum vor.</p><p><strong>Schritt 3: Gewinn.</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Erlös</td><td>29 × 5.0</td><td>145 €</td></tr><tr><td>Gesamtkosten</td><td>K(5.0) = 125.0 − 150.0 + 70.0 + 32</td><td>77 €</td></tr><tr><td><strong>Gewinn</strong></td><td>145 − 77</td><td><strong>68 €</strong></td></tr></tbody></table><p>Gegenprobe über die Stückkosten: k(5.0) = 15,40 €, der Gewinn je Stück ist 13,60 €, mal 5.0 Stück ergibt 68 €. Bei 4 Stück wäre der Gewinn nur 60 €, bei 6 Stück nur 58 €.</p></div><h3>Aufgabe 4</h3><p>Wie hoch ist der Gewinn bei einem Preis von 14 € und bei einem Preis von 8,75 €? Soll der Anbieter im zweiten Fall weiter produzieren?</p><div class=\"beispiel\"><p><strong>Lösung, Preis 14 €:</strong> Das ist der Preis im Betriebsoptimum. Die gewinnmaximale Menge ist 4.0 Stück (GK(4.0) = 14.0). Erlös 56 €, Gesamtkosten 56 €, <strong>Gewinn 0 €</strong>. Der Anbieter kommt genau auf seine Kosten.</p><p><strong>Preis 8,75 €:</strong> Der Preis liegt zwischen Betriebsminimum (5 €) und Betriebsoptimum (14 €). Aus 3x² − 12x + 14 = 8,75 folgt x = 2 + √\\( (6{,}75 \\div 3) = 2 \\) + √2,25 = 2 + 1,5 = 3,5 Stück. Erlös: 8,75 × 3,5 = 30,63 €. Gesamtkosten: K(3,5) = 50,375 €. Verlust: <strong>19,75 €</strong>.</p><p>Der Verlust liegt unter den Fixkosten von 32 €. Der Erlös deckt die variablen Kosten von 18,38 € und bringt einen Deckungsbeitrag von 12,25 € zu den Fixkosten. Würde der Anbieter stilllegen, wäre der Verlust 32 €. Er produziert also weiter. Langfristig reicht das nicht, weil die Gesamtkosten nicht gedeckt sind.</p></div>"
+  },
+  {
+   "h2": "Kurzfristige Preisuntergrenze und Stilllegung (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Preis fällt auf 4 €. Soll der Anbieter weiter produzieren oder die Produktion einstellen? Begründe mit Zahlen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die kurzfristige Preisuntergrenze ist das Betriebsminimum von 5 €. Der Preis von 4 € liegt darunter. Zwar ist p = GK bei x ≈ 2,82 lösbar, aber diese Menge liegt unterhalb des Betriebsminimums (x = 3), wo der Preis unter den variablen Stückkosten von mindestens 5 € liegt. Der Verlust bei Produktion wäre größer als die Fixkosten, also x = 0.</p><p>Beispielhaft bei 3 Stück: Erlös 12 €, Gesamtkosten 47 €, Verlust 35 €. Das sind 3 € mehr als die Fixkosten. Der Erlös deckt nicht einmal die variablen Kosten von 15 €. Bei Stilllegung fallen nur die Fixkosten von 32 € an.</p><p><strong>Ergebnis:</strong> Der Anbieter stellt die Produktion ein und begrenzt den Verlust auf die Fixkosten. Er produziert erst wieder, wenn der Preis das Betriebsminimum erreicht. Eine nur zeitweise Unterdeckung der Gesamtkosten rechtfertigt dagegen keine Stilllegung, solange die variablen Kosten gedeckt sind.</p></div>"
+  },
+  {
+   "h2": "Die Angebotskurve des Anbieters (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Leite die Angebotsfunktion des Anbieters her und berechne Menge und Gewinn für die Preise 5 €, 14 €, 29 € und 50 €. Wie viel bieten zehn gleiche Anbieter bei 29 € an?</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Umkehrfunktion.</strong> Aus p = 3x² − 12x + 14 folgt x² − 4\\( \\text{x} + (14 - \\text{p}) \\div 3 = 0 \\) und damit x = 2 + √(\\( (\\text{p} - 2) \\div 3 \\)). Das gilt nur für p ≥ 5, also ab dem Betriebsminimum. Darunter ist die Angebotsmenge null.</p><p><strong>Schritt 2: Wertetabelle.</strong></p><table><thead><tr><th>Preis</th><th>Menge</th><th>Erlös</th><th>Gesamtkosten</th><th>Gewinn</th></tr></thead><tbody><tr><td>5 €</td><td>3</td><td>15 €</td><td>47 €</td><td>−32 €</td></tr><tr><td>14 €</td><td>4</td><td>56 €</td><td>56 €</td><td>0 €</td></tr><tr><td>29 €</td><td>5</td><td>145 €</td><td>77 €</td><td>68 €</td></tr><tr><td>50 €</td><td>6</td><td>300 €</td><td>116 €</td><td>184 €</td></tr></tbody></table><p>Bei 5 € ist der Anbieter indifferent: Mit 3 Stück oder stillgelegt ist der Verlust gleich hoch (32 €). Bei 14 € liegt die Gewinnschwelle, ab da lohnt sich das Angebot auch langfristig.</p><p><strong>Schritt 3: Marktangebot.</strong> Zehn gleiche Anbieter bieten bei 29 € zusammen 10 × 5 = 50 Stück an. Bei homogenen Gütern addierst du die einzelnen Angebotsmengen horizontal. Die Angebotskurve des Anbieters ist der steigende Ast der Grenzkostenkurve ab dem Betriebsminimum. Im Gegensatz zum Monopol, das du unter <a href=\"/lernen/monopol\">Monopol</a> findest, hat der Mengenanpasser keine eigene Preissetzung.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtiger Ast:</strong> Löst du p = GK(x) und erhältst zwei Mengen, gilt nur die auf dem steigenden Ast der Grenzkosten.</li><li><strong>Betriebsminimum prüfen:</strong> Liegt der Preis unter dem Minimum der variablen Stückkosten, ist die Menge null und der Verlust gleich den Fixkosten.</li><li><strong>Gewinnprobe:</strong> G = (p − k) × x muss dasselbe ergeben wie p × x − K(x).</li><li><strong>Preisbereiche:</strong> Über dem Betriebsoptimum entsteht Gewinn, dazwischen Verlust unter den Fixkosten (weiter produzieren), darunter Stilllegung.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Betriebsminimum</td><td>x = 3 · kv = 5 € · Verlust 32 €</td></tr><tr><td>2</td><td>Betriebsoptimum</td><td>x = 4 · k = 14 €</td></tr><tr><td>3</td><td>Gewinn bei 29 €</td><td>x* = 5.0 · Gewinn 68 €</td></tr><tr><td>4</td><td>Preise 14 € und 8,75 €</td><td>Gewinn 0 € · Verlust 19,75 €, weiter produzieren</td></tr><tr><td>5</td><td>Preis 4 €</td><td>unter Betriebsminimum, stilllegen, Verlust 32 €</td></tr><tr><td>6</td><td>Angebotskurve</td><td>x = 2 + √(\\( (\\text{p} - 2) \\div 3 \\)) für p ≥ 5 · 10 Anbieter bei 29 €: 50 Stück</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die falsche Lösung von p = GK übernehmen. Bei einer quadratischen Grenzkostenfunktion gibt es zwei Mengen, richtig ist nur die auf dem steigenden Ast oberhalb des Betriebsminimums.",
+  "Betriebsminimum und Betriebsoptimum verwechseln. Das Betriebsminimum ist das Minimum der variablen Stückkosten (kurzfristige Untergrenze), das Betriebsoptimum das Minimum der gesamten Stückkosten (langfristige Untergrenze).",
+  "Bei einem Verlust sofort stilllegen. Solange der Preis über den variablen Stückkosten liegt, ist der Verlust bei Produktion kleiner als die Fixkosten.",
+  "Die Fixkosten bei der Gewinnberechnung vergessen. Gewinn ist Erlös minus Gesamtkosten, nicht Erlös minus variable Kosten.",
+  "Grenzkosten mit Stückkosten gleichsetzen. Die Grenzkosten sind die Ableitung der Gesamtkosten, die Fixkosten fallen dabei weg."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man das Gewinnmaximum bei vollkommener Konkurrenz?",
+   "a": "Du setzt den Marktpreis gleich den Grenzkosten und löst nach der Menge auf. Weil der Grenzerlös beim Mengenanpasser dem Preis entspricht, ist p = GK die Bedingung. Der Gewinn ergibt sich dann aus Erlös minus Gesamtkosten."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Betriebsminimum und Betriebsoptimum?",
+   "a": "Das Betriebsminimum ist das Minimum der variablen Stückkosten und die kurzfristige Preisuntergrenze. Das Betriebsoptimum ist das Minimum der gesamten Stückkosten. Ein Preis in dieser Höhe deckt gerade alle Kosten, es ist die langfristige Preisuntergrenze."
+  },
+  {
+   "q": "Wann sollte ein Anbieter die Produktion einstellen?",
+   "a": "Wenn der Preis unter dem Betriebsminimum liegt, denn dann sind nicht einmal die variablen Kosten gedeckt. Der Verlust ist bei Stilllegung kleiner, weil dann nur die Fixkosten anfallen."
+  },
+  {
+   "q": "Wie sieht die Angebotskurve eines Anbieters aus?",
+   "a": "Sie ist der steigende Ast der Grenzkostenkurve ab dem Betriebsminimum. Unterhalb des Betriebsminimums ist die Angebotsmenge null. Mit steigendem Preis nimmt die angebotene Menge zu."
+  },
+  {
+   "q": "Warum verfolgt ein Mengenanpasser die Regel Preis gleich Grenzkosten?",
+   "a": "Jede zusätzliche Einheit bringt den Preis als Erlös und kostet die Grenzkosten. Solange der Preis höher ist, steigt der Gewinn bei höherer Menge. Wird er niedriger, sinkt er. Beim Gleichgewicht ist der Gewinn maximal."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Anbieter hat die Kosten K = 0,5x² + 4x + 18, die Grenzkosten sind x + 4. Wie groß ist die gewinnmaximale Menge bei p = 12 €?",
+   "o": [
+    "4 Stück",
+    "8 Stück",
+    "12 Stück",
+    "16 Stück"
+   ],
+   "r": 1,
+   "e": "Preis gleich Grenzkosten: 12 = x + 4, also x = 8 Stück."
+  },
+  {
+   "q": "Gleiche Kostenfunktion, p = 12 € und x = 8 Stück. Wie hoch ist der Gewinn?",
+   "o": [
+    "82 €",
+    "96 €",
+    "−14 €",
+    "14 €"
+   ],
+   "r": 3,
+   "e": "Erlös 12 × 8 = 96 €, Gesamtkosten 0,5 × 64 + 32 + 18 = 82 €. Gewinn 96 − 82 = 14 €."
+  },
+  {
+   "q": "Im Betriebsoptimum (Menge 6, Stückkosten 10 €) beträgt der Marktpreis genau 10 €. Was gilt?",
+   "o": [
+    "Der Gewinn ist null",
+    "Der Gewinn beträgt 10 €",
+    "Der Anbieter muss sofort stilllegen",
+    "Es entsteht ein Verlust in Höhe der Fixkosten"
+   ],
+   "r": 0,
+   "e": "Bei Preis gleich Stückkosten deckt der Erlös genau die Gesamtkosten. Der Gewinn ist null."
+  }
+ ],
+ "verwandt": [
+  "grenzkosten",
+  "preisuntergrenze",
+  "kostenfunktion",
+  "vollkommener-wettbewerb",
+  "monopol"
+ ],
+ "ask": "die Gewinnmaximierung – mit Übungsaufgaben zu Preis gleich Grenzkosten, Betriebsminimum, Betriebsoptimum und Angebotskurve"
+}

@@ -1,0 +1,192 @@
+{
+ "thema": "zinsrechnung-uebungen",
+ "name": "Zinsrechnung üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "zinsrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Zinsrechnung ist ein Teilgebiet der Finanzmathematik; sie umfasst die Berechnung von Zinssatz, Endkapital, Anfangskapital und Laufzeit. Symbole: p Zinssatz in %, q = 1 + p/100 Zinsfaktor, K_0 Anfangskapital, K_n Endkapital, n Laufzeit in Jahren.",
+   "schlagworte": [
+    "Zinsfaktor",
+    "Anfangskapital",
+    "Endkapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinsrechnung-50401",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Es gibt einfache Verzinsung, Zinseszinsrechnung (übliche Verzinsung bei Banken und Geschäftsleuten), unterjährige Verzinsung (m Intervalle pro Jahr) und stetige Verzinsung (Intervalle unendlich klein, m \\to \\infty).",
+   "schlagworte": [
+    "einfache Verzinsung",
+    "Zinseszins",
+    "unterjährig",
+    "stetig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinsrechnung-50401",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-3",
+   "art": "formel",
+   "aussage": "Zinseszins: K_n = K_0 \\cdot q^n.",
+   "schlagworte": [
+    "Endkapital",
+    "Aufzinsung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-4",
+   "art": "formel",
+   "aussage": "Einfache Verzinsung (Zinsen werden nicht mitverzinst), deutsche Methode mit 30 Tagen je Monat und 360 Tagen je Jahr: Z = \\frac{K \\cdot p \\cdot t}{100 \\cdot 360}.",
+   "schlagworte": [
+    "30/360",
+    "Tageszinsen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-5",
+   "art": "methode",
+   "aussage": "Laufzeit und Zinssatz bei Zinseszins: n = \\frac{\\ln(K_n/K_0)}{\\ln q} bzw. q = \\sqrt[n]{K_n/K_0}.",
+   "schlagworte": [
+    "Umstellen",
+    "Logarithmus"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Ist eine Schuld nach Gesetz oder Rechtsgeschäft zu verzinsen und nichts anderes bestimmt, beträgt der gesetzliche Zinssatz 4 % pro Jahr (§ 246 BGB).",
+   "schlagworte": [
+    "gesetzlicher Zinssatz",
+    "4 Prozent"
+   ],
+   "quelle": {
+    "name": "BGB § 246 (Gesetzlicher Zinssatz)",
+    "url": "https://www.gesetze-im-internet.de/bgb/__246.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-7",
+   "art": "gesetz",
+   "aussage": "Bei beiderseitigen Handelsgeschäften beträgt der gesetzliche Zinssatz (außer Verzugszinsen) 5 % pro Jahr (§ 352 HGB); Kaufleute können für Forderungen aus beiderseitigen Handelsgeschäften ab Fälligkeit Zinsen verlangen, aber keine Zinsen von Zinsen (§ 353 HGB).",
+   "schlagworte": [
+    "HGB",
+    "Handelsgeschäft",
+    "Fälligkeitszinsen"
+   ],
+   "quelle": {
+    "name": "HGB § 352",
+    "url": "https://www.gesetze-im-internet.de/hgb/__352.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-8",
+   "art": "formel",
+   "aussage": "Endkapital bei einfacher Verzinsung über n Jahre: `K_n = K_0 \\cdot (1 + i \\cdot n)` mit `i = p/100`; die Zinsen wachsen linear, weil sie nicht mitverzinst werden. Monatszinsen: `Z = \\frac{K \\cdot p \\cdot m}{100 \\cdot 12}`.",
+   "schlagworte": [
+    "einfache Verzinsung",
+    "linear",
+    "Monatszinsen"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-9",
+   "art": "zahl",
+   "aussage": "Rechenbeispiele (nachgerechnet): 10.000 € zu 3 % über 5 Jahre ergeben mit Zinseszins 11.592,74 €, mit einfacher Verzinsung 11.500,00 €; 6 % nominal bei monatlicher Verzinsung entsprechen effektiv ≈ 6,17 %; bei 5 % verdoppelt sich ein Kapital nach `\\ln 2/\\ln 1{,}05 \\approx 14{,}21` Jahren; 10.000 € in 5 Jahren haben bei 4 % den Barwert ≈ 8.219,27 €.",
+   "schlagworte": [
+    "Beispiel",
+    "Rechnung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Einfache Verzinsung (Zinsen werden nicht mitverzinst) und Zinseszinsrechnung sind zu unterscheiden; die Zinseszinsrechnung ist die übliche Verzinsung bei Banken und Geschäftsleuten.",
+   "schlagworte": [
+    "einfache Zinsen",
+    "Zinseszinsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinsrechnung-50401",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Kosten: Zinsen auf den tatsächlich in Anspruch genommenen Betrag, Überziehungszinsen bei Überschreiten der Kreditlinie sowie Kontoführungs- und anlassbezogene Bearbeitungsgebühren.",
+   "schlagworte": [
+    "Zinsen",
+    "Überziehungszinsen",
+    "Gebühren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kontokorrentkredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kontokorrentkredit-39156/version-203228",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-12",
+   "art": "definition",
+   "aussage": "Der Dispositionskredit ist eine Kreditlinie, die Privatkunden auf dem Girokonto eingeräumt wird, oft statisch bis zu drei Nettomonatsgehältern oder bonitätsabhängig automatisiert; für Verbraucherdarlehen ist er in § 504 BGB geregelt.",
+   "schlagworte": [
+    "Dispositionskredit",
+    "Girokonto",
+    "Privatkunden"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Dispositionskredit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/dispositionskredit-31362",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinsrechnung-uebungen-13",
+   "art": "formel",
+   "aussage": "Vereinfachtes Beispiel: Kreditlinie 100.000 €, durchschnittliche Inanspruchnahme 60.000 € für 90 Tage zu 10 % p. a. (360-Tage-Basis): `60.000 \\cdot 0{,}10 \\cdot \\frac{90}{360} = 1.500` €; ist zusätzlich eine Bereitstellungsprovision von 0,5 % p. a. auf den nicht genutzten Teil vereinbart: `40.000 \\cdot 0{,}005 \\cdot \\frac{90}{360} = 50` €.",
+   "schlagworte": [
+    "Zinsberechnung",
+    "Rechenbeispiel",
+    "Bereitstellungsprovision"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

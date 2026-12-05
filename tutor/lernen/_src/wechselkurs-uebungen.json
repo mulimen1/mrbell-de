@@ -1,0 +1,116 @@
+{
+ "slug": "wechselkurs-uebungen",
+ "name": "Wechselkurs Übungen",
+ "title": "Wechselkurs berechnen: Übungen mit Lösungen",
+ "meta": "Wechselkurs berechnen: 7 Aufgaben mit Lösung – Preis- und Mengennotierung, Auf- und Abwertung, Exportpreise, Kaufkraftparität, Kursgewinn. Kostenlos.",
+ "h1": "Wechselkurs berechnen: Übungen mit Lösungen",
+ "kurz": "Der Wechselkurs gibt an, wie viele Einheiten einer Währung du für eine andere bekommst. In der Mengennotierung steht die Fremdwährung je Euro, in der Preisnotierung der Euro je Fremdwährung; beide sind Kehrwerte. Hier findest du 7 Aufgaben mit Lösung: Notierung umrechnen, Auf- und Abwertung in Prozent, Exportpreise, Kaufkraftparität und Kursgewinn.",
+ "keywords": [
+  "Wechselkurs berechnen",
+  "Wechselkurs Übungen",
+  "Wechselkurs Aufgaben mit Lösungen",
+  "Preisnotierung Mengennotierung Aufgabe",
+  "Aufwertung Abwertung berechnen",
+  "Kaufkraftparität Aufgabe",
+  "Kursgewinn Importeur berechnen",
+  "Wechselkurs Exportpreis Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/wechselkurs\">Wechselkurs einfach erklärt</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Preisnotierung</td><td>Euro je 1 Fremdwährungseinheit</td></tr><tr><td>Mengennotierung</td><td>Fremdwährungseinheiten je 1 Euro</td></tr><tr><td>Umrechnung</td><td>\\( \\text{Preisnotierung} = 1 \\div \\text{Mengennotierung} \\)</td></tr><tr><td>Veränderung in Prozent</td><td>\\( (\\text{neuer} \\text{Kurs} - \\text{alter} \\text{Kurs}) \\div \\text{alter} \\) Kurs × 100</td></tr><tr><td>Absolute Kaufkraftparität</td><td>Preis im Inland = Kurs (Preisnotierung) × Preis im Ausland</td></tr><tr><td>Relative Kaufkraftparität</td><td>Preisnotierung: Δw ≈ π_Inland − π_Ausland; Mengennotierung: Δ ≈ π_Ausland − π_Inland</td></tr><tr><td>Realer Wechselkurs</td><td>Kurs \\( (\\text{Preisnotierung}) \\cdot \\text{Auslandspreis} \\div \\text{Inlandspreis} \\)</td></tr></tbody></table><div class=\"merke\">In der Mengennotierung bedeutet ein steigender Kurs: Der Euro wertet auf. In der Preisnotierung ist es genau umgekehrt. Prüfe bei jeder Aufgabe zuerst, welche Notierung gegeben ist.</div>"
+  },
+  {
+   "h2": "Notierung umrechnen, Auf- und Abwertung (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Die Bank notiert in der Mengennotierung 1 € = 1,25 US-Dollar. Das britische Pfund steht in der Preisnotierung bei 1,20 € je Pfund. Gib beide Kurse in der jeweils anderen Notierung an und rechne 2.500 USD, 3.000 € und 600 Pfund um.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Kehrwert ergibt die andere Notierung.</p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Dollar in Preisnotierung</td><td>\\( 1 \\div 1{,}25 \\)</td><td>0,80 € je USD</td></tr><tr><td>Pfund in Mengennotierung</td><td>\\( 1 \\div 1{,}20 \\)</td><td>0,8333 GBP je €</td></tr><tr><td>2.500 USD in €</td><td>2.500 × 0,80</td><td>2.000 €</td></tr><tr><td>3.000 € in USD</td><td>3.000 × 1,25</td><td>3.750 USD</td></tr><tr><td>600 GBP in €</td><td>600 × 1,20</td><td>720 €</td></tr></tbody></table><p>Faustregel: Aus Euro in Fremdwährung wird mit der Mengennotierung multipliziert, aus Fremdwährung in Euro wird mit der Preisnotierung multipliziert.</p></div><h3>Aufgabe 2</h3><p>Der Euro fällt von 1,25 auf 1,10 USD (Mengennotierung). Um wie viel Prozent hat der Euro ab- oder aufgewertet, und um wie viel Prozent hat sich der Dollar verändert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Euro: \\( (1{,}10 - 1{,}25) \\div 1{,}25 \\) = <strong>−12 %</strong>, der Euro wertet also ab. Für den Dollar rechnest du in der Preisnotierung: Der Kurs steigt von 0,80 € auf 0,9091 €, das sind \\( (0{,}9091 - 0{,}80) \\div 0{,}80 \\) = <strong>+13,64 %</strong>. Der Dollar wertet auf.</p><p>Die beiden Prozentwerte sind nicht gleich, weil sich der Bezugswert ändert. Das ist der häufigste Fehler in Klausuren.</p></div>"
+  },
+  {
+   "h2": "Wirkung auf Exportpreise (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein deutscher Maschinenbauer verkauft eine Maschine für 80.000 € in die USA und rechnet in Dollar ab. Der Kurs beträgt 1,25 USD je Euro. (a) Wie ändert sich der Dollarpreis, wenn der Euro auf 1,10 fällt? (b) Und wenn er auf 1,50 steigt? (c) Der Kunde will weiter 100.000 USD zahlen. Wie hoch ist dein Erlös in Euro bei einem Kurs von 1,50?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Ausgangspreis 80.000 × 1,25 = 100.000 USD. Bei 1,10: 80.000 × 1,10 = <strong>88.000 USD</strong>, das sind −12 %. Die Maschine wird für Amerikaner billiger, der Export wird gefördert.</p><p><strong>Lösung (b):</strong> Bei 1,50: 80.000 × 1,50 = <strong>120.000 USD</strong>, das sind +20 %. Die Maschine verteuert sich für den Kunden, der Absatz kann sinken.</p><p><strong>Lösung (c):</strong> \\( 100.000 \\div 1{,}50 \\) = <strong>66.666,67 €</strong> statt 80.000 €. Dein Erlös sinkt um 16,67 %, weil der Euro aufgewertet hat.</p></div><div class=\"merke\">Eine Abwertung der eigenen Währung macht Exporte im Ausland billiger und Importe im Inland teurer. Eine Aufwertung wirkt umgekehrt. Wie stark der Absatz reagiert, hängt von der Preiselastizität der Nachfrage ab. Hintergründe findest du unter <a href=\"/lernen/zahlungsbilanz\">Zahlungsbilanz</a>.</div>"
+  },
+  {
+   "h2": "Kaufkraftparität und realer Wechselkurs (Aufgaben 4–6)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein identischer Warenkorb kostet in Deutschland 80 € und in den USA 110 USD. Der Marktkurs beträgt 1,10 USD je Euro. Bestimme den Kurs nach absoluter Kaufkraftparität und beurteile den Euro.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> In Preisnotierung gilt P = w × P*, also \\( \\text{w} = 80 \\div 110 \\) = <strong>0,7273 € je USD</strong>. In Mengennotierung sind das \\( 110 \\div 80 \\) = <strong>1,375 USD je Euro</strong>. Der Marktkurs liegt mit 1,10 darunter: \\( 1{,}10 \\div 1{,}375 - 1 \\) = −20 %. Der Euro ist nach dieser Theorie um 20 % <strong>unterbewertet</strong>. Wer im Euroraum Geld hat, kann in den USA weniger Waren kaufen als zu Hause (80 € → 88 USD, der Korb kostet 110 USD). Der Euro ist unterbewertet, sein Außenwert ist niedriger, als die Kaufkraft erwarten lässt.</p></div><h3>Aufgabe 5</h3><p>Die Inflationsrate beträgt im Euroraum 2 %, in den USA 5 %. Der Kurs steht bei 1,10 USD je Euro. Welchen Kurs erwartet die relative Kaufkraftparität am Jahresende?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Näherung: Die Inflationsdifferenz beträgt 5 % − 2 % = 3 %. Der Euro wertet ungefähr um 3 % auf (in Preisnotierung 2 % − 5 % = −3 %, also in Mengennotierung etwa +3 %). Exakt: \\( 1{,}10 \\cdot 1{,}05 \\div 1{,}02 \\) = <strong>1,1324 USD je Euro</strong>, das sind +2,94 %. Die Währung des Landes mit der höheren Inflation wertet ab. Mehr zur Inflation findest du unter <a href=\"/lernen/inflation\">Inflation</a>.</p></div><h3>Aufgabe 6</h3><p>Der Warenkorb aus Aufgabe 4 kostet 80 € in Deutschland und 110 USD in den USA, der Kurs ist 1,10 USD je Euro. Berechne den realen Wechselkurs und deute ihn.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Realer Kurs = Kurs \\( (\\text{Preisnotierung}) \\cdot \\text{Auslandspreis} \\div \\text{Inlandspreis} = (1 \\div 1{,}10) \\cdot 110 \\div 80 \\) = <strong>1,25</strong>. Der US-Korb kostet umgerechnet 100 €, der deutsche Korb 80 €. Ein Wert über 1 heißt: Inländische Güter sind relativ billig, die preisliche Wettbewerbsfähigkeit ist gut.</p></div>"
+  },
+  {
+   "h2": "Kursgewinn und Kursverlust eines Importeurs (Aufgabe 7)",
+   "html": "<h3>Aufgabe 7</h3><p>Ein Importeur bestellt Ware für 200.000 USD, zahlbar in drei Monaten. Der Kurs liegt bei Bestellung bei 1,10 USD je Euro. (a) Wie viel Euro kostet die Ware zum Bestellkurs? (b) Welcher Kursgewinn entsteht, wenn der Euro bis zur Zahlung auf 1,25 steigt? (c) Welcher Kursverlust entsteht bei einem Kurs von 1,00? (d) Der Importeur sichert sich mit einem Terminkurs von 1,12 ab. Was kostet ihn die Ware dann?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> \\( 200.000 \\div 1{,}10 \\) = <strong>181.818,18 €</strong>.</p><p><strong>Lösung (b):</strong> Zahlung bei 1,25: \\( 200.000 \\div 1{,}25 = 160.000 \\) €. Kursgewinn = 181.818,18 € − 160.000 € = <strong>21.818,18 €</strong>. Der Euro hat aufgewertet, Importe werden billiger.</p><p><strong>Lösung (c):</strong> Zahlung bei 1,00: \\( 200.000 \\div 1{,}00 = 200.000 \\) €. Kursverlust = 200.000 € − 181.818,18 € = <strong>18.181,82 €</strong>.</p><p><strong>Lösung (d):</strong> Beim Terminkurs 1,12 zahlt er \\( 200.000 \\div 1{,}12 \\) = <strong>178.571,43 €</strong> und kennt den Betrag schon heute. Er verzichtet auf die Chance eines Kursgewinns und schließt zugleich das Risiko eines Verlusts aus.</p></div><div class=\"merke\">Ein Importeur mit einer Rechnung in Fremdwährung profitiert, wenn die eigene Währung aufwertet. Ein Exporteur mit einer Forderung in Fremdwährung verliert dann. Ein Terminkurs fixiert den Kurs für die Zukunft.</div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtung prüfen:</strong> Mengennotierung steigt, Euro wertet auf. Preisnotierung steigt, Euro wertet ab. Stimmt dein Ergebnis mit dieser Regel überein?</li><li><strong>Gegenprobe Umrechnung:</strong> Rechne das Ergebnis mit dem Kehrwert zurück. Aus 2.000 € müssen wieder 2.500 USD werden.</li><li><strong>Prozentwerte:</strong> Auf- und Abwertung zweier Währungen sind nie betragsgleich. Immer auf den alten Kurs der jeweiligen Währung beziehen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Notierung umrechnen</td><td>0,80 € je USD · 0,8333 GBP je €</td></tr><tr><td>2</td><td>Auf- und Abwertung</td><td>Euro −12 % · Dollar +13,64 %</td></tr><tr><td>3</td><td>Exportpreis</td><td>88.000 USD · 120.000 USD · 66.666,67 €</td></tr><tr><td>4</td><td>Absolute Kaufkraftparität</td><td>1,375 USD je € · Euro −20 %</td></tr><tr><td>5</td><td>Relative Kaufkraftparität</td><td>1,1324 USD je €</td></tr><tr><td>6</td><td>Realer Wechselkurs</td><td>1,25</td></tr><tr><td>7</td><td>Importeur</td><td>Gewinn 21.818,18 € · Verlust 18.181,82 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Preis- und Mengennotierung verwechseln. Steigt der Kurs in der Mengennotierung, wertet der Euro auf; in der Preisnotierung wertet er dabei ab.",
+  "Die Abwertung einer Währung mit der Aufwertung der anderen gleichsetzen. Beide Prozentwerte haben einen anderen Bezugswert und sind deshalb nie betragsgleich.",
+  "Beim Umrechnen in die falsche Richtung rechnen. Euro in Fremdwährung wird mit der Mengennotierung multipliziert, Fremdwährung in Euro durch sie geteilt.",
+  "Bei einer Aufwertung des Euro einen höheren Exportvorteil erwarten. Die Aufwertung verteuert deutsche Waren im Ausland.",
+  "Die Kaufkraftparität als sicheren Kurs ansehen. Sie ist ein Maßstab für langfristige Tendenzen, denn Spekulation und Zinsunterschiede bewegen den Kurs kurzfristig stärker."
+ ],
+ "faq": [
+  {
+   "q": "Was ist der Unterschied zwischen Preisnotierung und Mengennotierung?",
+   "a": "In der Preisnotierung gibst du an, wie viel Euro eine Einheit Fremdwährung kostet. In der Mengennotierung gibst du an, wie viele Fremdwährungseinheiten du für einen Euro erhältst. Die eine ist der Kehrwert der anderen; im Euroraum ist die Mengennotierung üblich."
+  },
+  {
+   "q": "Wie berechnet man die Aufwertung oder Abwertung in Prozent?",
+   "a": "Neuer Kurs minus alter Kurs, geteilt durch den alten Kurs, mal 100. Wichtig ist, dass du für die betrachtete Währung die passende Notierung verwendest. Steigt die Mengennotierung des Euro, wertet der Euro auf."
+  },
+  {
+   "q": "Wie wirkt eine Abwertung auf Export und Import?",
+   "a": "Bei einer Abwertung der heimischen Währung werden Exportgüter im Ausland billiger, Importgüter im Inland teurer. Das fördert tendenziell den Export und kann zu importierter Inflation führen."
+  },
+  {
+   "q": "Was besagt die Kaufkraftparität?",
+   "a": "Nach der absoluten Kaufkraftparität entspricht der Wechselkurs dem Verhältnis der Preisniveaus beider Länder. Die relative Kaufkraftparität sagt, dass die Kursänderung der Inflationsdifferenz entspricht: in Preisnotierung Inland minus Ausland, in Mengennotierung Ausland minus Inland. Kurzfristig weicht der Markt oft deutlich davon ab."
+  },
+  {
+   "q": "Wann entsteht ein Kursgewinn für einen Importeur?",
+   "a": "Wenn er in Fremdwährung zahlen muss und der Euro zwischen Bestellung und Zahlung aufwertet. Dann braucht er weniger Euro für denselben Fremdwährungsbetrag. Mit einem Termingeschäft kann er den Kurs im Voraus festlegen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Euro kostet 1,25 US-Dollar. Wie lautet der Kurs in Preisnotierung?",
+   "o": [
+    "1,25 € je USD",
+    "0,80 € je USD",
+    "0,125 € je USD",
+    "1,00 € je USD"
+   ],
+   "r": 1,
+   "e": "Preisnotierung ist der Kehrwert: \\( 1 \\div 1{,}25 = 0{,}80 \\) € je Dollar."
+  },
+  {
+   "q": "Der Euro fällt von 1,00 auf 0,80 US-Dollar (Mengennotierung). Wie verändert sich der Euro in Prozent?",
+   "o": [
+    "+25 %",
+    "+20 %",
+    "−25 %",
+    "−20 %"
+   ],
+   "r": 3,
+   "e": "\\( (0{,}80 - 1{,}00) \\div 1{,}00 \\) = −20 %. Der Euro wertet um 20 % ab. Der Dollar wertet dagegen um 25 % auf."
+  },
+  {
+   "q": "Ein Warenkorb kostet 60 € in Deutschland und 90 USD in den USA. Welcher Kurs gilt nach absoluter Kaufkraftparität?",
+   "o": [
+    "1,50 USD je Euro",
+    "0,60 USD je Euro",
+    "1,20 USD je Euro",
+    "1,00 USD je Euro"
+   ],
+   "r": 0,
+   "e": "Preisnotierung \\( 60 \\div 90 = 0{,}6667 \\) € je USD. In Mengennotierung sind das \\( 90 \\div 60 = 1{,}50 \\) USD je Euro."
+  }
+ ],
+ "verwandt": [
+  "wechselkurs",
+  "inflation",
+  "zahlungsbilanz",
+  "verbraucherpreisindex",
+  "komparativer-kostenvorteil"
+ ],
+ "ask": "den Wechselkurs – mit Übungsaufgaben zu Notierung, Auf- und Abwertung, Exportpreisen und Kaufkraftparität"
+}

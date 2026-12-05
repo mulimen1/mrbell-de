@@ -1,0 +1,167 @@
+{
+ "thema": "gini-koeffizient-uebungen",
+ "name": "Gini-Koeffizient üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "gini-koeffizient-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Lorenzkurve stellt die relative Konzentration dar: Abszisse = kumulierter Anteil der (aufsteigend geordneten) Merkmalsträger, Ordinate = kumulierter Anteil an der Merkmalssumme.",
+   "schlagworte": [
+    "Lorenzkurve",
+    "Konzentration",
+    "kumuliert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lorenzkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lorenzkurve-40022",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-2",
+   "art": "methode",
+   "aussage": "Die Diagonale (Winkelhalbierende) ist die Gleichverteilungsgerade; je weiter die Lorenzkurve unter ihr liegt, desto größer die Ungleichheit. Empirische Lorenzkurven sind monoton wachsend und konvex.",
+   "schlagworte": [
+    "Gleichverteilungsgerade",
+    "Diagonale",
+    "konvex"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lorenzkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lorenzkurve-40022",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-3",
+   "art": "definition",
+   "aussage": "Der Gini-Koeffizient ist das Verhältnis der Fläche zwischen Diagonale und Lorenzkurve zur gesamten Fläche unter der Diagonale.",
+   "schlagworte": [
+    "Gini-Koeffizient",
+    "Flächenverhältnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gini-Koeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gini-koeffizient-33245",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-4",
+   "art": "formel",
+   "aussage": "G = \\frac{1}{2\\bar{x}} \\cdot \\frac{1}{n^2} \\sum_i \\sum_j |x_i - x_j| mit arithmetischem Mittel \\bar{x} und x_i \\ge 0.",
+   "schlagworte": [
+    "Gini-Formel",
+    "mittlere Differenz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gini-Koeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gini-koeffizient-33245",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-5",
+   "art": "formel",
+   "aussage": "Wertebereich: 0 \\le G \\le \\frac{n-1}{n}; normierter Gini G^* = \\frac{n}{n-1} \\cdot G mit 0 \\le G^* \\le 1.",
+   "schlagworte": [
+    "normierter Gini",
+    "Wertebereich"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gini-Koeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gini-koeffizient-33245",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-6",
+   "art": "zahl",
+   "aussage": "G = 0 bedeutet Gleichverteilung (alle beziehen das Durchschnittseinkommen); Werte nahe 1 bedeuten maximale Ungleichheit (eine Person bezieht alles).",
+   "schlagworte": [
+    "Interpretation",
+    "Gleichverteilung",
+    "Ungleichverteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gini-Koeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gini-koeffizient-33245",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Als einzelne Zahl verdichtet der Gini die ganze Lorenzkurve: Sich schneidende Lorenzkurven können denselben Gini-Wert haben.",
+   "schlagworte": [
+    "Schwäche",
+    "Informationsverlust"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-8",
+   "art": "methode",
+   "aussage": "Konstruktion der Lorenzkurve: Beobachtungswerte aufsteigend ordnen; für jeden Wert einen Punkt mit kumulierter relativer Häufigkeit der Merkmalsträger (Abszisse) und kumuliertem Anteil an der Merkmalssumme (Ordinate) eintragen und die Punkte geradlinig verbinden. Ein Punkt (x, y) bedeutet: Die x % mit den kleinsten Werten vereinigen y % der Merkmalssumme.",
+   "schlagworte": [
+    "Lorenzkurve zeichnen",
+    "kumulierte Anteile",
+    "aufsteigend sortieren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lorenzkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lorenzkurve-40022",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Die Lorenzkurve setzt ein Merkmal mit nichtnegativen Ausprägungen voraus; sie verläuft stückweise linear von (0,0) nach (1,1) und lässt sich auch für klassierte Daten verwenden.",
+   "schlagworte": [
+    "nichtnegative Werte",
+    "klassierte Daten",
+    "Verlauf"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Lorenzkurve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/lorenzkurve-40022",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-10",
+   "art": "zahl",
+   "aussage": "Gini-Index der Nettoäquivalenzeinkommen in Deutschland (EU-SILC = Mikrozensus-Unterstichprobe, Endergebnisse, Einkommensjahr = Vorjahr der Erhebung): Erhebungsjahr 2020: 30,5; 2022: 29,0; 2024: 29,5; 2025: 30,1 (Stand 09.04.2026).",
+   "schlagworte": [
+    "Gini Deutschland",
+    "EU-SILC",
+    "Gini-Index 2025"
+   ],
+   "quelle": {
+    "name": "Destatis: Einkommensungleichheit im Zeitvergleich (EU-SILC, Stand 09.04.2026)",
+    "url": "https://www.destatis.de/DE/Themen/Gesellschaft-Umwelt/Einkommen-Konsum-Lebensbedingungen/Lebensbedingungen-Armutsgefaehrdung/Tabellen/einkommen-ungleichheit-zvgl.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "gini-koeffizient-uebungen-11",
+   "art": "formel",
+   "aussage": "Über die Fläche B unter der Lorenzkurve gilt `G = \\frac{A}{A+B} = 1 - 2B`, da `A + B = 0{,}5`. Beispiel: Einkommen 10, 20, 30, 40 ergeben die Lorenzpunkte (0,25; 0,1), (0,5; 0,3), (0,75; 0,6), (1; 1), B = 0,375 und G = 0,25; normiert `G^* = \\frac{4}{3} \\cdot 0{,}25 \\approx 0{,}33`.",
+   "schlagworte": [
+    "Gini berechnen",
+    "Fläche unter Lorenzkurve",
+    "Beispiel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

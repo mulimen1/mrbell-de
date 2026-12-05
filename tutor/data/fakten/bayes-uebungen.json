@@ -1,0 +1,149 @@
+{
+ "thema": "bayes-uebungen",
+ "name": "Satz von Bayes üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bayes-uebungen-1",
+   "art": "methode",
+   "aussage": "Typisches Beispiel: Stichprobe vom Umfang n aus einer Produktion mit Ausschussanteil p; b(k|n;p) ist die Wahrscheinlichkeit für genau k defekte Teile.",
+   "schlagworte": [
+    "Ausschuss",
+    "Stichprobe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Binomialverteilung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/binomialverteilung-28325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bayes-uebungen-2",
+   "art": "definition",
+   "aussage": "Eine Bernoulli-Variable (Indikatorvariable) nimmt nur die Werte 1 und 0 mit den Wahrscheinlichkeiten p bzw. 1-p an; die Summe von n stochastisch unabhängigen, identisch verteilten Bernoulli-Variablen ist binomialverteilt.",
+   "schlagworte": [
+    "Bernoulli",
+    "Indikatorvariable",
+    "Summe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bernoulli-Variable",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bernoulli-variable-27658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bayes-uebungen-3",
+   "art": "formel",
+   "aussage": "Gegenereignis: `P(X \\ge 1) = 1 - P(X = 0) = 1 - (1-p)^n`; allgemein `P(X \\ge k) = 1 - P(X \\le k-1)` und `P(X > k) = 1 - P(X \\le k)`.",
+   "schlagworte": [
+    "mindestens",
+    "Gegenwahrscheinlichkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "bayes-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Voraussetzungen der Binomialverteilung (Bernoulli-Kette): n unabhängige Versuche mit jeweils nur zwei Ausgängen (Erfolg/Misserfolg) und gleichbleibender Erfolgswahrscheinlichkeit p; zählt X die Erfolge, ist X binomialverteilt.",
+   "schlagworte": [
+    "Bernoulli-Kette",
+    "Voraussetzungen",
+    "Unabhängigkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "bayes-uebungen-5",
+   "art": "definition",
+   "aussage": "Eine Zufallsvariable nimmt ihre Werte (Realisationen) mit bestimmten Wahrscheinlichkeiten an; sie entsteht z. B., indem jedem Ergebnis eines Zufallsvorgangs eine reelle Zahl zugeordnet wird. Diskrete Zufallsvariablen haben höchstens abzählbar viele Werte (Wahrscheinlichkeitsfunktion), stetige überabzählbar viele (Dichtefunktion).",
+   "schlagworte": [
+    "Zufallsvariable",
+    "diskret",
+    "stetig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zufallsvariable",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zufallsvariable-51013",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bayes-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Gesetz der großen Zahlen: Unter bestimmten Voraussetzungen (z. B. unabhängige, identisch verteilte Zufallsvariablen) konvergiert das Stichprobenmittel mit wachsendem Stichprobenumfang gegen den Erwartungswert; das begründet die Schätzung des Erwartungswerts durch das Stichprobenmittel.",
+   "schlagworte": [
+    "Gesetz der großen Zahlen",
+    "Stichprobenmittel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gesetz der großen Zahlen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gesetz-der-grossen-zahlen-52147",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bayes-uebungen-7",
+   "art": "formel",
+   "aussage": "Für stochastisch unabhängige Zufallsvariablen gilt `E(X \\cdot Y) = E(X) \\cdot E(Y)`; ohne Unabhängigkeit gilt allgemein `E(XY) = E(X)E(Y) + Cov(X, Y)`.",
+   "schlagworte": [
+    "Produkt",
+    "Unabhängigkeit",
+    "Kovarianz"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "bayes-uebungen-8",
+   "art": "definition",
+   "aussage": "Statistische Testverfahren der Inferenzstatistik entscheiden anhand eines Stichprobenbefunds, ob eine Nullhypothese H_0 beibehalten oder verworfen wird; wird H_0 verworfen, gilt die Alternativhypothese als statistisch belegt.",
+   "schlagworte": [
+    "Nullhypothese",
+    "Alternativhypothese"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: statistische Testverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/statistische-testverfahren-41922",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bayes-uebungen-9",
+   "art": "formel",
+   "aussage": "Ist H_0 falsch, gilt für die Teststärke an dieser Stelle `1 - \\beta`, wobei `\\beta` die Wahrscheinlichkeit des Fehlers 2. Art ist.",
+   "schlagworte": [
+    "Power",
+    "Beta-Fehler",
+    "1 - beta"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "bayes-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die Wahrscheinlichkeit eines Beta-Fehlers hängt u. a. vom wahren Wert des zu prüfenden Parameters ab; sie ist daher, anders als α, nicht vorab als eine einzige Zahl festgelegt.",
+   "schlagworte": [
+    "Beta-Fehler",
+    "wahrer Parameter"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Beta-Fehler",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/beta-fehler-31627",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

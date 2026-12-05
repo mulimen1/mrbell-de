@@ -1,0 +1,182 @@
+{
+ "thema": "netzplantechnik-uebungen",
+ "name": "Netzplan üben",
+ "kat": "Management",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "netzplantechnik-uebungen-1",
+   "art": "definition",
+   "aussage": "Netzplantechnik ist eine auf der Graphentheorie beruhende Klasse von Methoden zur Analyse, Planung, Durchführung und Kontrolle von Projekten.",
+   "schlagworte": [
+    "Netzplan",
+    "Projektplanung",
+    "Graphentheorie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Netzplantechnik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/netzplantechnik-40139",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-2",
+   "art": "methode",
+   "aussage": "Die Vorwärtsrechnung liefert die frühesten Zeitpunkte und die Projektdauer, die Rückwärtsrechnung die spätesten Zeitpunkte; aus der Differenz ergeben sich die Pufferzeiten.",
+   "schlagworte": [
+    "Vorwärtsrechnung",
+    "Rückwärtsrechnung",
+    "Puffer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Netzplantechnik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/netzplantechnik-40139",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-3",
+   "art": "definition",
+   "aussage": "Vorgänge bzw. Ereignisse ohne Pufferzeit heißen kritisch; sie sind besonders zu überwachen, weil jede Verzögerung den Projektendtermin verschiebt.",
+   "schlagworte": [
+    "kritischer Weg",
+    "kritischer Vorgang"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Netzplantechnik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/netzplantechnik-40139",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-4",
+   "art": "definition",
+   "aussage": "Gesamter Puffer: Spielraum eines Vorgangs, wenn alle Vorgänger frühestmöglich und alle Nachfolger spätestmöglich beginnen. Freier Puffer: Spielraum, wenn Vorgänger und Nachfolger frühestmöglich beginnen.",
+   "schlagworte": [
+    "Gesamtpuffer",
+    "freier Puffer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vorgangspuffer",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vorgangspuffer-49885",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-5",
+   "art": "formel",
+   "aussage": "FEZ = FAZ + D; SAZ = SEZ - D; Gesamtpuffer GP = SAZ - FAZ = SEZ - FEZ; freier Puffer FP = \\min(FAZ_{Nachfolger}) - FEZ (FAZ/FEZ: frühester Anfangs-/Endzeitpunkt, SAZ/SEZ: spätester Anfangs-/Endzeitpunkt, D: Dauer).",
+   "schlagworte": [
+    "FAZ",
+    "FEZ",
+    "SAZ",
+    "SEZ",
+    "Puffer berechnen"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-6",
+   "art": "methode",
+   "aussage": "In der Strukturanalyse wird das Projekt in überschaubare Teiltätigkeiten (Vorgänge) zerlegt, wichtige Projektzustände (Ereignisse) werden bestimmt, Vorgangsdauern geschätzt und Anordnungsbeziehungen festgelegt; das Ergebnis wird als Netzplan dargestellt.",
+   "schlagworte": [
+    "Strukturanalyse",
+    "Vorgang",
+    "Ereignis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Netzplantechnik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/netzplantechnik-40139",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-7",
+   "art": "definition",
+   "aussage": "Netzplantypen: Im Vorgangspfeilnetzplan sind Vorgänge Pfeile und Ereignisse Knoten; im Ereignisknotennetzplan sind die Knoten Ereignisse und die Pfeile nur Abfolgen; im Vorgangsknotennetzplan stehen die Knoten für Vorgänge und die Pfeile für Abfolgebeziehungen.",
+   "schlagworte": [
+    "Vorgangsknotennetz",
+    "Vorgangspfeilnetz",
+    "Ereignisknotennetz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Netzplan",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/netzplan-39521",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-8",
+   "art": "definition",
+   "aussage": "Weitere Pufferarten sind der unabhängige Puffer (Vorgänger spätestmöglich, Nachfolger frühestmöglich) und der freie Rückwärtspuffer (Vorgänger und Nachfolger jeweils zu ihren spätesterlaubten Zeitpunkten).",
+   "schlagworte": [
+    "unabhängiger Puffer",
+    "freier Rückwärtspuffer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vorgangspuffer",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vorgangspuffer-49885",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-9",
+   "art": "definition",
+   "aussage": "Ein kritischer Vorgang ist ein Vorgang, dessen gesamte Pufferzeit null ist; jede Verzögerung verlängert die gesamte Projektdauer entsprechend.",
+   "schlagworte": [
+    "kritischer Vorgang",
+    "Gesamtpuffer null"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kritischer Vorgang",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kritischer-vorgang-38353",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-10",
+   "art": "definition",
+   "aussage": "Ein kritischer Weg führt von der Quelle zur Senke des Netzplans ausschließlich über kritische Elemente; seine Länge ist mit der minimalen Projektdauer identisch.",
+   "schlagworte": [
+    "kritischer Weg",
+    "Projektdauer"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kritischer Weg",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kritischer-weg-41658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-11",
+   "art": "methode",
+   "aussage": "Vorgangspuffer zeigen vor Projektbeginn, welche Tätigkeiten besonders zu überwachen sind, während des Projekts, wie sich eingetretene Verzögerungen auswirken; Verschiebungen im Rahmen der Puffer lassen sich für eine gleichmäßige Kapazitätsauslastung nutzen.",
+   "schlagworte": [
+    "Puffer",
+    "Bedeutung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vorgangspuffer",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vorgangspuffer-49885",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "netzplantechnik-uebungen-12",
+   "art": "formel",
+   "aussage": "Vorwärtsrechnung bei Normalfolgen: Ein Vorgang kann frühestens beginnen, wenn alle Vorgänger beendet sind, `FAZ_j = \\max_{i \\in V(j)} FEZ_i` (Startvorgang: `FAZ = 0`); rückwärts gilt `SEZ_i = \\min_{j \\in N(i)} SAZ_j` (letzter Vorgang: `SEZ` = Projektende).",
+   "schlagworte": [
+    "Vorwärtsrechnung",
+    "Rückwärtsrechnung",
+    "FAZ"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

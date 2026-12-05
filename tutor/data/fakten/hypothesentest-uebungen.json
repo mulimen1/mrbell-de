@@ -1,0 +1,209 @@
+{
+ "thema": "hypothesentest-uebungen",
+ "name": "Hypothesentest üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "hypothesentest-uebungen-1",
+   "art": "definition",
+   "aussage": "Statistische Testverfahren der Inferenzstatistik entscheiden anhand eines Stichprobenbefunds, ob eine Nullhypothese H_0 beibehalten oder verworfen wird; wird H_0 verworfen, gilt die Alternativhypothese als statistisch belegt.",
+   "schlagworte": [
+    "Nullhypothese",
+    "Alternativhypothese"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: statistische Testverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/statistische-testverfahren-41922",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Tests sind asymmetrisch: Nur die Alternative kann zum Niveau \\alpha abgesichert werden; eine statistische Absicherung der Nullhypothese ist nicht möglich. Wird H_0 nicht verworfen, spricht die Stichprobe lediglich nicht gegen H_0.",
+   "schlagworte": [
+    "Asymmetrie",
+    "nicht ablehnen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: statistische Testverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/statistische-testverfahren-41922",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-3",
+   "art": "definition",
+   "aussage": "Das Signifikanzniveau \\alpha ist die vorab festgelegte (kleine) Wahrscheinlichkeit, H_0 fälschlich abzulehnen, z. B. 0,05.",
+   "schlagworte": [
+    "Signifikanzniveau",
+    "α"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: statistische Testverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/statistische-testverfahren-41922",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-4",
+   "art": "definition",
+   "aussage": "Fehler 1. Art (Alpha-Fehler): H_0 wird abgelehnt, obwohl sie wahr ist; seine Wahrscheinlichkeit ist höchstens \\alpha. Fehler 2. Art (Beta-Fehler): H_0 wird fälschlich beibehalten.",
+   "schlagworte": [
+    "Fehler 1. Art",
+    "Fehler 2. Art",
+    "Alpha",
+    "Beta"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Alpha-Fehler",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/alpha-fehler-27459",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-5",
+   "art": "methode",
+   "aussage": "Ablauf: \\alpha festlegen; kritische Region so bestimmen, dass sie unter H_0 höchstens die Wahrscheinlichkeit \\alpha hat (Prüfvariable, z. B. Stichprobenmittel); liegt der Befund in der kritischen Region, wird H_0 abgelehnt.",
+   "schlagworte": [
+    "Ablauf",
+    "kritische Region",
+    "Prüfgröße"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: statistische Testverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/statistische-testverfahren-41922",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-6",
+   "art": "definition",
+   "aussage": "Kritischer Wert: Wert der Prüfgröße, der die kritische Region vom Nichtablehnungsbereich trennt; einseitig ein kritischer Wert, zweiseitig ein unterer und ein oberer.",
+   "schlagworte": [
+    "kritischer Wert",
+    "einseitig",
+    "zweiseitig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: kritischer Wert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kritischer-wert-40379",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-7",
+   "art": "definition",
+   "aussage": "Der p-Wert ist die Wahrscheinlichkeit, unter Gültigkeit von H_0 ein mindestens so extremes Ergebnis wie das beobachtete zu erhalten; ist p < \\alpha, wird H_0 abgelehnt.",
+   "schlagworte": [
+    "p-Wert"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Nullhypothese wird als Negation der Arbeitshypothese (Alternative) formuliert, die mit den Daten statistisch belegt werden soll; das Interesse richtet sich daher auf die Verwerfung von H_0.",
+   "schlagworte": [
+    "Nullhypothese",
+    "Alternativhypothese",
+    "Formulierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nullhypothese",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nullhypothese-37567",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-9",
+   "art": "definition",
+   "aussage": "Einseitige Fragestellung: Geprüft wird eine Höchst- oder Mindesthypothese; die kritische Region ist ein zusammenhängendes Intervall. Bei einer Mindesthypothese wird abgelehnt, wenn die Prüfgröße besonders niedrig ist, bei einer Höchsthypothese, wenn sie besonders hoch ist.",
+   "schlagworte": [
+    "einseitig",
+    "Mindesthypothese",
+    "Höchsthypothese"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: einseitige Fragestellung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/einseitige-fragestellung-35863",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-10",
+   "art": "definition",
+   "aussage": "Zweiseitige Fragestellung: Geprüft wird eine Punkthypothese (H_0: Parameter = bestimmter Wert); die kritische Region besteht aus zwei getrennten Teilintervallen, abgelehnt wird bei zu niedrigem oder zu hohem Wert der Prüfvariablen.",
+   "schlagworte": [
+    "zweiseitig",
+    "Punkthypothese"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: zweiseitige Fragestellung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zweiseitige-fragestellung-48516",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-11",
+   "art": "definition",
+   "aussage": "Die Teststärke (Trennschärfe, Power) ist der Wert der Gütefunktion an einer bestimmten Stelle; sie beschreibt die Fähigkeit eines Tests, eine falsche Nullhypothese als solche zu erkennen. Gute Tests haben bei gegebenem Alpha-Fehler einen möglichst kleinen Beta-Fehler.",
+   "schlagworte": [
+    "Teststärke",
+    "Power",
+    "Trennschärfe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Teststärke",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/teststaerke-47387",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-12",
+   "art": "formel",
+   "aussage": "Gauß-Test (z-Test) für den Erwartungswert bei bekanntem `\\sigma`: `z = \\frac{\\bar{x} - \\mu_0}{\\sigma/\\sqrt{n}}`; bei normalverteilter Grundgesamtheit ist z unter `H_0` standardnormalverteilt.",
+   "schlagworte": [
+    "z-Test",
+    "Gauß-Test",
+    "Erwartungswert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Bei festem Stichprobenumfang geht ein kleineres `\\alpha` mit einem größeren `\\beta` einher; beide Fehlerwahrscheinlichkeiten lassen sich gleichzeitig nur durch einen größeren Stichprobenumfang senken.",
+   "schlagworte": [
+    "Alpha",
+    "Beta",
+    "Stichprobenumfang"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "hypothesentest-uebungen-14",
+   "art": "zahl",
+   "aussage": "Beispiele (nachgerechnet): kritische Werte des z-Tests bei `\\alpha = 5\\,\\%`: zweiseitig ±1,96, einseitig 1,645; z-Test mit `\\mu_0 = 100`, `\\sigma = 15`, n = 36, `\\bar{x} = 105` ergibt z = 2 und zweiseitig p ≈ 0,0455; t-Test mit `\\mu_0 = 50`, n = 16, `\\bar{x} = 52`, s = 4 ergibt t = 2, kritische Werte bei 5 %: zweiseitig ≈ 2,131, einseitig ≈ 1,753 (p zweiseitig ≈ 0,0639, einseitig ≈ 0,0320).",
+   "schlagworte": [
+    "Beispiel",
+    "Rechnung",
+    "p-Wert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

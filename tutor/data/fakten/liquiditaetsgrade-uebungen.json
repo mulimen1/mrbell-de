@@ -1,0 +1,223 @@
+{
+ "thema": "liquiditaetsgrade-uebungen",
+ "name": "Liquiditätsgrade üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "liquiditaetsgrade-uebungen-1",
+   "art": "definition",
+   "aussage": "Ein Liquiditätsgrad setzt flüssige Mittel bzw. Teile des Umlaufvermögens ins Verhältnis zu den Zahlungsverpflichtungen (Deckungsgrad). Er zeigt, wie oft die kurzfristigen Verbindlichkeiten gedeckt sind, wenn man unterstellt, dass die Bilanzwerte als Verkaufserlöse realisierbar sind.",
+   "schlagworte": [
+    "Liquiditätsgrad",
+    "Deckungsgrad",
+    "kurzfristige Verbindlichkeiten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-2",
+   "art": "formel",
+   "aussage": "Liquidität 1. Grades = liquide Mittel geteilt durch kurzfristige Verbindlichkeiten, mal 100 %: \\text{Liquidität 1} = \\frac{\\text{liquide Mittel}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 1. Grades",
+    "Cash Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-3",
+   "art": "formel",
+   "aussage": "Liquidität 2. Grades (Quick Ratio): \\text{Liquidität 2} = \\frac{\\text{liquide Mittel} + \\text{kurzfr. Forderungen}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 2. Grades",
+    "Quick Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-4",
+   "art": "formel",
+   "aussage": "Liquidität 3. Grades (Current Ratio): \\text{Liquidität 3} = \\frac{\\text{liquide Mittel} + \\text{kurzfr. Forderungen} + \\text{Warenbestände}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 3. Grades",
+    "Current Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Die Bilanz zeigt nur Stichtagsbestände. Zahlungsströme aus Dauerschuldverhältnissen, Ansprüche und Pflichten aus schwebenden Geschäften sowie kurzfristig mobilisierbare Finanzreserven fehlen, daher haben Liquiditätsgrade nur begrenzte Aussagekraft.",
+   "schlagworte": [
+    "Stichtag",
+    "Grenzen",
+    "schwebende Geschäfte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Bei Liquidität 2. und 3. Grades kommen mit jedem Grad Vermögensposten hinzu, die erst noch in Geld umgewandelt werden müssen (Forderungen einziehen, Vorräte verkaufen). Alle drei Grade haben denselben Nenner.",
+   "schlagworte": [
+    "Liquiditätsstufen",
+    "Nenner"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-7",
+   "art": "definition",
+   "aussage": "Zu den flüssigen Mitteln zählen Kassenbestände, Sichteinlagen, diskontfähige Wechsel, Schecks und börsengängige Wertpapiere, also Werte, die bei Bedarf in Geld umgewandelt werden können.",
+   "schlagworte": [
+    "flüssige Mittel",
+    "liquide Mittel",
+    "Sichteinlagen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: flüssige Mittel",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fluessige-mittel-34037",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Als bilanzielle Kennzahl wird der Deckungsgrad in drei Stufen berechnet: Geldwerte zu kurzfristigen Verbindlichkeiten; Geldwerte einschließlich kurzfristiger Forderungen zu kurzfristigen Verbindlichkeiten; zusätzlich einschließlich Warenbeständen.",
+   "schlagworte": [
+    "Deckungsgrad",
+    "drei Stufen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsgrad-27572",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-9",
+   "art": "definition",
+   "aussage": "Working Capital (Nettoumlaufvermögen) ist die Differenz zwischen Umlaufvermögen und kurzfristigen Verbindlichkeiten (Beispiel: 30.000 − 15.000 = 15.000); das Verhältnis beider Größen heißt Working Capital Ratio.",
+   "schlagworte": [
+    "Working Capital",
+    "Nettoumlaufvermögen",
+    "Working Capital Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Working Capital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/working-capital-50316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Window Dressing (Bilanzkosmetik) bezeichnet erlaubte Transaktionen vor dem Bilanzstichtag, mit denen das Bilanzbild verbessert wird, vor allem die Liquidität, etwa durch Umschichtung von Beständen oder kurzfristige Geldaufnahme über den Stichtag.",
+   "schlagworte": [
+    "Window Dressing",
+    "Bilanzkosmetik",
+    "Stichtag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Window Dressing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/window-dressing-48509",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Feste Normwerte für Bilanzkennzahlen lassen sich nach Gabler nicht ableiten, weil Finanzdisposition und Vermögensaufbau selbst innerhalb einer Branche zu verschieden sind; Kennzahlen haben vor allem Signalfunktion im Zeit- und Betriebsvergleich.",
+   "schlagworte": [
+    "Normwerte",
+    "Richtwerte",
+    "Signalfunktion"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzanalyse-30674",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Der betriebliche Finanzplan stellt für jede Periode die erwarteten Ein- und Auszahlungen unsaldiert gegenüber und dient vorrangig der Liquiditätsplanung; er ist zukunftsbezogen, während Liquiditätsgrade auf einen vergangenen Stichtag bezogen sind.",
+   "schlagworte": [
+    "Finanzplan",
+    "Liquiditätsplanung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Finanzplan",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/finanzplan-34199",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Ein positives und steigendes Working Capital zeigt eine verbesserte Liquidität an, ein fallendes eine verschlechterte.",
+   "schlagworte": [
+    "Interpretation",
+    "Liquidität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Working Capital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/working-capital-50316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-14",
+   "art": "formel",
+   "aussage": "Die Working Capital Ratio (Liquiditätskoeffizient) ist \\frac{\\text{Umlaufvermögen}}{\\text{kurzfristige Verbindlichkeiten}}.",
+   "schlagworte": [
+    "Working Capital Ratio",
+    "Liquiditätskoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Working Capital",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/working-capital-50316",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "liquiditaetsgrade-uebungen-15",
+   "art": "formel",
+   "aussage": "Bei vollständiger Zuordnung aller Posten zu lang- bzw. kurzfristig gilt die Identität `WC = UV - \\text{kurzfr. FK} = (EK + \\text{langfr. FK}) - AV`; ein positives Working Capital bedeutet also, dass das langfristige Kapital das Anlagevermögen übersteigt (Anlagendeckungsgrad II über 100 %).",
+   "schlagworte": [
+    "Working Capital",
+    "Identität",
+    "Anlagendeckung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

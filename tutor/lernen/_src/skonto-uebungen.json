@@ -1,0 +1,120 @@
+{
+ "slug": "skonto-uebungen",
+ "name": "Skonto Übungen",
+ "title": "Skonto buchen und berechnen: Übungen mit Lösungen",
+ "meta": "Skonto buchen und berechnen: 7 Übungen mit Lösung – Einkauf und Verkauf, Vorsteuer- und Umsatzsteuerkorrektur, Skonto-Jahreszins und Entscheidung.",
+ "h1": "Skonto buchen und berechnen: Übungen mit Lösungen",
+ "kurz": "Beim Skonto rechnest du Skonto brutto = Rechnungsbetrag × Skontosatz, teilst ihn durch 1,19 in Netto-Skonto und Steueranteil und buchst die Steuer als Vorsteuer- bzw. Umsatzsteuerkorrektur. Der Jahreszins des Skontoverzichts beträgt näherungsweise \\( \\text{Skontosatz} \\cdot 360 \\div (\\text{Zahlungsziel} - \\text{Skontofrist}) \\). Hier findest du 7 Klausuraufgaben mit Lösung, von der Buchung bis zur Entscheidung, ob du den Skonto ziehst.",
+ "keywords": [
+  "Skonto buchen",
+  "Skonto berechnen",
+  "Skonto Übungen",
+  "Skonto Aufgaben mit Lösungen",
+  "Skonto Jahreszins",
+  "Lieferantenskonto buchen",
+  "Kundenskonto buchen",
+  "Skonto Vorsteuerkorrektur"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Was passiert beim Skonto? Schema und Formeln",
+   "html": "<p>Skonto ist ein Nachlass für schnelle Zahlung. Er mindert das Entgelt und damit auch die Umsatzsteuer. Die ausführliche Theorie findest du auf der Seite <a href=\"/lernen/skonto-buchen\">Skonto buchen</a>. Hier geht es ums Rechnen. Jede Buchungsaufgabe läuft in vier Schritten:</p><ol><li><strong>Skonto brutto:</strong> Rechnungsbetrag brutto × Skontosatz.</li><li><strong>Aufteilen:</strong> Netto-Skonto = Skonto \\( \\text{brutto} \\div 1{,}19 \\), der Rest ist die Steuerkorrektur.</li><li><strong>Zahlbetrag:</strong> Rechnungsbetrag minus Skonto brutto.</li><li><strong>Buchen:</strong> Die Verbindlichkeit bzw. Forderung wird in voller Höhe ausgebucht, der Rest verteilt sich auf Bank, Skonto und Steuer.</li></ol><div class=\"formel\">\\( \\text{Skonto}_{netto} = \\frac{\\text{Skonto}_{brutto}}{1 + u} \\qquad \\text{Steueranteil} = \\text{Skonto}_{brutto} - \\text{Skonto}_{netto} \\)</div><table><thead><tr><th>Fall</th><th>Skonto netto mindert …</th><th>Steuerkorrektur bei …</th></tr></thead><tbody><tr><td>Einkauf von Waren</td><td>Warenbezug (Anschaffungspreisminderung)</td><td>Vorsteuer</td></tr><tr><td>Einkauf einer Anlage</td><td>Anschaffungskosten der Anlage</td><td>Vorsteuer</td></tr><tr><td>Verkauf</td><td>Umsatzerlöse (Erlösschmälerungen)</td><td>Umsatzsteuer</td></tr></tbody></table><div class=\"merke\">Liefererskonto ist eine Anschaffungspreisminderung, Kundenskonto eine Erlösschmälerung. Die Steuer wird immer im selben Verhältnis berichtigt wie das Entgelt.</div>"
+  },
+  {
+   "h2": "Skonto beim Einkauf buchen (Aufgaben 1, 2 und 4)",
+   "html": "<p>Für alle Aufgaben gilt: Steuersatz 19 %, ordnungsgemäße Rechnung, Zahlung innerhalb der Skontofrist.</p><h3>Aufgabe 1</h3><p>Du kaufst Waren für netto 10.000 € zuzüglich 19 % Umsatzsteuer, Rechnungsbetrag also 11.900 €. Du zahlst innerhalb der Frist per Überweisung und ziehst 2 % Skonto ab. Wie viel überweist du, und wie lautet der Buchungssatz?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Skonto brutto</td><td>11.900 × 0,02</td><td>238,00 €</td></tr><tr><td>Skonto netto</td><td>\\( 238{,}00 \\div 1{,}19 \\)</td><td>200,00 €</td></tr><tr><td>Steueranteil (Vorsteuer)</td><td>238,00 − 200,00</td><td>38,00 €</td></tr><tr><td><strong>Überweisung</strong></td><td>11.900 − 238,00</td><td><strong>11.662,00 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Verbindlichkeiten a. LL</td><td>11.900,00 €</td><td>Bank</td><td>11.662,00 €</td></tr><tr><td></td><td></td><td>Warenbezug</td><td>200,00 €</td></tr><tr><td></td><td></td><td>Vorsteuer</td><td>38,00 €</td></tr></tbody></table><p>Der Wareneinsatz sinkt auf 9.800,00 €, die abziehbare Vorsteuer von 1.900,00 € auf 1.862,00 €.</p></div><h3>Aufgabe 2</h3><p>Eine Eingangsrechnung lautet auf 5.950 € brutto. Der Lieferant gewährt 3 % Skonto. Berechne Überweisungsbetrag und Skonto netto und buche die Zahlung.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Skonto brutto</td><td>5.950 × 0,03</td><td>178,50 €</td></tr><tr><td>Skonto netto</td><td>\\( 178{,}50 \\div 1{,}19 \\)</td><td>150,00 €</td></tr><tr><td>Steueranteil</td><td>178,50 − 150,00</td><td>28,50 €</td></tr><tr><td><strong>Überweisung</strong></td><td>5.950 − 178,50</td><td><strong>5.771,50 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Verbindlichkeiten a. LL</td><td>5.950,00 €</td><td>Bank</td><td>5.771,50 €</td></tr><tr><td></td><td></td><td>Warenbezug</td><td>150,00 €</td></tr><tr><td></td><td></td><td>Vorsteuer</td><td>28,50 €</td></tr></tbody></table><p>Kontrolle: Die Steuer im Skonto entspricht 150,00 × 0,19 = 28,50 €.</p></div><h3>Aufgabe 4</h3><p>Du kaufst eine Maschine für netto 20.000 € zuzüglich 19 % Umsatzsteuer (23.800 € brutto) und zahlst mit 2 % Skonto. Buche die Zahlung und bestimme die Anschaffungskosten. Wie hoch ist die lineare Jahresabschreibung bei 10 Jahren Nutzungsdauer?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Skonto brutto 23.800 × 0,02 = 476,00; netto 400,00, Steueranteil 76,00; Überweisung 23.324,00 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Verbindlichkeiten a. LL</td><td>23.800,00 €</td><td>Bank</td><td>23.324,00 €</td></tr><tr><td></td><td></td><td>Maschinen</td><td>400,00 €</td></tr><tr><td></td><td></td><td>Vorsteuer</td><td>76,00 €</td></tr></tbody></table><p>Der Skonto mindert als Anschaffungspreisminderung die Anschaffungskosten (siehe <a href=\"/lernen/anschaffungskosten\">Anschaffungskosten berechnen</a>): 20.000 − 400,00 = 19.600,00 €. Die Abschreibung beträgt \\( 19.600{,}00 \\div 10 = 1.960{,}00 \\) € pro Jahr.</p></div>"
+  },
+  {
+   "h2": "Skonto beim Verkauf buchen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Du hast Waren auf Ziel verkauft, die Ausgangsrechnung lautet auf 8.330 € brutto. Der Kunde überweist innerhalb der Frist und zieht 2 % Skonto ab. Wie viel kommt auf dem Bankkonto an, und wie buchst du?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Skonto brutto</td><td>8.330 × 0,02</td><td>166,60 €</td></tr><tr><td>Skonto netto</td><td>\\( 166{,}60 \\div 1{,}19 \\)</td><td>140,00 €</td></tr><tr><td>Steueranteil (Umsatzsteuer)</td><td>166,60 − 140,00</td><td>26,60 €</td></tr><tr><td><strong>Zahlungseingang</strong></td><td>8.330 − 166,60</td><td><strong>8.163,40 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>8.163,40 €</td><td>Forderungen a. LL</td><td>8.330,00 €</td></tr><tr><td>Erlösschmälerungen</td><td>140,00 €</td><td></td><td></td></tr><tr><td>Umsatzsteuer</td><td>26,60 €</td><td></td><td></td></tr></tbody></table><p>Die Forderung wird vollständig ausgebucht. Der Skonto mindert die Umsatzerlöse um 140,00 € und die Umsatzsteuer um 26,60 €. Das Konto Erlösschmälerungen wird am Jahresende über die Umsatzerlöse abgeschlossen.</p></div><div class=\"merke\">Beim Verkauf steht der Skonto im Soll (Erlösschmälerung, Umsatzsteuer), beim Einkauf im Haben (Warenbezug, Vorsteuer). Das ergibt sich aus der Richtung der Forderung bzw. Verbindlichkeit.</div>"
+  },
+  {
+   "h2": "Umsatzsteuer und Vorsteuer korrigieren (Aufgabe 5)",
+   "html": "<p>Die Steuerkorrektur wirkt im Voranmeldungszeitraum, in dem du den Skonto in Anspruch nimmst bzw. gewährst, also im Monat der Zahlung. Die Umsatzsteuer-Zahllast selbst übst du auf der Seite <a href=\"/lernen/umsatzsteuer-zahllast-uebungen\">Umsatzsteuer-Zahllast Übungen</a>.</p><h3>Aufgabe 5</h3><p>Im Monat betragen die Ausgangsrechnungen netto 50.000 € und die Eingangsrechnungen netto 25.000 €, jeweils mit 19 %. Zusätzlich gelten der Skonto-Einkauf aus Aufgabe 1 und der Skonto-Verkauf aus Aufgabe 3 als bezahlt und sind in diesen Beträgen enthalten. Berechne die Zahllast nach Skontokorrektur.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Umsatzsteuer vor Korrektur</td><td>50.000 × 0,19</td><td>9.500,00 €</td></tr><tr><td>− Korrektur Kundenskonto</td><td>Aufgabe 3</td><td>26,60 €</td></tr><tr><td><strong>Umsatzsteuer</strong></td><td></td><td><strong>9.473,40 €</strong></td></tr><tr><td>Vorsteuer vor Korrektur</td><td>25.000 × 0,19</td><td>4.750,00 €</td></tr><tr><td>− Korrektur Liefererskonto</td><td>Aufgabe 1</td><td>38,00 €</td></tr><tr><td><strong>Vorsteuer</strong></td><td></td><td><strong>4.712,00 €</strong></td></tr><tr><td><strong>= Zahllast</strong></td><td>9.473,40 − 4.712,00</td><td><strong>4.761,40 €</strong></td></tr></tbody></table><p>Beide Korrekturen laufen in dieselbe Richtung: Sie mindern die jeweilige Steuer. Gewährter Skonto senkt die Umsatzsteuer, in Anspruch genommener Skonto senkt die Vorsteuer. Das Ergebnis ist die Zahllast aus der Differenz.</p></div>"
+  },
+  {
+   "h2": "Lieferantenskonto als Jahreszins (Aufgabe 6)",
+   "html": "<p>Wer auf Skonto verzichtet, nimmt faktisch einen Kredit beim Lieferanten auf. Die Kreditdauer ist die Zeit zwischen Skontofrist und Zahlungsziel. Mehr dazu auf der Seite <a href=\"/lernen/lieferantenkredit\">Lieferantenkredit</a>. Der Skonto ist der „Zins“, bezogen auf die Dauer von Z − T Tagen und hochgerechnet auf ein Jahr mit 360 Tagen:</p><div class=\"formel\">\\( i \\approx s \\cdot \\frac{360}{Z - T} \\qquad i = \\frac{s}{1 - s} \\cdot \\frac{360}{Z - T} \\)</div><p>Dabei ist s der Skontosatz, Z das Zahlungsziel und T die Skontofrist in Tagen. Die Näherung links teilt den Skontosatz durch die Kreditdauer und multipliziert mit 360. Sie bezieht den Skonto auf den vollen Rechnungsbetrag und fällt deshalb etwas zu niedrig aus. Genau ist der Skonto auf den tatsächlich gezahlten Betrag (1 − s) bezogen.</p><h3>Aufgabe 6</h3><p>Berechne den Jahreszins des Skontoverzichts mit Näherung und genauer Formel. a) 2 % Skonto bei Zahlung in 10 Tagen, Ziel 30 Tage. b) 3 % Skonto bei Zahlung in 14 Tagen, Ziel 60 Tage.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Fall</th><th>Kreditdauer</th><th>Näherung</th><th>Genau</th></tr></thead><tbody><tr><td>a) 2 %, 10/30</td><td>30 − 10 = 20 Tage</td><td>\\( 0{,}02 \\cdot 360 \\div 20 = 36\\,\\% \\)</td><td>\\( 0{,}02 \\div 0{,}98 \\cdot 360 \\div 20 \\) = <strong>36,73 %</strong></td></tr><tr><td>b) 3 %, 14/60</td><td>60 − 14 = 46 Tage</td><td>\\( 0{,}03 \\cdot 360 \\div 46 = 23{,}48\\,\\% \\)</td><td>\\( 0{,}03 \\div 0{,}97 \\cdot 360 \\div 46 \\) = <strong>24,20 %</strong></td></tr></tbody></table><p>Bei langer Kreditdauer sinkt der Jahreszins stark: Der Skonto in Fall b) ist höher, die Dauer aber mehr als doppelt so lang.</p></div>"
+  },
+  {
+   "h2": "Skonto ziehen oder nicht? Die Entscheidung (Aufgabe 7)",
+   "html": "<p>Du vergleichst den Jahreszins des Skontoverzichts mit dem Zins, den dich die Finanzierung der vorzeitigen Zahlung kostet, zum Beispiel über den Kontokorrentkredit. Ist der Skonto-Jahreszins höher, lohnt sich das Ziehen finanziell. Mehr zur Finanzierung auf der Seite <a href=\"/lernen/effektivzins\">Effektivzins</a>.</p><h3>Aufgabe 7</h3><p>Eine Rechnung über 23.800 € brutto bietet 2 % Skonto bei Zahlung in 10 Tagen, Zahlungsziel 30 Tage. Dein Konto ist leer, die vorzeitige Zahlung müsstest du mit einem Kontokorrentkredit zu 11 % p. a. finanzieren. a) Lohnt sich der Skontoabzug? Berechne den Vorteil in Euro. b) Wie entscheidest du bei einer Rechnung über 11.900 € mit nur 0,5 % Skonto bei sonst gleichen Bedingungen?</p><div class=\"beispiel\"><p><strong>Lösung a):</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Skonto brutto</td><td>23.800 × 0,02</td><td>476,00 €</td></tr><tr><td>Zahlbetrag = Kredit</td><td>23.800 − 476,00</td><td>23.324,00 €</td></tr><tr><td>Kreditzins für 20 Tage</td><td>\\( 23.324{,}00 \\cdot 0{,}11 \\cdot 20 \\div 360 \\)</td><td>142,54 €</td></tr><tr><td><strong>Vorteil</strong></td><td>476,00 − 142,54</td><td><strong>333,46 €</strong></td></tr></tbody></table><p>Der Skonto-Jahreszins beträgt 36,73 % und liegt weit über 11 %. Du ziehst den Skonto und nimmst den Kredit auf.</p></div><div class=\"beispiel\"><p><strong>Lösung b):</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Skonto brutto</td><td>11.900 × 0,005</td><td>59,50 €</td></tr><tr><td>Zahlbetrag = Kredit</td><td>11.900 − 59,50</td><td>11.840,50 €</td></tr><tr><td>Kreditzins für 20 Tage</td><td>\\( 11.840{,}50 \\cdot 0{,}11 \\cdot 20 \\div 360 \\)</td><td>72,36 €</td></tr><tr><td><strong>Nachteil</strong></td><td>72,36 − 59,50</td><td><strong>12,86 €</strong></td></tr></tbody></table><p>Der Jahreszins des Skontos liegt nur bei 9,05 %, unter 11 %. Die Finanzierung über den Kontokorrentkredit kostet mehr, als der Skonto bringt. Du nutzt das Zahlungsziel. Hast du dagegen genug liquide Mittel, gilt als Vergleichszins die Rendite der Alternativanlage.</p><div class=\"merke\">Entscheidungsregel: Skonto-Jahreszins größer als Kreditzins → Skonto ziehen. Skonto-Jahreszins kleiner → Zahlungsziel ausnutzen.</div></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Soll gleich Haben:</strong> Beim Einkauf muss die Verbindlichkeit genau Bank + Skonto netto + Steueranteil ergeben.</li><li><strong>Brutto oder netto?</strong> Der Skontosatz wird auf den Bruttobetrag der Rechnung angewendet, wenn dieser bezahlt wird. Erst danach teilst du durch 1,19.</li><li><strong>Richtiges Konto:</strong> Einkauf: Vorsteuer und Warenbezug bzw. Anlage. Verkauf: Umsatzsteuer und Erlösschmälerungen.</li><li><strong>Grobprobe Zins:</strong> Die Näherung \\( \\text{s} \\cdot 360 \\div (\\text{Z} - \\text{T}) \\) muss knapp unter dem genauen Wert liegen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Einkauf, netto gegeben</td><td>Überweisung 11.662,00 €</td></tr><tr><td>2</td><td>Einkauf, brutto gegeben</td><td>Überweisung 5.771,50 €</td></tr><tr><td>3</td><td>Verkauf</td><td>Zahlungseingang 8.163,40 €</td></tr><tr><td>4</td><td>Maschine</td><td>Anschaffungskosten 19.600,00 €</td></tr><tr><td>5</td><td>Zahllast nach Korrektur</td><td>4.761,40 €</td></tr><tr><td>6</td><td>Jahreszins</td><td>a) 36,73 %, b) 24,20 %</td></tr><tr><td>7</td><td>Entscheidung</td><td>a) Vorteil 333,46 €, b) Zahlungsziel nutzen</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Skonto nur vom Nettobetrag berechnen und die Steuer vergessen. Der Abzug erfolgt vom Bruttorechnungsbetrag, die Steuer wird mitgekürzt.",
+  "Die Vorsteuer- oder Umsatzsteuerkorrektur weglassen. Der Skonto mindert das Entgelt, deshalb ändert sich auch die Steuer.",
+  "Beim Verkauf auf „Skontoerträge“ buchen. Kundenskonto ist eine Erlösschmälerung und mindert die Umsatzerlöse.",
+  "Bei der Jahreszins-Formel Zahlungsziel statt Kreditdauer einsetzen. Entscheidend ist Zahlungsziel minus Skontofrist.",
+  "Nur den Skontosatz mit dem Kreditzins vergleichen. Vergleiche immer Jahreszins mit Jahreszins."
+ ],
+ "faq": [
+  {
+   "q": "Wie bucht man Skonto beim Einkauf?",
+   "a": "Die Verbindlichkeit wird in voller Höhe ausgebucht. Gegenbuchung sind Bank in Höhe des Zahlbetrags, das Warenbezugs- bzw. Anlagenkonto mit dem Netto-Skonto und die Vorsteuer mit dem Steueranteil des Skontos."
+  },
+  {
+   "q": "Wie bucht man Skonto beim Verkauf?",
+   "a": "Die Forderung wird vollständig ausgebucht. Bank, Erlösschmälerungen (Netto-Skonto) und Umsatzsteuer (Steueranteil) stehen im Soll. Der Skonto mindert so die Umsatzerlöse und die Umsatzsteuer."
+  },
+  {
+   "q": "Wie berechnet man den Skonto als Jahreszins?",
+   "a": "Näherungsweise teilst du den Skontosatz durch die Kreditdauer (Zahlungsziel minus Skontofrist) und multiplizierst mit 360. Genauer ist \\( \\text{s} \\div (1 - \\text{s}) \\cdot 360 \\div (\\text{Z} - \\text{T}) \\). Bei 2 % Skonto, 10 Tagen Frist und 30 Tagen Ziel sind das rund 36,73 %."
+  },
+  {
+   "q": "Wann lohnt es sich, Skonto zu ziehen?",
+   "a": "Wenn der Jahreszins des Skontoverzichts höher ist als der Zins, mit dem du die vorzeitige Zahlung finanzierst, zum Beispiel der Zins des Kontokorrentkredits. Dann ist der Skonto die günstigere Finanzierung."
+  },
+  {
+   "q": "Mindert Skonto die Anschaffungskosten?",
+   "a": "Ja. Ein in Anspruch genommener Lieferantenskonto ist eine Anschaffungspreisminderung und mindert die Anschaffungskosten. Bei Anlagen bemisst sich die Abschreibung dann nach den geminderten Anschaffungskosten."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eine Rechnung über 11.900 € brutto wird mit 2 % Skonto bezahlt. Wie viel wird überwiesen?",
+   "o": [
+    "11.900,00 €",
+    "11.700,00 €",
+    "11.662,00 €",
+    "11.538,00 €"
+   ],
+   "r": 2,
+   "e": "Skonto brutto = 11.900 × 0,02 = 238 €. Überweisung = 11.900 − 238 = 11.662 €."
+  },
+  {
+   "q": "Welche Steuer wird beim Kundenskonto korrigiert?",
+   "o": [
+    "Die Umsatzsteuer",
+    "Die Vorsteuer",
+    "Keine Steuer",
+    "Die Gewerbesteuer"
+   ],
+   "r": 0,
+   "e": "Der gewährte Skonto mindert das Entgelt. Deshalb sinkt die Umsatzsteuer des Verkäufers; beim Einkauf sinkt entsprechend die Vorsteuer."
+  },
+  {
+   "q": "Was gilt als Kreditdauer bei 2 % Skonto, 10 Tagen Frist und 30 Tagen Ziel?",
+   "o": [
+    "30 Tage",
+    "10 Tage",
+    "40 Tage",
+    "20 Tage"
+   ],
+   "r": 3,
+   "e": "Die Kreditdauer ist das Zahlungsziel minus die Skontofrist: 30 − 10 = 20 Tage."
+  }
+ ],
+ "verwandt": [
+  "skonto-buchen",
+  "lieferantenkredit",
+  "umsatzsteuer-vorsteuer-buchen",
+  "anschaffungskosten",
+  "effektivzins"
+ ],
+ "ask": "wie man Skonto bucht und berechnet – mit Übungen zu Einkauf, Verkauf, Steuerkorrektur, Jahreszins und der Entscheidung"
+}

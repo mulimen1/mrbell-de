@@ -1,0 +1,189 @@
+{
+ "thema": "effektivzins-uebungen",
+ "name": "Effektivzins üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "effektivzins-uebungen-1",
+   "art": "methode",
+   "aussage": "Die Effektivzinsberechnung beruht auf den tatsächlichen Zahlungen von Kreditgeber und Kreditnehmer (tagesgenau) und soll Kreditangebote gleicher Laufzeit vergleichbar machen. Sie unterstellt, dass der Vertrag für die vereinbarte Zeit läuft und beide Seiten ihre Pflichten erfüllen.",
+   "schlagworte": [
+    "tagesgenau",
+    "Vergleichbarkeit",
+    "Zahlungsreihe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Effektivzinsberechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/effektivzinsberechnung-52945",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Einbezogen werden u. a. Zinsen, Disagio, Bearbeitungs- bzw. Vermittlungskosten; nicht einbezogen werden u. a. Verzugskosten, freiwillige Versicherungen, Notar- und Grundbuchkosten sowie Sondertilgungsrechte.",
+   "schlagworte": [
+    "Kostenbestandteile",
+    "Notarkosten",
+    "Sondertilgung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Effektivzinsberechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/effektivzinsberechnung-52945",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Der Effektivzins liegt in der Regel über dem Nominalzins, weil er zusätzliche Kosten enthält.",
+   "schlagworte": [
+    "Nominalzins",
+    "Effektivzins"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Effektivzinsberechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/effektivzinsberechnung-52945",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-4",
+   "art": "methode",
+   "aussage": "Der Kostensatz eines Kredits entspricht dem internen Zinsfuß seiner Zahlungsreihe; ein Disagio erhöht die Kosten des Kreditnehmers.",
+   "schlagworte": [
+    "interner Zinsfuß",
+    "Disagio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalkosten-40456/version-327344",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-5",
+   "art": "formel",
+   "aussage": "Bei unterjähriger Verzinsung mit m Perioden pro Jahr und Nominalsatz p gilt der effektive Jahreszins p^* = \\left[\\left(1 + \\frac{p}{100\\,m}\\right)^m - 1\\right] \\cdot 100.",
+   "schlagworte": [
+    "unterjährig",
+    "Jahreszins"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-6",
+   "art": "definition",
+   "aussage": "Ein Disagio (Damnum, Abgeld) ist der Unterschied zwischen Ausgabe- und Rückzahlungsbetrag einer Verbindlichkeit; es führt beim Schuldner dazu, dass der Effektivzins über dem Nominalzins liegt.",
+   "schlagworte": [
+    "Disagio",
+    "Damnum",
+    "Auszahlungskurs"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Disagio",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/disagio-31382",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-7",
+   "art": "formel",
+   "aussage": "Näherungsformel für ein endfälliges Darlehen mit Disagio: `i_{eff} \\approx \\frac{p + D/n}{100 - D} \\cdot 100` (p: Nominalzins in %, D: Disagio in % des Nennbetrags, n: Laufzeit in Jahren); Beispiel `\\frac{5 + 4/4}{96} \\cdot 100 = 6{,}25\\,\\%`.",
+   "schlagworte": [
+    "Faustformel",
+    "Disagio",
+    "Näherung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-8",
+   "art": "formel",
+   "aussage": "Beispiel unterjährig: 6 % nominal bei monatlicher Verzinsung ergibt `\\left(1 + \\frac{0{,}06}{12}\\right)^{12} - 1 \\approx 6{,}17\\,\\%` effektiv p. a.",
+   "schlagworte": [
+    "unterjährige Verzinsung",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-9",
+   "art": "formel",
+   "aussage": "Exakte Rechnung zum Beispiel (100.000 € Nennbetrag, Auszahlung 96.000 €, 5 % Zinsen jährlich nachschüssig, Rückzahlung nach 4 Jahren): Der interne Zinsfuß der Zahlungsreihe `-96.000;\\ 5.000;\\ 5.000;\\ 5.000;\\ 105.000` beträgt rund 6,16 %; die Faustformel überschätzt ihn leicht.",
+   "schlagworte": [
+    "exakte Berechnung",
+    "interner Zinsfuß",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-10",
+   "art": "formel",
+   "aussage": "Jahreszins des Skontoverzichts: i = \\frac{s}{1 - s} \\cdot \\frac{360}{Z - T} (s: Skontosatz als Dezimalzahl, Z: Zahlungsziel in Tagen, T: Skontofrist in Tagen). Beispiel 2 % bei 10 Tagen Skontofrist und 30 Tagen Ziel: 0{,}02/0{,}98 \\cdot 360/20 \\approx 36{,}7\\,\\%.",
+   "schlagworte": [
+    "Skontoverzicht",
+    "Effektivzins",
+    "Skontosatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-11",
+   "art": "formel",
+   "aussage": "Mit Zinseszins (exponentiell) gerechnet ergibt sich für 2 % Skonto, 10 Tage Skontofrist und 30 Tage Ziel `\\left(1 + \\frac{0{,}02}{0{,}98}\\right)^{360/20} - 1 \\approx 43{,}86\\,\\%` p. a.; die einfache Formel liefert rund 36,73 %.",
+   "schlagworte": [
+    "exponentielle Rechnung",
+    "Skontozins"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-12",
+   "art": "methode",
+   "aussage": "Liegt der effektive Jahreszins des Skontos über dem Zinssatz eines Kredits, mit dem die vorzeitige Zahlung finanziert werden kann (z. B. Kontokorrentkredit), lohnt sich die Skontoziehung finanziell.",
+   "schlagworte": [
+    "Skonto Kredit Vergleich",
+    "Kontokorrentkredit",
+    "Finanzierungsentscheidung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "effektivzins-uebungen-13",
+   "art": "formel",
+   "aussage": "Unterjährige Verzinsung mit m Zinsperioden pro Jahr: `K_n = K_0 \\cdot (1 + \\frac{i}{m})^{m \\cdot n}`; effektiver Jahreszins `i_{\\text{eff}} = (1 + \\frac{i}{m})^m - 1`.",
+   "schlagworte": [
+    "unterjährige Verzinsung",
+    "effektiver Jahreszins"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

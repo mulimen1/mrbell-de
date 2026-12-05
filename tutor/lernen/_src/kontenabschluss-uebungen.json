@@ -1,0 +1,116 @@
+{
+ "slug": "kontenabschluss-uebungen",
+ "name": "Kontenabschluss Übungen",
+ "title": "Konten abschließen: Übungen mit Lösungen",
+ "meta": "Konten abschließen üben: 7 Aufgaben mit Lösung zu Schlussbilanzkonto, GuV-Konto, Eigenkapital und Saldo auf der kleineren Seite – mit Buchungssätzen.",
+ "h1": "Konten abschließen: Übungen mit Lösungen",
+ "kurz": "Beim Kontenabschluss werden Bestandskonten über das Schlussbilanzkonto und Erfolgskonten über das GuV-Konto abgeschlossen. Der Saldo steht immer auf der wertmäßig kleineren Seite, das GuV-Konto geht auf das Eigenkapital und dieses ins Schlussbilanzkonto. Hier findest du 7 Klausuraufgaben mit Lösung und allen Buchungssätzen.",
+ "keywords": [
+  "Konten abschließen",
+  "Kontenabschluss Übungen",
+  "Konten abschließen Aufgaben mit Lösungen",
+  "Schlussbilanzkonto Übungen",
+  "GuV-Konto abschließen",
+  "Eigenkapitalkonto abschließen",
+  "Saldo kleinere Seite",
+  "Buchungssätze Abschluss Rechnungswesen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie schließt du Konten ab? Das Schema",
+   "html": "<p>Zum Jahresende wird jedes Konto auf null gebracht. Wie das geht, hängt vom Kontotyp ab. Die Grundlagen zu den Kontenarten findest du auf der Seite <a href=\"/lernen/bestandskonten-erfolgskonten\">Bestandskonten und Erfolgskonten</a>. Hier rechnest und buchst du. Es gibt drei Wege:</p><table><thead><tr><th>Kontotyp</th><th>Abschluss über</th><th>Buchungssatz</th></tr></thead><tbody><tr><td>Aktivkonto (Bestandskonto)</td><td>Schlussbilanzkonto (SBK)</td><td>SBK an Aktivkonto</td></tr><tr><td>Passivkonto (Bestandskonto)</td><td>Schlussbilanzkonto (SBK)</td><td>Passivkonto an SBK</td></tr><tr><td>Aufwandskonto</td><td>GuV-Konto</td><td>GuV an Aufwandskonto</td></tr><tr><td>Ertragskonto</td><td>GuV-Konto</td><td>Ertragskonto an GuV</td></tr><tr><td>GuV-Konto</td><td>Eigenkapitalkonto</td><td>GuV an Eigenkapital (Gewinn) oder Eigenkapital an GuV (Verlust)</td></tr><tr><td>Eigenkapitalkonto</td><td>Schlussbilanzkonto (SBK)</td><td>Eigenkapital an SBK</td></tr></tbody></table><p>Jeder Abschluss folgt demselben Ablauf in drei Schritten:</p><ol><li><strong>Beide Seiten addieren</strong> und die kleinere Seite vom Betrag her bestimmen.</li><li><strong>Den Saldo auf der kleineren Seite eintragen</strong>, sodass Soll und Haben gleich sind.</li><li><strong>Die Gegenbuchung</strong> auf dem Abschlusskonto (SBK, GuV oder Eigenkapital) vornehmen.</li></ol><div class=\"formel\">\\( \\text{Saldo} = \\text{größere Seite} - \\text{kleinere Seite} \\)</div><div class=\"merke\">Der Saldo steht immer auf der wertmäßig kleineren Seite. Bei einem Aktivkonto ist das meist die Habenseite, bei einem Passivkonto meist die Sollseite.</div>"
+  },
+  {
+   "h2": "Bestandskonten über das Schlussbilanzkonto (Aufgaben 1–2)",
+   "html": "<p>Die Endbestände der Bestandskonten gehen als Salden in die Schlussbilanz. Mehr zum Hilfskonto findest du unter <a href=\"/lernen/eroeffnungsbilanz-schlussbilanz\">Eröffnungsbilanz und Schlussbilanz</a>.</p><h3>Aufgabe 1</h3><p>Das Bankkonto hat einen Anfangsbestand von 18.000 € im Soll. Im Jahr gehen 46.500 € ein (Soll), 39.200 € werden überwiesen (Haben). Schließe das Konto ab und buche den Abschluss.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Sollseite ist größer. Der Saldo steht deshalb im Haben.</p><div class=\"formel\">\\( \\text{SB} = 18.000 + 46.500 - 39.200 = 25.300 \\)</div><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Anfangsbestand</td><td>18.000,00 €</td><td>Zahlungsausgänge</td><td>39.200,00 €</td></tr><tr><td>Zahlungseingänge</td><td>46.500,00 €</td><td>Saldo (Schlussbestand) an SBK</td><td>25.300,00 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>64.500,00 €</strong></td><td><strong>Summe</strong></td><td><strong>64.500,00 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Schlussbilanzkonto</td><td>25.300,00 €</td><td>Bank</td><td>25.300,00 €</td></tr></tbody></table><p>Ein Aktivkonto wird im Haben abgeschlossen, deshalb steht die Bank im Haben des Buchungssatzes.</p></div><h3>Aufgabe 2</h3><p>Das Konto Verbindlichkeiten aus Lieferungen und Leistungen hat einen Anfangsbestand von 24.000 € im Haben. Neue Einkäufe auf Ziel erhöhen es um 9.500 €, Zahlungen mindern es um 17.000 €. Schließe das Konto ab.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Habenseite ist größer, also steht der Saldo im Soll.</p><div class=\"formel\">\\( \\text{SB} = 24.000 + 9.500 - 17.000 = 16.500 \\)</div><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Zahlungen</td><td>17.000,00 €</td><td>Anfangsbestand</td><td>24.000,00 €</td></tr><tr><td>Saldo (Schlussbestand) an SBK</td><td>16.500,00 €</td><td>Einkäufe auf Ziel</td><td>9.500,00 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>33.500,00 €</strong></td><td><strong>Summe</strong></td><td><strong>33.500,00 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Verbindlichkeiten</td><td>16.500,00 €</td><td>Schlussbilanzkonto</td><td>16.500,00 €</td></tr></tbody></table><p>Bei Passivkonten ist die Rechnung dieselbe wie bei Aktivkonten, nur die Seiten sind vertauscht.</p></div>"
+  },
+  {
+   "h2": "Erfolgskonten über das GuV-Konto (Aufgaben 3–4)",
+   "html": "<p>Aufwands- und Ertragskonten haben keinen Anfangsbestand. Sie werden über das GuV-Konto abgeschlossen. Zur Gliederung der GuV selbst siehe <a href=\"/lernen/gewinn-und-verlustrechnung\">Gewinn- und Verlustrechnung</a>.</p><h3>Aufgabe 3</h3><p>Ein Handelsbetrieb hat zum Jahresende folgende Salden: Warenaufwand 142.000 €, Personalaufwand 61.000 €, Mietaufwand 18.000 €, Abschreibungen 9.000 €; Umsatzerlöse 265.000 €, Zinserträge 1.500 €. Schließe die Erfolgskonten über das GuV-Konto ab und ermittle den Erfolg.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Die Aufwandskonten stehen im Soll. Sie werden im Haben abgeschlossen.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>GuV-Konto</td><td>230.000,00 €</td><td>Warenaufwand</td><td>142.000,00 €</td></tr><tr><td></td><td></td><td>Personalaufwand</td><td>61.000,00 €</td></tr><tr><td></td><td></td><td>Mietaufwand</td><td>18.000,00 €</td></tr><tr><td></td><td></td><td>Abschreibungen</td><td>9.000,00 €</td></tr></tbody></table><p><strong>Schritt 2:</strong> Die Ertragskonten stehen im Haben. Sie werden im Soll abgeschlossen.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Umsatzerlöse</td><td>265.000,00 €</td><td>GuV-Konto</td><td>266.500,00 €</td></tr><tr><td>Zinserträge</td><td>1.500,00 €</td><td></td><td></td></tr></tbody></table><p><strong>Schritt 3:</strong> Auf dem GuV-Konto stehen 230.000,00 € Aufwendungen im Soll und 266.500,00 € Erträge im Haben. Die Sollseite ist kleiner, dort steht der Saldo.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Warenaufwand</td><td>142.000,00 €</td><td>Umsatzerlöse</td><td>265.000,00 €</td></tr><tr><td>Personalaufwand</td><td>61.000,00 €</td><td>Zinserträge</td><td>1.500,00 €</td></tr><tr><td>Mietaufwand</td><td>18.000,00 €</td><td></td><td></td></tr><tr><td>Abschreibungen</td><td>9.000,00 €</td><td></td><td></td></tr><tr><td>Saldo (Gewinn) an Eigenkapital</td><td>36.500,00 €</td><td></td><td></td></tr><tr><td><strong>Summe</strong></td><td><strong>266.500,00 €</strong></td><td><strong>Summe</strong></td><td><strong>266.500,00 €</strong></td></tr></tbody></table><p>Es entsteht ein <strong>Gewinn von 36.500,00 €</strong>. Er wird auf das Eigenkapital übertragen:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>GuV-Konto</td><td>36.500,00 €</td><td>Eigenkapital</td><td>36.500,00 €</td></tr></tbody></table></div><h3>Aufgabe 4</h3><p>Ein anderer Betrieb hat Warenaufwand 48.000 €, Personalaufwand 24.000 €, Mietaufwand 9.000 €, Abschreibungen 2.000 €, Umsatzerlöse 70.000 € und Provisionserträge 1.500 €. Wie hoch ist der Erfolg und wie wird er gebucht?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Aufwendungen 83.000,00 €, Erträge 71.500,00 €. Die Aufwendungen überwiegen, der Saldo steht im Haben.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Warenaufwand</td><td>48.000,00 €</td><td>Umsatzerlöse</td><td>70.000,00 €</td></tr><tr><td>Personalaufwand</td><td>24.000,00 €</td><td>Provisionserträge</td><td>1.500,00 €</td></tr><tr><td>Mietaufwand</td><td>9.000,00 €</td><td>Saldo (Verlust) an Eigenkapital</td><td>11.500,00 €</td></tr><tr><td>Abschreibungen</td><td>2.000,00 €</td><td></td><td></td></tr><tr><td><strong>Summe</strong></td><td><strong>83.000,00 €</strong></td><td><strong>Summe</strong></td><td><strong>83.000,00 €</strong></td></tr></tbody></table><p>Der <strong>Verlust von 11.500,00 €</strong> mindert das Eigenkapital, also wird es im Soll gebucht:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital</td><td>11.500,00 €</td><td>GuV-Konto</td><td>11.500,00 €</td></tr></tbody></table></div><div class=\"merke\">Gewinn: GuV an Eigenkapital. Verlust: Eigenkapital an GuV. Im GuV-Konto steht der Gewinn im Soll, der Verlust im Haben, weil der Saldo immer die kleinere Seite ausgleicht.</div>"
+  },
+  {
+   "h2": "Eigenkapital und Privatkonto abschließen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Einzelunternehmer hat einen Eigenkapital-Anfangsbestand von 120.000 €. Im Jahr entnimmt er 22.000 € für private Zwecke und legt 4.000 € ein. Der Gewinn beträgt 36.500,00 € (aus Aufgabe 3). Schließe das Privatkonto und das Eigenkapitalkonto ab. Wie hoch ist das Eigenkapital am Jahresende? Mehr zu Entnahmen findest du unter <a href=\"/lernen/privatentnahme-buchen\">Privatentnahme und Privateinlage buchen</a>.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Das Privatkonto ist ein Unterkonto des Eigenkapitals. Entnahmen stehen im Soll (22.000 €), Einlagen im Haben (4.000 €). Die Sollseite ist größer, der Saldo von 18.000,00 € steht im Haben.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Entnahmen</td><td>22.000,00 €</td><td>Einlagen</td><td>4.000,00 €</td></tr><tr><td></td><td></td><td>Saldo an Eigenkapital</td><td>18.000,00 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>22.000,00 €</strong></td><td><strong>Summe</strong></td><td><strong>22.000,00 €</strong></td></tr></tbody></table><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital</td><td>18.000,00 €</td><td>Privat</td><td>18.000,00 €</td></tr></tbody></table><p><strong>Schritt 2:</strong> Der Gewinn aus Aufgabe 3 wird übertragen (GuV an Eigenkapital, 36.500,00 €). Dann ist das Eigenkapitalkonto vollständig:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Privat (Saldo)</td><td>18.000,00 €</td><td>Anfangsbestand</td><td>120.000,00 €</td></tr><tr><td>Saldo (Schlussbestand) an SBK</td><td>138.500,00 €</td><td>Gewinn aus GuV</td><td>36.500,00 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>156.500,00 €</strong></td><td><strong>Summe</strong></td><td><strong>156.500,00 €</strong></td></tr></tbody></table><div class=\"formel\">\\( \\text{EK}_{\\text{Schluss}} = 120.000 + 36.500 - 18.000 = 138.500 \\)</div><p><strong>Schritt 3:</strong> Der Endbestand geht in die Schlussbilanz.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital</td><td>138.500,00 €</td><td>Schlussbilanzkonto</td><td>138.500,00 €</td></tr></tbody></table></div><p>Der Privatsaldo mindert das Eigenkapital, der Gewinn erhöht es. Entnahmen und Einlagen sind weder Aufwand noch Ertrag und tauchen deshalb nicht im GuV-Konto auf.</p>"
+  },
+  {
+   "h2": "Schlussbilanzkonto aufstellen und Ergebnis kontrollieren (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Zum Jahresende liegen diese Salden vor: Maschinen 140.000 €, Waren 28.000 €, Forderungen 21.700 €, Bank 25.300 € (Aufgabe 1), Eigenkapital 138.500 € (Aufgabe 5), Verbindlichkeiten 16.500 € (Aufgabe 2), Darlehen 60.000 €. Stelle das Schlussbilanzkonto auf.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Aktivkonten stehen im Soll des SBK, die Passivkonten im Haben.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Maschinen</td><td>140.000,00 €</td><td>Eigenkapital</td><td>138.500,00 €</td></tr><tr><td>Waren</td><td>28.000,00 €</td><td>Verbindlichkeiten</td><td>16.500,00 €</td></tr><tr><td>Forderungen</td><td>21.700,00 €</td><td>Darlehen</td><td>60.000,00 €</td></tr><tr><td>Bank</td><td>25.300,00 €</td><td></td><td></td></tr><tr><td><strong>Summe</strong></td><td><strong>215.000,00 €</strong></td><td><strong>Summe</strong></td><td><strong>215.000,00 €</strong></td></tr></tbody></table><p>Beide Seiten ergeben 215.000,00 €. Die Summen müssen gleich sein. Stimmen sie nicht überein, steckt irgendwo ein Fehler in einem Abschluss.</p></div><h3>Aufgabe 7</h3><p>Kontrolliere den Gewinn aus Aufgabe 3 über den Eigenkapitalvergleich. Das Eigenkapital stieg von 120.000 € auf 138.500 €, Entnahmen 22.000 €, Einlagen 4.000 €.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital am Ende</td><td>138.500,00 €</td></tr><tr><td>− Eigenkapital am Anfang</td><td>120.000,00 €</td></tr><tr><td>+ Entnahmen</td><td>22.000,00 €</td></tr><tr><td>− Einlagen</td><td>4.000,00 €</td></tr><tr><td><strong>= Gewinn</strong></td><td><strong>36.500,00 €</strong></td></tr></tbody></table><p>Das Ergebnis stimmt mit dem GuV-Konto überein (36.500,00 €). Beide Wege müssen denselben Erfolg liefern.</p></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Soll gleich Haben:</strong> Nach dem Eintragen des Saldos müssen beide Seiten dieselbe Summe haben. Sonst stimmt die Rechnung nicht.</li><li><strong>Seite prüfen:</strong> Der Saldo steht auf der kleineren Seite. Ein Aktivkonto mit Saldo im Soll wäre ein Warnsignal.</li><li><strong>Reihenfolge einhalten:</strong> Erst Erfolgskonten an GuV, dann GuV an Eigenkapital, dann Eigenkapital an SBK. Wer das Eigenkapital zu früh abschließt, verpasst den Gewinn.</li><li><strong>SBK ausgleichen:</strong> Die Summe der Aktivsalden muss der Summe der Passivsalden entsprechen.</li><li><strong>Gegenprobe:</strong> Gewinn aus der GuV und Gewinn aus dem Eigenkapitalvergleich müssen übereinstimmen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Bank (Aktivkonto)</td><td>Saldo 25.300,00 € im Haben</td></tr><tr><td>2</td><td>Verbindlichkeiten (Passivkonto)</td><td>Saldo 16.500,00 € im Soll</td></tr><tr><td>3</td><td>GuV mit Gewinn</td><td>Gewinn 36.500,00 €, GuV an Eigenkapital</td></tr><tr><td>4</td><td>GuV mit Verlust</td><td>Verlust 11.500,00 €, Eigenkapital an GuV</td></tr><tr><td>5</td><td>Eigenkapital mit Privat</td><td>Schlussbestand 138.500,00 €</td></tr><tr><td>6</td><td>Schlussbilanzkonto</td><td>Bilanzsumme 215.000,00 €</td></tr><tr><td>7</td><td>Eigenkapitalvergleich</td><td>Gewinn 36.500,00 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Saldo auf die größere Seite schreiben. Er gehört auf die wertmäßig kleinere Seite, damit beide Seiten ausgeglichen sind.",
+  "Bei Passivkonten die Buchungsrichtung von Aktivkonten übernehmen. Aktivkonten: SBK an Konto. Passivkonten: Konto an SBK.",
+  "Gewinn und Verlust verwechseln. Gewinn heißt GuV an Eigenkapital, Verlust heißt Eigenkapital an GuV.",
+  "Das Eigenkapitalkonto abschließen, bevor GuV und Privatkonto übertragen sind. Dann fehlen Gewinn und Entnahmen im Endbestand.",
+  "Entnahmen und Einlagen über das GuV-Konto führen. Sie sind erfolgsneutral und werden über das Privatkonto mit dem Eigenkapital abgeschlossen."
+ ],
+ "faq": [
+  {
+   "q": "Wie schließt man ein Bestandskonto ab?",
+   "a": "Du addierst beide Seiten, trägst den Saldo auf der kleineren Seite ein und buchst ihn gegen das Schlussbilanzkonto. Aktivkonten schließt du mit „Schlussbilanzkonto an Aktivkonto“ ab, Passivkonten mit „Passivkonto an Schlussbilanzkonto“."
+  },
+  {
+   "q": "Wie schließt man Erfolgskonten ab?",
+   "a": "Aufwandskonten werden über das GuV-Konto im Haben abgeschlossen (GuV an Aufwandskonto), Ertragskonten im Soll (Ertragskonto an GuV). Der Saldo des GuV-Kontos zeigt Gewinn oder Verlust."
+  },
+  {
+   "q": "Auf welcher Seite steht der Saldo?",
+   "a": "Immer auf der wertmäßig kleineren Seite. Bei einem Aktivkonto ist das meist die Habenseite, bei einem Passivkonto meist die Sollseite, im GuV-Konto steht ein Gewinn im Soll und ein Verlust im Haben."
+  },
+  {
+   "q": "Wie bucht man den Gewinn ins Eigenkapital?",
+   "a": "Mit „GuV-Konto an Eigenkapital“. Der Gewinn erhöht das Eigenkapital, ein Verlust wird mit „Eigenkapital an GuV-Konto“ gebucht und mindert es."
+  },
+  {
+   "q": "Was passiert mit dem Privatkonto beim Abschluss?",
+   "a": "Das Privatkonto ist ein Unterkonto des Eigenkapitals. Sein Saldo wird auf das Eigenkapitalkonto übertragen: bei überwiegenden Entnahmen mit „Eigenkapital an Privat“. Danach wird das Eigenkapital über das Schlussbilanzkonto abgeschlossen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Passivkonto hat im Haben 40.000 € und im Soll 15.000 €. Wie wird der Abschluss gebucht?",
+   "o": [
+    "SBK an Passivkonto 25.000 €",
+    "SBK an Passivkonto 40.000 €",
+    "Passivkonto an SBK 25.000 €",
+    "Passivkonto an GuV 25.000 €"
+   ],
+   "r": 2,
+   "e": "Der Saldo von 25.000 € steht auf der kleineren Seite, dem Soll. Passivkonten werden mit „Passivkonto an SBK“ abgeschlossen."
+  },
+  {
+   "q": "Erträge 90.000 €, Aufwendungen 75.000 €. Wie lautet die Abschlussbuchung für das GuV-Konto?",
+   "o": [
+    "GuV an Eigenkapital 15.000 €",
+    "Eigenkapital an GuV 15.000 €",
+    "GuV an Eigenkapital 90.000 €",
+    "SBK an GuV 15.000 €"
+   ],
+   "r": 0,
+   "e": "Die Erträge überwiegen, es entsteht ein Gewinn von 15.000 €. Er erhöht das Eigenkapital: GuV an Eigenkapital."
+  },
+  {
+   "q": "Eigenkapital 80.000 €, Gewinn 12.000 €, Privatsaldo (Entnahmen) 20.000 €. Wie hoch ist der Schlussbestand?",
+   "o": [
+    "112.000 €",
+    "72.000 €",
+    "92.000 €",
+    "88.000 €"
+   ],
+   "r": 1,
+   "e": "80.000 + 12.000 − 20.000 = 72.000 €. Dieser Betrag geht ins Schlussbilanzkonto."
+  }
+ ],
+ "verwandt": [
+  "bestandskonten-erfolgskonten",
+  "eroeffnungsbilanz-schlussbilanz",
+  "jahresabschluss",
+  "buchungssaetze-uebungen",
+  "privatentnahme-buchen"
+ ],
+ "ask": "wie man Konten abschließt – Bestandskonten über das Schlussbilanzkonto, Erfolgskonten über die GuV und das Eigenkapital – mit Übungsaufgaben"
+}

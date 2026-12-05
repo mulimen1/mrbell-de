@@ -1,0 +1,111 @@
+{
+ "slug": "rentabilitaetsvergleichsrechnung-uebungen",
+ "name": "Rentabilitätsvergleichsrechnung Übungen",
+ "title": "Rentabilitätsvergleichsrechnung Übungen mit Lösungen",
+ "meta": "Rentabilitätsvergleichsrechnung üben: 5 Aufgaben mit Lösung – Rentabilität aus Gewinn und Ø gebundenem Kapital, mit und ohne Zinsen, Mindestrendite. Kostenlos.",
+ "h1": "Rentabilitätsvergleichsrechnung: Übungen mit Lösungen",
+ "kurz": "Die Rentabilität berechnest du als Gewinn geteilt durch das durchschnittlich gebundene Kapital \\( (\\text{AK} + \\text{RW}) \\div 2. \\) Bei mehreren Alternativen gewinnt die höchste Rentabilität, sie muss mindestens die Mindestrendite erreichen. Hier findest du 5 Aufgaben mit Lösungsweg: Rentabilität, mit und ohne Zinsen, Vergleich zweier Maschinen, Mindestrendite und Stückrechnung.",
+ "keywords": [
+  "Rentabilitätsvergleichsrechnung Übungen",
+  "Rentabilitätsvergleichsrechnung Aufgaben mit Lösungen",
+  "Rentabilität Investition berechnen",
+  "durchschnittlich gebundenes Kapital berechnen",
+  "Rentabilitätsvergleich zwei Maschinen",
+  "Mindestrendite Investition Aufgabe",
+  "statische Investitionsrechnung Rentabilität"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema der Rentabilitätsvergleichsrechnung",
+   "html": "<p>Die Rentabilitätsvergleichsrechnung baut auf der <a href=\"/lernen/gewinnvergleichsrechnung\">Gewinnvergleichsrechnung</a> auf. Sie setzt den durchschnittlichen Jahresgewinn ins Verhältnis zum Kapital, das du dafür einsetzt. Damit beantwortet sie die Frage, wie gut sich das gebundene Geld verzinst. Es ist ein statisches Verfahren: Du rechnest mit einem Durchschnittsjahr, nicht mit einzelnen Zahlungen (mehr dazu unter <a href=\"/lernen/statische-dynamische-investitionsrechnung\">Statische und dynamische Investitionsrechnung</a>).</p><div class=\"formel\">\\( R = \\frac{G}{\\varnothing\\,\\text{KB}} \\cdot 100\\,\\% \\qquad \\varnothing\\,\\text{KB} = \\frac{AK + RW}{2} \\)</div><p>G ist der durchschnittliche Gewinn pro Jahr, AK die Anschaffungskosten und RW der Restwert am Ende der Nutzung. Das durchschnittlich gebundene Kapital ergibt sich, weil das Kapital bei linearer Abschreibung von AK auf RW zurückfließt: im Mittel ist die Hälfte von AK und RW gebunden. Dasselbe Kapital ist die Basis der <a href=\"/lernen/kalkulatorische-kosten\">kalkulatorischen Zinsen</a>.</p><table><thead><tr><th>Schritt</th><th>Rechnung</th></tr></thead><tbody><tr><td>1. Abschreibung</td><td>\\( (\\text{AK} - \\text{RW}) \\div \\text{Nutzungsdauer} \\)</td></tr><tr><td>2. Gewinn je Jahr</td><td>Erlöse − Kosten (inkl. Abschreibung)</td></tr><tr><td>3. Durchschnittlich gebundenes Kapital</td><td>\\( (\\text{AK} + \\text{RW}) \\div 2 \\)</td></tr><tr><td>4. Rentabilität</td><td>\\( (\\text{Gewinn} \\div \\text{gebundenes} \\text{Kapital}) \\cdot 100\\,\\% \\)</td></tr><tr><td>5. Entscheidung</td><td>Höchste Rentabilität gewinnt; sie muss mindestens die Mindestrendite erreichen</td></tr></tbody></table><p><strong>Mit oder ohne Zinsen?</strong> Es gibt zwei Schreibweisen. Rechnest du den Gewinn <em>vor</em> kalkulatorischen Zinsen, erhältst du die Rentabilität des gebundenen Kapitals, die du direkt mit einer Mindestrendite vergleichst. Rechnest du den Gewinn <em>nach</em> kalkulatorischen Zinsen, hast du die Zinsen schon als Kosten abgezogen. Die Rentabilität fällt dann um den Kalkulationszins niedriger aus, und die Mindestrendite ist schon im Gewinn enthalten. Welche Variante deine Aufgabe verlangt, steht im Text.</p><div class=\"merke\">Vergleiche immer Rentabilitäten derselben Art: beide vor Zinsen oder beide nach Zinsen. Gewinn und Rentabilität sind verschiedene Zielgrößen und können zu verschiedenen Rangfolgen führen.</div>"
+  },
+  {
+   "h2": "Rentabilität berechnen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Maschine kostet 200.000 €, hat eine Nutzungsdauer von 8 Jahren und danach einen Restwert von 40.000 €. Jährlich erzielst du Erlöse von 130.000 €, die Kosten ohne kalkulatorische Zinsen betragen 92.000 € (ohne Abschreibung). Berechne die Rentabilität.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Abschreibung</td><td>\\( (200.000 - 40.000) \\div 8 \\)</td><td>20.000 €</td></tr><tr><td>Gewinn</td><td>130.000 − 92.000 − 20.000</td><td>18.000 €</td></tr><tr><td>Ø gebundenes Kapital</td><td>\\( (200.000 + 40.000) \\div 2 \\)</td><td>120.000 €</td></tr><tr><td><strong>Rentabilität</strong></td><td>\\( 18.000 \\div 120.000 \\)</td><td><strong>15 %</strong></td></tr></tbody></table><p>Die Maschine verzinst das durchschnittlich gebundene Kapital mit 15 % pro Jahr. Wichtig: Der Nenner ist nicht die volle Anschaffung, sondern 120.000 €.</p></div><h3>Aufgabe 2</h3><p>Eine Anlage kostet 120.000 € und wird über 6 Jahre auf null abgeschrieben. Die Erlöse betragen 95.000 € pro Jahr, die übrigen Kosten 60.000 €. Der Kalkulationszins liegt bei 8 %. Berechne die Rentabilität einmal vor und einmal nach kalkulatorischen Zinsen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Abschreibung</td><td>\\( 120.000 \\div 6 \\)</td><td>20.000 €</td></tr><tr><td>Gewinn vor Zinsen</td><td>95.000 − 60.000 − 20.000</td><td>15.000 €</td></tr><tr><td>Ø gebundenes Kapital</td><td>\\( (120.000 + 0) \\div 2 \\)</td><td>60.000 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>60.000 × 8 %</td><td>4.800 €</td></tr><tr><td>Gewinn nach Zinsen</td><td>15.000 − 4.800</td><td>10.200 €</td></tr></tbody></table><p>Rentabilität vor Zinsen: \\( 15.000 \\div 60.000 \\) = <strong>25 %</strong>. Rentabilität nach Zinsen: \\( 10.200 \\div 60.000 \\) = <strong>17 %</strong>. Der Unterschied beträgt genau den Kalkulationszins von 8 Prozentpunkten. Die Anlage übertrifft die geforderte Verzinsung von 8 %, denn der Gewinn nach Zinsen ist positiv.</p></div>"
+  },
+  {
+   "h2": "Zwei Maschinen vergleichen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Zur Wahl stehen zwei Maschinen mit je 5 Jahren Nutzungsdauer, die dieselbe Leistung bringen und Erlöse von 120.000 € pro Jahr erzielen. Maschine A kostet 100.000 € (Restwert 10.000 €), ihre Betriebskosten betragen 85.000 €. Maschine B kostet 160.000 € (Restwert 20.000 €), ihre Betriebskosten betragen 70.000 €. Vergleiche Gewinn und Rentabilität vor Zinsen. Die Mindestrendite beträgt 12 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>Maschine A</th><th>Maschine B</th></tr></thead><tbody><tr><td>Abschreibung</td><td>18.000 €</td><td>28.000 €</td></tr><tr><td>Gewinn</td><td>120.000 − 85.000 − 18.000 = 17.000 €</td><td>120.000 − 70.000 − 28.000 = 22.000 €</td></tr><tr><td>Ø gebundenes Kapital</td><td>55.000 €</td><td>90.000 €</td></tr><tr><td><strong>Rentabilität</strong></td><td><strong>30,91 %</strong></td><td><strong>24,44 %</strong></td></tr></tbody></table><p>Maschine B bringt den höheren Gewinn (22.000 € gegen 17.000 €), Maschine A aber die höhere Rentabilität. Nach der Rentabilitätsvergleichsrechnung ist <strong>Maschine A</strong> vorteilhaft, beide erreichen die Mindestrendite von 12 %.</p><p><strong>Zusatzfrage:</strong> Lohnt sich das zusätzliche Kapital bei B? Mehrgewinn \\( 5.000 \\div \\text{Mehrkapital} \\) 35.000 = 14,29 %. Das liegt über 12 %. Steht dir das Geld ohnehin zur Verfügung und kannst du es nicht besser anlegen, ist B trotz niedrigerer Rentabilität die bessere Wahl. Genau hier zeigt sich, dass Rentabilität und Gewinn unterschiedliche Fragen beantworten.</p></div>"
+  },
+  {
+   "h2": "Mindestrendite und Stückrechnung (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Eine Erweiterungsinvestition kostet 50.000 €, Restwert 10.000 € nach 4 Jahren. Sie bringt zusätzliche Erlöse von 36.000 € und zusätzliche Kosten von 20.000 € (ohne Abschreibung und Zinsen) pro Jahr. Gefordert sind 12 % Mindestrendite. Prüfe die Investition und bestimme die höchsten tragbaren Kosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Abschreibung</td><td>\\( (50.000 - 10.000) \\div 4 \\)</td><td>10.000 €</td></tr><tr><td>Gewinn vor Zinsen</td><td>36.000 − 20.000 − 10.000</td><td>6.000 €</td></tr><tr><td>Ø gebundenes Kapital</td><td>\\( (50.000 + 10.000) \\div 2 \\)</td><td>30.000 €</td></tr><tr><td>Rentabilität</td><td>\\( 6.000 \\div 30.000 \\)</td><td>20 %</td></tr><tr><td>Mindestgewinn</td><td>30.000 × 12 %</td><td>3.600 €</td></tr><tr><td>Höchste Kosten</td><td>36.000 − 10.000 − 3.600</td><td>22.400 €</td></tr></tbody></table><p>Die Rentabilität von 20 % liegt über der Mindestrendite von 12 %, die Investition ist vorteilhaft. Die zusätzlichen Kosten dürfen auf 22.400 € steigen, bevor die Rentabilität auf 12 % fällt.</p></div><h3>Aufgabe 5</h3><p>Du produzierst 20.000 Stück pro Jahr und verkaufst sie für 8 € je Stück. Maschine A kostet 300.000 € (Restwert 60.000 €), fixe Kosten ohne Abschreibung 24.000 €, variable Kosten 3,50 € je Stück. Maschine B kostet 360.000 € (Restwert null), fixe Kosten 20.000 €, variable Kosten 2,50 € je Stück. Nutzungsdauer jeweils 6 Jahre, Mindestrendite 15 %. Welche Maschine ist zulässig?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Erlöse = 20.000 × 8 = 160.000 €.</p><table><thead><tr><th></th><th>Maschine A</th><th>Maschine B</th></tr></thead><tbody><tr><td>Variable Kosten</td><td>70.000 €</td><td>50.000 €</td></tr><tr><td>Fixe Kosten</td><td>24.000 €</td><td>20.000 €</td></tr><tr><td>Abschreibung</td><td>40.000 €</td><td>60.000 €</td></tr><tr><td>Gewinn vor Zinsen</td><td>26.000 €</td><td>30.000 €</td></tr><tr><td>Ø gebundenes Kapital</td><td>180.000 €</td><td>180.000 €</td></tr><tr><td><strong>Rentabilität</strong></td><td><strong>14,44 %</strong></td><td><strong>16,67 %</strong></td></tr></tbody></table><p>Beide Maschinen binden im Durchschnitt 180.000 €. Maschine A verfehlt mit 14,44 % die Mindestrendite von 15 %, Maschine B erreicht sie mit 16,67 %. Entscheidung: <strong>Maschine B</strong>. Rechnest du mit 10 % kalkulatorischen Zinsen (18.000 € je Maschine), bleiben als Gewinn nach Zinsen 8.000 € bei A und 12.000 € bei B.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Nenner prüfen:</strong> Im Nenner steht das durchschnittlich gebundene Kapital \\( (\\text{AK} + \\text{RW}) \\div 2 \\), nicht die volle Anschaffung.</li><li><strong>Zähler prüfen:</strong> Der Gewinn enthält die Abschreibung als Kosten. Die Zinsen sind nur dann abgezogen, wenn die Aufgabe es verlangt.</li><li><strong>Gleiche Basis:</strong> Vergleiche nur Rentabilitäten, die beide vor oder beide nach Zinsen berechnet sind, und stelle sie der passenden Mindestrendite gegenüber.</li><li><strong>Probe:</strong> Rentabilität × Ø gebundenes Kapital ergibt wieder den Gewinn.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Rentabilität aus Gewinn und Ø Kapital</td><td>15 %</td></tr><tr><td>2</td><td>Mit und ohne Zinsen</td><td>25 % vor · 17 % nach Zinsen</td></tr><tr><td>3</td><td>Zwei Maschinen</td><td>A 30,91 % · B 24,44 % → A</td></tr><tr><td>4</td><td>Mindestrendite</td><td>20 %, Kosten bis 22.400 €</td></tr><tr><td>5</td><td>Stückrechnung mit Mindestrendite</td><td>A 14,44 % · B 16,67 % → B</td></tr></tbody></table>"
+  },
+  {
+   "h2": "Grenzen der Methode",
+   "html": "<p>Die Rentabilitätsvergleichsrechnung ist schnell, hat aber Schwächen. Sie rechnet mit einem Durchschnittsjahr und gewichtet gleich hohe Zahlungen gleich, auch wenn sie zu unterschiedlichen Zeitpunkten anfallen. Ein Alternativenvergleich ist nur sinnvoll, wenn Nutzungsdauer und Kapitaleinsatz vergleichbar sind. Bei stark unterschiedlichem Kapitaleinsatz hilft, wie in Aufgabe 3, die Betrachtung der Differenzinvestition. Wer die zeitliche Struktur der Zahlungen berücksichtigen will, nutzt die <a href=\"/lernen/kapitalwertmethode-uebungen\">Kapitalwertmethode</a>.</p><p>Außerdem liefert die Rentabilität keine Aussage zur Rückflussdauer. Dazu brauchst du die <a href=\"/lernen/amortisationsrechnung\">Amortisationsrechnung</a>.</p>"
+  }
+ ],
+ "fehler": [
+  "Im Nenner die volle Anschaffung statt \\( (\\text{AK} + \\text{RW}) \\div 2 \\) verwenden. Die Rentabilität fällt dann viel zu niedrig aus.",
+  "Den Restwert vergessen. Er mindert die Abschreibung und erhöht das durchschnittlich gebundene Kapital.",
+  "Rentabilität vor Zinsen mit einer Rentabilität nach Zinsen vergleichen. Beide Größen müssen gleich definiert sein.",
+  "Den höheren Gewinn mit der höheren Rentabilität verwechseln. Bei unterschiedlichem Kapitaleinsatz sind die Rangfolgen oft verschieden.",
+  "Die Mindestrendite ignorieren. Die beste Alternative ist nur dann vorteilhaft, wenn sie die geforderte Verzinsung erreicht."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Rentabilität bei der Rentabilitätsvergleichsrechnung?",
+   "a": "Du teilst den durchschnittlichen Jahresgewinn durch das durchschnittlich gebundene Kapital und multiplizierst mit 100 %. Das gebundene Kapital ist \\( (\\text{Anschaffungskosten} + \\text{Restwert}) \\div 2. \\)"
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Gewinn- und Rentabilitätsvergleich?",
+   "a": "Der Gewinn ist eine absolute Größe in Euro, die Rentabilität eine relative Größe in Prozent, die das eingesetzte Kapital berücksichtigt. Bei unterschiedlichem Kapitaleinsatz können beide Verfahren verschiedene Alternativen bevorzugen."
+  },
+  {
+   "q": "Muss ich kalkulatorische Zinsen abziehen?",
+   "a": "Das hängt von der Aufgabe ab. Vor Zinsen vergleichst du die Rentabilität direkt mit der Mindestrendite. Nach Zinsen sind die Zinsen schon als Kosten abgezogen, die Rentabilität liegt um den Kalkulationszins niedriger."
+  },
+  {
+   "q": "Wann ist eine Investition nach der Rentabilitätsvergleichsrechnung vorteilhaft?",
+   "a": "Wenn ihre Rentabilität die geforderte Mindestrendite erreicht. Bei mehreren Alternativen wird die mit der höchsten Rentabilität bevorzugt."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Gewinn 12.000 € pro Jahr, durchschnittlich gebundenes Kapital 80.000 €. Wie hoch ist die Rentabilität?",
+   "o": [
+    "12 %",
+    "15 %",
+    "20 %",
+    "6,67 %"
+   ],
+   "r": 1,
+   "e": "\\( 12.000 \\div 80.000 = 0{,}15 \\), also 15 %."
+  },
+  {
+   "q": "Anschaffungskosten 100.000 €, Restwert 20.000 €. Wie hoch ist das durchschnittlich gebundene Kapital?",
+   "o": [
+    "100.000 €",
+    "50.000 €",
+    "80.000 €",
+    "60.000 €"
+   ],
+   "r": 3,
+   "e": "\\( (100.000 + 20.000) \\div 2 = 60.000 \\) €."
+  },
+  {
+   "q": "Was gilt für die Rentabilität nach kalkulatorischen Zinsen im Vergleich zu vor Zinsen?",
+   "o": [
+    "Sie ist um den Kalkulationszins niedriger",
+    "Sie ist um den Kalkulationszins höher",
+    "Sie ist gleich hoch",
+    "Sie halbiert sich"
+   ],
+   "r": 0,
+   "e": "Die Zinsen auf das durchschnittlich gebundene Kapital sind schon als Kosten abgezogen, das senkt die Rentabilität um genau den Kalkulationszins."
+  }
+ ],
+ "verwandt": [
+  "gewinnvergleichsrechnung",
+  "kostenvergleichsrechnung",
+  "statische-dynamische-investitionsrechnung",
+  "amortisationsrechnung",
+  "kalkulatorische-kosten"
+ ],
+ "ask": "die Rentabilitätsvergleichsrechnung – mit Übungsaufgaben zu Rentabilität, durchschnittlich gebundenem Kapital, Zinsen und Mindestrendite"
+}

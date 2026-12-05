@@ -1,0 +1,119 @@
+{
+ "slug": "korrelation-uebungen",
+ "name": "Korrelationskoeffizient Übungen",
+ "title": "Korrelationskoeffizient berechnen: Übungen mit Lösungen",
+ "meta": "Korrelationskoeffizient berechnen: 6 Aufgaben mit Lösung – Kovarianz, Bravais-Pearson mit Arbeitstabelle, Deutung, Spearman und Scheinkorrelation.",
+ "h1": "Korrelationskoeffizient berechnen: Übungen mit Lösungen",
+ "kurz": "Der Korrelationskoeffizient nach Bravais-Pearson ist die Kovarianz geteilt durch das Produkt der Standardabweichungen und liegt immer zwischen −1 und +1. Das Vorzeichen zeigt die Richtung, der Betrag die Stärke des linearen Zusammenhangs. Hier findest du 6 Aufgaben mit Lösung: Arbeitstabelle, Deutung, Rangkorrelation nach Spearman und Scheinkorrelation.",
+ "keywords": [
+  "Korrelationskoeffizient berechnen Aufgaben",
+  "Korrelation Übungen mit Lösungen",
+  "Bravais-Pearson Beispiel",
+  "Kovarianz berechnen Übung",
+  "Spearman Rangkorrelation Aufgabe",
+  "Scheinkorrelation Beispiel",
+  "Korrelation Arbeitstabelle"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln und die Arbeitstabelle",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/korrelation\">Korrelation</a>. Für die Aufgaben brauchst du nur die Bausteine unten. Der Korrelationskoeffizient nach Bravais-Pearson misst die Stärke und Richtung des linearen Zusammenhangs zweier quantitativer Merkmale. Sein Zähler ist die Kovarianz.</p><div class=\"formel\">\\( s_{xy} = \\frac{1}{n} \\sum (x_i - \\bar{x})(y_i - \\bar{y}) \\qquad r = \\frac{s_{xy}}{s_x \\cdot s_y} = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum (x_i - \\bar{x})^2 \\cdot \\sum (y_i - \\bar{y})^2}} \\)</div><table><thead><tr><th>Größe</th><th>Bedeutung</th></tr></thead><tbody><tr><td>Kovarianz s_xy</td><td>Positiv bei gleichläufigem, negativ bei gegenläufigem Zusammenhang; hängt von den Maßeinheiten ab</td></tr><tr><td>r (Bravais-Pearson)</td><td>Dimensionslos, liegt immer zwischen −1 und +1</td></tr><tr><td>r_S (Spearman)</td><td>Korrelation der Rangzahlen, auch für ordinale Merkmale geeignet</td></tr></tbody></table><p>Alle Summen holst du dir aus einer Arbeitstabelle mit den Spalten x, y, x − x̄, y − ȳ, dem Produkt der beiden Abweichungen und deren Quadraten. Ob du die Kovarianz mit dem Divisor n oder n − 1 rechnest, spielt für r keine Rolle, solange du bei den Standardabweichungen denselben Divisor verwendest: Er kürzt sich heraus. Die Streuungsmaße findest du unter <a href=\"/lernen/varianz-standardabweichung\">Varianz und Standardabweichung</a>.</p><div class=\"merke\">Zuerst die Mittelwerte, dann die Abweichungen. Die Summe der Abweichungen jeder Spalte muss null ergeben. Das ist deine Kontrolle für die Arbeitstabelle.</div>"
+  },
+  {
+   "h2": "Kovarianz und Korrelationskoeffizient (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Fünf Studierende haben unterschiedlich lange gelernt (x, in Stunden) und folgende Punktzahlen in der Klausur erreicht (y): 2 → 55, 4 → 60, 6 → 70, 8 → 75, 10 → 90. Berechne die Kovarianz und den Korrelationskoeffizienten nach Bravais-Pearson.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Mittelwerte: \\( \\bar{x} = 6 \\) Stunden und \\( \\bar{y} = 70 \\) Punkte. Dann die Arbeitstabelle:</p><table><thead><tr><th>Lernzeit x</th><th>Punkte y</th><th>x − x̄</th><th>y − ȳ</th><th>(x − x̄)(y − ȳ)</th><th>(x − x̄)²</th><th>(y − ȳ)²</th></tr></thead><tbody><tr><td>2</td><td>55</td><td>−4</td><td>−15</td><td>60</td><td>16</td><td>225</td></tr><tr><td>4</td><td>60</td><td>−2</td><td>−10</td><td>20</td><td>4</td><td>100</td></tr><tr><td>6</td><td>70</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>8</td><td>75</td><td>2</td><td>5</td><td>10</td><td>4</td><td>25</td></tr><tr><td>10</td><td>90</td><td>4</td><td>20</td><td>80</td><td>16</td><td>400</td></tr><tr><td><strong>30</strong></td><td><strong>350</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>170</strong></td><td><strong>40</strong></td><td><strong>750</strong></td></tr></tbody></table><div class=\"formel\">\\( s_{xy} = \\frac{170}{5} = 34 \\qquad s_x^2 = \\frac{40}{5} = 8 \\qquad s_y^2 = \\frac{750}{5} = 150 \\)</div><div class=\"formel\">\\( r = \\frac{170}{\\sqrt{40 \\cdot 750}} = \\frac{170}{173{,}21} = 0{,}9815 \\)</div><p>Die Kovarianz ist positiv: Wer länger lernt, erreicht tendenziell mehr Punkte. Mit n − 1 als Divisor wäre die Kovarianz 42,5; r bleibt gleich, wenn du auch die Varianzen mit n − 1 rechnest.</p></div>"
+  },
+  {
+   "h2": "Stärke und Richtung deuten (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Ordne die Koeffizienten ein: 0,98, −0,65, 0,12, −0,95, 0,45. Berechne außerdem r aus der Kovarianz und den Standardabweichungen, und prüfe, was passiert, wenn y statt in Euro in Cent gemessen wird.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Das Vorzeichen gibt die Richtung an, der Betrag die Stärke. Als Faustregel (eine Konvention, kein Gesetz) gilt: bis 0,3 schwach, von 0,3 bis 0,7 mittel, darüber stark.</p><table><thead><tr><th>r</th><th>Richtung</th><th>Stärke</th></tr></thead><tbody><tr><td>0,98</td><td>positiv</td><td>stark</td></tr><tr><td>−0,65</td><td>negativ</td><td>mittel</td></tr><tr><td>0,12</td><td>positiv</td><td>schwach</td></tr><tr><td>−0,95</td><td>negativ</td><td>stark</td></tr><tr><td>0,45</td><td>positiv</td><td>mittel</td></tr></tbody></table><p>Gegeben: \\( s_{xy} = 12 \\), \\( s_x = 2 \\), \\( s_y = 8 \\) (y in Euro).</p><div class=\"formel\">\\( r = \\frac{12}{2 \\cdot 8} = 0{,}75 \\)</div><p>Misst du y in Cent, wird die Kovarianz mit 100 multipliziert: \\( s_{xy} = 1.200 \\), und auch \\( s_y = 800 \\). Dann gilt \\( r = \\frac{1.200}{2 \\cdot 800} = 0{,}75 \\). Der Korrelationskoeffizient ist dimensionslos und ändert sich bei einer Umrechnung der Einheit nicht, die Kovarianz dagegen schon. Deshalb vergleichst du Zusammenhänge mit r, nicht mit der Kovarianz.</p><p>Aus r kannst du auch die Regressionssteigung gewinnen: \\( b = r \\cdot \\frac{s_y}{s_x} = 0{,}75 \\cdot \\frac{8}{2} = 3 \\). Mehr dazu unter <a href=\"/lernen/regression\">Lineare Regression</a>.</p></div>"
+  },
+  {
+   "h2": "Negativer Zusammenhang (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bei fünf gebrauchten Fahrzeugen des gleichen Modells kennst du das Alter (x, in Jahren) und den Preis (y, in 1.000 €): 1 → 20, 2 → 18, 3 → 15, 4 → 11, 5 → 6. Berechne r und prüfe die Kovarianz mit dem Verschiebungssatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\bar{x} = 3 \\), \\( \\bar{y} = 14 \\).</p><table><thead><tr><th>Alter x</th><th>Preis y</th><th>x − x̄</th><th>y − ȳ</th><th>(x − x̄)(y − ȳ)</th><th>(x − x̄)²</th><th>(y − ȳ)²</th></tr></thead><tbody><tr><td>1</td><td>20</td><td>−2</td><td>6</td><td>−12</td><td>4</td><td>36</td></tr><tr><td>2</td><td>18</td><td>−1</td><td>4</td><td>−4</td><td>1</td><td>16</td></tr><tr><td>3</td><td>15</td><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>4</td><td>11</td><td>1</td><td>−3</td><td>−3</td><td>1</td><td>9</td></tr><tr><td>5</td><td>6</td><td>2</td><td>−8</td><td>−16</td><td>4</td><td>64</td></tr><tr><td><strong>15</strong></td><td><strong>70</strong></td><td><strong>0</strong></td><td><strong>0</strong></td><td><strong>−35</strong></td><td><strong>10</strong></td><td><strong>126</strong></td></tr></tbody></table><div class=\"formel\">\\( r = \\frac{−35}{\\sqrt{10 \\cdot 126}} = \\frac{−35}{35{,}50} = −0{,}9860 \\)</div><p>Die Kovarianz beträgt \\( −35 / 5 = −7 \\). Kontrolle mit dem Verschiebungssatz \\( s_{xy} = \\frac{1}{n} \\sum x_i y_i - \\bar{x} \\cdot \\bar{y} \\): Mit \\( \\sum xy = 175 \\) ergibt sich \\( 175 / 5 - 3 \\cdot 14 = 35 - 42 = −7 \\). ✓</p><p>Es besteht ein sehr starker negativer linearer Zusammenhang: Je älter das Fahrzeug, desto niedriger der Preis. Das negative Vorzeichen von r erkennst du schon an der negativen Kovarianz, denn die Nenner sind immer positiv.</p></div>"
+  },
+  {
+   "h2": "Rangkorrelation nach Spearman (Aufgaben 4–5)",
+   "html": "<p>Die Rangkorrelation brauchst du, wenn die Merkmale nur ordinal gemessen sind oder wenn der Zusammenhang monoton, aber nicht linear ist. Du ersetzt die Werte durch Rangzahlen (kleinster Wert = Rang 1) und rechnest bei paarweise verschiedenen Werten mit d = R(x) − R(y):</p><div class=\"formel\">\\( r_S = 1 - \\frac{6 \\cdot \\sum d_i^2}{n \\cdot (n^2 - 1)} \\)</div><h3>Aufgabe 4</h3><p>Sechs Filialen haben unterschiedliche Werbebudgets (x, in 1.000 €) und Umsätze (y, in 1.000 €): A: 40 / 310, B: 25 / 290, C: 60 / 420, D: 10 / 150, E: 35 / 280, F: 50 / 400. Berechne die Rangkorrelation.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Rangzahlen vergeben, Differenzen bilden und quadrieren:</p><table><thead><tr><th>Filiale</th><th>x</th><th>y</th><th>R(x)</th><th>R(y)</th><th>d</th><th>d²</th></tr></thead><tbody><tr><td>A</td><td>40</td><td>310</td><td>4</td><td>4</td><td>0</td><td>0</td></tr><tr><td>B</td><td>25</td><td>290</td><td>2</td><td>3</td><td>−1</td><td>1</td></tr><tr><td>C</td><td>60</td><td>420</td><td>6</td><td>6</td><td>0</td><td>0</td></tr><tr><td>D</td><td>10</td><td>150</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>E</td><td>35</td><td>280</td><td>3</td><td>2</td><td>1</td><td>1</td></tr><tr><td>F</td><td>50</td><td>400</td><td>5</td><td>5</td><td>0</td><td>0</td></tr><tr><td><strong>Summe</strong></td><td></td><td></td><td></td><td></td><td></td><td><strong>2</strong></td></tr></tbody></table><div class=\"formel\">\\( r_S = 1 - \\frac{6 \\cdot 2}{6 \\cdot (6^2 - 1)} = 1 - \\frac{12}{210} = 0{,}9429 \\)</div><p>Die Reihenfolge der Filialen stimmt bei Budget und Umsatz fast überein: ein sehr starker positiver monotoner Zusammenhang.</p></div><h3>Aufgabe 5</h3><p>Für x = 1, 2, 3, 4, 5 und y = 2, 4, 8, 16, 32 (y verdoppelt sich mit jedem Schritt) sollst du r nach Bravais-Pearson und r_S berechnen und beide vergleichen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Für Bravais-Pearson: \\( \\bar{x} = 3 \\), \\( \\bar{y} = 12{,}4 \\), \\( \\sum (x - \\bar{x})(y - \\bar{y}) = 72 \\), \\( \\sum (x - \\bar{x})^2 = 10 \\), \\( \\sum (y - \\bar{y})^2 = 595{,}2 \\).</p><div class=\"formel\">\\( r = \\frac{72}{\\sqrt{10 \\cdot 595{,}2}} = 0{,}9333 \\)</div><p>Die Ränge von x und y sind identisch (1 bis 5), also gilt \\( \\sum d^2 = 0 \\) und \\( r_S = 1 \\). Spearman erkennt den streng monoton steigenden Zusammenhang vollständig, Bravais-Pearson bleibt unter 1, weil die Punkte nicht auf einer Geraden liegen. Ein Wert von r kleiner als 1 heißt also nicht, dass der Zusammenhang schwach ist, sondern nur, dass er nicht linear ist.</p></div>"
+  },
+  {
+   "h2": "Scheinkorrelation (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Badesee erfasst in fünf Sommermonaten den Eisverkauf am Kiosk (x, in 100 Kugeln) und die Zahl der Rettungseinsätze (y): 2 → 3, 4 → 5, 6 → 6, 8 → 8, 10 → 13. Berechne r und beurteile, ob mehr Eis zu mehr Einsätzen führt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\bar{x} = 6 \\), \\( \\bar{y} = 7 \\), \\( \\sum (x - \\bar{x})(y - \\bar{y}) = 46 \\), \\( \\sum (x - \\bar{x})^2 = 40 \\), \\( \\sum (y - \\bar{y})^2 = 58 \\).</p><div class=\"formel\">\\( r = \\frac{46}{\\sqrt{40 \\cdot 58}} = \\frac{46}{48{,}17} = 0{,}9550 \\)</div><p>Der Zusammenhang ist sehr stark positiv. Trotzdem verursacht das Eis keine Einsätze. Beide Größen hängen von einem dritten Merkmal ab, der Temperatur: Bei Hitze essen mehr Menschen Eis und mehr Menschen baden. Das ist eine Scheinkorrelation. Ein hoher Koeffizient besagt nichts über Ursache und Wirkung; möglich sind auch eine umgekehrte Kausalität oder eine Drittvariable. Prüfe deshalb immer, ob ein sachlogischer Zusammenhang besteht.</p><p>Umgekehrt bedeutet r = 0 nicht, dass die Merkmale unabhängig sind: Für x = −2, −1, 0, 1, 2 und y = x² ist y durch x vollständig bestimmt, trotzdem ist r = 0, weil der Zusammenhang nicht linear ist. Wie wichtig die Korrelation in der Praxis ist, siehst du bei der <a href=\"/lernen/portfoliotheorie\">Portfoliotheorie</a>, wo sie über den Diversifikationseffekt entscheidet.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Wertebereich:</strong> r und r_S liegen zwischen −1 und +1. Alles andere ist ein Rechenfehler.</li><li><strong>Vorzeichen:</strong> Es stimmt mit dem Vorzeichen der Kovarianz überein, weil die Nenner nie negativ sind.</li><li><strong>Summen:</strong> Die Abweichungen vom Mittelwert summieren sich in jeder Spalte zu null.</li><li><strong>Ursache:</strong> Ein hohes r ist nie ein Beweis für Kausalität.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Kovarianz und r</td><td>Kovarianz 34 · r = 0,9815</td></tr><tr><td>2</td><td>Deutung, Einheiten</td><td>r = 0,75 bleibt bei Cent gleich · b = 3</td></tr><tr><td>3</td><td>Negativer Zusammenhang</td><td>Kovarianz −7 · r = −0,9860</td></tr><tr><td>4</td><td>Spearman</td><td>Σd² = 2 · r_S = 0,9429</td></tr><tr><td>5</td><td>Pearson gegen Spearman</td><td>r = 0,9333 · r_S = 1</td></tr><tr><td>6</td><td>Scheinkorrelation</td><td>r = 0,9550, aber keine Kausalität</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Kovarianz und Korrelationskoeffizient verwechseln. Die Kovarianz hängt von den Maßeinheiten ab und kann beliebig groß werden, r liegt immer zwischen −1 und +1.",
+  "Bei der Kovarianz mit n, bei den Standardabweichungen mit n − 1 rechnen. Nutze in Zähler und Nenner denselben Divisor, sonst stimmt r nicht.",
+  "Aus einem hohen r auf Ursache und Wirkung schließen. Eine Drittvariable wie die Temperatur kann beide Merkmale antreiben (Scheinkorrelation).",
+  "Aus r = 0 auf Unabhängigkeit schließen. Der Koeffizient erfasst nur lineare Zusammenhänge; bei y = x² kann r = 0 sein, obwohl y von x abhängt.",
+  "Bei Spearman die Werte statt der Rangzahlen einsetzen oder bei der Differenz d das Quadrieren vergessen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Korrelationskoeffizienten nach Bravais-Pearson?",
+   "a": "Du bildest die Kovarianz der beiden Merkmale und teilst sie durch das Produkt der beiden Standardabweichungen. Mit einer Arbeitstabelle rechnest du: Summe der Abweichungsprodukte geteilt durch die Wurzel aus dem Produkt der Summen der quadrierten Abweichungen."
+  },
+  {
+   "q": "Was bedeutet ein negativer Korrelationskoeffizient?",
+   "a": "Hohe Werte des einen Merkmals gehören tendenziell zu niedrigen Werten des anderen, zum Beispiel Alter und Preis eines Gebrauchtwagens. Der Betrag von r sagt, wie eng der lineare Zusammenhang ist."
+  },
+  {
+   "q": "Wann verwendet man die Rangkorrelation nach Spearman?",
+   "a": "Wenn die Merkmale nur ordinal gemessen sind oder der Zusammenhang monoton, aber nicht linear ist. Spearman ist der Bravais-Pearson-Koeffizient der Rangzahlen und ist +1 bei streng monoton steigendem Zusammenhang."
+  },
+  {
+   "q": "Was ist eine Scheinkorrelation?",
+   "a": "Zwei Merkmale korrelieren, obwohl keine sinnvolle kausale Begründung besteht oder ein drittes Merkmal beide beeinflusst. Beispiel: Eisverkauf und Badeunfälle steigen beide mit der Temperatur."
+  },
+  {
+   "q": "Ändert sich r, wenn ich die Einheit wechsle?",
+   "a": "Nein. Der Korrelationskoeffizient ist dimensionslos und bleibt bei positiven Umskalierungen gleich, zum Beispiel Euro statt Cent. Die Kovarianz ändert sich dagegen mit der Einheit."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Es gilt s_xy = 12, s_x = 2 und s_y = 8. Wie groß ist r?",
+   "o": [
+    "1,20",
+    "0,75",
+    "1,50",
+    "0,19"
+   ],
+   "r": 1,
+   "e": "\\( \\text{r} = 12 \\div (2 8) = 0{,}75 \\)."
+  },
+  {
+   "q": "Bei n = 5 ergibt sich Σd² = 0. Wie groß ist die Rangkorrelation nach Spearman?",
+   "o": [
+    "0",
+    "0,5",
+    "−1",
+    "1"
+   ],
+   "r": 3,
+   "e": "r_S = 1 − 0 = 1: Die Rangfolgen stimmen vollständig überein."
+  },
+  {
+   "q": "Welche Aussage über den Korrelationskoeffizienten stimmt?",
+   "o": [
+    "Er bleibt gleich, wenn du Euro in Cent umrechnest",
+    "Er kann Werte bis +2 annehmen",
+    "Er ändert sich bei Euro statt Cent wie die Kovarianz",
+    "r = 0 beweist die Unabhängigkeit"
+   ],
+   "r": 0,
+   "e": "r ist dimensionslos und unabhängig von der Maßeinheit."
+  }
+ ],
+ "verwandt": [
+  "korrelation",
+  "regression",
+  "varianz-standardabweichung",
+  "portfoliotheorie",
+  "hypothesentest"
+ ],
+ "ask": "den Korrelationskoeffizienten – mit Übungsaufgaben zu Kovarianz, Bravais-Pearson, Spearman und Scheinkorrelation"
+}

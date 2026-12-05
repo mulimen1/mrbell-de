@@ -1,0 +1,124 @@
+{
+ "slug": "haushaltsoptimum-uebungen",
+ "name": "Haushaltsoptimum Übungen",
+ "title": "Haushaltsoptimum berechnen: Übungen mit Lösungen",
+ "meta": "Haushaltsoptimum berechnen: 6 Aufgaben mit Lösung – Budgetgerade, Grenzrate der Substitution, Cobb-Douglas-Optimum, Preis- und Einkommensänderung.",
+ "h1": "Haushaltsoptimum berechnen: Übungen mit Lösungen",
+ "kurz": "Das Haushaltsoptimum berechnest du, indem du die Nutzenfunktion unter der Budgetgleichung maximierst: Im Optimum ist die Grenzrate der Substitution gleich dem Preisverhältnis. Bei Cobb-Douglas-Nutzen genügen die Ausgabenanteile. Hier findest du 6 Aufgaben mit vollständiger Lösung zu Budgetgerade, Grenzrate der Substitution, Optimum sowie Preis- und Einkommensänderung.",
+ "keywords": [
+  "Haushaltsoptimum berechnen",
+  "Haushaltsoptimum Übungen",
+  "Haushaltsgleichgewicht Aufgaben mit Lösungen",
+  "Budgetgerade Aufgabe",
+  "Grenzrate der Substitution berechnen",
+  "Cobb-Douglas Nutzenfunktion Optimum",
+  "Nutzenmaximierung Aufgabe",
+  "Preisänderung Haushaltsoptimum"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: so rechnest du jede Haushaltsaufgabe",
+   "html": "<p>Das Haushaltsoptimum ist das nutzenmaximale Güterbündel bei gegebenen Preisen, gegebenem Budget und gegebenen Präferenzen. Die Theorie findest du auf der Seite <a href=\"/lernen/haushaltsoptimum\">Haushaltsoptimum</a>. Für die Übungen brauchst du nur diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Vorgehen</th></tr></thead><tbody><tr><td>Budgetgerade</td><td>px · x + py · y = M, nach y aufgelöst: y = M/py − (px/py) · x</td></tr><tr><td>Achsenabschnitte</td><td>xmax = M/px und ymax = M/py</td></tr><tr><td>Steigung der Budgetgerade</td><td>−px/py, sie hängt nur vom Preisverhältnis ab</td></tr><tr><td>Grenzrate der Substitution</td><td>\\( \\text{GRS} = (\\text{U} \\text{x}) \\div (\\text{U} \\text{y}) \\), Steigung der Indifferenzkurve (als Betrag)</td></tr><tr><td>Optimalbedingung</td><td>GRS = px/py, grafisch der Tangentialpunkt</td></tr><tr><td>Cobb-Douglas U = x^a · y^(1−a)</td><td>x* = a · M/px und y* = (1−a) · M/py</td></tr><tr><td>Preisänderung</td><td>Budgetgerade dreht sich, neues Optimum mit neuem Preis berechnen</td></tr><tr><td>Einkommensänderung</td><td>Budgetgerade verschiebt sich parallel, neues Optimum mit neuem M berechnen</td></tr></tbody></table><div class=\"merke\">Bei Cobb-Douglas-Nutzen gibst du für jedes Gut einen festen Anteil des Budgets aus: den Exponenten. Das spart dir den Lagrange-Ansatz. Wie er funktioniert, steht auf der Seite <a href=\"/lernen/lagrange\">Lagrange-Methode</a>.</div>"
+  },
+  {
+   "h2": "Budgetgerade (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Haushalt hat ein Budget von M = 600 € und kauft zwei Güter. Gut x kostet 4 € je Stück, Gut y kostet 5 € je Stück. Stelle die Budgetgerade auf, bestimme die Achsenabschnitte und die Steigung. Prüfe, ob die Bündel (100 | 40) und (90 | 60) finanzierbar sind.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Budgetgleichung: 4x + 5y = 600. Nach y aufgelöst: \\( \\text{y} = 600 \\div 5 - (4 \\div 5) \\) · x = <strong>120 − 0.8x</strong>.</p><p>Achsenabschnitte: Gibt der Haushalt alles für x aus, kauft er \\( \\text{xmax} = 600 \\div 4 \\) = <strong>150</strong> Stück. Gibt er alles für y aus, kauft er \\( \\text{ymax} = 600 \\div 5 \\) = <strong>120</strong> Stück. Die Steigung \\( \\text{beträgt} - 4 \\div 5 \\) = <strong>−0,8</strong>: Für jedes zusätzliche Stück x muss der Haushalt auf 0,8 Stück y verzichten.</p><p>Bündel (100 | 40): 4 · 100 + 5 · 40 = 600 €. Das entspricht genau dem Budget, das Bündel liegt auf der Budgetgerade und ist finanzierbar. Bündel (90 | 60): 4 · 90 + 5 · 60 = 660 €. Das liegt über dem Budget von 600 €, das Bündel ist <strong>nicht finanzierbar</strong>.</p></div><p>Mehr zur Lage der Geraden steht auf der Seite <a href=\"/lernen/budgetgerade\">Budgetgerade</a>.</p>"
+  },
+  {
+   "h2": "Grenzrate der Substitution (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Der Haushalt aus Aufgabe 1 hat die Nutzenfunktion U = x^0,6 · y^0,4. Berechne die Grenzrate der Substitution im Bündel (60 | 72) und beurteile, ob der Haushalt dort optimal wählt.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Bündel prüfen.</strong> 4 · 60 + 5 · 72 = 600 €. Das Bündel liegt auf der Budgetgerade.</p><p><strong>Schritt 2: GRS berechnen.</strong> Die Grenznutzen sind ∂U/∂x = 0,6 · \\( \\text{U} \\div \\text{x} \\) und ∂U/∂y = 0,4 · \\( \\text{U} \\div \\text{y} \\). Das Verhältnis ergibt \\( \\text{GRS} = (0{,}6 \\div 0{,}4) \\) · \\( (\\text{y} \\div \\text{x}) = 1{,}5 \\) · \\( 72 \\div 60 \\) = <strong>1,8</strong>.</p><p><strong>Schritt 3: Mit dem Preisverhältnis vergleichen.</strong> Der Haushalt wäre bereit, 1,8 Stück y für ein weiteres Stück x aufzugeben. Am Markt muss er nur auf 0,8 Stück y verzichten. Weil GRS = 1,8 &gt; px/py = 0,8, ist x aus seiner Sicht zu günstig: Er kauft <strong>mehr x und weniger y</strong>. Das Bündel ist kein Optimum. Im Optimum gilt GRS = px/py.</p></div><p>Die Steigung der Indifferenzkurve und ihre Bedeutung findest du auf der Seite <a href=\"/lernen/indifferenzkurve\">Indifferenzkurve</a>.</p>"
+  },
+  {
+   "h2": "Optimum bei Cobb-Douglas-Nutzen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bestimme für U = x^0,6 · y^0,4, M = 600 €, px = 4 € und py = 5 € das Haushaltsoptimum. Wie viel gibt der Haushalt für jedes Gut aus? Prüfe das Ergebnis mit der Optimalbedingung.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Ausgabenanteile.</strong> Der Exponent 0,6 bei x bedeutet: 60 % des Budgets gehen in Gut x, die übrigen 40 % in Gut y.</p><table><thead><tr><th>Gut</th><th>Ausgaben</th><th>Menge</th></tr></thead><tbody><tr><td>x</td><td>0,6 × 600 = 360 €</td><td>\\( 360 \\div 4 \\) = <strong>90</strong></td></tr><tr><td>y</td><td>0,4 × 600 = 240 €</td><td>\\( 240 \\div 5 \\) = <strong>48</strong></td></tr></tbody></table><p><strong>Schritt 2: Probe mit der Budgetgleichung.</strong> 4 · 90 + 5 · 48 = 360 + 240 = 600 €. Das Budget ist voll ausgegeben.</p><p><strong>Schritt 3: Probe mit der Optimalbedingung.</strong> GRS = 1,5 · \\( 48 \\div 90 = 0{,}8 \\) und \\( \\text{px} \\div \\text{py} = 4 \\div 5 = 0{,}8 \\). Beide Werte sind gleich, der Tangentialpunkt ist erreicht. Der erreichte Nutzen beträgt U = 90^0,6 · 48^0,4 ≈ <strong>70,0</strong>.</p><p>Auch das 2. Gossensche Gesetz stimmt: Der Grenznutzen je Euro bei x = 0,1167 und bei y = 0,1167. Der letzte Euro stiftet in beiden Verwendungen denselben Grenznutzen. Mehr dazu unter <a href=\"/lernen/grenznutzen\">Grenznutzen und Gossensche Gesetze</a>.</p></div>"
+  },
+  {
+   "h2": "Preisänderung und neue Mengen (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Der Preis von Gut x steigt von 4 € auf 5 €. Alles andere bleibt gleich. Berechne die neuen Mengen, die neuen Achsenabschnitte, die prozentuale Änderung der Menge von x und den Nutzenverlust.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Neue Budgetgerade.</strong> Die Gerade dreht sich um den y-Achsenabschnitt (120) nach innen, weil nur xmax sinkt: \\( \\text{xmax} = 600 \\div 5 = 120 \\) statt 150. Die Steigung wird steiler: \\( 5 \\div 5 = 1{,}0 \\).</p><p><strong>Schritt 2: Neues Optimum.</strong> x = 0,6 · \\( 600 \\div 5 \\) = <strong>72</strong> und y = 0,4 · \\( 600 \\div 5 \\) = <strong>48</strong>. Die Menge von y bleibt gleich, weil der Preis von y und der Ausgabenanteil unverändert sind.</p><p><strong>Schritt 3: Wirkung.</strong> Die Menge von x ändert sich um \\( (72 - 90) \\div 90 \\) = <strong>−20 %</strong>. Der Preis stieg um 25 %, die Menge fällt um 20 %. Der Haushalt gibt weiter 360 € für x aus. Der Nutzen sinkt auf U = 61,2 statt 70,0, das sind −12,5 %.</p><p>Die Preisänderung wirkt in zwei Teilen: Das relativ teurere Gut wird ersetzt (Substitutionseffekt), und das Realeinkommen sinkt (Einkommenseffekt). Bei Cobb-Douglas-Nutzen heben sich die Wirkungen auf das Gut y gerade auf, deshalb bleibt y konstant.</p></div>"
+  },
+  {
+   "h2": "Einkommensänderung (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Das Budget steigt bei den ursprünglichen Preisen (px = 4 €, py = 5 €) von 600 € auf 800 €. Berechne das neue Optimum, die Einkommenselastizität der Nachfrage nach x und das Verhältnis von y zu x.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Neues Optimum.</strong> Die Budgetgerade verschiebt sich parallel nach außen. x = 0,6 · \\( 800 \\div 4 \\) = <strong>120</strong>, y = 0,4 · \\( 800 \\div 5 \\) = <strong>64</strong>. Probe: 4 · 120 + 5 · 64 = 800 €.</p><p><strong>Schritt 2: Einkommenselastizität.</strong> Einkommen: +33,3 %. Menge von x: \\( (120 - 90) \\div 90 \\) = +33,3 %. \\( \\text{Elastizität} = 0{,}333 \\div 0{,}333 \\) = <strong>1</strong>. Beide Güter wachsen im gleichen Verhältnis wie das Einkommen. Mehr dazu unter <a href=\"/lernen/einkommenselastizitaet\">Einkommenselastizität</a>.</p><p><strong>Schritt 3: Einkommenskonsumkurve.</strong> Das Verhältnis \\( \\text{y} \\div \\text{x} \\) beträgt vorher \\( 48 \\div 90 = 0{,}533 \\) und nachher \\( 64 \\div 120 = 0{,}533 \\). Die Einkommenskonsumkurve ist hier eine Ursprungsgerade. Der Nutzen steigt auf das 1,33-Fache, also auf 93,3.</p></div>"
+  },
+  {
+   "h2": "Der Spezialfall U = x · y (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Haushalt hat die Nutzenfunktion U = x · y, das Budget 600 € und die Preise px = 4 € und py = 5 €. Bestimme das Optimum über die Optimalbedingung.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Es gilt \\( \\text{GRS} = \\text{y} \\div \\text{x} \\). Die Optimalbedingung \\( \\text{GRS} = \\text{px} \\div \\text{py} \\) lautet also \\( \\text{y} \\div \\text{x} = 4 \\div 5 \\), damit ist y = 0,8 · x. Einsetzen in die Budgetgleichung: 4x + 5 · 0,8x = 600, also 8x = 600 und <strong>x = 75</strong>. Daraus folgt <strong>y = 0,8 · 75 = 60</strong>.</p><p>Das stimmt mit der Faustformel für den Exponenten 0,5 überein: \\( \\text{x} = \\text{M} \\div (2 \\text{px}) = 600 \\div 8 = 75 \\) und \\( \\text{y} = \\text{M} \\div (2 \\text{py}) = 600 \\div 10 = 60. \\) Der Haushalt gibt jeweils die Hälfte des Budgets aus, also 300 € je Gut.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Budgetprobe:</strong> Setze das Optimum in px · x + py · y ein. Es muss genau M herauskommen.</li><li><strong>Anteilsprobe:</strong> Bei Cobb-Douglas müssen die Ausgaben für x und y den Exponenten entsprechen (hier 60 % und 40 %).</li><li><strong>Tangentialprobe:</strong> GRS und Preisverhältnis müssen im Optimum übereinstimmen.</li><li><strong>Preise ungleich Ausgaben:</strong> Die Menge ist \\( \\text{Ausgabe} \\div \\text{Preis} \\). Vergiss nicht, durch den Preis zu teilen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Budgetgerade</td><td>y = 120 − 0,8x · xmax = 150 · ymax = 120</td></tr><tr><td>2</td><td>GRS</td><td>GRS = 1,8 &gt; 0,8: mehr x kaufen</td></tr><tr><td>3</td><td>Optimum</td><td>x = 90 · y = 48 · U ≈ 70,0</td></tr><tr><td>4</td><td>px 4 € → 5 €</td><td>x = 72 · y = 48 · x −20 %</td></tr><tr><td>5</td><td>M 600 € → 800 €</td><td>x = 120 · y = 64 · Elastizität 1</td></tr><tr><td>6</td><td>U = x · y</td><td>x = 75 · y = 60</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Menge mit dem Ausgabenbetrag verwechseln. Die Ausgaben für ein Gut sind Anteil mal Budget, die Menge erhältst du erst durch Division durch den Preis.",
+  "Das Preisverhältnis falsch herum ansetzen. Die Steigung der Budgetgerade ist −px/py, nicht −py/px, wenn x auf der waagerechten Achse liegt.",
+  "Die Grenzrate der Substitution mit dem Preisverhältnis vergleichen, aber die Richtung falsch deuten. Ist GRS größer als px/py, kauft der Haushalt mehr x.",
+  "Bei der Preisänderung nur ein Gut neu berechnen. Prüfe immer beide Mengen, auch wenn sich bei Cobb-Douglas die Menge des anderen Gutes nicht ändert.",
+  "Die Probe mit der Budgetgleichung weglassen. Ein Rechenfehler bei den Anteilen fällt sofort auf, wenn die Ausgaben nicht genau M ergeben."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man das Haushaltsoptimum?",
+   "a": "Du maximierst den Nutzen unter der Budgetgleichung px · x + py · y = M. Im Optimum ist die Grenzrate der Substitution gleich dem Preisverhältnis px/py. Zusammen mit der Budgetgleichung ergibt das zwei Gleichungen für die beiden Mengen."
+  },
+  {
+   "q": "Was sagt die Grenzrate der Substitution aus?",
+   "a": "Sie gibt an, auf wie viele Einheiten von Gut y der Haushalt verzichtet, um eine Einheit mehr von Gut x zu erhalten, ohne dass sein Nutzen sinkt. Grafisch ist sie der Betrag der Steigung der Indifferenzkurve."
+  },
+  {
+   "q": "Wie lautet das Optimum bei Cobb-Douglas-Nutzen?",
+   "a": "Für U = x^a · y^(1−a) gilt x* = a · M/px und y* = (1−a) · M/py. Der Haushalt gibt also den Anteil a seines Budgets für x und den Anteil 1−a für y aus, unabhängig von den Preisen."
+  },
+  {
+   "q": "Wie wirkt eine Preiserhöhung auf die Budgetgerade?",
+   "a": "Steigt der Preis von x, dreht sich die Budgetgerade um den y-Achsenabschnitt nach innen und wird steiler. Der x-Achsenabschnitt M/px sinkt, der y-Achsenabschnitt bleibt gleich."
+  },
+  {
+   "q": "Was passiert bei einer Einkommenserhöhung?",
+   "a": "Die Budgetgerade verschiebt sich parallel nach außen, ihre Steigung bleibt gleich. Verbindest du die Optima bei verschiedenen Einkommen, erhältst du die Einkommenskonsumkurve."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "U = x^0,7 · y^0,3, M = 200 €, px = 5 €, py = 2 €. Wie viele Einheiten von x kauft der Haushalt im Optimum?",
+   "o": [
+    "40",
+    "14",
+    "28",
+    "20"
+   ],
+   "r": 2,
+   "e": "Ausgabenanteil für x: 0,7 × 200 = 140 €. Menge: \\( 140 \\div 5 = 28 \\) Einheiten. Für y bleiben 60 €, also 30 Einheiten."
+  },
+  {
+   "q": "Das Budget beträgt 240 €, Gut x kostet 6 €. Wie groß ist der x-Achsenabschnitt der Budgetgerade?",
+   "o": [
+    "40",
+    "1.440",
+    "246",
+    "234"
+   ],
+   "r": 0,
+   "e": "Der Achsenabschnitt ist \\( \\text{M} \\div \\text{px} = 240 \\div 6 = 40 \\) Einheiten."
+  },
+  {
+   "q": "Im Cobb-Douglas-Fall verdoppelt sich der Preis von x. Was passiert mit der optimalen Menge von y?",
+   "o": [
+    "Sie halbiert sich",
+    "Sie verdoppelt sich",
+    "Sie steigt um 50 %",
+    "Sie bleibt unverändert"
+   ],
+   "r": 3,
+   "e": "Die Menge von y ist (1−a) · \\( \\text{M} \\div \\text{py} \\). Weder M noch py ändern sich, also bleibt y gleich."
+  }
+ ],
+ "verwandt": [
+  "haushaltsoptimum",
+  "budgetgerade",
+  "indifferenzkurve",
+  "grenznutzen",
+  "einkommenselastizitaet"
+ ],
+ "ask": "das Haushaltsoptimum – mit Übungsaufgaben zu Budgetgerade, Grenzrate der Substitution, Cobb-Douglas-Optimum, Preis- und Einkommensänderung"
+}

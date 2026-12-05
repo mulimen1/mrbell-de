@@ -1,0 +1,116 @@
+{
+ "slug": "preisuntergrenze-uebungen",
+ "name": "Preisuntergrenze Übungen",
+ "title": "Preisuntergrenze berechnen: Übungen mit Lösungen",
+ "meta": "Preisuntergrenze berechnen: 7 Aufgaben mit Lösung – kurz- und langfristig, Zusatzauftrag, Engpass mit Opportunitätskosten, liquiditätsorientiert.",
+ "h1": "Preisuntergrenze berechnen: Übungen mit Lösungen",
+ "kurz": "Die kurzfristige Preisuntergrenze sind die variablen Stückkosten, die langfristige die gesamten Stückkosten inklusive Fixkostenanteil. Bei einem Engpass kommen die Opportunitätskosten dazu, bei Liquiditätsdruck zählen nur die ausgabenwirksamen Kosten. Hier findest du 7 Klausuraufgaben mit vollständiger Lösung.",
+ "keywords": [
+  "Preisuntergrenze berechnen",
+  "Preisuntergrenze Übungen",
+  "Preisuntergrenze Aufgaben mit Lösungen",
+  "kurzfristige Preisuntergrenze Aufgabe",
+  "langfristige Preisuntergrenze berechnen",
+  "Zusatzauftrag annehmen oder ablehnen",
+  "Preisuntergrenze Engpass Opportunitätskosten",
+  "liquiditätsorientierte Preisuntergrenze"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die drei Preisuntergrenzen im Überblick",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>. Für die Übungen brauchst du diese Bausteine:</p><table><thead><tr><th>Preisuntergrenze</th><th>Formel</th><th>Gilt, wenn …</th></tr></thead><tbody><tr><td>Kurzfristig</td><td>variable Stückkosten (kv)</td><td>Kapazität frei, Fixkosten fallen ohnehin an</td></tr><tr><td>Langfristig</td><td>\\( \\text{kv} + \\text{Fixkosten} \\div \\text{Menge} \\) (Stückkosten insgesamt)</td><td>dauerhaft alle Kosten gedeckt sein müssen</td></tr><tr><td>Bei Engpass</td><td>kv + Opportunitätskosten je Stück</td><td>Kapazität knapp, andere Aufträge werden verdrängt</td></tr><tr><td>Liquiditätsorientiert</td><td>ausgabenwirksame Kosten je Stück</td><td>Zahlungsfähigkeit steht im Vordergrund</td></tr></tbody></table><div class=\"merke\">Die kurzfristige Preisuntergrenze ist ein Notanker, kein Preisziel. Wer dauerhaft dort verkauft, deckt seine Fixkosten nie. Die Rechnung mit Deckungsbeiträgen findest du auch unter <a href=\"/lernen/deckungsbeitrag-uebungen\">Deckungsbeitrag Übungen</a>.</div>"
+  },
+  {
+   "h2": "Kurzfristige und langfristige Preisuntergrenze (Aufgabe 1)",
+   "html": "<p>Ein Möbelhersteller fertigt Gartenbänke. Der Verkaufspreis beträgt 95 €, die variablen Kosten 60 € je Bank. Die Fixkosten liegen bei 50.000 € im Jahr, darin sind kalkulatorische Abschreibungen von 16.000 € und kalkulatorische Zinsen von 4.000 € enthalten. Geplanter Absatz: 2.000 Bänke.</p><h3>Aufgabe 1</h3><p>Berechne die kurzfristige und die langfristige Preisuntergrenze. Wie hoch ist der Gewinn beim aktuellen Preis?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Kurzfristig reichen die variablen Kosten: <strong>60 €</strong>. Langfristig kommen die Fixkosten je Stück dazu: \\( 50.000 \\div 2.000 = 25{,}00 \\) €, also 60 + 25 = <strong>85 €</strong>.</p><p>Gewinn beim Preis von 95 €: (95 − 85) × 2.000 = <strong>20.000 €</strong>. Der Preis liegt 10 € über der langfristigen Untergrenze, daher entsteht ein Gewinn.</p></div><div class=\"merke\">Die langfristige Preisuntergrenze entspricht den Selbstkosten je Stück. Liegt der Marktpreis darunter, schreibt das Unternehmen auf Dauer Verlust.</div>"
+  },
+  {
+   "h2": "Zusatzauftrag annehmen oder ablehnen (Aufgaben 2 und 3)",
+   "html": "<h3>Aufgabe 2</h3><p>Ein Baumarkt bietet an, zusätzlich 500 Bänke zu 72 € je Stück abzunehmen. Die Fixkosten ändern sich nicht. Soll der Auftrag angenommen werden, wenn (a) genügend freie Kapazität vorhanden ist, (b) die Kapazität bei 2.300 Bänken liegt?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Der Preis liegt über den variablen Kosten. Deckungsbeitrag je Stück = 72 − 60 = 12 €, insgesamt 500 × 12 = <strong>6.000 €</strong> mehr Gewinn. <strong>Annehmen</strong>, obwohl 72 € unter der langfristigen Untergrenze von 85 € liegt. Die Fixkosten sind ohnehin da.</p><p><strong>Lösung (b):</strong> Geplant sind 2.000 Bänke, dazu kämen 500: zusammen 2.500, aber nur 2.300 sind möglich. Es müssten 200 reguläre Bänke wegfallen, die je 35 € Deckungsbeitrag bringen: 200 × 35 = 7.000 €. Saldo: 6.000 − 7.000 = −1.000 €. <strong>Ablehnen</strong>.</p></div><h3>Aufgabe 3</h3><p>Zu welchem Mindestpreis lohnt sich der Auftrag bei der Kapazität von 2.300 Bänken gerade noch?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Opportunitätskosten betragen 7.000 € für 500 Bänke, also 14 € je Stück. Mindestpreis = 60 + 14 = <strong>74 €</strong>. Bei diesem Preis ist der Auftrag gewinnneutral, jeder Cent darüber lohnt sich. Mehr zu entgangenen Erträgen findest du unter <a href=\"/lernen/opportunitaetskosten\">Opportunitätskosten</a>.</p></div>"
+  },
+  {
+   "h2": "Preisuntergrenze bei Engpass mit Opportunitätskosten (Aufgaben 4 und 5)",
+   "html": "<h3>Aufgabe 4</h3><p>Eine Maschine ist der Engpass. Sie verarbeitet zwei bestehende Produkte: Produkt Y (Preis 100 €, variable Kosten 52 €, 4 Maschinenstunden je Stück) und Produkt X (Preis 90 €, variable Kosten 60 €, 3 Stunden je Stück). Ein Kunde fragt Produkt Z an: variable Kosten 40 €, 3 Stunden je Stück. Berechne die Preisuntergrenze für Z.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Deckungsbeitrag je Engpassstunde der Alternativen:</p><table><thead><tr><th>Produkt</th><th>db</th><th>Stunden</th><th>db je Stunde</th></tr></thead><tbody><tr><td>Y</td><td>100 − 52 = 48 €</td><td>4</td><td>12 €</td></tr><tr><td>X</td><td>90 − 60 = 30 €</td><td>3</td><td>10 €</td></tr></tbody></table><p><strong>Schritt 2:</strong> Die beste Alternative ist Y mit 12 € je Stunde. Z belegt 3 Stunden, verdrängt also 36 € Deckungsbeitrag je Stück.</p><p><strong>Schritt 3:</strong> Preisuntergrenze = 40 + 12 × 3 = <strong>76 €</strong>.</p></div><h3>Aufgabe 5</h3><p>Der Kunde bietet 80 € für 100 Stück. Nimm den Auftrag an?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> 80 € liegen über 76 €. Deckungsbeitrag von Z: (80 − 40) × 100 = 4.000 €. Entgangen: 100 × 3 = 300 Stunden × 12 € = 3.600 €. Mehrgewinn 400 €, das sind (80 − 76) × 100. <strong>Annehmen</strong>. Die Methode für das ganze Programm steht unter <a href=\"/lernen/optimales-produktionsprogramm\">Optimales Produktionsprogramm</a>.</p></div><div class=\"merke\">Wichtig: Die Opportunitätskosten richten sich nach der besten verdrängten Alternative, hier Y. Der Vergleich mit X (10 € je Stunde) wäre zu niedrig.</div>"
+  },
+  {
+   "h2": "Liquiditätsorientierte Preisuntergrenze (Aufgaben 6 und 7)",
+   "html": "<h3>Aufgabe 6</h3><p>Zurück zu den Gartenbänken. Das Unternehmen steht unter Liquiditätsdruck. Von den Fixkosten sind die kalkulatorische Abschreibung (16.000 €) und die kalkulatorischen Zinsen (4.000 €) nicht ausgabenwirksam, alle variablen Kosten sind es. Berechne die liquiditätsorientierte Preisuntergrenze.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Ausgabenwirksame Fixkosten = 50.000 − 16.000 − 4.000 = 30.000 €. Je Stück: \\( 30.000 \\div 2.000 = 15 \\) €. Liquiditätsorientierte Preisuntergrenze = 60 + 15 = <strong>75 €</strong>.</p><p>Sie liegt zwischen der kurzfristigen (60 €) und der langfristigen Untergrenze (85 €).</p></div><h3>Aufgabe 7</h3><p>Der Markt drückt den Preis. Beurteile die Preise 70 €, 78 € und 90 € bei 2.000 Bänken nach Deckungsbeitrag, Gewinn und Zahlungsüberschuss (Erlös minus ausgabenwirksame Kosten).</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Preis</th><th>Deckungsbeitrag</th><th>Gewinn (DB − Fixkosten)</th><th>Zahlungsüberschuss</th></tr></thead><tbody><tr><td>70 €</td><td>20.000 €</td><td>−30.000 €</td><td>−10.000 €</td></tr><tr><td>78 €</td><td>36.000 €</td><td>−14.000 €</td><td>6.000 €</td></tr><tr><td>90 €</td><td>60.000 €</td><td>10.000 €</td><td>30.000 €</td></tr></tbody></table><ul><li><strong>70 €:</strong> über 60 €, aber unter 75 €. Das Unternehmen zahlt drauf und wird zahlungsunfähig, wenn das so bleibt.</li><li><strong>78 €:</strong> über der liquiditätsorientierten Untergrenze. Das Unternehmen bleibt zahlungsfähig, schreibt aber Verlust und verzehrt auf Dauer Substanz, weil die Abschreibungen nicht verdient werden.</li><li><strong>90 €:</strong> über 85 €. Alle Kosten sind gedeckt.</li></ul><p>Die Liquiditätsgrenze ersetzt keine <a href=\"/lernen/liquiditaetsplanung\">Liquiditätsplanung</a>, sie ist nur eine schnelle Faustregel.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Reihenfolge:</strong> Es gilt immer kurzfristig (60) &lt; liquiditätsorientiert (75) &lt; langfristig (85), solange die Fixkosten sowohl ausgabenwirksame als auch nicht ausgabenwirksame Bestandteile enthalten.</li><li><strong>Gegenprobe Zusatzauftrag:</strong> Beim Mindestpreis 74 € ist der Saldo (74 − 60) × 500 − 7.000 = 0 €.</li><li><strong>Engpass:</strong> Die Opportunitätskosten kommen immer zu den variablen Kosten dazu, nie zu den Fixkosten.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Kurz- und langfristige Untergrenze</td><td>60 € · 85 € · Gewinn 20.000 €</td></tr><tr><td>2</td><td>Zusatzauftrag</td><td>(a) +6.000 € annehmen · (b) −1.000 € ablehnen</td></tr><tr><td>3</td><td>Mindestpreis bei voller Kapazität</td><td>74 €</td></tr><tr><td>4</td><td>Untergrenze bei Engpass</td><td>76 €</td></tr><tr><td>5</td><td>Auftrag bei Engpass</td><td>+400 € annehmen</td></tr><tr><td>6</td><td>Liquiditätsorientierte Untergrenze</td><td>75 €</td></tr><tr><td>7</td><td>Preisebenen</td><td>−14.000 € Gewinn bei 78 €, Zahlungsüberschuss 6.000 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die langfristige Preisuntergrenze auch für einen Zusatzauftrag bei freier Kapazität anwenden. Dort zählt nur, ob der Preis über den variablen Kosten liegt.",
+  "Bei vollem Werk die Opportunitätskosten vergessen. Jede verdrängte Einheit kostet ihren Deckungsbeitrag, und der gehört zur Preisuntergrenze.",
+  "Opportunitätskosten mit der falschen Alternative rechnen. Maßgeblich ist die beste verdrängte Verwendung des Engpasses, nicht irgendeine.",
+  "Bei der liquiditätsorientierten Untergrenze kalkulatorische Kosten wie Abschreibungen und Zinsen mitrechnen. Sie sind nicht ausgabenwirksam und bleiben außer Ansatz.",
+  "Den Preis dauerhaft an der kurzfristigen Untergrenze ausrichten. Dann werden die Fixkosten nie gedeckt, und das Unternehmen schreibt Verlust."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Preisuntergrenze?",
+   "a": "Kurzfristig sind es die variablen Stückkosten, langfristig die gesamten Stückkosten, also variable Kosten plus Fixkosten geteilt durch die Menge. Bei einem Engpass kommen die Opportunitätskosten hinzu."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen kurz- und langfristiger Preisuntergrenze?",
+   "a": "Kurzfristig fallen die Fixkosten ohnehin an, deshalb genügt die Deckung der variablen Kosten. Langfristig muss der Preis auch die Fixkosten decken, sonst entsteht auf Dauer Verlust."
+  },
+  {
+   "q": "Wann nimmt man einen Zusatzauftrag unter Vollkosten an?",
+   "a": "Bei freier Kapazität, wenn der Preis über den variablen Stückkosten liegt. Dann steigt der Gesamt-Deckungsbeitrag, und die Fixkosten bleiben unverändert."
+  },
+  {
+   "q": "Wie rechnet man die Preisuntergrenze bei einem Engpass?",
+   "a": "Variable Stückkosten plus entgehender Deckungsbeitrag der besten Alternative. Den Deckungsbeitrag je Engpassstunde der Alternative multiplizierst du mit der Engpassbelegung je Stück."
+  },
+  {
+   "q": "Was ist die liquiditätsorientierte Preisuntergrenze?",
+   "a": "Der Preis, der gerade die ausgabenwirksamen Kosten je Stück deckt. Kalkulatorische Abschreibungen und Zinsen bleiben außer Ansatz, weil sie keine Auszahlung auslösen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Variable Kosten 30 €, Fixkosten 40.000 €, Menge 1.000 Stück. Wie hoch ist die langfristige Preisuntergrenze?",
+   "o": [
+    "70 €",
+    "30 €",
+    "40 €",
+    "100 €"
+   ],
+   "r": 0,
+   "e": "\\( \\text{Stückkosten} = 30 + 40.000 \\div 1.000 = 70 \\) €."
+  },
+  {
+   "q": "Kapazität ausgelastet, variable Kosten 20 €, entgangener Deckungsbeitrag 6 € je Stück. Wie hoch ist die Preisuntergrenze?",
+   "o": [
+    "14 €",
+    "20 €",
+    "26 €",
+    "6 €"
+   ],
+   "r": 2,
+   "e": "Variable Kosten plus Opportunitätskosten: 20 + 6 = 26 €."
+  },
+  {
+   "q": "Welche Kosten bleiben bei der liquiditätsorientierten Preisuntergrenze außer Ansatz?",
+   "o": [
+    "Löhne",
+    "Mieten",
+    "Rohstoffkosten",
+    "Kalkulatorische Abschreibungen"
+   ],
+   "r": 3,
+   "e": "Kalkulatorische Abschreibungen lösen keine Auszahlung aus. Löhne, Mieten und Material sind ausgabenwirksam."
+  }
+ ],
+ "verwandt": [
+  "preisuntergrenze",
+  "deckungsbeitrag",
+  "deckungsbeitrag-uebungen",
+  "opportunitaetskosten",
+  "make-or-buy"
+ ],
+ "ask": "die Preisuntergrenze – mit Übungsaufgaben zu Zusatzauftrag, Engpass und Liquidität"
+}

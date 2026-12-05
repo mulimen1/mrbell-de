@@ -1,0 +1,209 @@
+{
+ "thema": "produktivitaet-uebungen",
+ "name": "Produktivität üben",
+ "kat": "Management",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "produktivitaet-uebungen-1",
+   "art": "definition",
+   "aussage": "Rentabilität ist das Verhältnis einer Erfolgsgröße zum eingesetzten Kapital einer Periode; die Gesamtkapitalrentabilität lässt sich als Produkt aus Umsatzrentabilität und Kapitalumschlag darstellen.",
+   "schlagworte": [
+    "Rentabilität",
+    "Eigenkapitalrentabilität",
+    "Umsatzrentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Wirtschaftlichkeit ist die bewertete Beziehung zwischen Mitteleinsatz und Handlungsergebnis (z. B. Erlöse zu Kosten); anders als die Produktivität ist sie wertmäßig erfasst, anders als die Rentabilität bezieht sie sich nicht zwingend auf das eingesetzte Kapital. Man unterscheidet absolute und relative Wirtschaftlichkeit.",
+   "schlagworte": [
+    "Wirtschaftlichkeit",
+    "Abgrenzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wirtschaftlichkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wirtschaftlichkeit-47252",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-3",
+   "art": "definition",
+   "aussage": "Produktivität ist das Verhältnis von Output-Menge zu Input-Menge (z. B. Stück je Arbeitsstunde) und ist weder mit Wirtschaftlichkeit noch mit Rentabilität gleichzusetzen.",
+   "schlagworte": [
+    "Produktivität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktivität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktivitaet-46151",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-4",
+   "art": "formel",
+   "aussage": "Kennzahlen zur Zielmessung: Produktivität `= \\frac{\\text{Output-Menge}}{\\text{Input-Menge}}`, Wirtschaftlichkeit `= \\frac{\\text{Erlöse (Leistungen)}}{\\text{Kosten}}`; ein Wert der Wirtschaftlichkeit über 1 bedeutet, dass die Erlöse die Kosten übersteigen.",
+   "schlagworte": [
+    "Wirtschaftlichkeit",
+    "Produktivität",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Anders als die Produktivität ist Wirtschaftlichkeit wertmäßig erfasst (bewertete Beziehung zwischen Mitteleinsatz und Ergebnis); anders als die Rentabilität bezieht sie sich nicht zwangsläufig auf das eingesetzte Kapital.",
+   "schlagworte": [
+    "Wirtschaftlichkeit",
+    "Produktivität",
+    "Rentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wirtschaftlichkeit",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wirtschaftlichkeit-47252",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Produktivität ist die Ergiebigkeit der betrieblichen Faktorkombination, also das Verhältnis von Output-Menge zu Input-Menge; sie ist weder mit Wirtschaftlichkeit noch mit Rentabilität gleichzusetzen.",
+   "schlagworte": [
+    "Produktivität",
+    "Wirtschaftlichkeit",
+    "Rentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktivität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktivitaet-46151",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-7",
+   "art": "methode",
+   "aussage": "Produktivität wird z. B. als technische Produktivität (Stück je Arbeitsstunde), als Wertproduktivität (Produktionswert zu Kapitaleinsatz) oder als Arbeitsproduktivität gemessen; ihr Kehrwert ist der Produktionskoeffizient.",
+   "schlagworte": [
+    "Arbeitsproduktivität",
+    "Wertproduktivität",
+    "Produktionskoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktivität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktivitaet-46151",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-8",
+   "art": "formel",
+   "aussage": "`\\text{Arbeitsproduktivität} = \\frac{\\text{Ausbringungsmenge}}{\\text{Arbeitsstunden}}`; der Kehrwert gibt die Arbeitsstunden je Stück an.",
+   "schlagworte": [
+    "Arbeitsproduktivität",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-9",
+   "art": "formel",
+   "aussage": "Der Durchschnittsertrag (Durchschnittsprodukt, Produktivität) ist das Verhältnis von Produktionsmenge zur Einsatzmenge eines Faktors: `DE_j = \\frac{x}{r_j}`; sein Kehrwert ist der Produktionskoeffizient.",
+   "schlagworte": [
+    "Durchschnittsertrag",
+    "Produktivität",
+    "Produktionskoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Durchschnittsertrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/durchschnittsertrag-33525",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-10",
+   "art": "formel",
+   "aussage": "Gesamtkapitalrentabilität: Der Erfolg einschließlich Fremdkapitalzinsen wird auf das gesamte Kapital bezogen: GKR = \\frac{\\text{Erfolg vor Zinsen (und Steuern)}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Gesamtkapitalrentabilität",
+    "GKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-11",
+   "art": "formel",
+   "aussage": "Eigenkapitalrentabilität: EKR = \\frac{\\text{Erfolg nach Zinsen (vor bzw. nach Steuern)}}{\\text{Eigenkapital}}",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "EKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-12",
+   "art": "formel",
+   "aussage": "Die Gesamtkapitalrentabilität lässt sich als Produkt aus Umsatzrentabilität und Kapitalumschlag darstellen: GKR = \\frac{\\text{Erfolg}}{\\text{Umsatz}} \\cdot \\frac{\\text{Umsatz}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Kapitalumschlag",
+    "DuPont",
+    "Umsatzrentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-13",
+   "art": "definition",
+   "aussage": "Die Eigenkapitalrentabilität (Eigenkapitalrendite) gibt an, mit welcher Rate das in der Periode eingesetzte Eigenkapital verzinst wird.",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "Eigenkapitalrendite",
+    "Verzinsung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "produktivitaet-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Im Zähler der Eigenkapitalrentabilität stehen die Fremdkapitalzinsen bereits als Aufwand abgezogen; bei der Gesamtkapitalrentabilität bleiben sie im Erfolg enthalten.",
+   "schlagworte": [
+    "Fremdkapitalzinsen",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

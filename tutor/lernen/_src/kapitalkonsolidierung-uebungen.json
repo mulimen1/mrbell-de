@@ -1,0 +1,120 @@
+{
+ "slug": "kapitalkonsolidierung-uebungen",
+ "name": "Kapitalkonsolidierung Übungen",
+ "title": "Kapitalkonsolidierung: Aufgaben mit Lösungen",
+ "meta": "Kapitalkonsolidierung üben: 7 Aufgaben mit Lösung zu Erwerbsmethode, stillen Reserven, Firmenwert, Minderheiten und Konzernbilanz. Kostenlos.",
+ "h1": "Kapitalkonsolidierung: Aufgaben mit Lösungen",
+ "kurz": "Bei der Kapitalkonsolidierung wird der Buchwert der Beteiligung mit dem anteiligen, zu Zeitwerten neubewerteten Eigenkapital der Tochter verrechnet. Ein Aktivüberhang ist der Geschäfts- oder Firmenwert, ein Passivüberhang ein Unterschiedsbetrag, der Rest des Eigenkapitals sind die nicht beherrschenden Anteile. Hier findest du 7 Aufgaben mit Lösung bis zur Konzernbilanz.",
+ "keywords": [
+  "Kapitalkonsolidierung Aufgaben",
+  "Kapitalkonsolidierung Beispiel",
+  "Kapitalkonsolidierung Übungen mit Lösungen",
+  "Geschäfts- oder Firmenwert berechnen",
+  "Minderheitenanteile berechnen",
+  "stille Reserven aufdecken Konzern",
+  "Konzernbilanz erstellen",
+  "Neubewertungsmethode"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie läuft die Kapitalkonsolidierung ab? Das Schema",
+   "html": "<p>Im <a href=\"/lernen/konzernabschluss\">Konzernabschluss</a> gelten Mutter- und Tochterunternehmen nach der Einheitstheorie als ein einziges Unternehmen. Dann darf die Beteiligung der Mutter nicht mehr als Vermögen stehen, denn sie ist nur die Gegenseite zum Eigenkapital der Tochter. Die <strong>Kapitalkonsolidierung</strong> rechnet beides gegeneinander auf. Nach § 301 HGB gilt die Neubewertungsmethode, du gehst in diesen Schritten vor:</p><ol><li><strong>Eigenkapital der Tochter</strong> zum Erwerbszeitpunkt aus der Handelsbilanz ablesen.</li><li><strong>Stille Reserven und Lasten aufdecken:</strong> Vermögensgegenstände und Schulden der Tochter mit dem Zeitwert ansetzen. Das neubewertete Eigenkapital ist Buchwert-Eigenkapital plus stille Reserven.</li><li><strong>Anteil der Mutter</strong> am neubewerteten Eigenkapital berechnen (Beteiligungsquote × Eigenkapital).</li><li><strong>Verrechnen:</strong> Beteiligungsbuchwert minus Anteil am Eigenkapital. Ein Aktivüberhang ist der Geschäfts- oder Firmenwert, ein Passivüberhang ein Unterschiedsbetrag aus der Kapitalkonsolidierung.</li><li><strong>Minderheiten:</strong> Der Rest des neubewerteten Eigenkapitals steht den anderen Gesellschaftern zu und wird als „nicht beherrschende Anteile“ im Eigenkapital ausgewiesen.</li></ol><div class=\"formel\">\\( \\text{GoF} = \\text{Beteiligungsbuchwert} - \\text{Quote} \\cdot \\left( \\text{EK}_{\\text{Buchwert}} + \\text{stille Reserven} \\right) \\)</div><table><thead><tr><th>Ergebnis der Verrechnung</th><th>Bedeutung</th><th>Ausweis im Konzernabschluss</th></tr></thead><tbody><tr><td>Beteiligung &gt; Anteil am Eigenkapital</td><td>Mutter hat mehr gezahlt als die Substanz wert ist</td><td>Geschäfts- oder Firmenwert (Aktiva)</td></tr><tr><td>Beteiligung = Anteil am Eigenkapital</td><td>Kaufpreis entspricht der Substanz</td><td>kein Posten</td></tr><tr><td>Beteiligung &lt; Anteil am Eigenkapital</td><td>Mutter hat günstig gekauft</td><td>Unterschiedsbetrag aus der Kapitalkonsolidierung (nach dem Eigenkapital)</td></tr></tbody></table><div class=\"merke\">Alle Aufgaben rechnen vereinfachend ohne latente Steuern auf die aufgedeckten stillen Reserven. Wie sie in der Praxis dazukommen, steht auf der Seite <a href=\"/lernen/latente-steuern\">Latente Steuern</a>.</div>"
+  },
+  {
+   "h2": "Beteiligung gegen Eigenkapital und Firmenwert (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Die Mutter M erwirbt zum 1. Januar 100 % der Anteile an T für 600.000 €. Im Eigenkapital von T stehen gezeichnetes Kapital 400.000 €, Rücklagen 150.000 € und ein Jahresüberschuss von 50.000 €. Stille Reserven gibt es nicht. Verrechne die Beteiligung mit dem Eigenkapital und buche die Konsolidierung.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital von T</td><td>400.000 + 150.000 + 50.000</td><td>600.000 €</td></tr><tr><td>Anteil von M</td><td>100 % × 600.000</td><td>600.000 €</td></tr><tr><td>Beteiligungsbuchwert</td><td></td><td>600.000 €</td></tr><tr><td><strong>Unterschied</strong></td><td>600.000 − 600.000</td><td><strong>0 €</strong></td></tr></tbody></table><p>Die Beteiligung ist genau so viel wert wie das Eigenkapital der Tochter. Es entsteht weder Firmenwert noch Unterschiedsbetrag. In der Summenbilanz stehen Beteiligung (Aktiva) und Eigenkapital der Tochter (Passiva) doppelt, deshalb werden beide weggelassen:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Gezeichnetes Kapital T</td><td>400.000,00 €</td><td>Beteiligung an T</td><td>600.000,00 €</td></tr><tr><td>Rücklagen T</td><td>150.000,00 €</td><td></td><td></td></tr><tr><td>Jahresüberschuss T</td><td>50.000,00 €</td><td></td><td></td></tr></tbody></table></div><h3>Aufgabe 2</h3><p>M zahlt für 100 % der Anteile an T 750.000 €. Das Eigenkapital von T beträgt 600.000 €, die Vermögensgegenstände sind zu Zeitwerten bilanziert. Wie hoch ist der Geschäfts- oder Firmenwert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> 750.000 − 100 % × 600.000 = <strong>150.000 €</strong>.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital T</td><td>600.000,00 €</td><td>Beteiligung an T</td><td>750.000,00 €</td></tr><tr><td>Geschäfts- oder Firmenwert</td><td>150.000,00 €</td><td></td><td></td></tr></tbody></table><p>M hat 150.000 € mehr bezahlt, als die Substanz hergibt, zum Beispiel für Kundenstamm, Know-how oder Ertragsaussichten. Dieser Mehrbetrag wird als Geschäfts- oder Firmenwert aktiviert.</p></div>"
+  },
+  {
+   "h2": "Stille Reserven aufdecken (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Wie Aufgabe 2: M zahlt 750.000 € für 100 % von T, das Buchwert-Eigenkapital beträgt 600.000 €. Bei der Erstkonsolidierung stellt sich heraus: Ein Grundstück von T hat einen Zeitwert, der 80.000 € über dem Buchwert liegt, und die Maschinen liegen 40.000 € darüber. Bestimme das neubewertete Eigenkapital und den Firmenwert.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital (Buchwert)</td><td></td><td>600.000 €</td></tr><tr><td>+ stille Reserve Grundstück</td><td></td><td>80.000 €</td></tr><tr><td>+ stille Reserve Maschinen</td><td></td><td>40.000 €</td></tr><tr><td><strong>= neubewertetes Eigenkapital</strong></td><td></td><td><strong>720.000 €</strong></td></tr><tr><td>Beteiligungsbuchwert</td><td></td><td>750.000 €</td></tr><tr><td><strong>Geschäfts- oder Firmenwert</strong></td><td>750.000 − 720.000</td><td><strong>30.000 €</strong></td></tr></tbody></table><p>Gegenüber Aufgabe 2 sinkt der Firmenwert von 150.000 € um die aufgedeckten stillen Reserven von 120.000 € auf 30.000 €. Der Kaufpreis wird zuerst den Vermögensgegenständen zugeordnet. Nur was dann übrig bleibt, ist Firmenwert.</p></div><div class=\"merke\">Stille Reserven werden nur in der Konzernbilanz aufgedeckt (Handelsbilanz II). In der Einzelbilanz von T bleiben die Buchwerte unverändert.</div>"
+  },
+  {
+   "h2": "Minderheitenanteile (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>M erwirbt 80 % der Anteile an T für 1.000.000 €. Das Buchwert-Eigenkapital von T beträgt 1.000.000 €. Stille Reserven stecken in Grundstücken (100.000 €) und Maschinen (50.000 €). Berechne den Firmenwert und die nicht beherrschenden Anteile.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Neubewertetes Eigenkapital</td><td>1.000.000 + 100.000 + 50.000</td><td>1.150.000 €</td></tr><tr><td>Anteil von M (80 %)</td><td>0,8 × 1.150.000</td><td>920.000 €</td></tr><tr><td><strong>Geschäfts- oder Firmenwert</strong></td><td>1.000.000 − 920.000</td><td><strong>80.000 €</strong></td></tr><tr><td><strong>Nicht beherrschende Anteile (20 %)</strong></td><td>0,2 × 1.150.000</td><td><strong>230.000 €</strong></td></tr></tbody></table><p>Die Konsolidierung nimmt das gesamte Eigenkapital der Tochter heraus. Davon verrechnet M 920.000 € mit der Beteiligung, der Rest von 230.000 € gehört den Minderheitsgesellschaftern.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital T (neubewertet)</td><td>1.150.000,00 €</td><td>Beteiligung an T</td><td>1.000.000,00 €</td></tr><tr><td>Geschäfts- oder Firmenwert</td><td>80.000,00 €</td><td>Nicht beherrschende Anteile</td><td>230.000,00 €</td></tr></tbody></table><p>Obwohl M nur 80 % besitzt, geht die Tochter nach § 301 HGB mit 100 % ihrer Vermögensgegenstände und Schulden in den Konzernabschluss ein. Den Fremdanteil bildet der Posten „nicht beherrschende Anteile“ innerhalb des Eigenkapitals ab.</p></div>"
+  },
+  {
+   "h2": "Passiver Unterschiedsbetrag (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>M kauft 100 % von T für nur 500.000 €. Das Buchwert-Eigenkapital von T beträgt 480.000 €, die stillen Reserven 80.000 €. Welcher Posten entsteht?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Neubewertetes Eigenkapital 480.000 + 80.000 = 560.000 €. Die Beteiligung (500.000 €) ist kleiner als der Anteil am Eigenkapital. Es entsteht ein <strong>passiver Unterschiedsbetrag von 60.000 €</strong>.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Eigenkapital T (neubewertet)</td><td>560.000,00 €</td><td>Beteiligung an T</td><td>500.000,00 €</td></tr><tr><td></td><td></td><td>Unterschiedsbetrag aus der Kapitalkonsolidierung</td><td>60.000,00 €</td></tr></tbody></table><p>Der Unterschiedsbetrag steht auf der Passivseite nach dem Eigenkapital. Die Auflösung regelt § 309 Abs. 2 HGB: Er darf ergebniswirksam aufgelöst werden, soweit eine bei der Erstkonsolidierung erwartete ungünstige Ergebnisentwicklung eingetreten ist oder soweit am Abschlussstichtag feststeht, dass er einem realisierten Gewinn entspricht.</p></div>"
+  },
+  {
+   "h2": "Von der Summenbilanz zur Konzernbilanz (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Verwende die Daten aus Aufgabe 4 (80 %, Beteiligung 1.000.000 €). Die Handelsbilanzen von M und T zum Erwerbszeitpunkt: Eigenkapital M 2.000.000 €, Verbindlichkeiten M 1.500.000 €; Eigenkapital T 1.000.000 €, Verbindlichkeiten T 150.000 €. Stelle die Summenbilanz auf und leite die Konzernbilanz ab. Konzerninterne Forderungen und Verbindlichkeiten gibt es nicht, sonst müsstest du sie nach der Schuldenkonsolidierung ebenfalls weglassen.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1:</strong> Alle Posten von M und T addieren (Summenbilanz).</p><table><thead><tr><th>Posten</th><th>Mutter M</th><th>Tochter T</th><th>Summe</th></tr></thead><tbody><tr><td>Beteiligung an T</td><td>1.000.000 €</td><td>0 €</td><td>1.000.000 €</td></tr><tr><td>Grundstücke</td><td>900.000 €</td><td>400.000 €</td><td>1.300.000 €</td></tr><tr><td>Maschinen</td><td>600.000 €</td><td>300.000 €</td><td>900.000 €</td></tr><tr><td>Vorräte</td><td>300.000 €</td><td>200.000 €</td><td>500.000 €</td></tr><tr><td>Forderungen</td><td>400.000 €</td><td>150.000 €</td><td>550.000 €</td></tr><tr><td>Bank</td><td>300.000 €</td><td>100.000 €</td><td>400.000 €</td></tr><tr><td>Eigenkapital</td><td>2.000.000 €</td><td>1.000.000 €</td><td>3.000.000 €</td></tr><tr><td>Verbindlichkeiten</td><td>1.500.000 €</td><td>150.000 €</td><td>1.650.000 €</td></tr></tbody></table><p>Aktiva und Passiva ergeben je 4.650.000 €.</p><p><strong>Schritt 2:</strong> Stille Reserven aufdecken (Grundstücke +100.000, Maschinen +50.000), Beteiligung gegen den Anteil am Eigenkapital verrechnen, Firmenwert und nicht beherrschende Anteile ausweisen (Rechnung wie in Aufgabe 4).</p><p><strong>Schritt 3:</strong> Konzernbilanz.</p><table><thead><tr><th>Aktiva</th><th>Betrag</th><th>Passiva</th><th>Betrag</th></tr></thead><tbody><tr><td>Grundstücke</td><td>1.400.000 €</td><td>Eigenkapital der Mutter</td><td>2.000.000 €</td></tr><tr><td>Maschinen</td><td>950.000 €</td><td>Nicht beherrschende Anteile</td><td>230.000 €</td></tr><tr><td>Vorräte</td><td>500.000 €</td><td>Verbindlichkeiten</td><td>1.650.000 €</td></tr><tr><td>Forderungen</td><td>550.000 €</td><td></td><td></td></tr><tr><td>Bank</td><td>400.000 €</td><td></td><td></td></tr><tr><td>Geschäfts- oder Firmenwert</td><td>80.000 €</td><td></td><td></td></tr><tr><td><strong>Summe Aktiva</strong></td><td><strong>3.880.000 €</strong></td><td><strong>Summe Passiva</strong></td><td><strong>3.880.000 €</strong></td></tr></tbody></table><p>Kontrolle: Summenbilanz 4.650.000 € − Beteiligung 1.000.000 € + stille Reserven 150.000 € + Firmenwert 80.000 € = 3.880.000 €. Das Eigenkapital der Tochter erscheint nicht mehr, weil es mit der Beteiligung verrechnet wurde oder als Minderheitenanteil ausgewiesen wird.</p></div><h3>Aufgabe 7</h3><p>Der Firmenwert aus Aufgabe 4 (80.000 €) lässt sich nicht verlässlich auf eine Nutzungsdauer schätzen. Wie hoch ist die jährliche Abschreibung?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> In diesem Fall wird der Firmenwert planmäßig über zehn Jahre abgeschrieben: \\( 80.000 \\div 10 \\) = <strong>8.000 € pro Jahr</strong>. Die Abschreibung mindert das Konzernergebnis, die Beteiligung selbst ist ja bereits weg.</p></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Bilanz im Gleichgewicht?</strong> Konzernbilanz: Aktiva = Passiva. Wenn nicht, fehlt meist der Minderheitenanteil oder eine stille Reserve.</li><li><strong>Beteiligung verschwunden?</strong> In der Konzernbilanz darf kein Posten „Beteiligung an Tochterunternehmen“ stehen.</li><li><strong>Richtiges Eigenkapital?</strong> Gegen die Beteiligung wird das neubewertete Eigenkapital zum Erwerbszeitpunkt gerechnet, nicht das aktuelle und nicht der Buchwert.</li><li><strong>Probe:</strong> Anteil der Mutter am Eigenkapital + Firmenwert = Beteiligungsbuchwert (Aufgabe 4: 920.000 + 80.000 = 1.000.000 €). Anteil der Mutter + Minderheiten = neubewertetes Eigenkapital.</li></ol><p>Die Technik der Aufgaben 1 bis 5 ist die Grundlage, die Konzernbilanz ist die Anwendung. Wenn dir die Buchungen schwerfallen, übe zuerst auf der Seite <a href=\"/lernen/buchungssaetze-uebungen\">Buchungssätze Übungen</a>.</p><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Beteiligung gleich Eigenkapital</td><td>Unterschied 0 €</td></tr><tr><td>2</td><td>Geschäfts- oder Firmenwert</td><td>150.000 €</td></tr><tr><td>3</td><td>Stille Reserven aufdecken</td><td>Neubewertetes EK 720.000 €, Firmenwert 30.000 €</td></tr><tr><td>4</td><td>80 % Beteiligung</td><td>Firmenwert 80.000 €, Minderheiten 230.000 €</td></tr><tr><td>5</td><td>Passiver Unterschiedsbetrag</td><td>60.000 €</td></tr><tr><td>6</td><td>Konzernbilanz</td><td>Bilanzsumme 3.880.000 €</td></tr><tr><td>7</td><td>Abschreibung Firmenwert</td><td>8.000 € pro Jahr</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Beteiligung gegen das Buchwert-Eigenkapital rechnen. Verrechnet wird das neubewertete Eigenkapital, also Buchwert plus aufgedeckte stille Reserven.",
+  "Bei weniger als 100 % nur den Anteil der Mutter in den Konzernabschluss nehmen. Vermögen und Schulden der Tochter gehen vollständig ein, der Fremdanteil steht als nicht beherrschende Anteile im Eigenkapital.",
+  "Die Beteiligung in der Konzernbilanz stehen lassen. Sie ist durch die Konsolidierung vollständig verrechnet.",
+  "Den Firmenwert vor Aufdeckung der stillen Reserven berechnen. Erst werden die Reserven zugeordnet, dann ergibt der Rest den Firmenwert.",
+  "Minderheitenanteile auf Basis des Buchwert-Eigenkapitals berechnen. Auch sie beziehen sich auf das neubewertete Eigenkapital."
+ ],
+ "faq": [
+  {
+   "q": "Was ist die Kapitalkonsolidierung?",
+   "a": "Sie verrechnet im Konzernabschluss den Buchwert der Beteiligung der Mutter mit dem anteiligen neubewerteten Eigenkapital der Tochter zum Erwerbszeitpunkt. Dadurch erscheint das konzerninterne Kapital nicht doppelt in der Konzernbilanz."
+  },
+  {
+   "q": "Wie berechnet man den Geschäfts- oder Firmenwert bei der Kapitalkonsolidierung?",
+   "a": "Beteiligungsbuchwert minus Beteiligungsquote mal neubewertetes Eigenkapital der Tochter. Ein positiver Rest ist der Geschäfts- oder Firmenwert, ein negativer Rest ein Unterschiedsbetrag aus der Kapitalkonsolidierung."
+  },
+  {
+   "q": "Was sind nicht beherrschende Anteile?",
+   "a": "Das sind die Anteile anderer Gesellschafter an einem Tochterunternehmen, früher Minderheitenanteile genannt. Sie werden innerhalb des Eigenkapitals in Höhe ihres Anteils am Eigenkapital der Tochter ausgewiesen."
+  },
+  {
+   "q": "Warum werden stille Reserven bei der Kapitalkonsolidierung aufgedeckt?",
+   "a": "Die Mutter bezahlt beim Kauf den Zeitwert der Vermögensgegenstände. Damit der Firmenwert nur den echten Mehrpreis zeigt, werden Vermögensgegenstände und Schulden der Tochter in der Konzernbilanz mit Zeitwerten angesetzt."
+  },
+  {
+   "q": "Wie entsteht aus der Summenbilanz die Konzernbilanz?",
+   "a": "Du addierst die Posten von Mutter und Tochter, deckst stille Reserven auf und verrechnest die Beteiligung mit dem Eigenkapital der Tochter. Es bleiben Firmenwert und nicht beherrschende Anteile übrig, konzerninterne Forderungen und Verbindlichkeiten fallen weg."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "M kauft 100 % an T für 900.000 €. Das Eigenkapital von T beträgt 750.000 €, stille Reserven gibt es nicht. Wie hoch ist der Firmenwert?",
+   "o": [
+    "900.000 €",
+    "750.000 €",
+    "150.000 €",
+    "0 €"
+   ],
+   "r": 2,
+   "e": "900.000 − 750.000 = 150.000 € Aktivüberhang, er wird als Geschäfts- oder Firmenwert aktiviert."
+  },
+  {
+   "q": "Welches Eigenkapital der Tochter wird mit dem Beteiligungsbuchwert verrechnet?",
+   "o": [
+    "Das neubewertete Eigenkapital zum Erwerbszeitpunkt",
+    "Das Buchwert-Eigenkapital am Bilanzstichtag",
+    "Nur das gezeichnete Kapital",
+    "Das Eigenkapital der Mutter"
+   ],
+   "r": 0,
+   "e": "Nach § 301 HGB zählt das zum Erwerbszeitpunkt zu Zeitwerten neubewertete Eigenkapital der Tochter."
+  },
+  {
+   "q": "M hält 70 % an T. Das neubewertete Eigenkapital von T beträgt 500.000 €. Wie hoch sind die nicht beherrschenden Anteile?",
+   "o": [
+    "350.000 €",
+    "500.000 €",
+    "70.000 €",
+    "150.000 €"
+   ],
+   "r": 3,
+   "e": "30 % von 500.000 = 150.000 €. Die 350.000 € sind der Anteil der Mutter."
+  }
+ ],
+ "verwandt": [
+  "konzernabschluss",
+  "latente-steuern",
+  "bilanz",
+  "jahresabschluss",
+  "buchungssaetze-uebungen"
+ ],
+ "ask": "wie die Kapitalkonsolidierung funktioniert – mit Übungsaufgaben zu Firmenwert, stillen Reserven, Minderheiten und Konzernbilanz"
+}

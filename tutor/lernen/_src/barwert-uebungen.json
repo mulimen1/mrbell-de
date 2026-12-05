@@ -1,0 +1,115 @@
+{
+ "slug": "barwert-uebungen",
+ "name": "Barwert Übungen",
+ "title": "Barwert berechnen: Übungen mit Lösungen",
+ "meta": "Barwert berechnen: 6 Klausuraufgaben mit Lösung – Abzinsen, mehrere Zahlungen, Rentenbarwertfaktor, ewige Rente, Angebotsvergleich und Abzinsungstabelle.",
+ "h1": "Barwert berechnen: Übungen mit Lösungen",
+ "kurz": "Den Barwert berechnest du, indem du jede künftige Zahlung durch (1 + i)^t teilst, also mit dem Abzinsungsfaktor multiplizierst. Bei gleich hohen Zahlungen nimmst du den Rentenbarwertfaktor, bei einer ewigen Rente rechnest du Rate geteilt durch Zins. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg, vom Abzinsen einer Einzelzahlung bis zum Vergleich zweier Angebote.",
+ "keywords": [
+  "Barwert berechnen Übungen",
+  "Barwert Aufgaben mit Lösungen",
+  "Abzinsen Aufgabe",
+  "Rentenbarwertfaktor Aufgabe",
+  "ewige Rente Barwert Aufgabe",
+  "Barwert Vergleich Angebote",
+  "Abzinsungsfaktor Tabelle Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln für den Barwert im Überblick",
+   "html": "<p>Der Barwert ist der heutige Wert von Zahlungen, die erst später fließen. Die Theorie dazu steht auf der Seite <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>. Für die Aufgaben brauchst du nur diese Bausteine:</p><div class=\"formel\">\\( BW_0 = \\frac{K_n}{(1+i)^n} \\qquad BW_0 = \\sum_{t=1}^{n} \\frac{C_t}{(1+i)^t} \\)</div><p>Dabei ist \\( K_n \\) die Zahlung im Jahr n, \\( C_t \\) die Zahlung im Jahr t und i der Kalkulationszins. Der Bruch \\( \\frac{1}{(1+i)^t} \\) heißt Abzinsungsfaktor.</p><table><thead><tr><th>Fall</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Einzelne Zahlung</td><td>Zahlung × Abzinsungsfaktor</td></tr><tr><td>Unterschiedliche Zahlungen</td><td>Jede Zahlung einzeln abzinsen, dann addieren</td></tr><tr><td>Gleich hohe Zahlungen (Rente)</td><td>Rate × Rentenbarwertfaktor</td></tr><tr><td>Ewige Rente</td><td>\\( \\text{Rate} \\div \\text{Zinssatz} \\)</td></tr><tr><td>Abzinsungsfaktor aus Tabelle</td><td>Faktor ablesen, mit der Zahlung multiplizieren</td></tr></tbody></table><div class=\"formel\">\\( RBF = \\frac{(1+i)^n - 1}{i \\cdot (1+i)^n} \\qquad BW_0 = \\frac{C}{i} \\)</div><div class=\"merke\">Je später eine Zahlung fließt und je höher der Zins ist, desto kleiner ist ihr Barwert. Nur Barwerte lassen sich vergleichen und addieren, Nominalbeträge aus verschiedenen Jahren nicht.</div><p>Alle Ergebnisse sind mit ungerundeten Faktoren gerechnet, die Zahlungen fallen jeweils am Jahresende an. Den Rentenbarwertfaktor findest du ausführlich unter <a href=\"/lernen/rentenbarwertfaktor\">Rentenbarwertfaktor</a>.</p>"
+  },
+  {
+   "h2": "Einzelne und mehrere Zahlungen abzinsen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Du erhältst in 3 Jahren eine Zahlung von 20.000 €. Wie viel ist sie heute wert, wenn du mit 6 % Zinsen kalkulierst?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Abzinsungsfaktor} = 1 \\div 1{,}06 \\)^3 = 0,8396.</p><table><thead><tr><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>\\( 20.000 \\div 1{,}06 \\)^3</td><td><strong>16.792,39 €</strong></td></tr></tbody></table><p>Die 20.000 € in 3 Jahren entsprechen heute 16.792,39 €. Legst du diesen Betrag zu 6 % an, hast du nach 3 Jahren genau 20.000 €.</p></div><h3>Aufgabe 2</h3><p>Ein Kunde zahlt dir eine Forderung in drei Raten: 5.000 €, 8.000 €, 12.000 € am Ende von Jahr 1, 2 und 3. Kalkulationszins 5 %. Wie hoch ist der Barwert aller Zahlungen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Raten sind unterschiedlich hoch, also wird jede einzeln abgezinst:</p><table><thead><tr><th>Jahr</th><th>Zahlung</th><th>Abzinsungsfaktor 5 %</th><th>Barwert</th></tr></thead><tbody><tr><td>1</td><td>5.000 €</td><td>0,9524</td><td>4.761,90 €</td></tr><tr><td>2</td><td>8.000 €</td><td>0,9070</td><td>7.256,24 €</td></tr><tr><td>3</td><td>12.000 €</td><td>0,8638</td><td>10.366,05 €</td></tr><tr><td></td><td></td><td><strong>Summe</strong></td><td><strong>22.384,19 €</strong></td></tr></tbody></table><p>Nominal sind es 25.000 €, der Barwert beträgt nur 22.384,19 €. Die Differenz sind die Zinsen, die du durch das Warten verlierst.</p></div>"
+  },
+  {
+   "h2": "Renten: gleichbleibend und ewig (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Eine Versicherung zahlt dir 8 Jahre lang am Jahresende 12.000 €. Kalkulationszins 4 %. Wie hoch ist der Barwert dieser Rente?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gleich hohe Zahlungen, also mit dem Rentenbarwertfaktor: \\( \\frac{1{,}04^8 - 1}{0{,}04 \\cdot 1{,}04^8} = 6{,}732745 \\).</p><table><thead><tr><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>12.000 × 6,732745</td><td><strong>80.792,94 €</strong></td></tr></tbody></table><p>Der Rentenbarwertfaktor ist kleiner als die Zahl der Raten (8), weil jede Rate abgezinst wird. Das ist eine gute Kontrolle.</p></div><h3>Aufgabe 4</h3><p>Eine Stiftung zahlt einem Verein dauerhaft jedes Jahr 2.400 €. Welchen Barwert hat diese ewige Rente bei 4 % Zins? Wie ändert er sich bei 5 %?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei unendlich vielen Zahlungen gilt \\( BW_0 = \\frac{C}{i} \\).</p><table><thead><tr><th>Zins</th><th>Rechnung</th><th>Barwert</th></tr></thead><tbody><tr><td>4 %</td><td>\\( 2.400 \\div 0{,}04 \\)</td><td>60.000,00 €</td></tr><tr><td>5 %</td><td>\\( 2.400 \\div 0{,}05 \\)</td><td>48.000,00 €</td></tr></tbody></table><p>Obwohl unendlich viele Zahlungen fließen, ist der Barwert endlich. Steigt der Zins von 4 % auf 5 %, sinkt er um 12.000 €.</p></div>"
+  },
+  {
+   "h2": "Zwei Angebote vergleichen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Du verkaufst eine Maschine und hast zwei Angebote. Angebot A: 100.000 € sofort. Angebot B: 30.000 € sofort und danach 3 Jahre lang jeweils 25.000 € am Jahresende. Kalkulationszins 5 %. Welches Angebot nimmst du?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Nominal bringt B insgesamt 105.000 € und wirkt besser. Vergleichbar sind aber nur Barwerte. Rentenbarwertfaktor 5 %, 3 Jahre = 2,723248.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Barwert</th></tr></thead><tbody><tr><td>Angebot A</td><td>sofort, nicht abzinsen</td><td>100.000,00 €</td></tr><tr><td>Angebot B: Sofortzahlung</td><td></td><td>30.000,00 €</td></tr><tr><td>Angebot B: Raten</td><td>25.000 × 2,723248</td><td>68.081,20 €</td></tr><tr><td><strong>Angebot B gesamt</strong></td><td></td><td><strong>98.081,20 €</strong></td></tr></tbody></table><p>Angebot A ist heute 1.918,80 € mehr wert. Entscheidung: <strong>Angebot A</strong>. Bei einem niedrigeren Zins würde B irgendwann besser, denn je kleiner der Zins, desto geringer der Abzinsungseffekt.</p></div>"
+  },
+  {
+   "h2": "Mit der Abzinsungstabelle rechnen (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>In der Klausur bekommst du oft eine Tabelle statt Taschenrechner-Formeln. Gegeben sind die Abzinsungsfaktoren für 6 %:</p><table><thead><tr><th>Jahr t</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody><tr><td>Abzinsungsfaktor</td><td>0,9434</td><td>0,8900</td><td>0,8396</td><td>0,7921</td><td>0,7473</td></tr></tbody></table><p>a) Wie hoch ist der Barwert von 10.000 € in Jahr 2 und 15.000 € in Jahr 4?<br>b) Wie hoch ist der Barwert von 5 Raten zu je 3.000 €?</p><div class=\"beispiel\"><p><strong>Lösung a):</strong> Faktor ablesen und multiplizieren:</p><table><thead><tr><th>Jahr</th><th>Zahlung</th><th>Faktor</th><th>Barwert</th></tr></thead><tbody><tr><td>2</td><td>10.000 €</td><td>0,8900</td><td>8.900,00 €</td></tr><tr><td>4</td><td>15.000 €</td><td>0,7921</td><td>11.881,50 €</td></tr><tr><td></td><td></td><td><strong>Summe</strong></td><td><strong>20.781,50 €</strong></td></tr></tbody></table><p><strong>Lösung b):</strong> Der Rentenbarwertfaktor ist die Summe der Abzinsungsfaktoren: 0,9434 + 0,8900 + 0,8396 + 0,7921 + 0,7473 = 4,2124. Barwert = 3.000 × 4,2124 = <strong>12.637,20 €</strong>.</p><p>Mit ungerundeten Faktoren erhältst du 20.781,37 € bzw. 12.637,09 €. Die Abweichung von wenigen Cent kommt von der Rundung der Tabelle und ist in der Klausur in Ordnung.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Grobprobe:</strong> Ein Barwert ist immer kleiner als die Summe der Nominalzahlungen. Ist er größer, hast du aufgezinst statt abgezinst.</li><li><strong>Rentenbarwertfaktor:</strong> Er ist kleiner als die Zahl der Raten und wird bei höherem Zins kleiner.</li><li><strong>Zeitpunkt:</strong> Eine Zahlung im Jahr 0 wird nicht abgezinst. Eine Zahlung im Jahr t wird t-mal abgezinst.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Einzelzahlung abzinsen</td><td>16.792,39 €</td></tr><tr><td>2</td><td>Mehrere Zahlungen</td><td>22.384,19 €</td></tr><tr><td>3</td><td>Rente mit Rentenbarwertfaktor</td><td>80.792,94 €</td></tr><tr><td>4</td><td>Ewige Rente</td><td>60.000 € (4 %) · 48.000 € (5 %)</td></tr><tr><td>5</td><td>Angebotsvergleich</td><td>A 100.000 € · B 98.081,20 € → A</td></tr><tr><td>6</td><td>Tabellenwerte</td><td>20.781,50 € · 12.637,20 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Aufzinsen statt abzinsen. Der Barwert einer künftigen Zahlung ist immer kleiner als ihr Nennbetrag.",
+  "Nominalbeträge aus verschiedenen Jahren addieren und vergleichen. Erst nach dem Abzinsen sind Zahlungen vergleichbar.",
+  "Den Rentenbarwertfaktor bei unterschiedlich hohen Zahlungen verwenden. Er gilt nur für gleich hohe Raten.",
+  "Die Zahl der Abzinsungsjahre falsch zählen. Eine Zahlung am Ende von Jahr 3 wird dreimal abgezinst, eine Zahlung heute gar nicht.",
+  "Bei der ewigen Rente den Zins in Prozent einsetzen. Rechne mit 0,04 statt mit 4."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Barwert einer Zahlung?",
+   "a": "Du teilst die Zahlung durch (1 + i)^n, wobei i der Zinssatz und n die Zahl der Jahre bis zur Zahlung ist. Das Ergebnis ist ihr heutiger Wert."
+  },
+  {
+   "q": "Wann nimmt man den Rentenbarwertfaktor?",
+   "a": "Wenn über mehrere Jahre jeweils gleich hohe Zahlungen am Jahresende fließen. Du multiplizierst die jährliche Rate mit dem Faktor, statt jede Zahlung einzeln abzuzinsen."
+  },
+  {
+   "q": "Wie berechnet man den Barwert einer ewigen Rente?",
+   "a": "Du teilst die jährliche Zahlung durch den Zinssatz. Bei 2.400 € pro Jahr und 4 % Zins sind das 60.000 €."
+  },
+  {
+   "q": "Warum ist der Barwert kleiner als die Summe der Zahlungen?",
+   "a": "Weil ein Euro heute mehr wert ist als ein Euro später: Du könntest ihn anlegen und Zinsen erhalten. Je später die Zahlung und je höher der Zins, desto stärker der Abschlag."
+  },
+  {
+   "q": "Wie vergleiche ich zwei Zahlungsangebote?",
+   "a": "Du berechnest für beide Angebote den Barwert mit demselben Kalkulationszins. Das Angebot mit dem höheren Barwert ist für den Empfänger vorteilhafter."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Welchen Barwert hat eine Zahlung von 11.025 € in zwei Jahren bei 5 % Zins?",
+   "o": [
+    "10.500 €",
+    "12.155,06 €",
+    "10.000 €",
+    "9.500 €"
+   ],
+   "r": 2,
+   "e": "\\( 11.025 \\div 1{,}05 \\)² = \\( 11.025 \\div 1{,}1025 = 10.000 \\) €."
+  },
+  {
+   "q": "Wie hoch ist der Barwert einer ewigen Rente von 3.000 € pro Jahr bei 6 % Zins?",
+   "o": [
+    "50.000 €",
+    "18.000 €",
+    "180.000 €",
+    "3.180 €"
+   ],
+   "r": 0,
+   "e": "\\( \\text{Barwert} = \\text{Rate} \\div \\text{Zins} = 3.000 \\div 0{,}06 = 50.000 \\) €."
+  },
+  {
+   "q": "Was passiert mit dem Barwert, wenn der Zinssatz steigt?",
+   "o": [
+    "Er steigt",
+    "Er bleibt gleich",
+    "Er wird negativ",
+    "Er sinkt"
+   ],
+   "r": 3,
+   "e": "Ein höherer Zins bedeutet stärkeres Abzinsen, also einen kleineren Abzinsungsfaktor und einen kleineren Barwert."
+  }
+ ],
+ "verwandt": [
+  "barwert-abzinsen",
+  "rentenbarwertfaktor",
+  "kapitalwertmethode-uebungen",
+  "zinseszins",
+  "annuitaetenmethode"
+ ],
+ "ask": "den Barwert – mit Übungsaufgaben zu Abzinsen, Rentenbarwertfaktor, ewiger Rente, Angebotsvergleich und Abzinsungstabelle"
+}

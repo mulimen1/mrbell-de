@@ -1,0 +1,195 @@
+{
+ "thema": "rentabilitaet-uebungen",
+ "name": "Rentabilität üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "rentabilitaet-uebungen-1",
+   "art": "definition",
+   "aussage": "Rentabilität setzt eine Erfolgsgröße ins Verhältnis zum eingesetzten Kapital einer Rechnungsperiode; beide Größen können zahlungs- oder bilanzorientiert gemessen werden.",
+   "schlagworte": [
+    "Rentabilität",
+    "Erfolgsgröße",
+    "Kapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-2",
+   "art": "formel",
+   "aussage": "Gesamtkapitalrentabilität: Der Erfolg einschließlich Fremdkapitalzinsen wird auf das gesamte Kapital bezogen: GKR = \\frac{\\text{Erfolg vor Zinsen (und Steuern)}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Gesamtkapitalrentabilität",
+    "GKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-3",
+   "art": "formel",
+   "aussage": "Eigenkapitalrentabilität: EKR = \\frac{\\text{Erfolg nach Zinsen (vor bzw. nach Steuern)}}{\\text{Eigenkapital}}",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "EKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-4",
+   "art": "formel",
+   "aussage": "Umsatzrentabilität: Erfolg bezogen auf die Nettoumsatzerlöse; brutto = Erfolg vor Zinsen und Steuern, netto = Erfolg nach Zinsen und Steuern.",
+   "schlagworte": [
+    "Umsatzrentabilität",
+    "Umsatzrendite"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-5",
+   "art": "formel",
+   "aussage": "Die Gesamtkapitalrentabilität lässt sich als Produkt aus Umsatzrentabilität und Kapitalumschlag darstellen: GKR = \\frac{\\text{Erfolg}}{\\text{Umsatz}} \\cdot \\frac{\\text{Umsatz}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Kapitalumschlag",
+    "DuPont",
+    "Umsatzrentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-6",
+   "art": "formel",
+   "aussage": "ROI-Zerlegung (Du-Pont): `ROI = \\frac{\\text{Gewinn}}{\\text{Umsatz}} \\cdot \\frac{\\text{Umsatz}}{\\text{Gesamtkapital}} = \\text{Umsatzrentabilität} \\cdot \\text{Kapitalumschlag}`.",
+   "schlagworte": [
+    "ROI",
+    "Du-Pont",
+    "Return on Investment"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "In der Ertragsanalyse dienen Rentabilitätskennzahlen als Maßstab im Zeit- und zwischenbetrieblichen Vergleich; das Ergebnis wird auf Gesamt- und Eigenkapital oder auf die Umsatzerlöse bezogen, wobei auch diese Bezugsgrößen bewertungsabhängig sind.",
+   "schlagworte": [
+    "Ertragsanalyse",
+    "Zeitvergleich",
+    "Betriebsvergleich"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzanalyse-30674",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Die Beziehung zwischen Eigenkapitalrentabilität, Gesamtkapitalrentabilität und Fremdkapitalzins beschreibt der Leverage-Effekt: Liegt die Gesamtkapitalrendite über dem Fremdkapitalzins, steigt die erwartete Eigenkapitalrendite mit dem Verschuldungsgrad.",
+   "schlagworte": [
+    "Leverage-Effekt",
+    "Verschuldungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leverage-Effekt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leverage-effekt-37575",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-9",
+   "art": "formel",
+   "aussage": "`\\text{Umsatzrentabilität} = \\frac{\\text{Gewinn}}{\\text{Umsatz}} \\cdot 100`; `\\text{Kapitalumschlag} = \\frac{\\text{Umsatz}}{\\text{Gesamtkapital}}`.",
+   "schlagworte": [
+    "Umsatzrentabilität",
+    "Kapitalumschlag",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Bei der Gesamtkapitalrentabilität wird der Periodenerfolg einschließlich der Fremdkapitalzinsen auf das gesamte Kapital (Eigen- und Fremdkapital) bezogen; die Zinsen sind das Entgelt der Fremdkapitalgeber und gehören deshalb zum Erfolg des Gesamtkapitals.",
+   "schlagworte": [
+    "Gesamtkapitalrentabilität",
+    "Fremdkapitalzinsen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-11",
+   "art": "definition",
+   "aussage": "Die Eigenkapitalrentabilität (Eigenkapitalrendite) gibt an, mit welcher Rate das in der Periode eingesetzte Eigenkapital verzinst wird.",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "Eigenkapitalrendite",
+    "Verzinsung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Im Zähler der Eigenkapitalrentabilität stehen die Fremdkapitalzinsen bereits als Aufwand abgezogen; bei der Gesamtkapitalrentabilität bleiben sie im Erfolg enthalten.",
+   "schlagworte": [
+    "Fremdkapitalzinsen",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rentabilitaet-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Bei der Eigenkapitalrentabilität steht im Zähler der Erfolg nach Fremdkapitalzinsen, bei der Gesamtkapitalrentabilität der Periodenerfolg einschließlich der Fremdkapitalzinsen, bezogen auf Eigen- plus Fremdkapital.",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "Gesamtkapitalrentabilität",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

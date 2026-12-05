@@ -1,0 +1,213 @@
+{
+ "thema": "wacc-uebungen",
+ "name": "WACC üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "wacc-uebungen-1",
+   "art": "definition",
+   "aussage": "Der WACC (Weighted Average Cost of Capital) ist ein gewichteter Gesamtkapitalkostensatz, das gewichtete arithmetische Mittel aus Eigenkapital- und Fremdkapitalkostensatz; Gewichte sind die Anteile von Eigen- und Fremdkapital am Gesamtkapital.",
+   "schlagworte": [
+    "WACC",
+    "Gesamtkapitalkostensatz",
+    "Gewichtung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: WACC",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wacc-50279",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-2",
+   "art": "formel",
+   "aussage": "\\text{WACC} = \\frac{EK}{EK+FK} \\cdot k_{EK} + \\frac{FK}{EK+FK} \\cdot k_{FK} \\cdot (1 - s) \\quad (s: Unternehmenssteuersatz)",
+   "schlagworte": [
+    "Formel",
+    "Steuerschild",
+    "Kapitalstruktur"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "wacc-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Der WACC benötigt Marktwerte zur Gewichtung, diese hängen aber selbst von den Kapitalkosten ab (Zirkularität); sie lässt sich durch passende Verfahrenswahl oder Iteration lösen.",
+   "schlagworte": [
+    "Marktwerte",
+    "Zirkularität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Discounted-Cashflow-Verfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/discounted-cashflow-verfahren-54535",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Fremdkapitalkosten sind explizite Kosten (Zinszahlungen); weil Zinsen steuerlich abzugsfähig sind, werden sie nach Steuern gerechnet. Ein Disagio erhöht die Kosten, der Kostensatz entspricht dem internen Zinsfuß der Zahlungsreihe.",
+   "schlagworte": [
+    "Fremdkapitalkosten",
+    "nach Steuern",
+    "Disagio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalkosten-40456/version-327344",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Eigenkapitalkosten sind implizite Kosten, nämlich Opportunitätskosten der Eigenkapitalgeber.",
+   "schlagworte": [
+    "Eigenkapitalkosten",
+    "Opportunitätskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalkosten-40456/version-327344",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "In der Investitionsrechnung dient der durchschnittliche Kapitalkostensatz als Kalkulationszinssatz zur Diskontierung künftiger Überschüsse.",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Investitionsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalkosten-40456/version-327344",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Der WACC wird in der Unternehmensbewertung und bei wertorientierten Steuerungskennzahlen eingesetzt; die Gewichte sind die Anteile von Eigen- bzw. Fremdkapital am Gesamtkapital.",
+   "schlagworte": [
+    "Unternehmensbewertung",
+    "wertorientierte Steuerung",
+    "Gewichte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: WACC",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wacc-50279",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "In der Free-Cashflow-Variante wird der Steuervorteil der Verschuldung (Tax Shield) im Nenner über den Faktor (1 − s) bei den Fremdkapitalkosten berücksichtigt, in der Total-Cashflow-Variante dagegen im Zähler.",
+   "schlagworte": [
+    "Tax Shield",
+    "FCF-Variante",
+    "TCF-Variante"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Discounted-Cashflow-Verfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/discounted-cashflow-verfahren-54535",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-9",
+   "art": "formel",
+   "aussage": "CAPM: `E(R_i) = R_f + (E(R_m) - R_f) \\cdot \\beta_i` mit `\\beta_i = \\frac{\\text{cov}_{im}}{\\sigma_m^2}`; der Beta-Faktor enthält nur das systematische Risiko, das unsystematische gilt als wegdiversifiziert.",
+   "schlagworte": [
+    "CAPM",
+    "Beta",
+    "systematisches Risiko"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Das CAPM setzt einen vollkommenen Kapitalmarkt mit risikoloser Anlage und Aufnahme zum gleichen Zins voraus; seine Anwendung wird durch restriktive Annahmen wie homogene Erwartungen erschwert; zudem werden meist Vergangenheitswerte verwendet, und als Ersatz für das Marktportfolio dienen häufig Indizes wie der DAX.",
+   "schlagworte": [
+    "CAPM Kritik",
+    "Marktportfolio",
+    "historische Daten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Die Eigenkapitalkosten können mit dem CAPM bestimmt werden (Opportunitätskostenansatz) und gehen in den WACC ein.",
+   "schlagworte": [
+    "Eigenkapitalkosten",
+    "WACC"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "wacc-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Eigenkapitalkosten spiegeln die erwarteten Renditen von Anlagealternativen mit gleichem Risiko wider und sind als Renditeforderung der Aktionäre zu verstehen; für die Quantifizierung des Risikoaufschlags bietet das CAPM eine theoretische Möglichkeit.",
+   "schlagworte": [
+    "Eigenkapitalkosten",
+    "Renditeforderung",
+    "Risikoaufschlag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Shareholder Value",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/shareholder-value-43433",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Im deutschen Steuerrecht mindern Zinsaufwendungen für Fremdkapital die Steuerbemessungsgrundlage, Zahlungen an Eigenkapitalgeber wie Dividenden dagegen nicht; aus dieser Ungleichbehandlung entsteht ein Werteffekt der Verschuldung (Tax Shield).",
+   "schlagworte": [
+    "Tax Shield",
+    "Steuervorteil",
+    "Zinsabzug"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Discounted-Cashflow-Verfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/discounted-cashflow-verfahren-54535",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "wacc-uebungen-14",
+   "art": "definition",
+   "aussage": "Der Kalkulationszinssatz folgt dem Opportunitätskostenprinzip: Maßgeblich ist die Rendite der besten alternativen Kapitalverwendung des Investors; in der Praxis oft eine risikoäquivalente Kapitalmarktanlage (Ableitung z. B. über CAPM oder WACC).",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Opportunitätskosten",
+    "CAPM",
+    "WACC"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulationszinssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulationszinssatz-39911",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

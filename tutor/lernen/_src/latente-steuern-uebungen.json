@@ -1,0 +1,116 @@
+{
+ "slug": "latente-steuern-uebungen",
+ "name": "Latente Steuern Übungen",
+ "title": "Latente Steuern berechnen: Übungen mit Lösungen",
+ "meta": "Latente Steuern berechnen und buchen: 8 Übungen mit Lösung – aktive und passive Steuern, Steuersatz, temporäre Differenzen, Saldierung. Kostenlos.",
+ "h1": "Latente Steuern berechnen: Übungen mit Lösungen",
+ "kurz": "Latente Steuern sind die Steuer auf die Differenz zwischen Handels- und Steuerbilanz, wenn sich diese Differenz später wieder abbaut: Differenz mal Steuersatz. Ist das Vermögen in der Handelsbilanz höher oder die Schuld niedriger, entstehen passive latente Steuern, sonst aktive. Hier findest du 8 Klausuraufgaben mit Lösung: Steuersatz, Berechnung, Buchung, temporäre und permanente Differenzen und Saldierung.",
+ "keywords": [
+  "Latente Steuern berechnen",
+  "Latente Steuern Übungen",
+  "Latente Steuern Aufgaben mit Lösungen",
+  "Aktive latente Steuern",
+  "Passive latente Steuern",
+  "Latente Steuern buchen",
+  "Temporäre Differenzen",
+  "Differenz Handelsbilanz Steuerbilanz"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Wie rechnest du latente Steuern? Das Schema",
+   "html": "<p>Die Theorie dazu steht auf der Seite <a href=\"/lernen/latente-steuern\">Latente Steuern</a>. Hier rechnest du. Latente Steuern entstehen, wenn Handelsbilanz und Steuerbilanz einen Posten unterschiedlich bewerten und sich der Unterschied in späteren Jahren voraussichtlich wieder abbaut. Jede Aufgabe läuft in vier Schritten:</p><ol><li><strong>Differenz bestimmen:</strong> Wertansatz Handelsbilanz minus Wertansatz Steuerbilanz, je Posten.</li><li><strong>Richtung bestimmen:</strong> Vermögensposten in der Handelsbilanz höher oder Schuldposten niedriger → passive latente Steuern. Umgekehrt → aktive latente Steuern.</li><li><strong>Steuersatz anwenden:</strong> Differenz × individueller Steuersatz, ohne Abzinsung.</li><li><strong>Saldieren und buchen:</strong> Gesamtdifferenz betrachten, Veränderung gegenüber dem Vorjahr über die Steuern vom Einkommen und vom Ertrag buchen.</li></ol><div class=\"formel\">\\( \\text{latente Steuer} = \\text{Differenz} \\cdot s \\)</div><table><thead><tr><th>Fall</th><th>Differenz</th><th>Latente Steuer</th></tr></thead><tbody><tr><td>Vermögensposten in der Handelsbilanz höher</td><td>künftig mehr Steuer</td><td>passive latente Steuern (Passivseite E.)</td></tr><tr><td>Schuldposten in der Handelsbilanz höher</td><td>künftig weniger Steuer</td><td>aktive latente Steuern (Aktivseite D.)</td></tr><tr><td>Vermögensposten in der Handelsbilanz niedriger</td><td>künftig weniger Steuer</td><td>aktive latente Steuern</td></tr><tr><td>Schuldposten in der Handelsbilanz niedriger</td><td>künftig mehr Steuer</td><td>passive latente Steuern</td></tr></tbody></table><div class=\"merke\">Passiv heißt: Du zahlst später mehr Steuer. Aktiv heißt: Du sparst später Steuer. Die Differenz muss sich von selbst wieder umkehren, sonst ist sie keine temporäre Differenz.</div>"
+  },
+  {
+   "h2": "Steuersatz, passive und aktive latente Steuern (Aufgaben 1–3)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine GmbH hat im Jahr 2026 einen Hebesatz von 400 %. Körperschaftsteuer 15 % zuzüglich 5,5 % Solidaritätszuschlag darauf, Gewerbesteuermesszahl 3,5 %. Ermittle den Ertragsteuersatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Satz</th></tr></thead><tbody><tr><td>Körperschaftsteuer mit Soli</td><td>15 % × 1,055</td><td>15,825 %</td></tr><tr><td>Gewerbesteuer</td><td>3,5 % × 4,00</td><td>14 %</td></tr><tr><td><strong>Ertragsteuersatz</strong></td><td></td><td><strong>29,825 %</strong></td></tr></tbody></table><p>In den folgenden Aufgaben rechnest du mit gerundet 30 %. Maßgeblich ist der Satz, der beim Abbau der Differenz gilt. Der Körperschaftsteuersatz sinkt ab 2028 schrittweise, deshalb gibt die Klausur den Satz meist vor.</p></div><h3>Aufgabe 2</h3><p>Ein Unternehmen aktiviert in der Handelsbilanz selbst geschaffene Entwicklungskosten von 120.000 €. Steuerlich dürfen selbst geschaffene immaterielle Wirtschaftsgüter nicht aktiviert werden. Berechne die latente Steuer bei 30 % und buche sie.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Handelsbilanz 120.000 − Steuerbilanz 0 = 120.000 €. Das Vermögen ist in der Handelsbilanz höher, also entstehen <strong>passive latente Steuern</strong>: 120.000 × 0,30 = <strong>36.000,00 €</strong>.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>36.000,00 €</td><td>Passive latente Steuern</td><td>36.000,00 €</td></tr></tbody></table><p>Die Handelsbilanz weist das Vermögen aus, die Steuerbilanz noch nicht. Das Finanzamt besteuert den Gewinn aus der Verwertung später. Die Steuer wird heute schon als Aufwand erfasst und als Schuldposten passiviert.</p></div><h3>Aufgabe 3</h3><p>In der Handelsbilanz ist eine Rückstellung für drohende Verluste aus einem schwebenden Geschäft über 50.000 € gebildet. Steuerlich ist sie nicht zulässig. Berechne und buche die latente Steuer bei 30 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Schuldposten ist in der Handelsbilanz um 50.000 € höher. Das Handelsergebnis ist niedriger als das steuerliche, die Differenz führt später zu einer Steuerentlastung: <strong>aktive latente Steuern</strong> 50.000 × 0,30 = <strong>15.000,00 €</strong>.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Aktive latente Steuern</td><td>15.000,00 €</td><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>15.000,00 €</td></tr></tbody></table><p>Hier entsteht ein Steuerertrag. Der Ansatz ist nur dann zulässig, wenn die Gesamtbetrachtung eine Entlastung ergibt (siehe Aufgabe 8).</p></div>"
+  },
+  {
+   "h2": "Latente Steuern über mehrere Jahre: Maschine (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Eine Maschine wird für 100.000 € angeschafft, Nutzungsdauer 5 Jahre. Handelsrechtlich wird linear mit 20.000 € jährlich abgeschrieben. Steuerlich werden in den fünf Jahren 30.000, 25.000, 20.000, 15.000 und 10.000 € abgesetzt. Ermittle je Jahresende Buchwerte, Differenz und passive latente Steuern bei 30 %. Der <a href=\"/lernen/abschreibung-uebungen\">Abschreibungsplan</a> ist die Grundlage.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahresende</th><th>Buchwert HB</th><th>Buchwert StB</th><th>Differenz</th><th>Passive latente Steuern (× 0,30)</th></tr></thead><tbody><tr><td>1</td><td>80.000 €</td><td>70.000 €</td><td>10.000 €</td><td>3.000,00 €</td></tr><tr><td>2</td><td>60.000 €</td><td>45.000 €</td><td>15.000 €</td><td>4.500,00 €</td></tr><tr><td>3</td><td>40.000 €</td><td>25.000 €</td><td>15.000 €</td><td>4.500,00 €</td></tr><tr><td>4</td><td>20.000 €</td><td>10.000 €</td><td>10.000 €</td><td>3.000,00 €</td></tr><tr><td>5</td><td>0 €</td><td>0 €</td><td>0 €</td><td>0,00 €</td></tr></tbody></table><p>Die Handelsbilanz schreibt langsamer ab, der Buchwert ist höher. Die Differenz wächst bis Jahr 2 und 3 und baut sich dann ab. Nach fünf Jahren ist die Maschine in beiden Bilanzen auf 0 €, die Differenz ist verschwunden. Das ist das Kennzeichen einer <strong>temporären</strong> Differenz.</p></div><h3>Aufgabe 5</h3><p>Buche für die Jahre 1 bis 5 die Veränderung der passiven latenten Steuern aus Aufgabe 4.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gebucht wird nur die Veränderung gegenüber dem Vorjahresbestand.</p><table><thead><tr><th>Jahr</th><th>Bestand alt</th><th>Bestand neu</th><th>Veränderung</th><th>Buchung</th></tr></thead><tbody><tr><td>1</td><td>0,00 €</td><td>3.000,00 €</td><td>3.000,00 €</td><td>Aufwand: Steuern (latent) an Passive latente Steuern</td></tr><tr><td>2</td><td>3.000,00 €</td><td>4.500,00 €</td><td>1.500,00 €</td><td>Aufwand: Steuern (latent) an Passive latente Steuern</td></tr><tr><td>3</td><td>4.500,00 €</td><td>4.500,00 €</td><td>0,00 €</td><td>keine Buchung</td></tr><tr><td>4</td><td>4.500,00 €</td><td>3.000,00 €</td><td>−1.500,00 €</td><td>Ertrag: Passive latente Steuern an Steuern (latent)</td></tr><tr><td>5</td><td>3.000,00 €</td><td>0,00 €</td><td>−3.000,00 €</td><td>Ertrag: Passive latente Steuern an Steuern (latent)</td></tr></tbody></table><p>Jahr 1 als Beispiel:</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>3.000,00 €</td><td>Passive latente Steuern</td><td>3.000,00 €</td></tr></tbody></table><p>Jahr 4 als Beispiel (Auflösung, umgekehrte Buchung):</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Passive latente Steuern</td><td>1.500,00 €</td><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>1.500,00 €</td></tr></tbody></table><p>Über die gesamte Laufzeit heben sich Aufwand und Ertrag auf: 4.500 € Aufwand in den Jahren 1 und 2, 4.500 € Ertrag in den Jahren 4 und 5. Der Posten ist in der Bilanz auf der Passivseite unter E. auszuweisen. Aufwand und Ertrag stehen gesondert unter „Steuern vom Einkommen und vom Ertrag“.</p></div>"
+  },
+  {
+   "h2": "Temporäre und permanente Differenzen (Aufgabe 6)",
+   "html": "<p>Nur <strong>temporäre</strong> Differenzen führen zu latenten Steuern. Permanente Differenzen kehren sich nie um. Sie wirken nur im Jahr ihrer Entstehung auf die tatsächliche Steuer.</p><h3>Aufgabe 6</h3><p>Ordne zu: temporäre Differenz (latente Steuer) oder permanente Differenz (keine latente Steuer)?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Sachverhalt</th><th>Art</th><th>Begründung</th></tr></thead><tbody><tr><td>Maschine wird handelsrechtlich langsamer abgeschrieben als steuerlich</td><td>temporär</td><td>Gesamtabschreibung gleich, nur der Zeitpunkt unterscheidet sich</td></tr><tr><td>Drohverlustrückstellung nur in der Handelsbilanz</td><td>temporär</td><td>Bei Eintritt oder Wegfall des Verlusts baut sich die Differenz ab</td></tr><tr><td>Selbst geschaffene Entwicklungskosten nur in der Handelsbilanz aktiviert</td><td>temporär</td><td>Der Posten wird über die Nutzung abgeschrieben oder beim Abgang aufgelöst</td></tr><tr><td>Gewerbesteuer als Aufwand in der Handelsbilanz</td><td>permanent</td><td>Sie ist steuerlich keine Betriebsausgabe, die Abweichung kehrt sich nie um</td></tr><tr><td>Geldbußen als handelsrechtlicher Aufwand</td><td>permanent</td><td>Der steuerliche Abzug ist dauerhaft ausgeschlossen, es gibt keine spätere Entlastung</td></tr></tbody></table><p>Prüffrage: <em>Gleicht sich die Abweichung in späteren Jahren von selbst aus?</em> Wenn ja, ist sie temporär. Wenn nein, ist sie permanent und es entsteht keine latente Steuer. Auch quasi-permanente Differenzen, die sich erst beim Verkauf oder Ausscheiden des Postens umkehren, werden einbezogen.</p></div>"
+  },
+  {
+   "h2": "Saldierung und Wahlrecht (Aufgaben 7–8)",
+   "html": "<p>Du bildest nicht für jeden Posten einzeln einen Ansatz, sondern betrachtest die <strong>Gesamtdifferenz</strong>. Ergibt sich insgesamt eine Belastung, sind passive latente Steuern anzusetzen (Pflicht). Ergibt sich insgesamt eine Entlastung, dürfen aktive latente Steuern angesetzt werden (Wahlrecht). Auch ein unsaldierter Ausweis ist erlaubt.</p><h3>Aufgabe 7</h3><p>Zum Bilanzstichtag bestehen drei Differenzen: aktivierte Entwicklungskosten 120.000 € (Aufgabe 2), Maschine 10.000 € (Aufgabe 4, Jahr 1) und die Drohverlustrückstellung 50.000 € (Aufgabe 3). Ermittle den Ansatz bei 30 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Differenz</th><th>Art</th><th>Steuer (× 0,30)</th></tr></thead><tbody><tr><td>Entwicklungskosten</td><td>120.000 €</td><td>passiv</td><td>36.000,00 €</td></tr><tr><td>Maschine</td><td>10.000 €</td><td>passiv</td><td>3.000,00 €</td></tr><tr><td><strong>Passive gesamt</strong></td><td><strong>130.000 €</strong></td><td></td><td><strong>39.000,00 €</strong></td></tr><tr><td>Drohverlustrückstellung</td><td>50.000 €</td><td>aktiv</td><td>15.000,00 €</td></tr><tr><td><strong>Saldo: passiver Überhang</strong></td><td></td><td></td><td><strong>24.000,00 €</strong></td></tr></tbody></table><p>Es ergibt sich insgesamt eine Belastung. Daher besteht eine <strong>Passivierungspflicht</strong> von 24.000,00 € bei Saldoausweis. Bei unsaldiertem Ausweis stehen 39.000,00 € auf der Passivseite und 15.000,00 € auf der Aktivseite.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>24.000,00 €</td><td>Passive latente Steuern</td><td>24.000,00 €</td></tr></tbody></table></div><h3>Aufgabe 8</h3><p>Ein anderes Unternehmen hat nur die Maschine (10.000 € Differenz, Vermögen in der Handelsbilanz höher) und die Drohverlustrückstellung (50.000 €). Wie lautet der Ansatz?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Passive latente Steuern 3.000,00 €, aktive latente Steuern 15.000,00 €. Es ergibt sich ein <strong>aktiver Überhang</strong> von 12.000,00 €. Der Ansatz ist ein Wahlrecht.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Aktive latente Steuern</td><td>12.000,00 €</td><td>Steuern vom Einkommen und vom Ertrag (latent)</td><td>12.000,00 €</td></tr></tbody></table><p>Wer aktive latente Steuern ausweist, unterliegt einer <strong>Ausschüttungssperre</strong>: Gewinne dürfen nur ausgeschüttet werden, wenn die frei verfügbaren Rücklagen zuzüglich Gewinnvortrag, abzüglich Verlustvortrag mindestens dem Betrag entsprechen, um den die aktiven die passiven latenten Steuern übersteigen. Kleine Kapitalgesellschaften sind von der Anwendung des § 274 HGB befreit.</p></div>"
+  },
+  {
+   "h2": "Wie kontrollierst du deine Lösung?",
+   "html": "<ol><li><strong>Richtung prüfen:</strong> Handelsbilanz minus Steuerbilanz. Bei Vermögen führt „HB höher“ zu passiven, bei Schulden zu aktiven latenten Steuern.</li><li><strong>Temporär?</strong> Gleicht sich die Differenz über die Jahre von selbst aus? Dann rechne. Sonst kein Ansatz.</li><li><strong>Steuersatz:</strong> Nimm den in der Aufgabe genannten Satz (sonst den individuellen Ertragsteuersatz, z. B. gerundet 30 %), ohne Abzinsung. Nie die Differenz selbst als Steuer buchen.</li><li><strong>Nur die Veränderung buchen:</strong> Gebucht wird Bestand neu minus Bestand alt, nicht der volle Bestand jedes Jahr.</li><li><strong>Grobprobe:</strong> Differenz 10.000 € × 30 % = 3.000 €. Am Ende der Nutzungsdauer muss der Bestand wieder 0 € sein.</li></ol><p>Die Einbettung in den Jahresabschluss zeigt die Seite <a href=\"/lernen/jahresabschluss\">Jahresabschluss</a>. Die Grundlagen der Bewertung von Rückstellungen findest du bei den <a href=\"/lernen/rueckstellungen\">Rückstellungen</a>.</p><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Ertragsteuersatz</td><td>29,825 %</td></tr><tr><td>2</td><td>Passive latente Steuern (Entwicklungskosten)</td><td>36.000,00 €</td></tr><tr><td>3</td><td>Aktive latente Steuern (Drohverlust)</td><td>15.000,00 €</td></tr><tr><td>4</td><td>Maschine, passive latente Steuern Jahr 1 bis 5</td><td>3.000 / 4.500 / 4.500 / 3.000 / 0 €</td></tr><tr><td>5</td><td>Veränderung Jahr 1 bis 5</td><td>3.000 / 1.500 / 0 / −1.500 / −3.000 €</td></tr><tr><td>6</td><td>Temporär oder permanent</td><td>3 temporär, 2 permanent</td></tr><tr><td>7</td><td>Saldierung, passiver Überhang</td><td>24.000,00 €</td></tr><tr><td>8</td><td>Saldierung, aktiver Überhang (Wahlrecht)</td><td>12.000,00 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Richtung vertauschen. Bei Vermögensposten gilt: Handelsbilanz höher = passive latente Steuern. Bei Schulden ist es umgekehrt.",
+  "Permanente Differenzen einbeziehen. Nur temporäre Differenzen, die sich später umkehren, führen zu latenten Steuern.",
+  "Jedes Jahr den vollen Bestand buchen. Gebucht wird nur die Veränderung gegenüber dem Vorjahr, bei Rückgang als Ertrag.",
+  "Die Differenz selbst als Steuer behandeln. Erst Differenz × Steuersatz ergibt den Betrag der latenten Steuer.",
+  "Aktive und passive Posten nicht saldieren. Bei einem aktiven Überhang besteht nur ein Wahlrecht, bei einem passiven Überhang eine Pflicht."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man latente Steuern?",
+   "a": "Du bestimmst je Posten die Differenz zwischen dem Wertansatz in der Handelsbilanz und in der Steuerbilanz und multiplizierst sie mit dem unternehmensindividuellen Steuersatz. Eine Abzinsung ist nicht zulässig. Danach betrachtest du die Gesamtdifferenz."
+  },
+  {
+   "q": "Wann entstehen aktive und wann passive latente Steuern?",
+   "a": "Ist in der Handelsbilanz ein Vermögensposten höher oder ein Schuldposten niedriger als in der Steuerbilanz, entsteht später eine Steuerbelastung (passive latente Steuern). Im umgekehrten Fall entsteht eine Steuerentlastung (aktive latente Steuern)."
+  },
+  {
+   "q": "Wie bucht man latente Steuern?",
+   "a": "Passive latente Steuern: Steuern vom Einkommen und vom Ertrag (latent) an passive latente Steuern. Aktive latente Steuern: aktive latente Steuern an Steuern vom Einkommen und vom Ertrag (latent). Die Auflösung erfolgt jeweils umgekehrt."
+  },
+  {
+   "q": "Ist der Ansatz aktiver latenter Steuern Pflicht?",
+   "a": "Nein. Ergibt sich insgesamt eine Steuerentlastung, dürfen aktive latente Steuern angesetzt werden, es besteht ein Wahlrecht. Bei einer Gesamtbelastung sind passive latente Steuern dagegen zu passivieren."
+  },
+  {
+   "q": "Welche Unternehmen müssen latente Steuern bilanzieren?",
+   "a": "Kleine Kapitalgesellschaften sind von der Anwendung des § 274 HGB über die Abgrenzung latenter Steuern befreit. Für mittelgroße und große Kapitalgesellschaften gelten die Regeln, im Konzernabschluss besteht nach § 306 HGB eine Ansatzpflicht."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Handelsbilanz: Maschine 60.000 €, Steuerbilanz: 50.000 €, Steuersatz 30 %. Was entsteht?",
+   "o": [
+    "Aktive latente Steuern von 3.000 €",
+    "Passive latente Steuern von 3.000 €",
+    "Passive latente Steuern von 18.000 €",
+    "Keine latente Steuer"
+   ],
+   "r": 1,
+   "e": "Das Vermögen ist in der Handelsbilanz um 10.000 € höher. 10.000 × 0,30 = 3.000 € passive latente Steuern."
+  },
+  {
+   "q": "Welche Differenz führt zu keiner latenten Steuer?",
+   "o": [
+    "Unterschiedliche Abschreibungsverläufe",
+    "Drohverlustrückstellung nur in der Handelsbilanz",
+    "Aktivierte Entwicklungskosten nur in der Handelsbilanz",
+    "Eine permanente Differenz, die sich nie umkehrt"
+   ],
+   "r": 3,
+   "e": "Nur temporäre Differenzen werden abgegrenzt. Permanente Differenzen kehren sich nie um."
+  },
+  {
+   "q": "Passive latente Steuern 8.000 €, aktive 11.000 €. Was gilt?",
+   "o": [
+    "Wahlrecht für aktive latente Steuern von 3.000 €",
+    "Pflicht zur Aktivierung von 3.000 €",
+    "Pflicht zur Passivierung von 8.000 €",
+    "Es darf nichts bilanziert werden"
+   ],
+   "r": 0,
+   "e": "Es ergibt sich ein aktiver Überhang von 3.000 €. Dafür besteht ein Ansatzwahlrecht."
+  }
+ ],
+ "verwandt": [
+  "latente-steuern",
+  "jahresabschluss",
+  "rueckstellungen",
+  "abschreibung-uebungen",
+  "bilanz"
+ ],
+ "ask": "wie man latente Steuern berechnet und bucht – mit Übungsaufgaben zu aktiven und passiven latenten Steuern, Steuersatz und Saldierung"
+}

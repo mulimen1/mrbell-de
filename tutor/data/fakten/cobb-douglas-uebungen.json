@@ -1,0 +1,177 @@
+{
+ "thema": "cobb-douglas-uebungen",
+ "name": "Cobb-Douglas üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "cobb-douglas-uebungen-1",
+   "art": "definition",
+   "aussage": "Eine Produktionsfunktion gibt an, welche maximale Ausbringungsmenge bei gegebenem Faktoreinsatz und gegebener Technologie erreichbar ist.",
+   "schlagworte": [
+    "Produktionsfunktion",
+    "Output",
+    "Input"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktionsfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktionsfunktion-42560",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-2",
+   "art": "definition",
+   "aussage": "Bei einer substitutionalen Produktionsfunktion ist das Einsatzverhältnis der Faktoren variabel; die Minimalkostenkombination liegt dort, wo das Verhältnis der Grenzproduktivitäten dem Faktorpreisverhältnis entspricht.",
+   "schlagworte": [
+    "substitutional",
+    "Minimalkostenkombination"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: substitutionale Produktionsfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/substitutionale-produktionsfunktion-48718",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-3",
+   "art": "formel",
+   "aussage": "Cobb-Douglas: Y = L^{\\alpha} \\cdot K^{\\beta}; \\alpha und \\beta sind die partiellen Produktionselastizitäten von Arbeit und Kapital.",
+   "schlagworte": [
+    "Cobb-Douglas",
+    "Produktionselastizität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cobb-Douglas-Funktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cobb-douglas-funktion-31807",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-4",
+   "art": "formel",
+   "aussage": "Skalenerträge der Cobb-Douglas-Funktion: \\alpha + \\beta > 1 steigend, = 1 konstant (linear-homogen), < 1 sinkend; die Substitutionselastizität ist konstant gleich 1.",
+   "schlagworte": [
+    "Skalenerträge",
+    "Substitutionselastizität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cobb-Douglas-Funktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cobb-douglas-funktion-31807",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-5",
+   "art": "formel",
+   "aussage": "Die Grenzproduktivität eines Faktors ist die Änderung der Produktionsmenge bei einer (infinitesimal) kleinen Änderung seiner Einsatzmenge, mathematisch die partielle Ableitung `\\frac{\\partial x}{\\partial r_i}`; sie misst die produktive Wirksamkeit der zuletzt eingesetzten Faktoreinheit.",
+   "schlagworte": [
+    "Grenzproduktivität",
+    "partielle Ableitung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzproduktivität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzproduktivitaet-34046",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-6",
+   "art": "definition",
+   "aussage": "Skalenerträge beschreiben die Outputänderung, wenn bei gegebener Technik alle Faktoreinsatzmengen im gleichen Verhältnis verändert werden; steigt der Output proportional, über- oder unterproportional, liegen konstante, zunehmende oder abnehmende Skalenerträge vor.",
+   "schlagworte": [
+    "Skalenerträge",
+    "Returns to Scale"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Skalenertrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/skalenertrag-44384",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-7",
+   "art": "formel",
+   "aussage": "Eine Produktionsfunktion ist homogen vom Grad `r`, wenn `f(\\lambda A, \\lambda B) = \\lambda^r \\cdot f(A, B)` gilt: `r = 1` linear-homogen (konstante Skalenerträge), `r > 1` überlinear-, `r < 1` unterlinear-homogen. Bei `r = 1` verdoppelt eine Verdoppelung aller Faktoren den Output.",
+   "schlagworte": [
+    "homogene Produktionsfunktion",
+    "Homogenitätsgrad",
+    "linear-homogen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Homogene Produktionsfunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/homogene-produktionsfunktion-33015",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-8",
+   "art": "methode",
+   "aussage": "Die Minimalkostenkombination ist die Faktorkombination, die eine gegebene Menge zu minimalen Kosten herstellt (oder bei gegebenem Budget die Menge maximiert); im Optimum tangiert die Isokostenlinie die Isoquante, und es gilt `\\frac{\\partial x / \\partial r_1}{\\partial x / \\partial r_2} = \\frac{q_1}{q_2}`.",
+   "schlagworte": [
+    "Minimalkostenkombination",
+    "Faktorpreisverhältnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Minimalkostenkombination",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/minimalkostenkombination-40708",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-9",
+   "art": "definition",
+   "aussage": "Wegen der Substitutionselastizität von eins nähern sich die Isoquanten der Cobb-Douglas-Funktion asymptotisch beiden Achsen; bei `\\alpha + \\beta = 1` lautet sie `Y = L^{\\alpha} K^{1-\\alpha}`.",
+   "schlagworte": [
+    "Cobb-Douglas Isoquanten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cobb-Douglas-Funktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cobb-douglas-funktion-31807",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-10",
+   "art": "formel",
+   "aussage": "Grenzprodukte der Cobb-Douglas-Funktion `Y = L^{\\alpha} K^{\\beta}`: `\\frac{\\partial Y}{\\partial L} = \\alpha \\frac{Y}{L}` und `\\frac{\\partial Y}{\\partial K} = \\beta \\frac{Y}{K}`.",
+   "schlagworte": [
+    "Grenzprodukt Cobb-Douglas",
+    "Grenzproduktivität berechnen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-11",
+   "art": "formel",
+   "aussage": "Im Optimum der Minimalkostenkombination stimmen die Verhältnisse der partiellen Grenzproduktivitäten und der Faktorpreise überein: `\\frac{\\partial x / \\partial r_1}{\\partial x / \\partial r_2} = \\frac{q_1}{q_2}` (`q_i`: Preis des Faktors i).",
+   "schlagworte": [
+    "Minimalkostenkombination",
+    "Grenzproduktivität",
+    "Faktorpreis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Minimalkostenkombination",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/minimalkostenkombination-40708",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cobb-douglas-uebungen-12",
+   "art": "methode",
+   "aussage": "In der Minimalkostenkombination tangiert die Isokostenlinie die Isoquante; die Grenzrate der technischen Substitution entspricht dann der Steigung der Budgetlinie, also dem Faktorpreisverhältnis.",
+   "schlagworte": [
+    "Minimalkostenkombination",
+    "Faktorpreisverhältnis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Minimalkostenkombination",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/minimalkostenkombination-40708",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

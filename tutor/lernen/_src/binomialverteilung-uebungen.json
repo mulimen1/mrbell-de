@@ -1,0 +1,119 @@
+{
+ "slug": "binomialverteilung-uebungen",
+ "name": "Binomialverteilung Übungen",
+ "title": "Binomialverteilung Aufgaben mit Lösungen",
+ "meta": "Binomialverteilung Aufgaben mit Lösungen: 6 Klausuraufgaben zu P(X = k), P(X ≤ k), mindestens einmal, Erwartungswert, Varianz und Qualitätskontrolle.",
+ "h1": "Binomialverteilung: Aufgaben mit Lösungen",
+ "kurz": "Die Binomialverteilung gibt die Wahrscheinlichkeit für k Erfolge in n unabhängigen Versuchen mit gleichem p an: P(X = k) = (n über k) · p^k · (1 − p)^(n − k). Erwartungswert n · p und Varianz n · p · (1 − p) folgen direkt daraus. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg bis zur Qualitätskontrolle.",
+ "keywords": [
+  "Binomialverteilung Aufgaben",
+  "Binomialverteilung Übungen mit Lösungen",
+  "Binomialverteilung Beispiel",
+  "P(X ≤ k) Binomialverteilung berechnen",
+  "mindestens einmal Wahrscheinlichkeit Aufgabe",
+  "Erwartungswert Varianz Binomialverteilung",
+  "Binomialverteilung Qualitätskontrolle"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Formeln im Überblick: Binomialverteilung",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/binomialverteilung\">Binomialverteilung</a>. Für die Aufgaben brauchst du nur diese Bausteine. Eine Zufallsvariable X zählt die Erfolge in n unabhängigen Versuchen mit gleicher Erfolgswahrscheinlichkeit p:</p><div class=\"formel\">\\( P(X=k) = \\binom{n}{k}\\, p^k\\, (1-p)^{n-k} \\qquad \\binom{n}{k} = \\frac{n!}{k!\\,(n-k)!} \\)</div><p>Die Verteilungsfunktion summiert die Einzelwahrscheinlichkeiten. Für „mindestens“ rechnest du über das Gegenereignis. Erwartungswert und Varianz folgen direkt aus n und p:</p><div class=\"formel\">\\( P(X \\le k) = \\sum_{i=0}^{k} \\binom{n}{i} p^i (1-p)^{n-i} \\qquad P(X \\ge 1) = 1-(1-p)^n \\qquad E(X) = n\\,p \\qquad Var(X) = n\\,p\\,(1-p) \\)</div><table><thead><tr><th>Gesucht</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Genau k Erfolge</td><td>Formel mit Binomialkoeffizient einsetzen</td></tr><tr><td>Höchstens k Erfolge</td><td>Einzelwahrscheinlichkeiten von 0 bis k addieren</td></tr><tr><td>Mindestens k Erfolge</td><td>1 minus P(X ≤ k − 1)</td></tr><tr><td>Mindestens ein Erfolg</td><td>1 − (1 − p)ⁿ</td></tr><tr><td>Durchschnittliche Zahl der Erfolge</td><td>E(X) = n · p</td></tr><tr><td>Streuung der Erfolgszahl</td><td>Var(X) = n · p · (1 − p), Wurzel für σ</td></tr></tbody></table><div class=\"merke\">Die Binomialverteilung passt nur, wenn die Versuche unabhängig sind und p in jedem Versuch gleich bleibt, zum Beispiel beim Ziehen mit Zurücklegen oder bei einer kleinen Stichprobe aus einer großen Produktion.</div><p>Alle Ergebnisse unten sind mit ungerundeten Zwischenwerten gerechnet und erst am Ende auf vier Nachkommastellen gerundet.</p>"
+  },
+  {
+   "h2": "Genau k Erfolge: P(X = k) (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Online-Shop hat eine Retourenquote von 20 %. Fünf Bestellungen werden unabhängig voneinander ausgewählt. Wie groß ist die Wahrscheinlichkeit, dass genau 2 davon zurückgeschickt werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> X ist binomialverteilt mit n = 5 und p = 0,2. Gesucht ist P(X = 2).</p><p>Binomialkoeffizient: (5 über 2) = \\( \\frac{5!}{2!\\cdot 3!} \\) = 10. Wahrscheinlichkeit der Erfolge: 0,2² = 0,04. Wahrscheinlichkeit der Misserfolge: 0,8³ = 0,512.</p><p>P(X = 2) = 10 · 0,04 · 0,512 = <strong>0,2048</strong>, also etwa 20,48 %. Der Binomialkoeffizient zählt, auf wie viele Arten sich die 2 Retouren auf die 5 Bestellungen verteilen können.</p></div>"
+  },
+  {
+   "h2": "Höchstens k Erfolge: P(X ≤ k) als Summe (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Ein Call-Center erreicht 40 % der angerufenen Kunden sofort. Es werden 5 Kunden angerufen. Wie groß ist die Wahrscheinlichkeit, dass höchstens 2 Kunden sofort erreicht werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> X ~ B(5; 0,4). „Höchstens 2“ heißt: 0, 1 oder 2 Treffer. Du addierst die drei Einzelwahrscheinlichkeiten:</p><table><thead><tr><th>k</th><th>Binomialkoeffizient</th><th>P(X = k)</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>0,07776</td></tr><tr><td>1</td><td>5</td><td>0,25920</td></tr><tr><td>2</td><td>10</td><td>0,34560</td></tr><tr><td></td><td><strong>Summe</strong></td><td><strong>0,68256</strong></td></tr></tbody></table><p>P(X ≤ 2) = 0,07776 + 0,25920 + 0,34560 = <strong>0,6826</strong>, also 68,26 %. Mit Wahrscheinlichkeit 31,74 % werden also mindestens drei Kunden sofort erreicht.</p></div>"
+  },
+  {
+   "h2": "Mindestens k Erfolge über das Gegenereignis (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Bei einem Gewinnspiel gewinnt jedes Los mit Wahrscheinlichkeit 0,25. Du ziehst 8 Lose. Wie groß ist die Wahrscheinlichkeit für mindestens 3 Gewinne?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Direkt müsstest du die Werte von 3 bis 8 addieren, also sechs Summanden. Über das Gegenereignis sind es nur drei: P(X ≥ 3) = 1 − P(X ≤ 2).</p><table><thead><tr><th>k</th><th>P(X = k)</th></tr></thead><tbody><tr><td>0</td><td>0,1001</td></tr><tr><td>1</td><td>0,2670</td></tr><tr><td>2</td><td>0,3115</td></tr><tr><td><strong>Summe</strong></td><td><strong>0,6785</strong></td></tr></tbody></table><p>P(X ≥ 3) = 1 − 0,6785 = <strong>0,3215</strong>, also 32,15 %. Typischer Fehler: 1 − P(X ≤ 3) zu rechnen. Das würde den Wert k = 3 selbst abziehen, obwohl er zum gesuchten Ereignis gehört.</p></div>"
+  },
+  {
+   "h2": "Mindestens einmal: 1 − (1 − p)ⁿ (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Jede von 20 Maschinen fällt innerhalb einer Schicht unabhängig mit Wahrscheinlichkeit 5 % aus. (a) Wie groß ist die Wahrscheinlichkeit, dass mindestens eine Maschine ausfällt? (b) Ab wie vielen Maschinen steigt die Wahrscheinlichkeit für mindestens einen Ausfall auf mindestens 90 %?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Das Gegenereignis „kein Ausfall“ hat die Wahrscheinlichkeit \\( 0{,}95^{20} \\) = 0,3585. Daraus folgt P(X ≥ 1) = 1 − 0,3585 = <strong>0,6415</strong>, also 64,15 %. Trotz nur 5 % Einzelrisiko ist ein Ausfall in der Gesamtheit eher wahrscheinlich.</p><p><strong>Lösung (b):</strong> Gesucht ist die kleinste Zahl n mit \\( 1 - 0{,}95^n \\ge 0{,}9 \\). Umgestellt: \\( 0{,}95^n \\le 0{,}1 \\), also n ≥ ln\\( (0{,}1) \\div \\text{ln} \\)(0,95) = 44,89. Aufgerundet ergibt das <strong>n = 45</strong>. Bei 45 Maschinen liegt die Wahrscheinlichkeit für mindestens einen Ausfall erstmals bei mindestens 90 %, bei 44 Maschinen noch darunter.</p></div>"
+  },
+  {
+   "h2": "Erwartungswert und Varianz: n · p und n · p · (1 − p) (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Hersteller liefert 200 Bauteile pro Tag. Jedes Teil ist unabhängig mit Wahrscheinlichkeit 8 % defekt. Berechne Erwartungswert, Varianz und Standardabweichung der Zahl defekter Teile.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> X ~ B(200; 0,08). Erwartungswert: E(X) = n · p = 200 · 0,08 = <strong>16 defekte Teile</strong>.</p><p>Varianz: Var(X) = n · p · (1 − p) = 200 · 0,08 · 0,92 = <strong>14,72</strong>. Standardabweichung: σ = √14,72 = <strong>3,84 Teile</strong>.</p><p>Du erwartest also im Schnitt 16 defekte Teile pro Tag, typischerweise mit einer Abweichung von etwa 3,8 Teilen. Zur Streuung findest du mehr bei <a href=\"/lernen/varianz-standardabweichung\">Varianz und Standardabweichung</a> und zur Idee des Mittelwerts bei <a href=\"/lernen/erwartungswert\">Erwartungswert</a>.</p></div>"
+  },
+  {
+   "h2": "Qualitätskontrolle: Annahmeprüfung mit Stichprobe (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Abnehmer prüft eine Lieferung mit einer Stichprobe von 10 Teilen. Die Lieferung wird angenommen, wenn höchstens ein Teil defekt ist. Der Ausschussanteil des Lieferanten beträgt 4 %. (a) Mit welcher Wahrscheinlichkeit wird die Lieferung angenommen? (b) Wie ändert sich das bei einem Ausschussanteil von 10 %? (c) Wie viele defekte Teile erwartest du in der Stichprobe bei 4 %?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> X ~ B(10; 0,04). Annahme bei X ≤ 1:</p><table><thead><tr><th>k</th><th>Rechnung</th><th>P(X = k)</th></tr></thead><tbody><tr><td>0</td><td>\\( 0{,}96^{10} \\)</td><td>0,6648</td></tr><tr><td>1</td><td>\\( 10 \\cdot 0{,}04 \\cdot 0{,}96^{9} \\)</td><td>0,2770</td></tr><tr><td></td><td><strong>Summe</strong></td><td><strong>0,9418</strong></td></tr></tbody></table><p>Die Lieferung wird mit 94,18 % angenommen und mit 5,82 % fälschlich zurückgewiesen, obwohl der Ausschuss nur 4 % beträgt.</p><p><strong>Lösung (b):</strong> Bei p = 0,10 gilt P(X ≤ 1) = 0,3487 + 0,3874 = <strong>0,7361</strong>. Auch eine deutlich schlechtere Lieferung wird noch mit 73,6 % angenommen. Die Stichprobe von 10 Teilen trennt gute und schlechte Lieferungen also nur unscharf.</p><p><strong>Lösung (c):</strong> E(X) = 10 · 0,04 = <strong>0,4 defekte Teile</strong>. Der Erwartungswert ist kein möglicher Messwert, sondern der Durchschnitt über viele Stichproben. Wie solche Annahmeregeln statistisch bewertet werden, behandelt der <a href=\"/lernen/hypothesentest\">Hypothesentest</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Summe der Wahrscheinlichkeiten:</strong> Alle P(X = k) von 0 bis n ergeben zusammen 1. Das ist deine Probe.</li><li><strong>Unabhängigkeit und festes p:</strong> Prüfe zuerst, ob die Binomialverteilung überhaupt passt. Ziehen ohne Zurücklegen aus einer kleinen Menge ist hypergeometrisch.</li><li><strong>Grenzen bei „mindestens“:</strong> P(X ≥ k) = 1 − P(X ≤ k − 1), nicht 1 − P(X ≤ k) (Aufgabe 3: k = 3, abgezogen werden die Werte bis 2).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>P(X = k)</td><td>P(X = 2) = 0,2048</td></tr><tr><td>2</td><td>P(X ≤ k)</td><td>P(X ≤ 2) = 0,6826</td></tr><tr><td>3</td><td>Mindestens k</td><td>P(X ≥ 3) = 0,3215</td></tr><tr><td>4</td><td>Mindestens einmal</td><td>P(X ≥ 1) = 0,6415 · n = 45</td></tr><tr><td>5</td><td>Erwartungswert, Varianz</td><td>E = 16 · Var = 14,72 · σ = 3,84</td></tr><tr><td>6</td><td>Qualitätskontrolle</td><td>Annahme 0,9418 · E = 0,4</td></tr></tbody></table><p>Bei großem n kannst du die Verteilung durch die <a href=\"/lernen/normalverteilung\">Normalverteilung</a> annähern. Dafür brauchst du genau die Werte n · p und n · p · (1 − p) aus Aufgabe 5.</p>"
+  }
+ ],
+ "fehler": [
+  "Den Binomialkoeffizienten vergessen. Dann zählst du nur eine einzige Reihenfolge der Erfolge statt aller möglichen.",
+  "Bei „mindestens k“ die falsche Grenze abziehen: Richtig ist 1 − P(X ≤ k − 1), nicht 1 − P(X ≤ k).",
+  "p und 1 − p vertauschen oder die Exponenten falsch setzen. Die Exponenten k und n − k ergeben zusammen immer n.",
+  "Die Binomialverteilung ohne Prüfung verwenden, obwohl die Versuche nicht unabhängig sind oder p sich ändert.",
+  "Bei „mindestens einmal“ alle Fälle von 1 bis n einzeln addieren, statt das Gegenereignis 1 − (1 − p)ⁿ zu nutzen."
+ ],
+ "faq": [
+  {
+   "q": "Wann ist eine Zufallsvariable binomialverteilt?",
+   "a": "Wenn n unabhängige Versuche mit jeweils nur zwei Ausgängen vorliegen und die Erfolgswahrscheinlichkeit p in jedem Versuch gleich ist. X zählt dann die Erfolge."
+  },
+  {
+   "q": "Wie berechnet man P(X ≤ k)?",
+   "a": "Du addierst die Einzelwahrscheinlichkeiten P(X = 0) bis P(X = k). Das Ergebnis ist die Verteilungsfunktion an der Stelle k."
+  },
+  {
+   "q": "Wie rechnet man „mindestens einmal“?",
+   "a": "Über das Gegenereignis: P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)ⁿ. Das ist deutlich kürzer als alle Fälle zu addieren."
+  },
+  {
+   "q": "Wie lauten Erwartungswert und Varianz?",
+   "a": "Der Erwartungswert ist E(X) = n · p, die Varianz ist Var(X) = n · p · (1 − p). Die Standardabweichung ist die Wurzel der Varianz."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Eine faire Münze wird viermal geworfen. Wie groß ist die Wahrscheinlichkeit für genau zweimal Kopf?",
+   "o": [
+    "0,25",
+    "0,375",
+    "0,5",
+    "0,625"
+   ],
+   "r": 1,
+   "e": "Es gilt (4 über 2) · 0,5² · 0,5² = 6 · 0,0625 = 0,375."
+  },
+  {
+   "q": "Welchen Erwartungswert hat X ~ B(50; 0,1)?",
+   "o": [
+    "0,5",
+    "4,5",
+    "5",
+    "45"
+   ],
+   "r": 2,
+   "e": "E(X) = n · p = 50 · 0,1 = 5. Die Varianz wäre 50 · 0,1 · 0,9 = 4,5."
+  },
+  {
+   "q": "Wie berechnest du die Wahrscheinlichkeit für mindestens einen Erfolg in n Versuchen?",
+   "o": [
+    "1 − (1 − p)ⁿ",
+    "n · p",
+    "(1 − p)ⁿ",
+    "1 − pⁿ"
+   ],
+   "r": 0,
+   "e": "Das Gegenereignis ist „kein Erfolg“ mit Wahrscheinlichkeit (1 − p)ⁿ. Das ziehst du von 1 ab."
+  }
+ ],
+ "verwandt": [
+  "binomialverteilung",
+  "normalverteilung",
+  "erwartungswert",
+  "varianz-standardabweichung",
+  "hypothesentest"
+ ],
+ "ask": "Binomialverteilung – mit Übungsaufgaben zu P(X = k), P(X ≤ k), mindestens einmal, Erwartungswert, Varianz und Qualitätskontrolle"
+}

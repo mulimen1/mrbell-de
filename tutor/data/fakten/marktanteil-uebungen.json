@@ -1,0 +1,170 @@
+{
+ "thema": "marktanteil-uebungen",
+ "name": "Marktanteil üben",
+ "kat": "Marketing",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "marktanteil-uebungen-1",
+   "art": "definition",
+   "aussage": "Marktpotenzial ist die Aufnahmefähigkeit eines Marktes, also die Gesamtheit der möglichen Absatzmengen für ein Produkt bzw. eine Produktkategorie.",
+   "schlagworte": [
+    "Marktpotenzial",
+    "Aufnahmefähigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktpotenzial",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktpotenzial-37387",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-2",
+   "art": "definition",
+   "aussage": "Marktvolumen sind die tatsächlich realisierten Absatzmengen (Menge) bzw. Umsätze (Wert) einer Produktgruppe oder Branche auf einem abgegrenzten Markt in einer Periode.",
+   "schlagworte": [
+    "Marktvolumen",
+    "realisiert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktvolumen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktvolumen-41800",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Das Marktpotenzial bildet die Obergrenze des Marktvolumens; in der Regel ist das Marktvolumen nur ein Teil davon.",
+   "schlagworte": [
+    "Obergrenze"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktpotenzial",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktpotenzial-37387",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-4",
+   "art": "definition",
+   "aussage": "Das Marktvolumen wird zur Berechnung des Marktanteils benötigt.",
+   "schlagworte": [
+    "Marktanteil"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktvolumen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktvolumen-41800",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-5",
+   "art": "formel",
+   "aussage": "Mengenmäßiger bzw. wertmäßiger Marktanteil: `MA = \\frac{\\text{eigener Absatz (Umsatz)}}{\\text{Marktvolumen (Menge bzw. Wert)}} \\cdot 100\\,\\%`; Zähler und Nenner müssen dieselbe Einheit haben.",
+   "schlagworte": [
+    "Marktanteil",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-6",
+   "art": "definition",
+   "aussage": "Schwierigkeiten bei der Bestimmung des Marktanteils liegen in der räumlichen, sachlichen und zeitlichen Abgrenzung des relevanten Markts und in der Beschaffung von Daten zum Marktvolumen; Quellen sind u. a. Verbandsstatistiken, statistische Ämter und Handels- bzw. Haushaltspanels.",
+   "schlagworte": [
+    "Datenquellen",
+    "Panel",
+    "Marktabgrenzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktanteil",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktanteil-38987",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-7",
+   "art": "formel",
+   "aussage": "Relativer Marktanteil: `RMA = \\frac{\\text{eigener Absatz bzw. Umsatz}}{\\text{Absatz bzw. Umsatz des stärksten Konkurrenten}}`; ein Wert über 1 kennzeichnet den Marktführer.",
+   "schlagworte": [
+    "relativer Marktanteil",
+    "Marktführer"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-8",
+   "art": "definition",
+   "aussage": "Der Marktsättigungsgrad ist eine Kennzahl für die Wachstumschancen eines Produkts im Gesamtmarkt oder in einzelnen Teilmärkten.",
+   "schlagworte": [
+    "Sättigungsgrad",
+    "Wachstumschancen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktsättigungsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktsaettigungsgrad-40307",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-9",
+   "art": "formel",
+   "aussage": "Sättigungsgrad: `SG = \\frac{\\text{Marktvolumen}}{\\text{Marktpotenzial}} \\cdot 100\\,\\%`; je näher der Wert an 100 %, desto weniger Wachstum ist ohne Verdrängung möglich.",
+   "schlagworte": [
+    "Sättigungsgrad",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-10",
+   "art": "formel",
+   "aussage": "Eine einfache Schätzung des Marktpotenzials: `MP = \\text{Zahl potenzieller Käufer} \\cdot \\text{Bedarfsmenge je Käufer und Periode}` (wertmäßig zusätzlich mal Durchschnittspreis).",
+   "schlagworte": [
+    "Marktpotenzial schätzen"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-11",
+   "art": "formel",
+   "aussage": "Relativer Marktanteil: Verhältnis des eigenen Umsatzes zum Umsatz des stärksten Konkurrenten, `RMA = \\frac{U_{\\text{eigen}}}{U_{\\text{stärkster Konkurrent}}}`.",
+   "schlagworte": [
+    "relativer Marktanteil",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktanteil",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktanteil-38987",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "marktanteil-uebungen-12",
+   "art": "definition",
+   "aussage": "Der (absolute) Marktanteil ist der prozentuale Anteil eines Unternehmens am Gesamtumsatz aller Anbieter eines relevanten Marktes; er kann mengen- oder wertmäßig und für Gesamt- oder Teilmärkte bestimmt werden.",
+   "schlagworte": [
+    "Marktanteil",
+    "Marktvolumen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Marktanteil",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/marktanteil-38987",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

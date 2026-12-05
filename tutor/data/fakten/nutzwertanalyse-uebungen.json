@@ -1,0 +1,204 @@
+{
+ "thema": "nutzwertanalyse-uebungen",
+ "name": "Nutzwertanalyse üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "nutzwertanalyse-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Nutzwertanalyse (Scoring-Modell) bewertet Alternativen anhand mehrerer Zielgrößen, auch nicht monetärer (technischer, psychologischer, sozialer); man spricht von multiattributiver Nutzenbetrachtung.",
+   "schlagworte": [
+    "Scoring",
+    "multiattributiv",
+    "nicht monetär"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Im Unterschied zur Kosten-Nutzen-Analyse arbeitet die Nutzwertanalyse nicht mit monetären Größen.",
+   "schlagworte": [
+    "Kosten-Nutzen-Analyse"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-3",
+   "art": "methode",
+   "aussage": "Ablauf: (1) Zielkriterien aufstellen und gewichten, Alternativen auflisten; (2) Zielerträge je Alternative bewerten, meist auf einer Skala von 0 bis 10; (3) Zielwerte = Gewicht mal Zielertrag; (4) Nutzwert = Summe der Zielwerte je Alternative.",
+   "schlagworte": [
+    "Ablauf",
+    "Gewichtung",
+    "Punkte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-4",
+   "art": "formel",
+   "aussage": "N_j = \\sum_{i=1}^{m} g_i \\cdot e_{ij}; g_i Gewicht des Kriteriums i (üblich \\sum g_i = 1), e_{ij} Erfüllungsgrad der Alternative j.",
+   "schlagworte": [
+    "Nutzwert",
+    "Formel",
+    "Gewicht"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-5",
+   "art": "methode",
+   "aussage": "Die Alternative mit dem höchsten Nutzwert gilt unter den getroffenen Annahmen als optimal.",
+   "schlagworte": [
+    "Entscheidungsregel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Kritik: Die Addition setzt kardinal messbare, voneinander unabhängige Teilnutzen voraus; Gewichtung und Bewertung beruhen auf subjektiven Urteilen, die das Ergebnis stark beeinflussen.",
+   "schlagworte": [
+    "Kritik",
+    "Subjektivität",
+    "Unabhängigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-7",
+   "art": "methode",
+   "aussage": "Das Ergebnis lässt sich durch Variation der Parameter (Gewichte, Punkte) prüfen, d. h. durch eine Sensitivitätsanalyse.",
+   "schlagworte": [
+    "Sensitivitätsanalyse",
+    "Robustheit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-8",
+   "art": "methode",
+   "aussage": "Die Zielkriterien werden nach ihrer Bedeutung für die Unternehmensziele gewichtet, z. B. von null (überhaupt nicht wichtig) bis zehn (sehr wichtig).",
+   "schlagworte": [
+    "Gewichtung",
+    "Skala"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-9",
+   "art": "definition",
+   "aussage": "Zielerträge geben an, wie stark eine Alternative ein Kriterium erfüllt; sie liegen in der Regel zwischen null (keine Erfüllung) und zehn (hohe Erfüllung).",
+   "schlagworte": [
+    "Zielertrag",
+    "Erfüllungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-10",
+   "art": "definition",
+   "aussage": "Der Zielwert ergibt sich als Gewichtung mal Zielertrag; z. B. Gewicht 10 und Zielertrag 5 ergeben einen Zielwert von 50.",
+   "schlagworte": [
+    "Zielwert",
+    "Teilnutzen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Vorteil: Die Nutzwertanalyse ist eine heuristische Methode mit nachvollziehbarem und überprüfbarem Ablauf und eine sinnvolle Ergänzung anderer Bewertungsmethoden.",
+   "schlagworte": [
+    "Vorteile",
+    "Nachvollziehbarkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Die Nutzwertanalyse ist häufig das einzig anwendbare Hilfsmittel, wenn viele Ziele zu beachten sind und/oder sich kein monetärer Projektwert bestimmen lässt.",
+   "schlagworte": [
+    "Zielvielfalt",
+    "nicht monetär"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Weil Gewichtung und Teilnutzenbestimmung auf subjektiven Urteilen beruhen, kommt es bei Mehrpersonenentscheidungen in der Regel zu Konflikten.",
+   "schlagworte": [
+    "Subjektivität",
+    "Gruppenentscheidung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nutzwertanalyse-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Gabler nennt die Sensitivitätsanalyse als Methode zur Prüfung der Lösung einer Nutzwertanalyse durch Variation der Parameter.",
+   "schlagworte": [
+    "Nutzwertanalyse"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nutzwertanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nutzwertanalyse-42926",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

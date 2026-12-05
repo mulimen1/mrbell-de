@@ -1,0 +1,212 @@
+{
+ "thema": "latente-steuern-uebungen",
+ "name": "Latente Steuern üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "latente-steuern-uebungen-1",
+   "art": "definition",
+   "aussage": "Latente Steuern entstehen, wenn handelsrechtliche und steuerliche Wertansätze voneinander abweichen und sich dieser Unterschied in späteren Geschäftsjahren voraussichtlich wieder abbaut.",
+   "schlagworte": [
+    "latente Steuern",
+    "Differenz",
+    "Handelsbilanz",
+    "Steuerbilanz"
+   ],
+   "quelle": {
+    "name": "HGB § 274 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Es wird die Gesamtdifferenz betrachtet: Ergibt sich insgesamt eine Steuerbelastung, sind passive latente Steuern anzusetzen (Pflicht).",
+   "schlagworte": [
+    "Gesamtdifferenzbetrachtung",
+    "passive latente Steuern",
+    "Passivierungspflicht"
+   ],
+   "quelle": {
+    "name": "HGB § 274 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Ergibt sich insgesamt eine Steuerentlastung, dürfen aktive latente Steuern angesetzt werden (Wahlrecht); beide Posten dürfen auch unsaldiert ausgewiesen werden.",
+   "schlagworte": [
+    "aktive latente Steuern",
+    "Aktivierungswahlrecht",
+    "Saldierung"
+   ],
+   "quelle": {
+    "name": "HGB § 274 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Die Bewertung erfolgt mit dem unternehmensindividuellen Steuersatz zum Zeitpunkt des Abbaus der Differenzen; eine Abzinsung ist nicht zulässig.",
+   "schlagworte": [
+    "Steuersatz",
+    "Abzinsung verboten"
+   ],
+   "quelle": {
+    "name": "HGB § 274 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-5",
+   "art": "formel",
+   "aussage": "Latente Steuer: `latente\\ Steuer = Differenz \\cdot s` (s = individueller Steuersatz, z. B. aus Körperschaft-, Gewerbesteuer und Solidaritätszuschlag).",
+   "schlagworte": [
+    "Berechnung",
+    "Steuersatz"
+   ],
+   "quelle": {
+    "name": "HGB § 274 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Aktive latente Steuern stehen in der Bilanz auf der Aktivseite unter D., passive latente Steuern auf der Passivseite unter E.",
+   "schlagworte": [
+    "Bilanzausweis",
+    "Gliederung"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 2 D und Abs. 3 E",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-7",
+   "art": "gesetz",
+   "aussage": "Kleine Kapitalgesellschaften sind von der Anwendung des § 274 HGB über die Abgrenzung latenter Steuern befreit.",
+   "schlagworte": [
+    "kleine Kapitalgesellschaft",
+    "Befreiung",
+    "§ 274a"
+   ],
+   "quelle": {
+    "name": "HGB § 274a Nr. 4",
+    "url": "https://www.gesetze-im-internet.de/hgb/__274a.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-8",
+   "art": "gesetz",
+   "aussage": "Ausschüttungssperre: Werden aktive latente Steuern ausgewiesen, dürfen Gewinne nur ausgeschüttet werden, wenn die danach verbleibenden frei verfügbaren Rücklagen (zuzüglich Gewinnvortrag, abzüglich Verlustvortrag) mindestens dem Betrag entsprechen, um den die aktiven die passiven latenten Steuern übersteigen.",
+   "schlagworte": [
+    "Ausschüttungssperre",
+    "aktive latente Steuern"
+   ],
+   "quelle": {
+    "name": "HGB § 268 Abs. 8",
+    "url": "https://www.gesetze-im-internet.de/hgb/__268.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-9",
+   "art": "gesetz",
+   "aussage": "In der Steuerbilanz dürfen keine Rückstellungen für drohende Verluste aus schwebenden Geschäften gebildet werden, während sie handelsrechtlich Pflicht sind; die höheren Schulden in der Handelsbilanz führen zu einer künftigen Steuerentlastung (aktive latente Steuern).",
+   "schlagworte": [
+    "Drohverlustrückstellung",
+    "aktive latente Steuern",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "EStG § 5 Abs. 4a",
+    "url": "https://www.gesetze-im-internet.de/estg/__5.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Immaterielle Wirtschaftsgüter des Anlagevermögens dürfen steuerlich nur aktiviert werden, wenn sie entgeltlich erworben wurden; handelsrechtlich dürfen selbst geschaffene immaterielle Vermögensgegenstände aktiviert werden. Aktiviert ein Unternehmen sie in der Handelsbilanz, ist dort das Vermögen höher und es entsteht eine künftige Steuerbelastung (passive latente Steuern).",
+   "schlagworte": [
+    "selbst geschaffene immaterielle Vermögensgegenstände",
+    "passive latente Steuern",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "EStG § 5 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__5.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-11",
+   "art": "methode",
+   "aussage": "Grundlogik: Ist in der Handelsbilanz ein Vermögensposten höher oder ein Schuldposten niedriger als in der Steuerbilanz, ist das handelsrechtliche Ergebnis vorerst höher als das steuerliche; beim Abbau der Differenz entsteht eine Steuerbelastung (passive latente Steuern). Im umgekehrten Fall entsteht eine Steuerentlastung (aktive latente Steuern).",
+   "schlagworte": [
+    "aktiv passiv Logik",
+    "Handelsbilanz Steuerbilanz",
+    "Differenz"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-12",
+   "art": "methode",
+   "aussage": "Buchung: Bildung passiver latenter Steuern „Steuern vom Einkommen und vom Ertrag (latent) an passive latente Steuern“; Bildung aktiver latenter Steuern „aktive latente Steuern an Steuern vom Einkommen und vom Ertrag (latenter Steuerertrag)“. Die Auflösung erfolgt jeweils umgekehrt.",
+   "schlagworte": [
+    "Buchungssatz",
+    "latenter Steueraufwand",
+    "latenter Steuerertrag"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Der Körperschaftsteuersatz beträgt nach § 23 Abs. 1 KStG 15 % für Veranlagungszeiträume bis 2027 und sinkt danach schrittweise um einen Prozentpunkt pro Jahr bis auf 10 % ab dem Veranlagungszeitraum 2032.",
+   "schlagworte": [
+    "Körperschaftsteuer",
+    "Steuersatz",
+    "§ 23 KStG"
+   ],
+   "quelle": {
+    "name": "KStG § 23",
+    "url": "https://www.gesetze-im-internet.de/kstg_1977/__23.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "latente-steuern-uebungen-14",
+   "art": "zahl",
+   "aussage": "Vereinfachte Ertragsteuerbelastung einer Kapitalgesellschaft im Veranlagungszeitraum 2026 bei Hebesatz 400 % (ohne Hinzurechnungen): `15\\,\\% \\cdot 1{,}055 + 3{,}5\\,\\% \\cdot 4{,}00 = 15{,}825\\,\\% + 14\\,\\% = 29{,}825\\,\\%`; bei Hebesatz 280 % ergeben sich 25,625 %.",
+   "schlagworte": [
+    "Steuersatz",
+    "Rechenbeispiel",
+    "Gewerbesteuer"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

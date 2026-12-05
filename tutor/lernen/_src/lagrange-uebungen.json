@@ -1,0 +1,115 @@
+{
+ "slug": "lagrange-uebungen",
+ "name": "Lagrange-Methode Übungen",
+ "title": "Lagrange-Methode: Aufgaben mit Lösungen",
+ "meta": "Lagrange-Methode Aufgaben mit Lösung: Funktion aufstellen, Ableitungen nullsetzen, Gleichungssystem lösen, Nutzenmaximierung, Kostenminimierung und λ deuten.",
+ "h1": "Lagrange-Methode: Aufgaben mit Lösungen",
+ "kurz": "Mit der Lagrange-Methode findest du das Maximum oder Minimum einer Funktion unter einer Nebenbedingung. Du bildest L = f + λ · (c − g), setzt alle partiellen Ableitungen gleich null und löst das Gleichungssystem. Hier findest du 6 Aufgaben mit Lösung: Funktion aufstellen, Ableitungen, Gleichungssystem, Nutzenmaximierung unter Budget, Kostenminimierung und die Deutung des Lagrange-Multiplikators als Schattenpreis.",
+ "keywords": [
+  "Lagrange-Methode Aufgaben mit Lösungen",
+  "Lagrange Multiplikator Beispiel",
+  "Lagrange-Funktion aufstellen",
+  "Optimierung unter Nebenbedingungen Aufgaben",
+  "Nutzenmaximierung Lagrange Aufgabe",
+  "Kostenminimierung Lagrange",
+  "Lagrange-Multiplikator Bedeutung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema der Lagrange-Methode",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/lagrange\">Lagrange-Methode</a>. Für die Aufgaben brauchst du nur das feste Vorgehen. Gesucht ist das Maximum oder Minimum einer Zielfunktion \\( f(x, y) \\) unter einer Nebenbedingung \\( g(x, y) = c \\). Die Methode ersetzt das Auflösen der Nebenbedingung und Einsetzen in die Zielfunktion; beide Wege führen zum selben Optimum.</p><div class=\"formel\">\\( L(x, y, \\lambda) = f(x, y) + \\lambda \\cdot \\left(c - g(x, y)\\right) \\)</div><div class=\"formel\">\\( \\frac{\\partial L}{\\partial x} = 0 \\qquad \\frac{\\partial L}{\\partial y} = 0 \\qquad \\frac{\\partial L}{\\partial \\lambda} = 0 \\)</div><table><thead><tr><th>Schritt</th><th>Was du tust</th></tr></thead><tbody><tr><td>1</td><td>Lagrange-Funktion bilden: Zielfunktion plus λ mal (rechte Seite minus linke Seite der Nebenbedingung)</td></tr><tr><td>2</td><td>Alle partiellen Ableitungen nach x, y und λ bilden und gleich null setzen</td></tr><tr><td>3</td><td>Das Gleichungssystem lösen, meist durch Eliminieren von λ</td></tr><tr><td>4</td><td>Optimale Werte und Zielwert ausrechnen, Nebenbedingung als Probe einsetzen</td></tr><tr><td>5</td><td>λ deuten: Schattenpreis der Nebenbedingung</td></tr></tbody></table><p>Die Ableitung nach λ liefert immer die Nebenbedingung selbst zurück. Wenn du die ersten beiden Gleichungen durch einander teilst, fällt λ weg. Übrig bleibt die Tangentialbedingung: Das Verhältnis der Grenzwerte der Zielfunktion ist gleich dem Verhältnis der Grenzwerte der Nebenbedingung. Bei der Nutzenmaximierung ist das die Grenzrate der Substitution gleich dem Preisverhältnis, mehr dazu unter <a href=\"/lernen/grenzrate-der-substitution\">Grenzrate der Substitution</a>.</p><div class=\"merke\">In diesen Aufgaben gilt immer die Konvention \\( L = f + \\lambda (c - g) \\). Andere Bücher schreiben \\( L = f - \\lambda \\cdot g \\); dann hat λ das umgekehrte Vorzeichen, die Werte für x und y bleiben gleich.</div>"
+  },
+  {
+   "h2": "Lagrange-Funktion aufstellen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Stelle die Lagrange-Funktion auf. (a) Ein Haushalt maximiert den Nutzen \\( U = x \\cdot y \\) bei einem Budget von 100 €; Gut x kostet 2 € je Stück, Gut y kostet 5 € je Stück. (b) Ein Betrieb minimiert die Kosten \\( K = 2L + 8K_a \\) für Arbeit L und Kapital \\( K_a \\), wobei die Produktionsmenge \\( L \\cdot K_a = 400 \\) betragen soll.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst die Nebenbedingung in die Form „rechte Seite minus linke Seite“ bringen.</p><p>(a) Budget: \\( 2x + 5y = 100 \\), also \\( c - g = 100 - 2x - 5y \\).</p><div class=\"formel\">\\( L(x, y, \\lambda) = x \\cdot y + \\lambda \\cdot (100 - 2x - 5y) \\)</div><p>(b) Menge: \\( L \\cdot K_a = 400 \\), also \\( c - g = 400 - L \\cdot K_a \\).</p><div class=\"formel\">\\( \\mathcal{L}(L, K_a, \\lambda) = 2L + 8K_a + \\lambda \\cdot (400 - L \\cdot K_a) \\)</div><p>Die Zielfunktion steht unverändert vorn, die Nebenbedingung kommt mit dem Multiplikator dazu. Ob maximiert oder minimiert wird, ändert die Form der Funktion nicht; es entscheidet erst über die Deutung des Ergebnisses. Die Aufgabe (b) rechnest du in Aufgabe 5 zu Ende.</p></div>"
+  },
+  {
+   "h2": "Ableiten und Gleichungssystem lösen (Aufgaben 2–3)",
+   "html": "<h3>Aufgabe 2</h3><p>Bilde für die Funktion aus Aufgabe 1 (a) alle partiellen Ableitungen und setze sie gleich null.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Beim Ableiten nach einer Variable behandelst du die andere wie eine Konstante.</p><div class=\"formel\">\\( \\frac{\\partial L}{\\partial x} = y - 2\\lambda = 0 \\qquad \\frac{\\partial L}{\\partial y} = x - 5\\lambda = 0 \\qquad \\frac{\\partial L}{\\partial \\lambda} = 100 - 2x - 5y = 0 \\)</div><p>Die dritte Gleichung ist die Budgetgleichung. Das ist immer so und dient dir als Kontrolle.</p></div><h3>Aufgabe 3</h3><p>Löse das Gleichungssystem aus Aufgabe 2 und berechne den Nutzen im Optimum.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Löse die ersten beiden Gleichungen nach λ auf: \\( \\lambda = \\frac{y}{2} \\) und \\( \\lambda = \\frac{x}{5} \\). Gleichsetzen ergibt \\( 5y = 2x \\), also \\( x = 2{,}5y \\). Das setzt du in das Budget ein:</p><div class=\"formel\">\\( 2 \\cdot 2{,}50 y + 5y = 10y = 100 \\;\\Rightarrow\\; y = 10 \\qquad x = 2{,}50 \\cdot 10 = 25 \\qquad \\lambda = \\frac{10}{2} = 5 \\)</div><p>Nutzen: \\( U = 25 \\cdot 10 = 250 \\). Probe mit dem Budget: 2 × 25 + 5 × 10 = 50 + 50 = 100 € ✓. Probe mit der Substitution: Aus dem Budget folgt \\( y = 20 - 0{,}4x \\), also \\( U = 20x - 0{,}4x^2 \\) und \\( U' = 20 - 0{,}8x = 0 \\) bei \\( x = 25 \\) ✓. Beide Wege liefern dasselbe Optimum.</p></div>"
+  },
+  {
+   "h2": "Nutzenmaximierung unter Budget (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Haushalt hat ein Einkommen von 360 €. Gut x kostet 4 €, Gut y kostet 6 €. Der Nutzen beträgt \\( U = x \\cdot y \\). Bestimme das Haushaltsoptimum mit der Lagrange-Methode und prüfe es mit der Grenzrate der Substitution.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><div class=\"formel\">\\( L = x \\cdot y + \\lambda \\cdot (360 - 4x - 6y) \\)</div><div class=\"formel\">\\( L_x = y - 4\\lambda = 0 \\qquad L_y = x - 6\\lambda = 0 \\qquad L_\\lambda = 360 - 4x - 6y = 0 \\)</div><p>Aus den ersten beiden Gleichungen folgt \\( y = 4\\lambda \\) und \\( x = 6\\lambda \\). Einsetzen in das Budget: \\( 4 \\cdot 6\\lambda + 6 \\cdot 4\\lambda = 48\\lambda = 360 \\), also \\( \\lambda = 7{,}5 \\). Damit ist \\( x = 6 \\cdot 7{,}5 = 45 \\) und \\( y = 4 \\cdot 7{,}5 = 30 \\).</p><table><thead><tr><th>Größe</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Menge x</td><td>45 Stück</td></tr><tr><td>Menge y</td><td>30 Stück</td></tr><tr><td>Nutzen U</td><td>1.350</td></tr><tr><td>Ausgaben x</td><td>180 € (50 % des Budgets)</td></tr><tr><td>Ausgaben y</td><td>180 € (50 % des Budgets)</td></tr><tr><td>Multiplikator λ</td><td>7,5</td></tr></tbody></table><p>Kontrolle mit der Grenzrate der Substitution: \\( GRS = \\frac{y}{x} = \\frac{30}{45} = \\frac{2}{3} \\) und \\( \\frac{p_x}{p_y} = \\frac{4}{6} = \\frac{2}{3} \\) ✓. Bei \\( U = x \\cdot y \\) gibst du die Hälfte des Budgets für jedes Gut aus. Allgemein gilt \\( x^* = \\frac{M}{2p_x} \\) und \\( y^* = \\frac{M}{2p_y} \\); die Seite <a href=\"/lernen/haushaltsoptimum\">Haushaltsoptimum</a> erklärt die Herleitung.</p></div>"
+  },
+  {
+   "h2": "Kostenminimierung unter Mengenvorgabe (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Rechne Aufgabe 1 (b) zu Ende. Ein Betrieb muss 400 Mengeneinheiten herstellen, \\( L \\cdot K_a = 400 \\). Eine Einheit Arbeit kostet 2 €, eine Einheit Kapital 8 €. Bestimme die kostenminimale Faktorkombination.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Lagrange-Funktion kennst du aus Aufgabe 1. Die Ableitungen:</p><div class=\"formel\">\\( \\frac{\\partial \\mathcal{L}}{\\partial L} = 2 - \\lambda K_a = 0 \\qquad \\frac{\\partial \\mathcal{L}}{\\partial K_a} = 8 - \\lambda L = 0 \\qquad \\frac{\\partial \\mathcal{L}}{\\partial \\lambda} = 400 - L \\cdot K_a = 0 \\)</div><p>Aus den ersten beiden Gleichungen folgt \\( \\lambda = \\frac{2}{K_a} = \\frac{8}{L} \\), also \\( L = 4K_a \\). Das entspricht der Bedingung „Verhältnis der Grenzprodukte gleich Faktorpreisverhältnis“, denn \\( \\frac{K_a}{L} = \\frac{2}{8} \\). Einsetzen in die Mengenbedingung:</p><div class=\"formel\">\\( 4K_a \\cdot K_a = 400 \\;\\Rightarrow\\; K_a^2 = 100 \\;\\Rightarrow\\; K_a = 10 \\qquad L = 40 \\qquad \\lambda = \\frac{2}{10} = 0{,}2 \\)</div><p>Kosten im Optimum: 2 × 40 + 8 × 10 = 80 + 80 = <strong>160 €</strong>. Der teurere Faktor Kapital wird sparsamer eingesetzt (10 statt 40 Einheiten). Die Aufteilung der Kosten ist hier genau halbe-halbe. Das entspricht dem Minimalprinzip aus dem <a href=\"/lernen/oekonomisches-prinzip\">ökonomischen Prinzip</a>: gegebene Menge, möglichst geringe Kosten.</p></div>"
+  },
+  {
+   "h2": "Den Lagrange-Multiplikator deuten (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Deute den Multiplikator aus Aufgabe 4 und aus Aufgabe 5. Prüfe die Deutung für Aufgabe 4 mit einem Budget von 361 € und für Aufgabe 5 mit einer Menge von 401.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Multiplikator ist der Schattenpreis der Nebenbedingung. Er sagt, um wie viel sich der optimale Zielwert ändert, wenn du die Nebenbedingung um eine Einheit lockerst.</p><p><strong>Aufgabe 4:</strong> \\( \\lambda = 7{,}5 \\). Ein Euro mehr Budget erhöht den maximalen Nutzen um etwa 7,5 Nutzeneinheiten. Probe: Das Maximum hängt vom Budget ab, \\( U^*(M) = \\frac{M^2}{96} \\). Bei 360 € sind es 1.350, bei 361 € sind es 1.357,5104. Der Zuwachs beträgt 7,51 und liegt nahe bei λ. Der Unterschied entsteht, weil λ die Änderung für einen sehr kleinen Schritt angibt. Bei 10 € mehr Budget wächst der Nutzen um 76,04, also etwas mehr als \\( 10 \\cdot 7{,}5 = 75 \\).</p><p><strong>Aufgabe 5:</strong> \\( \\lambda = 0{,}2 \\). Jede zusätzliche Mengeneinheit verteuert die Produktion im Optimum um etwa 0,20 €; λ sind hier also die Grenzkosten. Probe: \\( K^*(q) = 8\\sqrt{q} \\), bei 400 sind es 160 €, bei 401 sind es 160,1999 €. Der Zuwachs beträgt 0,20 € ≈ λ.</p><p>Das Vorzeichen hängt von der Aufgabe ab: Bei der Maximierung bringt mehr Budget mehr Nutzen, bei der Minimierung verursacht mehr Menge mehr Kosten. In beiden Fällen ist λ positiv, weil die Nebenbedingung „bindet“.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Nebenbedingung einsetzen:</strong> Die gefundenen Werte müssen die Nebenbedingung exakt erfüllen.</li><li><strong>λ doppelt berechnen:</strong> Aus der Gleichung nach x und aus der nach y muss derselbe Wert für λ herauskommen.</li><li><strong>Tangentialbedingung:</strong> Das Verhältnis der Grenzwerte der Zielfunktion muss dem der Nebenbedingung entsprechen, etwa GRS gleich Preisverhältnis.</li><li><strong>Substitution als Gegenprobe:</strong> Nebenbedingung nach einer Variable auflösen, einsetzen, ableiten. Das Ergebnis muss gleich sein.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Lagrange-Funktion</td><td>L = x · y + λ · (100 − 2x − 5y) und 2L + 8Kₐ + λ · (400 − L · Kₐ)</td></tr><tr><td>2</td><td>Partielle Ableitungen</td><td>y − 2λ = 0, x − 5λ = 0, 100 − 2x − 5y = 0</td></tr><tr><td>3</td><td>Gleichungssystem</td><td>x = 25 · y = 10 · λ = 5 · U = 250</td></tr><tr><td>4</td><td>Nutzenmaximierung</td><td>x = 45 · y = 30 · U = 1.350 · λ = 7,5</td></tr><tr><td>5</td><td>Kostenminimierung</td><td>L = 40 · Kₐ = 10 · K = 160 € · λ = 0,2</td></tr><tr><td>6</td><td>Deutung von λ</td><td>+1 € Budget ≈ +7,5 Nutzen · +1 Einheit Menge ≈ +0,2 € Kosten</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Nebenbedingung falsch in die Lagrange-Funktion einbauen. Bei der Konvention L = f + λ · (c − g) steht „rechte Seite minus linke Seite“; wer c − g vertauscht, erhält das umgekehrte Vorzeichen bei λ.",
+  "Die Ableitung nach λ vergessen. Sie liefert die Nebenbedingung und gehört zum Gleichungssystem, ohne sie sind x und y nicht bestimmt.",
+  "Beim partiellen Ableiten die andere Variable mitableiten. Bei \\( x \\cdot y \\) ist nach x abgeleitet y der Faktor, nicht 1.",
+  "Nach dem Eliminieren von λ nicht in die Nebenbedingung einsetzen und stattdessen mit dem Verhältnis y/x aufhören. Du brauchst beide Werte einzeln.",
+  "λ nur als Rechenhilfe sehen. Der Multiplikator ist der Schattenpreis: Er zeigt, was eine zusätzliche Einheit der Nebenbedingung wert ist. Bei Ungleichungen reicht die klassische Methode nicht, dann gelten die Kuhn-Tucker-Bedingungen."
+ ],
+ "faq": [
+  {
+   "q": "Wie stellt man die Lagrange-Funktion auf?",
+   "a": "Du schreibst die Zielfunktion hin und addierst λ mal (rechte Seite der Nebenbedingung minus linke Seite). Für f(x, y) unter g(x, y) = c lautet sie L = f(x, y) + λ · (c − g(x, y))."
+  },
+  {
+   "q": "Welche Gleichungen löst man bei der Lagrange-Methode?",
+   "a": "Du setzt die partiellen Ableitungen von L nach x, y und λ gleich null. Die Ableitung nach λ ergibt die Nebenbedingung. Aus den ersten beiden Gleichungen eliminierst du λ und setzt das Ergebnis in die Nebenbedingung ein."
+  },
+  {
+   "q": "Was bedeutet der Lagrange-Multiplikator?",
+   "a": "Der Multiplikator λ ist der Schattenpreis der Nebenbedingung. Er gibt an, um wie viel sich der optimale Zielwert ändert, wenn du die Nebenbedingung um eine Einheit lockerst, etwa das Budget um einen Euro erhöhst."
+  },
+  {
+   "q": "Wann nutzt man Lagrange statt Einsetzen?",
+   "a": "Beide Wege führen bei Gleichungsnebenbedingungen zum selben Optimum. Lagrange lohnt sich, wenn sich die Nebenbedingung schlecht nach einer Variable auflösen lässt oder wenn du den Schattenpreis λ brauchst."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wie lautet die Lagrange-Funktion für max x · y unter 3x + 2y = 60 (Konvention L = f + λ · (c − g))?",
+   "o": [
+    "x · y + λ · (60 − 3x − 2y)",
+    "x · y + λ · (3x + 2y − 60) + 1",
+    "x · y − 60 + λ · 3x",
+    "λ · (60 − 3x − 2y)"
+   ],
+   "r": 0,
+   "e": "Zielfunktion plus λ mal (c − g), also x · y + λ · (60 − 3x − 2y)."
+  },
+  {
+   "q": "Welche Ableitung ergibt immer die Nebenbedingung selbst?",
+   "o": [
+    "Die nach x",
+    "Die nach y",
+    "Die zweite Ableitung",
+    "Die nach λ"
+   ],
+   "r": 3,
+   "e": "Nur λ steht ausschließlich vor dem Klammerterm c − g, daher liefert ∂L/∂λ = c − g = 0 die Nebenbedingung."
+  },
+  {
+   "q": "Bei einem Budget von 200 € ist λ = 4. Was erwartest du bei 201 € Budget?",
+   "o": [
+    "Der Maximalnutzen sinkt um 4",
+    "Der Maximalnutzen steigt um etwa 4",
+    "Der Maximalnutzen bleibt gleich",
+    "Das Budget wird um 4 € zu klein"
+   ],
+   "r": 1,
+   "e": "λ ist der Schattenpreis: Ein Euro mehr Budget erhöht den optimalen Nutzen um etwa λ = 4 Einheiten."
+  }
+ ],
+ "verwandt": [
+  "lagrange",
+  "haushaltsoptimum",
+  "grenzrate-der-substitution",
+  "produktionsfunktion",
+  "oekonomisches-prinzip"
+ ],
+ "ask": "die Lagrange-Methode – mit Übungsaufgaben zu Lagrange-Funktion, Nutzenmaximierung, Kostenminimierung und Multiplikator"
+}

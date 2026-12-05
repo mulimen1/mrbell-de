@@ -1,0 +1,179 @@
+{
+ "thema": "bezugsrecht-uebungen",
+ "name": "Bezugsrecht üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bezugsrecht-uebungen-1",
+   "art": "definition",
+   "aussage": "Eine Kapitalerhöhung ist eine Finanzierungsmaßnahme zur Erhöhung des Eigenkapitals. Bei der Aktiengesellschaft ist die effektive Kapitalerhöhung die Ausgabe neuer Aktien gegen Bar- oder Sacheinlagen neuer Aktionäre, die nominelle wandelt nur Rücklagen in Grundkapital um und bringt keine neuen Mittel.",
+   "schlagworte": [
+    "Kapitalerhöhung",
+    "effektiv",
+    "nominell"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalerhöhung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalerhoehung-39612",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Ordentliche Kapitalerhöhung: Beschluss der Hauptversammlung, grundsätzlich mit mindestens Dreiviertelmehrheit. Eine Ausgabe unter dem Nennbetrag ist unzulässig; das Aufgeld fließt in die Kapitalrücklage.",
+   "schlagworte": [
+    "Hauptversammlung",
+    "Dreiviertelmehrheit",
+    "Agio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalerhöhung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalerhoehung-39612",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Bezugsrecht: Bei der ordentlichen Kapitalerhöhung der AG haben Altaktionäre grundsätzlich ein Recht auf Bezug der neuen Aktien; es kann mit Dreiviertelmehrheit ausgeschlossen werden.",
+   "schlagworte": [
+    "Bezugsrecht",
+    "Verwässerung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalerhöhung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalerhoehung-39612",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-4",
+   "art": "formel",
+   "aussage": "Bezugsverhältnis B = \\frac{\\text{alte Aktien}}{\\text{neue Aktien}}; rechnerischer Bezugsrechtswert BR = \\frac{K_{alt} - K_{neu}}{B + 1} (K_{alt}: Kurs vor Kapitalerhöhung, K_{neu}: Ausgabekurs).",
+   "schlagworte": [
+    "Bezugsverhältnis",
+    "Bezugsrechtswert"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-5",
+   "art": "gesetz",
+   "aussage": "§ 186 Abs. 1 AktG: Jedem Aktionär muss auf Verlangen ein seinem Anteil am bisherigen Grundkapital entsprechender Teil der neuen Aktien zugeteilt werden; für die Ausübung des Bezugsrechts ist eine Frist von mindestens zwei Wochen zu bestimmen.",
+   "schlagworte": [
+    "Bezugsrecht",
+    "Bezugsfrist",
+    "zwei Wochen"
+   ],
+   "quelle": {
+    "name": "AktG § 186",
+    "url": "https://www.gesetze-im-internet.de/aktg/__186.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-6",
+   "art": "gesetz",
+   "aussage": "§ 186 Abs. 3 AktG: Das Bezugsrecht kann nur im Erhöhungsbeschluss mit mindestens drei Vierteln des vertretenen Grundkapitals ausgeschlossen werden; zulässig ist ein Ausschluss insbesondere, wenn eine Barkapitalerhöhung 20 % des Grundkapitals nicht übersteigt und der Ausgabebetrag den Börsenpreis nicht wesentlich unterschreitet. Der Vorstand muss den Ausschluss nach Abs. 4 in einem schriftlichen Bericht begründen.",
+   "schlagworte": [
+    "Bezugsrechtsausschluss",
+    "20 Prozent",
+    "vereinfachter Bezugsrechtsausschluss"
+   ],
+   "quelle": {
+    "name": "AktG § 186",
+    "url": "https://www.gesetze-im-internet.de/aktg/__186.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-7",
+   "art": "gesetz",
+   "aussage": "§ 9 AktG: Aktien dürfen nicht für einen geringeren Betrag als den Nennbetrag bzw. den auf die Stückaktie entfallenden anteiligen Betrag des Grundkapitals ausgegeben werden (geringster Ausgabebetrag); eine Ausgabe zu einem höheren Betrag ist zulässig.",
+   "schlagworte": [
+    "geringster Ausgabebetrag",
+    "Unter-pari-Emission"
+   ],
+   "quelle": {
+    "name": "AktG § 9",
+    "url": "https://www.gesetze-im-internet.de/aktg/__9.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-8",
+   "art": "gesetz",
+   "aussage": "§ 272 Abs. 2 Nr. 1 HGB: Der Betrag, der bei der Ausgabe von Anteilen (einschließlich Bezugsanteilen) über den Nennbetrag bzw. rechnerischen Wert hinaus erzielt wird (Agio), ist als Kapitalrücklage auszuweisen.",
+   "schlagworte": [
+    "Agio",
+    "Kapitalrücklage"
+   ],
+   "quelle": {
+    "name": "HGB § 272",
+    "url": "https://www.gesetze-im-internet.de/hgb/__272.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Wird das Grundkapital z. B. von drei auf vier Mio. Euro erhöht, kann auf drei alte eine junge Aktie bezogen werden (Bezugsverhältnis 3 : 1). Das Bezugsrecht schützt den Altaktionär vor Kapitalverwässerung und ist verkäuflich, etwa wenn er nicht genügend alte Aktien für einen Bezug besitzt; im Bezugsrechtshandel bildet sich sein Preis nach Angebot und Nachfrage.",
+   "schlagworte": [
+    "Bezugsverhältnis",
+    "Bezugsrechtshandel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bezugsrecht",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bezugsrecht-27806",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-10",
+   "art": "definition",
+   "aussage": "Kapitalverwässerung ist die Verringerung des Kurswertes der einzelnen Aktie durch Ausgabe junger Aktien oder Berichtigungsaktien; weil der Emissionskurs der jungen Aktien meist unter dem Kurs der alten liegt, sinkt der Durchschnittskurs, was für Altaktionäre durch das Bezugsrecht ausgeglichen wird.",
+   "schlagworte": [
+    "Kapitalverwässerung",
+    "Durchschnittskurs"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalverwässerung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalverwaesserung-40096",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-11",
+   "art": "formel",
+   "aussage": "Mittelkurs nach Kapitalerhöhung: `K_m = \\frac{m \\cdot K_a + n \\cdot K_n}{m + n}` (m alte, n neue Aktien); Beispiel 3 alte zu 140 und 1 neue zu 120: `K_m = 135`, der rechnerische Bezugsrechtswert ist `K_a - K_m = 5` = `\\frac{140 - 120}{3 + 1}`.",
+   "schlagworte": [
+    "Mischkurs",
+    "Bezugsrechtswert",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bezugsrecht-uebungen-12",
+   "art": "gesetz",
+   "aussage": "Der bei der Ausgabe von Anteilen über den Nennbetrag bzw. rechnerischen Wert hinaus erzielte Betrag (Agio) ist nach § 272 Abs. 2 Nr. 1 HGB als Kapitalrücklage auszuweisen.",
+   "schlagworte": [
+    "Agio",
+    "Kapitalrücklage"
+   ],
+   "quelle": {
+    "name": "HGB § 272",
+    "url": "https://www.gesetze-im-internet.de/hgb/__272.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

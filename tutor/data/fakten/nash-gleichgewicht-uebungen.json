@@ -1,0 +1,218 @@
+{
+ "thema": "nash-gleichgewicht-uebungen",
+ "name": "Nash-Gleichgewicht üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "nash-gleichgewicht-uebungen-1",
+   "art": "definition",
+   "aussage": "Grundbegriffe: Spieler i = 1, …, n wählen Strategien aus ihren Strategiemengen S_i; die Auszahlung u_i(s) hängt vom gesamten Strategievektor s ab.",
+   "schlagworte": [
+    "Spieler",
+    "Strategie",
+    "Auszahlung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Die Normalform beschreibt ein Spiel statisch als Tupel (S_1, …, S_n; u_1, …, u_n), bei zwei Spielern als Bimatrix; die extensive Form bildet den zeitlichen Ablauf als Spielbaum ab.",
+   "schlagworte": [
+    "Normalform",
+    "Bimatrix",
+    "extensive Form"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-3",
+   "art": "definition",
+   "aussage": "Eine Strategie ist dominiert, wenn eine andere in allen Fällen mindestens gleich gut und in manchen besser ist; rationale Spieler wählen dominierte Strategien nicht.",
+   "schlagworte": [
+    "dominierte Strategie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-4",
+   "art": "definition",
+   "aussage": "Ein Nash-Gleichgewicht ist ein Strategievektor, in dem jede Strategie beste Antwort auf die Strategien der anderen ist.",
+   "schlagworte": [
+    "Nash-Gleichgewicht",
+    "beste Antwort"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-5",
+   "art": "formel",
+   "aussage": "Nullsummenspiel mit zwei Spielern: u_1(s) + u_2(s) = 0 für alle Strategievektoren, d. h. der Gewinn des einen ist der Verlust des anderen.",
+   "schlagworte": [
+    "Nullsummenspiel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalform",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalform-39481",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-6",
+   "art": "methode",
+   "aussage": "Iterierte Eliminierung: Vermeiden alle Spieler dominierte Strategien und ist das allgemein bekannt, können sich nach deren Streichung weitere Strategien als dominiert erweisen, die dann ebenfalls entfallen.",
+   "schlagworte": [
+    "iterierte Eliminierung",
+    "dominierte Strategie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-7",
+   "art": "formel",
+   "aussage": "Ein Gleichgewicht ist ein Vektor wechselseitig bester Antworten: Für jeden Spieler i gilt `u_i(s^*) \\geq u_i(s_i, s^*_{-i})` für alle seine Strategien `s_i`, wobei `s^*_{-i}` die Gleichgewichtsstrategien der anderen bezeichnet.",
+   "schlagworte": [
+    "beste Antwort",
+    "Gleichgewichtsbedingung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-8",
+   "art": "definition",
+   "aussage": "Eine Strategie ist strikt dominant, wenn sie gegen jede Strategienkombination der Mitspieler eine höhere Auszahlung bringt als jede andere eigene Strategie. Spielen alle Spieler dominante Strategien, liegt ein Gleichgewicht vor, weil eine dominante Strategie stets beste Antwort ist.",
+   "schlagworte": [
+    "dominante Strategie",
+    "Gleichgewicht in dominanten Strategien"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-9",
+   "art": "definition",
+   "aussage": "Im Nash-Gleichgewicht verhält sich jeder Spieler optimal, wenn man die Strategien der anderen als gegeben annimmt.",
+   "schlagworte": [
+    "Nash-Gleichgewicht",
+    "Definition"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nash-Gleichgewicht",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nash-gleichgewicht-37944",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-10",
+   "art": "definition",
+   "aussage": "Im Nash-Gleichgewicht spielt jeder eine beste Antwort; keiner hat einen Anreiz, einseitig abzuweichen. Gleichgewichte lassen sich als sich selbst bestätigende Verhaltenserwartungen deuten.",
+   "schlagworte": [
+    "beste Antwort",
+    "einseitige Abweichung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-11",
+   "art": "definition",
+   "aussage": "Existenz (Nash): Jede gemischte Erweiterung eines endlichen Spiels besitzt mindestens ein Gleichgewicht.",
+   "schlagworte": [
+    "Existenz",
+    "gemischte Strategien"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Spieltheorie",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/spieltheorie-46576",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-12",
+   "art": "methode",
+   "aussage": "Grundbeispiel: Getrennt verhörte Gefangene mit Kronzeugenregelung; Gestehen ist für jeden einzeln vorteilhaft, sodass alle gestehen, obwohl gemeinsames Leugnen für alle besser wäre.",
+   "schlagworte": [
+    "Kronzeugenregelung",
+    "Beispiel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gefangenendilemma",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gefangenendilemma-35414",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-13",
+   "art": "definition",
+   "aussage": "Im Gefangenendilemma ist Gestehen für jeden Gefangenen die dominante Strategie; es gibt ein Gleichgewicht, das aber gesellschaftlich nicht optimal ist, weil gemeinsames Leugnen alle besserstellen würde.",
+   "schlagworte": [
+    "dominante Strategie",
+    "Gleichgewicht",
+    "nicht pareto-optimal"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gefangenendilemma",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gefangenendilemma-35414",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-14",
+   "art": "formel",
+   "aussage": "Typische Auszahlungsordnung im symmetrischen Gefangenendilemma (Auszahlungen als Nutzen): `T > R > P > S` mit T = Versuchung (allein abweichen), R = Belohnung (beide kooperieren), P = Strafe (beide weichen ab), S = Auszahlung des allein Kooperierenden.",
+   "schlagworte": [
+    "Auszahlungsordnung",
+    "T > R > P > S"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "nash-gleichgewicht-uebungen-15",
+   "art": "definition",
+   "aussage": "Im Gefangenendilemma führt individuell rationales Verhalten zu einem für die Gruppe nicht pareto-optimalen Gleichgewicht; Kartelle sind ein wirtschaftliches Beispiel. Kooperation kann durch wiederholte Interaktion oder externe Sanktionen erreicht werden.",
+   "schlagworte": [
+    "Gefangenendilemma",
+    "Kartellstabilität",
+    "Spieltheorie"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gefangenendilemma",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gefangenendilemma-35414",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

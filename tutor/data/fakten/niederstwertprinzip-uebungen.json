@@ -1,0 +1,214 @@
+{
+ "thema": "niederstwertprinzip-uebungen",
+ "name": "Niederstwertprinzip üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "niederstwertprinzip-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Vermögensgegenstände dürfen höchstens mit den Anschaffungs- oder Herstellungskosten, vermindert um planmäßige und außerplanmäßige Abschreibungen, angesetzt werden.",
+   "schlagworte": [
+    "Anschaffungskostenprinzip",
+    "Obergrenze"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Anlagevermögen (gemildertes Niederstwertprinzip): Bei voraussichtlich dauernder Wertminderung muss auf den niedrigeren beizulegenden Wert abgeschrieben werden; bei Finanzanlagen darf auch bei nicht dauernder Wertminderung abgeschrieben werden (Wahlrecht).",
+   "schlagworte": [
+    "gemildertes Niederstwertprinzip",
+    "dauernde Wertminderung",
+    "Finanzanlagen"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Umlaufvermögen (strenges Niederstwertprinzip): Maßgeblich ist der Börsen- oder Marktpreis am Abschlussstichtag; ist er nicht feststellbar, der niedrigere beizulegende Wert. Abzuschreiben ist, wenn dieser Wert unter den Anschaffungs- oder Herstellungskosten liegt.",
+   "schlagworte": [
+    "strenges Niederstwertprinzip",
+    "Börsenpreis",
+    "Marktpreis",
+    "Umlaufvermögen"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 4",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-4",
+   "art": "formel",
+   "aussage": "Wertansatz im Umlaufvermögen: `Bilanzansatz = \\min(AK/HK;\\ Börsen-\\ oder\\ Marktpreis)`.",
+   "schlagworte": [
+    "Wertansatz",
+    "Minimum"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 1 und 4",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Fallen die Gründe für einen niedrigeren Ansatz weg, darf dieser nicht beibehalten werden (Wertaufholungsgebot); eine Ausnahme gilt für einen entgeltlich erworbenen Geschäfts- oder Firmenwert.",
+   "schlagworte": [
+    "Wertaufholung",
+    "Zuschreibung",
+    "Geschäftswert"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 5",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Steuerlich kann bei voraussichtlich dauernder Wertminderung der niedrigere Teilwert angesetzt werden (Wahlrecht); der Teilwert ist der Betrag, den ein Erwerber des ganzen Betriebs für das einzelne Wirtschaftsgut ansetzen würde.",
+   "schlagworte": [
+    "Teilwert",
+    "Steuerbilanz",
+    "Wahlrecht"
+   ],
+   "quelle": {
+    "name": "EStG § 6 Abs. 1 Nr. 1 und 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Gemildertes Niederstwertprinzip (Anlagevermögen): Abwertung nur bei voraussichtlich dauernder Wertminderung, bei Finanzanlagen wahlweise auch bei vorübergehender; strenges Niederstwertprinzip (Umlaufvermögen): stets der niedrigste der möglichen Werte.",
+   "schlagworte": [
+    "gemildert",
+    "streng",
+    "Anlagevermögen",
+    "Umlaufvermögen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Niederstwertprinzip",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/niederstwertprinzip-38788",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-8",
+   "art": "gesetz",
+   "aussage": "Außerplanmäßige Abschreibungen im Anlagevermögen sind unabhängig davon vorzunehmen, ob die Nutzung zeitlich begrenzt ist; sie betreffen also auch nicht abnutzbare Güter wie Grundstücke.",
+   "schlagworte": [
+    "außerplanmäßig",
+    "Grundstück",
+    "nicht abnutzbar"
+   ],
+   "quelle": {
+    "name": "HGB § 253",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-9",
+   "art": "gesetz",
+   "aussage": "Außerplanmäßige Abschreibungen auf Anlagevermögen sind in der GuV gesondert auszuweisen oder im Anhang anzugeben.",
+   "schlagworte": [
+    "Ausweis",
+    "GuV",
+    "Anhang"
+   ],
+   "quelle": {
+    "name": "HGB § 277",
+    "url": "https://www.gesetze-im-internet.de/hgb/__277.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-10",
+   "art": "definition",
+   "aussage": "Das Wertaufholungsgebot gilt seit dem BilMoG rechtsformunabhängig für Einzelkaufleute, Personen- und Kapitalgesellschaften; ausgenommen ist der Geschäfts- oder Firmenwert.",
+   "schlagworte": [
+    "Wertaufholung",
+    "BilMoG",
+    "rechtsformunabhängig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wertaufholungsgebot",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wertaufholungsgebot-47608",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-11",
+   "art": "methode",
+   "aussage": "Beispiel Umlaufvermögen: Waren mit AK 12.000 €, Marktpreis am Stichtag 9.500 € → Abschreibung 2.500 €, Ansatz 9.500 €. Steigt der Wert im Folgejahr auf 13.000 €, wird um 2.500 € bis höchstens auf die AK zugeschrieben.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Umlaufvermögen",
+    "Zuschreibung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-12",
+   "art": "methode",
+   "aussage": "Beispiel Anlagevermögen: Maschine mit Buchwert 40.000 €, beizulegender Wert dauerhaft 30.000 € → außerplanmäßige Abschreibung 10.000 €; wäre die Minderung nur vorübergehend, ist die Abschreibung bei Sachanlagen nicht zulässig.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Anlagevermögen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Vermögensgegenstände und Schulden sind zum Abschlussstichtag einzeln zu bewerten; der Niederstwerttest erfolgt daher für jeden Posten getrennt.",
+   "schlagworte": [
+    "Einzelbewertung",
+    "Stichtag"
+   ],
+   "quelle": {
+    "name": "HGB § 252",
+    "url": "https://www.gesetze-im-internet.de/hgb/__252.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "niederstwertprinzip-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Bei der direkten Abschreibung wird der Wertansatz des Anlageguts auf der Aktivseite unmittelbar um die Abschreibung gemindert. Bei der indirekten Abschreibung bleibt das Anlagegut mit den vollen Anschaffungskosten stehen, die Abschreibung wird auf einem Wertberichtigungskonto passiviert („Abschreibungen an Wertberichtigungen“); in der Bilanz von Kapitalgesellschaften ist ein solcher Ausweis nicht mehr zulässig.",
+   "schlagworte": [
+    "direkte Abschreibung",
+    "indirekte Abschreibung",
+    "Wertberichtigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: indirekte Abschreibung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/indirekte-abschreibung-34957",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

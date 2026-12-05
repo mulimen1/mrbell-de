@@ -1,0 +1,192 @@
+{
+ "thema": "betriebsergebnis-uebungen",
+ "name": "Betriebsergebnis üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "betriebsergebnis-uebungen-1",
+   "art": "formel",
+   "aussage": "Betriebsergebnis = Betriebserträge (Leistungen/Erlöse) - Kosten.",
+   "schlagworte": [
+    "Formel",
+    "Leistungen",
+    "Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsergebnis",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsergebnis-29672",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Betriebsergebnis und neutrales Ergebnis ergeben zusammen das Unternehmensergebnis; die Abgrenzungsrechnung ist im IKR in Kontenklasse 9 verankert.",
+   "schlagworte": [
+    "Unternehmensergebnis",
+    "neutrales Ergebnis",
+    "IKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsergebnis",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsergebnis-29672",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Neutrale Aufwendungen (betriebsfremd, außerordentlich, periodenfremd) gehören nicht zu den Kosten und bleiben im neutralen Ergebnis.",
+   "schlagworte": [
+    "neutraler Aufwand"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: neutrale Aufwendungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/neutrale-aufwendungen-39198",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-4",
+   "art": "formel",
+   "aussage": "Unternehmensergebnis = Betriebsergebnis + neutrales Ergebnis (neutrale Erträge - neutrale Aufwendungen).",
+   "schlagworte": [
+    "neutrales Ergebnis",
+    "Überleitung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Zusatzkosten (z. B. kalkulatorischer Unternehmerlohn) mindern das Betriebsergebnis der Kostenrechnung, nicht aber das Ergebnis der Finanzbuchhaltung.",
+   "schlagworte": [
+    "Zusatzkosten",
+    "kalkulatorisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kosten-39327",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Neutrale Aufwendungen lassen sich gliedern in betriebsfremde, außerordentliche (z. B. Verluste aus Anlagenverkäufen), periodenfremde (z. B. Steuernachzahlungen) und bewertungsbedingte neutrale Aufwendungen; ihre Abgrenzung erfolgt im IKR in Klasse 9 (Kontengruppen 90/91).",
+   "schlagworte": [
+    "neutrale Aufwendungen",
+    "außerordentlich",
+    "IKR Klasse 9"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: neutrale Aufwendungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/neutrale-aufwendungen-39198",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Sachliche Abgrenzung zwischen Finanzbuchhaltung und Kostenrechnung: Grundkosten sind Kosten, die mit gleichem Wert auch Aufwand sind; Anderskosten sind aufwandsgleich, aber anders bewertet; Zusatzkosten sind Kosten ohne Aufwand; neutrale Aufwendungen sind Aufwand ohne Kosten.",
+   "schlagworte": [
+    "Grundkosten",
+    "Anderskosten",
+    "Zusatzkosten",
+    "Abgrenzungsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Abgrenzung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abgrenzung-30171",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-8",
+   "art": "definition",
+   "aussage": "Anderskosten werden aus Aufwendungen abgeleitet, aber in anderer Höhe angesetzt, z. B. kalkulatorische statt bilanzieller Abschreibungen oder kalkulatorische Zinsen statt Fremdkapitalzinsen.",
+   "schlagworte": [
+    "Anderskosten",
+    "kalkulatorische Abschreibungen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anderskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anderskosten-29278",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-9",
+   "art": "definition",
+   "aussage": "Gesamtkostenverfahren: Alle Kosten bzw. Aufwendungen einer Periode werden allen Erlösen bzw. Erträgen gegenübergestellt, einschließlich der Erträge aus Bestandserhöhungen an Halb- und Fertigfabrikaten und selbsterstellten Anlagen.",
+   "schlagworte": [
+    "Gesamtkostenverfahren",
+    "Bestandsveränderungen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gesamtkostenverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gesamtkostenverfahren-35681",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-10",
+   "art": "definition",
+   "aussage": "Umsatzkostenverfahren: Den Umsatzerlösen werden nur die Kosten der zur Erzielung dieser Umsätze erbrachten Leistungen (Umsatzkosten) gegenübergestellt; Kosten für Bestandsmehrungen werden ausgegrenzt.",
+   "schlagworte": [
+    "Umsatzkostenverfahren",
+    "Umsatzkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Umsatzkostenverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/umsatzkostenverfahren-48361",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-11",
+   "art": "formel",
+   "aussage": "Betriebsergebnis in der Kostenrechnung: GKV `BE = Umsatzerlöse + Bestandserhöhungen - Gesamtkosten`; UKV `BE = Umsatzerlöse - Umsatzkosten`. Beispiel: Umsatz 800.000 EUR, Bestandserhöhung 30.000 EUR (zu Herstellkosten), Gesamtkosten 750.000 EUR → BE 80.000 EUR; UKV: Umsatzkosten 720.000 EUR → BE 80.000 EUR. Direct Costing: `BE = \\sum DB - K_f`, z. B. 3.000 Stück · 20 EUR DB − 50.000 EUR Fixkosten = 10.000 EUR.",
+   "schlagworte": [
+    "GKV UKV Formel",
+    "Rechenbeispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-12",
+   "art": "formel",
+   "aussage": "Ergebnisüberleitung: Erträge 575.000 EUR (davon 15.000 EUR neutral), Aufwendungen 450.000 EUR (davon 20.000 EUR neutral), Zusatzkosten 60.000 EUR → Kosten 490.000 EUR, Betriebsergebnis 70.000 EUR; neutrales Ergebnis −5.000 EUR; Korrektur Zusatzkosten +60.000 EUR; Unternehmensergebnis 70.000 − 5.000 + 60.000 = 125.000 EUR = 575.000 − 450.000.",
+   "schlagworte": [
+    "Ergebnistabelle",
+    "Rechenbeispiel",
+    "Abgrenzungsrechnung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "betriebsergebnis-uebungen-13",
+   "art": "methode",
+   "aussage": "Im Industriekontenrahmen (IKR) erfolgt die Abgrenzung in Klasse 9 (Kontengruppe 90 betriebsfremde, 91 kostenrechnerische Korrekturen).",
+   "schlagworte": [
+    "IKR",
+    "Klasse 9"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Abgrenzung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abgrenzung-30171",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

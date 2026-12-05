@@ -1,0 +1,175 @@
+{
+ "thema": "teilkostenrechnung-uebungen",
+ "name": "Vollkosten und Teilkostenrechnung üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "teilkostenrechnung-uebungen-1",
+   "art": "abgrenzung",
+   "aussage": "Die Vollkostenrechnung verteilt sämtliche Kosten auf die Kostenträger, die Teilkostenrechnung nur einen Teil (variable Kosten und/oder Einzelkosten).",
+   "schlagworte": [
+    "Vollkosten",
+    "Teilkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Teilkostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/teilkostenrechnung-47700",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-2",
+   "art": "definition",
+   "aussage": "Die Vollkostenrechnung verteilt sämtliche im Unternehmen anfallenden Kosten auf die Kostenträger und deren Einheiten.",
+   "schlagworte": [
+    "Vollkostenrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vollkostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vollkostenrechnung-47146",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-3",
+   "art": "methode",
+   "aussage": "Hauptzwecke der Vollkostenrechnung sind Preiskalkulation und Preisbeurteilung sowie darauf aufbauend die Programmplanung.",
+   "schlagworte": [
+    "Preiskalkulation",
+    "Programmplanung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vollkostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vollkostenrechnung-47146",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Kritik an der Vollkostenrechnung: keine Trennung fixer und variabler Kosten, Vernachlässigung betrieblicher Engpässe, vielstufige Gemeinkostenschlüsselung; deshalb ungeeignet für viele kurzfristige Entscheidungen.",
+   "schlagworte": [
+    "Kritik",
+    "Schlüsselung",
+    "Kostenauflösung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Vollkostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/vollkostenrechnung-47146",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-5",
+   "art": "methode",
+   "aussage": "Direct Costing zieht von den Erlösen nur die variablen Kosten ab und behandelt alle Fixkosten als ein Block; Schwäche ist der Informationsverlust bei direkt zurechenbaren Fixkosten.",
+   "schlagworte": [
+    "Fixkostenblock",
+    "Direct Costing"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Direct Costing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/direct-costing-29646",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Langfristig müssen die Preise die Vollkosten decken; kurzfristig kann auf die Deckung der Fixkosten verzichtet werden (Preisuntergrenze).",
+   "schlagworte": [
+    "Preisuntergrenze",
+    "langfristig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-7",
+   "art": "definition",
+   "aussage": "Deckungsbeitragsrechnungen sind Bruttoerfolgsrechnungen auf Basis der Trennung fixer und variabler Kosten: Von den Umsatzerlösen eines Bezugsobjekts werden die variablen Kosten abgezogen und der Deckungsbeitrag mit den Fixkosten verglichen.",
+   "schlagworte": [
+    "Deckungsbeitragsrechnung",
+    "Bruttoerfolgsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitragsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitragsrechnung-29843",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Fixkostendeckungsrechnung erweitert das Direct Costing um eine Schichtung der Fixkosten (z. B. Erzeugnis-, Erzeugnisgruppen-, Spartenfixkosten) und weist dadurch mehrere Deckungsbeitragsstufen aus.",
+   "schlagworte": [
+    "stufenweise Fixkostendeckungsrechnung",
+    "Fixkostenschichten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Fixkostendeckungsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fixkostendeckungsrechnung-36305",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-9",
+   "art": "definition",
+   "aussage": "Der Deckungsbeitrag ist die Differenz von Erlös und variablen Kosten; die Summe aller Deckungsbeiträge dient der Deckung der Fixkosten und darüber hinaus dem Periodengewinn.",
+   "schlagworte": [
+    "Deckungsbeitrag",
+    "Fixkostendeckung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Weichen Produktion und Absatz voneinander ab, unterscheiden sich die Periodenergebnisse: Bei Lageraufbau weist die Vollkostenrechnung ein höheres Ergebnis aus als die Teilkostenrechnung, weil anteilige Fixkosten in den Beständen stecken; bei Lagerabbau ist es umgekehrt, bei Produktion = Absatz gleich.",
+   "schlagworte": [
+    "Bestandsveränderung",
+    "Periodenerfolg"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-11",
+   "art": "formel",
+   "aussage": "Im Direct Costing: Betriebsergebnis = Summe der Deckungsbeiträge - Summe der fixen Kosten.",
+   "schlagworte": [
+    "Direct Costing",
+    "Deckungsbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Direct Costing",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/direct-costing-29646",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "teilkostenrechnung-uebungen-12",
+   "art": "methode",
+   "aussage": "Kurzfristig sind es die variablen Kosten; auf die Deckung der Fixkosten kann kurzfristig verzichtet werden, sofern dies keine Auswirkungen auf die Preispolitik hat.",
+   "schlagworte": [
+    "kurzfristig",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

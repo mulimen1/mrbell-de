@@ -1,0 +1,119 @@
+{
+ "slug": "bezugsrecht-uebungen",
+ "name": "Bezugsrecht Übungen",
+ "title": "Bezugsrecht berechnen: Übungen mit Lösungen",
+ "meta": "Bezugsrecht und Kapitalerhöhung berechnen: 6 Aufgaben mit Lösung zu Bezugsverhältnis, Bezugsrechtswert, Mischkurs, Opération blanche und Mittelzufluss.",
+ "h1": "Kapitalerhöhung und Bezugsrecht berechnen: Übungen mit Lösungen",
+ "kurz": "Das Bezugsrecht berechnest du mit \\( \\text{BR} = (\\text{Kurs} \\text{alt} - \\text{Ausgabekurs}) \\div (\\text{B} + 1) \\), wobei B das Bezugsverhältnis aus alten zu neuen Aktien ist. Der Kurs sinkt nach der Kapitalerhöhung auf den Mischkurs, der Altaktionär wird durch den Wert des Bezugsrechts ausgeglichen. Hier findest du 6 Aufgaben mit Lösungsweg: Bezugsverhältnis, Bezugsrechtswert, Mischkurs, Opération blanche, Mittelzufluss mit Buchung und Ausgabekurs rückwärts.",
+ "keywords": [
+  "Bezugsrecht berechnen",
+  "Bezugsrecht Übungen mit Lösungen",
+  "Kapitalerhöhung Aufgaben",
+  "Bezugsverhältnis berechnen",
+  "Wert des Bezugsrechts Formel",
+  "Opération blanche Beispiel",
+  "Mischkurs Kapitalerhöhung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln für Bezugsrecht und Kapitalerhöhung",
+   "html": "<p>Bei der ordentlichen Kapitalerhöhung gibt die AG neue (junge) Aktien aus. Damit die Altaktionäre nicht an Einfluss und Vermögen verlieren, haben sie ein Bezugsrecht: Sie dürfen die jungen Aktien im Verhältnis ihres bisherigen Anteils beziehen. Die Grundlagen stehen auf der Seite <a href=\"/lernen/kapitalerhoehung\">Kapitalerhöhung</a>, für die Aufgaben brauchst du nur diese Bausteine:</p><div class=\"formel\">\\( B = \\frac{\\text{alte Aktien}}{\\text{neue Aktien}} \\qquad BR = \\frac{K_{alt} - K_{neu}}{B + 1} \\qquad K_m = \\frac{m \\cdot K_{alt} + n \\cdot K_{neu}}{m + n} \\)</div><p>Dabei ist B das Bezugsverhältnis, BR der rechnerische Wert eines Bezugsrechts, \\( K_{alt} \\) der Kurs vor der Kapitalerhöhung, \\( K_{neu} \\) der Ausgabekurs der jungen Aktien, m die Zahl der alten und n die Zahl der neuen Aktien.</p><table><thead><tr><th>Größe</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Bezugsverhältnis</td><td>Alte \\( \\text{Aktien} \\div \\text{neue} \\) Aktien, oder \\( (\\text{Altes} \\text{Grundkapital}) \\div (\\text{Erhöhungsbetrag}) \\)</td></tr><tr><td>Bezugsrechtswert</td><td>\\( (\\text{Kurs} \\text{alt} - \\text{Ausgabekurs}) \\div (\\text{B} + 1) \\)</td></tr><tr><td>Mischkurs (Mittelkurs)</td><td>Börsenwert alt plus Mittelzufluss, geteilt durch alle Aktien</td></tr><tr><td>Probe</td><td>Kurs alt − Mischkurs = Bezugsrechtswert</td></tr><tr><td>Mittelzufluss</td><td>Neue Aktien × Ausgabekurs; Nennwert ins Grundkapital, Rest ins Agio</td></tr></tbody></table><div class=\"merke\">Das Bezugsrecht gleicht die Kursverwässerung aus: Der Kurs sinkt auf den Mischkurs, dafür erhält der Altaktionär pro Aktie ein Recht im Wert von BR. Nimmt er teil oder verkauft er die Rechte, bleibt sein Vermögen unverändert.</div><p>Alle Aufgaben verwenden dieselbe AG: Grundkapital 20 Mio. € in Stückaktien mit 5 € anteiligem Betrag, Börsenkurs 90 €, Ausgabekurs der jungen Aktien 65 €. Eine Ausgabe unter dem Nennbetrag wäre unzulässig, 65 € liegen deutlich darüber.</p>"
+  },
+  {
+   "h2": "Bezugsverhältnis und Bezugsrechtswert (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Die AG erhöht ihr Grundkapital von 20 Mio. € auf 25 Mio. €. Der Nennbetrag je Aktie beträgt 5 €. Wie lautet das Bezugsverhältnis? Wie viele junge Aktien kann ein Aktionär mit 600 Aktien beziehen, und was muss er dafür zahlen (Ausgabekurs 65 €)?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Alte Aktien</td><td>\\( 20.000.000 \\div 5 \\)</td><td>4.000.000</td></tr><tr><td>Neue Aktien</td><td>\\( (25.000.000 - 20.000.000) \\div 5 \\)</td><td>1.000.000</td></tr><tr><td>Bezugsverhältnis</td><td>4.000.000 : 1.000.000</td><td><strong>4 : 1</strong></td></tr><tr><td>Neue Aktien für 600 alte</td><td>\\( 600 \\div 4 \\)</td><td>150</td></tr><tr><td>Zuzahlung</td><td>150 × 65 €</td><td>9.750,00 €</td></tr></tbody></table><p>Auf vier alte Aktien entfällt eine junge. Der Aktionär braucht 4 Bezugsrechte für eine neue Aktie.</p></div><h3>Aufgabe 2</h3><p>Der Kurs der alten Aktie liegt bei 90 €, der Ausgabekurs bei 65 €. Berechne den rechnerischen Wert des Bezugsrechts.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><div class=\"formel\">\\( BR = \\frac{90 - 65}{4 + 1} = \\frac{25}{5} = 5\\,€ \\)</div><p>Ein Bezugsrecht ist rechnerisch <strong>5,00 €</strong> wert. Der Wert ist der Teil des Kursvorteils, der auf jede alte Aktie entfällt: Der Vorteil von 25 € je junge Aktie verteilt sich auf 4 Rechte und die junge Aktie selbst.</p></div>"
+  },
+  {
+   "h2": "Mischkurs und Vermögenswirkung (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne den Mischkurs nach der Kapitalerhöhung und zeige, dass ein Aktionär mit 600 Aktien durch die Maßnahme nichts verliert, wenn er seine Bezugsrechte verkauft.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Börsenwert vorher</td><td>4.000.000 × 90 €</td><td>360.000.000 €</td></tr><tr><td>+ Mittelzufluss</td><td>1.000.000 × 65 €</td><td>65.000.000 €</td></tr><tr><td>= Börsenwert nachher</td><td></td><td>425.000.000 €</td></tr><tr><td>Mischkurs</td><td>\\( 425.000.000 \\div 5.000.000 \\)</td><td><strong>85,00 €</strong></td></tr></tbody></table><p>Kontrolle: 90 € − 85 € = 5 €, das ist der Bezugsrechtswert aus Aufgabe 2.</p><table><thead><tr><th>Aktionär mit 600 Aktien</th><th>Rechnung</th><th>Vermögen</th></tr></thead><tbody><tr><td>Vorher</td><td>600 × 90 €</td><td>54.000 €</td></tr><tr><td>Nachher ohne Bezug, Rechte nicht verkauft</td><td>600 × 85 €</td><td>51.000 €</td></tr><tr><td>Nachher mit Verkauf der Rechte</td><td>600 × 85 € + 600 × 5 €</td><td>54.000 €</td></tr><tr><td>Nachher mit Bezug von 150 jungen Aktien</td><td>750 × 85 € − 150 × 65 €</td><td>54.000 €</td></tr></tbody></table><p>Wer nichts tut, verliert 3.000 €: Die Rechte verfallen wertlos, das ist die Kapitalverwässerung. In den beiden anderen Fällen bleibt das Vermögen bei 54.000 €.</p></div>"
+  },
+  {
+   "h2": "Opération blanche (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Aktionär besitzt 170 Aktien. Er möchte junge Aktien beziehen, aber ohne zusätzliches Geld einzusetzen: Die Zuzahlung soll genau aus dem Verkauf eines Teils seiner Bezugsrechte kommen (Opération blanche). Wie viele junge Aktien erhält er, wie viele Rechte verkauft er?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Sei n die Zahl der jungen Aktien. Für sie braucht er \\( 4n \\) Rechte und muss \\( 65n \\) € zahlen. Die übrigen \\( 170 - 4n \\) Rechte verkauft er zu je 5 €:</p><div class=\"formel\">\\( (170 - 4n) \\cdot 5 = 65 \\cdot n \\;\\Rightarrow\\; 850 - 20n = 65n \\;\\Rightarrow\\; n = \\frac{850}{85} = 10 \\)</div><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Junge Aktien</td><td>n</td><td>10</td></tr><tr><td>Rechte für den Bezug</td><td>10 × 4</td><td>40</td></tr><tr><td>Rechte verkauft</td><td>170 − 40</td><td>130</td></tr><tr><td>Erlös aus Rechteverkauf</td><td>130 × 5 €</td><td>650 €</td></tr><tr><td>Zuzahlung</td><td>10 × 65 €</td><td>650 €</td></tr></tbody></table><p>Beide Beträge sind 650 €, die Rechnung geht ohne Zuzahlung auf. Der Aktionär hat danach 180 Aktien und kein Geld nachgeschossen. Der Nenner 85 ist der Kurs nach der Kapitalerhöhung, also der Mischkurs: \\( n = m \\cdot BR \\,/\\, K_m \\).</p></div>"
+  },
+  {
+   "h2": "Mittelzufluss und Buchung (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Wie viel Geld fließt der AG durch die Kapitalerhöhung zu? Wie hoch ist das Grundkapital danach, und wie bucht die AG die Ausgabe der jungen Aktien?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Mittelzufluss = 1.000.000 × 65 € = <strong>65.000.000 €</strong>. Davon gehören 1.000.000 × 5 € = 5.000.000 € zum Grundkapital, der Rest ist Agio nach § 272 Abs. 2 Nr. 1 HGB und geht in die Kapitalrücklage: 60.000.000 €.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>65.000.000,00 €</td><td>Gezeichnetes Kapital</td><td>5.000.000,00 €</td></tr><tr><td></td><td></td><td>Kapitalrücklage</td><td>60.000.000,00 €</td></tr></tbody></table><p>Das Grundkapital steigt von 20 Mio. € auf 25 Mio. €. Das Eigenkapital wächst insgesamt um die vollen 65 Mio. €, nicht nur um den Nennbetrag. Zur Einordnung der Rücklagen: <a href=\"/lernen/ruecklagen\">Rücklagen</a>.</p></div>"
+  },
+  {
+   "h2": "Ausgabekurs rückwärts (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Eine andere AG hat einen Aktienkurs von 60 €. Das Bezugsverhältnis beträgt 5 : 1, der Bezugsrechtswert soll 2 € betragen. Zu welchem Ausgabekurs müssen die jungen Aktien angeboten werden? Wie hoch ist der Mischkurs?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Formel wird nach dem Ausgabekurs umgestellt:</p><div class=\"formel\">\\( K_{neu} = K_{alt} - BR \\cdot (B + 1) = 60 - 2 \\cdot 6 = 48\\,€ \\)</div><p>Der Ausgabekurs liegt bei <strong>48 €</strong>. Der Mischkurs beträgt 60 − 2 = <strong>58 €</strong>; Probe über die Formel: \\( (5 \\cdot 60 + 48) \\div 6 = 58 \\) €.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtung des Kurses:</strong> Der Mischkurs liegt immer zwischen Ausgabekurs und altem Kurs. Liegt er außerhalb, ist die Rechnung falsch.</li><li><strong>Probe:</strong> Kurs alt − Mischkurs muss den Bezugsrechtswert ergeben.</li><li><strong>Bezugsverhältnis:</strong> Nenne zuerst die alten, dann die neuen Aktien (4 : 1). Der Wert BR teilt durch B + 1, nicht durch B.</li><li><strong>Rechtsfragen:</strong> Das Bezugsrecht kann nur im Erhöhungsbeschluss mit Dreiviertelmehrheit ausgeschlossen werden. Mehr zu den Arten steht unter <a href=\"/lernen/finanzierungsarten\">Finanzierungsarten</a>.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Bezugsverhältnis</td><td>4 : 1 · 150 junge Aktien · 9.750 €</td></tr><tr><td>2</td><td>Bezugsrechtswert</td><td>5,00 €</td></tr><tr><td>3</td><td>Mischkurs und Vermögen</td><td>85,00 € · Vermögen unverändert 54.000 €</td></tr><tr><td>4</td><td>Opération blanche</td><td>10 junge Aktien · 130 Rechte verkauft</td></tr><tr><td>5</td><td>Mittelzufluss</td><td>65 Mio. € · Agio 60 Mio. €</td></tr><tr><td>6</td><td>Ausgabekurs rückwärts</td><td>48 € · Mischkurs 58 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Das Bezugsverhältnis falsch herum angeben. Zuerst stehen die alten, dann die neuen Aktien: 4 : 1 heißt vier alte für eine junge.",
+  "Im Nenner der Bezugsrechtsformel nur B statt B + 1 verwenden. Die junge Aktie zählt mit.",
+  "Den Mittelzufluss als Zuwachs des Grundkapitals buchen. Nur der Nennbetrag geht ins Grundkapital, das Agio in die Kapitalrücklage.",
+  "Vergessen, dass nicht ausgeübte oder nicht verkaufte Bezugsrechte verfallen. Dann erleidet der Altaktionär einen echten Vermögensverlust.",
+  "Den Mischkurs als einfachen Durchschnitt aus altem Kurs und Ausgabekurs berechnen. Gewichtet wird mit der Zahl der alten und neuen Aktien."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Wert eines Bezugsrechts?",
+   "a": "Mit \\( \\text{BR} = (\\text{Kurs} \\text{alt} - \\text{Ausgabekurs}) \\div (\\text{B} + 1) \\). Bei Kurs 90 €, Ausgabekurs 65 € und Bezugsverhältnis 4 : 1 ergibt das \\( 25 \\div 5 = 5 \\) € je Bezugsrecht."
+  },
+  {
+   "q": "Was ist das Bezugsverhältnis?",
+   "a": "Es gibt an, wie viele alte Aktien zum Bezug einer jungen Aktie berechtigen. Es folgt aus dem Verhältnis von altem Grundkapital zum Erhöhungsbetrag, bei 20 auf 25 Mio. € also 4 : 1."
+  },
+  {
+   "q": "Was bedeutet Opération blanche?",
+   "a": "Der Aktionär verkauft so viele Bezugsrechte, dass der Erlös genau die Zuzahlung für die jungen Aktien deckt. Er bezieht neue Aktien, ohne zusätzliches Geld einzusetzen."
+  },
+  {
+   "q": "Warum sinkt der Kurs nach der Kapitalerhöhung?",
+   "a": "Die jungen Aktien werden meist unter dem Börsenkurs ausgegeben. Dadurch sinkt der Durchschnittskurs auf den Mischkurs. Das Bezugsrecht gleicht diese Verwässerung für die Altaktionäre aus."
+  },
+  {
+   "q": "Wie bucht man das Agio bei einer Kapitalerhöhung?",
+   "a": "Der Nennbetrag der jungen Aktien geht ins Gezeichnete Kapital, der Mehrbetrag über dem Nennbetrag als Agio in die Kapitalrücklage nach § 272 Abs. 2 Nr. 1 HGB."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Kurs alt 120 €, Ausgabekurs 100 €, Bezugsverhältnis 3 : 1. Wie hoch ist der Bezugsrechtswert?",
+   "o": [
+    "6,67 €",
+    "5 €",
+    "4 €",
+    "20 €"
+   ],
+   "r": 1,
+   "e": "\\( (120 - 100) \\div (3 + 1) = 20 \\div 4 = 5 \\) €."
+  },
+  {
+   "q": "Wohin wird das Agio bei der Ausgabe junger Aktien gebucht?",
+   "o": [
+    "Gezeichnetes Kapital",
+    "Gewinnrücklage",
+    "Sonstige Verbindlichkeiten",
+    "Kapitalrücklage"
+   ],
+   "r": 3,
+   "e": "Der Betrag über dem Nennbetrag ist nach § 272 Abs. 2 Nr. 1 HGB als Kapitalrücklage auszuweisen."
+  },
+  {
+   "q": "Grundkapital steigt von 12 auf 15 Mio. €. Wie lautet das Bezugsverhältnis?",
+   "o": [
+    "4 : 1",
+    "5 : 1",
+    "3 : 1",
+    "1 : 4"
+   ],
+   "r": 0,
+   "e": "Altes Kapital 12 Mio., Erhöhung 3 Mio.: \\( 12 \\div 3 = 4 \\), also 4 : 1."
+  }
+ ],
+ "verwandt": [
+  "kapitalerhoehung",
+  "aktiengesellschaft",
+  "ruecklagen",
+  "finanzierungsarten",
+  "eigenkapitalquote"
+ ],
+ "ask": "die Kapitalerhöhung und das Bezugsrecht – mit Übungsaufgaben zu Bezugsverhältnis, Bezugsrechtswert, Mischkurs und Opération blanche"
+}

@@ -1,0 +1,189 @@
+{
+ "thema": "portfolio-uebungen",
+ "name": "Portfoliotheorie üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "portfolio-uebungen-1",
+   "art": "abgrenzung",
+   "aussage": "Verteilt ein Investor einen festen Betrag auf mehrere Wertpapiere, sinkt das Risiko (Varianz der Rendite) gegenüber einer Einzelanlage, sofern die Renditen nicht perfekt positiv korreliert sind (Diversifikation).",
+   "schlagworte": [
+    "Diversifikation",
+    "Varianz",
+    "Korrelation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Portfolio Selection",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/portfolio-selection-43717",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Grenzen: Die Anwendung benötigt Schätzungen für Erwartungsrenditen, Varianzen und Kovarianzen, die unsicher sind; der Zeitpunkt von Käufen und Verkäufen bleibt offen.",
+   "schlagworte": [
+    "Schätzrisiko",
+    "Kovarianz",
+    "Grenzen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Portfolio Selection",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/portfolio-selection-43717",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-3",
+   "art": "formel",
+   "aussage": "Erwartete Portfoliorendite: \\mu_p = \\sum_i w_i \\mu_i; Portfoliovarianz: \\sigma_p^2 = \\sum_i \\sum_j w_i w_j \\sigma_i \\sigma_j \\rho_{ij} (w: Gewichte, \\rho: Korrelation).",
+   "schlagworte": [
+    "Portfoliorendite",
+    "Portfoliovarianz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-4",
+   "art": "methode",
+   "aussage": "Effiziente Portfolios sind solche, die bei gegebenem Risiko (Standardabweichung) die höchste erwartete Rendite bzw. bei gegebener Rendite das geringste Risiko liefern (μ-σ-Prinzip).",
+   "schlagworte": [
+    "effiziente Linie",
+    "μ-σ-Prinzip"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-5",
+   "art": "definition",
+   "aussage": "Die Varianz ist die gebräuchlichste Maßzahl für die Streuung einer Verteilung: `\\text{Var}(X) = E\\big((X - EX)^2\\big)`; in der Portfoliotheorie misst sie das Risiko als Schwankung der Rendite.",
+   "schlagworte": [
+    "Varianz",
+    "Streuung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Standardabweichung ist die positive Wurzel aus der Varianz; sie hat dieselbe Dimension wie die Merkmalswerte selbst (bei Renditen also Prozent).",
+   "schlagworte": [
+    "Standardabweichung",
+    "Volatilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Standardabweichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/standardabweichung-43091",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-7",
+   "art": "definition",
+   "aussage": "Der Korrelationskoeffizient nach Bravais-Pearson misst die Stärke des linearen Zusammenhangs und liegt – anders als die Kovarianz – immer zwischen −1 und +1: `\\rho_{XY} = \\frac{\\text{Cov}(X,Y)}{\\sigma_X\\,\\sigma_Y}`.",
+   "schlagworte": [
+    "Korrelation",
+    "Korrelationskoeffizient"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Ein risikoneutraler Entscheider wählt die Alternative mit dem höchsten Erwartungswert; ein risikoscheuer bevorzugt bei gleichem Erwartungswert die risikoärmere, ein risikofreudiger die risikoreichere Alternative.",
+   "schlagworte": [
+    "Risikoneutralität",
+    "Risikoaversion",
+    "Risikofreude"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Risikoaversion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/risikoaversion-44298",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-9",
+   "art": "formel",
+   "aussage": "Zwei-Anlagen-Portfolio: `\\sigma_p^2 = w_1^2\\sigma_1^2 + w_2^2\\sigma_2^2 + 2\\,w_1 w_2\\,\\rho_{12}\\,\\sigma_1\\sigma_2` mit `w_1 + w_2 = 1`.",
+   "schlagworte": [
+    "Portfoliovarianz",
+    "zwei Wertpapiere"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Bei ρ = +1 ist die Portfolio-Standardabweichung der gewichtete Durchschnitt der Einzelrisiken (kein Diversifikationseffekt); je kleiner ρ, desto stärker sinkt das Risiko; bei ρ = −1 lässt sich mit passenden Gewichten ein risikoloses Portfolio bilden.",
+   "schlagworte": [
+    "Korrelation",
+    "Diversifikationseffekt",
+    "perfekte Korrelation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-11",
+   "art": "formel",
+   "aussage": "Bei ρ = −1 ergibt sich die Varianz null für `w_1 = \\frac{\\sigma_2}{\\sigma_1 + \\sigma_2}`; Beispiel: `\\frac{30}{20+30} = 0{,}6`.",
+   "schlagworte": [
+    "Minimum-Varianz",
+    "negative Korrelation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-12",
+   "art": "formel",
+   "aussage": "Sharpe-Ratio: `SR = \\frac{\\mu_p - r_f}{\\sigma_p}` (Überschussrendite je Einheit Risiko); sie entspricht für effiziente Portfolios der Steigung der Kapitalmarktlinie.",
+   "schlagworte": [
+    "Sharpe-Ratio",
+    "Überschussrendite"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "portfolio-uebungen-13",
+   "art": "formel",
+   "aussage": "Kapitalmarktlinie (CML) für effiziente Portfolios: E(R_p) = R_f + \\frac{E(R_m) - R_f}{\\sigma_m} \\cdot \\sigma_p; die Steigung ist der Preis je Risikoeinheit.",
+   "schlagworte": [
+    "CML",
+    "effiziente Portfolios",
+    "Sharpe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Capital Asset Pricing Model (CAPM)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/capital-asset-pricing-model-capm-28840",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

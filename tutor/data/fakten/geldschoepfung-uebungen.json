@@ -1,0 +1,204 @@
+{
+ "thema": "geldschoepfung-uebungen",
+ "name": "Geldschöpfung üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "geldschoepfung-uebungen-1",
+   "art": "definition",
+   "aussage": "Geldpolitik umfasst alle Maßnahmen zur Regelung der Geldversorgung und des Kreditangebots der Banken; vorrangiges Ziel ist die Preisniveaustabilität, da Notenbanken letztlich nur Inflationsprozesse dauerhaft bekämpfen können.",
+   "schlagworte": [
+    "Geldpolitik",
+    "Preisniveaustabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Geldpolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/geldpolitik-34043",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-2",
+   "art": "methode",
+   "aussage": "Instrumente: Offenmarktpolitik, Zins- bzw. Fazilitätenpolitik (Refinanzierung und Einlagen der Banken) und Mindestreservepolitik; operatives Ziel sind meist kurzfristige Geldmarktzinsen.",
+   "schlagworte": [
+    "Offenmarktgeschäfte",
+    "ständige Fazilitäten",
+    "Mindestreserve"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Geldpolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/geldpolitik-34043",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Expansive Geldpolitik soll die Konjunktur beleben und wirkt mittelfristig vor allem preissteigernd; kontraktive (restriktive) Geldpolitik erhöht die Zinsen und dämpft die Inflation.",
+   "schlagworte": [
+    "expansiv",
+    "restriktiv",
+    "kontraktiv"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Geldpolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/geldpolitik-34043",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-4",
+   "art": "definition",
+   "aussage": "Die Mindestreserve ist Guthaben, das Kreditinstitute aufgrund gesetzlicher Pflicht bei ihrer nationalen Zentralbank halten müssen; das Mindestreserve-Soll ergibt sich als Reservesatz mal reservepflichtige Verbindlichkeiten (Grundlage: Art. 19 ESZB/EZB-Satzung).",
+   "schlagworte": [
+    "Mindestreserve",
+    "Mindestreserve-Soll",
+    "Reservesatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Mindestreserve",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/mindestreserve-40171",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-5",
+   "art": "methode",
+   "aussage": "Eine Erhöhung des Mindestreservesatzes verringert die freien Liquiditätsreserven der Banken und damit ihren Kreditschöpfungsspielraum; weil Reserven nur gering verzinst werden, steigen tendenziell zusätzlich die Kreditzinsen.",
+   "schlagworte": [
+    "Mindestreservepolitik",
+    "Kreditschöpfung",
+    "freie Liquiditätsreserven"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Geldpolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/geldpolitik-34043",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-6",
+   "art": "methode",
+   "aussage": "Transmission: Leitzinsänderungen wirken direkt auf die Geldmarktzinsen und indirekt auf Kredit- und Einlagenzinsen der Banken; erwartete künftige Leitzinsen beeinflussen die längerfristigen Zinsen. Weitere Kanäle sind Erwartungen, Vermögenspreise und Wechselkurs; die Wirkung tritt mit langen, variablen und unsicheren Verzögerungen ein.",
+   "schlagworte": [
+    "Transmissionsmechanismus",
+    "Zinskanal",
+    "Erwartungen",
+    "Wechselkurs",
+    "Verzögerung"
+   ],
+   "quelle": {
+    "name": "EZB: Transmissionsmechanismus der Geldpolitik",
+    "url": "https://www.ecb.europa.eu/mopo/intro/transmission/html/index.de.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-7",
+   "art": "methode",
+   "aussage": "Höhere Zinsen machen kreditfinanzierten Konsum und Investitionen unattraktiver; sinkende Vermögenspreise dämpfen über Vermögens- und Sicherheiteneffekte zusätzlich die Nachfrage, was den Preisdruck verringert.",
+   "schlagworte": [
+    "Zinserhöhung",
+    "Konsum",
+    "Investitionen",
+    "Vermögenseffekt"
+   ],
+   "quelle": {
+    "name": "EZB: Transmissionsmechanismus der Geldpolitik",
+    "url": "https://www.ecb.europa.eu/mopo/intro/transmission/html/index.de.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-8",
+   "art": "definition",
+   "aussage": "Liquiditätsfalle (Keynes): Bei sehr niedrigem Zins ist die Geldnachfrage unendlich zinselastisch; zusätzliches Zentralbankgeld wird gehortet statt in Wertpapiere angelegt, sodass eine expansive Geldpolitik die gesamtwirtschaftliche Aktivität nicht erhöht.",
+   "schlagworte": [
+    "Liquiditätsfalle",
+    "Keynes",
+    "Zinselastizität",
+    "Horten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsfalle",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsfalle-37835",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-9",
+   "art": "formel",
+   "aussage": "Verkehrsgleichung (Quantitätsgleichung): G \\cdot U = H \\cdot P mit Geldmenge G, Umlaufgeschwindigkeit U, Handelsvolumen H und Preisniveau P (Lehrbuchschreibweise: M \\cdot V = P \\cdot Y).",
+   "schlagworte": [
+    "Verkehrsgleichung",
+    "Quantitätsgleichung",
+    "Umlaufgeschwindigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Verkehrsgleichung / Quantitätsgleichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/verkehrsgleichung-49267",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-10",
+   "art": "formel",
+   "aussage": "Wachstumsratenform der Quantitätsgleichung (Näherung für kleine Raten): `g_M + g_V \\approx \\pi + g_Y`, also `\\pi \\approx g_M + g_V - g_Y`. Beispiel: Geldmenge +5 %, Umlaufgeschwindigkeit konstant, reales BIP +2 % ergibt rund 3 % Inflation (exakt `\\frac{1{,}05}{1{,}02} - 1 \\approx 2{,}94\\,\\%`).",
+   "schlagworte": [
+    "Wachstumsratenform",
+    "Inflation berechnen",
+    "g_M"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-11",
+   "art": "methode",
+   "aussage": "Die Zentralbank kann die Geldmenge nicht direkt steuern, weil sie auch vom Verhalten der Geschäftsbanken und des Publikums abhängt; Monetaristen setzen deshalb an der Zentralbankgeldmenge bzw. monetären Basis an.",
+   "schlagworte": [
+    "Geldmengensteuerung",
+    "monetäre Basis",
+    "Zentralbankgeldmenge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Monetarismus",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/monetarismus-41881",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-12",
+   "art": "formel",
+   "aussage": "Aus der Quantitätsgleichung folgt die Umlaufgeschwindigkeit als `V = \\frac{P \\cdot Y}{M}`; Beispiel: nominales BIP 4.000, Geldmenge 2.000 ergibt V = 2.",
+   "schlagworte": [
+    "Umlaufgeschwindigkeit berechnen",
+    "nominales BIP",
+    "V"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "geldschoepfung-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Eine exakte Steuerung von Zentralbankgeldmenge und Geldumlauf ist v. a. kurzfristig problematisch: Banken mit freien Liquiditätsreserven können Kredite ausweiten, und eine Zentralbank, die die entstehende Lücke an Zentralbankgeld schließt, läuft der Entwicklung hinterher (Schlepptau-These).",
+   "schlagworte": [
+    "Geldmengensteuerung",
+    "Schlepptau-These",
+    "Kreditschöpfung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Geldpolitik",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/geldpolitik-34043",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}
