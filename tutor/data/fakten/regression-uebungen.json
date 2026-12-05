@@ -1,0 +1,188 @@
+{
+ "thema": "regression-uebungen",
+ "name": "Lineare Regression üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "regression-uebungen-1",
+   "art": "formel",
+   "aussage": "Einfache Regressionsgerade y = a + b\\,x; a und b minimieren \\sum_i (y_i - a - b\\,x_i)^2, die Summe der quadrierten vertikalen Abweichungen.",
+   "schlagworte": [
+    "Regressionsgerade",
+    "Residuen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kleinste-Quadrate-Regressionsgerade",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kleinste-quadrate-regressionsgerade-40009",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-2",
+   "art": "formel",
+   "aussage": "Steigung und Achsenabschnitt der Kleinste-Quadrate-Geraden: b = \\frac{s_{xy}}{s_x^2}, a = \\bar{y} - b\\,\\bar{x}.",
+   "schlagworte": [
+    "Steigung",
+    "Achsenabschnitt"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "regression-uebungen-3",
+   "art": "formel",
+   "aussage": "Bestimmtheitsmaß R^2 = 1 - \\frac{RSS}{TSS} mit Residuenquadratsumme RSS und Gesamtquadratsumme TSS; R^2 liegt zwischen 0 und 1.",
+   "schlagworte": [
+    "R²",
+    "Bestimmtheitsmaß"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bestimmtheitsmaß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bestimmtheitsmass-31758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "In der linearen Einfachregression ist R^2 das Quadrat des Bravais-Pearson-Korrelationskoeffizienten.",
+   "schlagworte": [
+    "R² = r²"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bestimmtheitsmaß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bestimmtheitsmass-31758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-5",
+   "art": "methode",
+   "aussage": "Wichtigste Kennzahlen zur Beurteilung einer Regression: Bestimmtheitsmaß (Anteil der erklärten Varianz), t-Werte je erklärender Variable (Signifikanz des Einflusses) und F-Wert (Signifikanz der Regression insgesamt).",
+   "schlagworte": [
+    "Beurteilung",
+    "t-Wert",
+    "F-Test"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Regressionsanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/regressionsanalyse-44865",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Ein Bestimmtheitsmaß nahe 1 gilt als gute Anpassung, belegt aber keine brauchbare Spezifikation: Es kann hoch sein, obwohl der Erklärungsgehalt gering ist, z. B. bei unpassendem Modell oder bei Random-Walk-Variablen (Scheinregression); das (korrigierte) R² zu maximieren ist daher keine geeignete Strategie.",
+   "schlagworte": [
+    "Bestimmtheitsmaß",
+    "Modellwahl",
+    "Warnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bestimmtheitsmaß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bestimmtheitsmass-31758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Interpretation der Steigung: b gibt an, um wie viele Einheiten sich der geschätzte Wert `\\hat{y}` ändert, wenn x um eine Einheit steigt; a ist der geschätzte Wert bei x = 0. Prognosen außerhalb des beobachteten x-Bereichs (Extrapolation) sind unsicher, weil der lineare Zusammenhang dort nicht belegt ist.",
+   "schlagworte": [
+    "Interpretation",
+    "Steigung",
+    "Extrapolation"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "regression-uebungen-8",
+   "art": "formel",
+   "aussage": "Bravais-Pearson (Stichprobe): r_{xy} = \\frac{s_{xy}}{s_x \\cdot s_y} mit empirischer Kovarianz s_{xy} und Standardabweichungen s_x, s_y.",
+   "schlagworte": [
+    "Bravais-Pearson",
+    "Kovarianz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-9",
+   "art": "zahl",
+   "aussage": "Der Koeffizient liegt stets zwischen -1 und +1 (anders als die Kovarianz); r = +1 bzw. -1 bei Punkten exakt auf einer Geraden mit positiver bzw. negativer Steigung.",
+   "schlagworte": [
+    "Wertebereich",
+    "-1 bis +1"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Der Bravais-Pearson-Koeffizient misst nur den Grad des linearen Zusammenhangs.",
+   "schlagworte": [
+    "linear"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Korrelationskoeffizient",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/korrelationskoeffizient-39501",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "regression-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Korrelation ist keine Kausalität: Ein hoher Koeffizient besagt nichts über Ursache und Wirkung; möglich sind umgekehrte Kausalität und Drittvariablen (Scheinkorrelation).",
+   "schlagworte": [
+    "Kausalität",
+    "Scheinkorrelation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "regression-uebungen-12",
+   "art": "formel",
+   "aussage": "Zusammenhang mit der Regression: Steigung der Kleinste-Quadrate-Geraden `b = r \\cdot \\frac{s_y}{s_x}`; das Vorzeichen von b und r ist immer gleich, und in der Einfachregression gilt `R^2 = r^2`.",
+   "schlagworte": [
+    "Regression",
+    "Steigung",
+    "Bestimmtheitsmaß"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "regression-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Die Genauigkeit der mathematischen Kostenauflösung hängt davon ab, dass die Kostenabhängigkeiten im Zeitablauf konstant bleiben; Regressionsverfahren können mehr Beobachtungswerte und auch nicht lineare Verläufe einbeziehen.",
+   "schlagworte": [
+    "mathematische Kostenauflösung",
+    "Regression"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenauflösung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenaufloesung-38939",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

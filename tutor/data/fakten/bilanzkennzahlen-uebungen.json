@@ -1,0 +1,217 @@
+{
+ "thema": "bilanzkennzahlen-uebungen",
+ "name": "Bilanzkennzahlen üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bilanzkennzahlen-uebungen-1",
+   "art": "abgrenzung",
+   "aussage": "Die Eigenkapitalquote hängt stark von der Branche und von den Bewertungsmethoden ab. Sie dient der Beurteilung von finanzieller Stabilität und Unabhängigkeit.",
+   "schlagworte": [
+    "Branche",
+    "Stabilität",
+    "Unabhängigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Eigenkapitalquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/eigenkapitalquote-34451/version-166969",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-2",
+   "art": "formel",
+   "aussage": "\\text{EK-Quote} = \\frac{\\text{Eigenkapital}}{\\text{Gesamtkapital}} \\cdot 100 \\quad (\\text{Gesamtkapital} = \\text{Bilanzsumme} = EK + FK)",
+   "schlagworte": [
+    "Formel",
+    "Bilanzsumme"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-3",
+   "art": "formel",
+   "aussage": "`\\text{Verschuldungsgrad} = \\frac{FK}{EK} \\cdot 100`; `\\text{FK-Quote} = \\frac{FK}{GK} \\cdot 100`; es gilt `\\text{EK-Quote} + \\text{FK-Quote} = 100\\,\\%`.",
+   "schlagworte": [
+    "Verschuldungsgrad",
+    "Fremdkapitalquote",
+    "Kapitalstruktur"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Nach der strengen Lesart soll das Eigenkapital das Anlagevermögen decken (Deckungsgrad 1); in der Praxis wird das kaum erfüllt, stattdessen gilt meist das mildere Prinzip der fristenentsprechenden Vermögensfinanzierung.",
+   "schlagworte": [
+    "Anlagendeckung",
+    "fristenentsprechend"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anlagendeckung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anlagendeckung-27135/version-250798",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-5",
+   "art": "formel",
+   "aussage": "Anlagendeckungsgrad I = \\frac{EK}{AV} \\cdot 100; Anlagendeckungsgrad II = \\frac{EK + \\text{langfr. FK}}{AV} \\cdot 100; die Regel gilt als erfüllt, wenn der Wert mindestens 100 % beträgt.",
+   "schlagworte": [
+    "Anlagendeckungsgrad I",
+    "Anlagendeckungsgrad II",
+    "100 %"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-6",
+   "art": "zahl",
+   "aussage": "Beispiel: AV 500.000 €, EK 300.000 €, langfristiges FK 250.000 € ergibt Anlagendeckungsgrad I `= \\frac{300.000}{500.000} \\cdot 100 = 60\\,\\%` und Anlagendeckungsgrad II `= \\frac{550.000}{500.000} \\cdot 100 = 110\\,\\%`.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Anlagendeckungsgrad"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-7",
+   "art": "formel",
+   "aussage": "Liquidität 1. Grades = liquide Mittel geteilt durch kurzfristige Verbindlichkeiten, mal 100 %: \\text{Liquidität 1} = \\frac{\\text{liquide Mittel}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 1. Grades",
+    "Cash Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-8",
+   "art": "formel",
+   "aussage": "Liquidität 2. Grades (Quick Ratio): \\text{Liquidität 2} = \\frac{\\text{liquide Mittel} + \\text{kurzfr. Forderungen}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 2. Grades",
+    "Quick Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-9",
+   "art": "formel",
+   "aussage": "Liquidität 3. Grades (Current Ratio): \\text{Liquidität 3} = \\frac{\\text{liquide Mittel} + \\text{kurzfr. Forderungen} + \\text{Warenbestände}}{\\text{kurzfr. Verbindlichkeiten}} \\cdot 100",
+   "schlagworte": [
+    "Liquidität 3. Grades",
+    "Current Ratio"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Liquiditätsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/liquiditaetsgrad-41314",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Bei Liquidität 2. und 3. Grades kommen mit jedem Grad Vermögensposten hinzu, die erst noch in Geld umgewandelt werden müssen (Forderungen einziehen, Vorräte verkaufen). Alle drei Grade haben denselben Nenner.",
+   "schlagworte": [
+    "Liquiditätsstufen",
+    "Nenner"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Feste Normwerte für Bilanzkennzahlen lassen sich nach Gabler nicht ableiten, weil Finanzdisposition und Vermögensaufbau selbst innerhalb einer Branche zu verschieden sind; Kennzahlen haben vor allem Signalfunktion im Zeit- und Betriebsvergleich.",
+   "schlagworte": [
+    "Normwerte",
+    "Richtwerte",
+    "Signalfunktion"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzanalyse-30674",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-12",
+   "art": "formel",
+   "aussage": "Gesamtkapitalrentabilität: Der Erfolg einschließlich Fremdkapitalzinsen wird auf das gesamte Kapital bezogen: GKR = \\frac{\\text{Erfolg vor Zinsen (und Steuern)}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Gesamtkapitalrentabilität",
+    "GKR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-13",
+   "art": "formel",
+   "aussage": "Die Gesamtkapitalrentabilität lässt sich als Produkt aus Umsatzrentabilität und Kapitalumschlag darstellen: GKR = \\frac{\\text{Erfolg}}{\\text{Umsatz}} \\cdot \\frac{\\text{Umsatz}}{\\text{Gesamtkapital}}",
+   "schlagworte": [
+    "Kapitalumschlag",
+    "DuPont",
+    "Umsatzrentabilität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Im Zähler der Eigenkapitalrentabilität stehen die Fremdkapitalzinsen bereits als Aufwand abgezogen; bei der Gesamtkapitalrentabilität bleiben sie im Erfolg enthalten.",
+   "schlagworte": [
+    "Fremdkapitalzinsen",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanzkennzahlen-uebungen-15",
+   "art": "formel",
+   "aussage": "Bei Verschuldung gilt vereinfacht (ohne Steuern): EKR = r_G + (r_G - i) \\cdot \\frac{FK}{EK}",
+   "schlagworte": [
+    "Leverage-Formel",
+    "FK/EK"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

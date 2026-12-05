@@ -1,0 +1,188 @@
+{
+ "thema": "divisionskalkulation-uebungen",
+ "name": "Divisionskalkulation üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "divisionskalkulation-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Divisionskalkulation ermittelt Herstell- oder Selbstkosten je Leistungseinheit; Grundlage ist die Kalkulation der Periodenerzeugung. Einsatzbereich ist die Massen- und Sortenfertigung.",
+   "schlagworte": [
+    "Divisionskalkulation",
+    "Massenfertigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Die Divisionskalkulation passt für homogene oder nur geringfügig unterschiedliche Produkte; für heterogene Leistungsstrukturen wird die Zuschlagskalkulation verwendet.",
+   "schlagworte": [
+    "homogen",
+    "heterogen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulation-38438",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-3",
+   "art": "formel",
+   "aussage": "Einstufige (einfache) Divisionskalkulation: k = K / x (Gesamtkosten der Periode geteilt durch die Produktionsmenge der Periode).",
+   "schlagworte": [
+    "einstufig",
+    "Stückkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-4",
+   "art": "methode",
+   "aussage": "Weichen Absatz- und Produktionsmenge voneinander ab, werden Verwaltungs- und Vertriebskosten auf die abgesetzte Menge bezogen, die Herstellkosten auf die produzierte Menge: k = K_H / x_{prod} + K_{VwVt} / x_{abs}.",
+   "schlagworte": [
+    "Lagerbestand",
+    "Absatzmenge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-5",
+   "art": "methode",
+   "aussage": "Die mehrstufige Divisionskalkulation wird bei Fertigungsprozessen mit nicht vergleichbaren Stufenleistungen oder Zwischenlagern mit schwankenden Beständen verwendet; jede Stufe kalkuliert für ihre eigene Leistungsmenge (durchwälzende Divisionskalkulation).",
+   "schlagworte": [
+    "mehrstufig",
+    "Zwischenlager"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Einstufig kann die Divisionskalkulation als einfache Divisionskalkulation (ein einziges Massenerzeugnis bei kontinuierlicher Fertigung) oder als mehrfache Divisionskalkulation (mehrere Produkte nebeneinander mit getrennter Kostenerfassung und unwesentlichen Beschäftigungsschwankungen) angewendet werden.",
+   "schlagworte": [
+    "einfache Divisionskalkulation",
+    "mehrfache Divisionskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-7",
+   "art": "methode",
+   "aussage": "Die Gesamtkosten werden in der Divisionskalkulation im Allgemeinen nach Werkstoff-, Fertigungs-, Verwaltungs- und Vertriebskosten differenziert.",
+   "schlagworte": [
+    "Kostendifferenzierung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-8",
+   "art": "methode",
+   "aussage": "In der mehrstufigen Divisionskalkulation müssen wechselnde Bestände der Zwischenläger sowie Differenzen zwischen Einsatz- und Ausbringungsmenge der Stufen berücksichtigt werden; typische Anwender sind Gewinnungs- und vertikal aufgebaute Betriebe (z. B. Ziegelei).",
+   "schlagworte": [
+    "mehrstufig",
+    "Zwischenlager",
+    "Stufenkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-9",
+   "art": "formel",
+   "aussage": "Durchwälzende Stufenrechnung: `k_i = \\frac{\\text{eingesetzte Menge} \\cdot k_{i-1} + K_i}{x_i}` (`k_{i-1}` = Stückkosten der Vorstufe, `K_i` = Kosten der Stufe i, `x_i` = Ausbringung der Stufe i).",
+   "schlagworte": [
+    "durchwälzende Divisionskalkulation",
+    "Stufenkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Wie jedes Kalkulationsverfahren kann auch die Divisionskalkulation als Vorkalkulation oder als Nachkalkulation angewendet werden.",
+   "schlagworte": [
+    "Vorkalkulation",
+    "Nachkalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulation-38438",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-11",
+   "art": "definition",
+   "aussage": "Die Divisionskalkulation ermittelt Herstell- oder Selbstkosten je Einheit bei Massen- oder Sortenfertigung; die einfache Form gilt für die kontinuierliche Fertigung eines einzigen Massenprodukts.",
+   "schlagworte": [
+    "Divisionskalkulation",
+    "Massenfertigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-12",
+   "art": "methode",
+   "aussage": "Decken sich Absatz und Herstellung nicht, werden in der Divisionskalkulation die Verwaltungs- und Vertriebskosten auf die abgesetzte Menge bezogen.",
+   "schlagworte": [
+    "Divisionskalkulation",
+    "abgesetzte Menge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "divisionskalkulation-uebungen-13",
+   "art": "methode",
+   "aussage": "Die mehrstufige Divisionskalkulation ist anzuwenden, wenn die Fertigung aus nicht vergleichbaren Stufenleistungen besteht und/oder Zwischenläger mit wechselndem Bestand eingeschaltet sind.",
+   "schlagworte": [
+    "mehrstufige Divisionskalkulation",
+    "Zwischenlager"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Divisionskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/divisionskalkulation-32968",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

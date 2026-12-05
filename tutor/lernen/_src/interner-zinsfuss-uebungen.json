@@ -1,0 +1,111 @@
+{
+ "slug": "interner-zinsfuss-uebungen",
+ "name": "Interner Zinsfuß Übungen",
+ "title": "Interner Zinsfuß Aufgaben mit Lösungen",
+ "meta": "Interner Zinsfuß berechnen: 7 Aufgaben mit Lösung – Interpolation, ewige Rente, Einperiodenfall, Vergleich mit dem Kalkulationszins und Grenzen. Kostenlos.",
+ "h1": "Interner Zinsfuß: Aufgaben mit Lösungen",
+ "kurz": "Der interne Zinsfuß ist der Zins, bei dem der Kapitalwert einer Investition null wird. In der Klausur rechnest du den Kapitalwert mit zwei Versuchszinsen und interpolierst linear. Hier findest du 7 Aufgaben mit vollständigem Lösungsweg: Interpolation, ewige Rente, Einperiodenfall, Vergleich mit dem Kalkulationszins, mehrere Lösungen und Wiederanlageprämisse.",
+ "keywords": [
+  "interner Zinsfuß Aufgaben mit Lösungen",
+  "interner Zinsfuß berechnen Übung",
+  "interner Zinsfuß Interpolation",
+  "Regula falsi Investitionsrechnung",
+  "interner Zinsfuß ewige Rente",
+  "interne Zinsfußmethode Beispiel",
+  "Wiederanlageprämisse interner Zinsfuß"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema: Interner Zinsfuß in der Klausur",
+   "html": "<p>Die Theorie findest du auf der Seite <a href=\"/lernen/interner-zinsfuss\">Interner Zinsfuß einfach erklärt</a>. Für die Aufgaben brauchst du vier Bausteine:</p><div class=\"formel\">\\( 0 = -I_0 + \\sum_{t=1}^{n} \\frac{C_t}{(1+r)^t} \\)</div><p>Der interne Zinsfuß r ist der Zins, bei dem der Kapitalwert null wird. Er ist die Rendite des gebundenen Kapitals, \\( I_0 \\) ist die Anschaffungsauszahlung, \\( C_t \\) der Rückfluss im Jahr t.</p><table><thead><tr><th>Fall</th><th>So bestimmst du r</th></tr></thead><tbody><tr><td>Normalfall (mehrere Jahre)</td><td>Kapitalwert mit zwei Versuchszinsen, linear interpolieren</td></tr><tr><td>Gleich hohe Rückflüsse</td><td>Rentenbarwertfaktor im Kapitalwert, dann interpolieren</td></tr><tr><td>Ewige Rente</td><td>\\( r = \\frac{C}{I_0} \\) (exakt)</td></tr><tr><td>Ein Rückfluss nach einem Jahr</td><td>\\( r = \\frac{C_1}{I_0} - 1 \\) (exakt)</td></tr></tbody></table><div class=\"formel\">\\( r \\approx i_1 - KW_1 \\cdot \\frac{i_2 - i_1}{KW_2 - KW_1} \\)</div><p>Dabei ist \\( i_1 \\) der Versuchszins mit positivem Kapitalwert \\( KW_1 \\) und \\( i_2 \\) der Versuchszins mit negativem Kapitalwert \\( KW_2 \\). Diese Regula falsi ist eine lineare Interpolation: Sie unterstellt, dass die Kapitalwertkurve zwischen den beiden Punkten eine Gerade ist.</p><div class=\"merke\">Entscheidungsregel: Liegt der interne Zinsfuß über dem Kalkulationszins, ist die Investition vorteilhaft. Der Kalkulationszins ist eine Vorgabe, der interne Zinsfuß ein Rechenergebnis.</div>"
+  },
+  {
+   "h2": "Interpolation mit zwei Versuchszinsen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Investition kostet 100.000 € und bringt in drei Jahren Rückflüsse von 30.000 €, 40.000 €, 50.000 €. Bestimme den internen Zinsfuß mit den Versuchszinsen 8 % und 10 % und beurteile die Investition bei einem Kalkulationszins von 7 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du brauchst einen Versuchszins mit positivem und einen mit negativem Kapitalwert.</p><table><thead><tr><th>Jahr</th><th>Rückfluss</th><th>Barwert 8 %</th><th>Barwert 10 %</th></tr></thead><tbody><tr><td>0</td><td>−100.000 €</td><td>−100.000,00 €</td><td>−100.000,00 €</td></tr><tr><td>1</td><td>30.000 €</td><td>27.777,78 €</td><td>27.272,73 €</td></tr><tr><td>2</td><td>40.000 €</td><td>34.293,55 €</td><td>33.057,85 €</td></tr><tr><td>3</td><td>50.000 €</td><td>39.691,61 €</td><td>37.565,74 €</td></tr><tr><td></td><td><strong>Kapitalwert</strong></td><td><strong>1.762,94 €</strong></td><td><strong>−2.103,68 €</strong></td></tr></tbody></table><div class=\"formel\">\\( r \\approx 8\\,\\% + 1.762{,}94 \\cdot \\frac{10\\,\\% - 8\\,\\%}{1.762{,}94 + 2.103{,}68} = 8{,}91\\,\\% \\)</div><p>Der exakte Wert liegt bei 8,90 %, die Interpolation weicht also nur um Hundertstel ab. Weil 8,91 % über dem Kalkulationszins von 7 % liegt, ist die Investition vorteilhaft.</p></div><h3>Aufgabe 2</h3><p>Eine Anlage kostet 60.000 € und bringt 5 Jahre lang jeweils 16.000 €. Ermittle den internen Zinsfuß mit den Versuchszinsen 10 % und 12 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Rückflüsse sind gleich hoch, also rechnest du mit dem Rentenbarwertfaktor \\( RBF = \\frac{(1+i)^n - 1}{i \\cdot (1+i)^n} \\).</p><table><thead><tr><th>Versuchszins</th><th>Rentenbarwertfaktor</th><th>Rechnung</th><th>Kapitalwert</th></tr></thead><tbody><tr><td>10 %</td><td>3,7908</td><td>16.000 × 3,7908 − 60.000</td><td>652,59 €</td></tr><tr><td>12 %</td><td>3,6048</td><td>16.000 × 3,6048 − 60.000</td><td>−2.323,58 €</td></tr></tbody></table><div class=\"formel\">\\( r \\approx 10\\,\\% + 652{,}59 \\cdot \\frac{2\\,\\%}{652{,}59 + 2.323{,}58} = 10{,}44\\,\\% \\)</div><p>Exakt sind es 10,42 %. Die Interpolation liegt etwas darüber, weil die Kapitalwertkurve nach unten durchhängt: Die Gerade zwischen den Punkten verläuft oberhalb der Kurve und schneidet die Nulllinie zu spät.</p></div>"
+  },
+  {
+   "h2": "Sonderfälle exakt: ewige Rente und Einperiodenfall (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Investor kauft eine Immobilie für 250.000 €. Sie bringt dauerhaft jedes Jahr 20.000 € Überschuss. Wie hoch ist der interne Zinsfuß? Der Kalkulationszins beträgt 7 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei einer ewigen Rente ist der Barwert \\( \\frac{C}{r} \\). Setzt du ihn gleich der Anschaffung, folgt:</p><div class=\"formel\">\\( r = \\frac{C}{I_0} = \\frac{20.000}{250.000} = 8{,}00\\,\\% \\)</div><p>Hier brauchst du keine Interpolation, das Ergebnis ist exakt. Da 8 % über 7 % liegt, lohnt sich der Kauf.</p></div><h3>Aufgabe 4</h3><p>Du legst 40.000 € an und erhältst nach genau einem Jahr 43.600 € zurück. Welche Rendite ist das?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Mit nur einem Rückfluss löst du die Kapitalwertgleichung direkt auf:</p><div class=\"formel\">\\( r = \\frac{C_1}{I_0} - 1 = \\frac{43.600}{40.000} - 1 = 9{,}00\\,\\% \\)</div><p>Probe: \\( 43.600 \\div 1{,}09 = 40.000 \\), das ist genau die Anschaffung. Der Kapitalwert ist bei diesem Zins null.</p></div>"
+  },
+  {
+   "h2": "Vergleich mit dem Kalkulationszins (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Projekt A kostet 10.000 € und zahlt nach einem Jahr 11.800 € zurück. Projekt B kostet 100.000 € und zahlt nach einem Jahr 112.000 € zurück. Der Kalkulationszins beträgt 8 %. Bestimme interne Zinsfüße und Kapitalwerte und entscheide, welches Projekt du wählst, wenn du nur eines nehmen kannst.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Beide Projekte haben nur einen Rückfluss, deshalb sind die Zinsfüße exakt.</p><table><thead><tr><th>Projekt</th><th>Interner Zinsfuß</th><th>Kapitalwert bei 8 %</th><th>Urteil</th></tr></thead><tbody><tr><td>A</td><td>18 %</td><td>925,93 €</td><td>beide über 8 %: vorteilhaft</td></tr><tr><td>B</td><td>12 %</td><td>3.703,70 €</td><td>beide über 8 %: vorteilhaft</td></tr></tbody></table><p>Beide Projekte schlagen den Kalkulationszins von 8 %, jedes für sich ist vorteilhaft. Die Rangfolge ist aber verschieden: Nach dem internen Zinsfuß liegt A vorn (18 % gegen 12 %), nach dem Kapitalwert B (3.703,70 € gegen 925,93 €). Der Grund: Der Zinsfuß ist eine relative Größe, der Kapitalwert ein absoluter Vermögenszuwachs, und B bindet zehnmal so viel Kapital. Wenn das Kapital sonst nur zu 8 % angelegt würde, ist der größere Zuwachs entscheidend: Du wählst <strong>Projekt B</strong>. Mehr zum Verfahren unter <a href=\"/lernen/kapitalwertmethode\">Kapitalwertmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Grenzen des Verfahrens (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Projekt hat die Zahlungsreihe −10.000 €, 50.000 €, −60.000 € (Jahr 0, 1, 2; die letzte Zahlung sind Rekultivierungskosten). Welchen internen Zinsfuß hat es?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Setze \\( x = \\frac{1}{1+r} \\). Dann lautet die Kapitalwertgleichung \\( -10.000 + 50.000x - 60.000x^2 = 0 \\), also \\( 6x^2 - 5x + 1 = 0 \\). Das hat zwei Lösungen, \\( x = \\frac{1}{2} \\) und \\( x = \\frac{1}{3} \\):</p><div class=\"formel\">\\( r_1 = 100{,}00\\,\\% \\quad\\text{und}\\quad r_2 = 200{,}00\\,\\% \\)</div><table><thead><tr><th>Zins</th><th>Kapitalwert</th></tr></thead><tbody><tr><td>0 %</td><td>−20.000,00 €</td></tr><tr><td>100 %</td><td>0,00 €</td></tr><tr><td>150 %</td><td>400,00 €</td></tr><tr><td>200 %</td><td>0,00 €</td></tr></tbody></table><p>Die Zahlungsreihe hat zwei Vorzeichenwechsel (−, +, −). Dann kann die Kapitalwertgleichung mehrere Lösungen haben, und der interne Zinsfuß ist nicht eindeutig. Hier ist keine der beiden Lösungen als Rendite sinnvoll deutbar; entscheide in solchen Fällen mit dem Kapitalwert beim Kalkulationszins.</p></div><h3>Aufgabe 7</h3><p>Nimm die Zahlungsreihe aus Aufgabe 1 (100.000 €; 30.000 €, 40.000 €, 50.000 €). Auf welchen Betrag wachsen die Rückflüsse nach drei Jahren, wenn du sie zum Kalkulationszins von 7 % anlegst? Welche jährliche Rendite ergibt sich dann?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der interne Zinsfuß unterstellt, dass jeder Rückfluss bis zum Ende selbst zum internen Zinsfuß angelegt wird. Das ist die Wiederanlageprämisse. Rechnest du mit dem Kalkulationszins als Wiederanlagezins, ergibt sich:</p><div class=\"formel\">\\( EW = 30.000 \\cdot 1{,}07^2 + 40.000 \\cdot 1{,}07 + 50.000 = 127.147{,}00 \\)</div><div class=\"formel\">\\( r_{mod} = \\sqrt[3]{\\frac{127.147{,}00}{100.000}} - 1 = 8{,}33\\,\\% \\)</div><p>Die modifizierte Rendite von 8,33 % liegt unter dem klassischen Zinsfuß von 8,90 %. Die klassische Methode ist also optimistisch, wenn Mittel nicht zum internen Zinsfuß wieder anlegbar sind. Die <a href=\"/lernen/interner-zinsfuss\">modifizierte interne Zinsfußmethode</a> ersetzt diese Annahme durch eine realistischere.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Vorzeichen:</strong> Ein Versuchszins muss einen positiven, der andere einen negativen Kapitalwert liefern. Haben beide dasselbe Vorzeichen, wähle einen weiter entfernten Zins.</li><li><strong>Plausibilität:</strong> Der interpolierte Wert muss zwischen den Versuchszinsen liegen. Setze ihn zur Probe in den Kapitalwert ein: Er sollte nahe null sein.</li><li><strong>Abstand:</strong> Je enger die Versuchszinsen beieinander liegen, desto genauer die Näherung. Den Rest der Rechnung erklärt <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Interpolation, ungleiche Rückflüsse</td><td>≈ 8,91 % (exakt 8,90 %)</td></tr><tr><td>2</td><td>Interpolation, gleiche Rückflüsse</td><td>≈ 10,44 % (exakt 10,42 %)</td></tr><tr><td>3</td><td>Ewige Rente</td><td>8 %</td></tr><tr><td>4</td><td>Einperiodenfall</td><td>9 %</td></tr><tr><td>5</td><td>Vergleich mit Kalkulationszins</td><td>A 18 % · B 12 % → B (Kapitalwert)</td></tr><tr><td>6</td><td>Mehrere Lösungen</td><td>100 % und 200 %</td></tr><tr><td>7</td><td>Wiederanlageprämisse</td><td>8,33 % statt 8,90 %</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Zwei Versuchszinsen mit gleichem Vorzeichen des Kapitalwerts wählen. Dann liegt die Nullstelle außerhalb und du extrapolierst statt zu interpolieren.",
+  "Den interpolierten Wert für exakt halten. Die Kapitalwertkurve ist gekrümmt, das Ergebnis ist nur eine Näherung.",
+  "Beim Einperiodenfall die 1 vergessen. Die Rendite ist \\( \\text{C₁} \\div \\text{I₀} - 1 \\), nicht \\( \\text{C₁} \\div \\text{I₀} \\).",
+  "Den internen Zinsfuß mit dem Kalkulationszins verwechseln. Der Kalkulationszins ist eine Vorgabe, der interne Zinsfuß ein Rechenergebnis.",
+  "Bei sich ausschließenden Projekten nur den höheren Zinsfuß vergleichen. Entscheidend ist der Kapitalwert, denn die Rangfolgen können abweichen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den internen Zinsfuß?",
+   "a": "Du rechnest den Kapitalwert mit zwei Versuchszinsen, einmal positiv und einmal negativ, und interpolierst linear dazwischen. Bei einer ewigen Rente gilt \\( \\text{r} = \\text{C} \\div \\text{I₀} \\), bei einem Rückfluss nach einem Jahr \\( \\text{r} = \\text{C₁} \\div \\text{I₀} - 1. \\)"
+  },
+  {
+   "q": "Wann ist eine Investition nach dem internen Zinsfuß vorteilhaft?",
+   "a": "Wenn der interne Zinsfuß über dem Kalkulationszins liegt. Dann verzinst sich das gebundene Kapital besser als die Mindestverzinsung."
+  },
+  {
+   "q": "Warum gibt es manchmal mehrere interne Zinsfüße?",
+   "a": "Bei mehr als einem Vorzeichenwechsel in der Zahlungsreihe, etwa wenn am Ende hohe Rückbaukosten anfallen, kann die Kapitalwertgleichung mehrere Lösungen haben. Dann ist der interne Zinsfuß nicht eindeutig."
+  },
+  {
+   "q": "Was bedeutet die Wiederanlageprämisse?",
+   "a": "Die klassische Methode unterstellt, dass alle Rückflüsse bis zum Ende zum internen Zinsfuß wieder angelegt werden. Das ist oft unrealistisch; die modifizierte Methode ersetzt diese Annahme durch einen realistischeren Wiederanlagezins."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Investition 50.000 €, nach einem Jahr Rückfluss 54.000 €. Wie hoch ist der interne Zinsfuß?",
+   "o": [
+    "8 %",
+    "9 %",
+    "7,41 %",
+    "108 %"
+   ],
+   "r": 0,
+   "e": "\\( \\text{r} = 54.000 \\div 50.000 - 1 = 0{,}08 \\), also 8 %."
+  },
+  {
+   "q": "Ewige Rente von 15.000 € pro Jahr, Anschaffung 300.000 €. Wie hoch ist der interne Zinsfuß?",
+   "o": [
+    "20 %",
+    "15 %",
+    "5 %",
+    "4,5 %"
+   ],
+   "r": 2,
+   "e": "\\( \\text{r} = \\text{C} \\div \\text{I₀} = 15.000 \\div 300.000 = 5\\,\\% \\)."
+  },
+  {
+   "q": "Welche Versuchszinsen brauchst du für die Interpolation?",
+   "o": [
+    "Zwei mit positivem Kapitalwert",
+    "Zwei mit negativem Kapitalwert",
+    "Einen mit positivem, einen mit negativem Kapitalwert",
+    "Den Kalkulationszins und null Prozent"
+   ],
+   "r": 2,
+   "e": "Die Nullstelle liegt zwischen einem positiven und einem negativen Kapitalwert."
+  }
+ ],
+ "verwandt": [
+  "interner-zinsfuss",
+  "kapitalwertmethode",
+  "kapitalwertmethode-uebungen",
+  "barwert-abzinsen",
+  "rentenbarwertfaktor"
+ ],
+ "ask": "den internen Zinsfuß – mit Übungsaufgaben zu Interpolation, ewiger Rente, Einperiodenfall und Grenzen des Verfahrens"
+}

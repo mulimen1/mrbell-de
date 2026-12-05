@@ -1,0 +1,112 @@
+{
+ "slug": "inflationsrate-uebungen",
+ "name": "Inflationsrate Übungen",
+ "title": "Inflationsrate berechnen: Übungen mit Lösungen",
+ "meta": "Inflationsrate und Preisindex berechnen: 7 Aufgaben mit Lösung – Laspeyres-Index, Inflationsrate, Realzins (Fisher), Kaufkraftverlust. Kostenlos.",
+ "h1": "Inflationsrate und Preisindex berechnen: Übungen mit Lösungen",
+ "kurz": "Die Inflationsrate ist die prozentuale Veränderung eines Preisindex gegenüber dem Vorjahr: \\( (\\text{Index} \\text{heute} \\div \\text{Index} \\text{Vorjahr} - 1) \\cdot 100. \\) Hier findest du 7 Aufgaben mit vollständiger Lösung zu Laspeyres-Preisindex, Inflationsrate aus Indexwerten, Realzins nach Fisher (Näherung und exakt) und Kaufkraftverlust über mehrere Jahre.",
+ "keywords": [
+  "Inflationsrate berechnen",
+  "Inflationsrate Übungen",
+  "Preisindex berechnen Aufgaben",
+  "Laspeyres Preisindex Aufgabe",
+  "Realzins berechnen",
+  "Fisher Gleichung Aufgabe",
+  "Kaufkraftverlust berechnen",
+  "Inflation Aufgaben mit Lösungen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf den Seiten <a href=\"/lernen/verbraucherpreisindex\">Verbraucherpreisindex</a> und <a href=\"/lernen/inflation\">Inflation</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Laspeyres-Preisindex</td><td>Summe\\( (\\text{p} \\text{neu} \\cdot \\text{q} \\text{Basis}) \\div \\text{Summe} \\)(p Basis × q Basis) × 100</td></tr><tr><td>Inflationsrate</td><td>\\( (\\text{Index} \\text{heute} \\div \\text{Index} \\text{Vorjahr} - 1) \\cdot 100 \\)</td></tr><tr><td>Realzins (Fisher-Näherung)</td><td>r ≈ i − π</td></tr><tr><td>Realzins (exakt)</td><td>\\( \\text{r} = (1 + \\text{i}) \\div (1 +) - 1 \\)</td></tr><tr><td>Realwert, Realeinkommen</td><td>nominaler \\( \\text{Wert} \\div \\text{Preisindex} \\cdot 100 \\)</td></tr><tr><td>Kaufkraft nach n Jahren</td><td>Kehrwert von (1 + Rate Jahr 1) × … × (1 + Rate Jahr n)</td></tr><tr><td>Laufzeit bis zur Halbierung</td><td>ln \\( 2 \\div \\text{ln} \\)(1 + π)</td></tr></tbody></table><p>Dabei steht i für den Nominalzins und π für die Inflationsrate, beide als Dezimalzahl (4 % = 0,04). Der Laspeyres-Index gewichtet mit den Mengen des Basisjahres. Deshalb braucht er nur die neuen Preise, aber keine neuen Mengen. Das erleichtert die Erhebung, überzeichnet Preissteigerungen aber tendenziell, weil Haushalte auf teurer gewordene Güter ausweichen.</p><div class=\"merke\">Inflationsraten und Zinssätze lassen sich nicht einfach addieren. Mehrere Jahre verknüpfst du immer über Faktoren (1 + Rate), so wie beim <a href=\"/lernen/zinseszins\">Zinseszins</a>.</div>"
+  },
+  {
+   "h2": "Laspeyres-Preisindex und Inflationsrate (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein vereinfachter Warenkorb eines Haushalts enthält pro Monat die folgenden Mengen. Berechne den Laspeyres-Preisindex für das Berichtsjahr (Basisjahr = 100) und gib die Preissteigerung an.</p><table><thead><tr><th>Gut</th><th>Menge q0</th><th>Preis p0 (Basis)</th><th>Preis p1 (Bericht)</th></tr></thead><tbody><tr><td>Brot (Laib)</td><td>40</td><td>2,50 €</td><td>2,75 €</td></tr><tr><td>Milch (Liter)</td><td>100</td><td>1,00 €</td><td>1,05 €</td></tr><tr><td>Strom (kWh)</td><td>200</td><td>0,30 €</td><td>0,36 €</td></tr><tr><td>Busfahrt (Ticket)</td><td>20</td><td>5,00 €</td><td>5,50 €</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Du bewertest den Basiswarenkorb einmal zu alten und einmal zu neuen Preisen.</p><table><thead><tr><th>Gut</th><th>p0 × q0</th><th>p1 × q0</th></tr></thead><tbody><tr><td>Brot (Laib)</td><td>100,00 €</td><td>110,00 €</td></tr><tr><td>Milch (Liter)</td><td>100,00 €</td><td>105,00 €</td></tr><tr><td>Strom (kWh)</td><td>60,00 €</td><td>72,00 €</td></tr><tr><td>Busfahrt (Ticket)</td><td>100,00 €</td><td>110,00 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>360,00 €</strong></td><td><strong>397,00 €</strong></td></tr></tbody></table><p>\\( \\text{Laspeyres-Index} = 397{,}00 \\div 360{,}00 \\cdot 100 \\) = <strong>110,3</strong>. Der Warenkorb ist also um <strong>10,3 %</strong> teurer geworden. Beachte: Strom hat sich prozentual am stärksten verteuert (+20 %), aber nur mit einem Ausgabenanteil von 16,7 %. Das Gewicht im Warenkorb entscheidet, wie stark ein Gut den Index bewegt.</p></div><h3>Aufgabe 2</h3><p>Der Preisindex eines Landes (Jahr 1 = 100) entwickelt sich so:</p><table><thead><tr><th>Jahr</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td>Index</td><td>100,0</td><td>103,5</td><td>108,1</td><td>110,9</td></tr></tbody></table><p>Berechne die Inflationsraten der Jahre 2 bis 4 und die gesamte Preissteigerung von Jahr 1 bis Jahr 4. Ein Warenkorb kostete in Jahr 1 genau 480 €. Was kostet er in Jahr 4?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>Rechnung</th><th>Inflationsrate</th></tr></thead><tbody><tr><td>2</td><td>\\( 103{,}5 \\div 100{,}0 - 1 \\)</td><td><strong>3,50 %</strong></td></tr><tr><td>3</td><td>\\( 108{,}1 \\div 103{,}5 - 1 \\)</td><td><strong>4,44 %</strong></td></tr><tr><td>4</td><td>\\( 110{,}9 \\div 108{,}1 - 1 \\)</td><td><strong>2,59 %</strong></td></tr></tbody></table><p>Gesamt: \\( 110{,}9 \\div 100{,}0 - 1 \\) = <strong>10,9 %</strong>. Die Summe der Jahresraten wäre 10,53 % und damit falsch, weil jede Rate auf einem schon gestiegenen Preisniveau aufsetzt. Der Warenkorb kostet in Jahr 4: \\( 480 \\cdot 110{,}9 \\div 100 \\) = <strong>532,32 €</strong>.</p></div>"
+  },
+  {
+   "h2": "Realzins mit Fisher-Näherung und exakt (Aufgaben 3–4)",
+   "html": "<p>Der Nominalzins sagt dir, wie viele Euro mehr du am Ende hast. Der Realzins sagt dir, wie viel Kaufkraft du dazugewinnst. Nach der Fisher-Gleichung gilt näherungsweise Nominalzins = Realzins + Inflationsrate. Exakt rechnest du über die Faktoren (1 + i) und (1 + π).</p><h3>Aufgabe 3</h3><p>Ein Festgeld bringt 4 % Zinsen pro Jahr, die Inflationsrate beträgt 2,5 %. Berechne den Realzins nach der Fisher-Näherung und exakt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Näherung: r ≈ 4,00 − 2,50 = <strong>1,50 %</strong>. Exakt: \\( \\text{r} = 1{,}04 \\div 1{,}025 - 1 \\) = <strong>1,46 %</strong>.</p><p>Die Näherung überschätzt den Realzins leicht, hier um 0,04 Prozentpunkte. Je höher Zins und Inflation, desto größer wird die Abweichung. Bei niedrigen Raten genügt die Näherung für den Überschlag.</p></div><h3>Aufgabe 4</h3><p>Du legst 10.000 € zu 3 % Zinsen für ein Jahr an. Die Inflationsrate beträgt 4,5 %. Wie hoch ist der Realzins? Wie viel ist dein Guthaben nach einem Jahr in heutiger Kaufkraft wert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Näherung: 3,00 − 4,50 = <strong>−1,50 %</strong>. Exakt: \\( 1{,}03 \\div 1{,}045 - 1 \\) = <strong>−1,44 %</strong>.</p><p>Das Guthaben wächst nominal auf 10.300 €. In heutigen Preisen sind das \\( 10.300 \\div 1{,}045 \\) = <strong>9.856,46 €</strong>. Trotz Zinsen verlierst du 143,54 € an Kaufkraft. Ein negativer Realzins bedeutet: Sparer verlieren, Schuldner gewinnen, weil der Realwert ihrer Schuld sinkt. Wie sich Zinsen über mehrere Jahre aufbauen, zeigt die Seite <a href=\"/lernen/effektivzins\">Effektivzins</a>.</p></div>"
+  },
+  {
+   "h2": "Kaufkraftverlust über mehrere Jahre und Reallohn (Aufgaben 5–7)",
+   "html": "<h3>Aufgabe 5</h3><p>Die Inflationsraten betragen in drei aufeinanderfolgenden Jahren 6 %, 3 % und 2 %. Wie stark ist das Preisniveau insgesamt gestiegen, wie hoch ist der Kaufkraftverlust, und was sind 2.000 € nach drei Jahren in Preisen von heute wert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Preisniveaufaktor = 1,06 × 1,03 × 1,02 = <strong>1,1136</strong>, das Preisniveau steigt also um 11,36 % (nicht um 11 %). \\( \\text{Kaufkraft} = 1 \\div 1{,}1136 = 89{,}80\\,\\% \\), der Kaufkraftverlust beträgt <strong>10,20 %</strong>. Die 2.000 € sind real nur noch 2.000 × 0,8980 = <strong>1.795,92 €</strong> wert.</p></div><h3>Aufgabe 6</h3><p>Die Inflationsrate liegt zehn Jahre lang konstant bei 2,5 %. Wie hoch ist der Kaufkraftverlust? Was sind 5.000 € dann real wert? Nach wie vielen Jahren hat sich die Kaufkraft halbiert?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Faktor = 1,025^10 = 1,28008. \\( \\text{Kaufkraft} = 1 \\div 1{,}28008 = 78{,}12\\,\\% \\), Kaufkraftverlust = <strong>21,88 %</strong>. Real sind 5.000 € noch <strong>3.905,99 €</strong> wert. Für die Halbierung muss 1,025^n = 2 gelten: n = ln \\( 2 \\div \\text{ln} \\) 1,025 = <strong>28,1 Jahre</strong>.</p></div><h3>Aufgabe 7</h3><p>Dein Gehalt von 3.000 € steigt um 2 %. Die Inflationsrate beträgt 3,5 %. Wie verändert sich dein Reallohn?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Neues Gehalt = 3.000 × 1,02 = 3.060 €. Real, in Preisen des Vorjahres: \\( 3.060 \\div 1{,}035 \\) = <strong>2.956,52 €</strong>. Der Reallohn sinkt um (\\( 1{,}02 \\div 1{,}035 - 1 \\)) = <strong>−1,45 %</strong>, das sind 43,48 € weniger Kaufkraft pro Monat, obwohl das Gehalt nominal gestiegen ist.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Plausibilität Index:</strong> Steigen alle Preise, liegt der Laspeyres-Index über 100. Er muss zwischen der kleinsten und der größten Einzelpreissteigerung liegen (hier zwischen 105 und 120).</li><li><strong>Raten nie addieren:</strong> Mehrjährige Inflation immer über Faktoren rechnen. Die Summe der Jahresraten unterschätzt die Preissteigerung.</li><li><strong>Vorzeichen Realzins:</strong> Liegt die Inflationsrate über dem Nominalzins, ist der Realzins negativ. Die Näherung weicht vom exakten Wert betragsmäßig nach oben ab. Bei positivem Realzins überschätzt sie ihn, bei negativem Realzins (wie in Aufgabe 4) wird er zu negativ, also unterschätzt.</li><li><strong>Gegenprobe Kaufkraft:</strong> Kaufkraft × Preisniveaufaktor muss 1 ergeben (Aufgabe 5: 0,898 × 1,1136 ≈ 1).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Laspeyres-Preisindex</td><td>110,3 (+10,3 %)</td></tr><tr><td>2</td><td>Inflationsraten Jahr 2–4</td><td>3,50 % · 4,44 % · 2,59 %; gesamt 10,9 %</td></tr><tr><td>3</td><td>Realzins 4 % / 2,5 %</td><td>1,50 % Näherung · 1,46 % exakt</td></tr><tr><td>4</td><td>Realzins 3 % / 4,5 %</td><td>−1,44 % exakt · 9.856,46 € real</td></tr><tr><td>5</td><td>Kaufkraftverlust 3 Jahre</td><td>10,20 % · 1.795,92 € real</td></tr><tr><td>6</td><td>Kaufkraftverlust 10 Jahre</td><td>21,88 % · Halbierung nach 28,1 Jahren</td></tr><tr><td>7</td><td>Reallohn</td><td>−1,45 % · 2.956,52 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Jahresraten der Inflation addieren. Mehrere Jahre verknüpfst du über Faktoren: 6 %, 3 % und 2 % ergeben 11,36 % Preissteigerung, nicht 11 %.",
+  "Beim Laspeyres-Index die Mengen des Berichtsjahres verwenden. Der Laspeyres-Index gewichtet immer mit den Mengen des Basisjahres.",
+  "Die Inflationsrate auf den falschen Index beziehen. Im Nenner steht der Index des Vorjahres, nicht der Basiswert 100.",
+  "Beim Realzins die Fisher-Näherung als exakten Wert ausgeben. Bei hohen Zinsen und Inflationsraten weicht r = i − π spürbar vom exakten Wert ab.",
+  "Kaufkraftverlust und Preissteigerung gleichsetzen. Steigen die Preise um 25 %, verliert das Geld nur 20 % seiner Kaufkraft (\\( 1 \\div 1{,}25 = 0{,}8 \\))."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Inflationsrate?",
+   "a": "\\( \\text{Inflationsrate} = (\\text{Preisindex} \\text{im} \\text{Berichtsjahr} \\div \\text{Preisindex} \\text{im} \\text{Vorjahr} - 1) \\cdot 100. \\) Steigt der Index von 120 auf 125, beträgt die Inflationsrate 4,17 %."
+  },
+  {
+   "q": "Wie funktioniert der Laspeyres-Preisindex?",
+   "a": "Du bewertest den Warenkorb des Basisjahres mit den aktuellen Preisen und teilst durch den Wert dieses Warenkorbs zu Basispreisen. Das Ergebnis mal 100 ist der Index. Die Mengen bleiben fest, nur die Preise ändern sich."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Nominalzins und Realzins?",
+   "a": "Der Nominalzins ist der vereinbarte Zinssatz (in %), ohne Berücksichtigung der Inflation. Der Realzins berücksichtigt zusätzlich die Inflation und zeigt, wie stark die Kaufkraft des Geldes wächst. Näherungsweise gilt r = i − π, exakt \\( \\text{r} = (1 + \\text{i}) \\div (1 +) - 1. \\)"
+  },
+  {
+   "q": "Wann ist der Realzins negativ?",
+   "a": "Wenn die Inflationsrate höher ist als der Nominalzins. Dann steigt dein Guthaben zwar nominal, kann aber weniger Güter kaufen als vorher."
+  },
+  {
+   "q": "Wie berechne ich den Kaufkraftverlust über mehrere Jahre?",
+   "a": "Multipliziere die Faktoren (1 + Inflationsrate) aller Jahre zum Preisniveaufaktor. Die verbleibende Kaufkraft ist \\( 1 \\div \\text{Faktor} \\), der Kaufkraftverlust 1 minus diesen Wert."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Der Preisindex steigt von 120 auf 125. Wie hoch ist die Inflationsrate?",
+   "o": [
+    "5,0 %",
+    "4,2 %",
+    "25,0 %",
+    "4,0 %"
+   ],
+   "r": 1,
+   "e": "\\( \\text{Inflationsrate} = 125 \\div 120 - 1 = 4{,}17\\,\\% \\), gerundet 4,2 %. Die Differenz von 5 Indexpunkten muss auf den Vorjahreswert bezogen werden, nicht auf 100."
+  },
+  {
+   "q": "Nominalzins 5 %, Inflationsrate 3 %. Wie hoch ist der exakte Realzins?",
+   "o": [
+    "2,00 %",
+    "8,15 %",
+    "1,50 %",
+    "1,94 %"
+   ],
+   "r": 3,
+   "e": "Exakt: \\( 1{,}05 \\div 1{,}03 - 1 = 1{,}94\\,\\% \\). Die Fisher-Näherung 5 − 3 = 2 % ist etwas zu hoch."
+  },
+  {
+   "q": "Die Preise steigen zwei Jahre lang um jeweils 10 %. Wie groß ist der Kaufkraftverlust?",
+   "o": [
+    "17,4 %",
+    "20,0 %",
+    "21,0 %",
+    "10,0 %"
+   ],
+   "r": 0,
+   "e": "Preisniveaufaktor 1,1 × 1,1 = 1,21. \\( \\text{Kaufkraft} = 1 \\div 1{,}21 = 82{,}6\\,\\% \\), der Verlust beträgt 17,4 %."
+  }
+ ],
+ "verwandt": [
+  "verbraucherpreisindex",
+  "inflation",
+  "bruttoinlandsprodukt",
+  "zinseszins",
+  "effektivzins"
+ ],
+ "ask": "die Inflationsrate – mit Übungsaufgaben zu Preisindex, Realzins und Kaufkraftverlust"
+}

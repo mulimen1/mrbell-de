@@ -1,0 +1,171 @@
+{
+ "thema": "interner-zinsfuss-uebungen",
+ "name": "Interner Zinsfuß üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "interner-zinsfuss-uebungen-1",
+   "art": "formel",
+   "aussage": "Der interne Zinsfuß r ist der Diskontierungszinssatz, bei dem der Kapitalwert null ist: 0 = -I_0 + \\sum_{t=1}^{n} C_t (1+r)^{-t}; Barwert der Einzahlungen und Barwert der Auszahlungen sind dann gleich.",
+   "schlagworte": [
+    "Kapitalwert gleich null",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: interner Zinsfuß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/interner-zinsfuss-37882",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-2",
+   "art": "methode",
+   "aussage": "Entscheidungsregel: Ein Projekt ist vorteilhaft, wenn der interne Zinsfuß über dem geforderten Kalkulationszinssatz liegt.",
+   "schlagworte": [
+    "Entscheidungsregel",
+    "Kalkulationszinssatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-3",
+   "art": "methode",
+   "aussage": "Bei mehr als einem Vorzeichenwechsel der Zahlungsreihe kann die Kapitalwertgleichung mehrere Lösungen haben; berechnet wird der interne Zinsfuß meist näherungsweise durch lineare Interpolation zwischen zwei Versuchszinssätzen: `r \\approx i_1 - KW_1 \\cdot \\frac{i_2 - i_1}{KW_2 - KW_1}`.",
+   "schlagworte": [
+    "Interpolation",
+    "Mehrfachlösungen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Der Kalkulationszinssatz ist eine Vorgabe (Mindestverzinsung), der interne Zinsfuß ein Rechenergebnis; verglichen werden beide.",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Abgrenzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulationszinssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulationszinssatz-39911",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Die klassische interne Zinsfußmethode unterstellt eine problematische implizite Wiederanlageprämisse; die modifizierte Methode ersetzt sie durch eine realitätsnähere, z. B. Anlage zur durchschnittlichen Unternehmensrentabilität.",
+   "schlagworte": [
+    "Wiederanlageprämisse",
+    "modifizierter interner Zinsfuß",
+    "MIRR"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-6",
+   "art": "definition",
+   "aussage": "Lineare Interpolation ermittelt einen unbekannten Funktionswert näherungsweise aus bekannten Werten an benachbarten Stellen und unterstellt, dass die Funktion im betrachteten Bereich nahezu linear verläuft.",
+   "schlagworte": [
+    "Interpolation",
+    "Näherung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Interpolation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/interpolation-41549",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-7",
+   "art": "formel",
+   "aussage": "Interpolationsformel (Regula falsi) mit zwei Versuchszinssätzen `i_1` (Kapitalwert `KW_1 > 0`) und `i_2` (Kapitalwert `KW_2 < 0`): `r \\approx i_1 - KW_1 \\cdot \\frac{i_2 - i_1}{KW_2 - KW_1}`.",
+   "schlagworte": [
+    "Interpolationsformel",
+    "Regula falsi",
+    "Versuchszinssatz"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-8",
+   "art": "formel",
+   "aussage": "Einperiodige Investition (Auszahlung `I_0`, Rückfluss `C_1`): `r = \\frac{C_1}{I_0} - 1`.",
+   "schlagworte": [
+    "einperiodig",
+    "Rendite"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-9",
+   "art": "formel",
+   "aussage": "Bei einer unendlich laufenden konstanten Zahlung C (ewige Rente) gilt `r = \\frac{C}{I_0}`.",
+   "schlagworte": [
+    "ewige Rente",
+    "Rendite"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Bei sich gegenseitig ausschließenden Projekten können interner Zinsfuß und Kapitalwert zu unterschiedlichen Rangfolgen führen, etwa bei unterschiedlichem Kapitaleinsatz oder zeitlichem Verlauf der Rückflüsse.",
+   "schlagworte": [
+    "Rangfolgekonflikt",
+    "Kapitalwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Der Kapitalwert ist ein absoluter Betrag in Geldeinheiten (Vermögenszuwachs); der interne Zinsfuß ist dagegen eine Rendite in Prozent.",
+   "schlagworte": [
+    "Kapitalwert",
+    "Vermögenszuwachs"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "interner-zinsfuss-uebungen-12",
+   "art": "formel",
+   "aussage": "Barwert einer ewigen Rente (konstante Zahlung C am Ende jeder Periode ohne Ende): `BW_0 = \\frac{C}{i}`.",
+   "schlagworte": [
+    "ewige Rente",
+    "Barwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

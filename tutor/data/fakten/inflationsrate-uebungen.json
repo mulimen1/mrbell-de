@@ -1,0 +1,224 @@
+{
+ "thema": "inflationsrate-uebungen",
+ "name": "Inflationsrate üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "inflationsrate-uebungen-1",
+   "art": "definition",
+   "aussage": "Der VPI misst monatlich die durchschnittliche Preisentwicklung der Waren und Dienstleistungen, die private Haushalte in Deutschland für Konsumzwecke kaufen.",
+   "schlagworte": [
+    "VPI",
+    "Preisentwicklung",
+    "private Haushalte"
+   ],
+   "quelle": {
+    "name": "Destatis: Verbraucherpreisindex und Inflationsrate",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-2",
+   "art": "zahl",
+   "aussage": "Der Warenkorb umfasst rund 700 Güterarten; das Wägungsschema legt fest, mit welchem Gewicht jede Güterart in den Gesamtindex eingeht.",
+   "schlagworte": [
+    "Warenkorb",
+    "700 Güterarten",
+    "Wägungsschema"
+   ],
+   "quelle": {
+    "name": "Destatis: Verbraucherpreisindex und Inflationsrate",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-3",
+   "art": "formel",
+   "aussage": "Inflationsrate = prozentuale Veränderung des VPI gegenüber dem Vorjahresmonat (bzw. Vorjahr): \\pi = \\left(\\frac{VPI_t}{VPI_{t-12}} - 1\\right) \\cdot 100.",
+   "schlagworte": [
+    "Inflationsrate",
+    "Vorjahresmonat",
+    "Teuerungsrate"
+   ],
+   "quelle": {
+    "name": "Destatis: Verbraucherpreisindex und Inflationsrate",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-4",
+   "art": "methode",
+   "aussage": "Der Laspeyres-Preisindex gewichtet mit den Umsätzen der Basisperiode; weil sich Warenkorb und Preisgefüge ändern, werden die Gewichte nach einigen Jahren (z. B. fünf) neu festgelegt.",
+   "schlagworte": [
+    "Laspeyres",
+    "Gewichte",
+    "Basisperiode"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Laspeyres-Index",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/laspeyres-index-40652",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-5",
+   "art": "methode",
+   "aussage": "Der VPI wird nach der Laspeyres-Formel berechnet, die Preissteigerungen tendenziell überzeichnet; Messprobleme sind u. a. Substitution und Qualitätsänderungen.",
+   "schlagworte": [
+    "Messprobleme",
+    "Substitution",
+    "Qualitätsänderung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Inflation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/inflation-39320",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-6",
+   "art": "formel",
+   "aussage": "Laspeyres-Preisindex: `P_L = \\frac{\\sum p_1 q_0}{\\sum p_0 q_0} \\cdot 100` (Preise der Berichtsperiode 1 bzw. Basisperiode 0, Mengen der Basisperiode). Beispiel: Gut A 10 Stück, Preis 2 → 2,40 €; Gut B 5 Stück, Preis 4 → 4,20 € ergibt `\\frac{45}{40} \\cdot 100 = 112{,}5`.",
+   "schlagworte": [
+    "Laspeyres Formel",
+    "Preisindex berechnen",
+    "Warenkorb"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Inflationsmessung nach Laspeyres legt die Mengenstruktur des Basisjahres zugrunde, die nach Paasche die aktuelle Mengenstruktur.",
+   "schlagworte": [
+    "Laspeyres vs Paasche",
+    "Mengenstruktur",
+    "Basisjahr"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Inflationsmessung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/inflationsmessung-37081",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-8",
+   "art": "formel",
+   "aussage": "Deflationierung: `\\text{realer Wert} = \\frac{\\text{nominaler Wert}}{VPI} \\cdot 100`; ein Nominallohn von 2.532 € bei VPI 126,6 entspricht 2.000 € in Preisen des Basisjahres 2020.",
+   "schlagworte": [
+    "Deflationierung",
+    "Reallohn",
+    "Kaufkraft"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-9",
+   "art": "formel",
+   "aussage": "Die Inflationsrate ist die prozentuale Veränderung des Verbraucherpreisindex gegenüber dem Vorjahresmonat bzw. Vorjahr: \\pi = (VPI_t - VPI_{t-1}) / VPI_{t-1} \\cdot 100.",
+   "schlagworte": [
+    "Inflationsrate berechnen",
+    "Teuerungsrate"
+   ],
+   "quelle": {
+    "name": "Destatis: Verbraucherpreisindex und Inflationsrate",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Preise/Verbraucherpreisindex/_inhalt.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-10",
+   "art": "zahl",
+   "aussage": "Die EZB sieht Preisstabilität am besten gewahrt bei einer Inflationsrate von 2 % auf mittlere Sicht (Strategieüberprüfung Juli 2021), gemessen am HVPI des Euroraums.",
+   "schlagworte": [
+    "EZB",
+    "Inflationsziel 2 %"
+   ],
+   "quelle": {
+    "name": "EZB: Geldpolitische Strategie – Preisstabilität (2-%-Ziel)",
+    "url": "https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.de.html",
+    "typ": "amtlich"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-11",
+   "art": "abgrenzung",
+   "aussage": "Deflation ist eine Phase mit negativer Inflationsrate, also sinkendem Preisniveau; Disinflation bezeichnet dagegen abnehmende, aber noch positive Inflationsraten.",
+   "schlagworte": [
+    "Deflation",
+    "Disinflation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deflation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deflation-31555",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-12",
+   "art": "formel",
+   "aussage": "Fisher-Gleichung: Nominalzins = Realzins + Inflationsrate, `i = r + \\pi`; der Realzins ist also näherungsweise `r = i - \\pi`. Ex ante ist die erwartete Inflationsrate einzusetzen.",
+   "schlagworte": [
+    "Fisher-Gleichung",
+    "Realzins berechnen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Fisher-Gleichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/fisher-gleichung-36118",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-13",
+   "art": "definition",
+   "aussage": "Inflation verteilt um: Der Realwert von Geldforderungen sinkt, sodass Gläubiger verlieren und Schuldner gewinnen; bei progressiver Einkommensteuer steigt die Steuerlast mit dem Nominaleinkommen überproportional (kalte bzw. versteckte Progression).",
+   "schlagworte": [
+    "Verteilungswirkungen",
+    "Gläubiger-Schuldner",
+    "kalte Progression"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Inflation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/inflation-39320",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-14",
+   "art": "formel",
+   "aussage": "Realeinkommen = Nominaleinkommen / Preisindex; es zeigt die reale Kaufkraft des Geldeinkommens.",
+   "schlagworte": [
+    "Realeinkommen",
+    "Kaufkraft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Realeinkommen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/realeinkommen-43460",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "inflationsrate-uebungen-15",
+   "art": "formel",
+   "aussage": "Zinseszins: K_n = K_0 \\cdot q^n.",
+   "schlagworte": [
+    "Endkapital",
+    "Aufzinsung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

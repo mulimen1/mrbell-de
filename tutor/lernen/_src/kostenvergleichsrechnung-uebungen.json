@@ -1,0 +1,111 @@
+{
+ "slug": "kostenvergleichsrechnung-uebungen",
+ "name": "Kostenvergleichsrechnung Übungen",
+ "title": "Kostenvergleichsrechnung Übungen mit Lösungen",
+ "meta": "Kostenvergleichsrechnung Übungen: 6 Aufgaben mit Lösung zu kalkulatorischen Kosten, Perioden- und Stückkosten, kritischer Menge und Grenzen. Kostenlos.",
+ "h1": "Kostenvergleichsrechnung: Übungen mit Lösungen",
+ "kurz": "In der Kostenvergleichsrechnung vergleichst du zwei Investitionen anhand ihrer Kosten pro Jahr: laufende Fixkosten, kalkulatorische Abschreibung, kalkulatorische Zinsen und variable Kosten. Bei gleicher Menge gewinnt die Alternative mit den niedrigeren Gesamtkosten, bei unterschiedlicher Menge entscheiden die Stückkosten. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg, von den kalkulatorischen Kosten bis zur kritischen Menge und den Grenzen des Verfahrens.",
+ "keywords": [
+  "Kostenvergleichsrechnung Übungen mit Lösungen",
+  "Kostenvergleichsrechnung Aufgaben",
+  "Kostenvergleichsrechnung Beispiel",
+  "kritische Menge berechnen Aufgabe",
+  "kalkulatorische Zinsen durchschnittlich gebundenes Kapital",
+  "Investitionsrechnung statische Verfahren Aufgaben",
+  "Kostenvergleich Maschinen Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Schema der Kostenvergleichsrechnung",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/kostenvergleichsrechnung\">Kostenvergleichsrechnung</a>. Für die Aufgaben brauchst du nur diese Bausteine:</p><div class=\"formel\">\\( K(x) = K_f + k_v \\cdot x \\qquad K_f = \\text{laufende Fixkosten} + \\text{kalk. Abschreibung} + \\text{kalk. Zinsen} \\)</div><table><thead><tr><th>Baustein</th><th>Formel</th><th>Hinweis</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (\\text{AK} - \\text{RW}) \\div \\text{n} \\)</td><td>Anschaffungskosten abzüglich Restwert, gleichmäßig auf die Nutzungsdauer verteilt</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (\\text{AK} + \\text{RW}) \\div 2 \\cdot \\text{i} \\)</td><td>Zinsen auf das durchschnittlich gebundene Kapital</td></tr><tr><td>Periodenkosten</td><td>Fixkosten + variable Stückkosten × Menge</td><td>Vergleich bei gleicher Ausbringungsmenge</td></tr><tr><td>Stückkosten</td><td>\\( \\text{Gesamtkosten} \\div \\text{Menge} \\)</td><td>Vergleich bei unterschiedlicher Menge</td></tr><tr><td>Kritische Menge</td><td>\\( \\text{Fixkostendifferenz} \\div \\text{Differenz} \\) der variablen Stückkosten</td><td>Kosten beider Alternativen gleichsetzen</td></tr></tbody></table><p>Die Umsatzsteuer bleibt außen vor, Erlöse spielen keine Rolle. Die Verfahren in <a href=\"/lernen/statische-dynamische-investitionsrechnung\">Statische und dynamische Investitionsrechnung</a> unterscheiden sich genau darin, ob der zeitliche Zahlungsverlauf berücksichtigt wird.</p><div class=\"merke\">Gewählt wird die Alternative mit den geringsten Kosten pro Jahr, aber nur, wenn beide die gleiche Leistung erbringen. Bei unterschiedlicher Menge vergleichst du die Kosten je Stück.</div><p>Alle Aufgaben rechnen mit einem Kalkulationszins von 8 %. Die Zahlen von Maschine A und B kehren in den Aufgaben 1 bis 5 wieder.</p>"
+  },
+  {
+   "h2": "Kalkulatorische Abschreibung und Zinsen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Maschine A kostet 120.000 € und läuft 5 Jahre. Danach lässt sie sich für 20.000 € verkaufen. Weitere laufende Fixkosten (Wartung, Raum, Versicherung): 9.000 € pro Jahr. Die variablen Kosten betragen 4,00 € je Stück, der Kalkulationszins 8 %. Berechne die fixen Kosten pro Jahr.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (120.000 - 20.000) \\div 5 \\)</td><td>20.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (120.000 + 20.000) \\div 2 \\cdot 8\\,\\% \\)</td><td>5.600,00 €</td></tr><tr><td>Laufende Fixkosten</td><td></td><td>9.000,00 €</td></tr><tr><td><strong>Fixkosten pro Jahr</strong></td><td></td><td><strong>34.600,00 €</strong></td></tr></tbody></table><p>Das durchschnittlich gebundene Kapital beträgt 70.000 €: Zu Beginn sind 120.000 € gebunden, am Ende nur noch der Restwert von 20.000 €, im Mittel also die Hälfte der Summe. Der Restwert wird <strong>nicht</strong> abgeschrieben, deshalb steht er in der Abschreibung mit Minus und in den Zinsen mit Plus.</p></div>"
+  },
+  {
+   "h2": "Periodenkosten und Stückkosten (Aufgaben 2–3)",
+   "html": "<h3>Aufgabe 2</h3><p>Als Alternative steht Maschine B zur Wahl: Anschaffung 200.000 €, Restwert 40.000 €, Nutzungsdauer 5 Jahre, sonstige Fixkosten 12.000 € pro Jahr, variable Kosten 2,50 € je Stück. Beide Maschinen produzieren 10.000 Stück pro Jahr. Welche ist günstiger?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kostenart pro Jahr</th><th>Maschine A</th><th>Maschine B</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>20.000,00 €</td><td>32.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>5.600,00 €</td><td>9.600,00 €</td></tr><tr><td>Sonstige Fixkosten</td><td>9.000,00 €</td><td>12.000,00 €</td></tr><tr><td><strong>Fixkosten</strong></td><td><strong>34.600,00 €</strong></td><td><strong>53.600,00 €</strong></td></tr><tr><td>Variable Kosten (10.000 Stück)</td><td>40.000,00 €</td><td>25.000,00 €</td></tr><tr><td><strong>Gesamtkosten</strong></td><td><strong>74.600,00 €</strong></td><td><strong>78.600,00 €</strong></td></tr></tbody></table><p>Bei 10.000 Stück ist <strong>Maschine A</strong> um 4.000 € pro Jahr günstiger. B hat zwar die niedrigeren variablen Kosten, trägt aber 19.000 € mehr Fixkosten.</p></div><h3>Aufgabe 3</h3><p>Maschine A schafft höchstens 10.000 Stück pro Jahr und wird voll ausgelastet. Maschine B stellt 14.000 Stück her. Die Periodenkosten sind jetzt nicht mehr vergleichbar. Vergleiche die Kosten je Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>Gesamtkosten</th><th>Menge</th><th>Stückkosten</th></tr></thead><tbody><tr><td>Maschine A</td><td>74.600,00 €</td><td>10.000</td><td>7,46 €</td></tr><tr><td>Maschine B</td><td>88.600,00 €</td><td>14.000</td><td>6,33 €</td></tr></tbody></table><p>Je Stück ist <strong>Maschine B</strong> günstiger (6,33 € gegen 7,46 €), weil sich ihre hohen Fixkosten auf mehr Stück verteilen. Der Stückkostenvergleich setzt voraus, dass der Markt die höhere Menge von B auch aufnimmt.</p></div>"
+  },
+  {
+   "h2": "Kritische Menge (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Ab welcher Jahresmenge ist Maschine B günstiger als Maschine A?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Beide Kostenfunktionen werden gleichgesetzt:</p><div class=\"formel\">\\( 34.600 + 4{,}00 \\cdot x = 53.600 + 2{,}50 \\cdot x \\;\\Rightarrow\\; x_{krit} = \\frac{53.600 - 34.600}{4{,}00 - 2{,}50} = 12.666{,}67 \\)</div><p>Bei rund 12.667 Stück kosten beide Maschinen gleich viel, nämlich 85.266,67 € pro Jahr. Darunter ist A günstiger (niedrigere Fixkosten), darüber B (niedrigere variable Stückkosten). Mehr zu diesem Schnittpunkt findest du beim <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div><h3>Aufgabe 5</h3><p>Der Betrieb rechnet mit 15.000 Stück pro Jahr, im schwachen Jahr nur mit 9.000. Welche Maschine empfiehlst du?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Menge</th><th>Kosten A</th><th>Kosten B</th><th>Günstiger</th></tr></thead><tbody><tr><td>15.000</td><td>94.600,00 €</td><td>91.100,00 €</td><td>B (3.500 € weniger)</td></tr><tr><td>9.000</td><td>70.600,00 €</td><td>76.100,00 €</td><td>A (5.500 € weniger)</td></tr></tbody></table><p>Beide Ergebnisse passen zur kritischen Menge von 12.667 Stück. Die Entscheidung hängt an der <strong>erwarteten</strong> Auslastung: Liegt sie sicher über 12.667 Stück, nimm Maschine B. Schwankt sie stark, ist A das geringere Risiko, weil sie weniger Fixkosten bindet.</p></div>"
+  },
+  {
+   "h2": "Grenzen der statischen Verfahren (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Zwei Anlagen X und Y ohne Restwert, Nutzungsdauer 5 Jahre, Kalkulationszins 8 %. Anlage X kostet 100.000 € und verursacht 10.000 € laufende Auszahlungen pro Jahr. Anlage Y kostet 50.000 €, die laufenden Auszahlungen betragen 22.000 € pro Jahr. Die Leistung ist gleich. Vergleiche mit der Kostenvergleichsrechnung und prüfe das Ergebnis mit den Barwerten der Auszahlungen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Pro Jahr</th><th>Anlage X</th><th>Anlage Y</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>20.000,00 €</td><td>10.000,00 €</td></tr><tr><td>Kalkulatorische Zinsen (halber Wert)</td><td>4.000,00 €</td><td>2.000,00 €</td></tr><tr><td>Laufende Auszahlungen</td><td>10.000,00 €</td><td>22.000,00 €</td></tr><tr><td><strong>Kosten pro Jahr</strong></td><td><strong>34.000,00 €</strong></td><td><strong>34.000,00 €</strong></td></tr></tbody></table><p>Die Kostenvergleichsrechnung sieht keinen Unterschied. Rechnest du aber mit Barwerten (Rentenbarwertfaktor 3,9927), ergibt sich ein anderes Bild:</p><table><thead><tr><th>Barwert der Auszahlungen</th><th>Anlage X</th><th>Anlage Y</th></tr></thead><tbody><tr><td>Anschaffung im Jahr 0</td><td>100.000,00 €</td><td>50.000,00 €</td></tr><tr><td>Laufende Auszahlungen</td><td>10.000 × 3,9927 = 39.927,10 €</td><td>22.000 × 3,9927 = 87.839,62 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>139.927,10 €</strong></td><td><strong>137.839,62 €</strong></td></tr></tbody></table><p>Anlage Y ist um 2.087,48 € (bezogen auf heute) günstiger, weil ihre Mehrauszahlungen später anfallen. Das ist die Grenze der statischen Verfahren: Sie rechnen mit Durchschnittsjahren und gewichten Zahlungen zu verschiedenen Zeitpunkten gleich. Sie sind außerdem nur bei vergleichbarer Nutzungsdauer und vergleichbarem Kapitaleinsatz aussagekräftig und blenden Erlöse aus. Für große Projekte nimmst du dynamische Verfahren wie die Kapitalwertmethode; wenn Erlöse unterschiedlich sind, die <a href=\"/lernen/gewinnvergleichsrechnung\">Gewinnvergleichsrechnung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Restwert:</strong> Er mindert die Abschreibung und erhöht das durchschnittlich gebundene Kapital. Wer ihn bei den Zinsen vergisst, rechnet zu niedrig.</li><li><strong>Fixkosten:</strong> Abschreibung und Zinsen gehören in die Fixkosten, auch wenn sie kalkulatorisch sind. Mehr dazu unter <a href=\"/lernen/kalkulatorische-kosten\">Kalkulatorische Kosten</a>.</li><li><strong>Probe zur kritischen Menge:</strong> Setze x in beide Kostenfunktionen ein. Es muss dasselbe herauskommen. Darunter gewinnt die Alternative mit weniger Fixkosten.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Fixkosten Maschine A</td><td>34.600,00 €</td></tr><tr><td>2</td><td>Periodenkosten bei 10.000 Stück</td><td>A 74.600 € · B 78.600 € → A</td></tr><tr><td>3</td><td>Stückkosten bei unterschiedlicher Menge</td><td>A 7,46 € · B 6,33 € → B</td></tr><tr><td>4</td><td>Kritische Menge</td><td>12.667 Stück</td></tr><tr><td>5</td><td>Entscheidung nach Auslastung</td><td>15.000 Stück → B · 9.000 Stück → A</td></tr><tr><td>6</td><td>Grenzen statischer Verfahren</td><td>Kosten gleich, Barwert-Vorteil Y 2.087,48 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die kalkulatorischen Zinsen auf die volle Anschaffung rechnen. Richtig ist das durchschnittlich gebundene Kapital \\( (\\text{AK} + \\text{RW}) \\div 2. \\)",
+  "Den Restwert bei der Abschreibung nicht abziehen. Abgeschrieben wird nur \\( (\\text{AK} - \\text{RW}) \\div \\text{n} \\).",
+  "Abschreibung und Zinsen als variable Kosten behandeln. Sie sind fix und gehören in K_f.",
+  "Bei unterschiedlicher Ausbringungsmenge die Periodenkosten vergleichen. Dann müssen Kosten je Stück verglichen werden.",
+  "Die kritische Menge mit vertauschten Vorzeichen rechnen. Der Zähler ist die Fixkostendifferenz, der Nenner die Differenz der variablen Stückkosten, beide in derselben Reihenfolge."
+ ],
+ "faq": [
+  {
+   "q": "Wie funktioniert die Kostenvergleichsrechnung?",
+   "a": "Du ermittelst für jede Alternative die Kosten eines repräsentativen Jahres aus laufenden Fixkosten, kalkulatorischer Abschreibung, kalkulatorischen Zinsen und variablen Kosten. Die Alternative mit den geringsten Kosten pro Jahr ist vorteilhaft."
+  },
+  {
+   "q": "Wie berechnet man die kalkulatorischen Zinsen?",
+   "a": "Auf das durchschnittlich gebundene Kapital: \\( (\\text{Anschaffungskosten} + \\text{Restwert}) \\div 2 \\), multipliziert mit dem Kalkulationszinssatz. Ohne Restwert sind das die halben Anschaffungskosten."
+  },
+  {
+   "q": "Wie berechnet man die kritische Menge?",
+   "a": "Du setzt die beiden Kostenfunktionen K_A(x) und K_B(x) gleich und löst nach x auf. Bei linearen Kosten ist das die Fixkostendifferenz geteilt durch die Differenz der variablen Stückkosten."
+  },
+  {
+   "q": "Wann reicht die Kostenvergleichsrechnung nicht aus?",
+   "a": "Wenn die Alternativen unterschiedliche Erlöse bringen, ist die Gewinnvergleichsrechnung nötig. Bei sehr unterschiedlicher Nutzungsdauer, großem Volumen oder stark unterschiedlichem zeitlichem Zahlungsverlauf sind dynamische Verfahren genauer."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Anschaffung 60.000 €, kein Restwert, Kalkulationszins 10 %. Wie hoch sind die kalkulatorischen Zinsen pro Jahr?",
+   "o": [
+    "6.000 €",
+    "3.000 €",
+    "1.500 €",
+    "600 €"
+   ],
+   "r": 1,
+   "e": "Durchschnittlich gebunden sind \\( 60.000 \\div 2 = 30.000 \\) €. Davon 10 % ergeben 3.000 €."
+  },
+  {
+   "q": "Alternative A: K_f 20.000 €, k_v 5 € je Stück. Alternative B: K_f 30.000 €, k_v 3 € je Stück. Wie hoch ist die kritische Menge?",
+   "o": [
+    "2.500 Stück",
+    "10.000 Stück",
+    "5.000 Stück",
+    "4.000 Stück"
+   ],
+   "r": 2,
+   "e": "\\( (30.000 - 20.000) \\div (5 - 3) = 5.000 \\) Stück."
+  },
+  {
+   "q": "Welche Alternative ist unterhalb der kritischen Menge günstiger?",
+   "o": [
+    "Die mit den niedrigeren Fixkosten",
+    "Die mit den niedrigeren variablen Stückkosten",
+    "Die mit der längeren Nutzungsdauer",
+    "Immer die teurere Anschaffung"
+   ],
+   "r": 0,
+   "e": "Bei kleiner Menge fallen die Fixkosten stärker ins Gewicht, darüber setzt sich die Alternative mit den niedrigeren variablen Stückkosten durch."
+  }
+ ],
+ "verwandt": [
+  "kostenvergleichsrechnung",
+  "gewinnvergleichsrechnung",
+  "statische-dynamische-investitionsrechnung",
+  "kalkulatorische-kosten",
+  "amortisationsrechnung"
+ ],
+ "ask": "die Kostenvergleichsrechnung – mit Übungsaufgaben zu kalkulatorischen Kosten, Stückkosten, kritischer Menge und den Grenzen des Verfahrens"
+}

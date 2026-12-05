@@ -1,0 +1,181 @@
+{
+ "thema": "bip-uebungen",
+ "name": "BIP üben",
+ "kat": "VWL",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bip-uebungen-1",
+   "art": "definition",
+   "aussage": "Das BIP misst die wirtschaftliche Leistung einer Volkswirtschaft in einer Periode: den Wert der im Inland produzierten Waren und Dienstleistungen nach Abzug der Vorleistungen. Es ist vor allem ein Produktionsmaß.",
+   "schlagworte": [
+    "Wirtschaftsleistung",
+    "Produktionsmaß",
+    "Inlandskonzept"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-2",
+   "art": "formel",
+   "aussage": "Entstehungsrechnung: Produktionswert - Vorleistungen = Bruttowertschöpfung; BIP = Summe der Bruttowertschöpfung + Gütersteuern - Gütersubventionen.",
+   "schlagworte": [
+    "Entstehungsrechnung",
+    "Bruttowertschöpfung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-3",
+   "art": "formel",
+   "aussage": "Verwendungsrechnung: BIP = private Konsumausgaben + Konsumausgaben des Staates + Bruttoinvestitionen (Ausrüstungen, Bauten, sonstige Anlagen, Vorratsveränderungen) + Exporte - Importe.",
+   "schlagworte": [
+    "Verwendungsrechnung",
+    "Außenbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-4",
+   "art": "formel",
+   "aussage": "BNE = BIP + Saldo der Primäreinkommen mit der übrigen Welt; Nettonationaleinkommen = BNE - Abschreibungen; Volkseinkommen = Nettonationaleinkommen - Produktions- und Importabgaben + Subventionen.",
+   "schlagworte": [
+    "BNE",
+    "Nettonationaleinkommen",
+    "Volkseinkommen",
+    "Verteilungsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Das nominale BIP wird in Preisen des Berichtsjahres ausgewiesen, das reale (preisbereinigte) BIP schaltet Preisveränderungen aus und macht Werte über die Zeit vergleichbar.",
+   "schlagworte": [
+    "nominal",
+    "real",
+    "preisbereinigt"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Beim Inlandskonzept (Arbeitsortkonzept) wird nach dem geografischen Wirtschaftsgebiet abgegrenzt: Erfasst wird die wirtschaftliche Tätigkeit von In- und Ausländern im Inland.",
+   "schlagworte": [
+    "Inlandskonzept",
+    "Arbeitsortkonzept"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Inlandskonzept",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/inlandskonzept-39593",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Beim Inländerkonzept (Wohnortkonzept) zählen alle Wirtschaftseinheiten mit ständigem Sitz bzw. Wohnsitz in der Volkswirtschaft; die Staatsangehörigkeit ist dafür in der Regel ohne Bedeutung.",
+   "schlagworte": [
+    "Inländerkonzept",
+    "Wohnortkonzept"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Inländerkonzept",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/inlaenderkonzept-37075",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Das BIP gilt als wichtigstes Produktionsmaß, das BNE als zentrales Einkommensmaß der Volkswirtschaftlichen Gesamtrechnung; die Veränderung des Inlandsprodukts zum Vorjahr dient als Maß der wirtschaftlichen Entwicklung.",
+   "schlagworte": [
+    "BIP vs. BNE",
+    "Wirtschaftswachstum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Volkswirtschaftliche Gesamtrechnung (VGR)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/volkswirtschaftliche-gesamtrechnung-vgr-47916",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-9",
+   "art": "formel",
+   "aussage": "Wachstumsrate des BIP: `g = \\frac{BIP_t - BIP_{t-1}}{BIP_{t-1}} \\cdot 100`; der BIP-Deflator ist `\\frac{BIP_{nominal}}{BIP_{real}} \\cdot 100`.",
+   "schlagworte": [
+    "Wachstumsrate berechnen",
+    "BIP-Deflator"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bip-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Das nominale BIP wird zu jeweiligen Preisen des Berichtsjahres, das reale BIP preisbereinigt (zu Preisen eines Basisjahres) berechnet, damit Zeitreihen vergleichbar sind.",
+   "schlagworte": [
+    "nominal",
+    "real",
+    "Preisbereinigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bruttoinlandsprodukt (BIP)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bruttoinlandsprodukt-bip-27867",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-11",
+   "art": "definition",
+   "aussage": "Nettoinvestitionen = Bruttoinvestitionen − Abschreibungen; eine positive Differenz vergrößert den Realkapitalbestand, eine negative vermindert ihn.",
+   "schlagworte": [
+    "Nettoinvestitionen",
+    "brutto netto"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nettoinvestitionen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nettoinvestitionen-39409",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bip-uebungen-12",
+   "art": "zahl",
+   "aussage": "Nach Destatis drückt die Veränderungsrate des preisbereinigten BIP die wirtschaftliche Entwicklung aus und wird als Wirtschaftswachstum bezeichnet; das BNE ist Grundlage für einen wesentlichen Teil der Mitgliedsbeiträge an die EU.",
+   "schlagworte": [
+    "Wirtschaftswachstum",
+    "preisbereinigtes BIP",
+    "EU-Beiträge"
+   ],
+   "quelle": {
+    "name": "Destatis: Volkswirtschaftliche Gesamtrechnungen, Inlandsprodukt",
+    "url": "https://www.destatis.de/DE/Themen/Wirtschaft/Volkswirtschaftliche-Gesamtrechnungen-Inlandsprodukt/_inhalt.html",
+    "typ": "amtlich"
+   }
+  }
+ ]
+}

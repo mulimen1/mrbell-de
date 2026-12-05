@@ -1,0 +1,116 @@
+{
+ "slug": "target-costing-uebungen",
+ "name": "Target Costing Übungen",
+ "title": "Target Costing Übungen mit Lösungen",
+ "meta": "Target Costing üben: 6 Aufgaben mit Lösung – Zielkosten aus Zielpreis und Zielgewinn, Drifting Costs, Zielkostenindex und Zielkostenkontrolldiagramm.",
+ "h1": "Target Costing Übungen mit Lösungen",
+ "kurz": "Beim Target Costing leitest du die Zielkosten aus dem Marktpreis ab: Zielkosten = Zielpreis − Zielgewinn. Hier findest du 6 Aufgaben mit vollständigem Lösungsweg: Zielkosten nach „Market into Company“, Drifting Costs und Kostenlücke, Zielkostenindex je Komponente aus Nutzen- und Kostenanteil sowie die Auswertung des Zielkostenkontrolldiagramms.",
+ "keywords": [
+  "Target Costing Übungen",
+  "Target Costing Aufgaben mit Lösungen",
+  "Target Costing Beispiel",
+  "Zielkosten berechnen",
+  "Zielkostenindex berechnen",
+  "Drifting Costs Aufgabe",
+  "Zielkostenkontrolldiagramm",
+  "Market into Company Beispiel"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Target Costing: Schema und Formeln",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/target-costing\">Target Costing</a>. Target Costing dreht die klassische Kalkulation um: Nicht die Kosten bestimmen den Preis, sondern der Marktpreis bestimmt, was ein Produkt kosten darf. Die Zielpreise liefert die <a href=\"/lernen/marktforschung\">Marktforschung</a>. Für alle Aufgaben brauchst du diese Formeln:</p><table><thead><tr><th>Größe</th><th>Rechnung</th></tr></thead><tbody><tr><td>Zielkosten (Allowable Costs)</td><td>Zielpreis − Zielgewinn</td></tr><tr><td>Zielgewinn bei Umsatzrendite</td><td>Zielpreis × geforderte Umsatzrendite</td></tr><tr><td>Target Gap (Kostenlücke)</td><td>Drifting Costs − Zielkosten</td></tr><tr><td>Kostenreduktionsbedarf</td><td>aktuell erwartete Kosten − Zielkosten</td></tr><tr><td>Nutzenanteil</td><td>Kundenbewertung der Komponente in % vom Gesamtnutzen</td></tr><tr><td>Kostenanteil</td><td>Kosten der \\( \\text{Komponente} \\div \\text{Gesamtkosten} \\)</td></tr><tr><td>Zielkostenindex (ZI)</td><td>\\( \\text{Nutzenanteil} \\div \\text{Kostenanteil} \\)</td></tr><tr><td>Zielkosten je Komponente</td><td>Gesamtzielkosten × Nutzenanteil</td></tr></tbody></table><div class=\"merke\">ZI = 1 ist optimal. ZI &lt; 1: Die Komponente ist im Verhältnis zu ihrem Nutzen zu teuer. ZI &gt; 1: Die Komponente kostet weniger, als der Kunde ihr zubilligt, hier gibt es Spielraum.</div>"
+  },
+  {
+   "h2": "Zielkosten berechnen: Market into Company (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Die Marktforschung ermittelt für einen neuen Akkuschrauber einen erzielbaren Marktpreis von 400 €. Das Unternehmen verlangt eine Umsatzrendite von 20 %. Wie hoch sind die Zielkosten je Stück?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zielgewinn = 400 × 0,20 = 80,00 €. Zielkosten = 400 − 80 = <strong>320,00 €</strong>.</p><p>Das ist „Market into Company“: Der Markt gibt den Preis vor, das Unternehmen muss sich mit seinen Kosten danach richten. Die klassische Rechnung wäre umgekehrt: Kosten plus Gewinnaufschlag ergeben den Preis.</p></div><h3>Aufgabe 2</h3><p>Das Unternehmen plant einen Absatz von 5.000 Stück. Wie hoch sind Umsatz, Zielgewinn und die insgesamt erlaubten Kosten?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Umsatz</td><td>5.000 × 400 €</td><td>2.000.000 €</td></tr><tr><td>Zielgewinn</td><td>5.000 × 80 €</td><td>400.000 €</td></tr><tr><td><strong>Erlaubte Gesamtkosten</strong></td><td>2.000.000 − 400.000</td><td><strong>1.600.000 €</strong></td></tr></tbody></table><p>Die erlaubten Kosten gelten für den gesamten Produktlebenszyklus, also auch für Entwicklung, Werkzeuge und Vertrieb. Je früher die Vorgabe in die Entwicklung einfließt, desto leichter lässt sie sich einhalten.</p></div>"
+  },
+  {
+   "h2": "Drifting Costs und Target Gap (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Die Konstruktion rechnet mit den bisherigen Technologien und Verfahren und kommt auf Standardkosten von 360 € je Stück (Drifting Costs). Wie groß ist die Kostenlücke, und wie hoch wäre der Gewinn, wenn nichts geändert wird?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Target Gap</td><td>360 − 320</td><td>40,00 €</td></tr><tr><td>Anteil an den Drifting Costs</td><td>\\( 40 \\div 360 \\cdot 100 \\)</td><td>11,11 %</td></tr><tr><td>Gewinn bei Drifting Costs</td><td>400 − 360</td><td>40,00 €</td></tr><tr><td>Umsatzrendite</td><td>\\( 40 \\div 400 \\cdot 100 \\)</td><td>10 %</td></tr><tr><td>Kostenreduktion gesamt</td><td>40 € × 5.000</td><td>200.000 €</td></tr></tbody></table><p>Ohne Eingriff erreicht das Unternehmen nur 10 % statt der geforderten 20 % Umsatzrendite. Die Kostenlücke von 40 € je Stück müsste über Konstruktion, Materialwahl und Prozesse geschlossen werden. Ansätze dafür liefert auch die <a href=\"/lernen/prozesskostenrechnung\">Prozesskostenrechnung</a>.</p></div><h3>Aufgabe 4</h3><p>Die Geschäftsleitung hält die volle Kostenlücke wegen der starken Konkurrenz nicht für sofort erreichbar und legt die endgültigen Zielkosten auf 340 € fest. Berechne Gewinn, Umsatzrendite und Kostenreduktionsbedarf.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Zielkosten liegen im Korridor zwischen den Allowable Costs (320 €) und den Drifting Costs (360 €).</p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Gewinn</td><td>400 − 340</td><td>60,00 €</td></tr><tr><td>Umsatzrendite</td><td>\\( 60 \\div 400 \\cdot 100 \\)</td><td>15 %</td></tr><tr><td>Kostenreduktionsbedarf</td><td>360 − 340</td><td>20,00 €</td></tr><tr><td>Anteil an den Drifting Costs</td><td>\\( 20 \\div 360 \\cdot 100 \\)</td><td>5,56 %</td></tr><tr><td>Kostenreduktion gesamt</td><td>20 € × 5.000</td><td>100.000 €</td></tr></tbody></table><p>Je stärker der Wettbewerb und je klarer das Ziel der Kostenführerschaft, desto näher liegen die Zielkosten an den Allowable Costs. Hier ist es ein Kompromiss.</p></div>"
+  },
+  {
+   "h2": "Zielkostenindex je Komponente (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Akkuschrauber besteht aus vier Komponenten. In einer Kundenbefragung wurde der Nutzen jeder Komponente bewertet. Die Standardkosten je Komponente stammen aus der Konstruktion (insgesamt 360 €). Berechne Kostenanteil, Zielkostenindex, Zielkosten je Komponente bei Gesamtzielkosten von 340 € und den Reduktionsbedarf.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Kostenanteil ergibt sich aus den Standardkosten der Komponente geteilt durch die Gesamtkosten, der ZI ist \\( \\text{Nutzenanteil} \\div \\text{Kostenanteil} \\), die Zielkosten sind Nutzenanteil × Gesamtzielkosten.</p><table><thead><tr><th>Komponente</th><th>Standardkosten</th><th>Kostenanteil</th><th>Nutzenanteil</th><th>ZI</th><th>Zielkosten</th><th>Reduktionsbedarf</th></tr></thead><tbody><tr><td>Gehäuse</td><td>90 €</td><td>25 %</td><td>20 %</td><td>0,80</td><td>68 €</td><td>22 €</td></tr><tr><td>Motor</td><td>144 €</td><td>40 %</td><td>35 %</td><td>0,88</td><td>119 €</td><td>25 €</td></tr><tr><td>Elektronik</td><td>72 €</td><td>20 %</td><td>30 %</td><td>1,50</td><td>102 €</td><td>−30 €</td></tr><tr><td>Zubehör</td><td>54 €</td><td>15 %</td><td>15 %</td><td>1,00</td><td>51 €</td><td>3 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>360 €</strong></td><td><strong>100 %</strong></td><td><strong>100 %</strong></td><td></td><td><strong>340 €</strong></td><td><strong>20 €</strong></td></tr></tbody></table><p>Beispiel Motor: Kostenanteil \\( 144 \\div 360 = 40\\,\\% \\), \\( \\text{ZI} = 35 \\div 40 = 0{,}88 \\). Zielkosten = 340 × 0,35 = 119 €. Der Motor kostet 144 €, darf aber nur 119 € kosten. Bei der Elektronik ist es umgekehrt: Der Kunde bewertet sie hoch, sie ist aber vergleichsweise günstig (ZI = 1,50). Der negative Reduktionsbedarf von −30 € ist ein Spielraum, den du nicht automatisch ausgeben solltest: Gerade weil die Gesamtlücke noch zu schließen ist, bleiben die Zielkosten dort eine Obergrenze und keine Pflicht zur Verteuerung. Die Gewichtung nach Kundennutzen ähnelt der <a href=\"/lernen/nutzwertanalyse\">Nutzwertanalyse</a>.</p></div>"
+  },
+  {
+   "h2": "Zielkostenkontrolldiagramm lesen (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Das Management legt fest, dass Komponenten mit einem ZI zwischen 0,9 und 1,1 noch akzeptabel sind (Zielkostenzone). Beschreibe, wo die vier Komponenten aus Aufgabe 5 im Zielkostenkontrolldiagramm liegen, und leite Maßnahmen ab.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Im Diagramm steht auf der waagerechten Achse der Kostenanteil, auf der senkrechten der Nutzenanteil. Alle Punkte mit ZI = 1 liegen auf der Winkelhalbierenden. Um sie herum liegt die Zielkostenzone.</p><table><thead><tr><th>Komponente</th><th>ZI</th><th>Lage</th><th>Bewertung und Maßnahme</th></tr></thead><tbody><tr><td>Gehäuse</td><td>0,80</td><td>Unterhalb der Winkelhalbierenden, außerhalb der Zone</td><td>Zu teuer. Kosten senken (z. B. anderes Material, weniger Teile).</td></tr><tr><td>Motor</td><td>0,88</td><td>Unterhalb der Winkelhalbierenden, knapp außerhalb der Zone</td><td>Zu teuer, mit 25 € der größte Reduktionsbedarf. Zuerst angehen.</td></tr><tr><td>Elektronik</td><td>1,50</td><td>Weit oberhalb der Winkelhalbierenden, außerhalb der Zone</td><td>Der Kunde schätzt sie hoch, sie ist günstig. Qualität halten, ggf. Funktionen ausbauen.</td></tr><tr><td>Zubehör</td><td>1,00</td><td>Auf der Winkelhalbierenden, in der Zone</td><td>Kosten und Nutzen passen zusammen. Kein Handlungsbedarf.</td></tr></tbody></table><p>Komponenten außerhalb der Zone erfordern Gestaltungsmaßnahmen, bei ZI &lt; 1 also vor allem Kostensenkung. Die Breite der Zone ist keine Naturkonstante, sondern eine Entscheidung des Managements. Je enger die Zone, desto mehr Komponenten fallen heraus.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtung prüfen:</strong> Zielkosten = Zielpreis − Zielgewinn. Der Preis steht am Anfang, nicht am Ende.</li><li><strong>Bezugsgröße des Gewinns:</strong> „20 % Umsatzrendite“ bedeutet 20 % vom Preis, nicht von den Kosten.</li><li><strong>Summenprobe:</strong> Kostenanteile und Nutzenanteile ergeben je 100 %, die Zielkosten der Komponenten die Gesamtzielkosten, die Reduktionsbedarfe den Gesamtbedarf.</li><li><strong>ZI-Richtung:</strong> Nutzenanteil im Zähler. ZI &lt; 1 heißt zu teuer.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Zielkosten je Stück</td><td>320,00 €</td></tr><tr><td>2</td><td>Erlaubte Gesamtkosten</td><td>1.600.000 €</td></tr><tr><td>3</td><td>Target Gap</td><td>40 € je Stück = 11,11 % der Drifting Costs</td></tr><tr><td>4</td><td>Festgelegte Zielkosten</td><td>Gewinn 60 € = 15 %, Reduktion 20 €</td></tr><tr><td>5</td><td>Zielkostenindex</td><td>Gehäuse 0,80 · Motor 0,88 · Elektronik 1,50 · Zubehör 1,00</td></tr><tr><td>6</td><td>Kontrolldiagramm</td><td>Gehäuse und Motor zu teuer, Elektronik mit Spielraum (Option, außerhalb der Zone), Zubehör in der Zone</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Zielgewinn als Aufschlag auf die Kosten rechnen. Die Umsatzrendite bezieht sich auf den Preis, also Zielgewinn = Zielpreis × Rendite.",
+  "Den Zielkostenindex umdrehen (\\( \\text{Kostenanteil} \\div \\text{Nutzenanteil} \\)). Der Nutzenanteil steht im Zähler, ZI &lt; 1 heißt zu teuer.",
+  "Allowable Costs und Drifting Costs verwechseln. Allowable Costs kommen vom Markt, Drifting Costs sind die Standardkosten bei unveränderten Verfahren.",
+  "Die Kostenanteile auf die Zielkosten statt auf die Standardkosten beziehen. Der Kostenanteil zeigt, wie die Kosten bisher verteilt sind.",
+  "Eine Komponente mit ZI &gt; 1 automatisch verteuern. Der Spielraum ist eine Option, kein Auftrag, vor allem wenn die Gesamtlücke noch offen ist."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man Zielkosten beim Target Costing?",
+   "a": "Zielkosten = Zielpreis − Zielgewinn. Der Zielpreis kommt aus der Marktforschung, der Zielgewinn meist als geforderte Umsatzrendite in Prozent vom Preis."
+  },
+  {
+   "q": "Was sind Drifting Costs?",
+   "a": "Die Standardkosten, die bei Beibehaltung der aktuellen Technologien und Verfahren entstehen würden. Sie liegen in der Regel deutlich über den Allowable Costs, die Differenz ist der Target Gap."
+  },
+  {
+   "q": "Was sagt der Zielkostenindex aus?",
+   "a": "Er ist der Quotient aus Nutzenanteil und Kostenanteil einer Komponente. ZI = 1 ist optimal, ZI < 1 bedeutet zu teuer, ZI > 1 zeigt Spielraum."
+  },
+  {
+   "q": "Was zeigt das Zielkostenkontrolldiagramm?",
+   "a": "Es stellt Kostenanteil und Nutzenanteil jeder Komponente dar. Um die Winkelhalbierende (ZI = 1) liegt eine Zielkostenzone. Komponenten außerhalb der Zone erfordern Gestaltungsmaßnahmen."
+  },
+  {
+   "q": "Wie hoch dürfen die Zielkosten einer Komponente sein?",
+   "a": "Gesamtzielkosten mal Nutzenanteil der Komponente. Bei 340 € Gesamtzielkosten und 35 % Nutzenanteil sind das 119 €."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Zielpreis 500 €, geforderte Umsatzrendite 15 %. Wie hoch sind die Zielkosten?",
+   "o": [
+    "75 €",
+    "500 €",
+    "575 €",
+    "425 €"
+   ],
+   "r": 3,
+   "e": "Zielgewinn 75 €, Zielkosten = 500 − 75 = 425 €."
+  },
+  {
+   "q": "Nutzenanteil 24 %, Kostenanteil 30 %. Wie hoch ist der Zielkostenindex?",
+   "o": [
+    "1,25",
+    "0,80",
+    "0,06",
+    "0,54"
+   ],
+   "r": 1,
+   "e": "\\( 24 \\div 30 = 0{,}80 \\). Die Komponente ist zu teuer."
+  },
+  {
+   "q": "Drifting Costs 90 €, Allowable Costs 75 €. Wie groß ist der Target Gap?",
+   "o": [
+    "15 €",
+    "165 €",
+    "83,33 €",
+    "75 €"
+   ],
+   "r": 0,
+   "e": "90 − 75 = 15 € je Stück."
+  }
+ ],
+ "verwandt": [
+  "target-costing",
+  "prozesskostenrechnung",
+  "zuschlagskalkulation-uebungen",
+  "deckungsbeitrag-uebungen",
+  "nutzwertanalyse"
+ ],
+ "ask": "Target Costing – mit Übungsaufgaben zu Zielkosten, Drifting Costs, Zielkostenindex und Zielkostenkontrolldiagramm"
+}

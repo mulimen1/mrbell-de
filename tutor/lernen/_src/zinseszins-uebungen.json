@@ -1,0 +1,115 @@
+{
+ "slug": "zinseszins-uebungen",
+ "name": "Zinseszins Übungen",
+ "title": "Zinseszins berechnen: Übungen mit Lösungen",
+ "meta": "Zinseszins berechnen: 6 Übungen mit Lösung – Endwert, Barwert, Laufzeit mit Logarithmus, Zinssatz, unterjährige Verzinsung und einfache Verzinsung. Kostenlos.",
+ "h1": "Zinseszins berechnen: Übungen mit Lösungen",
+ "kurz": "Den Zinseszins berechnest du mit der Formel Endkapital = Anfangskapital · q^n, wobei q = 1 + p/100 der Zinsfaktor ist. Durch Umstellen erhältst du Barwert, Laufzeit (Logarithmus) und Zinssatz (Wurzel). Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg: Endwert, Abzinsen, gesuchte Laufzeit, gesuchter Zinssatz, unterjährige Verzinsung mit effektivem Jahreszins und der Vergleich mit einfacher Verzinsung.",
+ "keywords": [
+  "Zinseszins berechnen Übungen",
+  "Zinseszins Aufgaben mit Lösungen",
+  "Zinseszinsrechnung Übungen",
+  "Endkapital berechnen Aufgabe",
+  "Laufzeit Zinseszins Logarithmus",
+  "effektiver Jahreszins berechnen Aufgabe",
+  "unterjährige Verzinsung Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln und wie du sie in der Klausur anwendest",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/zinseszins\">Zinseszins einfach erklärt</a>. Für die Aufgaben brauchst du nur eine Grundformel, die du nach der gesuchten Größe umstellst:</p><div class=\"formel\">\\( K_n = K_0 \\cdot q^n \\quad \\text{mit} \\quad q = 1 + \\frac{p}{100} \\)</div><p>Dabei ist \\( K_0 \\) das Anfangskapital, \\( K_n \\) das Endkapital nach n Jahren, p der Zinsfuß in Prozent und q der Zinsfaktor.</p><table><thead><tr><th>Gesucht</th><th>Formel</th><th>Hinweis</th></tr></thead><tbody><tr><td>Endkapital</td><td>\\( K_n = K_0 \\cdot q^n \\)</td><td>Aufzinsen: mit q^n multiplizieren</td></tr><tr><td>Anfangskapital (Barwert)</td><td>\\( K_0 = \\frac{K_n}{q^n} \\)</td><td>Abzinsen: durch q^n teilen</td></tr><tr><td>Laufzeit</td><td>\\( n = \\frac{\\ln(K_n / K_0)}{\\ln q} \\)</td><td>Logarithmus, weil n im Exponenten steht</td></tr><tr><td>Zinssatz</td><td>\\( q = \\sqrt[n]{K_n / K_0} \\)</td><td>n-te Wurzel ziehen, dann 1 abziehen</td></tr><tr><td>Effektiver Jahreszins</td><td>\\( i_{eff} = \\left(1 + \\frac{i}{m}\\right)^m - 1 \\)</td><td>m Zinsperioden pro Jahr, i nominal</td></tr><tr><td>Einfache Verzinsung</td><td>\\( K_n = K_0 \\cdot (1 + n \\cdot i) \\)</td><td>Zinsen werden nicht mitverzinst</td></tr></tbody></table><div class=\"merke\">Beim Zinseszins werden aufgelaufene Zinsen dem Kapital zugeschlagen und selbst wieder verzinst. Deshalb wächst das Kapital exponentiell und nicht linear.</div><p>Rechne den Zinsfaktor q nie auf wenige Stellen gerundet weiter, sonst weicht das Ergebnis bei langen Laufzeiten sichtbar ab. Die Ergebnisse unten sind mit ungerundeten Faktoren gerechnet.</p>"
+  },
+  {
+   "h2": "Endwert und Barwert (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Du legst 20.000 € für 8 Jahre zu 4 % p. a. an. Die Zinsen bleiben auf dem Konto stehen. Wie hoch ist das Guthaben am Ende und wie viel davon sind Zinsen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zinsfaktor q = 1,04, Aufzinsungsfaktor 1,04^8 = 1,3686.</p><table><thead><tr><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>K8 = 20.000 × 1,04^8 = 20.000 × 1,3686</td><td><strong>27.371,38 €</strong></td></tr><tr><td>Zinsen insgesamt</td><td>7.371,38 €</td></tr></tbody></table><p>Das Guthaben wächst auf 27.371,38 €, davon sind 7.371,38 € Zinsen und Zinseszinsen.</p></div><h3>Aufgabe 2</h3><p>In 6 Jahren brauchst du 30.000 € für eine Anschaffung. Bei 5 % p. a.: Welchen Betrag musst du heute einmalig anlegen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gesucht ist der Barwert, also wird abgezinst: Abzinsungsfaktor \\( 1 \\div 1{,}05 \\)^6 = 0,7462.</p><div class=\"formel\">\\( K_0 = \\frac{30.000}{1{,}05^6} = 22.386{,}46\\ \\text{€} \\)</div><p>Du musst heute <strong>22.386,46 €</strong> anlegen. Probe: 22.386,46 × 1,05^6 ergibt wieder 30.000 €. Mehr zum Abzinsen unter <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>.</p></div>"
+  },
+  {
+   "h2": "Laufzeit und Zinssatz gesucht (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Kapital von 20.000 € soll bei 5 % p. a. auf 30.000 € anwachsen. Wie lange dauert das? Wie lange braucht eine Verdopplung bei 6 %?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Laufzeit steht im Exponenten, du löst die Gleichung mit dem Logarithmus auf:</p><div class=\"formel\">\\( n = \\frac{\\ln(1{,}5)}{\\ln 1{,}05} = \\frac{0{,}4055}{0{,}0488} = 8{,}31 \\text{ Jahre} \\)</div><p>Probe: Nach 8 Jahren sind es erst 29.549,11 €, nach 9 Jahren 31.026,56 €. Das Ziel wird also im neunten Jahr überschritten. Bei vollen Zinsperioden zahlt die Bank erst zum Jahresende, deshalb hilft dir die Aufrundung auf 9 Jahre bei der Antwort.</p><p>Verdopplung bei 6 %: \\( n = \\frac{\\ln 2}{\\ln 1{,}06} = 11{,}90 \\) Jahre. Die Faustregel „72 geteilt durch den Zinssatz“ liefert 12 Jahre und passt damit gut.</p></div><h3>Aufgabe 4</h3><p>Aus 8.000 € sind nach 5 Jahren 10.000 € geworden. Welcher jährliche Zinssatz liegt zugrunde?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Zinsfaktor steht in der Basis, du ziehst die n-te Wurzel:</p><div class=\"formel\">\\( q = \\sqrt[5]{\\frac{10.000}{8.000}} = \\sqrt[5]{1{,}25} = 1{,}0456 \\)</div><p>Der Zinssatz beträgt \\( p = (1{,}0456 - 1) \\cdot 100 \\approx \\) <strong>4,56 %</strong> p. a. Wichtig: Es ist nicht 5 %, so viel wären es nur bei einfacher Verzinsung ohne Zinseszins.</p></div>"
+  },
+  {
+   "h2": "Unterjährige Verzinsung und effektiver Jahreszins (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Du legst 10.000 € für 4 Jahre zu einem Nominalzins von 5 % p. a. an. Vergleiche die Endwerte bei jährlicher, vierteljährlicher und monatlicher Zinsgutschrift und bestimme jeweils den effektiven Jahreszins.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei m Zinsperioden pro Jahr gilt je Periode der Zinssatz \\( 5\\,\\% \\div \\text{m} \\) und es gibt m × n Perioden:</p><div class=\"formel\">\\( K_n = K_0 \\cdot \\left(1 + \\frac{i}{m}\\right)^{m \\cdot n} \\)</div><table><thead><tr><th>Gutschrift</th><th>Zins je Periode</th><th>Perioden</th><th>Endwert</th><th>Effektiver Jahreszins</th></tr></thead><tbody><tr><td>jährlich</td><td>5 %</td><td>4</td><td>12.155,06 €</td><td>5 %</td></tr><tr><td>vierteljährlich</td><td>1,250 %</td><td>16</td><td>12.198,90 €</td><td>5,09 %</td></tr><tr><td>monatlich</td><td>0,4167 %</td><td>48</td><td>12.208,95 €</td><td>5,12 %</td></tr></tbody></table><p>Je häufiger die Zinsen gutgeschrieben werden, desto früher beginnen sie selbst zu arbeiten und desto höher ist der effektive Jahreszins. Der Nominalzins ist nur dann gleich dem effektiven Zins, wenn die Gutschrift einmal jährlich erfolgt. Mehr dazu unter <a href=\"/lernen/effektivzins\">Effektivzins</a>.</p></div>"
+  },
+  {
+   "h2": "Vergleich mit einfacher Verzinsung (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>10.000 € werden zu 3 % p. a. angelegt. Vergleiche das Endkapital bei einfacher Verzinsung (Zinsen werden ausgezahlt oder nicht mitverzinst) und bei Zinseszins nach 5, 10, 20 und 30 Jahren.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Einfach: \\( K_n = K_0 \\cdot (1 + n \\cdot 0{,}03) \\). Zinseszins: \\( K_n = K_0 \\cdot 1{,}03^n \\).</p><table><thead><tr><th>Laufzeit</th><th>Einfache Verzinsung</th><th>Zinseszins</th><th>Unterschied</th></tr></thead><tbody><tr><td>5 Jahre</td><td>11.500,00 €</td><td>11.592,74 €</td><td>92,74 €</td></tr><tr><td>10 Jahre</td><td>13.000,00 €</td><td>13.439,16 €</td><td>439,16 €</td></tr><tr><td>20 Jahre</td><td>16.000,00 €</td><td>18.061,11 €</td><td>2.061,11 €</td></tr><tr><td>30 Jahre</td><td>19.000,00 €</td><td>24.272,62 €</td><td>5.272,62 €</td></tr></tbody></table><p>Nach 5 Jahren ist der Unterschied klein, nach 30 Jahren beträgt er 5.272,62 €. Bei einfacher Verzinsung kommen jedes Jahr gleich viele Zinsen dazu, beim Zinseszins werden es jedes Jahr mehr. Je länger die Laufzeit und je höher der Zins, desto größer wird der Vorsprung. Rechtlich ist eine im Voraus vereinbarte Verzinsung von Zinsen übrigens grundsätzlich nichtig, Banken sind hiervon ausgenommen. Mehr zur Grundlage unter <a href=\"/lernen/zinsrechnung\">Zinsrechnung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Richtung prüfen:</strong> Beim Aufzinsen muss das Ergebnis größer sein als das Anfangskapital, beim Abzinsen kleiner. Stimmt das nicht, hast du multipliziert statt geteilt oder umgekehrt.</li><li><strong>Zinsfaktor, nicht Zinssatz:</strong> Rechne mit q = 1,04 und nicht mit 0,04. Der Zinssatz allein liefert nur den Zinsbetrag.</li><li><strong>Zeiteinheit abstimmen:</strong> Zinssatz und Laufzeit müssen zur selben Periode passen. Bei monatlicher Gutschrift rechnest du mit Monatszins und Monaten.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Endwert</td><td>27.371,38 €</td></tr><tr><td>2</td><td>Barwert</td><td>22.386,46 €</td></tr><tr><td>3</td><td>Laufzeit</td><td>8,31 Jahre · Verdopplung bei 6 %: 11,90 Jahre</td></tr><tr><td>4</td><td>Zinssatz</td><td>4,56 %</td></tr><tr><td>5</td><td>Unterjährig</td><td>effektiv 5,09 % (viertel­jährlich) · 5,12 % (monatlich)</td></tr><tr><td>6</td><td>Einfach gegen Zinseszins</td><td>nach 30 Jahren 19.000,00 € gegen 24.272,62 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Mit dem Zinssatz 0,04 statt dem Zinsfaktor 1,04 potenzieren. Der Zinsfaktor enthält das Kapital selbst, der Zinssatz nur die Zinsen.",
+  "Beim Abzinsen multiplizieren statt teilen. Ein Barwert ist immer kleiner als der spätere Betrag.",
+  "Die Laufzeit ohne Logarithmus lösen wollen. Weil n im Exponenten steht, brauchst du ln(\\( \\text{Endkapital} \\div \\text{Anfangskapital} \\)) geteilt durch ln(q).",
+  "Den Zinssatz als Gesamtzuwachs geteilt durch die Jahre bestimmen. Das gilt nur bei einfacher Verzinsung; beim Zinseszins ziehst du die n-te Wurzel.",
+  "Den Nominalzins bei unterjähriger Gutschrift unverändert als Jahreszins nehmen. Rechne je Periode mit \\( \\text{i} \\div \\text{m} \\) und über m × n Perioden oder bestimme den effektiven Jahreszins."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Zinseszins?",
+   "a": "Du multiplizierst das Anfangskapital mit dem Aufzinsungsfaktor q^n, wobei q = 1 + p/100. Die Zinsen sind das Endkapital minus Anfangskapital. Beispiel: 20.000 € zu 4 % über 8 Jahre ergeben 27.371,38 €."
+  },
+  {
+   "q": "Wie berechnet man die Laufzeit beim Zinseszins?",
+   "a": "Mit dem Logarithmus: Laufzeit = ln\\( (\\text{Endkapital} \\div \\text{Anfangskapital}) \\div \\text{ln} \\)(q). Ein Kapital verdoppelt sich bei 6 % nach rund 11,9 Jahren."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Nominalzins und effektivem Jahreszins?",
+   "a": "Der Nominalzins ist der angegebene Jahreszins ohne Berücksichtigung der Gutschrift. Werden die Zinsen mehrmals pro Jahr gutgeschrieben, erzielst du durch den Zinseszinseffekt einen höheren effektiven Jahreszins: 5 % nominal bei monatlicher Gutschrift entsprechen etwa 5,12 % effektiv."
+  },
+  {
+   "q": "Wie unterscheiden sich einfache Verzinsung und Zinseszins?",
+   "a": "Bei einfacher Verzinsung werden die Zinsen nicht mitverzinst, das Kapital wächst linear: Endkapital = Anfangskapital · (1 + n · i). Beim Zinseszins werden Zinsen dem Kapital zugeschlagen, es wächst exponentiell."
+  },
+  {
+   "q": "Wie zinst man ab?",
+   "a": "Du teilst den künftigen Betrag durch den Aufzinsungsfaktor: \\( \\text{Anfangskapital} = \\text{Endkapital} \\div \\text{q} \\)^n. Das Ergebnis ist der Barwert, also der Betrag, den du heute anlegen müsstest."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "1.000 € werden 2 Jahre zu 10 % mit Zinseszins angelegt. Wie hoch ist das Endkapital?",
+   "o": [
+    "1.200 €",
+    "1.210 €",
+    "1.100 €",
+    "1.020 €"
+   ],
+   "r": 1,
+   "e": "1.000 × 1,10² = 1.210 €. Bei einfacher Verzinsung wären es nur 1.200 €."
+  },
+  {
+   "q": "Wie rechnest du den Barwert eines Betrags, der in 5 Jahren fällig ist?",
+   "o": [
+    "Mit 1 + p/100 multiplizieren",
+    "Mit 5 und dem Zinssatz multiplizieren",
+    "Den Betrag durch q^5 teilen",
+    "Den Zinssatz abziehen"
+   ],
+   "r": 2,
+   "e": "Abzinsen heißt, durch den Aufzinsungsfaktor q^n zu teilen: \\( \\text{Anfangskapital} = \\text{Endkapital} \\div \\text{q} \\)^n."
+  },
+  {
+   "q": "Welcher effektive Jahreszins ist bei 12 % nominal und monatlicher Gutschrift höher als 12 %?",
+   "o": [
+    "Keiner, er ist gleich 12 %",
+    "Er ist kleiner als 12 %",
+    "Er hängt nur von der Laufzeit ab",
+    "Er ist größer als 12 %"
+   ],
+   "r": 3,
+   "e": "(\\( 1 + 0{,}12 \\div 12 \\))^12 − 1 = 12,68 %. Durch die monatliche Gutschrift wird mehr Zinseszins wirksam."
+  }
+ ],
+ "verwandt": [
+  "zinseszins",
+  "barwert-abzinsen",
+  "effektivzins",
+  "zinsrechnung",
+  "tilgungsplan"
+ ],
+ "ask": "Zinseszins-Übungen zu Endwert, Barwert, Laufzeit, Zinssatz, unterjähriger Verzinsung und einfacher Verzinsung"
+}

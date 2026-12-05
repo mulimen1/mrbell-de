@@ -1,0 +1,119 @@
+{
+ "slug": "maschinenstundensatz-uebungen",
+ "name": "Maschinenstundensatz Übungen",
+ "title": "Maschinenstundensatz berechnen: Übungen mit Lösungen",
+ "meta": "Maschinenstundensatz üben: 7 Klausuraufgaben mit Lösung – Abschreibung, Zinsen, Energie, fixer und variabler Teil, Rest-FGK und Auftragskalkulation.",
+ "h1": "Maschinenstundensatz berechnen: Übungen mit Lösungen",
+ "kurz": "Der Maschinenstundensatz ergibt sich aus den maschinenabhängigen Gemeinkosten eines Jahres geteilt durch die Laufstunden der Maschine. Dazu zählen kalkulatorische Abschreibung (vom Wiederbeschaffungswert), kalkulatorische Zinsen (auf den halben Wert), Raum-, Energie- und Instandhaltungskosten. Hier rechnest du 7 Klausuraufgaben mit vollständigem Lösungsweg, vom Satz über den fixen und variablen Teil bis zur Kalkulation eines Auftrags mit Rest-FGK.",
+ "keywords": [
+  "Maschinenstundensatz Übungen",
+  "Maschinenstundensatz berechnen Aufgaben mit Lösungen",
+  "Maschinenstundensatz Beispiel",
+  "Maschinenstundensatz Rechenbeispiel",
+  "kalkulatorische Abschreibung Wiederbeschaffungswert Aufgabe",
+  "Restgemeinkosten Maschinenstundensatz",
+  "Maschinenstundensatzrechnung Klausur"
+ ],
+ "abschnitte": [
+  {
+   "h2": "So rechnest du den Maschinenstundensatz",
+   "html": "<p>Die Grundlagen stehen auf der Seite <a href=\"/lernen/maschinenstundensatz\">Maschinenstundensatz</a>. Der Satz verrechnet die Kosten einer Anlage nach der Zeit, die sie tatsächlich läuft. Er ersetzt bei automatisierter Fertigung den lohnbasierten Zuschlag, weil Fertigungslöhne dort kaum noch etwas darüber aussagen, was die Maschine kostet. In der Klausur kommen fast immer dieselben Schritte:</p><ol><li><strong>Maschinenabhängige Kosten je Jahr ermitteln:</strong> kalkulatorische Abschreibung, kalkulatorische Zinsen, Raumkosten, Energie und Instandhaltung.</li><li><strong>Laufzeit bestimmen:</strong> theoretisch mögliche Stunden minus Stillstandszeiten.</li><li><strong>Kosten durch Laufstunden teilen:</strong> Das ergibt den Maschinenstundensatz.</li><li><strong>Fix und variabel trennen:</strong> Der fixe Teil verteilt sich auf die Laufzeit, der variable fällt je Stunde an.</li><li><strong>Auftrag kalkulieren:</strong> Maschinenstunden mal Satz, dazu die Restgemeinkosten über einen Zuschlag auf die Fertigungslöhne.</li></ol><table><thead><tr><th>Kostenart</th><th>Rechnung</th><th>Verhalten</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (\\text{Wiederbeschaffungswert} - \\text{Restwert}) \\div \\text{Nutzungsdauer} \\)</td><td>fix</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (\\text{Wert} + \\text{Restwert}) \\div 2 \\cdot \\text{Zinssatz} \\)</td><td>fix</td></tr><tr><td>Raumkosten</td><td>Fläche × Kostensatz je m²</td><td>fix</td></tr><tr><td>Energiekosten</td><td>Anschlusswert (kW) × Auslastungsfaktor × Strompreis je kWh</td><td>variabel</td></tr><tr><td>Instandhaltung</td><td>Wartung, Inspektion, Instandsetzung</td><td>meist fix und variabel gemischt</td></tr></tbody></table><div class=\"merke\">Maschinenstundensatz = maschinenabhängige Gemeinkosten der \\( \\text{Periode} \\div \\text{Maschinenlaufzeit} \\) der Periode in Stunden. Fertigungslöhne gehören nicht hinein.</div>"
+  },
+  {
+   "h2": "Kalkulatorische Abschreibung und Zinsen (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine CNC-Fräsmaschine hat einen Wiederbeschaffungswert von 480.000 €. Die Nutzungsdauer beträgt 8 Jahre, der Restwert ist null. Kalkuliert wird mit 8 % Zinsen auf das durchschnittlich gebundene Kapital. Berechne die kalkulatorische Abschreibung und die kalkulatorischen Zinsen je Jahr.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Abschreibung geht vom Wiederbeschaffungswert aus, damit die Kalkulation den Ersatz der Maschine mitverdient. Die Zinsen berechnest du auf den halben Wert, weil das gebundene Kapital durch die Abschreibung im Lauf der Nutzung von 480.000 auf den Restwert sinkt und im Durchschnitt halb so hoch ist.</p><table><thead><tr><th>Kostenart</th><th>Rechnung</th><th>Betrag je Jahr</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>\\( (480.000 - 0) \\div 8 \\)</td><td>60.000 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>\\( (480.000 + 0) \\div 2 \\cdot 8\\,\\% \\)</td><td>19.200 €</td></tr></tbody></table><p>Lehrbücher setzen die Zinsbasis teils auf den Anschaffungs-, teils auf den Wiederbeschaffungswert. Halte dich in der Klausur an die Angabe der Aufgabe.</p></div>"
+  },
+  {
+   "h2": "Raum, Energie und Instandhaltung (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Die Maschine steht auf 30 m² Fläche; die Raumkosten betragen 200 € je m² und Jahr. Der Anschlusswert beträgt 40 kW, im Durchschnitt wird die Anschlussleistung zu 75 % ausgelastet, eine kWh kostet 0,30 €. Die Instandhaltung kostet 15.000 € im Jahr, davon sind 40 % feste Wartungsverträge und 60 % hängen von der Laufzeit ab. Die Maschine läuft 1.500 Stunden im Jahr (1.800 theoretisch mögliche Stunden abzüglich 300 Stunden Stillstand). Berechne die Kosten je Jahr und die variablen Kosten je Laufstunde.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kostenart</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Raumkosten je Jahr</td><td>30 m² × 200 €</td><td>6.000 €</td></tr><tr><td>Energie je Laufstunde</td><td>40 kW × 0,75 × 0,30 €</td><td>9,00 €</td></tr><tr><td>Energie je Jahr</td><td>9 € × 1.500 h</td><td>13.500 €</td></tr><tr><td>Instandhaltung fix</td><td>15.000 € × 40 %</td><td>6.000 €</td></tr><tr><td>Instandhaltung variabel</td><td>15.000 € × 60 %</td><td>9.000 €</td></tr><tr><td>Instandhaltung variabel je Laufstunde</td><td>\\( 9.000 \\div 1.500 \\) h</td><td>6,00 €</td></tr></tbody></table><p>Die Energie hängt von der Auslastung ab, nicht von der Zahl der Stunden im Kalender. Deshalb zählt der Auslastungsfaktor mit.</p></div>"
+  },
+  {
+   "h2": "Maschinenstundensatz berechnen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne mit den Ergebnissen der Aufgaben 1 und 2 die maschinenabhängigen Gemeinkosten je Jahr und den Maschinenstundensatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kostenart</th><th>Betrag je Jahr</th></tr></thead><tbody><tr><td>Kalkulatorische Abschreibung</td><td>60.000 €</td></tr><tr><td>Kalkulatorische Zinsen</td><td>19.200 €</td></tr><tr><td>Raumkosten</td><td>6.000 €</td></tr><tr><td>Energie</td><td>13.500 €</td></tr><tr><td>Instandhaltung</td><td>15.000 €</td></tr><tr><td><strong>Maschinenabhängige Gemeinkosten</strong></td><td><strong>113.700 €</strong></td></tr></tbody></table><p>\\( \\text{Maschinenstundensatz} = 113.700 \\div 1.500 \\) h = <strong>75,80 € je Laufstunde</strong>.</p></div>"
+  },
+  {
+   "h2": "Fixer und variabler Teil, geringere Auslastung (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Teile den Maschinenstundensatz in einen fixen und einen variablen Anteil je Stunde.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Fix sind Abschreibung, Zinsen, Raum und die Wartungsverträge: 60.000 + 19.200 + 6.000 + 6.000 = 91.200 € je Jahr. Variabel sind Energie und der laufzeitabhängige Teil der Instandhaltung: 9,00 € + 6,00 € = 15,00 € je Stunde.</p><table><thead><tr><th>Anteil</th><th>Rechnung</th><th>je Laufstunde</th></tr></thead><tbody><tr><td>Fix</td><td>\\( 91.200 \\div 1.500 \\) h</td><td>60,80 €</td></tr><tr><td>Variabel</td><td>9 + 6</td><td>15,00 €</td></tr><tr><td><strong>Maschinenstundensatz</strong></td><td></td><td><strong>75,80 €</strong></td></tr></tbody></table></div><h3>Aufgabe 5</h3><p>Wegen schwacher Auftragslage läuft die Maschine nur noch 1.000 Stunden im Jahr. Wie hoch ist jetzt der Maschinenstundensatz?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die fixen Kosten von 91.200 € bleiben gleich und verteilen sich auf weniger Stunden: \\( 91.200 \\div 1.000 = 91{,}20 \\) € je Stunde. Die variablen Kosten je Stunde bleiben bei 15,00 €.</p><p>Neuer Maschinenstundensatz: 91,20 € + 15,00 € = <strong>106,20 €</strong>, also 30,40 € oder 40,1 % mehr als vorher. Wer bei sinkender Auslastung weiter mit dem alten Satz kalkuliert, verrechnet zu wenig Kosten.</p></div>"
+  },
+  {
+   "h2": "Restgemeinkosten und Auftragskalkulation (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>Die Fertigungsstelle hat insgesamt Fertigungsgemeinkosten von 150.000 € im Jahr, die Fertigungslöhne betragen 121.000 €. Berechne den Restgemeinkostenzuschlag (Laufzeit 1.500 Stunden, Werte aus Aufgabe 3).</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die maschinenabhängigen Gemeinkosten von 113.700 € werden über den Maschinenstundensatz verrechnet. Der Rest bleibt für die Zuschlagskalkulation:</p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Restgemeinkosten</td><td>150.000 − 113.700</td><td>36.300 €</td></tr><tr><td>Restgemeinkostenzuschlag</td><td>\\( 36.300 \\div 121.000 \\cdot 100 \\)</td><td>30 %</td></tr></tbody></table></div><h3>Aufgabe 7</h3><p>Ein Auftrag braucht 4.000 € Fertigungsmaterial, 1.000 € Fertigungslöhne und 10 Maschinenstunden. Die Materialgemeinkosten betragen 10 % des Fertigungsmaterials, Verwaltung 10 % und Vertrieb 5 % der Herstellkosten. Berechne die Selbstkosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td></td><td>4.000,00 €</td></tr><tr><td>+ MGK</td><td>10 % von 4.000</td><td>400,00 €</td></tr><tr><td>+ Fertigungslöhne</td><td></td><td>1.000,00 €</td></tr><tr><td>+ Rest-FGK</td><td>30 % von 1.000</td><td>300,00 €</td></tr><tr><td>+ Maschinenkosten</td><td>10 h × 75,80 €</td><td>758,00 €</td></tr><tr><td>= Herstellkosten</td><td></td><td>6.458,00 €</td></tr><tr><td>+ VwGK</td><td>10 % von 6.458</td><td>645,80 €</td></tr><tr><td>+ VtGK</td><td>5 % von 6.458</td><td>322,90 €</td></tr><tr><td><strong>= Selbstkosten</strong></td><td></td><td><strong>7.426,70 €</strong></td></tr></tbody></table><p>Wie du mit den Selbstkosten weiter zum Angebotspreis kommst, zeigen die Übungen zur <a href=\"/lernen/zuschlagskalkulation-uebungen\">Zuschlagskalkulation</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Wertbasis prüfen:</strong> Abschreibung vom Wiederbeschaffungswert, Zinsen auf den halben Wert.</li><li><strong>Nenner prüfen:</strong> Es zählen die Laufstunden, nicht die Stunden des Kalenders. Stillstand ist abgezogen.</li><li><strong>Doppelte Verrechnung vermeiden:</strong> Was im Maschinenstundensatz steckt, darf nicht noch einmal in den Restgemeinkosten stehen. Auch die Fertigungslöhne sind kein Teil des Satzes.</li><li><strong>Probe:</strong> Fixer plus variabler Anteil je Stunde muss den Gesamtsatz ergeben.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Abschreibung und Zinsen</td><td>60.000 € · 19.200 €</td></tr><tr><td>2</td><td>Raum, Energie, Instandhaltung</td><td>6.000 € · 9,00 € je h · 6,00 € je h variabel</td></tr><tr><td>3</td><td>Maschinenstundensatz</td><td>113.700 € geteilt durch 1.500 h = 75,80 €</td></tr><tr><td>4</td><td>Fix und variabel</td><td>60,80 € + 15,00 €</td></tr><tr><td>5</td><td>Nur 1.000 Laufstunden</td><td>106,20 €</td></tr><tr><td>6</td><td>Restgemeinkostenzuschlag</td><td>30 %</td></tr><tr><td>7</td><td>Selbstkosten des Auftrags</td><td>7.426,70 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die kalkulatorische Abschreibung vom Anschaffungswert statt vom Wiederbeschaffungswert rechnen, wenn die Aufgabe den Wiederbeschaffungswert nennt.",
+  "Die Zinsen auf den vollen Wert rechnen. Im Durchschnitt ist nur die Hälfte des Kapitals gebunden.",
+  "Durch die theoretisch mögliche Zeit statt durch die Laufzeit teilen. Stillstandszeiten müssen vorher abgezogen werden.",
+  "Fertigungslöhne in den Maschinenstundensatz aufnehmen. Sie werden getrennt über die Restgemeinkosten kalkuliert.",
+  "Bei veränderter Laufzeit den Satz einfach mit dem Beschäftigungsgrad skalieren. Nur der fixe Teil verteilt sich neu, der variable Teil je Stunde bleibt gleich."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Maschinenstundensatz?",
+   "a": "Du teilst die maschinenabhängigen Gemeinkosten eines Jahres durch die Maschinenlaufzeit in Stunden. Zu den Kosten zählen kalkulatorische Abschreibung und Zinsen, Raum-, Energie- und Instandhaltungskosten der Maschine."
+  },
+  {
+   "q": "Warum werden die Zinsen auf den halben Wert gerechnet?",
+   "a": "Durch die Abschreibung sinkt das in der Maschine gebundene Kapital über die Nutzungsdauer vom Anfangswert auf den Restwert. Im Durchschnitt ist es halb so hoch wie am Anfang, bei einem Restwert entspricht es der Summe aus Wert und Restwert, geteilt durch 2."
+  },
+  {
+   "q": "Warum steigt der Maschinenstundensatz bei geringerer Laufzeit?",
+   "a": "Ein Teil der Maschinenkosten ist laufzeitunabhängig, etwa Abschreibung, Zinsen und Raumkosten. Sinkt die Laufzeit, verteilen sich diese fixen Kosten auf weniger Stunden, der Satz je Stunde steigt."
+  },
+  {
+   "q": "Was sind Restgemeinkosten?",
+   "a": "Das sind die Fertigungsgemeinkosten der Stelle abzüglich der maschinenabhängigen Gemeinkosten. Sie werden weiter über einen Zuschlag auf die Fertigungslöhne verrechnet."
+  },
+  {
+   "q": "Wann lohnt sich die Maschinenstundensatzrechnung?",
+   "a": "Bei automatisierter Fertigung mit hohem Maschinenanteil. Dort sind die Fertigungslöhne kein guter Indikator mehr für die Kostenverursachung, und die Lohnbasis würde die Maschinenkosten ungenau verteilen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Wiederbeschaffungswert 240.000 €, Nutzungsdauer 6 Jahre, Restwert 0. Wie hoch ist die kalkulatorische Abschreibung je Jahr?",
+   "o": [
+    "240.000 €",
+    "40.000 €",
+    "20.000 €",
+    "6.000 €"
+   ],
+   "r": 1,
+   "e": "\\( 240.000 \\div 6 = 40.000 \\) € je Jahr."
+  },
+  {
+   "q": "Ein Anlagenwert von 200.000 € wird mit 6 % verzinst (Durchschnittsmethode, Restwert 0). Wie hoch sind die kalkulatorischen Zinsen je Jahr?",
+   "o": [
+    "12.000 €",
+    "10.000 €",
+    "3.000 €",
+    "6.000 €"
+   ],
+   "r": 3,
+   "e": "\\( 200.000 \\div 2 \\cdot 6\\,\\% = 6.000 \\) €."
+  },
+  {
+   "q": "Maschinenabhängige Gemeinkosten 90.000 €, Laufzeit 1.200 Stunden. Wie hoch ist der Maschinenstundensatz?",
+   "o": [
+    "75 €",
+    "13,33 €",
+    "90 €",
+    "1.200 €"
+   ],
+   "r": 0,
+   "e": "\\( 90.000 \\div 1.200 = 75 \\) € je Laufstunde."
+  }
+ ],
+ "verwandt": [
+  "maschinenstundensatz",
+  "kalkulatorische-kosten",
+  "bab-uebungen",
+  "zuschlagskalkulation-uebungen",
+  "fixe-und-variable-kosten"
+ ],
+ "ask": "den Maschinenstundensatz – mit Übungsaufgaben zu Abschreibung, Zinsen, fixem und variablem Teil und zur Auftragskalkulation"
+}

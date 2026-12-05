@@ -1,0 +1,111 @@
+{
+ "slug": "leverage-effekt-uebungen",
+ "name": "Leverage-Effekt Übungen",
+ "title": "Leverage-Effekt berechnen: Übungen mit Lösungen",
+ "meta": "Leverage-Effekt berechnen: 6 Klausuraufgaben mit Lösung – Eigenkapitalrentabilität bei Verschuldung, positiver und negativer Hebel, Risiko, Steuern. Kostenlos.",
+ "h1": "Leverage-Effekt berechnen: Übungen mit Lösungen",
+ "kurz": "Den Leverage-Effekt berechnest du mit r_E = r_G + (r_G − i) · \\( \\text{FK} \\div \\text{EK} \\). Liegt die Gesamtkapitalrentabilität über dem Fremdkapitalzins, steigt die Eigenkapitalrentabilität mit der Verschuldung, liegt sie darunter, sinkt sie. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg: positiver und negativer Hebel, gesuchter Verschuldungsgrad, Kennzahlen aus Bilanz und GuV, Risiko und Steuern.",
+ "keywords": [
+  "Leverage-Effekt Aufgaben mit Lösungen",
+  "Leverage-Effekt berechnen",
+  "Leverage-Effekt Übungen",
+  "Eigenkapitalrentabilität Verschuldungsgrad Aufgabe",
+  "positiver Leverage-Effekt Beispiel",
+  "negativer Leverage-Effekt Beispiel",
+  "Leverage-Formel Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Leverage-Formel und wie du sie in der Klausur anwendest",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/leverage-effekt\">Leverage-Effekt einfach erklärt</a>. Für die Aufgaben brauchst du nur diese Bausteine:</p><div class=\"formel\">\\( r_E = r_G + (r_G - i) \\cdot \\frac{FK}{EK} \\)</div><p>Dabei ist \\( r_E \\) die Eigenkapitalrentabilität, \\( r_G \\) die Gesamtkapitalrentabilität, i der Fremdkapitalzins und \\( \\frac{FK}{EK} \\) der Verschuldungsgrad V. Die Formel gilt ohne Steuern.</p><table><thead><tr><th>Lage</th><th>Wirkung der Verschuldung</th></tr></thead><tbody><tr><td>r_G größer als i</td><td>r_E steigt mit V (positiver Leverage)</td></tr><tr><td>r_G kleiner als i</td><td>r_E sinkt mit V (negativer Leverage)</td></tr><tr><td>r_G gleich i</td><td>r_E bleibt gleich r_G, der Hebel ist neutral</td></tr><tr><td>FK = 0</td><td>r_E ist gleich r_G, der Hebel setzt noch nicht ein</td></tr></tbody></table><div class=\"formel\">\\( r_G = \\frac{\\text{Gewinn} + \\text{Fremdkapitalzinsen}}{EK + FK} \\qquad r_E = \\frac{\\text{Gewinn nach Zinsen}}{EK} \\)</div><div class=\"merke\">Der Hebel wirkt in beide Richtungen. Wichtig ist der Abstand r_G − i: Er entscheidet, ob zusätzliches Fremdkapital der Eigenkapitalrentabilität hilft oder schadet.</div><p>Alle Aufgaben kannst du auf zwei Wegen lösen: mit der Formel oder über die Rechnung Gewinn vor Zinsen, minus Zinsen, geteilt durch Eigenkapital. Beide Wege müssen dasselbe Ergebnis liefern, das ist deine Kontrolle.</p>"
+  },
+  {
+   "h2": "Positiver Leverage-Effekt (Aufgabe 1)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Unternehmen setzt ein Gesamtkapital von 600.000 € ein und erzielt eine Gesamtkapitalrentabilität von 10 %. Fremdkapital kostet 5 % Zinsen. Berechne die Eigenkapitalrentabilität bei einem Verschuldungsgrad von 0, 1, 2 und 3.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei gleichem Gesamtkapital sinkt mit steigender Verschuldung das Eigenkapital: \\( \\text{EK} = \\text{Gesamtkapital} \\div (1 + \\text{V}) \\).</p><table><thead><tr><th>Verschuldungsgrad V</th><th>Eigenkapital</th><th>Fremdkapital</th><th>Gewinn vor Zinsen</th><th>Zinsen</th><th>Gewinn nach Zinsen</th><th>Eigenkapitalrentabilität</th></tr></thead><tbody><tr><td>0</td><td>600.000 €</td><td>0 €</td><td>60.000 €</td><td>0 €</td><td>60.000 €</td><td><strong>10 %</strong></td></tr><tr><td>1</td><td>300.000 €</td><td>300.000 €</td><td>60.000 €</td><td>15.000 €</td><td>45.000 €</td><td><strong>15 %</strong></td></tr><tr><td>2</td><td>200.000 €</td><td>400.000 €</td><td>60.000 €</td><td>20.000 €</td><td>40.000 €</td><td><strong>20 %</strong></td></tr><tr><td>3</td><td>150.000 €</td><td>450.000 €</td><td>60.000 €</td><td>22.500 €</td><td>37.500 €</td><td><strong>25 %</strong></td></tr></tbody></table><p>Kontrolle mit der Formel für V = 3: \\( 10\\,\\% + (10\\,\\% - 5\\,\\%) \\cdot 3 = 25 % \\). Jeder zusätzliche Verschuldungsgrad bringt 5 Prozentpunkte, denn jeder Euro Fremdkapital verdient 10 % und kostet nur 5 %. Die Differenz bleibt beim Eigenkapital. Mehr zur Kennzahl unter <a href=\"/lernen/eigenkapitalrentabilitaet\">Eigenkapitalrentabilität</a>.</p></div>"
+  },
+  {
+   "h2": "Negativer und neutraler Leverage-Effekt (Aufgabe 2)",
+   "html": "<h3>Aufgabe 2</h3><p>Dasselbe Unternehmen mit 600.000 € Gesamtkapital hat ein schlechtes Jahr: Die Gesamtkapitalrentabilität fällt auf 4 %, der Fremdkapitalzins bleibt bei 6 %. Berechne die Eigenkapitalrentabilität für V = 0, 1, 2 und 3. Was passiert bei r_G = 6 %?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Verschuldungsgrad V</th><th>Eigenkapital</th><th>Fremdkapital</th><th>Gewinn vor Zinsen</th><th>Zinsen</th><th>Gewinn nach Zinsen</th><th>Eigenkapitalrentabilität</th></tr></thead><tbody><tr><td>0</td><td>600.000 €</td><td>0 €</td><td>24.000 €</td><td>0 €</td><td>24.000 €</td><td><strong>4 %</strong></td></tr><tr><td>1</td><td>300.000 €</td><td>300.000 €</td><td>24.000 €</td><td>18.000 €</td><td>6.000 €</td><td><strong>2 %</strong></td></tr><tr><td>2</td><td>200.000 €</td><td>400.000 €</td><td>24.000 €</td><td>24.000 €</td><td>0 €</td><td><strong>0 %</strong></td></tr><tr><td>3</td><td>150.000 €</td><td>450.000 €</td><td>24.000 €</td><td>27.000 €</td><td>−3.000 €</td><td><strong>−2 %</strong></td></tr></tbody></table><p>Jeder Euro Fremdkapital verdient nur 4 Cent, kostet aber 6 Cent Zinsen. Die Differenz von −2 Prozentpunkten geht pro Verschuldungsgrad zulasten des Eigenkapitals. Bei V = 3 entsteht ein Verlust von 3.000 €, die Eigenkapitalrentabilität ist −2 %. Die Eigenkapitalgeber bezahlen die Zinsen aus ihrem Vermögen.</p><p>Bei r_G = 6 % ist r_G gleich i. Dann ist \\( r_E = 6\\,\\% + 0 \\cdot V = 6\\,\\% \\) für jeden Verschuldungsgrad: V = 0: 6 %, V = 1: 6 %, V = 2: 6 %, V = 3: 6 %. Der Hebel ist neutral.</p></div>"
+  },
+  {
+   "h2": "Verschuldungsgrad und Kennzahlen rückwärts bestimmen (Aufgaben 3 und 4)",
+   "html": "<h3>Aufgabe 3</h3><p>Ein Unternehmen mit 1.300.000 € Gesamtkapital erzielt eine Gesamtkapitalrentabilität von 9 %, der Fremdkapitalzins beträgt 5 %. Der Inhaber will 18 % Eigenkapitalrentabilität erreichen. Welchen Verschuldungsgrad braucht er, und wie teilt sich das Kapital auf?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Stelle die Formel nach V um:</p><div class=\"formel\">\\( V = \\frac{r_E - r_G}{r_G - i} = \\frac{18\\,\\% - 9\\,\\%}{9\\,\\% - 5\\,\\%} = 2{,}25 \\)</div><p>Mit \\( EK = \\frac{1.300.000}{1 + 2{,}25} = 400.000 \\) € und \\( FK = 900.000 \\) €. Probe: Gewinn vor Zinsen 117.000 €, Zinsen 45.000 €, Gewinn nach Zinsen 72.000 €; \\( 72.000 \\div 400.000 = 18\\,\\% \\). ✓</p></div><h3>Aufgabe 4</h3><p>Aus Bilanz und GuV kennst du: Eigenkapital 400.000 €, Fremdkapital 600.000 €, Jahresüberschuss 56.000 €, Fremdkapitalzinsen 36.000 €. Berechne Fremdkapitalzins, Gesamtkapitalrentabilität, Eigenkapitalrentabilität und Verschuldungsgrad und prüfe die Leverage-Formel.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Fremdkapitalzins i</td><td>\\( 36.000 \\div 600.000 \\)</td><td>6 %</td></tr><tr><td>Gesamtkapitalrentabilität r_G</td><td>\\( (56.000 + 36.000) \\div 1.000.000 \\)</td><td>9,2 %</td></tr><tr><td>Eigenkapitalrentabilität r_E</td><td>\\( 56.000 \\div 400.000 \\)</td><td>14 %</td></tr><tr><td>Verschuldungsgrad V</td><td>\\( 600.000 \\div 400.000 \\)</td><td>1,5</td></tr></tbody></table><p>Formelprobe: \\( 9{,}2\\,\\% + (9{,}2\\,\\% - 6\\,\\%) \\cdot 1{,}5 = 14 % \\). Weil r_G über i liegt, hebt die Verschuldung die Eigenkapitalrentabilität um 4,8 Prozentpunkte über die Gesamtkapitalrentabilität. Zum Verschuldungsgrad siehe <a href=\"/lernen/eigenkapitalquote\">Eigenkapitalquote und Verschuldungsgrad</a>.</p></div>"
+  },
+  {
+   "h2": "Risiko der Verschuldung und Steuern (Aufgaben 5 und 6)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Unternehmen mit 500.000 € Gesamtkapital rechnet je nach Konjunktur mit einer Gesamtkapitalrentabilität von 12 %, 8 % oder 4 %. Fremdkapital kostet 5 %. Vergleiche die Eigenkapitalrentabilität bei V = 1 und V = 4 und beurteile das Risiko.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Konjunktur</th><th>r_G</th><th>r_E bei V = 1</th><th>r_E bei V = 4</th></tr></thead><tbody><tr><td>gut</td><td>12 %</td><td>19 %</td><td>40 %</td></tr><tr><td>normal</td><td>8 %</td><td>11 %</td><td>20 %</td></tr><tr><td>schlecht</td><td>4 %</td><td>3 %</td><td>0 %</td></tr></tbody></table><p>Die Schwankung der Eigenkapitalrentabilität beträgt \\( \\Delta r_E = \\Delta r_G \\cdot (1 + V) \\). Bei einer Spanne von 8 Prozentpunkten in r_G sind das bei V = 1 genau 16 und bei V = 4 genau 40 Prozentpunkte. Hohe Verschuldung bringt im guten Jahr mehr, im schlechten Jahr aber 0 %. Zusätzlich bleiben Zins und Tilgung fest geschuldet, das Insolvenzrisiko steigt.</p></div><h3>Aufgabe 6</h3><p>Ein Unternehmen hat 600.000 € Gesamtkapital, davon 360.000 € Fremdkapital zu 6 %. Die Gesamtkapitalrentabilität vor Steuern beträgt 10 %, der Gewinnsteuersatz 30 %. Wie hoch ist die Eigenkapitalrentabilität nach Steuern?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Vor Steuern: \\( 10\\,\\% + 4\\,\\% \\cdot 1{,}5 = 16 % \\). Gewinn vor Zinsen 60.000 €, Zinsen 21.600 €, Gewinn vor Steuern 38.400 €, Steuer 11.520 €, Gewinn nach Steuern 26.880 €.</p><div class=\"formel\">\\( r_E^{nach\\ St.} = 16\\,\\% \\cdot (1 - 0{,}30) = 11{,}2\\,\\% \\)</div><p>Ohne Fremdkapital wären es nur 7 %. Mehr zu Rentabilitätskennzahlen unter <a href=\"/lernen/rentabilitaet\">Rentabilität</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Vorzeichen von r_G − i:</strong> Prüfe zuerst, ob der Hebel positiv, neutral oder negativ wirkt. Das sagt dir die Richtung des Ergebnisses.</li><li><strong>V = 0:</strong> Ohne Fremdkapital muss r_E gleich r_G sein. Passt das nicht, stimmt die Rechnung nicht.</li><li><strong>Zwei Wege:</strong> Formel und Rechnung über Gewinn nach Zinsen müssen dasselbe liefern.</li><li><strong>Nenner:</strong> Im Hebel steht \\( \\text{FK} \\div \\text{EK} \\), nicht \\( \\text{FK} \\div \\text{Gesamtkapital} \\).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Positiver Leverage</td><td>10 % → 25 % (V = 0 bis 3)</td></tr><tr><td>2</td><td>Negativer und neutraler Leverage</td><td>4 % → −2 %; bei r_G = i konstant 6 %</td></tr><tr><td>3</td><td>Gesuchter Verschuldungsgrad</td><td>V = 2,25; EK 400.000 €</td></tr><tr><td>4</td><td>Kennzahlen aus Bilanz und GuV</td><td>r_G 9,2 % · r_E 14 % · i 6 %</td></tr><tr><td>5</td><td>Risiko</td><td>Spanne V = 1: 16 · V = 4: 40 Prozentpunkte</td></tr><tr><td>6</td><td>Mit Steuern</td><td>11,2 % nach Steuern</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Verschuldungsgrad mit dem Gesamtkapital im Nenner rechnen. Im Hebel steht \\( \\text{FK} \\div \\text{EK} \\).",
+  "Die Fremdkapitalzinsen im Gewinn nicht wieder aufschlagen, wenn du r_G aus dem Jahresüberschuss bestimmst. Zähler ist Gewinn plus Fremdkapitalzinsen.",
+  "Bei fester Gesamtsumme das Eigenkapital gleich lassen. Mit steigender Verschuldung sinkt \\( \\text{EK} = \\text{Gesamtkapital} \\div (1 + \\text{V}) \\).",
+  "Das Vorzeichen von r_G − i ignorieren. Bei negativer Differenz sinkt die Eigenkapitalrentabilität mit jedem Euro Fremdkapital.",
+  "Die Formel ohne Steuern auf Werte nach Steuern anwenden. Mit Steuern wird das Ergebnis mit (1 − s) multipliziert."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Leverage-Effekt?",
+   "a": "Mit der Formel r_E = r_G + (r_G − i) · \\( \\text{FK} \\div \\text{EK} \\). Alternativ rechnest du Gewinn vor Zinsen minus Fremdkapitalzinsen und teilst durch das Eigenkapital; beide Wege führen zum selben Ergebnis."
+  },
+  {
+   "q": "Wann ist der Leverage-Effekt positiv?",
+   "a": "Wenn die Gesamtkapitalrentabilität größer ist als der Fremdkapitalzins. Dann steigt die Eigenkapitalrentabilität mit dem Verschuldungsgrad."
+  },
+  {
+   "q": "Wann wirkt der Leverage-Effekt negativ?",
+   "a": "Wenn die Gesamtkapitalrentabilität kleiner ist als der Fremdkapitalzins. Jeder zusätzliche Euro Fremdkapital kostet dann mehr, als er verdient, und die Eigenkapitalrentabilität sinkt."
+  },
+  {
+   "q": "Warum erhöht Verschuldung das Risiko?",
+   "a": "Schwankt die Gesamtkapitalrentabilität um einen Wert, schwankt die Eigenkapitalrentabilität um das (\\( 1 + \\text{FK} \\div \\text{EK} \\))-fache. Zudem sind Zins und Tilgung unabhängig vom Erfolg geschuldet."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "r_G = 8 %, Fremdkapitalzins 4 %, Verschuldungsgrad 1. Wie hoch ist die Eigenkapitalrentabilität?",
+   "o": [
+    "8 %",
+    "10 %",
+    "12 %",
+    "16 %"
+   ],
+   "r": 2,
+   "e": "8 % + (8 % − 4 %) · 1 = 12 %."
+  },
+  {
+   "q": "Was passiert mit der Eigenkapitalrentabilität, wenn r_G kleiner als der Fremdkapitalzins ist und die Verschuldung steigt?",
+   "o": [
+    "Sie sinkt",
+    "Sie steigt",
+    "Sie bleibt gleich",
+    "Sie wird immer null"
+   ],
+   "r": 0,
+   "e": "Bei r_G < i ist der Hebel negativ: Jeder zusätzliche Euro Fremdkapital drückt die Eigenkapitalrentabilität."
+  },
+  {
+   "q": "r_G = 6 %, Fremdkapitalzins 6 %, Verschuldungsgrad 5. Wie hoch ist r_E?",
+   "o": [
+    "36 %",
+    "0 %",
+    "12 %",
+    "6 %"
+   ],
+   "r": 3,
+   "e": "Bei r_G = i ist der Hebel neutral: r_E = 6 % + 0 · 5 = 6 %."
+  }
+ ],
+ "verwandt": [
+  "leverage-effekt",
+  "eigenkapitalrentabilitaet",
+  "rentabilitaet",
+  "eigenkapitalquote",
+  "wacc"
+ ],
+ "ask": "den Leverage-Effekt – mit Übungsaufgaben zu Eigenkapitalrentabilität, Verschuldungsgrad, positivem und negativem Hebel und Risiko"
+}

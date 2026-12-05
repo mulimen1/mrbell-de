@@ -1,0 +1,192 @@
+{
+ "thema": "prozesskostenrechnung-uebungen",
+ "name": "Prozesskostenrechnung üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "prozesskostenrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Prozesskostenrechnung (Activity Based Costing, Vorgangskalkulation) ist kein eigenständiges Kostenrechnungssystem, sondern ein Ansatz, dessen Kernideen sich in Voll-, Plankosten- und Deckungsbeitragsrechnung umsetzen lassen; bisher überwiegend in der Vollkostenrechnung.",
+   "schlagworte": [
+    "Activity Based Costing",
+    "Vorgangskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Prozesskostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/prozesskostenrechnung-44779",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-2",
+   "art": "methode",
+   "aussage": "Ziel: Gemeinkostenbereiche (z. B. Bestelldisposition, Lager, Transport) genauer erfassen, besser steuern und die Produktkalkulation genauer machen.",
+   "schlagworte": [
+    "Gemeinkostenbereiche",
+    "Steuerung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Prozesskostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/prozesskostenrechnung-44779",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-3",
+   "art": "methode",
+   "aussage": "Vorgehen in fünf Schritten: Prozessanalyse, Kostenzuordnung zu den Prozessen, Bestimmung der Kostentreiber, Prozesskostenermittlung und Prozesskostenkalkulation.",
+   "schlagworte": [
+    "Prozessanalyse",
+    "Kostentreiber"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Prozesskostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/prozesskostenrechnung-44779",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Leistungsmengeninduzierte (lmi) Prozesse haben einen erkennbaren Kostentreiber (z. B. Zahl der Fertigungsaufträge); leistungsmengenneutrale (lmn) Prozesse haben keinen klaren Kostentreiber (z. B. Fertigungsüberwachung).",
+   "schlagworte": [
+    "lmi",
+    "lmn",
+    "Kostentreiber"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Prozesskostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/prozesskostenrechnung-44779",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-5",
+   "art": "formel",
+   "aussage": "Prozesskostensatz (lmi) = Prozesskosten / Prozessmenge (Kostentreibermenge); Beispiel: 50.000 EUR / 1.000 Bestellungen = 50 EUR je Bestellung.",
+   "schlagworte": [
+    "Prozesskostensatz",
+    "Prozessmenge"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-6",
+   "art": "formel",
+   "aussage": "Umlagesatz lmn = lmn-Kosten / lmi-Kosten; Gesamtprozesskostensatz = lmi-Satz \\cdot (1 + Umlagesatz). Ob lmn-Kosten einbezogen werden, ist umstritten.",
+   "schlagworte": [
+    "Umlage",
+    "lmn-Prozesse"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-7",
+   "art": "definition",
+   "aussage": "Kostentreiber (Cost Driver) sind die Faktoren, die die Inanspruchnahme der Leistungen eines Prozesses bestimmen, z. B. die Zahl der zu bearbeitenden Fertigungsaufträge, ggf. getrennt nach Standard- und Sonderaufträgen.",
+   "schlagworte": [
+    "Kostentreiber",
+    "Cost Driver",
+    "Bezugsgröße"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Prozesskostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/prozesskostenrechnung-44779",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Die Anzahl leistungsmengeninduzierter Prozesse verhält sich proportional zu ihrer Bezugsgröße; leistungsmengenneutrale Prozesse verhalten sich dazu fix.",
+   "schlagworte": [
+    "lmi",
+    "lmn",
+    "proportional",
+    "fix"
+   ],
+   "quelle": {
+    "name": "Kamps: Prozeßkostenrechnung im WDR, Arbeitspapier Nr. 30/1995, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/030_95.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-9",
+   "art": "definition",
+   "aussage": "Allokationseffekt: Gemeinkosten werden nach der Inanspruchnahme von Prozessen statt nach wertmäßigen Zuschlagsbasen verteilt; hohe bzw. niedrige Zuschlagsbasen (z. B. Materialeinzelkosten) führen daher nicht mehr zu proportional hohen bzw. niedrigen Gemeinkosten.",
+   "schlagworte": [
+    "Allokationseffekt"
+   ],
+   "quelle": {
+    "name": "Kamps: Prozeßkostenrechnung im WDR, Arbeitspapier Nr. 30/1995, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/030_95.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-10",
+   "art": "definition",
+   "aussage": "Komplexitätseffekt: Produkte mit vielen Teilen bzw. hoher Komplexität beanspruchen mehr gemeinkostentreibende Prozesse und werden stärker belastet als bei der Zuschlagskalkulation; Standardprodukte werden entsprechend entlastet.",
+   "schlagworte": [
+    "Komplexitätseffekt",
+    "Variantenvielfalt"
+   ],
+   "quelle": {
+    "name": "Kamps: Prozeßkostenrechnung im WDR, Arbeitspapier Nr. 30/1995, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/030_95.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-11",
+   "art": "formel",
+   "aussage": "Prozesskosten eines Produkts: `PK = \\sum_j PKS_j \\cdot m_j` mit PKS_j = (Gesamt-)Prozesskostensatz des Prozesses j und m_j = vom Produkt beanspruchte Prozessmenge.",
+   "schlagworte": [
+    "Prozesskostenkalkulation",
+    "Produktkalkulation"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-12",
+   "art": "formel",
+   "aussage": "Rechenbeispiel: Prozess „Material bestellen“ 120.000 EUR lmi-Kosten bei 2.000 Bestellungen → 60 EUR je Bestellung; lmn-Kosten 24.000 EUR → Umlagesatz 20 % → Gesamtprozesskostensatz 72 EUR; ein Auftrag mit 3 Bestellungen trägt 216 EUR.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Prozesskostensatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "prozesskostenrechnung-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Die Verrechnung der Gemeinkosten auf die Produkte ist stets mit Schlüsselungen verbunden, die den Aussagewert der Vollkostenrechnung v. a. für kurzfristige Entscheidungen stark herabsetzen.",
+   "schlagworte": [
+    "Gemeinkostenschlüsselung",
+    "Aussagewert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gemeinkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gemeinkosten-33256",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

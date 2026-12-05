@@ -1,0 +1,175 @@
+{
+ "thema": "varianz-uebungen",
+ "name": "Varianz üben",
+ "kat": "Statistik",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "varianz-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Varianz ist die gebräuchlichste Maßzahl zur Charakterisierung der Streuung einer theoretischen oder empirischen Verteilung; sie ist ein nicht relativiertes Streuungsmaß.",
+   "schlagworte": [
+    "Varianz",
+    "Streuung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-2",
+   "art": "formel",
+   "aussage": "Empirische Varianz: s_x^2 = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})^2.",
+   "schlagworte": [
+    "empirisch",
+    "Mittelwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-3",
+   "art": "formel",
+   "aussage": "Stichprobenvarianz zur Schätzung der Grundgesamtheit: S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2; sie ist erwartungstreu und daher der übliche Schätzwert.",
+   "schlagworte": [
+    "n-1",
+    "erwartungstreu",
+    "Stichprobe"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-4",
+   "art": "definition",
+   "aussage": "Die Standardabweichung ist die positive Wurzel aus der Varianz: \\sigma = \\sqrt{\\sigma^2}; sie hat dieselbe Dimension wie die Merkmalswerte.",
+   "schlagworte": [
+    "Standardabweichung",
+    "Einheit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Standardabweichung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/standardabweichung-43091",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Weitere Streuungsmaße: absolut sind Varianz, Standardabweichung, mittlere absolute Abweichung, Spannweite und mittlerer Quartilsabstand; relativ ist der Variationskoeffizient.",
+   "schlagworte": [
+    "Streuungsmaß",
+    "Variationskoeffizient",
+    "Spannweite"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Streuungsmaß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/streuungsmass-45610",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-6",
+   "art": "formel",
+   "aussage": "Variationskoeffizient: V = \\frac{s}{\\bar{x}}, relatives Streuungsmaß für den Vergleich von Verteilungen unterschiedlicher Größenordnung.",
+   "schlagworte": [
+    "Variationskoeffizient"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "varianz-uebungen-7",
+   "art": "methode",
+   "aussage": "Verschiebungssatz: Die Varianz lässt sich einfacher als „Mittel der Quadrate minus Quadrat des Mittels“ berechnen, empirisch `s^2 = \\frac{1}{n}\\sum_{i=1}^{n} x_i^2 - \\bar{x}^2`, theoretisch `Var(X) = E(X^2) - (E(X))^2`.",
+   "schlagworte": [
+    "Verschiebungssatz",
+    "Rechenvereinfachung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Die Stichprobenvarianz mit Divisor n-1 ist eine erwartungstreue Schätzfunktion für `\\sigma^2`, wenn die Stichprobenvariablen stochastisch unabhängig sind und dieselbe Varianz haben; erwartungstreu heißt, ihr Erwartungswert stimmt für jeden Parameterwert mit dem zu schätzenden Parameter überein.",
+   "schlagworte": [
+    "Erwartungstreue",
+    "Stichprobenvarianz",
+    "n-1"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erwartungstreue",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erwartungstreue-32015",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "varianz-uebungen-9",
+   "art": "zahl",
+   "aussage": "Rechenbeispiel (nachgerechnet): Für die Werte 2, 4, 4, 4, 5, 5, 7, 9 ist `\\bar{x} = 5`, die empirische Varianz (Divisor n) 4 und die Standardabweichung 2; die Stichprobenvarianz (Divisor n-1) beträgt 32/7 ≈ 4,57, die zugehörige Standardabweichung ≈ 2,14.",
+   "schlagworte": [
+    "Beispiel",
+    "Rechnung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "varianz-uebungen-10",
+   "art": "formel",
+   "aussage": "Variationskoeffizient VK = \\frac{\\sigma}{\\bar{x}} \\cdot 100\\,\\% (σ: Standardabweichung, \\bar{x}: Mittelwert des Periodenverbrauchs); je kleiner der VK, desto gleichmäßiger der Verbrauch (X), je größer, desto unregelmäßiger (Z).",
+   "schlagworte": [
+    "Variationskoeffizient",
+    "Standardabweichung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "varianz-uebungen-11",
+   "art": "formel",
+   "aussage": "Teilt man bei der Varianz durch `n-1` statt durch `n` (Stichprobenvarianz), wird die Standardabweichung um den Faktor `\\sqrt{\\frac{n}{n-1}}` größer und damit auch der Variationskoeffizient.",
+   "schlagworte": [
+    "n-1",
+    "Stichprobe",
+    "Standardabweichung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "varianz-uebungen-12",
+   "art": "formel",
+   "aussage": "Die Varianz ist über den Erwartungswert definiert: `Var(X) = E\\big((X - E(X))^2\\big) = E(X^2) - (E(X))^2`.",
+   "schlagworte": [
+    "Varianz",
+    "Verschiebungssatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Varianz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/varianz-49184",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "thema": "abc-analyse-uebungen",
+ "name": "ABC-Analyse üben",
+ "kat": "Management",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "abc-analyse-uebungen-1",
+   "art": "definition",
+   "aussage": "Die ABC-Analyse ist ein Verfahren zur Klassifizierung von Gesamtheiten in drei Klassen; die Klassengrenzen werden jeweils im Einzelfall festgelegt.",
+   "schlagworte": [
+    "Klassifizierung",
+    "Klassengrenzen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: ABC-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abc-analyse-28775",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-2",
+   "art": "methode",
+   "aussage": "In der Materialwirtschaft ist das Verhältnis von Verbrauchsmenge zu Verbrauchswert das zentrale Einteilungskriterium.",
+   "schlagworte": [
+    "Verbrauchswert",
+    "Materialwirtschaft"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: ABC-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abc-analyse-28775",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-3",
+   "art": "definition",
+   "aussage": "A-Teile haben einen geringen Mengen-, aber hohen Wertanteil; B-Teile liegen bei beiden im Mittelfeld; C-Teile haben einen hohen Mengen-, aber geringen Wertanteil.",
+   "schlagworte": [
+    "A-Teile",
+    "C-Teile"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: ABC-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abc-analyse-28775",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-4",
+   "art": "formel",
+   "aussage": "Verbrauchswert eines Artikels: VW = x \\cdot p (Menge mal Preis je Stück); Wertanteil in Prozent = VW_i / \\sum VW \\cdot 100. Die Artikel werden nach Wertanteil absteigend sortiert und kumuliert.",
+   "schlagworte": [
+    "Verbrauchswert",
+    "kumulieren"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-5",
+   "art": "methode",
+   "aussage": "Anwendungsgebiete sind u. a. die Differenzierung von Beschaffungs- und Bereitstellungskonzepten, Organisationsanalyse, Aufgabenpriorisierung und Make-or-Buy-Entscheidungen.",
+   "schlagworte": [
+    "Anwendung",
+    "Make or Buy"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: ABC-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abc-analyse-28775",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Die XYZ-Analyse ergänzt die ABC-Analyse: Sie klassifiziert Lagerartikel nach der Verbrauchsstruktur (regelmäßig, saisonal/schwankend, unregelmäßig) statt nach dem Wert.",
+   "schlagworte": [
+    "XYZ-Analyse",
+    "Verbrauchsstruktur"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: XYZ-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/xyz-analyse-49844",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-7",
+   "art": "methode",
+   "aussage": "Als Kompromiss disponiert man höherwertige Teile in der Regel deterministisch (programmgesteuert) und geringerwertige stochastisch (verbrauchsgesteuert); zur Einteilung der Teile kann die ABC-Analyse dienen.",
+   "schlagworte": [
+    "Disposition",
+    "A-Teile deterministisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: PPS-System",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/pps-system-42854",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Stochastische (verbrauchsgesteuerte) Disposition ist einfach, aber ungenau und erfordert größere Sicherheitsbestände mit mehr Kapitalbindung und Lagerhaltungskosten; deterministische Disposition ist genau, aber rechenaufwändig.",
+   "schlagworte": [
+    "stochastisch",
+    "deterministisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: PPS-System",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/pps-system-42854",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-9",
+   "art": "definition",
+   "aussage": "Oberstes Ziel der Beschaffung ist die langfristige Sicherstellung der anforderungsgerechten Versorgung zu geringstmöglichen Kosten; zu den operativen Aufgaben gehören u. a. Bestandskontrolle, Bedarfsermittlung und Bestellmengenplanung.",
+   "schlagworte": [
+    "Beschaffungsziel",
+    "operative Beschaffung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Beschaffung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/beschaffung-30913",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-10",
+   "art": "zahl",
+   "aussage": "Lehrbücher nennen oft Richtwerte wie „A-Güter: rund 10–20 % der Menge bei rund 70–80 % des Werts“; diese Größenordnungen sind nur Orientierungen, die tatsächlichen Klassengrenzen werden im Einzelfall festgelegt.",
+   "schlagworte": [
+    "Richtwerte",
+    "80/20"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-11",
+   "art": "methode",
+   "aussage": "Vorgehen: (1) Verbrauchswert je Artikel berechnen, (2) Artikel nach Verbrauchswert absteigend sortieren, (3) Wert- und Mengenanteile in Prozent bestimmen, (4) Anteile kumulieren, (5) Klassengrenzen festlegen und Artikel A, B oder C zuordnen, (6) je Klasse Maßnahmen ableiten.",
+   "schlagworte": [
+    "Vorgehen",
+    "Schritte"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-12",
+   "art": "formel",
+   "aussage": "Kumulierter Wertanteil der ersten k Artikel (absteigend sortiert): `W_k = \\frac{\\sum_{i=1}^{k} VW_i}{\\sum_{i=1}^{n} VW_i} \\cdot 100`; analog kumulierter Mengenanteil `M_k = \\frac{\\sum_{i=1}^{k} x_i}{\\sum_{i=1}^{n} x_i} \\cdot 100`.",
+   "schlagworte": [
+    "kumulierter Wertanteil",
+    "Formel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Kombiniert man ABC- und XYZ-Analyse, entsteht eine Matrix mit neun Feldern (AX bis CZ), z. B. AX für wertvolle Artikel mit regelmäßigem Verbrauch.",
+   "schlagworte": [
+    "ABC-XYZ",
+    "Neun-Felder-Matrix"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-14",
+   "art": "formel",
+   "aussage": "Variationskoeffizient VK = \\frac{\\sigma}{\\bar{x}} \\cdot 100\\,\\% (σ: Standardabweichung, \\bar{x}: Mittelwert des Periodenverbrauchs); je kleiner der VK, desto gleichmäßiger der Verbrauch (X), je größer, desto unregelmäßiger (Z).",
+   "schlagworte": [
+    "Variationskoeffizient",
+    "Standardabweichung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "abc-analyse-uebungen-15",
+   "art": "methode",
+   "aussage": "Bei vorgegebenen Grenzen `g_1 < g_2` wird zugeordnet: X, wenn `VK \\le g_1`; Y, wenn `g_1 < VK \\le g_2`; Z, wenn `VK > g_2`.",
+   "schlagworte": [
+    "Klassenzuordnung",
+    "X-Teil",
+    "Z-Teil"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

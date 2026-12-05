@@ -1,0 +1,227 @@
+{
+ "thema": "guv-uebungen",
+ "name": "GuV üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "guv-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Bei Kapitalgesellschaften ist die GuV in Staffelform aufzustellen; wählbar sind das Gesamtkostenverfahren (nach Aufwandsarten) und das Umsatzkostenverfahren (nach Funktionsbereichen).",
+   "schlagworte": [
+    "Staffelform",
+    "GKV",
+    "UKV"
+   ],
+   "quelle": {
+    "name": "HGB § 275 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Das Gesamtkostenverfahren beginnt mit Umsatzerlösen, Bestandsveränderungen, anderen aktivierten Eigenleistungen und sonstigen betrieblichen Erträgen; es folgen Materialaufwand, Personalaufwand, Abschreibungen und sonstige betriebliche Aufwendungen.",
+   "schlagworte": [
+    "Gesamtkostenverfahren",
+    "Materialaufwand",
+    "Personalaufwand"
+   ],
+   "quelle": {
+    "name": "HGB § 275 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Das Gesamtkostenverfahren endet mit Posten 14 Steuern vom Einkommen und vom Ertrag, 15 Ergebnis nach Steuern, 16 sonstige Steuern und 17 Jahresüberschuss/Jahresfehlbetrag.",
+   "schlagworte": [
+    "Jahresüberschuss",
+    "Ergebnis nach Steuern",
+    "sonstige Steuern"
+   ],
+   "quelle": {
+    "name": "HGB § 275 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Das Umsatzkostenverfahren weist nach den Umsatzerlösen die Herstellungskosten der umgesetzten Leistungen und das Bruttoergebnis vom Umsatz aus; danach folgen Vertriebskosten und allgemeine Verwaltungskosten.",
+   "schlagworte": [
+    "Umsatzkostenverfahren",
+    "Bruttoergebnis vom Umsatz"
+   ],
+   "quelle": {
+    "name": "HGB § 275 Abs. 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Aufwendungen und Erträge dürfen nicht miteinander verrechnet werden.",
+   "schlagworte": [
+    "Verrechnungsverbot"
+   ],
+   "quelle": {
+    "name": "HGB § 246 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__246.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Aufwendungen und Erträge des Geschäftsjahrs gehen unabhängig vom Zeitpunkt der Zahlung in die GuV ein (Periodenabgrenzung).",
+   "schlagworte": [
+    "Periodenabgrenzung",
+    "Zahlungszeitpunkt"
+   ],
+   "quelle": {
+    "name": "HGB § 252 Abs. 1 Nr. 5",
+    "url": "https://www.gesetze-im-internet.de/hgb/__252.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-7",
+   "art": "formel",
+   "aussage": "Der Erfolg ergibt sich als Saldo der GuV. `Jahresüberschuss = Erträge - Aufwendungen` (bei negativem Saldo Jahresfehlbetrag).",
+   "schlagworte": [
+    "Jahresüberschuss",
+    "Jahresfehlbetrag",
+    "Erfolg"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "guv-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Die GuV kann in Konto- oder Staffelform aufgestellt werden; für Kapitalgesellschaften ist die Staffelform vorgeschrieben. Einzelkaufleute und Personengesellschaften sind an die Gliederung des § 275 nicht gebunden, nutzen sie aber oft als Orientierung.",
+   "schlagworte": [
+    "Staffelform",
+    "Kontoform",
+    "Einzelkaufmann"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gewinn- und Verlustrechnung (GuV)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gewinn-und-verlustrechnung-guv-33703",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "guv-uebungen-9",
+   "art": "methode",
+   "aussage": "Erfolgskonten nehmen Aufwendungen und Erträge auf und werden über das Gewinn- und Verlustkonto abgeschlossen, das den Gewinn oder Verlust ausweist.",
+   "schlagworte": [
+    "Erfolgskonten",
+    "GuV-Konto",
+    "Abschluss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Erfolgskonten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/erfolgskonten-32562",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "guv-uebungen-10",
+   "art": "methode",
+   "aussage": "Überwiegen im GuV-Konto die Erträge, steht der Gewinnsaldo zum Ausgleich im Soll; überwiegen die Aufwendungen, steht der Verlustsaldo im Haben. Bei Einzel- und Personenunternehmen wird das GuV-Konto in der Regel über das Kapitalkonto abgeschlossen, bei Kapitalgesellschaften erscheint der Saldo als Jahresüberschuss/Jahresfehlbetrag auf der Passivseite.",
+   "schlagworte": [
+    "GuV-Konto",
+    "Gewinn",
+    "Verlust",
+    "Kapitalkonto"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Buchführung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/buchfuehrung-31266",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "guv-uebungen-11",
+   "art": "gesetz",
+   "aussage": "Als Bestandsveränderungen sind sowohl Mengen- als auch Wertänderungen der fertigen und unfertigen Erzeugnisse zu berücksichtigen.",
+   "schlagworte": [
+    "Bestandsveränderungen",
+    "Gesamtkostenverfahren"
+   ],
+   "quelle": {
+    "name": "HGB § 277 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__277.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-12",
+   "art": "definition",
+   "aussage": "Erfolgskonten erfassen Aufwendungen und Erträge und werden über das GuV-Konto abgeschlossen; dessen Saldo (Jahresüberschuss/-fehlbetrag) erhöht oder mindert das Eigenkapital.",
+   "schlagworte": [
+    "Erfolgskonto",
+    "Aufwand",
+    "Ertrag",
+    "GuV-Konto"
+   ],
+   "quelle": {
+    "name": "HGB § 242 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__242.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Nach § 275 Abs. 1 HGB ist die GuV in Staffelform entweder nach dem Gesamtkostenverfahren (Abs. 2) oder nach dem Umsatzkostenverfahren (Abs. 3) aufzustellen.",
+   "schlagworte": [
+    "Staffelform",
+    "Gesamtkostenverfahren",
+    "Umsatzkostenverfahren"
+   ],
+   "quelle": {
+    "name": "HGB § 275",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-14",
+   "art": "gesetz",
+   "aussage": "Das Umsatzkostenverfahren (§ 275 Abs. 3 HGB) weist u. a. Umsatzerlöse, Herstellungskosten der zur Erzielung der Umsatzerlöse erbrachten Leistungen, Bruttoergebnis vom Umsatz, Vertriebskosten und allgemeine Verwaltungskosten aus; einen eigenen Posten für Abschreibungen auf Sachanlagen und immaterielle Vermögensgegenstände enthält es nicht.",
+   "schlagworte": [
+    "Umsatzkostenverfahren",
+    "Funktionsbereiche"
+   ],
+   "quelle": {
+    "name": "HGB § 275",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "guv-uebungen-15",
+   "art": "gesetz",
+   "aussage": "Die handelsrechtliche GuV ist in Staffelform nach dem Gesamtkostenverfahren (mit Bestandsveränderungen) oder dem Umsatzkostenverfahren (mit Herstellungskosten der umgesetzten Leistungen) aufzustellen.",
+   "schlagworte": [
+    "Gesamtkostenverfahren",
+    "Umsatzkostenverfahren"
+   ],
+   "quelle": {
+    "name": "HGB § 275",
+    "url": "https://www.gesetze-im-internet.de/hgb/__275.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

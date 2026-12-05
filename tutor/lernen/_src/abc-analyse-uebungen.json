@@ -1,0 +1,115 @@
+{
+ "slug": "abc-analyse-uebungen",
+ "name": "ABC-Analyse Übungen",
+ "title": "ABC-Analyse Übungen mit Lösungen und Beispielen",
+ "meta": "ABC-Analyse üben: 6 Klausuraufgaben mit Lösung – Verbrauchswerte, kumulierte Anteile, Einteilung in A, B, C, Beschaffungsstrategie, XYZ. Kostenlos.",
+ "h1": "ABC-Analyse Übungen mit Lösungen",
+ "kurz": "Bei der ABC-Analyse berechnest du den Verbrauchswert jedes Artikels, sortierst absteigend, kumulierst die Wert- und Mengenanteile und teilst mit vorgegebenen Grenzen in A, B und C ein. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg, vom Verbrauchswert bis zu den Konsequenzen für die Beschaffung und der Kombination mit der XYZ-Analyse.",
+ "keywords": [
+  "ABC-Analyse Übungen",
+  "ABC-Analyse Aufgaben mit Lösungen",
+  "ABC-Analyse Beispiel berechnen",
+  "ABC-Analyse Klausuraufgabe",
+  "kumulierter Wertanteil berechnen",
+  "ABC-XYZ-Analyse Übung",
+  "ABC-Analyse Beschaffung Konsequenzen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "So läuft eine ABC-Analyse",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/abc-analyse\">ABC-Analyse</a>. Die Klausur verlangt fast immer dieselbe Abfolge:</p><ol><li><strong>Verbrauchswert berechnen:</strong> Menge mal Preis je Stück.</li><li><strong>Sortieren:</strong> Artikel nach Verbrauchswert absteigend ordnen.</li><li><strong>Anteile bestimmen und kumulieren:</strong> Wert- und Mengenanteile in Prozent, dann von oben nach unten aufaddieren.</li><li><strong>Einteilen:</strong> Mit den vorgegebenen Grenzen jedem Artikel A, B oder C zuordnen.</li><li><strong>Maßnahmen ableiten:</strong> Für jede Klasse die passende Beschaffungsstrategie nennen.</li></ol><table><thead><tr><th>Klasse</th><th>Mengenanteil</th><th>Wertanteil</th><th>Bedeutung</th></tr></thead><tbody><tr><td>A</td><td>gering</td><td>hoch</td><td>wenige, sehr wertvolle Artikel</td></tr><tr><td>B</td><td>mittel</td><td>mittel</td><td>Mittelfeld</td></tr><tr><td>C</td><td>hoch</td><td>gering</td><td>viele, wenig wertvolle Artikel</td></tr></tbody></table><div class=\"merke\">Verbrauchswert = Menge × Preis je Stück. Kumulierter Wertanteil = Summe der Verbrauchswerte bis zum \\( \\text{Artikel} \\div \\text{Gesamtwert} \\cdot 100. \\) Die Klassengrenzen sind nicht fest, sie stehen in der Aufgabe.</div>"
+  },
+  {
+   "h2": "Verbrauchswerte, Sortierung und kumulierte Anteile (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Maschinenbauer hat im Jahr den folgenden Verbrauch an zehn Artikeln. Berechne die Verbrauchswerte, den Gesamtwert und die Gesamtmenge.</p><table><thead><tr><th>Artikel</th><th>Jahresverbrauch (Stück)</th><th>Preis je Stück</th><th>Verbrauchswert</th></tr></thead><tbody><tr><td>Kugellager</td><td>100</td><td>80 €</td><td>?</td></tr><tr><td>Dichtring</td><td>150</td><td>20 €</td><td>?</td></tr><tr><td>Antriebsmotor</td><td>50</td><td>800 €</td><td>?</td></tr><tr><td>Klemmen</td><td>100</td><td>15 €</td><td>?</td></tr><tr><td>Steuerplatine</td><td>50</td><td>500 €</td><td>?</td></tr><tr><td>Sensor</td><td>100</td><td>50 €</td><td>?</td></tr><tr><td>Unterlegscheiben</td><td>200</td><td>5 €</td><td>?</td></tr><tr><td>Getriebe</td><td>50</td><td>200 €</td><td>?</td></tr><tr><td>Schraubensatz</td><td>100</td><td>25 €</td><td>?</td></tr><tr><td>Kabelsatz</td><td>100</td><td>40 €</td><td>?</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Menge × Preis, zum Beispiel Antriebsmotor 50 × 800 € = 40.000 €.</p><table><thead><tr><th>Artikel</th><th>Menge</th><th>Preis</th><th>Verbrauchswert</th></tr></thead><tbody><tr><td>Kugellager</td><td>100</td><td>80 €</td><td>8.000 €</td></tr><tr><td>Dichtring</td><td>150</td><td>20 €</td><td>3.000 €</td></tr><tr><td>Antriebsmotor</td><td>50</td><td>800 €</td><td>40.000 €</td></tr><tr><td>Klemmen</td><td>100</td><td>15 €</td><td>1.500 €</td></tr><tr><td>Steuerplatine</td><td>50</td><td>500 €</td><td>25.000 €</td></tr><tr><td>Sensor</td><td>100</td><td>50 €</td><td>5.000 €</td></tr><tr><td>Unterlegscheiben</td><td>200</td><td>5 €</td><td>1.000 €</td></tr><tr><td>Getriebe</td><td>50</td><td>200 €</td><td>10.000 €</td></tr><tr><td>Schraubensatz</td><td>100</td><td>25 €</td><td>2.500 €</td></tr><tr><td>Kabelsatz</td><td>100</td><td>40 €</td><td>4.000 €</td></tr><tr><td><strong>Summe</strong></td><td><strong>1.000</strong></td><td></td><td><strong>100.000 €</strong></td></tr></tbody></table><p>Gesamtmenge 1.000 Stück, Gesamtwert 100.000 €. Diese beiden Summen sind die Basis aller Prozentwerte.</p></div><h3>Aufgabe 2</h3><p>Sortiere die Artikel nach dem Verbrauchswert absteigend. Berechne Wert- und Mengenanteile und kumuliere beide.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Wertanteil} = \\text{Verbrauchswert} \\div \\text{Gesamtwert} \\), \\( \\text{Mengenanteil} = \\text{Menge} \\div \\text{Gesamtmenge} \\). Danach wird von oben nach unten aufaddiert.</p><table><thead><tr><th>Rang</th><th>Artikel</th><th>Verbrauchswert</th><th>Wertanteil</th><th>kum. Wertanteil</th><th>Mengenanteil</th><th>kum. Mengenanteil</th></tr></thead><tbody><tr><td>1</td><td>Antriebsmotor</td><td>40.000 €</td><td>40 %</td><td>40 %</td><td>5 %</td><td>5 %</td></tr><tr><td>2</td><td>Steuerplatine</td><td>25.000 €</td><td>25 %</td><td>65 %</td><td>5 %</td><td>10 %</td></tr><tr><td>3</td><td>Getriebe</td><td>10.000 €</td><td>10 %</td><td>75 %</td><td>5 %</td><td>15 %</td></tr><tr><td>4</td><td>Kugellager</td><td>8.000 €</td><td>8 %</td><td>83 %</td><td>10 %</td><td>25 %</td></tr><tr><td>5</td><td>Sensor</td><td>5.000 €</td><td>5 %</td><td>88 %</td><td>10 %</td><td>35 %</td></tr><tr><td>6</td><td>Kabelsatz</td><td>4.000 €</td><td>4 %</td><td>92 %</td><td>10 %</td><td>45 %</td></tr><tr><td>7</td><td>Dichtring</td><td>3.000 €</td><td>3 %</td><td>95 %</td><td>15 %</td><td>60 %</td></tr><tr><td>8</td><td>Schraubensatz</td><td>2.500 €</td><td>2,5 %</td><td>97,5 %</td><td>10 %</td><td>70 %</td></tr><tr><td>9</td><td>Klemmen</td><td>1.500 €</td><td>1,5 %</td><td>99 %</td><td>10 %</td><td>80 %</td></tr><tr><td>10</td><td>Unterlegscheiben</td><td>1.000 €</td><td>1 %</td><td>100 %</td><td>20 %</td><td>100 %</td></tr></tbody></table><p>Probe: Die letzte Zeile muss bei beiden kumulierten Anteilen genau 100 % ergeben. Wer die Anteile nicht kumuliert, kann in Aufgabe 3 keine Grenzen anlegen.</p></div>"
+  },
+  {
+   "h2": "Einteilung in A, B und C (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Teile die Artikel nach diesen Grenzen ein: <strong>A</strong> bis 80 % des kumulierten Wertanteils, <strong>B</strong> bis 95 %, <strong>C</strong> der Rest. Fasse die Klassen zusammen.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du gehst die Rangliste von oben durch. Solange der kumulierte Wertanteil die Grenze nicht überschreitet, bleibt der Artikel in der Klasse.</p><table><thead><tr><th>Rang</th><th>Artikel</th><th>kum. Wertanteil</th><th>kum. Mengenanteil</th><th>Klasse</th></tr></thead><tbody><tr><td>1</td><td>Antriebsmotor</td><td>40 %</td><td>5 %</td><td><strong>A</strong></td></tr><tr><td>2</td><td>Steuerplatine</td><td>65 %</td><td>10 %</td><td><strong>A</strong></td></tr><tr><td>3</td><td>Getriebe</td><td>75 %</td><td>15 %</td><td><strong>A</strong></td></tr><tr><td>4</td><td>Kugellager</td><td>83 %</td><td>25 %</td><td><strong>B</strong></td></tr><tr><td>5</td><td>Sensor</td><td>88 %</td><td>35 %</td><td><strong>B</strong></td></tr><tr><td>6</td><td>Kabelsatz</td><td>92 %</td><td>45 %</td><td><strong>B</strong></td></tr><tr><td>7</td><td>Dichtring</td><td>95 %</td><td>60 %</td><td><strong>B</strong></td></tr><tr><td>8</td><td>Schraubensatz</td><td>97,5 %</td><td>70 %</td><td><strong>C</strong></td></tr><tr><td>9</td><td>Klemmen</td><td>99 %</td><td>80 %</td><td><strong>C</strong></td></tr><tr><td>10</td><td>Unterlegscheiben</td><td>100 %</td><td>100 %</td><td><strong>C</strong></td></tr></tbody></table><p>Der Getriebe-Rang 3 liegt mit 75 % noch unter 80 %, der Kugellager-Rang 4 mit 83 % schon darüber: Dort beginnt B. B endet beim Dichtring (Rang 7): Sein kumulierter Wertanteil liegt mit 95 % genau auf der Grenze und gehört deshalb noch zu B. Der Schraubensatz mit 97,5 % ist der erste C-Artikel.</p><table><thead><tr><th>Klasse</th><th>Artikel</th><th>Mengenanteil</th><th>Verbrauchswert</th><th>Wertanteil</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>3</td><td>15 %</td><td>75.000 €</td><td>75 %</td></tr><tr><td><strong>B</strong></td><td>4</td><td>45 %</td><td>20.000 €</td><td>20 %</td></tr><tr><td><strong>C</strong></td><td>3</td><td>40 %</td><td>5.000 €</td><td>5 %</td></tr></tbody></table><p>Ergebnis: Nur 15 % der Menge (drei Artikel) machen 75 % des Werts aus. Die 3 C-Artikel stehen für 40 % der Menge, aber nur 5 % des Werts. Das ist das typische ABC-Muster.</p></div>"
+  },
+  {
+   "h2": "Konsequenzen für die Beschaffung (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Welche Beschaffungsstrategie empfiehlst du für die A-, B- und C-Artikel aus Aufgabe 3? Begründe sie.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du setzt Aufwand dort ein, wo er sich lohnt. Auf die drei A-Artikel entfallen drei Viertel des Verbrauchswerts, also den weitaus größten Teil des Werts.</p><table><thead><tr><th>Klasse</th><th>Bedarfsermittlung</th><th>Bestellung und Lager</th><th>Lieferanten</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>programmorientiert (deterministisch) über Stücklisten, genau und mit regelmäßiger Kontrolle</td><td>bedarfsgenaue Lieferung, kleine Bestände, kleine Sicherheitsbestände, ggf. Just in Time</td><td>enge Bindung, Verhandlungen, mehrere Angebote, Preisbeobachtung</td></tr><tr><td><strong>B</strong></td><td>Mischform, zum Teil verbrauchsorientiert</td><td>Bestellpunkt- oder Bestellrhythmusverfahren mit Standardregeln</td><td>Rahmenverträge</td></tr><tr><td><strong>C</strong></td><td>verbrauchsorientiert (stochastisch) aus dem Vergangenheitsverbrauch, einfach</td><td>große Bestellmengen, Sammelbestellung, höhere Sicherheitsbestände</td><td>wenig Aufwand, Standardlieferanten, ggf. Lieferant verwaltet das Lager</td></tr></tbody></table><p>Die Logik: Der verbrauchsorientierte Ansatz ist einfach, aber ungenau und verlangt größere Sicherheitsbestände. Bei C-Artikeln ist das tragbar, weil die zusätzliche Kapitalbindung klein bleibt. Bei A-Artikeln wäre es teuer, deshalb lohnt sich hier die genaue deterministische Planung. Die Bestellmenge selbst ermittelst du mit der <a href=\"/lernen/optimale-bestellmenge\">optimalen Bestellmenge</a>, den Zeitpunkt der Bestellung mit dem <a href=\"/lernen/bestellpunktverfahren\">Bestellpunktverfahren</a>.</p></div>"
+  },
+  {
+   "h2": "Andere Grenzen, andere Einteilung (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Die Geschäftsleitung will strenger kontrollieren: A bis 70 %, B bis 90 % kumulierter Wertanteil. Wie ändert sich die Einteilung?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Dieselbe Rangliste, andere Schnitte: Rang 1 und 2 (65 %) bleiben A, denn Rang 3 liegt mit 75 % über 70 %. B reicht bis zum Sensor (88 %), danach beginnt C.</p><table><thead><tr><th>Klasse</th><th>Artikel</th><th>Mengenanteil</th><th>Verbrauchswert</th><th>Wertanteil</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>2</td><td>10 %</td><td>65.000 €</td><td>65 %</td></tr><tr><td><strong>B</strong></td><td>3</td><td>25 %</td><td>23.000 €</td><td>23 %</td></tr><tr><td><strong>C</strong></td><td>5</td><td>65 %</td><td>12.000 €</td><td>12 %</td></tr></tbody></table><p>Das Getriebe rutscht von A nach B. Der Kabelsatz (Rang 6, 92 %) und alle Artikel danach gehören jetzt zu C. Es gibt keine „richtigen“ Grenzen: Sie richten sich nach Betrieb und Aufgabe. Lehrbücher nennen als Orientierung für A rund 10–20 % der Menge bei rund 70–80 % des Werts. Die strengere Einteilung führt zu weniger A-Artikeln, die dafür besonders eng gesteuert werden.</p></div>"
+  },
+  {
+   "h2": "ABC- mit XYZ-Analyse kombinieren (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Für vier Artikel ist der Variationskoeffizient (VK) des monatlichen Verbrauchs bekannt: Antriebsmotor 18 %, Steuerplatine 42 %, Getriebe 65 %, Schraubensatz 15 %. Grenzen der <a href=\"/lernen/xyz-analyse\">XYZ-Analyse</a>: X bis 25 %, Y bis 50 %, Z darüber. Bilde die Kombination mit der ABC-Einteilung aus Aufgabe 3 und leite eine Empfehlung ab.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die XYZ-Analyse misst nicht den Wert, sondern die Regelmäßigkeit des Verbrauchs: Je kleiner der VK, desto gleichmäßiger.</p><table><thead><tr><th>Artikel</th><th>ABC</th><th>VK</th><th>XYZ</th><th>Feld</th></tr></thead><tbody><tr><td>Antriebsmotor</td><td>A</td><td>18 %</td><td>X</td><td><strong>AX</strong></td></tr><tr><td>Steuerplatine</td><td>A</td><td>42 %</td><td>Y</td><td><strong>AY</strong></td></tr><tr><td>Getriebe</td><td>A</td><td>65 %</td><td>Z</td><td><strong>AZ</strong></td></tr><tr><td>Schraubensatz</td><td>C</td><td>15 %</td><td>X</td><td><strong>CX</strong></td></tr></tbody></table><ul><li><strong>AX (Antriebsmotor):</strong> wertvoll und regelmäßig. Ideal für Just in Time und produktionssynchrone Anlieferung, kaum Sicherheitsbestand.</li><li><strong>AY (Steuerplatine):</strong> wertvoll, aber schwankend. Genau planen, Rahmenvertrag mit flexiblen Abrufmengen.</li><li><strong>AZ (Getriebe):</strong> wertvoll und unregelmäßig. Das schwierigste Feld: Bedarf nur auftragsbezogen decken oder bewusst einen Sicherheitsbestand halten, weil Fehlmengen teuer sind.</li><li><strong>CX (Schraubensatz):</strong> billig und regelmäßig. Automatische Nachbestellung, große Mengen, Lagerhaltung beim Lieferanten.</li></ul><p>Aus ABC und XYZ entstehen neun Felder von AX bis CZ. Beide Kriterien sind unabhängig voneinander, deshalb bringt die Kombination eine feinere Disposition als eine Analyse allein.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Summenprobe:</strong> Wertanteile und Mengenanteile ergeben je 100 %. Die letzte kumulierte Zeile muss 100 % zeigen.</li><li><strong>Sortierung prüfen:</strong> Es wird nach dem Verbrauchswert sortiert, nicht nach Menge oder Preis. Ein teurer Artikel mit kleiner Menge kann trotzdem hinten stehen.</li><li><strong>Muster prüfen:</strong> A hat wenig Menge und viel Wert, C viel Menge und wenig Wert. Wenn es umgekehrt ist, hast du falsch sortiert.</li><li><strong>Grenze lesen:</strong> Steht der Wert genau auf der Grenze, bleibt der Artikel in der besseren Klasse („bis“ heißt kleiner oder gleich).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Verbrauchswerte</td><td>Gesamtwert 100.000 €, Gesamtmenge 1.000 Stück</td></tr><tr><td>2</td><td>Sortieren und kumulieren</td><td>Rang 1 40 %, Rang 3 75 %, Rang 7 95 %</td></tr><tr><td>3</td><td>Einteilung A bis 80 %, B bis 95 %</td><td>A 15 % Menge / 75 % Wert · B 45 % / 20 % · C 40 % / 5 %</td></tr><tr><td>4</td><td>Beschaffung</td><td>A genau und knapp, C einfach und mit großen Mengen</td></tr><tr><td>5</td><td>Grenzen 70 % und 90 %</td><td>A 2 · B 3 · C 5 Artikel</td></tr><tr><td>6</td><td>ABC mit XYZ</td><td>AX · AY · AZ · CX</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Nach der Menge oder dem Preis statt nach dem Verbrauchswert sortieren. Sortiert wird nach Menge × Preis, absteigend.",
+  "Die Anteile nicht kumulieren. Die Klassengrenzen beziehen sich auf den kumulierten Wertanteil.",
+  "Die Grenze falsch lesen. Liegt ein Artikel genau auf der Grenze („bis 95 %“), gehört er noch zur Klasse davor.",
+  "Mengen- und Wertanteil verwechseln. A-Artikel haben einen geringen Mengen-, aber einen hohen Wertanteil.",
+  "Aus der Einteilung keine Maßnahmen ableiten. In der Klausur gehört die Strategie je Klasse fast immer dazu."
+ ],
+ "faq": [
+  {
+   "q": "Wie führt man eine ABC-Analyse Schritt für Schritt durch?",
+   "a": "Zuerst den Verbrauchswert je Artikel berechnen (Menge mal Preis), dann absteigend sortieren, Wert- und Mengenanteile in Prozent bestimmen und kumulieren. Danach teilst du mit den vorgegebenen Grenzen in A, B und C ein und leitest Maßnahmen je Klasse ab."
+  },
+  {
+   "q": "Gibt es feste Grenzen für A, B und C?",
+   "a": "Nein. Die Klassengrenzen werden im Einzelfall festgelegt. Lehrbücher nennen als Richtwert für A rund 10–20 % der Menge bei rund 70–80 % des Werts; in Klausuren sind die Grenzen immer in der Aufgabe angegeben."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen ABC- und XYZ-Analyse?",
+   "a": "Die ABC-Analyse klassifiziert nach dem Wert, die XYZ-Analyse nach der Verbrauchsstruktur, also danach, wie regelmäßig ein Artikel verbraucht wird. Kombiniert ergeben sich neun Felder von AX bis CZ."
+  },
+  {
+   "q": "Welche Konsequenzen hat die ABC-Analyse für die Beschaffung?",
+   "a": "A-Artikel werden genau und programmorientiert geplant, mit kleinen Beständen und intensiver Lieferantenpflege. C-Artikel disponierst du einfach über den Verbrauch, mit großen Bestellmengen und höheren Sicherheitsbeständen, weil dort wenig Kapital gebunden ist."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ein Artikel: 250 Stück zu je 12 €. Wie hoch ist der Verbrauchswert?",
+   "o": [
+    "3.000 €",
+    "262 €",
+    "238 €",
+    "20,83 €"
+   ],
+   "r": 0,
+   "e": "Verbrauchswert = Menge × Preis = 250 × 12 € = 3.000 €."
+  },
+  {
+   "q": "Welche Klasse hat einen hohen Mengen- und einen geringen Wertanteil?",
+   "o": [
+    "A-Artikel",
+    "B-Artikel",
+    "C-Artikel",
+    "Das hängt vom Preis je Stück ab"
+   ],
+   "r": 2,
+   "e": "C-Artikel sind viele, wenig wertvolle Positionen: hoher Mengenanteil, geringer Wertanteil."
+  },
+  {
+   "q": "Was bedeutet das Feld AZ in der kombinierten ABC-XYZ-Analyse?",
+   "o": [
+    "Geringer Wert, regelmäßiger Verbrauch",
+    "Geringer Wert, unregelmäßiger Verbrauch",
+    "Hoher Wert, regelmäßiger Verbrauch",
+    "Hoher Wert, unregelmäßiger Verbrauch"
+   ],
+   "r": 3,
+   "e": "A steht für den hohen Wertanteil, Z für den unregelmäßigen Verbrauch."
+  }
+ ],
+ "verwandt": [
+  "abc-analyse",
+  "xyz-analyse",
+  "optimale-bestellmenge",
+  "bestellpunktverfahren",
+  "lagerkennzahlen"
+ ],
+ "ask": "die ABC-Analyse – mit Übungsaufgaben zu Verbrauchswerten, kumulierten Anteilen, Einteilung in A, B, C und Beschaffungsstrategie"
+}

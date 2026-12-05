@@ -1,0 +1,116 @@
+{
+ "slug": "divisionskalkulation-uebungen",
+ "name": "Divisionskalkulation Übungen",
+ "title": "Divisionskalkulation Übungen mit Lösungen",
+ "meta": "Divisionskalkulation üben: 6 Aufgaben mit Lösung – einstufig, zweistufig mit Lagerbestandsveränderung, mehrstufig und die Voraussetzungen des Verfahrens.",
+ "h1": "Divisionskalkulation Übungen mit Lösungen",
+ "kurz": "Bei der Divisionskalkulation teilst du die Kosten durch die Menge und erhältst die Stückkosten. Sie passt für die Einproduktfertigung. Hier findest du 6 Klausuraufgaben mit Lösungsweg: einstufig, zweistufig mit Lagerbestandsveränderung (Herstellkosten durch Produktionsmenge, Verwaltungs- und Vertriebskosten durch Absatzmenge), mehrstufig und zur Wahl des richtigen Verfahrens.",
+ "keywords": [
+  "Divisionskalkulation Übungen",
+  "Divisionskalkulation Aufgaben mit Lösungen",
+  "Divisionskalkulation Beispiel",
+  "einstufige Divisionskalkulation Aufgabe",
+  "zweistufige Divisionskalkulation Übung",
+  "mehrstufige Divisionskalkulation Aufgabe",
+  "Stückkosten berechnen Übung",
+  "Selbstkosten je Stück berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Schema und Voraussetzungen der Divisionskalkulation",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/divisionskalkulation\">Divisionskalkulation einfach erklärt</a>. Das Verfahren teilt Kosten durch Mengen und passt nur, wenn alle Einheiten gleichartig sind. Typisch ist die Einproduktfertigung, also die Massenfertigung eines einzigen Erzeugnisses wie Zement, Strom oder Ziegel. Für Betriebe mit vielen unterschiedlichen Aufträgen eignet sich eher die <a href=\"/lernen/zuschlagskalkulation\">Zuschlagskalkulation</a>.</p><table><thead><tr><th>Variante</th><th>Wann?</th><th>Formel</th></tr></thead><tbody><tr><td>Einstufig</td><td>ein Produkt, Produktion = Absatz</td><td>\\( k = \\frac{K}{x} \\)</td></tr><tr><td>Zweistufig</td><td>Produktion ≠ Absatz (Lagerbestandsveränderung)</td><td>\\( k = \\frac{K_H}{x_{Prod}} + \\frac{K_{VwVt}}{x_{Abs}} \\)</td></tr><tr><td>Mehrstufig</td><td>mehrere Fertigungsstufen mit Zwischenlagern</td><td>\\( k_i = \\frac{\\text{Einsatzmenge} \\cdot k_{i-1} + K_i}{x_i} \\)</td></tr></tbody></table><div class=\"merke\">Herstellkosten gehören zur produzierten Menge, Verwaltungs- und Vertriebskosten zur abgesetzten Menge. Nur wenn beide Mengen gleich sind, genügt ein einziger Divisor.</div>"
+  },
+  {
+   "h2": "Einstufige Divisionskalkulation (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Ziegelei stellt nur einen Ziegeltyp her. Im Monat entstehen Gesamtkosten von 180.000 €, produziert und verkauft werden 60.000 Stück. Berechne die Selbstkosten je Stück und den Verkaufspreis bei einem Gewinnaufschlag von 20 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Selbstkosten je \\( \\text{Stück} = 180.000 \\div 60.000 \\) = <strong>3,00 €</strong>. Gewinn = 20 % von 3,00 € = 0,60 €. Verkaufspreis = 3,00 € + 0,60 € = <strong>3,60 €</strong> je Stück.</p></div><h3>Aufgabe 2</h3><p>Die Kosten aus Aufgabe 1 verteilen sich so: Werkstoffkosten 90.000 €, Fertigungskosten 54.000 €, Verwaltungskosten 21.000 €, Vertriebskosten 15.000 €. Berechne die Stückkosten je Kostenart.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Kostenart</th><th>Rechnung</th><th>Je Stück</th></tr></thead><tbody><tr><td>Werkstoffkosten</td><td>\\( 90.000 \\div 60.000 \\)</td><td>1,50 €</td></tr><tr><td>Fertigungskosten</td><td>\\( 54.000 \\div 60.000 \\)</td><td>0,90 €</td></tr><tr><td>Verwaltungskosten</td><td>\\( 21.000 \\div 60.000 \\)</td><td>0,35 €</td></tr><tr><td>Vertriebskosten</td><td>\\( 15.000 \\div 60.000 \\)</td><td>0,25 €</td></tr><tr><td><strong>Selbstkosten</strong></td><td></td><td><strong>3,00 €</strong></td></tr></tbody></table><p>Die Summe der Stückkosten je Kostenart muss wieder die Selbstkosten aus Aufgabe 1 ergeben. Der Vorteil der Aufteilung: Du siehst, wo die Kosten entstehen.</p></div>"
+  },
+  {
+   "h2": "Zweistufig mit Lagerbestandsveränderung (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Die Ziegelei produziert weiterhin 60.000 Stück mit denselben Kosten, verkauft aber nur 50.000 Stück. Der Rest geht ins Fertigerzeugnislager. Berechne die Selbstkosten je Stück, den Wert der Lagerbestandsmehrung und die Selbstkosten des Umsatzes.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Herstellkosten verteilst du auf die produzierte Menge, die Verwaltungs- und Vertriebskosten auf die abgesetzte Menge.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Herstellkosten gesamt</td><td>90.000 + 54.000</td><td>144.000,00 €</td></tr><tr><td>Herstellkosten je Stück</td><td>\\( 144.000 \\div 60.000 \\)</td><td>2,40 €</td></tr><tr><td>Verwaltungs- und Vertriebskosten</td><td>21.000 + 15.000</td><td>36.000,00 €</td></tr><tr><td>Verwaltungs- und Vertriebskosten je abgesetztem Stück</td><td>\\( 36.000 \\div 50.000 \\)</td><td>0,72 €</td></tr><tr><td><strong>Selbstkosten je Stück</strong></td><td>2,40 + 0,72</td><td><strong>3,12 €</strong></td></tr><tr><td>Lagerbestandsmehrung</td><td>10.000 Stück × 2,40 €</td><td>24.000,00 €</td></tr><tr><td>Selbstkosten des Umsatzes</td><td>50.000 × 3,12 €</td><td>156.000,00 €</td></tr></tbody></table><p>Probe: Die Herstellkosten des Umsatzes betragen 50.000 × 2,40 € = 120.000,00 €. Dazu kommen 36.000 € Verwaltungs- und Vertriebskosten, zusammen 156.000,00 €. Die Lagermehrung von 24.000 € ergänzt das zu den Gesamtkosten von 180.000 €. Wer einfach \\( 180.000 \\div 50.000 \\) rechnet, kommt auf 3,60 € und belastet die verkauften Stücke auch mit den Herstellkosten der Lagerware. Wer durch 60.000 teilt, kommt auf 3,00 € und übersieht, dass die Verwaltungs- und Vertriebskosten nur den abgesetzten Stücken zuzurechnen sind.</p></div><h3>Aufgabe 4</h3><p>Die 50.000 Stück werden zu 3,80 € je Stück verkauft. Berechne das Betriebsergebnis nach dem Umsatzkostenverfahren und kontrolliere es mit dem Gesamtkostenverfahren.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Umsatz = 50.000 × 3,80 € = 190.000 €. Umsatzkostenverfahren: 190.000 € − 156.000 € = <strong>34.000 €</strong>, das sind 0,68 € je Stück. Gesamtkostenverfahren: 190.000 € + 24.000 € Lagermehrung − 180.000 € Gesamtkosten = <strong>34.000 €</strong>. Beide Verfahren liefern dasselbe Ergebnis. Mehr dazu unter <a href=\"/lernen/betriebsergebnis\">Betriebsergebnis</a>.</p></div>"
+  },
+  {
+   "h2": "Mehrstufige Divisionskalkulation (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Betrieb fertigt in drei Stufen. Stufe 1 produziert 10.000 t bei Kosten von 40.000 €. Davon gehen 8.000 t in Stufe 2, 2.000 t bleiben im Zwischenlager. Stufe 2 hat eigene Kosten von 24.000 € und bringt 8.000 t aus. Diese gehen vollständig in Stufe 3 mit Kosten von 16.000 € und 8.000 t Ausbringung. Verkauft werden 7.000 t, die Verwaltungs- und Vertriebskosten betragen 14.000 €. Berechne die Stückkosten je Stufe, die Selbstkosten je Tonne und die Bestandswerte.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Jede Stufe übernimmt die Vorkosten der eingesetzten Menge und addiert ihre eigenen Kosten.</p><table><thead><tr><th>Stufe</th><th>Rechnung</th><th>Kosten je t</th></tr></thead><tbody><tr><td>Stufe 1</td><td>\\( 40.000 \\div 10.000 \\)</td><td>4,00 €</td></tr><tr><td>Stufe 2</td><td>\\( (8.000 \\cdot 4{,}00 + 24.000) \\div 8.000 \\)</td><td>7,00 €</td></tr><tr><td>Stufe 3 (Herstellkosten)</td><td>\\( (8.000 \\cdot 7{,}00 + 16.000) \\div 8.000 \\)</td><td>9,00 €</td></tr><tr><td>Verwaltung und Vertrieb</td><td>\\( 14.000 \\div 7.000 \\)</td><td>2,00 €</td></tr><tr><td><strong>Selbstkosten je t</strong></td><td>9,00 + 2,00</td><td><strong>11,00 €</strong></td></tr></tbody></table><p>Bestandswerte: Zwischenlager 2.000 t × 4,00 € = <strong>8.000 €</strong>. Fertigerzeugnislager 1.000 t × 9,00 € = <strong>9.000 €</strong>. Probe: 77.000 € Selbstkosten des Umsatzes + 8.000 € + 9.000 € = 94.000 € = 40.000 + 24.000 + 16.000 + 14.000. Das Zwischenlager wird nur mit den Kosten der Stufe 1 bewertet, weil die Stücke dort noch nicht weiterverarbeitet wurden.</p></div>"
+  },
+  {
+   "h2": "Voraussetzungen: Welches Verfahren passt? (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ordne jedem Betrieb das passende Kalkulationsverfahren zu und begründe die Wahl kurz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Betrieb</th><th>Verfahren</th></tr></thead><tbody><tr><td>Zementwerk: ein Produkt, kontinuierlich, keine Lagerveränderung</td><td>einstufige (einfache) Divisionskalkulation</td></tr><tr><td>Ziegelei mit Lager: ein Produkt, Produktion ≠ Absatz</td><td>zweistufige Divisionskalkulation (Herstell- und Vertriebskosten getrennt)</td></tr><tr><td>Chemiebetrieb: drei Verfahrensstufen mit Zwischenlager</td><td>mehrstufige Divisionskalkulation</td></tr><tr><td>Brauerei mit Pils, Weizen und Export auf derselben Anlage</td><td>Äquivalenzziffernkalkulation (verfeinerte Divisionskalkulation)</td></tr><tr><td>Möbelschreinerei mit Einzelaufträgen</td><td>Zuschlagskalkulation</td></tr></tbody></table><p>Die Divisionskalkulation setzt gleichartige Produkte voraus, weil sie jedem Stück dieselben Kosten zuordnet. Sind die Erzeugnisse verwandt, aber nicht gleich, bilden Äquivalenzziffern die unterschiedliche Kostenverursachung ab (siehe <a href=\"/lernen/aequivalenzziffernkalkulation\">Äquivalenzziffernkalkulation</a>). Bei Einzelaufträgen mit unterschiedlichem Material- und Zeitbedarf wäre ein Durchschnittswert irreführend; dort teilst du die Gemeinkosten über Zuschläge zu.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Mengen prüfen:</strong> Produktionsmenge für die Herstellkosten, Absatzmenge für Verwaltung und Vertrieb.</li><li><strong>Summenprobe:</strong> Selbstkosten des Umsatzes plus Bestandswerte müssen die Gesamtkosten ergeben.</li><li><strong>Voraussetzung prüfen:</strong> Ohne gleichartige Produkte ist die Divisionskalkulation das falsche Werkzeug.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Einstufig</td><td>3,00 € je Stück · Preis 3,60 €</td></tr><tr><td>2</td><td>Stückkosten je Kostenart</td><td>1,50 € · 0,90 € · 0,35 € · 0,25 €</td></tr><tr><td>3</td><td>Zweistufig mit Lageraufbau</td><td>3,12 € je Stück · Lager 24.000 €</td></tr><tr><td>4</td><td>Betriebsergebnis</td><td>34.000 €</td></tr><tr><td>5</td><td>Mehrstufig</td><td>11,00 € je t · Lager 8.000 € und 9.000 €</td></tr><tr><td>6</td><td>Verfahrenswahl</td><td>Einproduktfertigung → Division</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Bei Lagerbestandsveränderung alle Kosten durch die Absatzmenge teilen. Die Herstellkosten gehören zur produzierten Menge.",
+  "Verwaltungs- und Vertriebskosten durch die Produktionsmenge teilen. Sie fallen für die abgesetzten Stücke an.",
+  "Bei der mehrstufigen Rechnung die Vorkosten der Vorstufe vergessen. Jede Stufe übernimmt die Kosten der eingesetzten Menge.",
+  "Das Zwischenlager mit den Kosten der Endstufe bewerten. Es trägt nur die Kosten der bisher durchlaufenen Stufen.",
+  "Die Divisionskalkulation bei ungleichen Produkten anwenden, obwohl Äquivalenzziffern oder Zuschläge nötig wären."
+ ],
+ "faq": [
+  {
+   "q": "Wann wende ich die Divisionskalkulation an?",
+   "a": "Bei Massen- oder Sortenfertigung mit gleichartigen oder nur geringfügig unterschiedlichen Produkten. Die einfache Form gilt für die kontinuierliche Fertigung eines einzigen Massenerzeugnisses."
+  },
+  {
+   "q": "Wie berechne ich die Stückkosten, wenn Produktion und Absatz nicht übereinstimmen?",
+   "a": "Die Herstellkosten teilst du durch die Produktionsmenge, die Verwaltungs- und Vertriebskosten durch die abgesetzte Menge. Die Summe beider Beträge sind die Selbstkosten je Stück."
+  },
+  {
+   "q": "Wann brauche ich die mehrstufige Divisionskalkulation?",
+   "a": "Wenn die Fertigung aus nicht vergleichbaren Stufenleistungen besteht oder Zwischenläger mit wechselndem Bestand eingeschaltet sind. Jede Stufe kalkuliert dann für ihre eigene Ausbringung."
+  },
+  {
+   "q": "Was ist der Unterschied zur Äquivalenzziffernkalkulation?",
+   "a": "Die Äquivalenzziffernkalkulation erweitert die Divisionskalkulation auf artverwandte Produkte, die auf denselben Anlagen entstehen. Die Ziffern bilden die unterschiedliche Kostenverursachung ab."
+  },
+  {
+   "q": "Kann man die Divisionskalkulation auch als Vorkalkulation nutzen?",
+   "a": "Ja. Sie lässt sich als Vorkalkulation mit Plankosten und als Nachkalkulation mit Istkosten anwenden."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Gesamtkosten 120.000 €, produziert und verkauft 40.000 Stück. Wie hoch sind die Selbstkosten je Stück?",
+   "o": [
+    "2 €",
+    "3,33 €",
+    "3 €",
+    "4 €"
+   ],
+   "r": 2,
+   "e": "\\( 120.000 \\div 40.000 = 3 \\) €."
+  },
+  {
+   "q": "Herstellkosten 100.000 € bei 50.000 Stück Produktion, Verwaltungs- und Vertriebskosten 24.000 €, Absatz 40.000 Stück. Selbstkosten je Stück?",
+   "o": [
+    "2,60 €",
+    "2,48 €",
+    "2,00 €",
+    "3,10 €"
+   ],
+   "r": 0,
+   "e": "\\( 100.000 \\div 50.000 = 2{,}00 \\) € plus \\( 24.000 \\div 40.000 = 0{,}60 \\) €, zusammen 2,60 €."
+  },
+  {
+   "q": "Welche Voraussetzung gilt für die einfache Divisionskalkulation?",
+   "o": [
+    "Viele verschiedene Einzelaufträge",
+    "Mehrere Sorten mit Äquivalenzziffern",
+    "Immer ein Zwischenlager",
+    "Ein einziges gleichartiges Massenprodukt"
+   ],
+   "r": 3,
+   "e": "Die einfache Divisionskalkulation setzt die Fertigung eines einzigen Massenerzeugnisses voraus."
+  }
+ ],
+ "verwandt": [
+  "divisionskalkulation",
+  "zuschlagskalkulation",
+  "aequivalenzziffernkalkulation",
+  "kostentraegerrechnung",
+  "betriebsergebnis"
+ ],
+ "ask": "die Divisionskalkulation – mit Übungsaufgaben von der einfachen Stückkostenrechnung bis zur mehrstufigen Kalkulation"
+}

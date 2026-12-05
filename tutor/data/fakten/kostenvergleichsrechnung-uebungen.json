@@ -1,0 +1,204 @@
+{
+ "thema": "kostenvergleichsrechnung-uebungen",
+ "name": "Kostenvergleichsrechnung üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kostenvergleichsrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Kostenvergleichsrechnung ist ein statisches Verfahren der Investitionsrechnung: Sie vergleicht die Kosten alternativer Investitionen für ein repräsentatives Durchschnittsjahr.",
+   "schlagworte": [
+    "statisch",
+    "Durchschnittsjahr"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenvergleichsrechnung-37040",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-2",
+   "art": "methode",
+   "aussage": "Entscheidungsregel: Vorteilhaft ist die Alternative mit den geringsten Kosten pro Jahr.",
+   "schlagworte": [
+    "Entscheidungsregel",
+    "Kosten pro Jahr"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenvergleichsrechnung-37040",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-3",
+   "art": "methode",
+   "aussage": "Zu den berücksichtigten Kosten zählen laufende variable Kosten, laufende fixe Kosten, kalkulatorische Abschreibungen und kalkulatorische Zinsen.",
+   "schlagworte": [
+    "Kostenarten",
+    "kalkulatorische Zinsen",
+    "kalkulatorische Abschreibung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenvergleichsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenvergleichsrechnung-37040",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-4",
+   "art": "formel",
+   "aussage": "Kalkulatorische Abschreibung bei linearer Abschreibung: \\text{AfA} = \\frac{AK - RW}{n} mit Anschaffungskosten AK, Restwert RW und Nutzungsdauer n.",
+   "schlagworte": [
+    "Abschreibung",
+    "linear",
+    "Restwert"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-5",
+   "art": "formel",
+   "aussage": "Kalkulatorische Zinsen auf das durchschnittlich gebundene Kapital: Z = \\frac{AK + RW}{2} \\cdot i mit Kalkulationszinssatz i.",
+   "schlagworte": [
+    "Zinsen",
+    "Durchschnittskapital"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-6",
+   "art": "formel",
+   "aussage": "Kritische Menge zweier Alternativen A und B: Kosten gleichsetzen, K_A(x) = K_B(x), und nach x auflösen; bei linearen Kostenverläufen x_{krit} = \\frac{K_{f,B} - K_{f,A}}{k_{v,A} - k_{v,B}}.",
+   "schlagworte": [
+    "kritische Menge",
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Die Kostenvergleichsrechnung blendet Erlöse aus; sie ist nur zulässig, wenn die Alternativen gleiche Leistung (Menge, Erlös) erbringen. Sonst ist die Gewinnvergleichsrechnung heranzuziehen.",
+   "schlagworte": [
+    "Erlöse",
+    "gleiche Leistung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Beim Alternativenvergleich liefern statische Verfahren wie die Kostenvergleichsrechnung nur dann sinnvolle Ergebnisse, wenn die Alternativen hinsichtlich Nutzungsdauer oder Kapitaleinsatz vergleichbar sind.",
+   "schlagworte": [
+    "Vergleichbarkeit",
+    "Nutzungsdauer",
+    "Kapitaleinsatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-9",
+   "art": "definition",
+   "aussage": "Kalkulatorische Abschreibungen sind Anderskosten: Sie können von den bilanziellen Abschreibungen im Wertansatz (z. B. Wiederbeschaffungs- statt Anschaffungskosten), in der Methode (z. B. linear statt degressiv) und im Abschreibungszeitraum (tatsächliche statt steuerlich normierte Nutzungsdauer) abweichen.",
+   "schlagworte": [
+    "kalkulatorische Abschreibung",
+    "Anderskosten",
+    "Wiederbeschaffungskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulatorische Abschreibungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-abschreibungen-37394",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-10",
+   "art": "definition",
+   "aussage": "Kalkulatorische Zinsen verzinsen das betriebsnotwendige Kapital mit einem einheitlichen Kapitalkostensatz; einbezogen wird auch das Eigenkapital, begründet mit den Opportunitätskosten einer anderweitigen Anlage.",
+   "schlagworte": [
+    "kalkulatorische Zinsen",
+    "Opportunitätskosten",
+    "Eigenkapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulatorische Zinsen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulatorische-zinsen-40705",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-11",
+   "art": "formel",
+   "aussage": "Gesamtkosten einer Alternative pro Periode bei linearem Kostenverlauf: `K(x) = K_f + k_v \\cdot x`; die Fixkosten `K_f` enthalten neben laufenden fixen Kosten auch kalkulatorische Abschreibungen und kalkulatorische Zinsen.",
+   "schlagworte": [
+    "Gesamtkosten",
+    "Fixkosten",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-12",
+   "art": "methode",
+   "aussage": "Unterscheiden sich die Ausbringungsmengen der Alternativen, werden statt der Periodenkosten die Kosten je Leistungseinheit verglichen: `k = \\frac{K}{x}` (Stückkostenvergleich).",
+   "schlagworte": [
+    "Stückkostenvergleich",
+    "Periodenkostenvergleich"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-13",
+   "art": "methode",
+   "aussage": "Bei linearen Kostenverläufen ist unterhalb der kritischen Menge die Alternative mit den niedrigeren Fixkosten günstiger, oberhalb die Alternative mit den niedrigeren variablen Stückkosten.",
+   "schlagworte": [
+    "kritische Menge",
+    "Auswahlregel"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "kostenvergleichsrechnung-uebungen-14",
+   "art": "abgrenzung",
+   "aussage": "Weil statische Verfahren von der zeitlichen Struktur abstrahieren, werden gleich hohe Zahlungen gleich gewichtet, auch wenn sie zu unterschiedlichen Zeitpunkten anfallen.",
+   "schlagworte": [
+    "Zeitpunkt",
+    "Durchschnittsjahr"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

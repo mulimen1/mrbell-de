@@ -1,0 +1,112 @@
+{
+ "slug": "cashflow-uebungen",
+ "name": "Cashflow Übungen",
+ "title": "Cashflow berechnen: Übungen mit Lösungen",
+ "meta": "Cashflow berechnen: 6 Klausuraufgaben mit Lösung – indirekte und direkte Methode, laufende Tätigkeit, Investition, Finanzierung, Free Cashflow. Kostenlos.",
+ "h1": "Cashflow berechnen: Übungen mit Lösungen",
+ "kurz": "Der Cashflow ist der Überschuss der Einzahlungen über die Auszahlungen einer Periode. Indirekt rechnest du ihn so: Jahresüberschuss plus Abschreibungen plus Zuführungen zu Rückstellungen, abzüglich zahlungsunwirksamer Erträge. Hier findest du 6 Klausuraufgaben mit vollständiger Lösung, vom indirekten und direkten Cashflow über die drei Tätigkeitsbereiche bis zu Free Cashflow und dynamischem Verschuldungsgrad.",
+ "keywords": [
+  "Cashflow berechnen",
+  "Cashflow Übungen",
+  "Cashflow Aufgaben mit Lösungen",
+  "Cashflow indirekte Methode",
+  "Cashflow direkte Methode",
+  "Free Cashflow berechnen Beispiel",
+  "Kapitalflussrechnung Aufgabe",
+  "dynamischer Verschuldungsgrad berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/cashflow\">Cashflow einfach erklärt</a>. Der Cashflow ist ein Überschuss der Einzahlungen über die Auszahlungen; wie genau er ermittelt wird, hängt davon ab, welche Zahlungen du einbeziehst. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Cashflow (indirekt, vereinfacht)</td><td>Jahresüberschuss + Abschreibungen + Zuführungen zu Rückstellungen − Erträge aus der Auflösung von Rückstellungen</td></tr><tr><td>Cashflow (direkt)</td><td>zahlungswirksame Erträge − zahlungswirksame Aufwendungen</td></tr><tr><td>Cashflow aus laufender Tätigkeit</td><td>Cashflow − Zunahme von Forderungen und Vorräten + Zunahme von Verbindlichkeiten aus Lieferungen</td></tr><tr><td>Cashflow aus Investitionstätigkeit</td><td>Einzahlungen aus Anlagenverkäufen − Auszahlungen für Investitionen</td></tr><tr><td>Cashflow aus Finanzierungstätigkeit</td><td>Kreditaufnahme und Einlagen − Tilgungen und Ausschüttungen</td></tr><tr><td>Free Cashflow (vereinfacht)</td><td>Cashflow aus laufender Tätigkeit + Cashflow aus Investitionstätigkeit</td></tr><tr><td>Dynamischer Verschuldungsgrad</td><td>\\( (\\text{Fremdkapital} - \\text{liquide} \\text{Mittel}) \\div \\text{Cashflow} \\)</td></tr></tbody></table><div class=\"merke\">Beim indirekten Weg gehst du vom Jahresüberschuss aus und rechnest alles zurück, was den Gewinn gemindert hat, ohne dass Geld abgeflossen ist. Erträge ohne Zahlungseingang ziehst du ab.</div>"
+  },
+  {
+   "h2": "Cashflow indirekt und direkt (Aufgaben 1–2)",
+   "html": "<p>Die Beispiel-GmbH hat im Jahr diese Gewinn- und Verlustrechnung. Wenn nichts anderes dasteht, sind alle Positionen zahlungswirksam. Ausnahmen sind die Abschreibungen sowie Zuführung und Auflösung der Rückstellungen.</p><table><thead><tr><th>Position</th><th>Betrag in €</th></tr></thead><tbody><tr><td>Umsatzerlöse</td><td>1.500.000</td></tr><tr><td>Erträge aus der Auflösung von Rückstellungen</td><td>5.000</td></tr><tr><td>− Materialaufwand</td><td>620.000</td></tr><tr><td>− Personalaufwand</td><td>450.000</td></tr><tr><td>− Abschreibungen</td><td>80.000</td></tr><tr><td>− Zuführung zu Rückstellungen</td><td>15.000</td></tr><tr><td>− sonstige betriebliche Aufwendungen</td><td>130.000</td></tr><tr><td>− Zinsaufwand</td><td>20.000</td></tr><tr><td>− Steuern</td><td>60.000</td></tr><tr><td><strong>= Jahresüberschuss</strong></td><td><strong>130.000</strong></td></tr></tbody></table><h3>Aufgabe 1</h3><p>Berechne den Cashflow nach der indirekten Methode.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Schritt</th><th>Betrag in €</th></tr></thead><tbody><tr><td>Jahresüberschuss</td><td>130.000</td></tr><tr><td>+ Abschreibungen (kein Geldabfluss)</td><td>80.000</td></tr><tr><td>+ Zuführung zu Rückstellungen (Geldabfluss erst später)</td><td>15.000</td></tr><tr><td>− Ertrag aus Auflösung von Rückstellungen (kein Geldzufluss)</td><td>5.000</td></tr><tr><td><strong>= Cashflow</strong></td><td><strong>220.000</strong></td></tr></tbody></table><p>Der Cashflow liegt mit 220.000 € deutlich über dem Jahresüberschuss von 130.000 €. Er ist ein Indikator für die Innenfinanzierungskraft.</p></div><h3>Aufgabe 2</h3><p>Berechne den Cashflow derselben GmbH nach der direkten Methode.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Du nimmst nur zahlungswirksame Positionen. Abschreibungen, Rückstellungszuführung und Rückstellungsauflösung entfallen.</p><table><thead><tr><th>Position</th><th>Betrag in €</th></tr></thead><tbody><tr><td>Einzahlungen aus Umsatzerlösen</td><td>1.500.000</td></tr><tr><td>− Auszahlungen für Material</td><td>620.000</td></tr><tr><td>− Auszahlungen für Personal</td><td>450.000</td></tr><tr><td>− Auszahlungen für sonstige Aufwendungen</td><td>130.000</td></tr><tr><td>− Zinszahlungen</td><td>20.000</td></tr><tr><td>− Steuerzahlungen</td><td>60.000</td></tr><tr><td><strong>= Cashflow</strong></td><td><strong>220.000</strong></td></tr></tbody></table><p>Beide Wege führen zu 220.000 €. Das ist die Gegenprobe: Stimmen sie nicht überein, hast du eine zahlungsunwirksame Position vergessen.</p></div>"
+  },
+  {
+   "h2": "Laufende Tätigkeit, Investition und Finanzierung (Aufgaben 3–4)",
+   "html": "<p>Eine Kapitalflussrechnung gliedert die Zahlungen in laufende Geschäftstätigkeit, Investitionstätigkeit und Finanzierungstätigkeit. Ausgangspunkt für beide Aufgaben ist der Cashflow aus Aufgabe 1.</p><h3>Aufgabe 3</h3><p>Im Jahr stiegen die Forderungen aus Lieferungen um 30.000 € und die Vorräte um 20.000 €. Die Verbindlichkeiten aus Lieferungen stiegen um 25.000 €. Berechne den Cashflow aus laufender Tätigkeit.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Steigende Forderungen und Vorräte binden Geld, steigende Lieferantenverbindlichkeiten setzen Geld frei.</p><table><thead><tr><th>Schritt</th><th>Betrag in €</th></tr></thead><tbody><tr><td>Cashflow</td><td>220.000</td></tr><tr><td>− Zunahme Forderungen</td><td>30.000</td></tr><tr><td>− Zunahme Vorräte</td><td>20.000</td></tr><tr><td>+ Zunahme Verbindlichkeiten aus Lieferungen</td><td>25.000</td></tr><tr><td><strong>= Cashflow aus laufender Tätigkeit</strong></td><td><strong>195.000</strong></td></tr></tbody></table></div><h3>Aufgabe 4</h3><p>Die GmbH kauft Maschinen für 150.000 € und verkauft eine alte Anlage für 20.000 €. Sie nimmt ein Darlehen über 100.000 € auf, tilgt ein anderes mit 40.000 € und zahlt 50.000 € an die Gesellschafter aus. Der Finanzmittelbestand betrug zu Jahresbeginn 40.000 €. Berechne die beiden Cashflows und den Finanzmittelbestand am Jahresende.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Bereich</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Investitionstätigkeit</td><td>−150.000 + 20.000</td><td>−130.000 €</td></tr><tr><td>Finanzierungstätigkeit</td><td>100.000 − 40.000 − 50.000</td><td>10.000 €</td></tr><tr><td>Laufende Tätigkeit</td><td>aus Aufgabe 3</td><td>195.000 €</td></tr><tr><td><strong>Veränderung Finanzmittel</strong></td><td>195.000 − 130.000 + 10.000</td><td><strong>75.000 €</strong></td></tr></tbody></table><p>Endbestand = 40.000 + 75.000 = <strong>115.000 €</strong>. Die Investitionen wurden also vollständig aus dem operativen Geschäft bezahlt; die Finanzierung hat sogar noch Geld zugeführt.</p></div>"
+  },
+  {
+   "h2": "Free Cashflow und dynamischer Verschuldungsgrad (Aufgaben 5–6)",
+   "html": "<h3>Aufgabe 5</h3><p>Berechne den Free Cashflow der GmbH und deute das Ergebnis.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Im einfachen Schema bleibt vom operativen Cashflow nach den Nettoinvestitionen der Free Cashflow: 195.000 − 150.000 + 20.000 = <strong>65.000 €</strong>.</p><p>Dieser Betrag steht für Tilgung, Ausschüttung und Rücklagen zur Verfügung. Ein positiver Wert heißt: Das Unternehmen finanziert seine Investitionen selbst. Im Gabler-Schema ist der Free Cashflow der Überschuss nach Investitionen, der für die Bedienung von Fremdkapital (Zinsen, Tilgung) und Ausschüttungen bleibt; in der Bewertung gilt oft FCF = EBIT · (1 − s) + Abschreibungen − Investitionen − Veränderung des Net Working Capital. Mehr dazu auf der Seite <a href=\"/lernen/free-cashflow\">Free Cashflow</a>.</p></div><h3>Aufgabe 6</h3><p>Das Fremdkapital (Verbindlichkeiten und Rückstellungen) beträgt 900.000 €, die liquiden Mittel entsprechen dem Finanzmittelbestand am Jahresende. Berechne den dynamischen Verschuldungsgrad mit dem Cashflow aus Aufgabe 1 und beurteile ihn.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Nettoverschuldung = 900.000 − 115.000 = 785.000 €. Dynamischer \\( \\text{Verschuldungsgrad} = 785.000 \\div 220.000 \\) = <strong>3,57 Jahre</strong>.</p><p>Das Unternehmen bräuchte rechnerisch gut dreieinhalb Jahre, um alle Schulden aus dem Cashflow zurückzuzahlen. Je kürzer die Dauer, desto leichter trägt der Cashflow die Schulden. Mit dem Cashflow aus laufender Tätigkeit (195.000 €) wären es 4,03 Jahre. Anders als der statische Verschuldungsgrad (\\( \\text{Fremdkapital} \\div \\text{Eigenkapital} \\)) misst diese Kennzahl, ob der Cashflow die Schulden tragen kann. Ergänzend zeigt die Cashflow-Rate \\( (\\text{Cashflow} \\div \\text{Umsatz}) = 220.000 \\div 1.500.000 = 14{,}7\\,\\% \\), wie viel vom Umsatz als Zahlungsüberschuss bleibt. Zur Einordnung der Kapitalstruktur hilft die Seite <a href=\"/lernen/eigenkapitalquote\">Eigenkapitalquote und Verschuldungsgrad</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Gegenprobe:</strong> Indirekte und direkte Methode müssen denselben Cashflow liefern. In Aufgabe 1 und 2 sind es jeweils 220.000 €.</li><li><strong>Vorzeichen:</strong> Abschreibungen und Zuführungen zu Rückstellungen addierst du, Erträge aus der Auflösung von Rückstellungen ziehst du ab.</li><li><strong>Finanzmittel:</strong> Die drei Teil-Cashflows ergeben zusammen die Veränderung des Finanzmittelbestands: 195.000 − 130.000 + 10.000 = 75.000 €.</li><li><strong>Abgrenzung:</strong> Der Cashflow ist nicht der EBITDA. Dem EBITDA fehlen Zins- und Steuerzahlungen sowie die Veränderung des Working Capital; Investitionen fehlen in beiden Größen und kommen erst im Free Cashflow hinzu (siehe <a href=\"/lernen/ebit-ebitda\">EBIT und EBITDA</a>).</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Cashflow indirekt</td><td>220.000 €</td></tr><tr><td>2</td><td>Cashflow direkt</td><td>220.000 €</td></tr><tr><td>3</td><td>Cashflow laufende Tätigkeit</td><td>195.000 €</td></tr><tr><td>4</td><td>Investition · Finanzierung · Endbestand</td><td>−130.000 € · 10.000 € · 115.000 €</td></tr><tr><td>5</td><td>Free Cashflow</td><td>65.000 €</td></tr><tr><td>6</td><td>Dynamischer Verschuldungsgrad</td><td>3,57 Jahre</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Abschreibungen vom Jahresüberschuss abziehen statt addieren. Sie haben den Gewinn gemindert, ohne dass Geld abgeflossen ist.",
+  "Erträge aus der Auflösung von Rückstellungen im Cashflow lassen. Sie sind zahlungsunwirksam und müssen abgezogen werden.",
+  "Den Cashflow mit dem Gewinn oder dem EBITDA gleichsetzen. Im EBITDA fehlen Zins- und Steuerzahlungen sowie die Veränderung des Working Capital; Investitionen fehlen in beiden Größen und kommen erst im Free Cashflow hinzu.",
+  "Bei der direkten Methode Abschreibungen und Rückstellungen als Auszahlungen ansetzen. Dort zählen nur tatsächliche Zahlungen.",
+  "Beim dynamischen Verschuldungsgrad die liquiden Mittel vergessen. Maßgeblich ist die Nettoverschuldung, also Fremdkapital minus liquide Mittel."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Cashflow indirekt?",
+   "a": "Vereinfacht gilt: Cashflow = Jahresüberschuss + Abschreibungen + Zuführungen zu Rückstellungen. Zahlungsunwirksame Erträge, etwa aus der Auflösung von Rückstellungen, ziehst du ab."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen direkter und indirekter Methode?",
+   "a": "Die direkte Methode stellt zahlungswirksame Erträge und Aufwendungen gegenüber, die indirekte geht vom Jahresüberschuss aus und rechnet zahlungsunwirksame Positionen heraus. Beide führen zum selben Ergebnis."
+  },
+  {
+   "q": "Woraus besteht eine Kapitalflussrechnung?",
+   "a": "Aus dem Cashflow der laufenden Geschäftstätigkeit, der Investitionstätigkeit und der Finanzierungstätigkeit. Zusammen ergeben sie die Veränderung des Finanzmittelbestands in der Periode."
+  },
+  {
+   "q": "Wie berechnet man den Free Cashflow?",
+   "a": "Im einfachen Schema ist er der Cashflow aus laufender Tätigkeit abzüglich der Nettoinvestitionen. In der Unternehmensbewertung wird häufig FCF = EBIT · (1 − s) + Abschreibungen − Investitionen − Veränderung des Net Working Capital verwendet."
+  },
+  {
+   "q": "Was sagt der dynamische Verschuldungsgrad aus?",
+   "a": "Er zeigt in Jahren, wie lange das Unternehmen den Cashflow einsetzen müsste, um seine Nettoverschuldung zu tilgen: \\( (\\text{Fremdkapital} - \\text{liquide} \\text{Mittel}) \\div \\text{Cashflow} \\). Je kleiner der Wert, desto besser."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Jahresüberschuss 50.000 €, Abschreibungen 30.000 €, Zuführung zu Rückstellungen 10.000 €. Wie hoch ist der Cashflow (vereinfacht)?",
+   "o": [
+    "80.000 €",
+    "90.000 €",
+    "40.000 €",
+    "100.000 €"
+   ],
+   "r": 1,
+   "e": "Cashflow = 50.000 + 30.000 + 10.000 = 90.000 €."
+  },
+  {
+   "q": "Welche Zahlung gehört zur Investitionstätigkeit?",
+   "o": [
+    "Tilgung eines Bankdarlehens",
+    "Zahlung einer Dividende",
+    "Zahlung der Löhne",
+    "Auszahlung für den Kauf einer Maschine"
+   ],
+   "r": 3,
+   "e": "Der Kauf einer Maschine ist eine Investition. Tilgung und Dividende gehören zur Finanzierung, Löhne zur laufenden Tätigkeit."
+  },
+  {
+   "q": "Fremdkapital 600.000 €, liquide Mittel 100.000 €, Cashflow 125.000 €. Wie hoch ist der dynamische Verschuldungsgrad?",
+   "o": [
+    "4,0 Jahre",
+    "4,8 Jahre",
+    "5,0 Jahre",
+    "0,25 Jahre"
+   ],
+   "r": 0,
+   "e": "Nettoverschuldung = 600.000 − 100.000 = 500.000 €. Geteilt durch 125.000 € ergibt das 4,0 Jahre."
+  }
+ ],
+ "verwandt": [
+  "cashflow",
+  "free-cashflow",
+  "ebit-ebitda",
+  "liquiditaetsgrade",
+  "working-capital"
+ ],
+ "ask": "den Cashflow – mit Übungsaufgaben zu indirekter und direkter Methode, Free Cashflow und dynamischem Verschuldungsgrad"
+}

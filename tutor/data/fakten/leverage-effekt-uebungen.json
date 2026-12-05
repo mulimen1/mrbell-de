@@ -1,0 +1,202 @@
+{
+ "thema": "leverage-effekt-uebungen",
+ "name": "Leverage-Effekt üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "leverage-effekt-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Leverage-Effekt (Hebelwirkung des Fremdkapitals bzw. des Verschuldungsgrads) beschreibt, wie sich die erwartete Eigenkapitalrendite verändert, wenn Eigenkapital durch Fremdkapital ersetzt wird.",
+   "schlagworte": [
+    "Leverage-Effekt",
+    "Hebelwirkung",
+    "Verschuldungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leverage-Effekt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leverage-effekt-37575",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Voraussetzung der Standardbetrachtung: Die erwartete Gesamtkapitalrendite liegt über dem Fremdkapitalzins, und beide Größen sind unabhängig von der Kapitalstruktur gegeben.",
+   "schlagworte": [
+    "Gesamtkapitalrendite",
+    "Fremdkapitalzins",
+    "Voraussetzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leverage-Effekt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leverage-effekt-37575",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Ist die Gesamtkapitalrendite r_G größer als der Fremdkapitalzins i, steigt die erwartete Eigenkapitalrendite linear mit dem Verschuldungsgrad (positiver Leverage).",
+   "schlagworte": [
+    "positiver Leverage",
+    "Verschuldungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leverage-Effekt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leverage-effekt-37575",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Ist r_G kleiner als i, sinkt die Eigenkapitalrendite mit zunehmender Verschuldung linear (negativer Leverage); der Hebel wirkt in beide Richtungen.",
+   "schlagworte": [
+    "negativer Leverage",
+    "Risiko"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Leverage-Effekt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/leverage-effekt-37575",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-5",
+   "art": "formel",
+   "aussage": "r_E = r_G + (r_G - i) \\cdot \\frac{FK}{EK} \\quad (r_E: EK-Rendite,\\ r_G: GK-Rendite,\\ i: FK-Zins; ohne Steuern)",
+   "schlagworte": [
+    "Formel",
+    "Eigenkapitalrendite",
+    "FK/EK"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Bei r_G = i ist die Eigenkapitalrendite gleich r_G, unabhängig vom Verschuldungsgrad; der Hebel ist dann neutral.",
+   "schlagworte": [
+    "Break-even",
+    "neutral"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Bei der Eigenkapitalrentabilität steht im Zähler der Erfolg nach Fremdkapitalzinsen, bei der Gesamtkapitalrentabilität der Periodenerfolg einschließlich der Fremdkapitalzinsen, bezogen auf Eigen- plus Fremdkapital.",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "Gesamtkapitalrentabilität",
+    "Zähler"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-8",
+   "art": "formel",
+   "aussage": "Herleitung (ohne Steuern): Gewinn nach Zinsen `= r_G \\cdot (EK + FK) - i \\cdot FK`; geteilt durch EK ergibt sich `r_E = r_G + (r_G - i) \\cdot \\frac{FK}{EK}`.",
+   "schlagworte": [
+    "Herleitung",
+    "Leverage-Formel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-9",
+   "art": "formel",
+   "aussage": "Der Verschuldungsgrad ist das Verhältnis von Fremd- zu Eigenkapital: `V = \\frac{FK}{EK}`; er ist der Hebel in der Leverage-Formel.",
+   "schlagworte": [
+    "Verschuldungsgrad",
+    "Hebel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-10",
+   "art": "zahl",
+   "aussage": "Beispiel: `r_G = 10\\,\\%`, `i = 6\\,\\%`, EK 400, FK 600 (V = 1,5) ergibt `r_E = 10 + 4 \\cdot 1{,}5 = 16\\,\\%`; bei EK 200 und FK 800 (V = 4) `r_E = 26\\,\\%`; sinkt `r_G` auf 4 %, ergibt sich bei V = 1,5 nur `r_E = 4 - 2 \\cdot 1{,}5 = 1\\,\\%`.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "positiver Leverage",
+    "negativer Leverage"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-11",
+   "art": "formel",
+   "aussage": "Leverage-Risiko: Ändert sich die Gesamtkapitalrendite um `\\Delta r_G`, ändert sich die Eigenkapitalrendite um `\\Delta r_E = \\Delta r_G \\cdot (1 + \\frac{FK}{EK})`; je höher der Verschuldungsgrad, desto stärker schwankt `r_E`.",
+   "schlagworte": [
+    "Leverage-Risiko",
+    "Schwankung",
+    "Risiko"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-12",
+   "art": "formel",
+   "aussage": "Mit proportionaler Gewinnsteuer s auf den Gewinn nach Zinsen gilt: `r_E^{\\text{nach St.}} = \\left[r_G + (r_G - i) \\cdot \\frac{FK}{EK}\\right] \\cdot (1 - s)` (r_G und i vor Steuern).",
+   "schlagworte": [
+    "Steuern",
+    "Leverage nach Steuern"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Ohne Fremdkapital (FK = 0) ist die Eigenkapitalrendite gleich der Gesamtkapitalrendite; der Hebel setzt erst mit Verschuldung ein.",
+   "schlagworte": [
+    "unverschuldet",
+    "Sonderfall"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "leverage-effekt-uebungen-14",
+   "art": "definition",
+   "aussage": "Die Eigenkapitalrentabilität gibt an, mit welcher Rate sich das in der Periode eingesetzte Eigenkapital verzinst; sie ist die Zielgröße des Leverage-Effekts.",
+   "schlagworte": [
+    "Eigenkapitalrentabilität",
+    "Zielgröße"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rentabilität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rentabilitaet-45028",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

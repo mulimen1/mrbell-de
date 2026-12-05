@@ -1,0 +1,216 @@
+{
+ "thema": "bilanz-uebungen",
+ "name": "Bilanz üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bilanz-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Die Bilanz wird in Kontoform aufgestellt (Aktiv- und Passivseite nebeneinander).",
+   "schlagworte": [
+    "Kontoform",
+    "Aktiva",
+    "Passiva"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Gliederung der Aktivseite: A. Anlagevermögen, B. Umlaufvermögen, C. Rechnungsabgrenzungsposten, D. Aktive latente Steuern, E. Aktiver Unterschiedsbetrag aus der Vermögensverrechnung.",
+   "schlagworte": [
+    "Aktiva",
+    "Anlagevermögen",
+    "Umlaufvermögen",
+    "Gliederung"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Gliederung der Passivseite: A. Eigenkapital, B. Rückstellungen, C. Verbindlichkeiten, D. Rechnungsabgrenzungsposten, E. Passive latente Steuern.",
+   "schlagworte": [
+    "Passiva",
+    "Eigenkapital",
+    "Rückstellungen",
+    "Verbindlichkeiten"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Aktivposten und Passivposten dürfen nicht miteinander verrechnet werden (Verrechnungsverbot), ebenso wenig Aufwendungen und Erträge.",
+   "schlagworte": [
+    "Verrechnungsverbot",
+    "Saldierung"
+   ],
+   "quelle": {
+    "name": "HGB § 246 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__246.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-5",
+   "art": "formel",
+   "aussage": "Bilanzgleichung: Das gesamte Vermögen (Aktivseite) ist immer genauso groß wie das gesamte Kapital (Passivseite). `Vermögen = Eigenkapital + Fremdkapital`",
+   "schlagworte": [
+    "Bilanzgleichung",
+    "Bilanzsumme",
+    "Eigenkapital",
+    "Fremdkapital"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Das Anlagevermögen auf der Aktivseite gliedert sich in I. Immaterielle Vermögensgegenstände (z. B. Konzessionen, Lizenzen, Geschäfts- oder Firmenwert), II. Sachanlagen (z. B. Grundstücke und Bauten, technische Anlagen und Maschinen, Betriebs- und Geschäftsausstattung) und III. Finanzanlagen (z. B. Beteiligungen, Wertpapiere des Anlagevermögens).",
+   "schlagworte": [
+    "Anlagevermögen",
+    "Sachanlagen",
+    "Finanzanlagen",
+    "immaterielle Vermögensgegenstände"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 2 A",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-7",
+   "art": "gesetz",
+   "aussage": "Das Umlaufvermögen gliedert sich in I. Vorräte (Roh-, Hilfs- und Betriebsstoffe, unfertige und fertige Erzeugnisse, Waren), II. Forderungen und sonstige Vermögensgegenstände, III. Wertpapiere und IV. Kassenbestand, Guthaben bei Kreditinstituten und Schecks.",
+   "schlagworte": [
+    "Umlaufvermögen",
+    "Vorräte",
+    "Forderungen",
+    "Kasse",
+    "Bank"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 2 B",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Beim Aktivtausch nimmt ein Aktivposten ab und ein anderer um denselben Betrag zu; Bilanzsumme und Ergebnis der GuV bleiben unverändert.",
+   "schlagworte": [
+    "Aktivtausch",
+    "Bilanzsumme"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Aktivtausch",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/aktivtausch-27238",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Bei einer Bilanzverlängerung (Aktiv-Passiv-Mehrung) steigen Aktiv- und Passivseite um denselben Betrag, z. B. beim Kauf von Vorräten auf Kredit; bei einer Bilanzverkürzung sinken beide Seiten gleichermaßen, z. B. bei der Barrückzahlung eines Kredits.",
+   "schlagworte": [
+    "Bilanzverlängerung",
+    "Bilanzverkürzung",
+    "Aktiv-Passiv-Mehrung",
+    "Aktiv-Passiv-Minderung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Doppelte Buchhaltung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/doppelte-buchhaltung-34658",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Beim Passivtausch nimmt ein Passivposten ab und ein anderer um denselben Betrag zu, z. B. bei der Umwandlung kurzfristiger Lieferantenschulden in ein langfristiges Darlehen; Bilanzsumme und Ergebnis bleiben unverändert.",
+   "schlagworte": [
+    "Passivtausch",
+    "Bilanzsumme"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Passivtausch",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/passivtausch-42004",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-11",
+   "art": "definition",
+   "aussage": "Die Eigenkapitalquote ist der Anteil des Eigenkapitals am Gesamtkapital.",
+   "schlagworte": [
+    "Eigenkapitalquote",
+    "Gesamtkapital"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Eigenkapitalquote",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/eigenkapitalquote-34451/version-166969",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-12",
+   "art": "formel",
+   "aussage": "\\text{EK-Quote} = \\frac{\\text{Eigenkapital}}{\\text{Gesamtkapital}} \\cdot 100 \\quad (\\text{Gesamtkapital} = \\text{Bilanzsumme} = EK + FK)",
+   "schlagworte": [
+    "Formel",
+    "Bilanzsumme"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-13",
+   "art": "formel",
+   "aussage": "Im Inventar ergibt sich das Reinvermögen (Eigenkapital): `Eigenkapital = Vermögen - Schulden`.",
+   "schlagworte": [
+    "Reinvermögen",
+    "Eigenkapital"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "bilanz-uebungen-14",
+   "art": "methode",
+   "aussage": "Das Inventar wird in der Regel in drei Teile gegliedert: A. Vermögen (Anlagevermögen, Umlaufvermögen, geordnet nach steigender Liquidität), B. Schulden (nach Fälligkeit) und C. Ermittlung des Reinvermögens (Eigenkapital) als Differenz.",
+   "schlagworte": [
+    "Gliederung Inventar",
+    "Vermögen",
+    "Schulden",
+    "Reinvermögen"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

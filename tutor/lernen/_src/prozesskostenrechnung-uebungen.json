@@ -1,0 +1,115 @@
+{
+ "slug": "prozesskostenrechnung-uebungen",
+ "name": "Prozesskostenrechnung Übungen",
+ "title": "Prozesskostenrechnung Übungen mit Lösungen",
+ "meta": "Prozesskostenrechnung üben: 6 Aufgaben mit Lösung – Prozesskostensätze, lmn-Umlage, Gesamtprozesskostensatz und Vergleich mit der Zuschlagskalkulation.",
+ "h1": "Prozesskostenrechnung Übungen mit Lösungen",
+ "kurz": "In der Prozesskostenrechnung teilst du die Gemeinkosten indirekter Bereiche nach der Inanspruchnahme von Prozessen auf die Produkte auf: Prozesskosten geteilt durch Prozessmenge ergibt den Prozesskostensatz. Hier findest du 6 Klausuraufgaben mit vollständigem Lösungsweg: Sätze der lmi-Prozesse, Umlage der lmn-Kosten, Gesamtprozesskostensatz und die Kalkulation zweier Produkte im Vergleich zur Zuschlagskalkulation (Allokationseffekt).",
+ "keywords": [
+  "Prozesskostenrechnung Übungen",
+  "Prozesskostenrechnung Aufgaben mit Lösungen",
+  "Prozesskostensatz berechnen",
+  "Gesamtprozesskostensatz Beispiel",
+  "lmi lmn Prozesse Aufgabe",
+  "Allokationseffekt Beispiel",
+  "Prozesskostenrechnung Zuschlagskalkulation Vergleich"
+ ],
+ "abschnitte": [
+  {
+   "h2": "So rechnest du mit Prozesskosten",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/prozesskostenrechnung\">Prozesskostenrechnung</a>. Statt die Gemeinkosten eines Bereichs über einen Zuschlag auf Fertigungsmaterial oder Herstellkosten zu verteilen, rechnest du nach der Inanspruchnahme der Prozesse. In der Klausur kommen fast immer diese Schritte:</p><ol><li><strong>Prozesse und Kostentreiber bestimmen:</strong> Zu jedem Hauptprozess gehört eine Bezugsgröße, etwa die Zahl der Bestellungen.</li><li><strong>Prozesskostensatz (lmi) berechnen:</strong> Prozesskosten geteilt durch Prozessmenge.</li><li><strong>lmn-Kosten umlegen:</strong> Kosten ohne klaren Kostentreiber werden prozentual auf die lmi-Kosten aufgeschlagen.</li><li><strong>Produkte kalkulieren:</strong> Prozessmenge des Produkts mal Gesamtprozesskostensatz.</li></ol><table><thead><tr><th>Begriff</th><th>Bedeutung</th><th>Formel</th></tr></thead><tbody><tr><td>lmi-Prozess</td><td>leistungsmengeninduziert: Es gibt einen erkennbaren Kostentreiber</td><td>\\( \\text{Satz} = \\text{Prozesskosten} \\div \\text{Prozessmenge} \\)</td></tr><tr><td>lmn-Prozess</td><td>leistungsmengenneutral: kein klarer Kostentreiber, etwa die Leitung des Bereichs</td><td>\\( \\text{Umlagesatz} = \\text{lmn-Kosten} \\div \\text{lmi-Kosten} \\)</td></tr><tr><td>Gesamtprozesskostensatz</td><td>lmi-Satz einschließlich lmn-Umlage</td><td>lmi-Satz × (1 + Umlagesatz)</td></tr><tr><td>Produktkosten</td><td>Summe über alle beanspruchten Prozesse</td><td>Σ Prozessmenge × Gesamtsatz</td></tr></tbody></table><div class=\"merke\">Die lmi-Prozesse verhalten sich proportional zu ihrer Bezugsgröße, die lmn-Prozesse verhalten sich dazu fix. Ob die lmn-Kosten einbezogen werden, ist umstritten.</div>"
+  },
+  {
+   "h2": "Prozesskostensätze und lmn-Umlage (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Maschinenbauer hat in seinen indirekten Bereichen vier leistungsmengeninduzierte Prozesse. Berechne die Prozesskostensätze.</p><table><thead><tr><th>Prozess</th><th>Kostentreiber</th><th>Prozesskosten</th><th>Prozessmenge</th></tr></thead><tbody><tr><td>Bestellungen abwickeln</td><td>Anzahl Bestellungen</td><td>120.000 €</td><td>2.000</td></tr><tr><td>Qualitätsprüfungen durchführen</td><td>Anzahl Prüfungen</td><td>90.000 €</td><td>1.200</td></tr><tr><td>Fertigungsaufträge steuern</td><td>Anzahl Fertigungsaufträge</td><td>150.000 €</td><td>500</td></tr><tr><td>Kundenaufträge abwickeln</td><td>Anzahl Kundenaufträge</td><td>80.000 €</td><td>800</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Prozesskosten} \\div \\text{Prozessmenge} \\).</p><table><thead><tr><th>Prozess</th><th>Rechnung</th><th>Prozesskostensatz</th></tr></thead><tbody><tr><td>Bestellungen abwickeln</td><td>\\( 120.000 \\div 2.000 \\)</td><td>60,00 €</td></tr><tr><td>Qualitätsprüfungen durchführen</td><td>\\( 90.000 \\div 1.200 \\)</td><td>75,00 €</td></tr><tr><td>Fertigungsaufträge steuern</td><td>\\( 150.000 \\div 500 \\)</td><td>300,00 €</td></tr><tr><td>Kundenaufträge abwickeln</td><td>\\( 80.000 \\div 800 \\)</td><td>100,00 €</td></tr></tbody></table><p>Die lmi-Kosten betragen zusammen 440.000 €.</p></div><h3>Aufgabe 2</h3><p>Zusätzlich fallen 88.000 € leistungsmengenneutrale Kosten an (Leitung der Gemeinkostenbereiche). Berechne den Umlagesatz und die Gesamtprozesskostensätze.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Umlagesatz} = 88.000 \\div 440.000 = 20\\,\\% \\). Jeder lmi-Satz wird um diesen Satz erhöht.</p><table><thead><tr><th>Prozess</th><th>Rechnung</th><th>Gesamtprozesskostensatz</th></tr></thead><tbody><tr><td>Bestellungen abwickeln</td><td>60 × 1,2</td><td>72,00 €</td></tr><tr><td>Qualitätsprüfungen durchführen</td><td>75 × 1,2</td><td>90,00 €</td></tr><tr><td>Fertigungsaufträge steuern</td><td>300 × 1,2</td><td>360,00 €</td></tr><tr><td>Kundenaufträge abwickeln</td><td>100 × 1,2</td><td>120,00 €</td></tr></tbody></table><p>Probe: Alle Prozesse zusammen tragen 528.000 €, also lmi-Kosten plus lmn-Kosten. Es geht nichts verloren.</p></div>"
+  },
+  {
+   "h2": "Prozesskosten der Produkte (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Produkt A (Standardprodukt, 10.000 Stück) und Produkt B (komplexes Produkt in Kleinserie, 2.000 Stück) beanspruchen die Prozesse wie folgt. Berechne die Prozesskosten je Produkt und je Stück.</p><table><thead><tr><th>Prozess</th><th>Menge A</th><th>Menge B</th><th>Summe</th></tr></thead><tbody><tr><td>Bestellungen abwickeln</td><td>800</td><td>1.200</td><td>2.000</td></tr><tr><td>Qualitätsprüfungen durchführen</td><td>300</td><td>900</td><td>1.200</td></tr><tr><td>Fertigungsaufträge steuern</td><td>100</td><td>400</td><td>500</td></tr><tr><td>Kundenaufträge abwickeln</td><td>200</td><td>600</td><td>800</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Menge × Gesamtprozesskostensatz.</p><table><thead><tr><th>Prozess</th><th>Satz</th><th>Kosten A</th><th>Kosten B</th></tr></thead><tbody><tr><td>Bestellungen abwickeln</td><td>72 €</td><td>57.600 €</td><td>86.400 €</td></tr><tr><td>Qualitätsprüfungen durchführen</td><td>90 €</td><td>27.000 €</td><td>81.000 €</td></tr><tr><td>Fertigungsaufträge steuern</td><td>360 €</td><td>36.000 €</td><td>144.000 €</td></tr><tr><td>Kundenaufträge abwickeln</td><td>120 €</td><td>24.000 €</td><td>72.000 €</td></tr><tr><td><strong>Summe</strong></td><td></td><td><strong>144.600 €</strong></td><td><strong>383.400 €</strong></td></tr></tbody></table><p>Je Stück: A \\( 144.600 \\div 10.000 = 14{,}46 \\) €, B \\( 383.400 \\div 2.000 = 191{,}70 \\) €. Probe: 144.600 + 383.400 = 528.000 €.</p></div>"
+  },
+  {
+   "h2": "Vergleich mit der Zuschlagskalkulation (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Bisher wurden dieselben Gemeinkosten (528.000 €) als Zuschlag auf das Fertigungsmaterial verrechnet. Fertigungsmaterial je Stück: A 120 €, B 280 €. Berechne den Zuschlagssatz und die Gemeinkosten je Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Fertigungsmaterial gesamt: 10.000 × 120 + 2.000 × 280 = 1.760.000 €.</p><table><thead><tr><th>Schritt</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Zuschlagssatz</td><td>\\( 528.000 \\div 1.760.000 \\)</td><td>30 %</td></tr><tr><td>Gemeinkosten je Stück A</td><td>30 % von 120</td><td>36,00 €</td></tr><tr><td>Gemeinkosten je Stück B</td><td>30 % von 280</td><td>84,00 €</td></tr></tbody></table><p>Auch hier werden insgesamt genau die gleichen Kosten verteilt. Nur die Verteilung auf die Produkte ist eine andere.</p></div><h3>Aufgabe 5</h3><p>Die Einzelkosten betragen je Stück bei A 200 € (Material 120 + Löhne 80) und bei B 430 € (Material 280 + Löhne 150). Berechne die Selbstkosten je Stück nach beiden Verfahren und den Allokationseffekt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>Produkt A</th><th>Produkt B</th></tr></thead><tbody><tr><td>Einzelkosten</td><td>200,00 €</td><td>430,00 €</td></tr><tr><td>+ Gemeinkosten Zuschlag</td><td>36,00 €</td><td>84,00 €</td></tr><tr><td>= Selbstkosten Zuschlag</td><td>236,00 €</td><td>514,00 €</td></tr><tr><td>+ Gemeinkosten Prozesse</td><td>14,46 €</td><td>191,70 €</td></tr><tr><td>= Selbstkosten Prozesse</td><td>214,46 €</td><td>621,70 €</td></tr><tr><td><strong>Differenz (Prozess − Zuschlag)</strong></td><td><strong>−21,54</strong></td><td><strong>+107,70</strong></td></tr></tbody></table><p>Das ist der <strong>Allokationseffekt</strong>: Die Gemeinkosten folgen der Inanspruchnahme der Prozesse und nicht mehr der Höhe des Fertigungsmaterials. Das Standardprodukt A wird um 21,54 € je Stück entlastet. Das komplexe Produkt B, das viele Bestellungen, Prüfungen und Aufträge auslöst, wird um 107,70 € je Stück stärker belastet. Hier zeigt sich zugleich der Komplexitätseffekt.</p></div>"
+  },
+  {
+   "h2": "Gewinn je Produkt im Vergleich (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Am Markt erzielst du für A 230 € und für B 560 € je Stück. Berechne den Gewinn je Stück und je Produkt nach beiden Verfahren und beurteile das Ergebnis.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Preis − Selbstkosten, danach mal Stückzahl.</p><table><thead><tr><th></th><th>Zuschlagskalkulation</th><th>Prozesskostenrechnung</th></tr></thead><tbody><tr><td>Gewinn je Stück A</td><td>230 − 236,00 = −6,00</td><td>230 − 214,46 = +15,54</td></tr><tr><td>Gewinn je Stück B</td><td>560 − 514,00 = +46,00</td><td>560 − 621,70 = −61,70</td></tr><tr><td>Gewinn Produkt A</td><td>−60.000 €</td><td>155.400 €</td></tr><tr><td>Gewinn Produkt B</td><td>92.000 €</td><td>−123.400 €</td></tr><tr><td><strong>Gesamtgewinn</strong></td><td><strong>32.000 €</strong></td><td><strong>32.000 €</strong></td></tr></tbody></table><p>Der Gesamtgewinn ist gleich, denn es werden dieselben Kosten verteilt. Aber das Bild kehrt sich um: Nach der Zuschlagskalkulation scheint B das lohnende Produkt zu sein und A ein Verlustbringer. Mit Prozesskosten ist es genau umgekehrt: A verdient Geld, B verliert 61,70 € je Stück. Wer nach der Zuschlagskalkulation den Preis von A erhöht und B stärker bewirbt, trifft eine falsche Entscheidung. Mehr zu den Grenzen der Vollkostenrechnung findest du bei <a href=\"/lernen/vollkostenrechnung-teilkostenrechnung\">Vollkostenrechnung und Teilkostenrechnung</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Summenprobe:</strong> Die Prozesskosten aller Produkte müssen die gesamten Gemeinkosten ergeben, hier 528.000 €.</li><li><strong>Mengenprobe:</strong> Die Prozessmengen der Produkte addieren sich je Prozess zur Gesamtmenge.</li><li><strong>Gesamtgewinn:</strong> Beide Verfahren verteilen dieselben Kosten, der Gesamtgewinn muss gleich sein. Nur die Aufteilung auf die Produkte ändert sich.</li><li><strong>lmn nicht vergessen:</strong> Ohne Umlage fehlen 88.000 € in den Produktkosten.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Prozesskostensätze lmi</td><td>60 € · 75 € · 300 € · 100 €</td></tr><tr><td>2</td><td>Umlagesatz und Gesamtsätze</td><td>20 % · 72 € · 90 € · 360 € · 120 €</td></tr><tr><td>3</td><td>Prozesskosten je Stück</td><td>A 14,46 € · B 191,70 €</td></tr><tr><td>4</td><td>Zuschlag auf Fertigungsmaterial</td><td>30 % · A 36,00 € · B 84,00 €</td></tr><tr><td>5</td><td>Allokationseffekt je Stück</td><td>A −21,54 € · B +107,70 €</td></tr><tr><td>6</td><td>Gesamtgewinn</td><td>32.000 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die lmn-Kosten vergessen. Ohne Umlagesatz fehlt ein Teil der Gemeinkosten in den Produktkosten.",
+  "Den Umlagesatz auf die Gesamtkosten statt auf die lmi-Kosten beziehen. \\( \\text{Umlagesatz} = \\text{lmn-Kosten} \\div \\text{lmi-Kosten} \\).",
+  "Prozessmengen der Produkte und Gesamtmengen verwechseln. Der Prozesskostensatz nutzt die Gesamtmenge, das Produkt trägt seine eigene Menge.",
+  "Je Produkt statt je Stück vergleichen. Zum Vergleich mit der Zuschlagskalkulation musst du die Prozesskosten durch die Stückzahl teilen.",
+  "Aus der Differenz der Verfahren schließen, der Gesamtgewinn habe sich geändert. Es werden dieselben Kosten verteilt, nur anders."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Prozesskostensatz?",
+   "a": "Prozesskostensatz (lmi) = Prozesskosten geteilt durch Prozessmenge. Bei 50.000 € für 1.000 Bestellungen sind das 50 € je Bestellung."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen lmi- und lmn-Prozessen?",
+   "a": "Leistungsmengeninduzierte Prozesse haben einen erkennbaren Kostentreiber, etwa die Zahl der Fertigungsaufträge. Leistungsmengenneutrale Prozesse haben keinen klaren Kostentreiber, etwa die Fertigungsüberwachung."
+  },
+  {
+   "q": "Wie berechnet man den Gesamtprozesskostensatz?",
+   "a": "Der Umlagesatz ist lmn-Kosten geteilt durch lmi-Kosten. Gesamtprozesskostensatz = lmi-Satz mal (1 + Umlagesatz). Ob die lmn-Kosten einbezogen werden, ist umstritten."
+  },
+  {
+   "q": "Was ist der Allokationseffekt?",
+   "a": "Die Gemeinkosten werden nach der Inanspruchnahme von Prozessen statt nach wertmäßigen Zuschlagsbasen verteilt. Hohe oder niedrige Zuschlagsbasen führen dann nicht mehr zu proportional hohen oder niedrigen Gemeinkosten."
+  },
+  {
+   "q": "Welche Produkte werden durch die Prozesskostenrechnung stärker belastet?",
+   "a": "Komplexe Produkte mit vielen Teilen beanspruchen mehr gemeinkostentreibende Prozesse und werden stärker belastet als bei der Zuschlagskalkulation. Standardprodukte werden entsprechend entlastet (Komplexitätseffekt)."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Prozesskosten 60.000 €, Prozessmenge 1.500 Prüfungen. Wie hoch ist der Prozesskostensatz?",
+   "o": [
+    "25 € je Prüfung",
+    "40 € je Prüfung",
+    "90 € je Prüfung",
+    "1.500 € je Prüfung"
+   ],
+   "r": 1,
+   "e": "\\( 60.000 \\div 1.500 = 40 \\) € je Prüfung."
+  },
+  {
+   "q": "lmi-Kosten 200.000 €, lmn-Kosten 30.000 €. Wie hoch ist der Umlagesatz?",
+   "o": [
+    "15 %",
+    "13 %",
+    "30 %",
+    "6,7 %"
+   ],
+   "r": 0,
+   "e": "\\( 30.000 \\div 200.000 = 15\\,\\% \\). Der Gesamtprozesskostensatz ist lmi-Satz × 1,15."
+  },
+  {
+   "q": "Bestellung kostet 40 € lmi, Umlagesatz 25 %. Ein Produkt löst 10 Bestellungen aus. Wie hoch sind seine Prozesskosten?",
+   "o": [
+    "400 €",
+    "440 €",
+    "500 €",
+    "50 €"
+   ],
+   "r": 2,
+   "e": "Gesamtprozesskostensatz 40 × 1,25 = 50 €, mal 10 Bestellungen = 500 €."
+  }
+ ],
+ "verwandt": [
+  "prozesskostenrechnung",
+  "zuschlagskalkulation-uebungen",
+  "bab-uebungen",
+  "kostenstellenrechnung",
+  "einzelkosten-gemeinkosten"
+ ],
+ "ask": "die Prozesskostenrechnung – mit Übungsaufgaben zu Prozesskostensätzen, lmn-Umlage und Vergleich mit der Zuschlagskalkulation"
+}

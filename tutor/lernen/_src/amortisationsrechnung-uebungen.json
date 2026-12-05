@@ -1,0 +1,111 @@
+{
+ "slug": "amortisationsrechnung-uebungen",
+ "name": "Amortisationsrechnung Übungen",
+ "title": "Amortisationsrechnung Übungen mit Lösungen",
+ "meta": "Amortisationsrechnung Übungen: 5 Klausuraufgaben mit Lösung zu Durchschnitts- und Kumulationsmethode, Vergleich zweier Projekte und dynamischer Amortisation.",
+ "h1": "Amortisationsrechnung: Übungen mit Lösungen",
+ "kurz": "Die Amortisationsdauer gibt an, nach wie vielen Jahren das eingesetzte Kapital durch die Rückflüsse zurückgeflossen ist. Bei gleich hohen Rückflüssen rechnest du \\( \\text{Anschaffung} \\div \\text{Rückfluss} \\), bei ungleichen kumulierst du die Rückflüsse. Hier findest du 5 Klausuraufgaben mit Lösungsweg: statisch, Vergleich zweier Projekte, dynamisch mit Barwerten und Beurteilung.",
+ "keywords": [
+  "Amortisationsrechnung Übungen",
+  "Amortisationsrechnung Aufgaben mit Lösungen",
+  "Amortisationsdauer berechnen",
+  "Kumulationsmethode Beispiel",
+  "Durchschnittsmethode Amortisationsdauer",
+  "dynamische Amortisationsrechnung Aufgabe",
+  "Payback Period Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln der Amortisationsrechnung",
+   "html": "<p>Die Amortisationsdauer ist die Zeit, bis das eingesetzte Kapital zurückgeflossen ist. Die Theorie steht auf der Seite <a href=\"/lernen/amortisationsrechnung\">Amortisationsrechnung einfach erklärt</a>. Für die Aufgaben brauchst du zwei statische Wege und einen dynamischen:</p><table><thead><tr><th>Verfahren</th><th>Wann</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Durchschnittsmethode</td><td>Rückflüsse jedes Jahr gleich hoch</td><td>\\( \\text{Anschaffung} \\div \\text{jährlicher} \\) Rückfluss</td></tr><tr><td>Kumulationsmethode</td><td>Rückflüsse unterschiedlich</td><td>Rückflüsse aufaddieren, bis die Anschaffung erreicht ist, letztes Jahr anteilig</td></tr><tr><td>Dynamische Amortisation</td><td>Mit Zins</td><td>Rückflüsse erst abzinsen, dann kumulieren</td></tr></tbody></table><div class=\"formel\">\\( t_A = \\frac{I_0}{C} \\qquad t_A = t + \\frac{I_0 - \\sum_{k=1}^{t} C_k}{C_{t+1}} \\)</div><p>Dabei ist \\( I_0 \\) die Anschaffungsauszahlung und \\( C \\) der jährliche Rückfluss. Als Rückfluss setzt du bei der Durchschnittsmethode häufig Gewinn plus Abschreibungen an, weil die Abschreibungen nicht auszahlungswirksam sind. Bei der Kumulationsmethode wird der Bruchteil des letzten Jahres linear angenähert.</p><div class=\"merke\">Eine Investition ist vorteilhaft, wenn ihre Amortisationsdauer eine vorgegebene Höchstdauer nicht überschreitet. Im Vergleich gewinnt die kürzere Dauer. Über Gewinn oder Rentabilität sagt die Kennzahl nichts aus.</div>"
+  },
+  {
+   "h2": "Statische Amortisationsdauer (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Druckmaschine kostet 120.000 € und wird über 8 Jahre linear abgeschrieben. Sie erwirtschaftet jährlich einen Gewinn von 13.000 €. Das Unternehmen verlangt eine Amortisationsdauer von höchstens 5 Jahren. Ist die Anschaffung vorteilhaft?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die jährliche Abschreibung beträgt \\( 120.000 \\div 8 = 15.000 \\) €. Der Rückfluss ist Gewinn plus Abschreibung: 13.000 + 15.000 = 28.000 €.</p><div class=\"formel\">\\( t_A = \\frac{120.000}{28.000} = 4{,}2857 \\)</div><p>Die Maschine amortisiert sich nach <strong>4,29 Jahren</strong>. Das liegt unter der Höchstdauer von 5 Jahren, die Anschaffung ist vorteilhaft.</p></div><h3>Aufgabe 2</h3><p>Eine Anlage kostet 80.000 €. Die Rückflüsse der fünf Jahre betragen 20.000 €, 25.000 €, 30.000 €, 30.000 €, 20.000 €. Bestimme die Amortisationsdauer.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Rückflüsse sind ungleich, also kumulierst du:</p><table><thead><tr><th>Jahr</th><th>Rückfluss</th><th>Kumuliert</th><th>Noch offen</th></tr></thead><tbody><tr><td>1</td><td>20.000 €</td><td>20.000 €</td><td>60.000 €</td></tr><tr><td>2</td><td>25.000 €</td><td>45.000 €</td><td>35.000 €</td></tr><tr><td>3</td><td>30.000 €</td><td>75.000 €</td><td>5.000 €</td></tr><tr><td>4</td><td>30.000 €</td><td>105.000 €</td><td>0 €</td></tr><tr><td>5</td><td>20.000 €</td><td>125.000 €</td><td>0 €</td></tr></tbody></table><p>Nach 3 Jahren fehlen noch 5.000 €. Im 4. Jahr fließen 30.000 €, davon wird nur ein Teil gebraucht:</p><div class=\"formel\">\\( t_A = 3 + \\frac{5.000}{30.000} = 3{,}1667 \\)</div><p>Die Amortisationsdauer beträgt <strong>3,17 Jahre</strong>.</p></div>"
+  },
+  {
+   "h2": "Zwei Investitionen vergleichen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Zwei Projekte kosten je 100.000 €. Projekt A liefert 50.000 €, 40.000 €, 30.000 €, 20.000 €. Projekt B liefert 20.000 €, 30.000 €, 40.000 €, 60.000 €, 60.000 €. Welches amortisiert sich schneller?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>A kumuliert</th><th>B kumuliert</th></tr></thead><tbody><tr><td>1</td><td>50.000 €</td><td>20.000 €</td></tr><tr><td>2</td><td>90.000 €</td><td>50.000 €</td></tr><tr><td>3</td><td>120.000 €</td><td>90.000 €</td></tr><tr><td>4</td><td>140.000 €</td><td>150.000 €</td></tr><tr><td>5</td><td>–</td><td>210.000 €</td></tr></tbody></table><p>Projekt A erreicht 100.000 € im 3. Jahr: \\( 2 + \\frac{10.000}{30.000} = 2{,}3333 \\) Jahre.</p><p>Projekt B erreicht sie im 4. Jahr: \\( 3 + \\frac{10.000}{60.000} = 3{,}1667 \\) Jahre.</p><p>Nach der Amortisationsdauer ist <strong>Projekt A</strong> vorzuziehen (2,33 Jahre gegen 3,17 Jahre). Beachte aber: B liefert insgesamt 210.000 €, A nur 140.000 €. Das erfasst die Kennzahl nicht, siehe Aufgabe 5.</p></div>"
+  },
+  {
+   "h2": "Dynamische Amortisation mit Barwerten (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Eine Investition kostet 100.000 € und bringt 5 Jahre lang jeweils 40.000 €. Der Kalkulationszins beträgt 8 %. Bestimme die statische und die dynamische Amortisationsdauer.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Statisch: \\( 100.000 \\div 40.000 \\) = <strong>2,50 Jahre</strong>. Dynamisch zinst du jeden Rückfluss mit \\( 1 \\div 1{,}08 \\)^t ab und kumulierst die Barwerte:</p><table><thead><tr><th>Jahr</th><th>Rückfluss</th><th>Abzinsungsfaktor 8 %</th><th>Barwert</th><th>Kumulierter Barwert abzüglich Anschaffung</th></tr></thead><tbody><tr><td>0</td><td></td><td></td><td></td><td>−100.000,00 €</td></tr><tr><td>1</td><td>40.000 €</td><td>0,9259</td><td>37.037,04 €</td><td>−62.962,96 €</td></tr><tr><td>2</td><td>40.000 €</td><td>0,8573</td><td>34.293,55 €</td><td>−28.669,41 €</td></tr><tr><td>3</td><td>40.000 €</td><td>0,7938</td><td>31.753,29 €</td><td>3.083,88 €</td></tr><tr><td>4</td><td>40.000 €</td><td>0,7350</td><td>29.401,19 €</td><td>32.485,07 €</td></tr><tr><td>5</td><td>40.000 €</td><td>0,6806</td><td>27.223,33 €</td><td>59.708,40 €</td></tr></tbody></table><p>Der kumulierte Wert wird im 3. Jahr erstmals positiv. Anteilig im 3. Jahr:</p><div class=\"formel\">\\( t_{dyn} = 2 + \\frac{28.669{,}41}{31.753{,}29} = 2{,}9029 \\)</div><p>Die dynamische Amortisationsdauer beträgt <strong>2,90 Jahre</strong> und ist damit länger als die statische (2,50 Jahre). Das ist immer so, solange der Zins positiv ist, weil abgezinste Rückflüsse kleiner sind. Bei gleich hohen Rückflüssen kannst du auch den Rentenbarwertfaktor prüfen: Er muss \\( I_0 \\div C = 2{,}5000 \\) erreichen. Bei 2 Jahren ist er 1,7833, bei 3 Jahren 2,5771. Zur Abzinsung findest du mehr unter <a href=\"/lernen/barwert-abzinsen\">Barwert und Abzinsen</a>.</p></div>"
+  },
+  {
+   "h2": "Beurteilung der Ergebnisse (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Das Unternehmen akzeptiert nur Projekte mit einer Amortisationsdauer von höchstens 3 Jahren. Welches Projekt aus Aufgabe 3 ist zulässig? Prüfe die Entscheidung mit dem Kapitalwert bei 8 % und beurteile das Verfahren.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Projekt A (2,33 Jahre) erfüllt die Vorgabe, Projekt B (3,17 Jahre) nicht. Nach der Amortisationsrechnung wird also nur A zugelassen.</p><table><thead><tr><th>Projekt</th><th>Amortisationsdauer</th><th>Summe der Rückflüsse</th><th>Kapitalwert bei 8 %</th></tr></thead><tbody><tr><td>A</td><td>2,33 Jahre</td><td>140.000 €</td><td>19.105,41 €</td></tr><tr><td>B</td><td>3,17 Jahre</td><td>210.000 €</td><td>60.928,76 €</td></tr></tbody></table><p>Beide Projekte haben einen positiven Kapitalwert, B ist aber deutlich besser. Die Amortisationsrechnung übersieht die hohen Rückflüsse nach der Amortisation. Sie eignet sich als Risiko- und Liquiditätsmaß: Je schneller das Geld zurück ist, desto weniger kann dazwischen schiefgehen. Als alleiniges Kriterium reicht sie nicht. Die Kapitalwertmethode dazu findest du unter <a href=\"/lernen/kapitalwertmethode\">Kapitalwertmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Verfahren wählen:</strong> Gleich hohe Rückflüsse: Durchschnittsmethode. Ungleiche Rückflüsse: kumulieren.</li><li><strong>Rückfluss prüfen:</strong> Gewinn plus Abschreibung, nicht der Gewinn allein.</li><li><strong>Grobprobe:</strong> Die Dauer liegt zwischen dem letzten Jahr mit offenem Betrag und dem Jahr, in dem er gedeckt ist. In Aufgabe 2 also zwischen 3 und 4.</li><li><strong>Dynamisch:</strong> Die dynamische Dauer ist bei positivem Zins länger als die statische.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Durchschnittsmethode</td><td>4,29 Jahre</td></tr><tr><td>2</td><td>Kumulationsmethode</td><td>3,17 Jahre</td></tr><tr><td>3</td><td>Vergleich zweier Projekte</td><td>A 2,33 Jahre · B 3,17 Jahre → A</td></tr><tr><td>4</td><td>Statisch und dynamisch</td><td>2,50 Jahre · dynamisch 2,90 Jahre</td></tr><tr><td>5</td><td>Beurteilung</td><td>Kapitalwert A 19.105,41 € · B 60.928,76 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Nur den Gewinn als Rückfluss ansetzen. Bei der Durchschnittsmethode gehören die Abschreibungen dazu, weil sie nicht auszahlungswirksam sind.",
+  "Die Durchschnittsmethode bei ungleichen Rückflüssen verwenden. Dann musst du die Rückflüsse kumulieren.",
+  "Beim letzten Jahr den Rest durch die Anschaffung statt durch den Rückfluss des Jahres teilen. Der Nenner ist der Rückfluss des Jahres, in dem die Amortisation eintritt.",
+  "Bei der dynamischen Variante die Rückflüsse nicht abzinsen. Dann ergibt sich nur die statische Dauer.",
+  "Das Projekt mit der kürzesten Dauer automatisch als das beste ansehen. Rückflüsse nach der Amortisation bleiben unberücksichtigt."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Amortisationsdauer?",
+   "a": "Bei gleich hohen Rückflüssen teilst du die Anschaffungsauszahlung durch den jährlichen Rückfluss. Bei ungleichen Rückflüssen addierst du sie, bis die Anschaffung erreicht ist, und rechnest das letzte Jahr anteilig."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen statischer und dynamischer Amortisation?",
+   "a": "Die statische Variante summiert die Rückflüsse ohne Zins. Die dynamische zinst sie mit dem Kalkulationszins ab. Deshalb ist die dynamische Dauer bei positivem Zins immer länger."
+  },
+  {
+   "q": "Wann ist eine Investition nach der Amortisationsrechnung vorteilhaft?",
+   "a": "Wenn ihre Amortisationsdauer eine vorgegebene Höchstdauer nicht überschreitet. Beim Vergleich mehrerer Projekte wird die mit der kürzeren Dauer bevorzugt."
+  },
+  {
+   "q": "Was ist der größte Nachteil der Amortisationsrechnung?",
+   "a": "Sie berücksichtigt keine Rückflüsse nach der Amortisation und sagt nichts über Gewinn oder Rentabilität. Sie sollte deshalb nicht das alleinige Entscheidungskriterium sein."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Anschaffung 60.000 €, jährlicher Rückfluss 15.000 €. Wie hoch ist die Amortisationsdauer?",
+   "o": [
+    "3 Jahre",
+    "4 Jahre",
+    "5 Jahre",
+    "0,25 Jahre"
+   ],
+   "r": 1,
+   "e": "\\( 60.000 \\div 15.000 = 4 \\) Jahre."
+  },
+  {
+   "q": "Wie verhält sich die dynamische zur statischen Amortisationsdauer bei positivem Zins?",
+   "o": [
+    "Sie ist länger",
+    "Sie ist kürzer",
+    "Sie ist gleich lang",
+    "Sie hängt nicht vom Zins ab"
+   ],
+   "r": 0,
+   "e": "Abgezinste Rückflüsse sind kleiner, deshalb dauert es länger, bis die Anschaffung gedeckt ist."
+  },
+  {
+   "q": "Anschaffung 45.000 €, Rückflüsse 10.000 €, 20.000 €, 30.000 €. Wie lang ist die Amortisationsdauer?",
+   "o": [
+    "2 Jahre",
+    "2,25 Jahre",
+    "3 Jahre",
+    "2,5 Jahre"
+   ],
+   "r": 3,
+   "e": "Nach 2 Jahren sind 30.000 € zurück, es fehlen 15.000 €. \\( 15.000 \\div 30.000 = 0{,}5 \\), also 2,5 Jahre."
+  }
+ ],
+ "verwandt": [
+  "amortisationsrechnung",
+  "kapitalwertmethode",
+  "barwert-abzinsen",
+  "gewinnvergleichsrechnung",
+  "kostenvergleichsrechnung"
+ ],
+ "ask": "die Amortisationsrechnung – mit Übungsaufgaben zu Durchschnitts- und Kumulationsmethode, Projektvergleich und dynamischer Amortisation"
+}

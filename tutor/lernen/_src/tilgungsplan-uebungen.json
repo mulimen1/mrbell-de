@@ -1,0 +1,111 @@
+{
+ "slug": "tilgungsplan-uebungen",
+ "name": "Tilgungsplan Übungen",
+ "title": "Tilgungsplan erstellen: Übungen mit Lösungen",
+ "meta": "Tilgungsplan erstellen: 6 Klausuraufgaben mit Lösung – Ratendarlehen, Annuitätendarlehen, Annuität berechnen, Zinslast vergleichen, endfälliges Darlehen.",
+ "h1": "Tilgungsplan erstellen: Übungen mit Lösungen",
+ "kurz": "Einen Tilgungsplan erstellst du, indem du für jedes Jahr die Zinsen auf die Restschuld rechnest, die Tilgung bestimmst und die Restschuld fortschreibst. Beim Ratendarlehen ist die Tilgung gleich, beim Annuitätendarlehen die Rate. Hier findest du 6 Klausuraufgaben mit Lösungsweg: beide Darlehensarten, Annuität berechnen, Vergleich der Zinslast und endfälliges Darlehen.",
+ "keywords": [
+  "Tilgungsplan erstellen Übung",
+  "Tilgungsplan Aufgaben mit Lösungen",
+  "Annuitätendarlehen Aufgabe",
+  "Ratendarlehen Tilgungsplan Beispiel",
+  "Annuität berechnen Übung",
+  "endfälliges Darlehen Zinsen",
+  "Restschuld berechnen Aufgabe"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln für den Tilgungsplan",
+   "html": "<p>Ein Tilgungsplan zeigt Jahr für Jahr, wie viel Zinsen du zahlst, wie viel du tilgst und welche Restschuld bleibt. Die Theorie steht auf der Seite <a href=\"/lernen/tilgungsplan\">Tilgungsplan</a>. Für die Aufgaben brauchst du nur diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Zinsen im Jahr t</td><td>Restschuld am Jahresanfang × Zinssatz</td></tr><tr><td>Ratendarlehen: Tilgung</td><td>\\( \\text{Darlehen} \\div \\text{Laufzeit} \\), jedes Jahr gleich</td></tr><tr><td>Annuitätendarlehen: Tilgung</td><td>Annuität − Zinsen, jedes Jahr höher</td></tr><tr><td>Restschuld am Jahresende</td><td>Restschuld am Jahresanfang − Tilgung</td></tr><tr><td>Endfälliges Darlehen</td><td>Nur Zinsen laufend, Tilgung in einem Betrag am Ende</td></tr></tbody></table><div class=\"formel\">\\( A = S_0 \\cdot \\frac{q^n \\cdot (q-1)}{q^n - 1} \\quad \\text{mit } q = 1 + i \\)</div><p>Dabei ist \\( S_0 \\) das Darlehen, i der Zinssatz, n die Laufzeit in Jahren und A die Annuität, also die gleichbleibende Jahresrate aus Zins und Tilgung. Der Faktor vor \\( S_0 \\) ist der Annuitätenfaktor.</p><div class=\"merke\">Beim Annuitätendarlehen bleibt die Rate gleich: Mit sinkender Restschuld sinkt der Zinsanteil, und der Tilgungsanteil steigt um genau die ersparten Zinsen. Beim Ratendarlehen bleibt die Tilgung gleich, und die Rate sinkt.</div><p>Die Zinsen werden jeweils auf Cent gerundet. Im letzten Jahr gleicht die Tilgung die Restschuld exakt aus.</p>"
+  },
+  {
+   "h2": "Ratendarlehen und Annuitätendarlehen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Handwerksbetrieb nimmt ein Darlehen über 120.000 € zu 5 % Zinsen auf. Es wird als Ratendarlehen in 4 Jahren getilgt. Erstelle den Tilgungsplan.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Tilgung ist jedes Jahr gleich: \\( 120.000 \\div 4 = 30.000 \\) €. Die Zinsen berechnest du auf die Restschuld am Jahresanfang.</p><table><thead><tr><th>Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Rate</th><th>Restschuld</th></tr></thead><tbody><tr><td>1</td><td>6.000,00 €</td><td>30.000,00 €</td><td>36.000,00 €</td><td>90.000,00 €</td></tr><tr><td>2</td><td>4.500,00 €</td><td>30.000,00 €</td><td>34.500,00 €</td><td>60.000,00 €</td></tr><tr><td>3</td><td>3.000,00 €</td><td>30.000,00 €</td><td>33.000,00 €</td><td>30.000,00 €</td></tr><tr><td>4</td><td>1.500,00 €</td><td>30.000,00 €</td><td>31.500,00 €</td><td>0,00 €</td></tr></tbody></table><p>Die Zinsen betragen insgesamt 15.000 €. Die Rate sinkt von 36.000 € auf 31.500 €, weil die Zinsen mit der Restschuld fallen.</p></div><h3>Aufgabe 2</h3><p>Dasselbe Darlehen (120.000 €, 5 %, 4 Jahre) wird nun als Annuitätendarlehen vereinbart. Berechne die Annuität und erstelle den Tilgungsplan.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Annuität: \\( A = 120.000 \\cdot \\frac{1{,}05^4 \\cdot 0{,}05}{1{,}05^4 - 1} = 120.000 \\cdot 0,28201 = 33.841,42 € \\).</p><table><thead><tr><th>Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Annuität</th><th>Restschuld</th></tr></thead><tbody><tr><td>1</td><td>6.000,00 €</td><td>27.841,42 €</td><td>33.841,42 €</td><td>92.158,58 €</td></tr><tr><td>2</td><td>4.607,93 €</td><td>29.233,49 €</td><td>33.841,42 €</td><td>62.925,09 €</td></tr><tr><td>3</td><td>3.146,25 €</td><td>30.695,17 €</td><td>33.841,42 €</td><td>32.229,92 €</td></tr><tr><td>4</td><td>1.611,50 €</td><td>32.229,92 €</td><td>33.841,42 €</td><td>0,00 €</td></tr></tbody></table><p>Zinsen insgesamt: 4 × 33.841,42 − 120.000 = <strong>15.365,68 €</strong>. Der Zinsanteil fällt von 6.000 € auf 1.611,50 €, der Tilgungsanteil steigt entsprechend.</p></div>"
+  },
+  {
+   "h2": "Annuität berechnen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Eine Bäckerei finanziert eine Filiale mit einem Annuitätendarlehen über 200.000 €, Zins 4 %, Laufzeit 10 Jahre. Berechne die Annuität, die Zinsen und die Tilgung der ersten beiden Jahre sowie den Anfangstilgungssatz.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Annuitätenfaktor: \\( \\frac{1{,}04^{10} \\cdot 0{,}04}{1{,}04^{10} - 1} = 0,12329 \\). Annuität: 200.000 × 0,12329 = <strong>24.658,19 €</strong> pro Jahr.</p><table><thead><tr><th>Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Annuität</th><th>Restschuld</th></tr></thead><tbody><tr><td>1</td><td>8.000,00 €</td><td>16.658,19 €</td><td>24.658,19 €</td><td>183.341,81 €</td></tr><tr><td>2</td><td>7.333,67 €</td><td>17.324,52 €</td><td>24.658,19 €</td><td>166.017,29 €</td></tr></tbody></table><p>Im ersten Jahr tilgst du 16.658,19 € von 200.000 €. Der Anfangstilgungssatz beträgt damit 8,33 %. Im zweiten Jahr sind es 17.324,52 €: Die Tilgung steigt um die ersparten Zinsen (666,33 €). Zur Probe: Die Gesamtzinsen über 10 Jahre sind 10 × 24.658,19 − 200.000 = 46.581,90 €.</p></div>"
+  },
+  {
+   "h2": "Zinslast vergleichen (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Vergleiche die Zinslast von Aufgabe 1 (Ratendarlehen) und Aufgabe 2 (Annuitätendarlehen) sowie die Belastung im ersten Jahr.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>Ratendarlehen</th><th>Annuitätendarlehen</th></tr></thead><tbody><tr><td>Gesamte Zinsen</td><td>15.000,00 €</td><td>15.365,68 €</td></tr><tr><td>Rate im 1. Jahr</td><td>36.000,00 €</td><td>33.841,42 €</td></tr><tr><td>Rate im letzten Jahr</td><td>31.500,00 €</td><td>33.841,42 €</td></tr><tr><td>Verlauf der Rate</td><td>sinkt</td><td>konstant</td></tr></tbody></table><p>Das Annuitätendarlehen kostet 365,68 € mehr Zinsen, weil du in den ersten Jahren weniger tilgst und die Restschuld länger hoch bleibt. Dafür entlastet dich die niedrigere Rate im ersten Jahr um 2.158,58 € und die Belastung ist konstant planbar.</p></div><h3>Aufgabe 5</h3><p>Das Darlehen aus Aufgabe 1 (120.000 €, 5 %, 4 Jahre) wird jetzt endfällig vereinbart. Berechne die jährlichen Zinsen, die Gesamtzinsen und den Betrag am Laufzeitende.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Während der Laufzeit zahlst du nur Zinsen: 120.000 × 5 % = 6.000 € pro Jahr. Gesamtzinsen: 4 × 6.000 = <strong>24.000 €</strong>. Am Ende der Laufzeit werden zusätzlich 120.000 € auf einmal fällig, die Restschuld bleibt vier Jahre lang unverändert.</p><table><thead><tr><th>Darlehensart</th><th>Gesamte Zinsen</th><th>Mehr als Ratendarlehen</th></tr></thead><tbody><tr><td>Ratendarlehen</td><td>15.000 €</td><td>–</td></tr><tr><td>Annuitätendarlehen</td><td>15.365,68 €</td><td>365,68 €</td></tr><tr><td>Endfälliges Darlehen</td><td>24.000 €</td><td>9.000 €</td></tr></tbody></table><p>Das endfällige Darlehen ist am teuersten, weil erst am Laufzeitende getilgt wird. Du musst den Betrag am Ende aus anderen Mitteln aufbringen, zum Beispiel aus einer Anschlussfinanzierung oder aus angespartem Kapital.</p></div>"
+  },
+  {
+   "h2": "Tilgungsplan mit Anfangstilgung (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Annuitätendarlehen über 150.000 € hat 4 % Zinsen und 2 % Anfangstilgung. Berechne die Annuität und erstelle den Tilgungsplan für die ersten 5 Jahre. Wie hoch ist die Restschuld danach?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Annuität ergibt sich aus Zins- und Tilgungssatz im ersten Jahr: 150.000 × (4 % + 2 %) = <strong>9.000 €</strong>. Im ersten Jahr zahlst du 6.000 € Zinsen und tilgst 3.000 €.</p><table><thead><tr><th>Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Annuität</th><th>Restschuld</th></tr></thead><tbody><tr><td>1</td><td>6.000,00 €</td><td>3.000,00 €</td><td>9.000,00 €</td><td>147.000,00 €</td></tr><tr><td>2</td><td>5.880,00 €</td><td>3.120,00 €</td><td>9.000,00 €</td><td>143.880,00 €</td></tr><tr><td>3</td><td>5.755,20 €</td><td>3.244,80 €</td><td>9.000,00 €</td><td>140.635,20 €</td></tr><tr><td>4</td><td>5.625,41 €</td><td>3.374,59 €</td><td>9.000,00 €</td><td>137.260,61 €</td></tr><tr><td>5</td><td>5.490,42 €</td><td>3.509,58 €</td><td>9.000,00 €</td><td>133.751,03 €</td></tr></tbody></table><p>Nach 5 Jahren sind erst 16.248,97 € getilgt, die Restschuld beträgt <strong>133.751,03 €</strong>. Nur im ersten Jahr entspricht der Tilgungsanteil dem vereinbarten Satz von 2 %; danach steigt er. Wie lange die Rückzahlung insgesamt dauert, hängt davon ab, dass die Konditionen gleich bleiben.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Restschuld:</strong> Im letzten Jahr muss die Restschuld genau null sein. Sonst steckt ein Rechenfehler im Plan.</li><li><strong>Summe der Tilgungen:</strong> Alle Tilgungsbeträge zusammen ergeben das Darlehen.</li><li><strong>Zinsen:</strong> Beim Annuitätendarlehen gilt: Gesamtzinsen = n × Annuität − Darlehen. Das ist die schnellste Probe.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Ratendarlehen</td><td>Tilgung 30.000 € · Zinsen 15.000 €</td></tr><tr><td>2</td><td>Annuitätendarlehen</td><td>Annuität 33.841,42 € · Zinsen 15.365,68 €</td></tr><tr><td>3</td><td>Annuität berechnen</td><td>24.658,19 € · Anfangstilgung 8,33 %</td></tr><tr><td>4</td><td>Vergleich der Zinslast</td><td>Annuität 365,68 € teurer</td></tr><tr><td>5</td><td>Endfälliges Darlehen</td><td>Zinsen 24.000 €</td></tr><tr><td>6</td><td>Anfangstilgung 2 %</td><td>Annuität 9.000 € · Restschuld 133.751,03 €</td></tr></tbody></table><p>Mehr zur Verzinsung findest du unter <a href=\"/lernen/zinseszins\">Zinseszins</a>, zur Rate selbst unter <a href=\"/lernen/annuitaetenmethode\">Annuitätenmethode</a> und zu den Gesamtkosten unter <a href=\"/lernen/effektivzins\">Effektivzins</a>.</p>"
+  }
+ ],
+ "fehler": [
+  "Die Zinsen auf das ursprüngliche Darlehen rechnen. Sie fallen immer auf die Restschuld am Jahresanfang an.",
+  "Beim Annuitätendarlehen die Tilgung gleich hoch ansetzen. Gleich ist die Annuität, die Tilgung steigt jedes Jahr.",
+  "Die Rate beim Ratendarlehen als konstant annehmen. Konstant ist nur die Tilgung, die Rate sinkt mit den Zinsen.",
+  "Die Laufzeit bei Anfangstilgung als \\( 100 \\div \\text{Tilgungssatz} \\) berechnen. Weil die Tilgung jedes Jahr steigt, ist das Darlehen früher getilgt.",
+  "Beim endfälligen Darlehen die Tilgung am Ende vergessen. Die Restschuld bleibt bis zum letzten Tag unverändert."
+ ],
+ "faq": [
+  {
+   "q": "Wie erstellt man einen Tilgungsplan?",
+   "a": "Du beginnst mit der Restschuld am Jahresanfang, berechnest darauf die Zinsen und bestimmst die Tilgung. Die Restschuld am Jahresende ist die Restschuld am Anfang minus Tilgung. Das wiederholst du für jedes Jahr, bis die Restschuld null ist."
+  },
+  {
+   "q": "Wie berechnet man die Annuität?",
+   "a": "Mit der Formel A = Darlehen × q^\\( \\text{n} \\cdot (\\text{q} - 1) \\div (\\text{q} \\text{n} - 1) \\), wobei q = 1 + Zinssatz. Alternativ rechnest du Darlehen × (Zinssatz + Anfangstilgungssatz), wenn der Tilgungssatz vereinbart ist."
+  },
+  {
+   "q": "Warum zahlt man beim Annuitätendarlehen mehr Zinsen als beim Ratendarlehen?",
+   "a": "Du tilgst in den ersten Jahren weniger, deshalb bleibt die Restschuld länger hoch und es fallen mehr Zinsen an. Dafür ist die Rate konstant und anfangs niedriger."
+  },
+  {
+   "q": "Was ist ein endfälliges Darlehen?",
+   "a": "Ein Darlehen, bei dem du während der Laufzeit nur Zinsen zahlst und die gesamte Summe am Ende auf einmal zurückzahlst. Es hat die höchsten Gesamtzinsen, weil die Restschuld während der gesamten Laufzeit unverändert bleibt."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Ratendarlehen 60.000 €, 5 Jahre, 5 % Zinsen. Wie hoch sind die Zinsen im ersten Jahr?",
+   "o": [
+    "3.000 €",
+    "12.000 €",
+    "600 €",
+    "15.000 €"
+   ],
+   "r": 0,
+   "e": "Im ersten Jahr ist die Restschuld noch 60.000 €: 60.000 × 5 % = 3.000 €."
+  },
+  {
+   "q": "Was passiert beim Annuitätendarlehen mit dem Zinsanteil der Rate?",
+   "o": [
+    "Er steigt",
+    "Er sinkt",
+    "Er bleibt gleich",
+    "Er ist im letzten Jahr am höchsten"
+   ],
+   "r": 1,
+   "e": "Die Restschuld sinkt, also sinken die Zinsen. Der Tilgungsanteil steigt um die ersparten Zinsen."
+  },
+  {
+   "q": "Endfälliges Darlehen 50.000 €, 4 %, 3 Jahre. Wie hoch sind die Zinsen insgesamt?",
+   "o": [
+    "2.000 €",
+    "8.000 €",
+    "6.000 €",
+    "56.000 €"
+   ],
+   "r": 2,
+   "e": "50.000 × 4 % = 2.000 € pro Jahr, über 3 Jahre 6.000 €. Die 50.000 € Tilgung kommen am Ende dazu."
+  }
+ ],
+ "verwandt": [
+  "tilgungsplan",
+  "annuitaetenmethode",
+  "zinseszins",
+  "effektivzins",
+  "finanzierungsarten"
+ ],
+ "ask": "den Tilgungsplan – mit Übungsaufgaben zu Ratendarlehen, Annuitätendarlehen, Annuität, Zinslast und endfälligem Darlehen"
+}

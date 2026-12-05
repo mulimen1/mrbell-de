@@ -1,0 +1,216 @@
+{
+ "thema": "target-costing-uebungen",
+ "name": "Target Costing üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "target-costing-uebungen-1",
+   "art": "definition",
+   "aussage": "Target Costing (Zielkostenmanagement) ist ein Verfahren der Kostenplanung, das nicht auf Kostenminimierung in der Produktion, sondern auf die frühen Phasen des Produktlebenszyklus zielt.",
+   "schlagworte": [
+    "Target Costing",
+    "Zielkostenrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zielkostenrechnung (Target Costing)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zielkostenrechnung-48325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-2",
+   "art": "methode",
+   "aussage": "Vorgehen: Die Marktforschung legt Marktpreis und Produkteigenschaften fest; vom geplanten Umsatz wird der Plangewinn abgezogen, der Rest sind die erlaubten Kosten (allowable costs) als Kostenobergrenze.",
+   "schlagworte": [
+    "allowable costs",
+    "Plangewinn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zielkostenrechnung (Target Costing)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zielkostenrechnung-48325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-3",
+   "art": "formel",
+   "aussage": "Zielkosten = Zielpreis (Marktpreis) - Zielgewinn.",
+   "schlagworte": [
+    "Zielkosten",
+    "Zielgewinn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zielkostenrechnung (Target Costing)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zielkostenrechnung-48325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-4",
+   "art": "formel",
+   "aussage": "Kostenreduktionsbedarf = Standardkosten (bzw. aktuell erwartete Kosten) - Zielkosten.",
+   "schlagworte": [
+    "Kostenreduktionsbedarf",
+    "Standardkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zielkostenrechnung (Target Costing)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zielkostenrechnung-48325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Target Costing dreht die klassische Logik um: Nicht Kosten plus Gewinn ergeben den Preis, sondern der Marktpreis minus Gewinn ergibt die zulässigen Kosten.",
+   "schlagworte": [
+    "retrograd",
+    "Kosten-plus"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zielkostenrechnung (Target Costing)",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zielkostenrechnung-48325",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Allowable Costs (vom Markt erlaubte Kosten) ergeben sich aus dem prognostizierten Umsatz abzüglich der geforderten Rendite, meist der Umsatzrendite (Return on Sales); sie umfassen alle Kosten des gesamten Produktlebenszyklus.",
+   "schlagworte": [
+    "Allowable Costs",
+    "erlaubte Kosten",
+    "Umsatzrendite"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-7",
+   "art": "definition",
+   "aussage": "Drifting Costs sind die Standardkosten, die bei Beibehaltung der aktuellen Technologien und Verfahren im Unternehmen entstehen würden; sie liegen in der Regel deutlich über den Allowable Costs.",
+   "schlagworte": [
+    "Drifting Costs",
+    "Standardkosten"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-8",
+   "art": "methode",
+   "aussage": "Die Differenz zwischen Drifting Costs und Allowable Costs (Target Gap) beschreibt einen Korridor, in dem die Zielkosten unter Berücksichtigung markt- und unternehmensspezifischer Faktoren festgelegt werden.",
+   "schlagworte": [
+    "Target Gap",
+    "Kostenlücke",
+    "Zielkostenfestlegung"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-9",
+   "art": "methode",
+   "aussage": "„Market into Company“ verfolgt den Target-Costing-Gedanken am konsequentesten: Zielkosten werden aus Marktpreis und geplantem Gewinn abgeleitet; je höher die Konkurrenz und je stärker eine Kostenführerschaft angestrebt wird, desto näher liegen sie an den Allowable Costs.",
+   "schlagworte": [
+    "Market into Company",
+    "Zielkostenfindung"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-10",
+   "art": "methode",
+   "aussage": "Bei der Zielkostenspaltung werden die Gesamtzielkosten auf Komponenten oder Funktionen verteilt: Die Komponentenmethode orientiert sich an Kostenrelationen eines Referenzmodells, die Funktionsmethode an den vom Kunden gewichteten Produktfunktionen; die Verteilung soll dem Verhältnis der Teilgewichte entsprechen.",
+   "schlagworte": [
+    "Zielkostenspaltung",
+    "Komponentenmethode",
+    "Funktionsmethode"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-11",
+   "art": "formel",
+   "aussage": "Zielkostenindex: `ZI = \\frac{\\text{Teilgewicht (Nutzenanteil)}}{\\text{Kostenanteil}}` einer Komponente; ZI = 1 gilt als optimal, ZI < 1 weist die Komponente als zu teuer aus, ZI > 1 zeigt Spielraum für Verbesserungen.",
+   "schlagworte": [
+    "Zielkostenindex",
+    "Nutzenanteil",
+    "Kostenanteil"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-12",
+   "art": "methode",
+   "aussage": "Im Zielkostenkontrolldiagramm (Value Control Chart) wird um die Winkelhalbierende (ZI = 1) eine Zielkostenzone gelegt; Komponenten außerhalb der Zone erfordern Gestaltungsmaßnahmen. Die Breite der Zone legt das Management fest.",
+   "schlagworte": [
+    "Zielkostenkontrolldiagramm",
+    "Zielkostenzone",
+    "Value Control Chart"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  },
+  {
+   "id": "target-costing-uebungen-13",
+   "art": "formel",
+   "aussage": "Rechenbeispiel Zielkostenindex: Nutzenanteil 30 %, Kostenanteil 40 % → ZI = 0,75 (Komponente zu teuer); Nutzenanteil 25 %, Kostenanteil 20 % → ZI = 1,25. Bei Gesamtzielkosten von 200 EUR stehen einer Komponente mit 30 % Nutzenanteil 60 EUR zu.",
+   "schlagworte": [
+    "Zielkostenindex Beispiel",
+    "Komponentenzielkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "target-costing-uebungen-14",
+   "art": "methode",
+   "aussage": "Target Costing ist mit Methoden zur Erhebung der Kundenwünsche verbunden: Kunden bewerten Funktionen bzw. Komponenten nach ihrem subjektiven Nutzen; nicht honorierte Merkmale werden vernachlässigt, wodurch teures Over-Engineering vermieden werden soll.",
+   "schlagworte": [
+    "Kundennutzen",
+    "Over-Engineering"
+   ],
+   "quelle": {
+    "name": "Usadel: Target Costing für TV-Produktionsunternehmen, Arbeitspapier Heft 155/2002, Institut für Rundfunkökonomie an der Universität zu Köln",
+    "url": "https://uni-koeln.de/archiv/www.rundfunk-institut.uni-koeln.de/sites/rundfunk/Arbeitspapiere/155_02.pdf",
+    "typ": "amtlich",
+    "zusatzquelle": true
+   }
+  }
+ ]
+}

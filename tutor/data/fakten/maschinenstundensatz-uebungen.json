@@ -1,0 +1,186 @@
+{
+ "thema": "maschinenstundensatz-uebungen",
+ "name": "Maschinenstundensatz üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "maschinenstundensatz-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Maschinenstundensatz sind die Kosten einer Anlage bezogen auf eine Zeiteinheit ihrer Nutzung (im weiteren Sinn: Kosten einer Kostenstelle je Nutzungsstunde der darin betriebenen Anlagen).",
+   "schlagworte": [
+    "Maschinenstundensatz",
+    "Anlagenkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Maschinenstundensatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/maschinenstundensatz-40604",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-2",
+   "art": "formel",
+   "aussage": "Maschinenstundensatz = maschinenabhängige Gemeinkosten der Periode / Maschinenlaufzeit der Periode (in Stunden).",
+   "schlagworte": [
+    "Formel",
+    "Laufzeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-3",
+   "art": "methode",
+   "aussage": "Die verbleibenden Gemeinkosten (Restgemeinkosten) werden weiterhin über die Zuschlagskalkulation verrechnet; beide Verfahren werden teilweise parallel angewandt.",
+   "schlagworte": [
+    "Restgemeinkosten",
+    "Zuschlagskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Maschinenstundensatzrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/maschinenstundensatzrechnung-38115",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-4",
+   "art": "methode",
+   "aussage": "Die Maschinenstundensatzrechnung ersetzt die lohnbasierte Zuschlagskalkulation bei automatisierter Fertigung, weil Fertigungslöhne dort kein guter Indikator für die Kostenverursachung mehr sind.",
+   "schlagworte": [
+    "Automatisierung",
+    "Fertigungslöhne"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zuschlagskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zuschlagskalkulation-47491",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-5",
+   "art": "methode",
+   "aussage": "In den Maschinenstundensatz gehen üblicherweise kalkulatorische Abschreibung (auf den Wiederbeschaffungswert), kalkulatorische Zinsen sowie Raum-, Energie- und Instandhaltungskosten der Maschine ein; Fertigungslöhne gehören nicht dazu.",
+   "schlagworte": [
+    "Abschreibung",
+    "Energie",
+    "Instandhaltung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-6",
+   "art": "formel",
+   "aussage": "Verrechnete Maschinenkosten eines Auftrags = Maschinenstundensatz \\cdot Maschinenlaufzeit des Auftrags (in Stunden).",
+   "schlagworte": [
+    "Auftrag",
+    "Laufzeit"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-7",
+   "art": "formel",
+   "aussage": "Lineare kalkulatorische Abschreibung je Jahr: `AfA_{kalk} = \\frac{\\text{Wiederbeschaffungswert} - \\text{Restwert}}{\\text{Nutzungsdauer}}`.",
+   "schlagworte": [
+    "kalkulatorische Abschreibung",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-8",
+   "art": "formel",
+   "aussage": "Kalkulatorische Zinsen einer abnutzbaren Anlage nach der Durchschnittsmethode: `Z_{kalk} = \\frac{\\text{Anschaffungswert}}{2} \\cdot i` (durchschnittlich gebundenes Kapital mal kalkulatorischer Zinssatz; bei Restwert `\\frac{AW + RW}{2} \\cdot i`).",
+   "schlagworte": [
+    "kalkulatorische Zinsen",
+    "Durchschnittsmethode",
+    "halber Anschaffungswert"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-9",
+   "art": "formel",
+   "aussage": "Energiekosten je Maschinenstunde: `\\text{Anschlusswert (kW)} \\cdot \\text{Auslastungsfaktor} \\cdot \\text{Strompreis je kWh}`.",
+   "schlagworte": [
+    "Energiekosten",
+    "kW",
+    "Strompreis"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-10",
+   "art": "formel",
+   "aussage": "Die Maschinenlaufzeit als Nenner ergibt sich aus der theoretisch möglichen Zeit abzüglich Stillstandszeiten (z. B. Wartung, Rüsten, Störungen, sofern nicht gesondert verrechnet): `T_L = T_{theor} - T_{Still}`.",
+   "schlagworte": [
+    "Maschinenlaufzeit",
+    "Nutzungszeit",
+    "Stillstand"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-11",
+   "art": "methode",
+   "aussage": "Ein Teil der Maschinenkosten ist laufzeitunabhängig (z. B. zeitabhängige Abschreibung, Zinsen, Raumkosten), ein Teil laufzeitabhängig (z. B. Energie); sinkt die Laufzeit, steigt der Maschinenstundensatz, weil sich die fixen Kosten auf weniger Stunden verteilen.",
+   "schlagworte": [
+    "Auslastung",
+    "fixe Maschinenkosten",
+    "variable Maschinenkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-12",
+   "art": "formel",
+   "aussage": "Fertigungskosten bei Maschinenstundensatzrechnung: `FK = FL + FL \\cdot \\frac{z_{RGK}}{100} + MSS \\cdot t_{Masch} + SEKF` (FL = Fertigungslöhne, RGK = Restgemeinkosten, t = Maschinenstunden).",
+   "schlagworte": [
+    "Fertigungskosten",
+    "Restgemeinkosten",
+    "Kalkulationsschema"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "maschinenstundensatz-uebungen-13",
+   "art": "formel",
+   "aussage": "Restgemeinkostenzuschlag: `z_{RGK} = \\frac{\\text{Restgemeinkosten}}{\\text{Fertigungslöhne}} \\cdot 100`; Restgemeinkosten sind die Fertigungsgemeinkosten der Stelle abzüglich der maschinenabhängigen Gemeinkosten.",
+   "schlagworte": [
+    "Restgemeinkostenzuschlag",
+    "Restgemeinkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

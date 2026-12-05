@@ -1,0 +1,175 @@
+{
+ "thema": "annuitaetenmethode-uebungen",
+ "name": "Annuitätenmethode üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "annuitaetenmethode-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Annuitätenmethode vergleicht Investitionsprojekte anhand ihrer Annuität, einer gleichbleibenden Zahlung in regelmäßigen Abständen; sie entsteht, indem der Kapitalwert mit dem Annuitäten- bzw. Wiedergewinnungsfaktor multipliziert wird.",
+   "schlagworte": [
+    "Annuität",
+    "Wiedergewinnungsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätenmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetenmethode-29301",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-2",
+   "art": "formel",
+   "aussage": "A = KW_0 \\cdot \\frac{i(1+i)^n}{(1+i)^n - 1}; der Faktor heißt Wiedergewinnungsfaktor (Annuitäten- bzw. Kapitaldienstfaktor) und hängt von Zinssatz i und Laufzeit n ab.",
+   "schlagworte": [
+    "Formel",
+    "Wiedergewinnungsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wiedergewinnungsfaktor",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wiedergewinnungsfaktor-49017",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-3",
+   "art": "methode",
+   "aussage": "Der Barwert aller über die Nutzungsdauer verrechneten Annuitäten entspricht dem Kapitalwert.",
+   "schlagworte": [
+    "Barwert",
+    "Kapitalwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätenmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetenmethode-29301",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Die Methode führt grundsätzlich zur selben Investitionsentscheidung wie die Kapitalwertmethode; die Annuität ist jedoch eine periodenbezogene Größe.",
+   "schlagworte": [
+    "gleiche Entscheidung",
+    "periodenbezogen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätenmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetenmethode-29301",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Wegen der periodenbezogenen Darstellung eignet sich die Annuitätenmethode besonders für die Finanzplanung, z. B. zur Frage, wie viel pro Periode für Entnahmen oder Erweiterungsinvestitionen bleibt.",
+   "schlagworte": [
+    "Finanzplanung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätenmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetenmethode-29301",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Annuitätenmethode ermittelt das in Währungseinheiten ausgedrückte jährliche Einkommen, das der Investor durch das Projekt zusätzlich erzielt.",
+   "schlagworte": [
+    "Annuität",
+    "jährliches Einkommen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Die Annuitätenmethode ist ein dynamisches Verfahren und baut auf der Kapitalwertmethode auf, verwendet aber eine andere Zielgröße.",
+   "schlagworte": [
+    "dynamisch",
+    "Kapitalwertmethode"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-8",
+   "art": "methode",
+   "aussage": "Da der Wiedergewinnungsfaktor bei positivem Zins positiv ist, haben Annuität und Kapitalwert stets dasselbe Vorzeichen; die absolute Vorteilhaftigkeit wird daher identisch beurteilt.",
+   "schlagworte": [
+    "Vorzeichen",
+    "Gleichwertigkeit"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Der Wiedergewinnungsfaktor (Annuitätenfaktor) dient in der Annuitätenmethode dazu, den Kapitalwert in eine Reihe gleich hoher Annuitäten umzurechnen, also umgekehrt zum Rentenbarwertfaktor.",
+   "schlagworte": [
+    "Wiedergewinnungsfaktor",
+    "Annuität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wiedergewinnungsfaktor",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wiedergewinnungsfaktor-49017",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-10",
+   "art": "methode",
+   "aussage": "Anwendung: Bei konstanten Rückflüssen C ersetzt der Rentenbarwertfaktor die Einzelabzinsung: KW_0 = -I_0 + C \\cdot RBF(i,n).",
+   "schlagworte": [
+    "Kapitalwert",
+    "Anwendung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-11",
+   "art": "methode",
+   "aussage": "Absolute Vorteilhaftigkeit: Ein Projekt ist vorteilhaft, wenn der Kapitalwert positiv ist. Relative Vorteilhaftigkeit: Bei mehreren Alternativen wird das Projekt mit dem höheren positiven Kapitalwert bevorzugt.",
+   "schlagworte": [
+    "Entscheidungsregel",
+    "positiver Kapitalwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwertmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwertmethode-37780",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "annuitaetenmethode-uebungen-12",
+   "art": "methode",
+   "aussage": "Zielgrößen der dynamischen Verfahren: Kapitalwert (Vermögenszuwachs in Euro), Annuität (zusätzliches jährliches Einkommen in Euro), dynamische Amortisationszeit (Jahre), interner Zinsfuß (Prozent), Kapitalwertrate (dimensionslos).",
+   "schlagworte": [
+    "Zielgrößen",
+    "Kapitalwert",
+    "Annuität",
+    "Kapitalwertrate"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

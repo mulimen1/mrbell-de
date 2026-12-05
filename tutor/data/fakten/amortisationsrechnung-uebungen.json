@@ -1,0 +1,198 @@
+{
+ "thema": "amortisationsrechnung-uebungen",
+ "name": "Amortisationsrechnung üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "amortisationsrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Amortisationsrechnung beurteilt Investitionen unter Unsicherheit; Kriterium ist die Amortisationsdauer, also die Zeit, bis das eingesetzte Kapital zurückgeflossen ist.",
+   "schlagworte": [
+    "Amortisationsdauer",
+    "Pay-back"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amortisationsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amortisationsrechnung-28201",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-2",
+   "art": "formel",
+   "aussage": "Statisch: I_0 = \\sum_{t=1}^{n} C_t; gesucht ist der Zeitpunkt n, zu dem die Summe der Rückflüsse die Investitionsausgabe erreicht.",
+   "schlagworte": [
+    "statisch",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amortisationsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amortisationsrechnung-28201",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-3",
+   "art": "formel",
+   "aussage": "Dynamisch: I_0 = \\sum_{t=1}^{m} C_t (1+i)^{-t}; die Rückflüsse werden mit dem Kalkulationszinssatz abgezinst.",
+   "schlagworte": [
+    "dynamisch",
+    "Formel",
+    "Abzinsung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amortisationsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amortisationsrechnung-28201",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Die Amortisationsdauer gilt als Näherungsmaß für das Investitionsrisiko und ist für die Liquiditätsplanung wichtig; über Gewinn oder Rentabilität sagt sie nichts aus.",
+   "schlagworte": [
+    "Risiko",
+    "Liquidität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amortisationsdauer",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amortisationsdauer-31538",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-5",
+   "art": "abgrenzung",
+   "aussage": "Kritik: Rückflüsse nach Ablauf der Amortisationsdauer bleiben unberücksichtigt; das Verfahren sollte nicht alleiniges Entscheidungskriterium sein.",
+   "schlagworte": [
+    "Kritik",
+    "Rückflüsse nach Amortisation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Amortisationsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/amortisationsrechnung-28201",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Die dynamische Amortisationsdauer ist (bei positivem Zins) immer länger als die statische, weil abgezinste Rückflüsse kleiner sind.",
+   "schlagworte": [
+    "dynamisch",
+    "statisch",
+    "Vergleich"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-7",
+   "art": "formel",
+   "aussage": "Durchschnittsmethode bei gleichbleibenden Rückflüssen: \\text{Amortisationsdauer} = \\frac{I_0}{C}.",
+   "schlagworte": [
+    "Durchschnittsmethode"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-8",
+   "art": "formel",
+   "aussage": "Kumulationsmethode (bei ungleichmäßigen Rückflüssen): Rückflüsse aufaddieren, bis die Anschaffungsauszahlung erreicht ist; der Bruchteil des letzten Jahres wird linear angenähert: `t_A = t + \\frac{I_0 - \\sum_{k=1}^{t} C_k}{C_{t+1}}`.",
+   "schlagworte": [
+    "Kumulationsmethode",
+    "ungleichmäßige Rückflüsse"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-9",
+   "art": "methode",
+   "aussage": "Entscheidungsregel: Absolut vorteilhaft ist ein Projekt, dessen Amortisationsdauer eine vorgegebene Höchstdauer nicht überschreitet; im Vergleich wird die Alternative mit der kürzeren Amortisationsdauer bevorzugt.",
+   "schlagworte": [
+    "Entscheidungsregel",
+    "Höchstdauer"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die dynamische Amortisationsdauer ist der Zeitpunkt, ab dem der bis dahin kumulierte Kapitalwert (Barwert der Rückflüsse minus Anschaffungsauszahlung) erstmals nicht mehr negativ ist.",
+   "schlagworte": [
+    "dynamische Amortisation",
+    "Kapitalwert"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-11",
+   "art": "formel",
+   "aussage": "In der statischen Durchschnittsmethode wird der jährliche Rückfluss häufig als Gewinn plus Abschreibungen angesetzt, weil Abschreibungen nicht auszahlungswirksam sind: `t_A = \\frac{I_0}{G + AfA}`.",
+   "schlagworte": [
+    "Rückfluss",
+    "Gewinn plus Abschreibung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-12",
+   "art": "formel",
+   "aussage": "Dynamisch bei konstanten Rückflüssen C: Gesucht ist die Laufzeit n, bei der `RBF(i, n) = \\frac{I_0}{C}` gilt.",
+   "schlagworte": [
+    "Rentenbarwertfaktor",
+    "dynamisch"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Statische Verfahren gewichten gleich hohe Zahlungen gleich, auch wenn sie zu unterschiedlichen Zeitpunkten anfallen; das gilt auch für die statische Amortisationsrechnung.",
+   "schlagworte": [
+    "Zeitpunkt",
+    "statisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Investitionsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/investitionsrechnung-41465",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "amortisationsrechnung-uebungen-14",
+   "art": "formel",
+   "aussage": "Diskontierung einer Einzelzahlung: K_0 = \\frac{K_n}{q^n} mit Zinsfaktor q = 1 + \\frac{p}{100}; der Faktor 1/q^n heißt Abzinsungs- bzw. Diskontierungsfaktor.",
+   "schlagworte": [
+    "Abzinsungsfaktor",
+    "Zinsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

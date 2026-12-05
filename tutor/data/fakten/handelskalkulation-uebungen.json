@@ -1,0 +1,202 @@
+{
+ "thema": "handelskalkulation-uebungen",
+ "name": "Handelskalkulation üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "handelskalkulation-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Warenkalkulation ermittelt den Verkaufspreis einer Ware im Handel; Ausgangsbasis ist der Einstandspreis, hinzu kommt die Handelsspanne, die Selbstkosten und Gewinn abdecken soll.",
+   "schlagworte": [
+    "Handelskalkulation",
+    "Einstandspreis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Warenkalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/warenkalkulation-50848",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-2",
+   "art": "methode",
+   "aussage": "Progressive Kalkulation (Vorwärtskalkulation, Absatzkalkulation): Ausgang ist der Einstandspreis, Ergebnis der mindestens zu erzielende Verkaufspreis.",
+   "schlagworte": [
+    "Vorwärtskalkulation",
+    "progressiv"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Warenkalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/warenkalkulation-50848",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-3",
+   "art": "methode",
+   "aussage": "Retrograde Kalkulation (Rückwärts- bzw. Bezugskalkulation): Ausgang ist der vorgegebene Verkaufspreis, Ergebnis der maximal zu zahlende Einkaufspreis; es kann dasselbe Schema verwendet werden.",
+   "schlagworte": [
+    "Rückwärtskalkulation",
+    "retrograd"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Warenkalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/warenkalkulation-50848",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-4",
+   "art": "methode",
+   "aussage": "Schema der Vorwärtskalkulation: Listeneinkaufspreis - Liefererrabatt = Zieleinkaufspreis; - Liefererskonto = Bareinkaufspreis; + Bezugskosten = Bezugs-/Einstandspreis; + Handlungskosten = Selbstkosten; + Gewinn = Barverkaufspreis; + Kundenskonto und Vertreterprovision = Zielverkaufspreis; + Kundenrabatt = Nettoverkaufspreis; + Umsatzsteuer = Bruttoverkaufspreis.",
+   "schlagworte": [
+    "Kalkulationsschema",
+    "Bezugspreis",
+    "Selbstkosten"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-5",
+   "art": "methode",
+   "aussage": "Handlungskostenzuschlag und Gewinnzuschlag werden in Prozent angegeben; die Handlungskosten beziehen sich auf den Bezugspreis, der Gewinn auf die Selbstkosten.",
+   "schlagworte": [
+    "Handlungskostenzuschlag",
+    "Gewinnzuschlag"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-6",
+   "art": "methode",
+   "aussage": "Kundenskonto und Kundenrabatt werden „im Hundert“ gerechnet: Sie beziehen sich auf den jeweils höheren Preis (Zielverkaufspreis bzw. Nettoverkaufspreis = 100 %), daher Barverkaufspreis = Zielverkaufspreis \\cdot (1 - Skontosatz) usw.",
+   "schlagworte": [
+    "Skonto",
+    "Rabatt",
+    "im Hundert"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-7",
+   "art": "formel",
+   "aussage": "Kalkulationsfaktor = Nettoverkaufspreis / Bezugspreis; der Handelsaufschlag (Kalkulationszuschlag) ergibt sich als Faktor - 1.",
+   "schlagworte": [
+    "Kalkulationsfaktor",
+    "Kalkulationszuschlag"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-8",
+   "art": "methode",
+   "aussage": "Der Listenpreis ist die Grundlage der Bezugspreiskalkulation: Abzuziehen sind die Rabatte und Skonti, die der Käufer beanspruchen kann; hinzuzurechnen sind weitere Kosten wie Transportkosten, wenn das Angebot auf Free- bzw. Loco-Basis lautet.",
+   "schlagworte": [
+    "Listenpreis",
+    "Listeneinkaufspreis",
+    "Bezugspreiskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Listenpreis",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/listenpreis-39172",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-9",
+   "art": "methode",
+   "aussage": "Mehrere Rabatte nacheinander werden jeweils vom verbleibenden Restbetrag berechnet, nicht addiert: 40 % Funktionsrabatt, danach 10 % Mengenrabatt und 5 % Treuerabatt ergeben insgesamt 48,7 % und nicht 55 %.",
+   "schlagworte": [
+    "Rabattkette",
+    "Mengenrabatt",
+    "Funktionsrabatt"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rabatt",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rabatt-46276",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-10",
+   "art": "methode",
+   "aussage": "Beim Rückrechnen wird mit dem Zuschlag in der Form (100 % + Zuschlag) dividiert, z. B. Selbstkosten = Barverkaufspreis / (1 + Gewinnsatz).",
+   "schlagworte": [
+    "Rückrechnen",
+    "Zuschlag"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-11",
+   "art": "formel",
+   "aussage": "Differenzkalkulation: `Gewinn = BVP - SK`, Gewinnsatz in Prozent der Selbstkosten: `g = \\frac{BVP - SK}{SK} \\cdot 100`.",
+   "schlagworte": [
+    "Gewinnsatz",
+    "Gewinn berechnen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-12",
+   "art": "methode",
+   "aussage": "Ist der Barverkaufspreis kleiner als die Selbstkosten, ergibt die Differenzkalkulation einen negativen Gewinn, also einen Verlust; der vorgegebene Marktpreis ist dann bei den angesetzten Kosten nicht auskömmlich.",
+   "schlagworte": [
+    "Verlust",
+    "negativer Gewinn",
+    "auskömmlicher Preis"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Die Handelsspanne bezieht sich auf den Verkaufspreis, der Kalkulationsaufschlag (Handelsaufschlag) auf den Einkaufs- bzw. Einstandspreis; beide beschreiben denselben Rohgewinn mit unterschiedlicher Bezugsgröße (20 % Spanne entsprechen 25 % Aufschlag).",
+   "schlagworte": [
+    "Handelsaufschlag",
+    "Bezugsgröße"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Handelsspanne",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/handelsspanne-33474",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "handelskalkulation-uebungen-14",
+   "art": "formel",
+   "aussage": "Umrechnung: Aufschlag = Spanne / (1 - Spanne) und Spanne = Aufschlag / (1 + Aufschlag).",
+   "schlagworte": [
+    "Umrechnung",
+    "Aufschlag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Handelsspanne",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/handelsspanne-33474",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

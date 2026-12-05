@@ -1,0 +1,191 @@
+{
+ "thema": "rechnungsabgrenzung-uebungen",
+ "name": "Rechnungsabgrenzung üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "rechnungsabgrenzung-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Als aktiver Rechnungsabgrenzungsposten (ARAP) sind Ausgaben vor dem Abschlussstichtag auszuweisen, die Aufwand für eine bestimmte Zeit nach diesem Tag darstellen.",
+   "schlagworte": [
+    "ARAP",
+    "aktive Rechnungsabgrenzung"
+   ],
+   "quelle": {
+    "name": "HGB § 250 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__250.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Als passiver Rechnungsabgrenzungsposten (PRAP) sind Einnahmen vor dem Abschlussstichtag auszuweisen, die Ertrag für eine bestimmte Zeit nach diesem Tag darstellen.",
+   "schlagworte": [
+    "PRAP",
+    "passive Rechnungsabgrenzung"
+   ],
+   "quelle": {
+    "name": "HGB § 250 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/hgb/__250.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Der ARAP steht auf der Aktivseite unter C., der PRAP auf der Passivseite unter D.",
+   "schlagworte": [
+    "Bilanzausweis",
+    "Gliederung"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 2 C und Abs. 3 D",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Aufwendungen und Erträge des Geschäftsjahrs sind unabhängig von den Zahlungszeitpunkten zu erfassen; die Rechnungsabgrenzung setzt dieses Prinzip der Periodenabgrenzung um.",
+   "schlagworte": [
+    "Periodenabgrenzung",
+    "Zahlungszeitpunkt"
+   ],
+   "quelle": {
+    "name": "HGB § 252 Abs. 1 Nr. 5",
+    "url": "https://www.gesetze-im-internet.de/hgb/__252.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-5",
+   "art": "formel",
+   "aussage": "Zeitanteilige Abgrenzung: `ARAP = Zahlung \\cdot \\frac{Monate\\ nach\\ dem\\ Stichtag}{Gesamtmonate\\ des\\ Zeitraums}`; für den PRAP gilt dieselbe Rechnung mit der erhaltenen Einnahme.",
+   "schlagworte": [
+    "zeitanteilig",
+    "Berechnung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-6",
+   "art": "methode",
+   "aussage": "Zahlung nach dem Stichtag für Aufwand vor dem Stichtag wird als sonstige Verbindlichkeit (oder Rückstellung) erfasst, Einnahme nach dem Stichtag für Ertrag davor als sonstige Forderung. Das sind keine Rechnungsabgrenzungsposten.",
+   "schlagworte": [
+    "sonstige Verbindlichkeit",
+    "sonstige Forderung",
+    "Abgrenzung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-7",
+   "art": "methode",
+   "aussage": "Buchung bei Jahresabschluss: ARAP an Aufwandskonto (z. B. Versicherungen) bzw. Ertragskonto an PRAP; im Folgejahr wird der Posten wieder aufgelöst.",
+   "schlagworte": [
+    "Buchungssatz",
+    "Auflösung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-8",
+   "art": "definition",
+   "aussage": "Transitorische Posten der Rechnungsabgrenzung sind Beträge, die vor dem Stichtag gezahlt (Ausgabe) oder vereinnahmt (Einnahme) wurden, aber erst eine bestimmte Zeit nach dem Stichtag Aufwand bzw. Ertrag sind; sie werden als aktive bzw. passive Rechnungsabgrenzungsposten bilanziert. Ein Disagio ist eine Sonderform der aktiven Rechnungsabgrenzung.",
+   "schlagworte": [
+    "transitorische Posten",
+    "ARAP",
+    "PRAP"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: transitorische Posten der Rechnungsabgrenzung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/transitorische-posten-der-rechnungsabgrenzung-47987",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Antizipative Posten (Aufwand oder Ertrag des alten Jahres, Zahlung erst danach) dürfen handelsrechtlich nicht als Rechnungsabgrenzungsposten ausgewiesen werden: antizipative Aktiva stehen unter den sonstigen Forderungen bzw. Vermögensgegenständen, antizipative Passiva unter den (sonstigen) Verbindlichkeiten oder gegebenenfalls als Rückstellungen.",
+   "schlagworte": [
+    "antizipative Posten",
+    "sonstige Forderungen",
+    "sonstige Verbindlichkeiten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rechnungsabgrenzung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rechnungsabgrenzung-44515",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Rückstellungen betreffen Verpflichtungen oder Aufwendungen, die nach Grund oder Höhe ungewiss sind und meist erst später zu Ausgaben führen; Rechnungsabgrenzungsposten betreffen bereits geleistete oder erhaltene Zahlungen, deren Aufwand bzw. Ertrag auf eine bestimmte Zeit nach dem Stichtag entfällt.",
+   "schlagworte": [
+    "Rückstellung",
+    "Rechnungsabgrenzung",
+    "Unterschied"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rückstellung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rueckstellung-43179",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-11",
+   "art": "formel",
+   "aussage": "Aufwand des alten Jahres bei Vorauszahlung: `Aufwand_{alt} = Zahlung - ARAP`; Ertrag des alten Jahres bei Vorauseinnahme: `Ertrag_{alt} = Einnahme - PRAP`.",
+   "schlagworte": [
+    "Aufwand altes Jahr",
+    "Berechnung",
+    "Aufteilung"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-12",
+   "art": "formel",
+   "aussage": "Bei Bildung über das Aufwandskonto wird im alten Jahr nur der Teil nach dem Stichtag abgegrenzt; im neuen Jahr wird der ARAP über „Aufwandskonto an ARAP“ und der PRAP über „PRAP an Ertragskonto“ aufgelöst, sodass der Aufwand bzw. Ertrag in dem Jahr erscheint, zu dem er wirtschaftlich gehört.",
+   "schlagworte": [
+    "Auflösung neues Jahr",
+    "ARAP",
+    "PRAP"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "rechnungsabgrenzung-uebungen-13",
+   "art": "methode",
+   "aussage": "Vorauszahlung im alten Jahr für Aufwand des neuen Jahres (z. B. Versicherung): Zum Stichtag wird der auf die Zeit nach dem Stichtag entfallende Teil abgegrenzt: „Aktiver Rechnungsabgrenzungsposten an Aufwandskonto“.",
+   "schlagworte": [
+    "ARAP buchen",
+    "Versicherung",
+    "Jahresabschluss"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

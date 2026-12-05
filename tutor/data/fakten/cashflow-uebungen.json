@@ -1,0 +1,198 @@
+{
+ "thema": "cashflow-uebungen",
+ "name": "Cashflow üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "cashflow-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Cashflow ist ein Überschuss der Einzahlungen über die Auszahlungen einer Unternehmung; wie er genau ermittelt wird, hängt von der Abgrenzung der betrachteten Zahlungsgrößen ab.",
+   "schlagworte": [
+    "Cashflow",
+    "Einzahlungsüberschuss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-2",
+   "art": "definition",
+   "aussage": "Der Cashflow ist eine Stromgröße, die den in einer Periode erfolgswirksam erwirtschafteten Zahlungsmittelüberschuss abbilden soll. Er wird meist aus dem Jahresabschluss, vor allem der GuV, abgeleitet und gilt als Indikator der Innenfinanzierungskraft.",
+   "schlagworte": [
+    "Stromgröße",
+    "Innenfinanzierungskraft",
+    "GuV"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Der Net Operating Cashflow erfasst nur den Einzahlungsüberschuss aus Produktion und Absatz. Der gesamte Cashflow berücksichtigt zusätzlich Zahlungen aus Finanzierungs-, Investitions- und Ausschüttungsentscheidungen.",
+   "schlagworte": [
+    "Net Operating Cashflow",
+    "operativer Cashflow",
+    "gesamter Cashflow"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-4",
+   "art": "methode",
+   "aussage": "Im Gabler-Schema ergibt sich der Free Cashflow, indem von den für Ausschüttung und Investition verfügbaren Mitteln die Investitionsauszahlungen abgezogen und Erlöse aus dem Verkauf von Anlagevermögen addiert werden; erst danach folgen Kreditaufnahme, Tilgung, Kapitalausgabe und Dividenden.",
+   "schlagworte": [
+    "Free Cashflow",
+    "Investitionsauszahlungen",
+    "Schema"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-5",
+   "art": "formel",
+   "aussage": "Vereinfachte indirekte Ermittlung: Cashflow = Jahresüberschuss + Abschreibungen + Zuführungen zu Rückstellungen (nicht zahlungswirksame Aufwendungen werden zurückgerechnet, nicht zahlungswirksame Erträge abgezogen).",
+   "schlagworte": [
+    "indirekte Methode",
+    "Jahresüberschuss",
+    "Abschreibungen"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-6",
+   "art": "definition",
+   "aussage": "Die Kapitalflussrechnung (Cashflow Statement) bestimmt die Zahlungsfolgen aus laufender Geschäftstätigkeit, aus Investitionstätigkeit und aus Finanzierungstätigkeit; sie kann vergangenheits- oder zukunftsorientiert aufgestellt werden.",
+   "schlagworte": [
+    "Kapitalflussrechnung",
+    "Cashflow Statement",
+    "Geschäftstätigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalflussrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalflussrechnung-40599",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-7",
+   "art": "methode",
+   "aussage": "Als vergangenheitsbezogene Rechnung soll die Kapitalflussrechnung den Finanzbedarf und seine Deckung zeigen, die Liquiditätsveränderung der Periode anhand eines Finanzmittelfonds ausweisen und Investitions- und Finanzierungstätigkeit darstellen; sie gliedert sich regelmäßig in laufende Geschäftstätigkeit, Investitionstätigkeit und Finanzierungstätigkeit.",
+   "schlagworte": [
+    "Finanzmittelfonds",
+    "Gliederung",
+    "Investitionstätigkeit",
+    "Finanzierungstätigkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalflussrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalflussrechnung-40599",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-8",
+   "art": "abgrenzung",
+   "aussage": "Extern lässt sich der Cashflow aus der GuV nur eingeschränkt ermitteln, weil zahlungsunwirksame Erträge wie die Auflösung von Rückstellungen und einmalige Einnahmen wie Erträge aus Anlagenabgängen nicht gesondert ausgewiesen werden müssen; die Kapitalflussrechnung im Konzernabschluss mildert dieses Defizit.",
+   "schlagworte": [
+    "externe Analyse",
+    "Auflösung von Rückstellungen",
+    "Informationsdefizit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Bilanzanalyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/bilanzanalyse-30674",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Rückstellungen erfassen Verbindlichkeiten, Verluste oder Aufwendungen, die nach Entstehung oder Höhe ungewiss sind; gebucht wird Aufwandskonto an Rückstellung, die zugehörige Ausgabe fällt erst später an.",
+   "schlagworte": [
+    "Rückstellung",
+    "ungewisse Verbindlichkeit",
+    "Buchung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Rückstellung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/rueckstellung-43179",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-10",
+   "art": "definition",
+   "aussage": "Im Gabler-Cashflow-Schema ist der Free Cashflow der Betrag, der aus dem operativen Einzahlungsüberschuss nach Zinsen/Tilgung von Fremdmitteln, abzüglich Investitionsauszahlungen und zuzüglich Erlösen aus dem Verkauf von Anlagevermögen verbleibt; danach folgen Finanzierungsmaßnahmen und Dividenden.",
+   "schlagworte": [
+    "Free Cashflow",
+    "Investitionsauszahlungen",
+    "Schema"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-11",
+   "art": "formel",
+   "aussage": "Vereinfachter Free Cashflow (Entity): FCF = EBIT \\cdot (1 - s) + \\text{Abschreibungen} - \\text{Investitionen} - \\Delta\\text{NWC} (s: Steuersatz, NWC: Net Working Capital).",
+   "schlagworte": [
+    "Formel",
+    "Capex",
+    "NWC"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Steigt das Net Working Capital, wird Liquidität gebunden und der Free Cashflow sinkt; sinkt es, wird Liquidität freigesetzt und der Free Cashflow steigt.",
+   "schlagworte": [
+    "Delta NWC",
+    "Working Capital"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "cashflow-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "EBITDA ist keine Zahlungsgröße: Investitionen, Steuerzahlungen und Veränderungen des Working Capital sind darin nicht berücksichtigt; der Cashflow ist als Einzahlungsüberschuss definiert.",
+   "schlagworte": [
+    "Cashflow",
+    "Kritik"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Cashflow",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/cashflow-29173",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

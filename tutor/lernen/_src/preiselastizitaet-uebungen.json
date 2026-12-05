@@ -1,0 +1,112 @@
+{
+ "slug": "preiselastizitaet-uebungen",
+ "name": "Preiselastizität Übungen",
+ "title": "Preiselastizität berechnen: Übungen mit Lösungen",
+ "meta": "Preiselastizität berechnen: 7 Aufgaben mit Lösung – Bogen- und Punktelastizität, Umsatzwirkung, Kreuzpreis- und Einkommenselastizität. Kostenlos.",
+ "h1": "Preiselastizität berechnen: Übungen mit Lösungen",
+ "kurz": "Die Preiselastizität der Nachfrage ist die relative Mengenänderung geteilt durch die relative Preisänderung. Ist ihr Betrag kleiner als 1, reagiert die Nachfrage unelastisch, ist er größer als 1, elastisch. Hier findest du 7 Klausuraufgaben mit Lösung zu Bogen- und Punktelastizität, Umsatzwirkung, Kreuzpreiselastizität und Einkommenselastizität.",
+ "keywords": [
+  "Preiselastizität berechnen",
+  "Preiselastizität Übungen",
+  "Preiselastizität der Nachfrage Aufgaben mit Lösungen",
+  "Bogenelastizität Aufgabe",
+  "Punktelastizität lineare Nachfragefunktion",
+  "Kreuzpreiselastizität berechnen",
+  "Einkommenselastizität Übung",
+  "elastisch unelastisch Umsatz"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/preiselastizitaet\">Preiselastizität der Nachfrage</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Bogenelastizität (Ausgangswerte)</td><td>η = \\( (\\text{x} \\div \\text{x₀}) \\div (\\text{p} \\div \\text{p₀}) \\)</td></tr><tr><td>Bogenelastizität (Mittelwerte)</td><td>η = \\( (\\text{x} \\div \\text{x}) \\div (\\text{p} \\div \\text{p}) \\)</td></tr><tr><td>Punktelastizität</td><td>η = \\( (\\text{dx} \\div \\text{dp}) \\cdot (\\text{p} \\div \\text{x}) \\)</td></tr><tr><td>Lineare Nachfrage x = a − b·p</td><td>η = −\\( \\text{b} \\cdot \\text{p} \\div \\text{x} \\)</td></tr><tr><td>Kreuzpreiselastizität</td><td>relative Mengenänderung von Gut \\( 1 \\div \\text{relative} \\) Preisänderung von Gut 2</td></tr><tr><td>Einkommenselastizität</td><td>relative \\( \\text{Mengenänderung} \\div \\text{relative} \\) Einkommensänderung</td></tr></tbody></table><p>Einordnung nach dem Betrag: |η| &lt; 1 heißt unelastisch (der Umsatz steigt bei einer Preiserhöhung), |η| = 1 heißt der Umsatz bleibt konstant, |η| &gt; 1 heißt elastisch (der Umsatz sinkt bei einer Preiserhöhung).</p><div class=\"merke\">Bei normal verlaufender Nachfrage ist η negativ. Viele Lehrbücher rechnen mit dem Betrag; dann geht aber die Information über die Richtung verloren. In allen Aufgaben hier steht das Vorzeichen dabei.</div>"
+  },
+  {
+   "h2": "Bogen- und Punktelastizität (Aufgaben 1–2)",
+   "html": "<p>Ein Online-Shop kennt die lineare Nachfrage nach einem Rucksack: x = 1.200 − 40 · p (p in €, x in Stück pro Monat).</p><h3>Aufgabe 1</h3><p>Der Preis steigt von 10 € auf 12 €. Berechne die Bogenelastizität einmal mit den Ausgangswerten und einmal mit den Mittelwerten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Menge bei 10 € = 1.200 − 40 × 10 = 800 Stück, bei 12 € = 720 Stück. Also Δx = −80 und Δp = +2 €.</p><table><thead><tr><th>Bezugswerte</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Ausgangswerte</td><td>\\( (- 80 \\div 800) \\div (2 \\div 10) \\) = −\\( 10\\,\\% \\div 20\\,\\% \\)</td><td><strong>−0,50</strong></td></tr><tr><td>Mittelwerte</td><td>\\( (- 80 \\div 760) \\div (2 \\div 11) \\)</td><td><strong>−0,579</strong></td></tr></tbody></table><p>Steigt der Preis um 1 %, sinkt die Menge um rund 0,5 %. Der Mittelwert hat den Vorteil, dass Preiserhöhung und Preissenkung denselben Wert liefern.</p></div><h3>Aufgabe 2</h3><p>Berechne die Punktelastizität bei 10 €, 15 € und 20 €.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Steigung ist \\( \\text{dx} \\div \\text{dp} \\) = −40. Damit gilt η = −\\( 40 \\cdot \\text{p} \\div \\text{x} \\).</p><table><thead><tr><th>Preis</th><th>Menge</th><th>Rechnung</th><th>η</th></tr></thead><tbody><tr><td>10 €</td><td>800</td><td>−\\( 40 \\cdot 10 \\div 800 \\)</td><td><strong>−0,5</strong></td></tr><tr><td>15 €</td><td>600</td><td>−\\( 40 \\cdot 15 \\div 600 \\)</td><td><strong>−1,0</strong></td></tr><tr><td>20 €</td><td>400</td><td>−\\( 40 \\cdot 20 \\div 400 \\)</td><td><strong>−2,0</strong></td></tr></tbody></table><p>Auf einer linearen Nachfragekurve ist die Elastizität also nicht konstant: Sie wächst im Betrag, je höher der Preis und je kleiner die Menge ist.</p></div>"
+  },
+  {
+   "h2": "Einordnen und Umsatz (Aufgaben 3–5)",
+   "html": "<h3>Aufgabe 3</h3><p>Ordne die drei Punkte aus Aufgabe 2 als elastisch, unelastisch oder einheitselastisch ein. Bei welchem Preis ist der Umsatz am größten?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei 10 € ist |η| = 0,5 &lt; 1: <strong>unelastisch</strong>. Bei 15 € ist |η| = 1: <strong>einheitselastisch</strong>. Bei 20 € ist |η| = 2 &gt; 1: <strong>elastisch</strong>.</p><p>Der Umsatz p × x ist dort am größten, wo |η| = 1 gilt: bei 15 € und 600 Stück, also 9.000 €. Kontrolle: Bei 10 € sind es nur 8.000 €, bei 20 € ebenfalls 8.000 €. Die Preisfindung mit dem Gewinn als Ziel behandelt die Seite <a href=\"/lernen/preisstrategien\">Preisstrategien</a>.</p></div><h3>Aufgabe 4</h3><p>Der Shop erhöht den Preis (a) von 10 € auf 12 € und (b) von 20 € auf 22 €. Wie ändert sich der Umsatz, und passt das zur Elastizität?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Fall</th><th>Menge alt → neu</th><th>Umsatz alt → neu</th><th>Änderung</th></tr></thead><tbody><tr><td>(a) unelastischer Bereich</td><td>800 → 720</td><td>8.000 € → 8.640 €</td><td><strong>+640 €</strong></td></tr><tr><td>(b) elastischer Bereich</td><td>400 → 320</td><td>8.000 € → 7.040 €</td><td><strong>−960 €</strong></td></tr></tbody></table><p>In (b) beträgt die Bogenelastizität \\( (- 80 \\div 400) \\div (2 \\div 20) \\) = −2,0. Die Menge fällt prozentual stärker, als der Preis steigt, deshalb sinkt der Umsatz.</p></div><h3>Aufgabe 5</h3><p>Ein Händler senkt den Preis um 5 %. Wie ändert sich der Umsatz, wenn die Preiselastizität (a) −2 oder (b) −0,5 beträgt?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Menge (a): +10 % (−2 × −5 %), Menge (b): +2,5 % (−0,5 × −5 %). Umsatzfaktor = Preisfaktor × Mengenfaktor.</p><table><thead><tr><th>Fall</th><th>Rechnung</th><th>Umsatzänderung</th></tr></thead><tbody><tr><td>(a) elastisch</td><td>0,95 × 1,10 − 1</td><td><strong>+4,5 %</strong></td></tr><tr><td>(b) unelastisch</td><td>0,95 × 1,025 − 1</td><td><strong>−2,625 %</strong></td></tr></tbody></table><p>Bei elastischer Nachfrage lohnt sich eine Preissenkung für den Umsatz, bei unelastischer nicht. Der Gewinn hängt zusätzlich von den Kosten ab, mehr dazu unter <a href=\"/lernen/deckungsbeitrag\">Deckungsbeitrag</a>.</p></div>"
+  },
+  {
+   "h2": "Kreuzpreis- und Einkommenselastizität (Aufgaben 6–7)",
+   "html": "<h3>Aufgabe 6</h3><p>(a) Der Preis für Margarine steigt von 2,00 € auf 2,20 €, die Nachfrage nach Butter steigt von 5.000 auf 5.400 Packungen. (b) Der Preis für Kaffeepads steigt von 4,00 € auf 4,20 €, der Absatz von Kaffeemaschinen sinkt von 2.000 auf 1.960 Stück. Berechne die Kreuzpreiselastizität und beurteile die Beziehung der Güter.</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> Menge Butter +8 %, Preis Margarine +10 %. η = 0,8. Positiv: Butter und Margarine sind <strong>Substitute</strong>.</p><p><strong>Lösung (b):</strong> Menge Maschinen −2 %, Preis Pads +5 %. η = −0,4. Negativ: Maschinen und Pads sind <strong>Komplemente</strong>. Bei einem Wert nahe null sind die Güter voneinander unabhängig.</p></div><h3>Aufgabe 7</h3><p>Das Einkommen eines Haushalts steigt von 3.000 € auf 3.300 € im Monat. Berechne die Einkommenselastizität und ordne die Güter ein.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Einkommen: +10 %.</p><table><thead><tr><th>Gut</th><th>Menge alt → neu</th><th>Mengenänderung</th><th>η</th><th>Einordnung</th></tr></thead><tbody><tr><td>Restaurantbesuche</td><td>20 → 23</td><td>15 %</td><td><strong>1,5</strong></td><td>Luxusgut (η &gt; 1)</td></tr><tr><td>Brot (kg)</td><td>100 → 102</td><td>2 %</td><td><strong>0,2</strong></td><td>normales Gut, lebensnotwendig (0 &lt; η &lt; 1)</td></tr><tr><td>Busfahrten</td><td>40 → 36</td><td>−10 %</td><td><strong>−1,0</strong></td><td>inferiores Gut (η &lt; 0)</td></tr></tbody></table><p>Normal heißt η &gt; 0: Bei 0 &lt; η &lt; 1 wächst die Nachfrage unterproportional (lebensnotwendiges Gut wie Brot), bei η &gt; 1 überproportional (Luxusgut wie Restaurantbesuche). Inferior heißt nur η &lt; 0: Die Nachfrage sinkt, wenn das Einkommen steigt (Bus). Weitere Beispiele findest du unter <a href=\"/lernen/einkommenselastizitaet\">Einkommens- und Kreuzpreiselastizität</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Vorzeichen:</strong> Normale Nachfrage hat η &lt; 0. Positive Werte bei der Preiselastizität sind ein Warnsignal für einen Rechenfehler (Ausnahme: Giffengut).</li><li><strong>Bezugsgröße:</strong> Immer durch den Ausgangswert teilen (oder durch den Mittelwert), nicht durch den neuen Wert.</li><li><strong>Umsatzprobe:</strong> Elastisch und Preiserhöhung: Umsatz sinkt. Unelastisch und Preiserhöhung: Umsatz steigt. Rechne den Umsatz einmal direkt nach.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Bogenelastizität</td><td>−0,5 (Ausgangswerte) · −0,58 (Mittelwerte)</td></tr><tr><td>2</td><td>Punktelastizität</td><td>−0,5 · −1,0 · −2,0</td></tr><tr><td>3</td><td>Einordnung, Umsatzmaximum</td><td>unelastisch · einheitselastisch · elastisch; Maximum bei 15 €</td></tr><tr><td>4</td><td>Preiserhöhung und Umsatz</td><td>(a) +640 € · (b) −960 €</td></tr><tr><td>5</td><td>Preissenkung um 5 %</td><td>(a) +4,5 % · (b) −2,625 %</td></tr><tr><td>6</td><td>Kreuzpreiselastizität</td><td>0,8 Substitute · −0,4 Komplemente</td></tr><tr><td>7</td><td>Einkommenselastizität</td><td>1,5 · 0,2 · −1,0</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Durch den neuen statt durch den Ausgangswert teilen. Die prozentuale Änderung bezieht sich auf den Wert vor der Änderung (oder auf den Mittelwert).",
+  "Das Vorzeichen weglassen und nicht mehr wissen, in welche Richtung die Menge reagiert. Bei der Kreuzpreiselastizität entscheidet das Vorzeichen zwischen Substitut und Komplement.",
+  "Die Steigung der Nachfragefunktion mit der Elastizität verwechseln. Auf einer Geraden ist die Steigung konstant, die Elastizität ändert sich mit jedem Punkt.",
+  "Aus „elastisch“ falsch auf den Umsatz schließen. Bei elastischer Nachfrage sinkt der Umsatz bei einer Preiserhöhung und steigt bei einer Preissenkung, bei unelastischer ist es umgekehrt.",
+  "Einkommens- und Preiselastizität vermischen. Bei der Einkommenselastizität steht die relative Einkommensänderung im Nenner, bei der Kreuzpreiselastizität der Preis des anderen Gutes."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Preiselastizität der Nachfrage?",
+   "a": "Teile die relative Mengenänderung durch die relative Preisänderung: η = \\( (\\text{x} \\div \\text{x}) \\div (\\text{p} \\div \\text{p}) \\). Bei einer linearen Nachfrage x = a − b·p ergibt sich im Punkt η = −\\( \\text{b} \\cdot \\text{p} \\div \\text{x} \\)."
+  },
+  {
+   "q": "Was bedeutet elastisch und unelastisch?",
+   "a": "Elastisch heißt |η| > 1: Die Menge reagiert prozentual stärker als der Preis. Unelastisch heißt |η| < 1: Die Menge reagiert schwächer. Bei |η| = 1 spricht man von einheitselastischer Nachfrage."
+  },
+  {
+   "q": "Wie wirkt eine Preisänderung auf den Umsatz?",
+   "a": "Bei unelastischer Nachfrage steigt der Umsatz mit dem Preis, bei elastischer sinkt er, und bei |η| = 1 bleibt er konstant. Dort, wo |η| = 1 ist, liegt bei linearer Nachfrage das Umsatzmaximum."
+  },
+  {
+   "q": "Was sagt die Kreuzpreiselastizität aus?",
+   "a": "Sie misst, wie die Nachfrage nach einem Gut auf die Preisänderung eines anderen Gutes reagiert. Positiv bedeutet Substitute, negativ Komplemente."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Bogen- und Punktelastizität?",
+   "a": "Die Bogenelastizität misst über eine diskrete Änderung zwischen zwei Punkten, die Punktelastizität gilt für eine unendlich kleine Änderung in einem Punkt und braucht die Ableitung der Nachfragefunktion."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Der Preis steigt um 10 %, die Menge sinkt um 5 %. Wie hoch ist die Preiselastizität?",
+   "o": [
+    "−2",
+    "−0,5",
+    "+0,5",
+    "−5"
+   ],
+   "r": 1,
+   "e": "η = \\( (- 5\\,\\%) \\div (+ 10\\,\\%) \\) = −0,5. Die Nachfrage ist unelastisch."
+  },
+  {
+   "q": "Bei x = 100 − 2p gilt bei p = 25 (x = 50): Wie hoch ist die Punktelastizität?",
+   "o": [
+    "−2",
+    "−0,5",
+    "−1",
+    "−25"
+   ],
+   "r": 2,
+   "e": "η = −\\( 2 \\cdot 25 \\div 50 \\) = −1. Hier ist die Nachfrage einheitselastisch und der Umsatz maximal."
+  },
+  {
+   "q": "Der Preis von Gut B steigt, die Nachfrage nach Gut A sinkt. Was gilt?",
+   "o": [
+    "Substitute, η positiv",
+    "Unabhängige Güter",
+    "Komplemente, η negativ",
+    "Inferiores Gut"
+   ],
+   "r": 2,
+   "e": "Die Kreuzpreiselastizität ist negativ, also sind A und B Komplemente."
+  }
+ ],
+ "verwandt": [
+  "preiselastizitaet",
+  "einkommenselastizitaet",
+  "angebot-und-nachfrage",
+  "preisdifferenzierung",
+  "preisstrategien"
+ ],
+ "ask": "die Preiselastizität – mit Übungsaufgaben zu Bogen- und Punktelastizität, Umsatzwirkung, Kreuzpreis- und Einkommenselastizität"
+}

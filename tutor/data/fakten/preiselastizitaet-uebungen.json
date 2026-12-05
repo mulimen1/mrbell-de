@@ -1,0 +1,212 @@
+{
+ "thema": "preiselastizitaet-uebungen",
+ "name": "Preiselastizität üben",
+ "kat": "Marketing",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "preiselastizitaet-uebungen-1",
+   "art": "definition",
+   "aussage": "Die (direkte) Preiselastizität der Nachfrage setzt die relative Mengenänderung eines Gutes ins Verhältnis zur auslösenden relativen Preisänderung desselben Gutes.",
+   "schlagworte": [
+    "Preiselastizität",
+    "Nachfrage"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-2",
+   "art": "formel",
+   "aussage": "Bogenelastizität: \\eta_{x,p} = \\frac{\\Delta x / x}{\\Delta p / p} (x = nachgefragte Menge, p = Preis).",
+   "schlagworte": [
+    "Bogenelastizität",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-3",
+   "art": "formel",
+   "aussage": "Punktelastizität: \\eta_{x,p} = \\frac{dx}{dp} \\cdot \\frac{p}{x}",
+   "schlagworte": [
+    "Punktelastizität",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Bei normal verlaufender Nachfrage ist die Elastizität negativ; oft wird sie mit -1 multipliziert, um positive Werte zu erhalten – dabei geht die Vorzeicheninformation verloren.",
+   "schlagworte": [
+    "Vorzeichen",
+    "Betrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-5",
+   "art": "zahl",
+   "aussage": "Umsatzwirkung einer Preiserhöhung: bei \\eta > -1 (|\\eta| < 1) steigt der Umsatz, bei \\eta = -1 bleibt er konstant, bei \\eta < -1 (|\\eta| > 1) sinkt er.",
+   "schlagworte": [
+    "Umsatz",
+    "elastisch",
+    "unelastisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Auf einer linearen Nachfragefunktion ist die Elastizität nicht konstant: ihr Betrag durchläuft alle Werte von 0 bis unendlich. Konstante Elastizität (isoelastisch) haben Kurven vom Typ x = b \\cdot p^{-\\eta}.",
+   "schlagworte": [
+    "lineare Nachfrage",
+    "isoelastisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-7",
+   "art": "formel",
+   "aussage": "Kreuzpreiselastizität: \\varepsilon_{x_1,p_2} = \\frac{dx_1}{dp_2} \\cdot \\frac{p_2}{x_1}; sie ist positiv bei Substitutionsgütern, negativ bei Komplementärgütern.",
+   "schlagworte": [
+    "Kreuzpreiselastizität",
+    "Substitute",
+    "Komplemente"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kreuzpreiselastizität der Nachfrage",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kreuzpreiselastizitaet-der-nachfrage-39667",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-8",
+   "art": "methode",
+   "aussage": "Bei der Bogenelastizität werden als Bezugswerte entweder die Ausgangswerte oder die Mittelwerte von Anfangs- und Endwert eingesetzt; in theoretischen Untersuchungen nutzt man meist die Punktelastizität.",
+   "schlagworte": [
+    "Bogenelastizität",
+    "Mittelwerte",
+    "Ausgangswerte"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Elastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/elastizitaet-33962",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-9",
+   "art": "zahl",
+   "aussage": "Der Elastizitätswert entspricht der Umsatzreaktion: `\\eta > -1` ↔ dU/dp > 0, `\\eta = -1` ↔ dU/dp = 0, `\\eta < -1` ↔ dU/dp < 0.",
+   "schlagworte": [
+    "Umsatz",
+    "dU/dp",
+    "Umsatzmaximum"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Superiore Güter haben eine Einkommenselastizität größer 1, relativ inferiore Güter kleiner 1, absolut inferiore Güter kleiner 0.",
+   "schlagworte": [
+    "superior",
+    "inferior",
+    "Güterarten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Einkommenselastizität der Nachfrage",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/einkommenselastizitaet-der-nachfrage-36835",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-11",
+   "art": "methode",
+   "aussage": "Wenn die Preiselastizität mit −1 multipliziert wird, gelten die Umsatzregeln in Beträgen: |η| < 1 unelastisch (Umsatz steigt bei Preiserhöhung), |η| = 1 Umsatz konstant, |η| > 1 elastisch (Umsatz sinkt).",
+   "schlagworte": [
+    "Betrag",
+    "elastisch",
+    "unelastisch"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preiselastizität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preiselastizitaet-41923",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Einteilung nach Gabler: \\eta > 1 superiore Güter (Luxusgüter); \\eta < 1 relativ inferiore Güter (Nachfrage steigt unterproportional); \\eta < 0 absolut inferiore Güter (Nachfrage sinkt).",
+   "schlagworte": [
+    "Luxusgut",
+    "superior",
+    "relativ inferior",
+    "absolut inferior"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Einkommenselastizität der Nachfrage",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/einkommenselastizitaet-der-nachfrage-36835",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-13",
+   "art": "abgrenzung",
+   "aussage": "Die Kreuzpreiselastizität misst dagegen die Mengenreaktion auf die Preisänderung eines anderen Gutes; sie ist positiv bei Substituten und negativ bei Komplementen.",
+   "schlagworte": [
+    "Kreuzpreiselastizität",
+    "Abgrenzung Elastizitäten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kreuzpreiselastizität der Nachfrage",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kreuzpreiselastizitaet-der-nachfrage-39667",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "preiselastizitaet-uebungen-14",
+   "art": "definition",
+   "aussage": "Die Nachfragefunktion ordnet dem Preis eines Gutes die nachgefragte Menge zu, wobei alle übrigen Einflussgrößen konstant gehalten werden (ceteris paribus).",
+   "schlagworte": [
+    "Nachfragefunktion",
+    "ceteris paribus"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Nachfragefunktion",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/nachfragefunktion-39785",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

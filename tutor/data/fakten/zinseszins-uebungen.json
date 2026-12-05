@@ -1,0 +1,187 @@
+{
+ "thema": "zinseszins-uebungen",
+ "name": "Zinseszins üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "zinseszins-uebungen-1",
+   "art": "definition",
+   "aussage": "Zinseszinsen entstehen, wenn bereits aufgelaufene Zinsen dem Kapital zugeschlagen und selbst wieder verzinst werden.",
+   "schlagworte": [
+    "Zinseszins",
+    "Verzinsung der Zinsen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinseszinsen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinseszinsen-47342",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-2",
+   "art": "zahl",
+   "aussage": "Beispiel: 10.000 Geldeinheiten zu 4 % über 10 Jahre mit Zinseszins ergeben 10.000 \\cdot 1{,}04^{10} = 14.802{,}44 (Gabler nennt 14.802,40).",
+   "schlagworte": [
+    "Beispiel",
+    "Aufzinsungsfaktor 1,04^10"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinseszinsen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinseszinsen-47342",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-3",
+   "art": "formel",
+   "aussage": "Endkapital bei Zinseszins: K_n = K_0 \\cdot q^n mit q = 1 + \\frac{p}{100} (p: Zinssatz in %, K_0: Anfangskapital, n: Laufzeit in Jahren).",
+   "schlagworte": [
+    "Endkapital",
+    "Zinsfaktor",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinsrechnung-50401",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Einfache Verzinsung (Zinsen werden nicht mitverzinst) und Zinseszinsrechnung sind zu unterscheiden; die Zinseszinsrechnung ist die übliche Verzinsung bei Banken und Geschäftsleuten.",
+   "schlagworte": [
+    "einfache Zinsen",
+    "Zinseszinsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zinsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zinsrechnung-50401",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-5",
+   "art": "definition",
+   "aussage": "Der Endwert ist der zukünftige Wert einer Zahlung, die für n Jahre zum Zinssatz i angelegt wird; er umfasst die ursprüngliche Zahlung zuzüglich Zinsen und Zinseszinsen. Gegenbegriff ist der Barwert.",
+   "schlagworte": [
+    "Endwert",
+    "Zukunftswert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Endwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/endwert-53799",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-6",
+   "art": "definition",
+   "aussage": "Der Barwert ist der heutige Wert zukünftiger Zahlungen bei einer angenommenen Verzinsung; je später eine Zahlung fällig ist und je höher der Zinssatz, desto niedriger ist ceteris paribus ihr Barwert.",
+   "schlagworte": [
+    "Barwert",
+    "Gegenwartswert",
+    "Abzinsung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Barwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/barwert-27685",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-7",
+   "art": "formel",
+   "aussage": "Diskontierung (Abzinsung): `K_0 = \\frac{K_n}{q^n}`; `\\frac{1}{q^n}` heißt Diskontierungs- bzw. Abzinsungsfaktor. Die Abzinsung macht zu verschiedenen Zeitpunkten fällige Beträge vergleichbar.",
+   "schlagworte": [
+    "Diskontierung",
+    "Abzinsungsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-8",
+   "art": "formel",
+   "aussage": "Einfache Verzinsung (Zinsen werden nicht mitverzinst): `K_n = K_0 \\cdot (1 + n \\cdot i)` mit `i = \\frac{p}{100}`.",
+   "schlagworte": [
+    "einfache Verzinsung",
+    "lineare Verzinsung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-9",
+   "art": "formel",
+   "aussage": "Unterjährige Verzinsung mit m Zinsperioden pro Jahr: `K_n = K_0 \\cdot (1 + \\frac{i}{m})^{m \\cdot n}`; effektiver Jahreszins `i_{\\text{eff}} = (1 + \\frac{i}{m})^m - 1`.",
+   "schlagworte": [
+    "unterjährige Verzinsung",
+    "effektiver Jahreszins"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-10",
+   "art": "zahl",
+   "aussage": "Beispiel: 10.000 € zu 3 % über 5 Jahre ergeben mit Zinseszins `10.000 \\cdot 1{,}03^5 = 11.592{,}74` €, bei einfacher Verzinsung `10.000 \\cdot (1 + 5 \\cdot 0{,}03) = 11.500{,}00` €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Vergleich"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-11",
+   "art": "zahl",
+   "aussage": "Beispiel: Ein Nominalzins von 5 % bei monatlicher Verzinsung entspricht einem effektiven Jahreszins von rund 5,12 %, bei stetiger Verzinsung von rund 5,13 %; ein Nominalzins von 4 % bei vierteljährlicher Verzinsung rund 4,06 %.",
+   "schlagworte": [
+    "effektiver Jahreszins",
+    "Rechenbeispiel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-12",
+   "art": "formel",
+   "aussage": "Laufzeit bei Zinseszins: `n = \\frac{\\ln(K_n / K_0)}{\\ln q}`; bei 6 % verdoppelt sich ein Kapital in `\\frac{\\ln 2}{\\ln 1{,}06} \\approx 11{,}90` Jahren. Die Faustregel „72 geteilt durch Zinssatz in Prozent“ liefert näherungsweise 12 Jahre.",
+   "schlagworte": [
+    "Laufzeit",
+    "Verdopplung",
+    "72er-Regel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zinseszins-uebungen-13",
+   "art": "methode",
+   "aussage": "Laufzeit und Zinssatz bei Zinseszins: n = \\frac{\\ln(K_n/K_0)}{\\ln q} bzw. q = \\sqrt[n]{K_n/K_0}.",
+   "schlagworte": [
+    "Umstellen",
+    "Logarithmus"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  }
+ ]
+}

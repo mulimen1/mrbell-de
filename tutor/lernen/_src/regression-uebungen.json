@@ -1,0 +1,115 @@
+{
+ "slug": "regression-uebungen",
+ "name": "Lineare Regression Übungen",
+ "title": "Lineare Regression berechnen: Übungen mit Lösungen",
+ "meta": "Lineare Regression berechnen: 6 Aufgaben mit Lösung – Steigung, Achsenabschnitt, Arbeitstabelle, Prognose, R² und Korrelationskoeffizient. Kostenlos.",
+ "h1": "Lineare Regression berechnen: Übungen mit Lösungen",
+ "kurz": "Bei der linearen Regression berechnest du mit der Methode der kleinsten Quadrate die Gerade ŷ = a + b · x, die am besten zu deinen Datenpunkten passt. Die Steigung b ist Kovarianz geteilt durch Varianz von x, der Achsenabschnitt a ergibt sich aus den Mittelwerten. Hier findest du 6 Aufgaben mit Lösung: Arbeitstabelle, Prognose, Bestimmtheitsmaß R², Korrelationskoeffizient nach Bravais-Pearson und Interpretation.",
+ "keywords": [
+  "Lineare Regression Aufgaben mit Lösungen",
+  "Lineare Regression berechnen Beispiel",
+  "Regressionsgerade berechnen Übung",
+  "Methode der kleinsten Quadrate Aufgabe",
+  "Bestimmtheitsmaß berechnen",
+  "Korrelationskoeffizient Bravais-Pearson Aufgabe",
+  "Steigung und Achsenabschnitt berechnen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln und die Arbeitstabelle",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/regression\">Lineare Regression</a>. Für die Aufgaben brauchst du nur diese Bausteine. Gesucht ist die Gerade \\( \\hat{y} = a + b \\cdot x \\), bei der die Summe der quadrierten senkrechten Abweichungen aller Punkte am kleinsten ist (Methode der kleinsten Quadrate).</p><div class=\"formel\">\\( b = \\frac{n \\cdot \\sum xy - \\sum x \\cdot \\sum y}{n \\cdot \\sum x^2 - (\\sum x)^2} \\qquad a = \\bar{y} - b \\cdot \\bar{x} \\)</div><div class=\"formel\">\\( r = \\frac{n \\cdot \\sum xy - \\sum x \\cdot \\sum y}{\\sqrt{\\left(n \\cdot \\sum x^2 - (\\sum x)^2\\right) \\cdot \\left(n \\cdot \\sum y^2 - (\\sum y)^2\\right)}} \\qquad R^2 = r^2 \\)</div><table><thead><tr><th>Größe</th><th>Bedeutung</th></tr></thead><tbody><tr><td>b (Steigung)</td><td>Um so viele Einheiten ändert sich y im Schnitt, wenn x um 1 steigt</td></tr><tr><td>a (Achsenabschnitt)</td><td>Geschätzter y-Wert bei x = 0</td></tr><tr><td>r (Korrelationskoeffizient)</td><td>Stärke und Richtung des linearen Zusammenhangs, zwischen −1 und +1</td></tr><tr><td>R² (Bestimmtheitsmaß)</td><td>Anteil der Streuung von y, den die Gerade erklärt, zwischen 0 und 1</td></tr></tbody></table><p>Alle Summen holst du dir aus einer Arbeitstabelle mit den Spalten x, y, x · y, x² und y². Die Spalte y² brauchst du erst für r und R². Ob du mit den Summenformeln oder mit den Abweichungen vom Mittelwert rechnest, ist Geschmackssache; beide führen zum selben Ergebnis. Die Verbindung zur Streuung findest du unter <a href=\"/lernen/varianz-standardabweichung\">Varianz und Standardabweichung</a>.</p><div class=\"merke\">Die Regressionsgerade geht immer durch den Schwerpunkt \\( (\\bar{x}, \\bar{y}) \\). Das ist deine Kontrolle für den Achsenabschnitt.</div>"
+  },
+  {
+   "h2": "Gerade und Prognose (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Onlineshop hat in fünf Monaten unterschiedlich viel für Werbung ausgegeben (x, in 1.000 €) und dabei folgenden Umsatz erzielt (y, in 1.000 €): 1 → 12, 2 → 15, 3 → 20, 4 → 22, 5 → 31. Bestimme die Regressionsgerade.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst die Arbeitstabelle:</p><table><thead><tr><th>Werbung x</th><th>Umsatz y</th><th>x · y</th><th>x²</th><th>y²</th></tr></thead><tbody><tr><td>1</td><td>12</td><td>12</td><td>1</td><td>144</td></tr><tr><td>2</td><td>15</td><td>30</td><td>4</td><td>225</td></tr><tr><td>3</td><td>20</td><td>60</td><td>9</td><td>400</td></tr><tr><td>4</td><td>22</td><td>88</td><td>16</td><td>484</td></tr><tr><td>5</td><td>31</td><td>155</td><td>25</td><td>961</td></tr><tr><td><strong>15</strong></td><td><strong>100</strong></td><td><strong>345</strong></td><td><strong>55</strong></td><td><strong>2.214</strong></td></tr></tbody></table><div class=\"formel\">\\( b = \\frac{5 \\cdot 345 - 15 \\cdot 100}{5 \\cdot 55 - 15^2} = \\frac{225}{50} = 4{,}50 \\)</div><div class=\"formel\">\\( a = 20 - 4{,}50 \\cdot 3 = 6{,}50 \\)</div><p>Die Gerade lautet \\( \\hat{y} = 6{,}50 + 4{,}50 \\cdot x \\). Je 1.000 € zusätzlicher Werbung steigt der Umsatz im Schnitt um 4,5 Tsd. €.</p></div><h3>Aufgabe 2</h3><p>Prognostiziere mit der Gerade aus Aufgabe 1 den Umsatz bei Werbeausgaben von 6.000 € und deute den Achsenabschnitt.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\hat{y}(6) = 6{,}50 + 4{,}50 \\cdot 6 = 33{,}50 \\), also 33.500 € Umsatz.</p><p>Der Achsenabschnitt sagt 6.500 € Umsatz ohne Werbung voraus. Bei x = 0 liegt aber kein Beobachtungswert, deshalb ist das nur ein rechnerischer Wert. Dasselbe Problem hat die Prognose für x = 10 (51.500 €): Sie liegt weit außerhalb des beobachteten Bereichs von 1 bis 5 und ist unsicher. Prognosen sind nur innerhalb des Datenbereichs (Interpolation) verlässlich.</p></div>"
+  },
+  {
+   "h2": "Bestimmtheitsmaß und Korrelation (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne für die Daten aus Aufgabe 1 den Korrelationskoeffizienten nach Bravais-Pearson und das Bestimmtheitsmaß. Wie stark ist der Zusammenhang?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Aus der Arbeitstabelle kennst du die Summen. Zähler und die beiden Nennerteile:</p><table><thead><tr><th>Teil</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Zähler</td><td>5 × 345 − 15 × 100</td><td>225</td></tr><tr><td>Nenner x</td><td>5 × 55 − 15²</td><td>50</td></tr><tr><td>Nenner y</td><td>5 × 2.214 − 100²</td><td>1.070</td></tr></tbody></table><div class=\"formel\">\\( r = \\frac{225}{\\sqrt{50 \\cdot 1.070}} = 0{,}9728 \\qquad R^2 = r^2 = 0{,}9463 \\)</div><p>Es besteht ein sehr starker positiver linearer Zusammenhang. Etwa 94,6 % der Streuung des Umsatzes erklärt die Werbung, die übrigen 5,4 % gehen auf andere Einflüsse zurück. Mehr zum Koeffizienten findest du unter <a href=\"/lernen/korrelation\">Korrelation</a>.</p><p>Ein hohes r belegt noch keine Ursache: Die Werbung kann den Umsatz treiben, aber auch umgekehrt oder beide hängen an einem dritten Faktor wie der Saison.</p></div>"
+  },
+  {
+   "h2": "Negativer Zusammenhang (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Bäcker testet fünf Tage lang verschiedene Preise für ein Brot (x, in €) und zählt den Absatz (y, in Stück): 2 → 100, 3 → 90, 4 → 75, 5 → 65, 6 → 45. Bestimme Gerade, r und R², und schätze den Absatz bei einem Preis von 4,50 €.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Preis x</th><th>Absatz y</th><th>x · y</th><th>x²</th><th>y²</th></tr></thead><tbody><tr><td>2</td><td>100</td><td>200</td><td>4</td><td>10.000</td></tr><tr><td>3</td><td>90</td><td>270</td><td>9</td><td>8.100</td></tr><tr><td>4</td><td>75</td><td>300</td><td>16</td><td>5.625</td></tr><tr><td>5</td><td>65</td><td>325</td><td>25</td><td>4.225</td></tr><tr><td>6</td><td>45</td><td>270</td><td>36</td><td>2.025</td></tr><tr><td><strong>20</strong></td><td><strong>375</strong></td><td><strong>1.365</strong></td><td><strong>90</strong></td><td><strong>29.975</strong></td></tr></tbody></table><div class=\"formel\">\\( b = \\frac{5 \\cdot 1.365 - 20 \\cdot 375}{5 \\cdot 90 - 20^2} = \\frac{−675}{50} = −13{,}50 \\qquad a = 75 - (−13{,}50) \\cdot 4 = 129 \\)</div><div class=\"formel\">\\( r = \\frac{−675}{\\sqrt{50 \\cdot 9.250}} = −0{,}9925 \\qquad R^2 = 0{,}9851 \\)</div><p>Jeder Euro mehr beim Preis senkt den Absatz im Schnitt um 13,5 Stück. Das Vorzeichen von r ist negativ wie das von b. Prognose: \\( \\hat{y}(4{,}5) = 129 - 13{,}5 \\cdot 4{,}5 = 68{,}25 \\), also etwa 68 Brote.</p></div>"
+  },
+  {
+   "h2": "Kostenauflösung mit Regression (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Betrieb hat in sechs Monaten folgende Mengen (Stück) und Gesamtkosten (€) beobachtet: 10 → 1.900, 20 → 2.300, 30 → 2.550, 40 → 2.850, 50 → 3.200, 60 → 3.400. Löse die Kosten in fixe und variable Bestandteile auf und prognostiziere die Kosten für 70 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Die Steigung ist der variable Kostensatz, der Achsenabschnitt die Fixkosten.</p><table><thead><tr><th>Menge x</th><th>Kosten y</th><th>x · y</th><th>x²</th><th>y²</th></tr></thead><tbody><tr><td>10</td><td>1.900</td><td>19.000</td><td>100</td><td>3.610.000</td></tr><tr><td>20</td><td>2.300</td><td>46.000</td><td>400</td><td>5.290.000</td></tr><tr><td>30</td><td>2.550</td><td>76.500</td><td>900</td><td>6.502.500</td></tr><tr><td>40</td><td>2.850</td><td>114.000</td><td>1.600</td><td>8.122.500</td></tr><tr><td>50</td><td>3.200</td><td>160.000</td><td>2.500</td><td>10.240.000</td></tr><tr><td>60</td><td>3.400</td><td>204.000</td><td>3.600</td><td>11.560.000</td></tr><tr><td><strong>210</strong></td><td><strong>16.200</strong></td><td><strong>619.500</strong></td><td><strong>9.100</strong></td><td><strong>45.325.000</strong></td></tr></tbody></table><div class=\"formel\">\\( b = \\frac{6 \\cdot 619.500 - 210 \\cdot 16.200}{6 \\cdot 9.100 - 210^2} = \\frac{315.000}{10.500} = 30 \\qquad a = 2.700 - 30 \\cdot 35 = 1.650 \\)</div><p>Variable Kosten: 30,00 € je Stück. Fixkosten: 1.650 €. Prognose für 70 Stück: 1.650 + 30 × 70 = <strong>3.750 €</strong>. Mit R² = 0,9937 passt die Gerade sehr gut zu den Daten. Dieses Verfahren ist genauer als die Rechnung mit nur zwei Monaten, weil es alle Beobachtungen nutzt (siehe <a href=\"/lernen/fixe-und-variable-kosten\">Fixe und variable Kosten</a>).</p></div>"
+  },
+  {
+   "h2": "Von r zur Steigung (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Für Preis (x) und Absatz (y) eines Produkts sind gegeben: \\( \\bar{x} = 10 \\) €, \\( \\bar{y} = 100 \\) Stück, \\( s_x = 2 \\) €, \\( s_y = 10 \\) Stück und \\( r = −0{,}8 \\). Bestimme die Regressionsgerade, R² und den Absatz bei 12 €.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Mit \\( b = r \\cdot \\frac{s_y}{s_x} \\) brauchst du keine Arbeitstabelle:</p><div class=\"formel\">\\( b = −0{,}8 \\cdot \\frac{10}{2} = −4 \\qquad a = 100 - (−4) \\cdot 10 = 140 \\qquad R^2 = (−0{,}8)^2 = 0{,}64 \\)</div><p>Gerade: \\( \\hat{y} = 140 - 4 \\cdot x \\). Bei 12 € ergibt sich 140 − 4 × 12 = <strong>92 Stück</strong>. Das Bestimmtheitsmaß ist mit 64 % deutlich kleiner als |r| = 0,8: Der Zusammenhang ist solide, aber ein gutes Drittel der Streuung bleibt unerklärt. Ein negatives R² gibt es nicht, weil R² das Quadrat von r ist.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Schwerpunkt:</strong> Setze \\( \\bar{x} \\) in die Gerade ein, es muss \\( \\bar{y} \\) herauskommen.</li><li><strong>Vorzeichen:</strong> Steigung b und Korrelationskoeffizient r haben immer dasselbe Vorzeichen.</li><li><strong>Wertebereich:</strong> r liegt zwischen −1 und +1, R² zwischen 0 und 1. Alles andere ist ein Rechenfehler.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Gerade mit Arbeitstabelle</td><td>ŷ = 6,5 + 4,5 · x</td></tr><tr><td>2</td><td>Prognose bei x = 6</td><td>33,5 Tsd. €</td></tr><tr><td>3</td><td>r und R²</td><td>r = 0,9728 · R² = 0,9463</td></tr><tr><td>4</td><td>Preis und Absatz</td><td>ŷ = 129 − 13,5 · x · r = −0,9925</td></tr><tr><td>5</td><td>Kostenauflösung</td><td>Fix 1.650 € · variabel 30,00 € · 70 Stück 3.750 €</td></tr><tr><td>6</td><td>Von r zur Steigung</td><td>b = −4 · a = 140 · R² = 0,64 · 12 € → 92 Stück</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "x und y vertauschen. Die erklärte Größe (z. B. Umsatz) ist y, die erklärende (z. B. Werbung) ist x. Mit vertauschten Rollen entsteht eine andere Gerade.",
+  "Den Achsenabschnitt falsch berechnen, weil das Vorzeichen von b fehlt: Bei negativer Steigung wird aus a = ȳ − b · x̄ ein Pluszeichen.",
+  "In der Arbeitstabelle (Σx)² mit Σx² verwechseln. Σx² ist die Summe der Quadrate, (Σx)² das Quadrat der Summe.",
+  "Weit außerhalb des Datenbereichs prognostizieren. Die Gerade gilt nur dort verlässlich, wo Beobachtungen vorliegen.",
+  "Aus einem hohen r auf Ursache und Wirkung schließen. Korrelation zeigt nur den linearen Zusammenhang, nicht die Kausalität."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Steigung einer Regressionsgeraden?",
+   "a": "Mit der Formel b = Zähler (n · Σxy − Σx · Σy) geteilt durch Nenner (n · Σx² − (Σx)²). Die Summen holst du dir aus einer Arbeitstabelle. Gleichwertig ist b = Kovarianz von x und y geteilt durch die Varianz von x."
+  },
+  {
+   "q": "Wie berechnet man den Achsenabschnitt?",
+   "a": "Mit a = ȳ − b · x̄. Die Regressionsgerade geht immer durch den Schwerpunkt der Daten, also setzt du die beiden Mittelwerte und die Steigung ein."
+  },
+  {
+   "q": "Was sagt das Bestimmtheitsmaß R² aus?",
+   "a": "R² gibt an, welcher Anteil der Streuung von y durch die Regressionsgerade erklärt wird. Es liegt zwischen 0 und 1; bei R² = 0,9 sind 90 % der Streuung erklärt. In der einfachen linearen Regression ist R² das Quadrat des Korrelationskoeffizienten."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen r und R²?",
+   "a": "r zeigt Stärke und Richtung des linearen Zusammenhangs und liegt zwischen −1 und +1. R² ist das Quadrat von r, hat also kein Vorzeichen und gibt den erklärten Anteil der Streuung an."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Der Korrelationskoeffizient beträgt r = −0,9. Wie hoch ist das Bestimmtheitsmaß?",
+   "o": [
+    "−0,81",
+    "0,9",
+    "0,81",
+    "−0,9"
+   ],
+   "r": 2,
+   "e": "R² = r² = (−0,9)² = 0,81. Ein Quadrat ist nie negativ."
+  },
+  {
+   "q": "Es gilt b = 2, x̄ = 5 und ȳ = 30. Wie groß ist der Achsenabschnitt a?",
+   "o": [
+    "20",
+    "40",
+    "25",
+    "10"
+   ],
+   "r": 0,
+   "e": "a = ȳ − b · x̄ = 30 − 2 · 5 = 20."
+  },
+  {
+   "q": "Ein Bestimmtheitsmaß von 0,64 bedeutet:",
+   "o": [
+    "64 % der Datenpunkte liegen auf der Geraden",
+    "Die Steigung beträgt 0,64",
+    "Der Korrelationskoeffizient beträgt 0,64",
+    "Die Gerade erklärt 64 % der Streuung von y"
+   ],
+   "r": 3,
+   "e": "R² ist der Anteil der Streuung von y, der durch die Regression erklärt wird. Hier gilt r = 0,8, nicht 0,64."
+  }
+ ],
+ "verwandt": [
+  "regression",
+  "korrelation",
+  "varianz-standardabweichung",
+  "fixe-und-variable-kosten",
+  "hypothesentest"
+ ],
+ "ask": "die lineare Regression – mit Übungsaufgaben zu Arbeitstabelle, Prognose, Bestimmtheitsmaß und Korrelationskoeffizient"
+}

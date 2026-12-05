@@ -1,0 +1,194 @@
+{
+ "thema": "tilgungsplan-uebungen",
+ "name": "Tilgungsplan üben",
+ "kat": "Finanzierung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "tilgungsplan-uebungen-1",
+   "art": "definition",
+   "aussage": "Ein Tilgungsplan ist die zahlenmäßige Darstellung des Rückzahlungsvorgangs einer Schuld (z. B. Darlehen oder Anleihe), die in Teilbeträgen, den Tilgungsraten, zurückgezahlt wird.",
+   "schlagworte": [
+    "Tilgungsplan",
+    "Tilgungsrate",
+    "Rückzahlung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Tilgungsplan",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/tilgungsplan-47815",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-2",
+   "art": "methode",
+   "aussage": "Die Tilgungsrechnung (Teilgebiet der Finanzmathematik) ermittelt Tilgungsdauer, Restschuld am Ende jedes Jahres, Zinsen, Tilgungsrate und Annuität; zusammen ergeben diese Größen den Tilgungsplan.",
+   "schlagworte": [
+    "Tilgungsrechnung",
+    "Restschuld",
+    "Annuität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Tilgungsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/tilgungsrechnung-48482/version-189233",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-3",
+   "art": "definition",
+   "aussage": "Die Annuität ist die vereinbarte jährliche, gleichbleibende Rate für eine Kapitalschuld und setzt sich aus Zins- und Tilgungsanteil zusammen: Annuität = Zinsen + Tilgung.",
+   "schlagworte": [
+    "Annuität",
+    "Zinsanteil",
+    "Tilgungsanteil"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätendarlehen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetendarlehen-52796",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-4",
+   "art": "abgrenzung",
+   "aussage": "Beim Annuitätendarlehen sinkt mit der laufenden Tilgung die zinspflichtige Schuld: Der Zinsanteil nimmt ab, der Tilgungsanteil steigt um die ersparten Zinsen.",
+   "schlagworte": [
+    "ersparte Zinsen",
+    "Annuitätendarlehen"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätendarlehen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetendarlehen-52796",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-5",
+   "art": "formel",
+   "aussage": "Zinsen der Periode t: Z_t = i \\cdot R_{t-1}; Tilgung: T_t = A - Z_t; Restschuld: R_t = R_{t-1} - T_t (A: Annuität, R: Restschuld, i: Zinssatz).",
+   "schlagworte": [
+    "Zinsanteil",
+    "Restschuld",
+    "Plan"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-6",
+   "art": "formel",
+   "aussage": "Annuität bei Darlehen S_0, Zinsfaktor q = 1 + i und n Jahren: A = S_0 \\cdot \\frac{q^n \\cdot (q - 1)}{q^n - 1}",
+   "schlagworte": [
+    "Annuitätenformel",
+    "Wiedergewinnungsfaktor"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-7",
+   "art": "definition",
+   "aussage": "Die Tilgungsrate ist der Betrag, der zur Rückzahlung einer nicht auf einmal getilgten Schuld fortlaufend in bestimmten Zeitabschnitten an den Kreditgeber gezahlt wird; Tilgungsrate und Zinsbetrag ergeben zusammen die Annuität.",
+   "schlagworte": [
+    "Tilgungsrate",
+    "Annuität"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Tilgungsrate",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/tilgungsrate-50541",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Anfangstilgung ist der Tilgungsanteil im ersten Jahr; nur in diesem Jahr entspricht der Tilgungsanteil dem vereinbarten Tilgungssatz, danach steigt er beim Annuitätendarlehen.",
+   "schlagworte": [
+    "Anfangstilgung",
+    "Tilgungssatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anfangstilgung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anfangstilgung-52791",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-9",
+   "art": "abgrenzung",
+   "aussage": "Das Annuitätendarlehen hat für den Schuldner den Vorteil einer konstanten Liquiditätsbelastung; weil die Schuld später zurückgeführt wird, zahlt er insgesamt aber mehr Zinsen als bei einem Ratenkredit.",
+   "schlagworte": [
+    "Annuitätendarlehen",
+    "Ratenkredit",
+    "Zinslast"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuität",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaet-27107",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-10",
+   "art": "abgrenzung",
+   "aussage": "Die vertraglich vereinbarte Annuität gilt nur für die Zeit der Sollzinsbindung (anfängliche Annuität); eine zu Beginn genannte Darlehenslaufzeit stimmt nur, wenn die Konditionen über die gesamte Laufzeit gleich bleiben.",
+   "schlagworte": [
+    "Sollzinsbindung",
+    "anfängliche Annuität",
+    "Laufzeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätendarlehen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetendarlehen-52796",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-11",
+   "art": "zahl",
+   "aussage": "Beispiel Annuitätentilgung: 100.000 €, 5 %, 5 Jahre ergibt `A = 23.097{,}48` €; Jahr 1: Zinsen 5.000,00 €, Tilgung 18.097,48 €, Restschuld 81.902,52 €; Zinsen insgesamt 15.487,40 €.",
+   "schlagworte": [
+    "Rechenbeispiel",
+    "Annuität"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Eine Schuld kann in einem Betrag oder nach einem festgesetzten Plan in mehreren Teilbeträgen zurückgezahlt werden; Höhe und Fälligkeit der Tilgungsraten sind in der Finanzplanung über einen Tilgungsplan zu berücksichtigen.",
+   "schlagworte": [
+    "Tilgung",
+    "Finanzplanung",
+    "endfällig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Tilgung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/tilgung-48070",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "tilgungsplan-uebungen-13",
+   "art": "formel",
+   "aussage": "Tilgungsplan beim Annuitätendarlehen: Zinsanteil `Z_t = i \\cdot RS_{t-1}`, Tilgungsanteil `T_t = A - Z_t`, neue Restschuld `RS_t = RS_{t-1} - T_t`.",
+   "schlagworte": [
+    "Tilgungsplan",
+    "Zinsanteil",
+    "Tilgungsanteil"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  }
+ ]
+}

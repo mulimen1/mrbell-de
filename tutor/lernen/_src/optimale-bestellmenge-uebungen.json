@@ -1,0 +1,116 @@
+{
+ "slug": "optimale-bestellmenge-uebungen",
+ "name": "Optimale Bestellmenge Übungen",
+ "title": "Optimale Bestellmenge berechnen: Übungen mit Lösungen",
+ "meta": "Optimale Bestellmenge (Andler) berechnen: 7 Klausuraufgaben mit Lösung – Bestellhäufigkeit, Bestellzyklus, Kosten im Optimum, Meldebestand. Kostenlos.",
+ "h1": "Optimale Bestellmenge (Andler): Übungen mit Lösungen",
+ "kurz": "Die optimale Bestellmenge liegt dort, wo die Summe aus Bestell- und Lagerkosten am kleinsten ist; nach Andler gilt: Q ist die Wurzel aus 2 × Jahresbedarf × Kosten je Bestellung geteilt durch Preis × Lagerkostensatz. Hier findest du 7 Klausuraufgaben mit vollständiger Lösung: von der Andler-Formel über Bestellhäufigkeit, Bestellzyklus und die Gleichheit der Kosten im Optimum bis zum Meldebestand mit Sicherheitsbestand und den Annahmen des Modells.",
+ "keywords": [
+  "optimale Bestellmenge berechnen",
+  "Andlersche Formel Übung",
+  "optimale Bestellmenge Aufgaben mit Lösungen",
+  "Andler Formel Beispiel",
+  "Bestellhäufigkeit berechnen",
+  "Meldebestand berechnen Aufgabe",
+  "Bestellkosten Lagerkosten Optimum",
+  "optimale Bestellmenge Klausur"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Herleitung und die Grafik der Kostenkurven findest du auf der Seite <a href=\"/lernen/optimale-bestellmenge\">Optimale Bestellmenge</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Optimale Bestellmenge (Andler)</td><td>Q = Wurzel aus (2 × M × KB / (p × i))</td></tr><tr><td>Lagerkosten je Stück und Jahr</td><td>p × i</td></tr><tr><td>Bestellungen pro Jahr</td><td>n = M / Q</td></tr><tr><td>Bestellzyklus (Bestellintervall)</td><td>t = 360 / n Tage</td></tr><tr><td>Jährliche Bestellkosten</td><td>n × KB</td></tr><tr><td>Jährliche Lagerkosten</td><td>Q / 2 × p × i</td></tr><tr><td>Meldebestand</td><td>MB = SB + Tagesverbrauch × Wiederbeschaffungszeit</td></tr><tr><td>Höchstbestand</td><td>SB + Q</td></tr></tbody></table><p>Dabei ist M der Jahresbedarf, KB sind die Kosten je Bestellung, p der Einstandspreis je Stück und i der Lagerkostensatz als Dezimalzahl. Steht der Satz in Prozent, lautet die Formel Q = Wurzel aus (200 × M × KB / (p × Satz in %)). Beide Schreibweisen liefern dasselbe Ergebnis.</p><div class=\"merke\">Im Optimum sind die jährlichen Bestellkosten genau so hoch wie die jährlichen Lagerkosten. Diese Eigenschaft ist deine beste Probe für jede Andler-Aufgabe.</div>"
+  },
+  {
+   "h2": "Andlersche Formel, Bestellhäufigkeit und Bestellzyklus (Aufgaben 1–2)",
+   "html": "<p>Ein Großhändler für Büromaterial verbraucht von einem Artikel 3.600 Stück im Jahr. Der Einstandspreis beträgt 20 € je Stück, jede Bestellung verursacht fixe Kosten von 50 €. Für das Lager rechnet das Unternehmen mit einem Lagerkostensatz von 20 % des Einstandspreises pro Jahr. Der Verbrauch ist gleichmäßig, das Jahr hat 360 Tage.</p><h3>Aufgabe 1</h3><p>Berechne die optimale Bestellmenge.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Zuerst die Lagerkosten je Stück und Jahr: 20 × 0,20 = 4 €. Dann in die Andler-Formel einsetzen:</p><p>Q = √(\\( 2 \\cdot 3.600 \\cdot 50 \\div 4 \\)) = √90.000 = <strong>300 Stück</strong>.</p><p>Gleiches Ergebnis mit dem Satz in Prozent: √(\\( 200 \\cdot 3.600 \\cdot 50 \\div (20 \\cdot 20) \\)) = 300 Stück.</p></div><h3>Aufgabe 2</h3><p>Wie viele Bestellungen fallen pro Jahr an, und in welchem Abstand wird bestellt?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bestellhäufigkeit \\( \\text{n} = 3.600 \\div 300 \\) = <strong>12 Bestellungen</strong> pro Jahr. Bestellzyklus \\( \\text{t} = 360 \\div 12 \\) = <strong>30 Tage</strong>. Es wird also einmal im Monat eine Lieferung von 300 Stück bestellt.</p></div>"
+  },
+  {
+   "h2": "Lager- und Bestellkosten im Optimum (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Berechne für den Artikel aus Aufgabe 1 die jährlichen Bestell- und Lagerkosten bei der optimalen Menge. Vergleiche sie mit den Bestellmengen 150 und 600 Stück.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bestellkosten = 12 × 50 = <strong>600 €</strong>. \\( \\text{Lagerkosten} = 300 \\div 2 \\cdot 4 \\) = <strong>600 €</strong>. Beide sind gleich groß, die Summe beträgt 1.200 €.</p><table><thead><tr><th>Bestellmenge</th><th>Bestellungen</th><th>Bestellkosten</th><th>Lagerkosten</th><th>Summe</th></tr></thead><tbody><tr><td>150</td><td>24</td><td>1.200 €</td><td>300 €</td><td>1.500 €</td></tr><tr><td>300 (Optimum)</td><td>12</td><td>600 €</td><td>600 €</td><td>1.200 €</td></tr><tr><td>600</td><td>6</td><td>300 €</td><td>1.200 €</td><td>1.500 €</td></tr></tbody></table><p>Halbe und doppelte Menge kosten beide 1.500 €, also 25 % mehr als das Optimum. Die Kostenkurve ist um das Optimum flach: Eine kleine Abweichung von der Andler-Menge schadet kaum, eine starke dagegen spürbar.</p></div><div class=\"merke\">Stimmen Bestell- und Lagerkosten bei deinem Q nicht überein, hast du dich verrechnet. Die Gleichheit gilt nur im Optimum, nicht bei anderen Mengen.</div>"
+  },
+  {
+   "h2": "Meldebestand mit Sicherheitsbestand (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Die Lieferzeit (Wiederbeschaffungszeit) beträgt 8 Tage, der Sicherheitsbestand 60 Stück. Berechne Tagesverbrauch, Meldebestand, Höchstbestand und durchschnittlichen Lagerbestand. Wie viel kostet der Sicherheitsbestand im Jahr?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>Tagesverbrauch</td><td>\\( 3.600 \\div 360 \\)</td><td>10 Stück</td></tr><tr><td>Meldebestand</td><td>60 + 10 × 8</td><td>140 Stück</td></tr><tr><td>Höchstbestand</td><td>60 + 300</td><td>360 Stück</td></tr><tr><td>Durchschnittlicher Lagerbestand</td><td>\\( 300 \\div 2 + 60 \\)</td><td>210 Stück</td></tr><tr><td>Kosten des Sicherheitsbestands</td><td>60 × 4</td><td>240 €</td></tr></tbody></table><p>Sobald der Lagerbestand 140 Stück erreicht, wird bestellt. Bis zur Lieferung werden 80 Stück verbraucht, und die Lieferung trifft ein, wenn nur noch der Sicherheitsbestand von 60 Stück im Lager liegt. Der Sicherheitsbestand verursacht 240 € Lagerkosten im Jahr, ändert aber die optimale Bestellmenge nicht, weil er von Q unabhängig ist. Mehr zur Steuerung findest du unter <a href=\"/lernen/bestellpunktverfahren\">Bestellpunktverfahren</a> und <a href=\"/lernen/lagerkennzahlen\">Lagerkennzahlen</a>.</p></div>"
+  },
+  {
+   "h2": "Bedarf, Mengenrabatt und Annahmen (Aufgaben 5–7)",
+   "html": "<h3>Aufgabe 5</h3><p>Der Jahresbedarf steigt auf das Vierfache (14.400 Stück). Wie ändern sich optimale Bestellmenge und Bestellhäufigkeit?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Q = √(\\( 2 \\cdot 14.400 \\cdot 50 \\div 4 \\)) = <strong>600 Stück</strong>, \\( \\text{n} = 14.400 \\div 600 \\) = <strong>24</strong> Bestellungen. Die Menge verdoppelt sich nur, weil der Bedarf unter der Wurzel steht. Dafür steigt die Zahl der Bestellungen von 12 auf 24.</p></div><h3>Aufgabe 6</h3><p>Der Lieferant bietet 2 % Rabatt auf den Einstandspreis, wenn mindestens 600 Stück je Bestellung abgenommen werden (Bedarf wieder 3.600 Stück). Lohnt sich das?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Bei Mengenrabatt reicht die Andler-Formel nicht, weil der Preis nicht mehr konstant ist. Du vergleichst die Gesamtkosten einschließlich der Einstandskosten.</p><table><thead><tr><th></th><th>Q = 300 (ohne Rabatt)</th><th>Q = 600 (mit Rabatt)</th></tr></thead><tbody><tr><td>Einstandspreis</td><td>20,00 €</td><td>19,60 €</td></tr><tr><td>Einstandskosten</td><td>3.600 × 20 = 72.000 €</td><td>3.600 × 19,60 = 70.560 €</td></tr><tr><td>Bestellkosten</td><td>600 €</td><td>300 €</td></tr><tr><td>Lagerkosten</td><td>600 €</td><td>300 × 3,92 = 1.176,00 €</td></tr><tr><td><strong>Gesamtkosten</strong></td><td><strong>73.200 €</strong></td><td><strong>72.036 €</strong></td></tr></tbody></table><p>Die Bestellung von 600 Stück spart 1.164 € im Jahr. Der Rabatt lohnt sich, obwohl 600 Stück nicht die Andler-Menge sind.</p></div><h3>Aufgabe 7</h3><p>Nenne fünf Annahmen des Grundmodells und je ein Beispiel, wie die Praxis davon abweicht.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><ul><li><strong>Bekannter, konstanter Bedarf:</strong> Saisonale Schwankungen und Aktionen machen den Verbrauch ungleichmäßig.</li><li><strong>Konstante Einstandspreise ohne Mengenrabatte:</strong> Staffelpreise sind üblich (siehe Aufgabe 6).</li><li><strong>Keine Fehlmengen:</strong> Lieferverzug und Ausschuss führen zu Engpässen, deshalb gibt es den Sicherheitsbestand.</li><li><strong>Keine Kapazitätsgrenzen bei Lager und Finanzierung:</strong> Die Lagerfläche und das verfügbare Kapital sind begrenzt.</li><li><strong>Konstante bestellfixe Kosten und Lagerkostensätze:</strong> Beide ändern sich in der Praxis mit Auslastung und Zinsniveau.</li></ul><p>Das Modell liefert deshalb einen Richtwert. Für Artikel mit geringem Wert lohnt der Aufwand oft nicht; welche Artikel du genau planst, entscheidet die <a href=\"/lernen/abc-analyse\">ABC-Analyse</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Gleichheit im Optimum:</strong> Bestellkosten und Lagerkosten müssen bei Q_opt gleich groß sein, hier jeweils 600 €.</li><li><strong>Gegenprobe Bestellmenge:</strong> n × Q muss den Jahresbedarf ergeben: 12 × 300 = 3.600 Stück.</li><li><strong>Einheiten:</strong> Der Lagerkostensatz gehört als Dezimalzahl (0,20) in die Formel mit 2, als Prozentzahl (20) in die Formel mit 200. Mische beides nie.</li><li><strong>Meldebestand:</strong> Er muss mindestens so hoch sein wie der Sicherheitsbestand und kleiner als der Höchstbestand.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Optimale Bestellmenge</td><td>300 Stück</td></tr><tr><td>2</td><td>Bestellhäufigkeit und -zyklus</td><td>12 pro Jahr · alle 30 Tage</td></tr><tr><td>3</td><td>Kosten im Optimum</td><td>600 € + 600 € = 1.200 €</td></tr><tr><td>4</td><td>Meldebestand</td><td>140 Stück</td></tr><tr><td>5</td><td>Vierfacher Bedarf</td><td>Q = 600 · n = 24</td></tr><tr><td>6</td><td>Mengenrabatt</td><td>72.036 € statt 73.200 €</td></tr><tr><td>7</td><td>Annahmen</td><td>Bedarf, Preise, Fehlmengen, Kapazität, Kostensätze</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Lagerkostensatz falsch einsetzen: Als Dezimalzahl (0,20) gehört er in die Formel mit 2, als Prozentzahl (20) in die Formel mit 200.",
+  "Die Lagerkosten mit der vollen Bestellmenge statt mit dem durchschnittlichen Lagerbestand Q / 2 berechnen.",
+  "Die Wurzel vergessen und Q = 2 × M × KB / (p × i) angeben. Auch bei der Probe lohnt sich ein Blick auf die Größenordnung.",
+  "Den Sicherheitsbestand in die Andler-Formel einrechnen. Er ändert Q nicht, sondern nur den Meldebestand und die Lagerkosten.",
+  "Den Meldebestand ohne Sicherheitsbestand berechnen oder mit der Lieferzeit in falscher Einheit (Wochen statt Tage) rechnen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die optimale Bestellmenge?",
+   "a": "Mit der Andler-Formel: Q ist die Wurzel aus 2 × Jahresbedarf × Kosten je Bestellung, geteilt durch Einstandspreis × Lagerkostensatz. Der Lagerkostensatz wird als Dezimalzahl eingesetzt, zum Beispiel 0,20 für 20 %."
+  },
+  {
+   "q": "Warum sind Bestellkosten und Lagerkosten im Optimum gleich groß?",
+   "a": "Mit wachsender Bestellmenge sinken die Bestellkosten, die Lagerkosten steigen. Die Summe ist dort am kleinsten, wo sich beide Kurven schneiden. Im Grundmodell sind die jährlichen Bestellkosten dort genau so hoch wie die jährlichen Lagerkosten."
+  },
+  {
+   "q": "Wie berechnet man den Meldebestand?",
+   "a": "Meldebestand = Sicherheitsbestand + Tagesverbrauch × Wiederbeschaffungszeit. Erreicht der Lagerbestand diese Menge, wird eine Bestellung ausgelöst."
+  },
+  {
+   "q": "Was ändert sich, wenn der Bedarf steigt?",
+   "a": "Die optimale Bestellmenge wächst nur mit der Wurzel des Bedarfs. Ein vervierfachter Jahresbedarf verdoppelt Q, dafür wird häufiger bestellt."
+  },
+  {
+   "q": "Wann ist die Andler-Formel nicht anwendbar?",
+   "a": "Wenn die Annahmen des Grundmodells verletzt sind, etwa bei Mengenrabatten, schwankendem Bedarf oder Fehlmengen. Bei Mengenrabatten vergleichst du die Gesamtkosten einschließlich der Einstandskosten."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Jahresbedarf 1.800 Stück, 50 € je Bestellung, Lagerkosten 2 € je Stück und Jahr. Wie hoch ist die optimale Bestellmenge?",
+   "o": [
+    "600 Stück",
+    "120 Stück",
+    "300 Stück",
+    "180 Stück"
+   ],
+   "r": 2,
+   "e": "Q = √(\\( 2 \\cdot 1.800 \\cdot 50 \\div 2 \\)) = √90.000 = 300 Stück."
+  },
+  {
+   "q": "Im Optimum betragen die Bestellkosten 800 € pro Jahr. Wie hoch sind die Lagerkosten?",
+   "o": [
+    "400 €",
+    "1.600 €",
+    "800 €",
+    "200 €"
+   ],
+   "r": 2,
+   "e": "Im Optimum des Grundmodells sind Bestell- und Lagerkosten gleich groß, also ebenfalls 800 €."
+  },
+  {
+   "q": "Sicherheitsbestand 50 Stück, Verbrauch 20 Stück pro Tag, Lieferzeit 5 Tage. Wie hoch ist der Meldebestand?",
+   "o": [
+    "100 Stück",
+    "150 Stück",
+    "70 Stück",
+    "250 Stück"
+   ],
+   "r": 1,
+   "e": "MB = 50 + 20 × 5 = 150 Stück."
+  }
+ ],
+ "verwandt": [
+  "optimale-bestellmenge",
+  "bestellpunktverfahren",
+  "lagerkennzahlen",
+  "abc-analyse",
+  "just-in-time"
+ ],
+ "ask": "die optimale Bestellmenge nach Andler – mit Übungsaufgaben zu Bestellhäufigkeit, Kosten im Optimum und Meldebestand"
+}

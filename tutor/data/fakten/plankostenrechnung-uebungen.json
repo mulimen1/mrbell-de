@@ -1,0 +1,174 @@
+{
+ "thema": "plankostenrechnung-uebungen",
+ "name": "Plankostenrechnung üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "plankostenrechnung-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Plankostenrechnung ist ein Kostenrechnungssystem, in dem die Kosten einer Planperiode vorab nach Kostenarten, Kostenstellen und Kostenträgern geplant werden; Plankosten sind geplante Faktormengen mal geplante Faktorpreise.",
+   "schlagworte": [
+    "Plankosten",
+    "Faktormengen",
+    "Planpreise"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-2",
+   "art": "abgrenzung",
+   "aussage": "Formen: starre Plankostenrechnung (ohne Anpassung an Beschäftigung), flexibilisierte und flexible Plankostenrechnung (getrennte Planung fixer und variabler Kosten), Grenzplankostenrechnung (nur proportionale Kosten).",
+   "schlagworte": [
+    "starr",
+    "flexibel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-3",
+   "art": "definition",
+   "aussage": "Sollkosten sind die Plankosten, umgerechnet auf die Ist-Bezugsgröße (Ist-Beschäftigung).",
+   "schlagworte": [
+    "Sollkosten",
+    "Istbeschäftigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-4",
+   "art": "formel",
+   "aussage": "Sollkosten: K_{soll} = K_{f,plan} + k_{v,plan} \\cdot x_{ist}.",
+   "schlagworte": [
+    "Sollkosten",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-5",
+   "art": "formel",
+   "aussage": "Kalkulationssatz = Plankosten der Kostenstelle / Planbezugsgröße.",
+   "schlagworte": [
+    "Kalkulationssatz",
+    "Planbezugsgröße"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-6",
+   "art": "abgrenzung",
+   "aussage": "Die starre Plankostenrechnung baut auf Vollkosten auf und gibt Kosten nur für einen bestimmten Beschäftigungsgrad vor; mangels Kostenauflösung ist keine Abweichungsanalyse möglich.",
+   "schlagworte": [
+    "starre Plankostenrechnung",
+    "Kostenauflösung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: starre Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/starre-plankostenrechnung-44279",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-7",
+   "art": "formel",
+   "aussage": "Beschäftigungsgrad in der Plankostenrechnung: `BG = \\frac{\\text{Istbezugsgröße}}{\\text{Planbezugsgröße}}`.",
+   "schlagworte": [
+    "Beschäftigungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Beschäftigungsgrad",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/beschaeftigungsgrad-27910",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-8",
+   "art": "definition",
+   "aussage": "Sollkosten (Budgetkosten) sind die bei einem erreichten Beschäftigungsgrad als erforderlich angesehenen Kosten: fixe Kosten plus die variablen Kosten der Kostenstelle; sie sind Grundlage des Soll-Ist-Vergleichs.",
+   "schlagworte": [
+    "Sollkosten",
+    "Soll-Ist-Vergleich"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Sollkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/sollkosten-44155",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-9",
+   "art": "definition",
+   "aussage": "Die Verbrauchsabweichung (Mengenabweichung) ist die Differenz zwischen Ist-Gemeinkosten und Soll-Gemeinkosten der Istbezugsgröße; sie ist die eigentliche Wirtschaftlichkeitsabweichung.",
+   "schlagworte": [
+    "Verbrauchsabweichung",
+    "Wirtschaftlichkeit"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Abweichungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abweichungen-28580",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-10",
+   "art": "definition",
+   "aussage": "Die Beschäftigungsabweichung (nur in der Vollplankostenrechnung) ist die Differenz zwischen Sollkosten und verrechneten Plankosten der Istbezugsgröße; sie zeigt zu wenig oder zu viel verrechnete Fixkosten und ist keine echte Kostenabweichung. Die Grenzplankostenrechnung weist keine Beschäftigungsabweichung aus.",
+   "schlagworte": [
+    "Beschäftigungsabweichung",
+    "Fixkostenverrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Abweichungen",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abweichungen-28580",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-11",
+   "art": "formel",
+   "aussage": "Verrechnete Plankosten: `K_{verr} = \\frac{K_{plan}}{x_{plan}} \\cdot x_{ist}`; Gesamtabweichung `K_{ist} - K_{verr}` = Verbrauchsabweichung `(K_{ist} - K_{soll})` + Beschäftigungsabweichung `(K_{soll} - K_{verr})`.",
+   "schlagworte": [
+    "verrechnete Plankosten",
+    "Gesamtabweichung"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "plankostenrechnung-uebungen-12",
+   "art": "abgrenzung",
+   "aussage": "Die Grenzplankostenrechnung plant Kosten kostenstellenbezogen getrennt nach variablen und fixen Bestandteilen und verteilt auf die Kostenträger nur die variablen Kosten.",
+   "schlagworte": [
+    "Grenzplankostenrechnung",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Grenzplankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/grenzplankostenrechnung-32041",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}
