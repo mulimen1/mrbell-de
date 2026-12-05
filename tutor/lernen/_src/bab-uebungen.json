@@ -1,0 +1,111 @@
+{
+ "slug": "bab-uebungen",
+ "name": "BAB Übungen",
+ "title": "BAB Übungen mit Lösungen: Betriebsabrechnungsbogen",
+ "meta": "BAB üben: 5 Klausuraufgaben mit Lösung – Gemeinkosten verteilen, Zuschlagssätze berechnen, Hilfskostenstelle umlegen, Über- und Unterdeckung. Kostenlos.",
+ "h1": "BAB Übungen mit Lösungen",
+ "kurz": "Im Betriebsabrechnungsbogen (BAB) verteilst du die Gemeinkosten mit Schlüsseln auf die Kostenstellen und berechnest daraus die Zuschlagssätze für Material, Fertigung, Verwaltung und Vertrieb. Hier findest du 5 Klausuraufgaben mit vollständigem Lösungsweg: Verteilung nach Lohnliste, kWh, m² und Anlagewerten, Zuschlagssätze, Umlage einer Hilfskostenstelle, Kostenüber- und -unterdeckung und die Kalkulation eines Auftrags.",
+ "keywords": [
+  "BAB Übungen",
+  "Betriebsabrechnungsbogen Übungen mit Lösungen",
+  "BAB Aufgaben mit Lösungen",
+  "Zuschlagssätze berechnen Übung",
+  "BAB Verteilungsschlüssel berechnen",
+  "Kostenüberdeckung Kostenunterdeckung Aufgabe",
+  "Hilfskostenstelle umlegen Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "So ist ein BAB aufgebaut",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/betriebsabrechnungsbogen\">Betriebsabrechnungsbogen (BAB)</a>. In der Klausur kommen fast immer dieselben vier Schritte:</p><ol><li><strong>Gemeinkosten verteilen:</strong> Jede Kostenart wird mit einem Schlüssel auf die Kostenstellen verteilt (Lohnliste, kWh, m², Anlagewerte).</li><li><strong>Hilfskostenstellen umlegen:</strong> Kosten von Stellen wie Kantine oder Fuhrpark auf die Hauptkostenstellen verteilen.</li><li><strong>Zuschlagssätze berechnen:</strong> Gemeinkosten einer Stelle geteilt durch ihre Zuschlagsgrundlage.</li><li><strong>Normal- und Istkosten vergleichen:</strong> Über- oder Unterdeckung ermitteln.</li></ol><table><thead><tr><th>Kostenstelle</th><th>Zuschlagsgrundlage</th><th>Formel</th></tr></thead><tbody><tr><td>Material</td><td>Fertigungsmaterial</td><td>\\( \\text{MGK} \\div \\text{FM} \\cdot 100 \\)</td></tr><tr><td>Fertigung</td><td>Fertigungslöhne</td><td>\\( \\text{FGK} \\div \\text{FL} \\cdot 100 \\)</td></tr><tr><td>Verwaltung</td><td>Herstellkosten</td><td>\\( \\text{VwGK} \\div \\text{HK} \\cdot 100 \\)</td></tr><tr><td>Vertrieb</td><td>Herstellkosten</td><td>\\( \\text{VtGK} \\div \\text{HK} \\cdot 100 \\)</td></tr></tbody></table><div class=\"merke\">Herstellkosten = Fertigungsmaterial + MGK + Fertigungslöhne + FGK. Sie sind die Basis für Verwaltung und Vertrieb.</div>"
+  },
+  {
+   "h2": "Gemeinkosten verteilen und Zuschlagssätze berechnen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Ein Möbelhersteller hat im Monat folgende Gemeinkosten. Verteile sie auf die vier Kostenstellen.</p><table><thead><tr><th>Kostenart</th><th>Betrag</th><th>Schlüssel: Material · Fertigung · Verwaltung · Vertrieb</th></tr></thead><tbody><tr><td>Hilfslöhne</td><td>28.000 €</td><td>laut Lohnliste: 3.000 · 16.000 · 6.000 · 3.000 €</td></tr><tr><td>Strom</td><td>11.000 €</td><td>nach kWh: 1.000 · 9.000 · 600 · 400</td></tr><tr><td>Miete</td><td>20.000 €</td><td>nach m²: 200 · 600 · 150 · 50</td></tr><tr><td>Abschreibungen</td><td>35.000 €</td><td>nach Anlagewerten (€): 20.000 · 230.000 · 64.000 · 36.000</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung:</strong> Erst den Wert je Schlüsseleinheit: Strom \\( 11.000 \\div 11.000 \\) kWh = 1,00 € je kWh, Miete \\( 20.000 \\div 1.000 \\) m² = 20,00 € je m², Abschreibungen \\( 35.000 \\div 350.000 = 10\\,\\% \\) der Anlagewerte.</p><table><thead><tr><th>Kostenart</th><th>Schlüssel</th><th>Summe</th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr></thead><tbody><tr><td>Hilfslöhne</td><td>Lohnliste</td><td>28.000</td><td>3.000</td><td>16.000</td><td>6.000</td><td>3.000</td></tr><tr><td>Strom</td><td>kWh</td><td>11.000</td><td>1.000</td><td>9.000</td><td>600</td><td>400</td></tr><tr><td>Miete</td><td>m²</td><td>20.000</td><td>4.000</td><td>12.000</td><td>3.000</td><td>1.000</td></tr><tr><td>Abschreibungen</td><td>Anlagewerte</td><td>35.000</td><td>2.000</td><td>23.000</td><td>6.400</td><td>3.600</td></tr><tr><td><strong>Summe Gemeinkosten</strong></td><td></td><td><strong>94.000</strong></td><td><strong>10.000</strong></td><td><strong>60.000</strong></td><td><strong>16.000</strong></td><td><strong>8.000</strong></td></tr></tbody></table><p>Alle Beträge in €. Probe: Die Summe der Stellen muss die Summe der Kostenarten ergeben, hier 94.000 €.</p></div><h3>Aufgabe 2</h3><p>Im selben Monat fallen 50.000 € Fertigungsmaterial und 40.000 € Fertigungslöhne an. Berechne die Zuschlagssätze.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Zuschlag</th><th>Rechnung</th><th>Satz</th></tr></thead><tbody><tr><td>Materialgemeinkosten</td><td>\\( 10.000 \\div 50.000 \\)</td><td>20 %</td></tr><tr><td>Fertigungsgemeinkosten</td><td>\\( 60.000 \\div 40.000 \\)</td><td>150 %</td></tr><tr><td>Herstellkosten</td><td>50.000 + 10.000 + 40.000 + 60.000</td><td>160.000 €</td></tr><tr><td>Verwaltungsgemeinkosten</td><td>\\( 16.000 \\div 160.000 \\)</td><td>10 %</td></tr><tr><td>Vertriebsgemeinkosten</td><td>\\( 8.000 \\div 160.000 \\)</td><td>5 %</td></tr></tbody></table></div>"
+  },
+  {
+   "h2": "Hilfskostenstelle umlegen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Zusätzlich gibt es eine Kantine mit Gemeinkosten von 12.000 €. Sie wird nach der Zahl der Mitarbeiter umgelegt: Material 4, Fertigung 26, Verwaltung 6, Vertrieb 4. Wie ändern sich die Zuschlagssätze?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( 12.000 \\div 40 \\) Mitarbeiter = 300 € je Mitarbeiter.</p><table><thead><tr><th></th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr></thead><tbody><tr><td>Gemeinkosten aus Aufgabe 1</td><td>10.000</td><td>60.000</td><td>16.000</td><td>8.000</td></tr><tr><td>+ Umlage Kantine</td><td>1.200</td><td>7.800</td><td>1.800</td><td>1.200</td></tr><tr><td><strong>= Gemeinkosten nach Umlage</strong></td><td><strong>11.200</strong></td><td><strong>67.800</strong></td><td><strong>17.800</strong></td><td><strong>9.200</strong></td></tr></tbody></table><p>Neue Herstellkosten: 50.000 + 11.200 + 40.000 + 67.800 = 169.000 €.</p><table><thead><tr><th>Zuschlag</th><th>Rechnung</th><th>Satz</th></tr></thead><tbody><tr><td>Material</td><td>\\( 11.200 \\div 50.000 \\)</td><td>22,4 %</td></tr><tr><td>Fertigung</td><td>\\( 67.800 \\div 40.000 \\)</td><td>169,5 %</td></tr><tr><td>Verwaltung</td><td>\\( 17.800 \\div 169.000 \\)</td><td>10,53 %</td></tr><tr><td>Vertrieb</td><td>\\( 9.200 \\div 169.000 \\)</td><td>5,44 %</td></tr></tbody></table><p>Nach der Umlage steht in der Kantine nichts mehr: Ihre Kosten stecken jetzt in den Hauptkostenstellen und damit in den Zuschlägen. Gibt es mehrere Hilfsstellen, die sich gegenseitig beliefern, nimmt man das Stufenleiterverfahren: Die Stelle, die am wenigsten von anderen empfängt, wird zuerst umgelegt.</p></div>"
+  },
+  {
+   "h2": "Über- und Unterdeckung (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Kalkuliert wird mit Normalzuschlägen: Material 21 %, Fertigung 160 %, Verwaltung 10 %, Vertrieb 6 %. Vergleiche mit den Istkosten aus Aufgabe 1 und 2.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>Material</th><th>Fertigung</th><th>Verwaltung</th><th>Vertrieb</th></tr></thead><tbody><tr><td>Basis</td><td>FM 50.000</td><td>FL 40.000</td><td>HK 164.500</td><td>HK 164.500</td></tr><tr><td>Normal-Gemeinkosten</td><td>10.500</td><td>64.000</td><td>16.450</td><td>9.870</td></tr><tr><td>Ist-Gemeinkosten</td><td>10.000</td><td>60.000</td><td>16.000</td><td>8.000</td></tr><tr><td><strong>Differenz</strong></td><td><strong>+500</strong></td><td><strong>+4.000</strong></td><td><strong>+450</strong></td><td><strong>+1.870</strong></td></tr></tbody></table><p>Die Normal-Herstellkosten werden mit den Normalzuschlägen gerechnet: 50.000 + 10.500 + 40.000 + 64.000 = 164.500 €. In allen Stellen wurde mehr verrechnet, als tatsächlich angefallen ist: eine <strong>Kostenüberdeckung</strong> von insgesamt 6.820 €. Die Kalkulation war zu vorsichtig, die Preise enthalten mehr Gemeinkosten als nötig. Bei einer Unterdeckung wäre es umgekehrt: Die Kalkulation hätte zu niedrige Kosten angesetzt.</p></div><div class=\"merke\">Normal − Ist positiv = Überdeckung. Normal − Ist negativ = Unterdeckung.</div>"
+  },
+  {
+   "h2": "Mit den Zuschlägen kalkulieren (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Auftrag braucht 2.000 € Fertigungsmaterial und 1.200 € Fertigungslöhne. Berechne die Selbstkosten mit den Ist-Zuschlägen aus Aufgabe 2.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td></td><td>2.000 €</td></tr><tr><td>+ MGK</td><td>20 % von 2.000</td><td>400 €</td></tr><tr><td>+ Fertigungslöhne</td><td></td><td>1.200 €</td></tr><tr><td>+ FGK</td><td>150 % von 1.200</td><td>1.800 €</td></tr><tr><td>= Herstellkosten</td><td></td><td>5.400 €</td></tr><tr><td>+ VwGK</td><td>10 % von 5.400</td><td>540 €</td></tr><tr><td>+ VtGK</td><td>5 % von 5.400</td><td>270 €</td></tr><tr><td><strong>= Selbstkosten</strong></td><td></td><td><strong>6.210 €</strong></td></tr></tbody></table><p>Wie es von den Selbstkosten weiter zum Angebotspreis geht, zeigen die Übungen zur <a href=\"/lernen/zuschlagskalkulation-uebungen\">Zuschlagskalkulation</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Zeilenprobe:</strong> Jede Kostenart muss vollständig verteilt sein. Die Summe einer Zeile ist der Betrag der Kostenart.</li><li><strong>Spaltenprobe:</strong> Summe aller Stellen = Summe aller Gemeinkosten.</li><li><strong>Basis prüfen:</strong> Material auf FM, Fertigung auf FL, Verwaltung und Vertrieb auf die Herstellkosten. Wer Verwaltung auf die Fertigungslöhne bezieht, verliert die ganze Teilaufgabe.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Gemeinkosten verteilen</td><td>Material 10.000 · Fertigung 60.000 · Verwaltung 16.000 · Vertrieb 8.000 €</td></tr><tr><td>2</td><td>Zuschlagssätze</td><td>20 % · 150 % · 10 % · 5 %</td></tr><tr><td>3</td><td>Kantine umlegen</td><td>22,4 % · 169,5 % · 10,53 % · 5,44 %</td></tr><tr><td>4</td><td>Normal gegen Ist</td><td>Überdeckung 6.820 €</td></tr><tr><td>5</td><td>Selbstkosten eines Auftrags</td><td>6.210 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Verwaltungs- und Vertriebsgemeinkosten auf die Fertigungslöhne beziehen. Ihre Basis sind die Herstellkosten.",
+  "Die Herstellkosten ohne Einzelkosten bilden. Herstellkosten = Fertigungsmaterial + MGK + Fertigungslöhne + FGK.",
+  "Die Hilfskostenstelle nach der Umlage stehen lassen. Ihre Kosten müssen vollständig auf die Hauptkostenstellen übergehen, sonst fehlen sie in den Zuschlägen.",
+  "Über- und Unterdeckung verwechseln. Normalkosten größer als Istkosten bedeutet Überdeckung.",
+  "Beim Verteilen keine Probe machen. Jede Zeile muss in Summe den Betrag der Kostenart ergeben."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Zuschlagssätze im BAB?",
+   "a": "Materialgemeinkosten geteilt durch Fertigungsmaterial, Fertigungsgemeinkosten geteilt durch Fertigungslöhne, jeweils mal 100. Verwaltungs- und Vertriebsgemeinkosten werden durch die Herstellkosten geteilt."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Haupt- und Hilfskostenstellen?",
+   "a": "Hauptkostenstellen wie Material oder Fertigung haben eine eigene Zuschlagsgrundlage und geben ihre Kosten direkt an die Produkte weiter. Hilfskostenstellen wie Kantine oder Fuhrpark arbeiten für andere Stellen; ihre Kosten werden zuerst auf die Hauptkostenstellen umgelegt."
+  },
+  {
+   "q": "Was bedeutet Kostenüberdeckung?",
+   "a": "Mit den Normalzuschlägen wurden mehr Gemeinkosten verrechnet, als tatsächlich angefallen sind. Die Kalkulation war also zu hoch angesetzt; bei einer Unterdeckung lagen die Istkosten über den verrechneten Normalkosten."
+  },
+  {
+   "q": "Welche Verteilungsschlüssel gibt es im BAB?",
+   "a": "Typisch sind Mengenschlüssel wie Fläche in m², Stromverbrauch in kWh oder Mitarbeiterzahl und Wertschlüssel wie Anlagewerte oder Lohnsummen. Kosten, die sich direkt einer Stelle zuordnen lassen, etwa laut Lohnliste, werden direkt zugeordnet."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "MGK 18.000 €, Fertigungsmaterial 72.000 €. Wie hoch ist der MGK-Zuschlag?",
+   "o": [
+    "18 %",
+    "400 %",
+    "25 %",
+    "72 %"
+   ],
+   "r": 2,
+   "e": "\\( 18.000 \\div 72.000 \\cdot 100 = 25\\,\\% \\)."
+  },
+  {
+   "q": "Worauf wird der Verwaltungsgemeinkosten-Zuschlag bezogen?",
+   "o": [
+    "Auf die Fertigungslöhne",
+    "Auf die Herstellkosten",
+    "Auf das Fertigungsmaterial",
+    "Auf die Selbstkosten"
+   ],
+   "r": 1,
+   "e": "Verwaltung und Vertrieb haben keine eigene Einzelkostenbasis. Zuschlagsgrundlage sind die Herstellkosten."
+  },
+  {
+   "q": "Normal-FGK 52.000 €, Ist-FGK 55.000 €. Was liegt vor?",
+   "o": [
+    "Überdeckung von 3.000 €",
+    "Keine Abweichung",
+    "Unterdeckung von 52.000 €",
+    "Unterdeckung von 3.000 €"
+   ],
+   "r": 3,
+   "e": "Es wurden 3.000 € weniger verrechnet, als tatsächlich angefallen sind: Unterdeckung."
+  }
+ ],
+ "verwandt": [
+  "betriebsabrechnungsbogen",
+  "zuschlagskalkulation-uebungen",
+  "kostenstellenrechnung",
+  "einzelkosten-gemeinkosten",
+  "zuschlagskalkulation"
+ ],
+ "ask": "den Betriebsabrechnungsbogen (BAB) – mit Übungsaufgaben zu Verteilung, Zuschlagssätzen, Umlage und Über- und Unterdeckung"
+}

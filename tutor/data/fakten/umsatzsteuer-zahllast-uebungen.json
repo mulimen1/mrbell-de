@@ -1,0 +1,216 @@
+{
+ "thema": "umsatzsteuer-zahllast-uebungen",
+ "name": "Umsatzsteuer-Zahllast üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-1",
+   "art": "zahl",
+   "aussage": "Der Regelsteuersatz der Umsatzsteuer beträgt 19 % der Bemessungsgrundlage, der ermäßigte Satz 7 % für die in § 12 Abs. 2 aufgeführten Umsätze.",
+   "schlagworte": [
+    "Umsatzsteuer",
+    "19 Prozent",
+    "7 Prozent"
+   ],
+   "quelle": {
+    "name": "UStG § 12 Abs. 1 und 2",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-2",
+   "art": "gesetz",
+   "aussage": "Vorsteuer aus Lieferungen und Leistungen, die ein anderer Unternehmer für das Unternehmen erbracht hat, ist abziehbar, wenn eine ordnungsgemäße Rechnung vorliegt.",
+   "schlagworte": [
+    "Vorsteuerabzug",
+    "Rechnung"
+   ],
+   "quelle": {
+    "name": "UStG § 15 Abs. 1 Nr. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__15.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Ändert sich die Bemessungsgrundlage (z. B. durch eine Entgeltminderung), müssen der leistende Unternehmer die Umsatzsteuer und der Empfänger den Vorsteuerabzug berichtigen, und zwar für den Zeitraum der Änderung.",
+   "schlagworte": [
+    "Berichtigung",
+    "Entgeltminderung"
+   ],
+   "quelle": {
+    "name": "UStG § 17 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__17.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-4",
+   "art": "formel",
+   "aussage": "Zahllast an das Finanzamt: `Zahllast = Umsatzsteuer - Vorsteuer` (ein negativer Saldo ist ein Vorsteuerüberhang/Erstattungsanspruch). Umrechnung: `Brutto = Netto \\cdot (1 + s)` mit Steuersatz s.",
+   "schlagworte": [
+    "Zahllast",
+    "Vorsteuerüberhang",
+    "Netto Brutto"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Bemessungsgrundlage ist das Entgelt: alles, was den Wert der Gegenleistung bildet, die der leistende Unternehmer erhält oder erhalten soll, jedoch abzüglich der Umsatzsteuer. Durchlaufende Posten (im fremden Namen und für fremde Rechnung vereinnahmt und verausgabt) gehören nicht zum Entgelt.",
+   "schlagworte": [
+    "Entgelt",
+    "Bemessungsgrundlage",
+    "netto",
+    "durchlaufende Posten"
+   ],
+   "quelle": {
+    "name": "UStG § 10 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__10.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Die Umsatzsteuer-Voranmeldung ist bis zum 10. Tag nach Ablauf des Voranmeldungszeitraums elektronisch zu übermitteln; die Vorauszahlung ist am selben Tag fällig.",
+   "schlagworte": [
+    "Umsatzsteuer-Voranmeldung",
+    "10. Tag",
+    "Vorauszahlung"
+   ],
+   "quelle": {
+    "name": "UStG § 18 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__18.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-7",
+   "art": "zahl",
+   "aussage": "Voranmeldungszeitraum ist das Kalendervierteljahr; betrug die Steuer im Vorjahr mehr als 9.000 Euro, ist es der Kalendermonat. Bei höchstens 2.000 Euro Vorjahressteuer kann das Finanzamt von Voranmeldungen befreien. Neugründer melden im laufenden und folgenden Kalenderjahr monatlich an.",
+   "schlagworte": [
+    "Voranmeldungszeitraum",
+    "9.000 Euro",
+    "2.000 Euro",
+    "monatlich",
+    "vierteljährlich"
+   ],
+   "quelle": {
+    "name": "UStG § 18 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__18.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-8",
+   "art": "definition",
+   "aussage": "Die Umsatzsteuerzahllast ist die Differenz zwischen der in einem Voranmeldungs- oder Besteuerungszeitraum entstandenen Umsatzsteuer und der abziehbaren Vorsteuer; ist sie negativ, kommt es zu einer Erstattung.",
+   "schlagworte": [
+    "Zahllast",
+    "Erstattung",
+    "Vorsteuerüberhang"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Umsatzsteuerzahllast",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/umsatzsteuerzahllast-47038",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-9",
+   "art": "gesetz",
+   "aussage": "Unter den Verbindlichkeiten der Bilanz stehen u. a. C.3 „erhaltene Anzahlungen auf Bestellungen“ und C.8 „sonstige Verbindlichkeiten, davon aus Steuern“; dort wird z. B. eine noch nicht gezahlte Umsatzsteuer-Zahllast ausgewiesen.",
+   "schlagworte": [
+    "Bilanzausweis",
+    "sonstige Verbindlichkeiten",
+    "Zahllast"
+   ],
+   "quelle": {
+    "name": "HGB § 266 Abs. 3 C",
+    "url": "https://www.gesetze-im-internet.de/hgb/__266.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Umsatzerlöse werden nach Abzug der Umsatzsteuer ausgewiesen; die Umsatzsteuer ist also kein Ertrag.",
+   "schlagworte": [
+    "Umsatzerlöse",
+    "netto",
+    "Umsatzsteuer"
+   ],
+   "quelle": {
+    "name": "HGB § 277 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__277.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-11",
+   "art": "methode",
+   "aussage": "Zur Ermittlung der Zahllast wird das Vorsteuerkonto über das Umsatzsteuerkonto abgeschlossen („Umsatzsteuer an Vorsteuer“); die Überweisung der Zahllast wird mit „Umsatzsteuer an Bank“ gebucht.",
+   "schlagworte": [
+    "Zahllast buchen",
+    "Vorsteuerkonto Abschluss",
+    "Umsatzsteuer an Bank"
+   ],
+   "quelle": {
+    "typ": "lehrbuchstandard",
+    "name": "Lehrbuchstandard (nachgerechnet)"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-12",
+   "art": "gesetz",
+   "aussage": "Umsatzsteuerlich wird die Entnahme eines Gegenstands aus dem Unternehmen für unternehmensfremde Zwecke einer Lieferung gegen Entgelt gleichgestellt, wenn der Gegenstand oder seine Bestandteile zum Vorsteuerabzug berechtigt haben.",
+   "schlagworte": [
+    "unentgeltliche Wertabgabe",
+    "Umsatzsteuer",
+    "Vorsteuerabzug"
+   ],
+   "quelle": {
+    "name": "UStG § 3",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__3.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Bemessungsgrundlage der Gegenstandsentnahme ist der Einkaufspreis zuzüglich Nebenkosten zum Zeitpunkt der Entnahme, mangels Einkaufspreis die Selbstkosten.",
+   "schlagworte": [
+    "Bemessungsgrundlage",
+    "Einkaufspreis",
+    "Selbstkosten"
+   ],
+   "quelle": {
+    "name": "UStG § 10",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__10.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "umsatzsteuer-zahllast-uebungen-14",
+   "art": "methode",
+   "aussage": "Skonto bei Zahlung vom Lieferanten: Die Vorsteuer wird anteilig berichtigt, d. h. das Nettoskonto mindert Einstandspreis, der Steueranteil die Vorsteuer.",
+   "schlagworte": [
+    "Skonto",
+    "Vorsteuerberichtigung"
+   ],
+   "quelle": {
+    "name": "UStG § 17 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/ustg_1980/__17.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

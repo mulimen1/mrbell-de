@@ -1,0 +1,116 @@
+{
+ "slug": "deckungsbeitrag-uebungen",
+ "name": "Deckungsbeitrag Übungen",
+ "title": "Deckungsbeitrag berechnen: Übungen mit Lösungen",
+ "meta": "Deckungsbeitrag berechnen: 7 Klausuraufgaben mit Lösung – Break-even, Gewinnziel, Preisuntergrenze, Zusatzauftrag, DB I und DB II, Engpass. Kostenlos.",
+ "h1": "Deckungsbeitrag berechnen: Übungen mit Lösungen",
+ "kurz": "Der Deckungsbeitrag pro Stück ist der Preis minus die variablen Stückkosten; mal Menge ergibt er den Gesamt-Deckungsbeitrag, aus dem die Fixkosten gedeckt werden. Hier findest du 7 Klausuraufgaben mit vollständiger Lösung: vom einfachen Deckungsbeitrag über Break-even, Gewinnziel und Preisuntergrenze bis zu Zusatzauftrag, mehrstufiger Deckungsbeitragsrechnung und Engpassplanung.",
+ "keywords": [
+  "Deckungsbeitrag berechnen",
+  "Deckungsbeitrag Übungen",
+  "Deckungsbeitrag Aufgaben mit Lösungen",
+  "Deckungsbeitragsrechnung Übung",
+  "Zusatzauftrag Deckungsbeitrag",
+  "mehrstufige Deckungsbeitragsrechnung Aufgabe",
+  "relativer Deckungsbeitrag Aufgabe",
+  "Break-even berechnen Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formeln, die du für jede Aufgabe brauchst",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/deckungsbeitrag\">Deckungsbeitrag einfach erklärt</a>. Für die Übungen reichen diese Bausteine:</p><table><thead><tr><th>Größe</th><th>Formel</th></tr></thead><tbody><tr><td>Stück-Deckungsbeitrag</td><td>db = Preis − variable Stückkosten</td></tr><tr><td>Gesamt-Deckungsbeitrag</td><td>DB = db × Menge</td></tr><tr><td>Betriebsergebnis</td><td>DB − Fixkosten</td></tr><tr><td>Break-even-Menge</td><td>\\( \\text{Fixkosten} \\div \\text{db} \\)</td></tr><tr><td>Deckungsbeitragsquote</td><td>\\( \\text{db} \\div \\text{Preis} \\)</td></tr><tr><td>Break-even-Umsatz</td><td>\\( \\text{Fixkosten} \\div \\text{Deckungsbeitragsquote} \\)</td></tr><tr><td>Kurzfristige Preisuntergrenze</td><td>variable Stückkosten</td></tr><tr><td>Relativer Deckungsbeitrag</td><td>\\( \\text{db} \\div \\text{Engpassverbrauch} \\) je Stück</td></tr></tbody></table><div class=\"merke\">Fixkosten tauchen nie im Stück-Deckungsbeitrag auf. Sie werden erst ganz am Ende vom Gesamt-Deckungsbeitrag abgezogen.</div>"
+  },
+  {
+   "h2": "Deckungsbeitrag, Break-even und Gewinnziel (Aufgaben 1–3)",
+   "html": "<p>Ein Hersteller von Fahrradtaschen verkauft eine Tasche für 80 €. Die variablen Kosten betragen 50 € pro Stück, die Fixkosten 45.000 € im Jahr. Geplant ist ein Absatz von 2.000 Stück.</p><h3>Aufgabe 1</h3><p>Berechne Stück-Deckungsbeitrag, Gesamt-Deckungsbeitrag und Betriebsergebnis.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Größe</th><th>Rechnung</th><th>Ergebnis</th></tr></thead><tbody><tr><td>db</td><td>80 − 50</td><td>30 €</td></tr><tr><td>DB</td><td>30 × 2.000</td><td>60.000 €</td></tr><tr><td>Betriebsergebnis</td><td>60.000 − 45.000</td><td>15.000 €</td></tr></tbody></table></div><h3>Aufgabe 2</h3><p>Ab welcher Menge und ab welchem Umsatz arbeitet das Unternehmen ohne Verlust?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( \\text{Break-even-Menge} = 45.000 \\div 30 \\) = <strong>1.500 Stück</strong>. Break-even-Umsatz = 1.500 × 80 = <strong>120.000 €</strong>.</p><p>Gleiches Ergebnis über die Deckungsbeitragsquote: \\( 30 \\div 80 = 37{,}5\\,\\% \\), also \\( 45.000 \\div 0{,}375 = 120.000 \\) €. Den Rechenweg mit Grafik findest du unter <a href=\"/lernen/break-even-point\">Break-even-Point</a>.</p></div><h3>Aufgabe 3</h3><p>Die Geschäftsführung will einen Gewinn von 24.000 €. Wie viele Taschen müssen verkauft werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Deckungsbeitrag muss Fixkosten und Gewinnziel decken: \\( (45.000 + 24.000) \\div 30 \\) = <strong>2.300 Stück</strong>.</p></div>"
+  },
+  {
+   "h2": "Preisuntergrenze und Zusatzauftrag (Aufgaben 4–5)",
+   "html": "<h3>Aufgabe 4</h3><p>Wie tief darf der Preis kurzfristig und langfristig sinken (Absatz wie geplant)?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Kurzfristig müssen nur die variablen Kosten gedeckt sein: Preisuntergrenze = <strong>50 €</strong>. Langfristig müssen auch die Fixkosten gedeckt sein: \\( 50 + 45.000 \\div 2.000 \\) = <strong>72,50 €</strong>. Mehr dazu unter <a href=\"/lernen/preisuntergrenze\">Preisuntergrenze</a>.</p></div><h3>Aufgabe 5</h3><p>Ein Fahrradhändler bietet an, zusätzlich 400 Taschen zu 58 € pro Stück abzunehmen. Die Fixkosten ändern sich nicht. Soll der Auftrag angenommen werden, wenn (a) genug freie Kapazität da ist und (b) die Kapazität bei 2.200 Stück liegt?</p><div class=\"beispiel\"><p><strong>Lösung (a):</strong> db des Zusatzauftrags = 58 − 50 = 8 € pro Stück, insgesamt 400 × 8 = <strong>3.200 €</strong> mehr Gewinn. Annehmen, obwohl 58 € unter den Stückkosten von 72,50 € liegt: Die Fixkosten sind ohnehin da.</p><p><strong>Lösung (b):</strong> 2.000 + 400 = 2.400 Stück passen nicht in 2.200. Es müssten 200 reguläre Taschen wegfallen, die je 30 € bringen: Verlust 200 × 30 = 6.000 €. Gewinn 3.200 € − 6.000 € = −2.800 €. <strong>Ablehnen</strong>.</p></div><div class=\"merke\">Zusatzauftrag: Bei freier Kapazität zählt nur, ob der Preis über den variablen Kosten liegt. Bei voller Kapazität kommen die verdrängten Deckungsbeiträge als Kosten dazu.</div>"
+  },
+  {
+   "h2": "Mehrstufige Deckungsbeitragsrechnung (Aufgabe 6)",
+   "html": "<h3>Aufgabe 6</h3><p>Ein Unternehmen hat drei Produkte. Die Erzeugnisfixkosten sind den Produkten direkt zurechenbar (zum Beispiel eine eigene Maschine), die Unternehmensfixkosten von 18.000 € nicht. Berechne DB I, DB II und das Betriebsergebnis. Sollte Produkt B eingestellt werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>Summe</th></tr></thead><tbody><tr><td>Umsatz</td><td>90.000</td><td>60.000</td><td>40.000</td><td>190.000</td></tr><tr><td>− variable Kosten</td><td>54.000</td><td>42.000</td><td>16.000</td><td>112.000</td></tr><tr><td><strong>= DB I</strong></td><td><strong>36.000</strong></td><td><strong>18.000</strong></td><td><strong>24.000</strong></td><td><strong>78.000</strong></td></tr><tr><td>− Erzeugnisfixkosten</td><td>20.000</td><td>21.000</td><td>9.000</td><td>50.000</td></tr><tr><td><strong>= DB II</strong></td><td><strong>16.000</strong></td><td><strong>−3.000</strong></td><td><strong>15.000</strong></td><td><strong>28.000</strong></td></tr><tr><td>− Unternehmensfixkosten</td><td></td><td></td><td></td><td>18.000</td></tr><tr><td><strong>= Betriebsergebnis</strong></td><td></td><td></td><td></td><td><strong>10.000</strong></td></tr></tbody></table><p>Alle Beträge in €.</p><p>Produkt B hat einen positiven DB I von 18.000 €, aber einen negativen DB II von −3.000 €. Die Entscheidung hängt davon ab, ob die Erzeugnisfixkosten wegfallen, wenn B eingestellt wird:</p><ul><li><strong>Fallen sie ganz weg</strong> (z. B. Maschine verkaufbar, Personal versetzbar): Betriebsergebnis ohne B = 28.000 − −3.000 − 18.000 = 13.000 €. B einstellen bringt 3.000 € mehr.</li><li><strong>Bleiben sie kurzfristig</strong>: Dann fehlt nur der DB I von 18.000 €, das Ergebnis fällt auf −8.000 €. B weiterführen.</li></ul></div>"
+  },
+  {
+   "h2": "Engpass: optimales Produktionsprogramm (Aufgabe 7)",
+   "html": "<h3>Aufgabe 7</h3><p>Drei Produkte laufen über dieselbe Maschine, die im Monat 1.500 Stunden verfügbar ist.</p><table><thead><tr><th>Produkt</th><th>db</th><th>Maschinenstunden je Stück</th><th>Höchstabsatz</th></tr></thead><tbody><tr><td>X</td><td>24 €</td><td>2</td><td>300</td></tr><tr><td>Y</td><td>30 €</td><td>3</td><td>200</td></tr><tr><td>Z</td><td>18 €</td><td>1</td><td>400</td></tr></tbody></table><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Gibt es einen Engpass?</strong> Bedarf für den Höchstabsatz: 300 × 2 + 200 × 3 + 400 × 1 = 1.600 Stunden &gt; 1.500 Stunden. Ja.</p><p><strong>Schritt 2: Relativer Deckungsbeitrag</strong> (db je Engpassstunde) und Rangfolge:</p><table><thead><tr><th>Produkt</th><th>\\( \\text{db} \\div \\text{Stunden} \\)</th><th>Rang</th></tr></thead><tbody><tr><td>Z</td><td>\\( 18 \\div 1 = 18{,}00 \\) €</td><td>1</td></tr><tr><td>X</td><td>\\( 24 \\div 2 = 12{,}00 \\) €</td><td>2</td></tr><tr><td>Y</td><td>\\( 30 \\div 3 = 10{,}00 \\) €</td><td>3</td></tr></tbody></table><p><strong>Schritt 3: Programm nach Rangfolge füllen:</strong></p><table><thead><tr><th>Produkt</th><th>Menge</th><th>Stunden</th><th>Deckungsbeitrag</th></tr></thead><tbody><tr><td>Z</td><td>400</td><td>400</td><td>7.200 €</td></tr><tr><td>X</td><td>300</td><td>600</td><td>7.200 €</td></tr><tr><td>Y</td><td>166</td><td>498</td><td>4.980 €</td></tr><tr><td><strong>Summe</strong></td><td></td><td>1.498</td><td><strong>19.380 €</strong></td></tr></tbody></table><p>Für Y bleiben 500 Stunden, das reicht für 166 ganze Stück. Wer nach dem absoluten db sortiert (Y zuerst), kommt nur auf 18.600 €. Mehr dazu unter <a href=\"/lernen/optimales-produktionsprogramm\">Optimales Produktionsprogramm</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Plausibilität:</strong> Liegt die Break-even-Menge unter dem geplanten Absatz, muss das Betriebsergebnis positiv sein. In Aufgabe 1 und 2: 1.500 &lt; 2.000 und +15.000 €.</li><li><strong>Gegenprobe Break-even:</strong> 1.500 × 30 = 45.000 € = Fixkosten.</li><li><strong>Engpass:</strong> Die verplanten Stunden dürfen die Kapazität nicht übersteigen, und jedes Produkt höchstens bis zum Höchstabsatz.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>db, DB, Betriebsergebnis</td><td>30 € · 60.000 € · 15.000 €</td></tr><tr><td>2</td><td>Break-even</td><td>1.500 Stück · 120.000 €</td></tr><tr><td>3</td><td>Gewinnziel</td><td>2.300 Stück</td></tr><tr><td>4</td><td>Preisuntergrenze</td><td>50 € kurzfristig · 72,50 € langfristig</td></tr><tr><td>5</td><td>Zusatzauftrag</td><td>(a) +3.200 € annehmen · (b) −2.800 € ablehnen</td></tr><tr><td>6</td><td>Mehrstufige DB-Rechnung</td><td>Betriebsergebnis 10.000 €</td></tr><tr><td>7</td><td>Engpass</td><td>Z 400, X 300, Y 166 · 19.380 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Fixkosten in den Stück-Deckungsbeitrag einrechnen. Der db enthält nur Preis und variable Kosten, die Fixkosten kommen erst beim Betriebsergebnis.",
+  "Einen Zusatzauftrag ablehnen, weil der Preis unter den Stückkosten liegt. Bei freier Kapazität zählt nur, ob er über den variablen Kosten liegt.",
+  "Bei vollem Werk die verdrängten Deckungsbeiträge vergessen. Jede reguläre Einheit, die für den Zusatzauftrag wegfällt, kostet ihren db.",
+  "Im Engpass nach dem absoluten db sortieren. Entscheidend ist der Deckungsbeitrag pro Engpasseinheit (relativer db).",
+  "Ein Produkt mit negativem DB II sofort streichen. Das lohnt sich nur, wenn seine Erzeugnisfixkosten dann auch wirklich wegfallen."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Deckungsbeitrag?",
+   "a": "Stück-Deckungsbeitrag = Verkaufspreis − variable Stückkosten. Multipliziert mit der Absatzmenge ergibt sich der Gesamt-Deckungsbeitrag; zieht man davon die Fixkosten ab, erhält man das Betriebsergebnis."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen DB I und DB II?",
+   "a": "DB I ist Umsatz minus variable Kosten eines Produkts. Beim DB II werden zusätzlich die Erzeugnisfixkosten abgezogen, die dem Produkt direkt zugerechnet werden können. Was danach übrig bleibt, trägt zur Deckung der Unternehmensfixkosten bei."
+  },
+  {
+   "q": "Wann nimmt man einen Zusatzauftrag an?",
+   "a": "Bei freier Kapazität, wenn der Preis über den variablen Stückkosten liegt, denn dann steigt der Gesamt-Deckungsbeitrag. Bei ausgelasteter Kapazität muss der zusätzliche Deckungsbeitrag größer sein als die Deckungsbeiträge der verdrängten regulären Aufträge."
+  },
+  {
+   "q": "Was ist ein relativer Deckungsbeitrag?",
+   "a": "Der Deckungsbeitrag pro Einheit des knappen Faktors, zum Beispiel pro Maschinenstunde. Gibt es einen Engpass, werden die Produkte in der Reihenfolge ihres relativen Deckungsbeitrags eingeplant."
+  },
+  {
+   "q": "Wie berechnet man den Break-even mit dem Deckungsbeitrag?",
+   "a": "\\( \\text{Break-even-Menge} = \\text{Fixkosten} \\div \\text{Stück-Deckungsbeitrag} \\). Den Break-even-Umsatz bekommt man, indem man die Fixkosten durch die Deckungsbeitragsquote (\\( \\text{db} \\div \\text{Preis} \\)) teilt."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Preis 120 €, variable Kosten 75 €, Fixkosten 90.000 €. Wie hoch ist die Break-even-Menge?",
+   "o": [
+    "750 Stück",
+    "1.200 Stück",
+    "2.000 Stück",
+    "1.600 Stück"
+   ],
+   "r": 2,
+   "e": "db = 120 − 75 = 45 €. \\( \\text{Break-even} = 90.000 \\div 45 = 2.000 \\) Stück."
+  },
+  {
+   "q": "Freie Kapazität, variable Kosten 40 €, Vollkosten 55 € pro Stück. Ein Kunde bietet 48 €. Was gilt?",
+   "o": [
+    "Annehmen, jedes Stück bringt 8 € Deckungsbeitrag",
+    "Ablehnen, der Preis liegt unter den Vollkosten",
+    "Ablehnen, der Verlust beträgt 7 € pro Stück",
+    "Egal, das Ergebnis ändert sich nicht"
+   ],
+   "r": 0,
+   "e": "Die Fixkosten fallen ohnehin an. Entscheidend ist der db des Auftrags: 48 − 40 = 8 € pro Stück, also steigt der Gewinn."
+  },
+  {
+   "q": "Produkt P: db 20 €, 4 Engpassstunden. Produkt Q: db 15 €, 2 Engpassstunden. Welches wird zuerst eingeplant?",
+   "o": [
+    "P, weil der db höher ist",
+    "Beide gleichzeitig",
+    "Q, weil sein db je Stunde höher ist",
+    "Das mit dem höheren Preis"
+   ],
+   "r": 2,
+   "e": "Relativer db: P \\( 20 \\div 4 = 5 \\) € je Stunde, Q \\( 15 \\div 2 = 7{,}50 \\) € je Stunde. Q zuerst."
+  }
+ ],
+ "verwandt": [
+  "deckungsbeitrag",
+  "break-even-point",
+  "preisuntergrenze",
+  "optimales-produktionsprogramm",
+  "bab-uebungen"
+ ],
+ "ask": "den Deckungsbeitrag – mit Übungsaufgaben zu Break-even, Zusatzauftrag, DB I und DB II und Engpass"
+}

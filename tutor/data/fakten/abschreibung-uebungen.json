@@ -1,0 +1,275 @@
+{
+ "thema": "abschreibung-uebungen",
+ "name": "Abschreibung üben",
+ "kat": "Rechnungswesen",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "abschreibung-uebungen-1",
+   "art": "gesetz",
+   "aussage": "Vermögensgegenstände des Anlagevermögens mit zeitlich begrenzter Nutzung werden planmäßig über ihre Nutzungsdauer abgeschrieben; die Anschaffungs- oder Herstellungskosten sind die Obergrenze des Ansatzes.",
+   "schlagworte": [
+    "planmäßige Abschreibung",
+    "Nutzungsdauer",
+    "Anschaffungskosten"
+   ],
+   "quelle": {
+    "name": "HGB § 253 Abs. 1 und 3",
+    "url": "https://www.gesetze-im-internet.de/hgb/__253.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-2",
+   "art": "formel",
+   "aussage": "Lineare AfA: Die Anschaffungs- oder Herstellungskosten werden gleichmäßig auf die Nutzungsdauer verteilt. `AfA = \\frac{AK}{ND}` (AK = Anschaffungs-/Herstellungskosten, ND = Nutzungsdauer in Jahren; bei handelsrechtlichem Restwert RW: `AfA = \\frac{AK - RW}{ND}`).",
+   "schlagworte": [
+    "lineare Abschreibung",
+    "AfA",
+    "Nutzungsdauer"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-3",
+   "art": "gesetz",
+   "aussage": "Im Anschaffungs- oder Herstellungsjahr wird die lineare AfA zeitanteilig angesetzt: Für jeden vollen Monat vor dem Monat der Anschaffung wird der Jahresbetrag um 1/12 gekürzt.",
+   "schlagworte": [
+    "pro rata temporis",
+    "Monatsgenau",
+    "1/12"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-4",
+   "art": "gesetz",
+   "aussage": "Eine Leistungsabschreibung ist bei beweglichen Anlagegütern zulässig, wenn sie wirtschaftlich begründet und die Jahresleistung nachgewiesen ist.",
+   "schlagworte": [
+    "Leistungsabschreibung",
+    "Leistungs-AfA"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 1 Satz 6",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-5",
+   "art": "gesetz",
+   "aussage": "Bei der degressiven AfA wird ein unveränderlicher Prozentsatz vom jeweiligen Buchwert (Restwert) abgesetzt. Im Anschaffungsjahr gilt die zeitanteilige Kürzung um 1/12 je vollem Vormonat entsprechend; Absetzungen für außergewöhnliche Abnutzung sind bei degressiver AfA nicht zulässig.",
+   "schlagworte": [
+    "degressive AfA",
+    "Buchwert",
+    "zeitanteilig"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-6",
+   "art": "gesetz",
+   "aussage": "Beim Übergang von der degressiven zur linearen AfA bemisst sich die AfA ab dem Wechsel nach dem dann vorhandenen Restwert und der Restnutzungsdauer.",
+   "schlagworte": [
+    "Wechsel degressiv linear",
+    "Restwert",
+    "Restnutzungsdauer"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 3",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Bei der direkten Abschreibung wird der Wertansatz des Anlageguts auf der Aktivseite unmittelbar um die Abschreibung gemindert. Bei der indirekten Abschreibung bleibt das Anlagegut mit den vollen Anschaffungskosten stehen, die Abschreibung wird auf einem Wertberichtigungskonto passiviert („Abschreibungen an Wertberichtigungen“); in der Bilanz von Kapitalgesellschaften ist ein solcher Ausweis nicht mehr zulässig.",
+   "schlagworte": [
+    "direkte Abschreibung",
+    "indirekte Abschreibung",
+    "Wertberichtigung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: indirekte Abschreibung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/indirekte-abschreibung-34957",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-8",
+   "art": "methode",
+   "aussage": "Die geometrisch-degressive Abschreibung (fester Prozentsatz vom Restbuchwert) führt nicht zu einer Vollabschreibung; deshalb wird auf die lineare Abschreibung des Restwerts übergegangen, sobald diese höher ist als die degressive Rate.",
+   "schlagworte": [
+    "Buchwertabschreibung",
+    "Übergang",
+    "Vollabschreibung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Abschreibung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/abschreibung-31208",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-9",
+   "art": "definition",
+   "aussage": "Der Buchwert ist der Bilanzwert eines Vermögensgegenstands: Anschaffungs- oder Herstellungskosten korrigiert um Abschreibungen und Zuschreibungen. Wird ein Gegenstand zu einem vom Buchwert abweichenden Preis verkauft, entsteht ein Gewinn oder Verlust.",
+   "schlagworte": [
+    "Buchwert",
+    "Restwert",
+    "Anlagenabgang"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Buchwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/buchwert-29596",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-10",
+   "art": "gesetz",
+   "aussage": "Anschaffungskosten sind die Aufwendungen, die für den Erwerb eines Vermögensgegenstands und seine Versetzung in einen betriebsbereiten Zustand geleistet werden, soweit sie dem Gegenstand einzeln zugeordnet werden können.",
+   "schlagworte": [
+    "Anschaffungskosten",
+    "Betriebsbereitschaft",
+    "Einzelkosten"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-11",
+   "art": "gesetz",
+   "aussage": "Anschaffungspreisminderungen, die dem Gegenstand einzeln zugeordnet werden können, sind abzusetzen.",
+   "schlagworte": [
+    "Anschaffungspreisminderung",
+    "Rabatt"
+   ],
+   "quelle": {
+    "name": "HGB § 255 Abs. 1",
+    "url": "https://www.gesetze-im-internet.de/hgb/__255.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-12",
+   "art": "definition",
+   "aussage": "Typische Anschaffungsnebenkosten sind Maklergebühren, Provisionen, Eingangsfrachten, Speditionskosten, Zölle, bei Maschinen Einbau und Montage, bei Grundstücken Vermessungs-, Notar- und Gerichtskosten sowie die Grunderwerbsteuer.",
+   "schlagworte": [
+    "Anschaffungsnebenkosten",
+    "Grunderwerbsteuer",
+    "Montage"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Anschaffungskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/anschaffungskosten-29431",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-13",
+   "art": "gesetz",
+   "aussage": "Abziehbare Vorsteuer gehört nicht zu den Anschaffungs- oder Herstellungskosten des Wirtschaftsguts.",
+   "schlagworte": [
+    "Vorsteuer",
+    "netto"
+   ],
+   "quelle": {
+    "name": "EStG § 9b",
+    "url": "https://www.gesetze-im-internet.de/estg/__9b.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-14",
+   "art": "gesetz",
+   "aussage": "Steuerlich ist die degressive AfA für bewegliche Wirtschaftsgüter des Anlagevermögens zulässig, die nach dem 30.06.2025 und vor dem 01.01.2028 angeschafft oder hergestellt werden.",
+   "schlagworte": [
+    "degressive AfA",
+    "Zeitraum",
+    "bewegliche Wirtschaftsgüter"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-15",
+   "art": "zahl",
+   "aussage": "Der degressive Prozentsatz darf höchstens das Dreifache des linearen Satzes und höchstens 30 % betragen; es gilt das Minimum aus beiden.",
+   "schlagworte": [
+    "30 Prozent",
+    "Dreifaches",
+    "Höchstsatz"
+   ],
+   "quelle": {
+    "name": "EStG § 7 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__7.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-16",
+   "art": "zahl",
+   "aussage": "Abnutzbare bewegliche Wirtschaftsgüter des Anlagevermögens, die selbständig nutzbar sind, können bei Anschaffungs- oder Herstellungskosten bis 800 Euro netto (ohne abziehbare Vorsteuer) im Jahr der Anschaffung voll als Betriebsausgabe abgezogen werden.",
+   "schlagworte": [
+    "GWG",
+    "800 Euro",
+    "Sofortabschreibung"
+   ],
+   "quelle": {
+    "name": "EStG § 6 Abs. 2",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-17",
+   "art": "zahl",
+   "aussage": "Alternativ kann für selbständig nutzbare bewegliche Wirtschaftsgüter mit Kosten über 250 Euro bis 1.000 Euro netto ein Sammelposten gebildet werden, der im Bildungsjahr und in den folgenden vier Wirtschaftsjahren mit je einem Fünftel gewinnmindernd aufgelöst wird.",
+   "schlagworte": [
+    "Sammelposten",
+    "Poolabschreibung",
+    "1.000 Euro",
+    "fünf Jahre"
+   ],
+   "quelle": {
+    "name": "EStG § 6 Abs. 2a",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  },
+  {
+   "id": "abschreibung-uebungen-18",
+   "art": "gesetz",
+   "aussage": "Der Sammelposten wird im Jahr der Bildung mit einem vollen Fünftel aufgelöst; eine monatsgenaue Kürzung sieht die Regel nicht vor.",
+   "schlagworte": [
+    "keine Zwölftelung",
+    "Sammelposten"
+   ],
+   "quelle": {
+    "name": "EStG § 6",
+    "url": "https://www.gesetze-im-internet.de/estg/__6.html",
+    "typ": "gesetz"
+   }
+  }
+ ]
+}

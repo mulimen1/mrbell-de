@@ -1,0 +1,111 @@
+{
+ "slug": "kapitalwertmethode-uebungen",
+ "name": "Kapitalwertmethode Übungen",
+ "title": "Kapitalwertmethode Aufgaben mit Lösungen",
+ "meta": "Kapitalwert berechnen: 5 Klausuraufgaben mit Lösung – Abzinsen, Rentenbarwertfaktor, Restwert, Alternativenvergleich, interner Zinsfuß und Annuität. Kostenlos.",
+ "h1": "Kapitalwertmethode: Aufgaben mit Lösungen",
+ "kurz": "Den Kapitalwert berechnest du, indem du alle künftigen Rückflüsse einer Investition mit dem Kalkulationszins auf heute abzinst und die Anschaffungsauszahlung abziehst. Ist er positiv, lohnt sich die Investition. Hier findest du 5 Klausuraufgaben mit vollständigem Lösungsweg: unterschiedliche und gleich hohe Rückflüsse, Restwert, Vergleich zweier Maschinen, interner Zinsfuß per Interpolation und Ein- und Auszahlungen mit Annuität.",
+ "keywords": [
+  "Kapitalwertmethode Aufgaben mit Lösungen",
+  "Kapitalwert berechnen Übung",
+  "Kapitalwertmethode Übungen",
+  "Kapitalwert Aufgabe Restwert",
+  "Rentenbarwertfaktor Aufgabe",
+  "interner Zinsfuß Interpolation Aufgabe",
+  "Investitionsrechnung Kapitalwert Beispiel"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Die Formel und wie du sie in der Klausur anwendest",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/kapitalwertmethode\">Kapitalwertmethode einfach erklärt</a>. Für die Aufgaben brauchst du nur diese Bausteine:</p><div class=\"formel\">\\( C_0 = -I_0 + \\sum_{t=1}^{n} \\frac{R_t}{(1+i)^t} + \\frac{RW_n}{(1+i)^n} \\)</div><p>Dabei ist \\( I_0 \\) die Anschaffungsauszahlung, \\( R_t \\) der Rückfluss im Jahr t, \\( RW_n \\) der Restwert am Ende und i der Kalkulationszins.</p><table><thead><tr><th>Fall</th><th>So rechnest du</th></tr></thead><tbody><tr><td>Unterschiedliche Rückflüsse</td><td>Jeden Rückfluss einzeln mit \\( 1 \\div (1 + \\text{i}) \\)^t abzinsen</td></tr><tr><td>Gleich hohe Rückflüsse</td><td>Rückfluss × Rentenbarwertfaktor</td></tr><tr><td>Restwert / Liquidationserlös</td><td>Wie ein zusätzlicher Rückfluss im letzten Jahr abzinsen</td></tr><tr><td>Ein- und Auszahlungen gegeben</td><td>Erst je Jahr den Überschuss bilden, dann abzinsen</td></tr></tbody></table><div class=\"formel\">\\( RBF = \\frac{(1+i)^n - 1}{i \\cdot (1+i)^n} \\)</div><div class=\"merke\">Kapitalwert größer als null: Die Investition verzinst sich zu mehr als dem Kalkulationszins, sie lohnt sich. Bei mehreren Alternativen gewinnt der höchste Kapitalwert.</div><p>Alle Ergebnisse unten sind mit ungerundeten Faktoren gerechnet. Wer mit 4-stelligen Tabellenwerten rechnet, weicht um wenige Euro ab, das ist in der Klausur in Ordnung.</p>"
+  },
+  {
+   "h2": "Kapitalwert berechnen (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Bäckerei überlegt, einen neuen Ofen für 100.000 € zu kaufen. Er bringt in den nächsten vier Jahren Rückflüsse von 30.000 €, 35.000 €, 40.000 €, 25.000 €. Der Kalkulationszins beträgt 8 %. Lohnt sich die Investition?</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>Rückfluss</th><th>Abzinsungsfaktor 8 %</th><th>Barwert</th></tr></thead><tbody><tr><td>0</td><td>−100.000 €</td><td>1,0000</td><td>−100.000,00 €</td></tr><tr><td>1</td><td>30.000 €</td><td>0,9259</td><td>27.777,78 €</td></tr><tr><td>2</td><td>35.000 €</td><td>0,8573</td><td>30.006,86 €</td></tr><tr><td>3</td><td>40.000 €</td><td>0,7938</td><td>31.753,29 €</td></tr><tr><td>4</td><td>25.000 €</td><td>0,7350</td><td>18.375,75 €</td></tr><tr><td></td><td></td><td><strong>Kapitalwert</strong></td><td><strong>7.913,68 €</strong></td></tr></tbody></table><p>Der Kapitalwert ist positiv: Der Ofen verdient die 8 % Zinsen und zusätzlich 7.913,68 € (bezogen auf heute). Er lohnt sich.</p></div><h3>Aufgabe 2</h3><p>Eine Verpackungsanlage kostet 80.000 € und bringt 5 Jahre lang jeweils 22.000 €. Am Ende kann sie für 10.000 € verkauft werden. Kalkulationszins 6 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gleich hohe Rückflüsse, also mit dem Rentenbarwertfaktor: \\( \\frac{1{,}06^5 - 1}{0{,}06 \\cdot 1{,}06^5} = 4{,}2124 \\).</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Barwert der Rückflüsse</td><td>22.000 × 4,2124</td><td>92.672,00 €</td></tr><tr><td>+ Barwert des Restwerts</td><td>10.000 × 0,7473</td><td>7.472,58 €</td></tr><tr><td>− Anschaffungsauszahlung</td><td></td><td>80.000,00 €</td></tr><tr><td><strong>= Kapitalwert</strong></td><td></td><td><strong>20.144,58 €</strong></td></tr></tbody></table><p>Der Restwert fließt erst im letzten Jahr, deshalb wird er über 5 Jahre abgezinst und nicht einfach addiert.</p></div>"
+  },
+  {
+   "h2": "Alternativen vergleichen (Aufgabe 3)",
+   "html": "<h3>Aufgabe 3</h3><p>Zur Wahl stehen zwei Maschinen mit vier Jahren Nutzungsdauer, Kalkulationszins 7 %. Maschine A kostet 60.000 € und bringt jährlich 18.000 €. Maschine B kostet 75.000 € und bringt 10.000 €, 20.000 €, 30.000 €, 35.000 €. Welche ist vorteilhafter?</p><div class=\"beispiel\"><p><strong>Lösung Maschine A:</strong> Rentenbarwertfaktor 7 %, 4 Jahre = 3,3872. Kapitalwert = 18.000 × 3,3872 − 60.000 = <strong>969,80 €</strong>.</p><p><strong>Lösung Maschine B:</strong></p><table><thead><tr><th>Jahr</th><th>Rückfluss</th><th>Abzinsungsfaktor 7 %</th><th>Barwert</th></tr></thead><tbody><tr><td>0</td><td>−75.000 €</td><td>1,0000</td><td>−75.000,00 €</td></tr><tr><td>1</td><td>10.000 €</td><td>0,9346</td><td>9.345,79 €</td></tr><tr><td>2</td><td>20.000 €</td><td>0,8734</td><td>17.468,77 €</td></tr><tr><td>3</td><td>30.000 €</td><td>0,8163</td><td>24.488,94 €</td></tr><tr><td>4</td><td>35.000 €</td><td>0,7629</td><td>26.701,33 €</td></tr><tr><td></td><td></td><td><strong>Kapitalwert</strong></td><td><strong>3.004,84 €</strong></td></tr></tbody></table><p>Beide sind vorteilhaft, B hat aber den höheren Kapitalwert (3.004,84 € gegen 969,80 €). Entscheidung: <strong>Maschine B</strong>. Der Vergleich unterstellt, dass die 15.000 € Mehrinvestition bei A sonst zum Kalkulationszins angelegt würden.</p></div>"
+  },
+  {
+   "h2": "Interner Zinsfuß mit der Kapitalwertmethode (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Eine Investition kostet 50.000 € und bringt vier Jahre lang je 15.000 €. Bestimme den internen Zinsfuß näherungsweise.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Gesucht ist der Zins, bei dem der Kapitalwert null wird. Rechne den Kapitalwert mit zwei Versuchszinsen, einmal positiv, einmal negativ:</p><table><thead><tr><th>Versuchszins</th><th>Rentenbarwertfaktor</th><th>Kapitalwert</th></tr></thead><tbody><tr><td>6 %</td><td>3,4651</td><td>1.976,58 €</td></tr><tr><td>8 %</td><td>3,3121</td><td>−318,10 €</td></tr></tbody></table><p>Lineare Interpolation zwischen den beiden Punkten:</p><div class=\"formel\">\\( r \\approx 6\\,\\% + 1.976{,}58 \\cdot \\frac{8\\,\\% - 6\\,\\%}{1.976{,}58 + 318{,}10} = 7{,}72\\,\\% \\)</div><p>Exakt liegt der interne Zinsfuß bei 7,71 %. Die Interpolation überschätzt leicht, weil die Kapitalwertkurve gekrümmt ist; je näher die Versuchszinsen beieinander liegen, desto genauer. Mehr dazu unter <a href=\"/lernen/interner-zinsfuss\">Interner Zinsfuß</a>.</p></div>"
+  },
+  {
+   "h2": "Mit Ein- und Auszahlungen rechnen (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Lieferdienst plant ein zusätzliches Fahrzeug für 70.000 €. Erwartete Einzahlungen: 60.000 €, 75.000 €, 70.000 €. Laufende Auszahlungen (Fahrer, Sprit, Wartung): 35.000 €, 40.000 €, 38.000 €. Kalkulationszins 10 %. Berechne Kapitalwert und Annuität.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Jahr</th><th>Einzahlungen</th><th>Auszahlungen</th><th>Überschuss</th><th>Abzinsungsfaktor 10 %</th><th>Barwert</th></tr></thead><tbody><tr><td>1</td><td>60.000 €</td><td>35.000 €</td><td>25.000 €</td><td>0,9091</td><td>22.727,27 €</td></tr><tr><td>2</td><td>75.000 €</td><td>40.000 €</td><td>35.000 €</td><td>0,8264</td><td>28.925,62 €</td></tr><tr><td>3</td><td>70.000 €</td><td>38.000 €</td><td>32.000 €</td><td>0,7513</td><td>24.042,07 €</td></tr><tr><td>0</td><td></td><td>70.000 €</td><td>−70.000 €</td><td>1,0000</td><td>−70.000,00 €</td></tr><tr><td></td><td></td><td></td><td></td><td><strong>Kapitalwert</strong></td><td><strong>5.694,96 €</strong></td></tr></tbody></table><p>Abgezinst werden nur die Überschüsse, nie Ein- und Auszahlungen getrennt mit unterschiedlichen Zinsen. Die Annuität verteilt den Kapitalwert gleichmäßig auf die drei Jahre: 5.694,96 × Annuitätenfaktor 10 %, 3 Jahre = <strong>2.290,03 €</strong> pro Jahr. Mehr dazu unter <a href=\"/lernen/annuitaetenmethode\">Annuitätenmethode</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Vorzeichen:</strong> Die Anschaffung steht im Jahr 0 und wird nicht abgezinst.</li><li><strong>Grobprobe:</strong> Die Summe der Barwerte muss kleiner sein als die Summe der Rückflüsse. Ist sie größer, wurde aufgezinst statt abgezinst.</li><li><strong>Zins und Kapitalwert:</strong> Je höher der Kalkulationszins, desto kleiner der Kapitalwert. In Aufgabe 4 sinkt er von 6 % auf 8 % von positiv auf negativ.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Unterschiedliche Rückflüsse</td><td>7.913,68 €</td></tr><tr><td>2</td><td>Rentenbarwertfaktor und Restwert</td><td>20.144,58 €</td></tr><tr><td>3</td><td>Alternativenvergleich</td><td>A 969,80 € · B 3.004,84 € → B</td></tr><tr><td>4</td><td>Interner Zinsfuß</td><td>≈ 7,72 % (exakt 7,71 %)</td></tr><tr><td>5</td><td>Ein- und Auszahlungen</td><td>5.694,96 € · Annuität 2.290,03 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Die Anschaffungsauszahlung abzinsen. Sie fällt im Jahr 0 an und geht mit vollem Betrag ein.",
+  "Den Restwert einfach addieren. Er fließt im letzten Jahr und muss genauso abgezinst werden wie die Rückflüsse.",
+  "Mit (1 + i)^t multiplizieren statt teilen. Künftige Zahlungen sind heute weniger wert, also wird abgezinst.",
+  "Den Rentenbarwertfaktor bei unterschiedlichen Rückflüssen verwenden. Er gilt nur für gleich hohe Zahlungen.",
+  "Bei der Interpolation zwei positive Kapitalwerte nehmen. Für den internen Zinsfuß braucht man einen Versuchszins mit positivem und einen mit negativem Kapitalwert."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man den Kapitalwert?",
+   "a": "Jeder künftige Rückfluss wird durch (1 + i)^t geteilt, also auf heute abgezinst. Die Summe dieser Barwerte minus die Anschaffungsauszahlung ist der Kapitalwert; ein Restwert wird wie ein zusätzlicher Rückfluss im letzten Jahr behandelt."
+  },
+  {
+   "q": "Wann lohnt sich eine Investition nach der Kapitalwertmethode?",
+   "a": "Wenn der Kapitalwert größer als null ist. Dann bringt die Investition mehr als den Kalkulationszins. Bei mehreren Alternativen wählt man die mit dem höchsten Kapitalwert."
+  },
+  {
+   "q": "Wann nimmt man den Rentenbarwertfaktor?",
+   "a": "Wenn die Rückflüsse jedes Jahr gleich hoch sind. Dann multipliziert man den jährlichen Rückfluss mit dem Rentenbarwertfaktor, statt jedes Jahr einzeln abzuzinsen."
+  },
+  {
+   "q": "Wie hängen Kapitalwert und interner Zinsfuß zusammen?",
+   "a": "Der interne Zinsfuß ist genau der Zins, bei dem der Kapitalwert null wird. In der Klausur rechnet man den Kapitalwert mit zwei Versuchszinsen und interpoliert linear dazwischen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Investition 10.000 €, nach einem Jahr Rückfluss 11.000 €, Kalkulationszins 5 %. Wie hoch ist der Kapitalwert?",
+   "o": [
+    "1.000 €",
+    "476,19 €",
+    "500 €",
+    "−476,19 €"
+   ],
+   "r": 1,
+   "e": "\\( 11.000 \\div 1{,}05 = 10.476{,}19 \\) €. Minus 10.000 € ergibt 476,19 €."
+  },
+  {
+   "q": "Was passiert mit dem Kapitalwert, wenn der Kalkulationszins steigt?",
+   "o": [
+    "Er sinkt",
+    "Er steigt",
+    "Er bleibt gleich",
+    "Er wird immer negativ"
+   ],
+   "r": 0,
+   "e": "Künftige Rückflüsse werden stärker abgezinst, ihre Barwerte sinken, also sinkt auch der Kapitalwert."
+  },
+  {
+   "q": "Kapitalwert bei 5 %: +2.000 €, bei 9 %: −2.000 €. Wo liegt der interne Zinsfuß ungefähr?",
+   "o": [
+    "5 %",
+    "9 %",
+    "6 %",
+    "7 %"
+   ],
+   "r": 3,
+   "e": "Lineare Interpolation: \\( 5\\,\\% + 2.000 \\cdot 4\\,\\% \\div 4.000 = 7\\,\\% \\)."
+  }
+ ],
+ "verwandt": [
+  "kapitalwertmethode",
+  "interner-zinsfuss",
+  "annuitaetenmethode",
+  "barwert-abzinsen",
+  "kostenvergleichsrechnung"
+ ],
+ "ask": "die Kapitalwertmethode – mit Übungsaufgaben zu Abzinsen, Rentenbarwertfaktor, Restwert, Vergleich und internem Zinsfuß"
+}

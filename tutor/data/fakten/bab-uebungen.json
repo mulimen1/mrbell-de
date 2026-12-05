@@ -1,0 +1,192 @@
+{
+ "thema": "bab-uebungen",
+ "name": "BAB üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "bab-uebungen-1",
+   "art": "methode",
+   "aussage": "Schritt 1: Die Kostenträgergemeinkosten aus der Kostenartenrechnung werden nach dem Verursachungsprinzip auf Hilfs- und Hauptkostenstellen verteilt.",
+   "schlagworte": [
+    "Verursachungsprinzip",
+    "Verteilung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsabrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsabrechnung-30285",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-2",
+   "art": "methode",
+   "aussage": "Schritt 2: Die innerbetriebliche Leistungsverrechnung wälzt die Kosten der Hilfskostenstellen auf die Hauptkostenstellen um; danach tragen nur noch Hauptkostenstellen die Gemeinkosten.",
+   "schlagworte": [
+    "innerbetriebliche Leistungsverrechnung",
+    "Umlage"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsabrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsabrechnung-30285",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-3",
+   "art": "methode",
+   "aussage": "Schritt 3: Aus den Kosten der Hauptkostenstellen werden Zuschlagssätze gebildet, mit denen die Gemeinkosten auf die Kostenträger verrechnet werden.",
+   "schlagworte": [
+    "Zuschlagssätze",
+    "Weiterwälzung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Betriebsabrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/betriebsabrechnung-30285",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-4",
+   "art": "methode",
+   "aussage": "Stufenleiterverfahren: Die Hilfskostenstellen werden so gereiht, dass jede nur an nachfolgende Stellen abgibt; es ist das in der traditionellen Betriebsabrechnung am häufigsten eingesetzte Verfahren.",
+   "schlagworte": [
+    "Stufenleiterverfahren",
+    "Treppenverfahren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: innerbetriebliche Leistungsverrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/innerbetriebliche-leistungsverrechnung-40586",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-5",
+   "art": "definition",
+   "aussage": "Hilfskostenstellen (Vorkostenstellen) sind nicht direkt an der Herstellung der Produkte beteiligt, sondern erbringen innerbetriebliche Leistungen; allgemeine Hilfskostenstellen arbeiten für alle Kostenstellen (z. B. Werksfeuerwehr, Stromerzeugung), spezielle nur für bestimmte Bereiche (z. B. Arbeitsvorbereitung).",
+   "schlagworte": [
+    "Hilfskostenstelle",
+    "Vorkostenstelle",
+    "allgemein",
+    "speziell"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Hilfskostenstelle",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/hilfskostenstelle-35983",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-6",
+   "art": "methode",
+   "aussage": "Beim Stufenleiterverfahren wird zuerst die Hilfskostenstelle abgerechnet, die keine oder die wenigsten Leistungen von anderen Hilfskostenstellen empfängt; die nachfolgenden Stellen werden entsprechend stufenweise verteilt.",
+   "schlagworte": [
+    "Stufenleiterverfahren",
+    "Reihenfolge",
+    "Treppenverfahren"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Stufenverfahren",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/stufenverfahren-45747",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-7",
+   "art": "methode",
+   "aussage": "Werden im BAB Normalzuschläge verwendet, stellt man am Periodenende verrechnete und tatsächliche Gemeinkosten gegenüber; die Differenzen sind Kostenüber- bzw. -unterdeckungen der Kostenstellen.",
+   "schlagworte": [
+    "Normalzuschläge",
+    "Über-/Unterdeckung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalzuschläge",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalzuschlaege-40086",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-8",
+   "art": "definition",
+   "aussage": "Zuschlagsbasen der Hauptkostenstellen: Materialgemeinkosten auf das Fertigungsmaterial, Fertigungsgemeinkosten auf die Fertigungslöhne, Verwaltungs- und Vertriebsgemeinkosten auf die Herstellkosten; meist werden Normal- oder Standardzuschlagssätze verwendet.",
+   "schlagworte": [
+    "Zuschlagssatz",
+    "Zuschlagsbasis",
+    "Herstellkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zuschlagssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zuschlagssatz-50360",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-9",
+   "art": "definition",
+   "aussage": "Die Herstellkosten bestehen in der Kostenrechnung in der Regel aus Materialeinzelkosten, Materialgemeinkosten, Fertigungseinzelkosten und Fertigungsgemeinkosten.",
+   "schlagworte": [
+    "Herstellkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Herstellkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/herstellkosten-33066",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-10",
+   "art": "methode",
+   "aussage": "Die Zuschlagssätze werden für jede Endkostenstelle aus dem Betriebsabrechnungsbogen (BAB) ermittelt.",
+   "schlagworte": [
+    "BAB",
+    "Endkostenstelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gemeinkostenzuschlag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gemeinkostenzuschlag-35689",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-11",
+   "art": "methode",
+   "aussage": "Normalzuschläge sind Gemeinkostenzuschläge in Höhe der Erfahrungssätze vergangener Perioden; am Periodenende werden verrechnete und tatsächlich entstandene Gemeinkosten gegenübergestellt, die Differenz ist eine Kostenüber- oder -unterdeckung.",
+   "schlagworte": [
+    "Normalzuschlag",
+    "Istzuschlag",
+    "Über-/Unterdeckung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Normalzuschläge",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/normalzuschlaege-40086",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-12",
+   "art": "definition",
+   "aussage": "Eine Kostenüberdeckung liegt vor, wenn die verrechneten Kosten höher sind als die tatsächlich entstandenen; sie wird am Periodenende nachverrechnet oder geht direkt in das Betriebsergebnis ein.",
+   "schlagworte": [
+    "Kostenüberdeckung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenüberdeckung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenueberdeckung-41611",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "bab-uebungen-13",
+   "art": "definition",
+   "aussage": "Eine Kostenunterdeckung liegt vor, wenn die verrechneten Kosten niedriger sind als die tatsächlich entstandenen; in der Kostenträgerrechnung entsteht sie als Unterschied zwischen normalen und effektiven Zuschlagssätzen.",
+   "schlagworte": [
+    "Kostenunterdeckung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kostenunterdeckung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kostenunterdeckung-39826",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

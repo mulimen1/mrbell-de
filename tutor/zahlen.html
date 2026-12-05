@@ -690,6 +690,42 @@ html, body { background-color: var(--bg); background-image: radial-gradient(rgba
       '<p class="wznote">Manche Hochschulen setzen ihre Links so, dass kein Absender mitgeschickt wird (z. B. Stralsund, Kassel). Diese Aufrufe landen unter „Direkt“.</p></div></section></section>';
   }
 
+  // ---------- KI-Assistenten: Klicks aus ChatGPT, Claude & Co. + was ihre Crawler lesen ----------
+  var KIB = { 'ChatGPT-User': 'ChatGPT liest für eine Antwort', 'OAI-SearchBot': 'ChatGPT-Suche (Index)', 'GPTBot': 'OpenAI Training', 'Claude-User': 'Claude liest für eine Antwort', 'Claude-SearchBot': 'Claude-Suche (Index)', 'ClaudeBot': 'Anthropic Training', 'Perplexity-User': 'Perplexity liest für eine Antwort', 'PerplexityBot': 'Perplexity (Index)', 'bingbot': 'Bing (Quelle der ChatGPT-Suche)', 'Googlebot': 'Google', 'Applebot': 'Apple', 'meta-externalagent': 'Meta KI', 'CCBot': 'Common Crawl', 'Amazonbot': 'Amazon', 'DuckAssistBot': 'DuckDuckGo KI', 'MistralAI-User': 'Mistral liest für eine Antwort', 'Bytespider': 'ByteDance' };
+  function ki(d) {
+    var k = d.ki || {}, R = gBer(), zrTxt = R.name === 'heute' ? 'heute' : R.name === 'gesamt' ? 'gesamt' : 'letzte ' + R.name;
+    var inR = function (t, ab, bis) { return t >= ab && t <= bis; };
+    var kSum = function (ab, bis) { var n = 0, je = {}; for (var t in (k.klicks || {})) if (inR(t, ab, bis)) for (var q in k.klicks[t]) { n += k.klicks[t][q]; je[q] = (je[q] || 0) + k.klicks[t][q]; } return { n: n, je: je }; };
+    var bSum = function (ab, bis, f) { var n = 0; for (var t in (k.bots || {})) if (inR(t, ab, bis)) for (var b in k.bots[t]) if (!f || f(b)) n += k.bots[t][b].n || 0; return n; };
+    var jetzt = kSum(R.ab, R.bis), vor = R.vAb !== null ? kSum(R.vAb, R.vBis) : null;
+    var live = function (b) { return /-User$/.test(b); }, such = function (b) { return /^(OAI-SearchBot|Claude-SearchBot|PerplexityBot|bingbot)$/.test(b); };
+    var lv = bSum(R.ab, R.bis, live), lvV = R.vAb !== null ? bSum(R.vAb, R.vBis, live) : null, sb = bSum(R.ab, R.bis, such);
+    var konten = (k.konten || []).filter(function (t) { return inR(t, R.ab, R.bis); }).length;
+    var land = {}; (k.land || []).forEach(function (x) { if (inR(x[0], R.ab, R.bis)) land[x[2]] = (land[x[2]] || 0) + 1; });
+    var landL = Object.keys(land).map(function (s) { return [s.replace(/^\/lernen\//, '') || '/', land[s]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var proBot = {}, liest = {};
+    for (var t in (k.bots || {})) { if (!inR(t, R.ab, R.bis)) continue; for (var b in k.bots[t]) { var o = k.bots[t][b]; proBot[b] = (proBot[b] || 0) + (o.n || 0); if (live(b) || b === 'OAI-SearchBot') for (var s in (o.s || {})) liest[s] = (liest[s] || 0) + o.s[s]; } }
+    var botL = Object.keys(proBot).map(function (b) { return [KIB[b] || b, proBot[b]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var liestL = Object.keys(liest).filter(function (s) { return s !== '/robots.txt'; }).map(function (s) { return [s.replace(/^\/lernen\//, '') || '/', liest[s]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var jeL = Object.keys(jetzt.je).map(function (q) { return [q, jetzt.je[q]]; }).sort(function (a, b) { return b[1] - a[1]; });
+    var hatBots = Object.keys(k.bots || {}).length > 0;
+    var tile = function (icn, lbl, val, sub) { return '<div class="card kpi"><div class="l">' + ico(icn) + esc(lbl) + '</div><div class="v num">' + val + '</div><div class="d">' + sub + '</div></div>'; };
+    return '<section class="gsec kisec"><div class="ghead"><div><h2>KI-Assistenten</h2><small>ChatGPT, Claude, Perplexity &amp; Co. · ' + esc(zrTxt) + '</small></div></div>' +
+      '<div class="grid g5 gk">' +
+      tile('chat', 'Besucher aus KI · ' + R.name, fmt(jetzt.n), vor ? gDelta(jetzt.n, vor.n, false, R.vName) : '<span>&nbsp;</span>') +
+      tile('spark', 'Davon ChatGPT', fmt(jetzt.je.ChatGPT || 0), '<span>Klicks aus Antworten</span>') +
+      tile('eye', 'Für Antworten gelesen · ' + R.name, hatBots ? fmt(lv) : '–', hatBots ? (lvV !== null ? gDelta(lv, lvV, false, R.vName) : '<span>Abrufe für eine Antwort</span>') : '<span>gezählt ab jetzt</span>') +
+      tile('search', 'Such-Crawler · ' + R.name, hatBots ? fmt(sb) : '–', '<span>ChatGPT-Suche, Claude, Perplexity, Bing</span>') +
+      tile('userplus', 'Konten aus KI · ' + R.name, fmt(konten), '<span>nur mit Analyse-Einwilligung</span>') +
+      '</div><section class="grid g4">' +
+      '<div class="card"><div class="hd"><h2>Woher</h2><small>Besucher je Assistent</small></div>' + (jeL.length ? bars(jeL) : '<div class="empty">Noch niemand aus einer KI-Antwort in diesem Zeitraum.</div>') + '</div>' +
+      '<div class="card"><div class="hd"><h2>Landen auf</h2><small>Lernseite</small></div>' + (landL.length ? bars(landL) : '<div class="empty">Noch nichts.</div>') + '</div>' +
+      '<div class="card"><div class="hd"><h2>Was ChatGPT liest</h2><small>Seiten, die KI-Assistenten für Antworten abrufen</small></div>' + (liestL.length ? bars(liestL) : '<div class="empty">' + (hatBots ? 'In diesem Zeitraum noch kein Abruf.' : 'Gezählt wird ab jetzt.') + '</div>') + '</div>' +
+      '<div class="card"><div class="hd"><h2>Crawler</h2><small>Abrufe je Bot</small></div>' + (botL.length ? bars(botL) : '<div class="empty">' + (hatBots ? 'Noch nichts.' : 'Gezählt wird ab jetzt.') + '</div>') +
+      '<p class="wznote">„Liest für eine Antwort“ heißt: Jemand hat den Assistenten gerade etwas gefragt und er ruft dafür unsere Seite ab – auch wenn danach niemand klickt.</p></div>' +
+      '</section></section>';
+  }
+
   // ---------- Zeichnen ----------
   function draw() {
     var d = data, k = d.basis.kennzahlen || {}, vor = d.basis.vorher, reihe = d.basis.reihe || {}, achse = d.zeitraum.achse, keys = d.basis.achse || [];
@@ -789,6 +825,7 @@ html, body { background-color: var(--bg); background-image: radial-gradient(rgba
     app.style.minHeight = firstDraw ? '' : app.offsetHeight + 'px';
     app.innerHTML =
       google(d) +
+      ki(d) +
       werkzeug(d) +
       '<div class="gsep"><h2>Auf der Seite</h2><small>' + esc(d.zeitraum.name) + '</small></div>' +
       '<section class="grid g7">' + kpis + '</section>' +

@@ -1,0 +1,112 @@
+{
+ "slug": "abschreibung-uebungen",
+ "name": "Abschreibung Übungen",
+ "title": "Abschreibung Übungen mit Lösungen: 7 Klausuraufgaben",
+ "meta": "Abschreibung üben: 7 Klausuraufgaben mit Lösung – linear, monatsgenau, degressiv mit Wechsel, Leistungsabschreibung, GWG und Anlagenverkauf buchen. Kostenlos.",
+ "h1": "Abschreibung Übungen mit Lösungen",
+ "kurz": "Bei der linearen Abschreibung teilst du die Anschaffungskosten durch die Nutzungsdauer, im Anschaffungsjahr nur für die Monate ab dem Anschaffungsmonat. Hier findest du 7 Klausuraufgaben mit vollständigem Lösungsweg: Anschaffungskosten ermitteln, lineare und monatsgenaue Abschreibung, degressiver Plan mit Wechsel zur linearen Methode, Leistungsabschreibung, geringwertige Wirtschaftsgüter und den Verkauf einer Anlage.",
+ "keywords": [
+  "Abschreibung Übungen",
+  "Abschreibung Aufgaben mit Lösungen",
+  "lineare Abschreibung Übung",
+  "Abschreibung monatsgenau berechnen",
+  "degressive Abschreibung Aufgabe",
+  "Leistungsabschreibung Beispiel",
+  "Abschreibung buchen Übung",
+  "Abschreibungsplan erstellen"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Welche Methode, welche Formel? Der Überblick",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/abschreibung\">Abschreibung einfach erklärt</a>. Für die Aufgaben brauchst du diese Werkzeuge:</p><table><thead><tr><th>Methode</th><th>Jährlicher Betrag</th><th>Typische Klausurfrage</th></tr></thead><tbody><tr><td>Linear</td><td>\\( \\text{Anschaffungskosten} \\div \\text{Nutzungsdauer} \\)</td><td>Buchwert nach n Jahren</td></tr><tr><td>Monatsgenau (pro rata temporis)</td><td>\\( \\text{Jahresbetrag} \\cdot \\text{Monate} \\div 12 \\)</td><td>Anschaffung im laufenden Jahr</td></tr><tr><td>Geometrisch-degressiv</td><td>Satz × Restbuchwert</td><td>Wann lohnt der Wechsel zu linear?</td></tr><tr><td>Leistungsabschreibung</td><td>\\( \\text{AK} \\div \\text{Gesamtleistung} \\cdot \\text{Jahresleistung} \\)</td><td>Fahrzeuge, Maschinen nach Stunden</td></tr><tr><td>GWG / Sammelposten</td><td>Sofortabzug bis 800 € netto bzw. Sammelposten über 5 Jahre</td><td>Laptop, Bürostuhl, Werkzeug</td></tr></tbody></table><div class=\"merke\">Basis ist immer der Nettobetrag nach Rabatt und Skonto plus Nebenkosten. Abziehbare Vorsteuer gehört nie zu den Anschaffungskosten.</div>"
+  },
+  {
+   "h2": "Lineare Abschreibung und Anschaffungskosten (Aufgaben 1–3)",
+   "html": "<h3>Aufgabe 1</h3><p>Eine Verpackungsmaschine kostet netto 48.000 € und wird 8 Jahre genutzt. Wie hoch ist die jährliche lineare Abschreibung, und welchen Buchwert hat die Maschine nach 3 Jahren?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> \\( 48.000 \\div 8 \\) = <strong>6.000 € pro Jahr</strong>. Buchwert nach 3 Jahren: 48.000 − 3 × 6.000 = <strong>30.000 €</strong>.</p></div><h3>Aufgabe 2</h3><p>Ein Unternehmen kauft am 14. Mai eine Maschine. Listenpreis netto 60.000 €, Händlerrabatt 10 %, bezahlt wird mit 2 % Skonto. Für Transport fallen netto 1.200 € an, für die Montage netto 800 €. Die Finanzierung kostet 500 € Zinsen. Nutzungsdauer 10 Jahre, Abschreibung linear. Berechne die Anschaffungskosten, die Abschreibung im Anschaffungsjahr und den Buchwert am 31. Dezember.</p><div class=\"beispiel\"><p><strong>Lösung, Schritt 1: Anschaffungskosten</strong></p><table><thead><tr><th>Posten</th><th>Betrag</th></tr></thead><tbody><tr><td>Listenpreis netto</td><td>60.000,00 €</td></tr><tr><td>− 10 % Rabatt</td><td>6.000,00 €</td></tr><tr><td>= Zieleinkaufspreis</td><td>54.000,00 €</td></tr><tr><td>− 2 % Skonto</td><td>1.080,00 €</td></tr><tr><td>+ Transport</td><td>1.200,00 €</td></tr><tr><td>+ Montage</td><td>800,00 €</td></tr><tr><td><strong>= Anschaffungskosten</strong></td><td><strong>54.920,00 €</strong></td></tr></tbody></table><p>Die Zinsen gehören nicht dazu: Sie sind Kosten der Finanzierung, nicht des Erwerbs. Rabatt und Skonto mindern die Anschaffungskosten, Transport und Montage erhöhen sie, weil sie nötig sind, um die Maschine betriebsbereit zu machen. Mehr dazu unter <a href=\"/lernen/anschaffungskosten\">Anschaffungskosten</a>.</p><p><strong>Schritt 2: Abschreibung im Anschaffungsjahr.</strong> Jahresbetrag \\( 54.920{,}00 \\div 10 = 5.492{,}00 \\) €. Im Anschaffungsjahr wird für jeden vollen Monat vor dem Anschaffungsmonat ein Zwölftel gekürzt. Der Mai zählt also voll mit: Mai bis Dezember = 8 Monate. \\( 5.492{,}00 \\cdot 8 \\div 12 \\) = <strong>3.661,33 €</strong>.</p><p><strong>Schritt 3: Buchwert 31.12.</strong> 54.920,00 − 3.661,33 = <strong>51.258,67 €</strong>.</p></div><h3>Aufgabe 3</h3><p>Buche die Abschreibung aus Aufgabe 2 zum 31. Dezember (direkte Abschreibung).</p><p><strong>Lösung:</strong></p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Abschreibungen auf Sachanlagen</td><td>3.661,33 €</td><td>Technische Anlagen und Maschinen</td><td>3.661,33 €</td></tr></tbody></table><p>Die Abschreibung ist Aufwand (Soll) und mindert direkt den Wert des Anlagekontos (Haben). Sie fließt nicht als Geld ab.</p>"
+  },
+  {
+   "h2": "Degressive Abschreibung und Wechsel zu linear (Aufgabe 4)",
+   "html": "<h3>Aufgabe 4</h3><p>Ein Lieferwagen kostet 50.000 €, Nutzungsdauer 10 Jahre. Er wird geometrisch-degressiv mit 20 % abgeschrieben und wechselt zur linearen Methode, sobald diese einen höheren Betrag ergibt. Stelle den Abschreibungsplan auf.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Pro Jahr vergleichst du den degressiven Betrag (20 % vom Restbuchwert) mit dem linearen Betrag (\\( \\text{Restbuchwert} \\div \\text{Restnutzungsdauer} \\)).</p><table><thead><tr><th>Jahr</th><th>Restbuchwert Anfang</th><th>degressiv 20 %</th><th>linear auf Rest</th><th>Abschreibung</th><th>Restbuchwert Ende</th></tr></thead><tbody><tr><td>1</td><td>50.000,00 €</td><td>10.000,00 €</td><td>5.000,00 €</td><td>10.000,00 €</td><td>40.000,00 €</td></tr><tr><td>2</td><td>40.000,00 €</td><td>8.000,00 €</td><td>4.444,44 €</td><td>8.000,00 €</td><td>32.000,00 €</td></tr><tr><td>3</td><td>32.000,00 €</td><td>6.400,00 €</td><td>4.000,00 €</td><td>6.400,00 €</td><td>25.600,00 €</td></tr><tr><td>4</td><td>25.600,00 €</td><td>5.120,00 €</td><td>3.657,14 €</td><td>5.120,00 €</td><td>20.480,00 €</td></tr><tr><td>5</td><td>20.480,00 €</td><td>4.096,00 €</td><td>3.413,33 €</td><td>4.096,00 €</td><td>16.384,00 €</td></tr><tr><td>6</td><td>16.384,00 €</td><td>3.276,80 €</td><td>3.276,80 €</td><td><strong>3.276,80 €</strong></td><td>13.107,20 €</td></tr><tr><td>7</td><td>13.107,20 €</td><td>2.621,44 €</td><td>3.276,80 €</td><td>3.276,80 €</td><td>9.830,40 €</td></tr><tr><td>8</td><td>9.830,40 €</td><td>1.966,08 €</td><td>3.276,80 €</td><td>3.276,80 €</td><td>6.553,60 €</td></tr><tr><td>9</td><td>6.553,60 €</td><td>1.310,72 €</td><td>3.276,80 €</td><td>3.276,80 €</td><td>3.276,80 €</td></tr><tr><td>10</td><td>3.276,80 €</td><td>655,36 €</td><td>3.276,80 €</td><td>3.276,80 €</td><td>0,00 €</td></tr></tbody></table><p>Im Jahr 6 ist der lineare Betrag (3.276,80 €) erstmals mindestens so hoch wie der degressive (3.276,80 €). Ab dann wird der Restbuchwert von 16.384,00 € gleichmäßig auf die restlichen 5 Jahre verteilt. Ohne Wechsel bliebe immer ein Restwert übrig, weil 20 % vom Rest nie auf null führen.</p><p>Der Satz von 20 % ist in der Aufgabe vorgegeben. Steuerlich ist die degressive Abschreibung nur in bestimmten Zeiträumen erlaubt, derzeit für bewegliche Anlagen, die vom 1. Juli 2025 bis zum 31. Dezember 2027 angeschafft werden, mit höchstens dem Dreifachen des linearen Satzes und höchstens 30 %. Mehr dazu unter <a href=\"/lernen/degressive-abschreibung\">Degressive Abschreibung</a>.</p></div>"
+  },
+  {
+   "h2": "Leistungsabschreibung, GWG und Anlagenverkauf (Aufgaben 5–7)",
+   "html": "<h3>Aufgabe 5</h3><p>Ein Lkw kostet 120.000 € und soll insgesamt 400.000 km fahren. Im ersten Jahr fährt er 70.000 km. Wie hoch ist die Leistungsabschreibung?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Abschreibung je km: \\( 120.000 \\div 400.000 = 0{,}30 \\) €. Im ersten Jahr: 70.000 × 0,30 = <strong>21.000 €</strong>. Fährt der Lkw im zweiten Jahr weniger, sinkt auch die Abschreibung.</p></div><h3>Aufgabe 6</h3><p>Ein Büro kauft einen Laptop für netto 780 € und einen Drucker für netto 950 €. Wie können beide steuerlich abgeschrieben werden?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Der Laptop liegt mit 780 € unter der Grenze von 800 € netto und ist selbständig nutzbar. Er ist ein <strong>geringwertiges Wirtschaftsgut</strong> und kann im Jahr der Anschaffung voll abgeschrieben werden.</p><p>Der Drucker liegt mit 950 € darüber. Er wird entweder normal über seine Nutzungsdauer abgeschrieben oder in einen <strong>Sammelposten</strong> für Güter über 250 € bis 1.000 € netto aufgenommen, der über 5 Jahre mit je einem Fünftel aufgelöst wird: \\( 950 \\div 5 = 190 \\) € pro Jahr. Den Sammelposten muss das Unternehmen dann einheitlich für alle Güter dieser Größe im Jahr wählen. Mehr dazu unter <a href=\"/lernen/geringwertige-wirtschaftsgueter\">Geringwertige Wirtschaftsgüter</a>.</p></div><h3>Aufgabe 7</h3><p>Eine Maschine mit Anschaffungskosten von 40.000 € wurde 5 volle Jahre linear über 8 Jahre abgeschrieben. Anfang des 6. Jahres wird sie für netto 18.000 € zzgl. 19 % USt per Bank verkauft. Buche den Verkauf.</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Buchwert = 40.000 − 5 × 5.000 = 15.000 €. Verkaufspreis 18.000 € liegt 3.000 € darüber, das ist ein Ertrag aus dem Anlagenabgang.</p><table><thead><tr><th>Soll</th><th>Betrag</th><th>Haben</th><th>Betrag</th></tr></thead><tbody><tr><td>Bank</td><td>21.420,00 €</td><td>Technische Anlagen und Maschinen</td><td>15.000,00 €</td></tr><tr><td></td><td></td><td>Erträge aus Anlagenabgang</td><td>3.000,00 €</td></tr><tr><td></td><td></td><td>Umsatzsteuer</td><td>3.420,00 €</td></tr></tbody></table><p>Läge der Verkaufspreis unter dem Buchwert, stünde die Differenz als Aufwand (Verluste aus Anlagenabgang) im Soll.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Summenprobe Abschreibungsplan:</strong> Alle Jahresbeträge zusammen ergeben die Anschaffungskosten (minus Restwert, falls einer vorgegeben ist). In Aufgabe 4 ergeben die zehn Jahresbeträge zusammen 50.000,00 €, der Restbuchwert am Ende ist 0 €.</li><li><strong>Monate zählen:</strong> Der Anschaffungsmonat zählt voll. Wer am 14. Mai kauft, schreibt 8 Monate ab, nicht 7.</li><li><strong>Vorsteuer raus:</strong> Steht irgendwo ein Bruttobetrag, zuerst durch 1,19 teilen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Linear</td><td>6.000 € pro Jahr · Buchwert 30.000 €</td></tr><tr><td>2</td><td>Anschaffungskosten, monatsgenau</td><td>AK 54.920,00 € · AfA 3.661,33 € · Buchwert 51.258,67 €</td></tr><tr><td>3</td><td>Buchung</td><td>Abschreibungen auf Sachanlagen an Maschinen</td></tr><tr><td>4</td><td>Degressiv mit Wechsel</td><td>Wechsel in Jahr 6</td></tr><tr><td>5</td><td>Leistungsabschreibung</td><td>21.000 €</td></tr><tr><td>6</td><td>GWG und Sammelposten</td><td>Laptop sofort · Drucker 190 € pro Jahr</td></tr><tr><td>7</td><td>Anlagenverkauf</td><td>Ertrag 3.000 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Den Anschaffungsmonat nicht mitzählen. Wer im Mai kauft, schreibt Mai bis Dezember ab, also 8 Monate.",
+  "Finanzierungszinsen oder die Vorsteuer in die Anschaffungskosten rechnen. Beides gehört nicht dazu; Transport und Montage dagegen schon.",
+  "Bei der degressiven Methode den Satz auf die Anschaffungskosten statt auf den Restbuchwert anwenden. Dann wäre es lineare Abschreibung.",
+  "Beim Wechsel zu linear die ursprüngliche Nutzungsdauer nehmen. Verteilt wird der Restbuchwert auf die Restnutzungsdauer.",
+  "Beim Anlagenverkauf den Verkaufspreis statt des Buchwerts vom Anlagekonto abbuchen. Ausgebucht wird der Buchwert, die Differenz ist Ertrag oder Aufwand."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die lineare Abschreibung?",
+   "a": "Jährliche \\( \\text{Abschreibung} = \\text{Anschaffungskosten} \\div \\text{Nutzungsdauer} \\). Im Jahr der Anschaffung wird nur zeitanteilig abgeschrieben: für jeden vollen Monat vor dem Anschaffungsmonat wird ein Zwölftel abgezogen."
+  },
+  {
+   "q": "Was gehört zu den Anschaffungskosten?",
+   "a": "Der Kaufpreis netto abzüglich Rabatten und Skonti, zuzüglich aller Nebenkosten, die nötig sind, um das Gut betriebsbereit zu machen, etwa Transport, Montage oder Zölle. Abziehbare Vorsteuer und Finanzierungszinsen gehören nicht dazu."
+  },
+  {
+   "q": "Wann wechselt man von degressiv zu linear?",
+   "a": "Sobald der lineare Betrag (\\( \\text{Restbuchwert} \\div \\text{Restnutzungsdauer} \\)) mindestens so hoch ist wie der degressive Betrag (Satz × Restbuchwert). Ab dann wird der Restbuchwert gleichmäßig auf die restlichen Jahre verteilt."
+  },
+  {
+   "q": "Wie bucht man die Abschreibung?",
+   "a": "Bei der direkten Abschreibung: Abschreibungen auf Sachanlagen an das jeweilige Anlagekonto, zum Beispiel Maschinen oder Fuhrpark. Die Abschreibung ist Aufwand und mindert den Buchwert, ohne dass Geld fließt."
+  },
+  {
+   "q": "Was ist ein geringwertiges Wirtschaftsgut?",
+   "a": "Ein abnutzbares, bewegliches und selbständig nutzbares Anlagegut mit Anschaffungskosten bis 800 € netto. Es kann im Jahr der Anschaffung voll abgeschrieben werden; alternativ gibt es für Güter über 250 € bis 1.000 € netto den Sammelposten mit fünf Jahren."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Kauf am 3. September, Anschaffungskosten 36.000 €, Nutzungsdauer 6 Jahre, linear. Wie hoch ist die Abschreibung im ersten Jahr?",
+   "o": [
+    "6.000 €",
+    "1.500 €",
+    "2.000 €",
+    "3.000 €"
+   ],
+   "r": 2,
+   "e": "Jahresbetrag \\( 36.000 \\div 6 = 6.000 \\) €. September bis Dezember sind 4 Monate: \\( 6.000 \\cdot 4 \\div 12 = 2.000 \\) €."
+  },
+  {
+   "q": "Welcher Posten gehört NICHT zu den Anschaffungskosten einer Maschine?",
+   "o": [
+    "Montage",
+    "Transport",
+    "Zinsen für den Kredit",
+    "Fundament für die Maschine"
+   ],
+   "r": 2,
+   "e": "Finanzierungskosten sind keine Kosten des Erwerbs. Montage, Transport und Fundament sind nötig, um die Maschine betriebsbereit zu machen."
+  },
+  {
+   "q": "Restbuchwert 20.000 €, Restnutzungsdauer 4 Jahre, degressiver Satz 25 %. Was ist höher?",
+   "o": [
+    "Degressiv mit 5.000 €",
+    "Beide gleich: je 5.000 €",
+    "Linear mit 6.250 €",
+    "Degressiv mit 6.250 €"
+   ],
+   "r": 1,
+   "e": "Degressiv: 20.000 × 0,25 = 5.000 €. Linear: \\( 20.000 \\div 4 = 5.000 \\) €. Gleich hoch – spätestens jetzt wird gewechselt."
+  }
+ ],
+ "verwandt": [
+  "abschreibung",
+  "anschaffungskosten",
+  "degressive-abschreibung",
+  "geringwertige-wirtschaftsgueter",
+  "buchungssaetze-uebungen"
+ ],
+ "ask": "die Abschreibung – mit Übungsaufgaben zu linear, monatsgenau, degressiv, Leistungsabschreibung und Anlagenverkauf"
+}

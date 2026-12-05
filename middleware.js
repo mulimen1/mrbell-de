@@ -55,11 +55,22 @@ function geraet(ua) {
   if (/Mobi|Android|iPhone|iPod|Windows Phone/i.test(ua)) return 'Handy';
   return 'Rechner';
 }
+// KI-Assistenten als eigene Herkunft (Klick aus einer Antwort von ChatGPT, Claude, Perplexity …), per Referrer oder utm_source
+function kiAssistent(h) {
+  h = String(h || '').toLowerCase();
+  if (/(^|\.)(chatgpt\.com|openai\.com)$|^chatgpt|^openai/.test(h)) return 'ChatGPT';
+  if (/(^|\.)claude\.ai$|^claude/.test(h)) return 'Claude';
+  if (/(^|\.)perplexity\.ai$|^perplexity/.test(h)) return 'Perplexity';
+  if (/^gemini\.google\.|^gemini/.test(h)) return 'Gemini';
+  if (/^copilot\.microsoft\.|^copilot/.test(h)) return 'Copilot';
+  return '';
+}
 function herkunft(ref, url) {
   if (!ref) return 'Direkt';
   try {
     const h = new URL(ref).hostname.replace(/^www\./, '');
     if (h === url.hostname.replace(/^www\./, '')) return 'mrbell.de';
+    const ki = kiAssistent(h); if (ki) return ki;
     if (/google\./.test(h)) return 'Google';
     if (/bing\./.test(h)) return 'Bing';
     if (/duckduckgo\./.test(h)) return 'DuckDuckGo';
@@ -67,7 +78,6 @@ function herkunft(ref, url) {
     if (/linkedin\./.test(h)) return 'LinkedIn';
     if (/(facebook|fb)\./.test(h)) return 'Facebook';
     if (/instagram\./.test(h)) return 'Instagram';
-    if (/claude\.ai$/.test(h)) return 'claude.ai';
     return h.slice(0, 40);
   } catch (e) { return 'Direkt'; }
 }
@@ -186,13 +196,24 @@ function bmMelden(daten, req, ctx, bwlmax) {
   if (ctx && typeof ctx.waitUntil === 'function') { ctx.waitUntil(p); return null; }
   return p;
 }
+// KI-Crawler und KI-Assistenten, die bwlmax.de lesen (ChatGPT, Claude, Perplexity, Bing …): nur Name + Seite an den Hub, keine IP
+// ChatGPT-User / Claude-User = jemand fragt den Assistenten gerade und er liest dafür unsere Seite
+const KI_BOTS = ['ChatGPT-User', 'OAI-SearchBot', 'GPTBot', 'Claude-User', 'Claude-SearchBot', 'ClaudeBot', 'Perplexity-User', 'PerplexityBot', 'bingbot', 'Googlebot', 'Applebot', 'meta-externalagent', 'CCBot', 'Amazonbot', 'DuckAssistBot', 'MistralAI-User', 'Bytespider'];
+const KI_RX = new RegExp('(' + KI_BOTS.join('|') + ')', 'i');
+function kiBot(req, ctx, url) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return;
+  const m = KI_RX.exec(req.headers.get('user-agent') || ''); if (!m) return;
+  const b = KI_BOTS.find(x => x.toLowerCase() === m[1].toLowerCase());
+  const p = fetch('https://hub.mrbell.de/api/bwlmax/ki', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ b, s: url.pathname }) }).catch(function () {});
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(p);
+}
 function bmSeite(req, ctx, url, bwlmax, recht) {
   const ua = req.headers.get('user-agent') || '';
   if (req.method !== 'GET' || BOT.test(ua) || !/text\/html/.test(req.headers.get('accept') || '')) return;
   if (/prefetch|prerender/i.test((req.headers.get('sec-purpose') || '') + (req.headers.get('purpose') || '') + (req.headers.get('x-purpose') || ''))) return;
   // Herkunft: Kampagnen-Kennung schlägt Referrer (Google Ads ?gclid, ?utm_source=…, eigene Links ?ref=lmu1), Thema-Einstieg ins Detail
   const p = url.searchParams, ref = kurz(p.get('ref') || '', 30), utm = kurz(p.get('utm_source') || '', 20), thema = kurz(p.get('thema') || p.get('q') || '', 30);
-  const quelle = p.get('gclid') || p.get('gbraid') || p.get('wbraid') || /^(google|gads)$/i.test(utm) && /cpc|paid|ads/i.test(p.get('utm_medium') || '') ? 'Google Ads' : utm ? 'Kampagne: ' + utm : ref ? 'Link: ' + ref : '';
+  const quelle = p.get('gclid') || p.get('gbraid') || p.get('wbraid') || /^(google|gads)$/i.test(utm) && /cpc|paid|ads/i.test(p.get('utm_medium') || '') ? 'Google Ads' : utm ? (kiAssistent(utm) || 'Kampagne: ' + utm) : ref ? 'Link: ' + ref : '';
   bmMelden({ ereignis: recht ? 'Rechtstext geöffnet' : 'Seite geöffnet', detail: recht ? (recht === 'impressum' ? 'Impressum' : 'Datenschutz') : (thema ? 'Thema: ' + thema : ''), seite: recht ? '/' + recht : (/^\/lernen/.test(url.pathname) ? kurz(url.pathname, 60) : '/'),
     herkunft: quelle || herkunft(req.headers.get('referer') || '', url), geraet: geraet(ua) }, req, ctx, bwlmax);
 }
@@ -273,6 +294,7 @@ export default async function middleware(req, ctx) {
   }
   // ---------- BWL Max (bwlmax.de und mrbell.de/tutor) — eigene Messung, getrennt von Mr. Bell ----------
   const bwlmax = /^(www\.)?bwlmax\.de$/i.test(url.hostname);
+  if (bwlmax) kiBot(req, ctx, url);
   if (url.pathname === '/bm') return bmEreignis(req, ctx, bwlmax);
   // Zahlen-Dashboard (nur bwlmax.de, wird selbst nicht gezählt)
   // Zahlen leben jetzt in der App (gleiche Anmeldung) – alte Adresse und Handy-Lesezeichen landen dort

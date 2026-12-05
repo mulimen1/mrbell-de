@@ -4,6 +4,10 @@ export const LERNEN = {
 "ABC-Analyse",
 "die ABC-Analyse – mit einer durchgerechneten Tabelle aus Wertanteilen, kumulierten Werten und Klasseneinteilung"
 ],
+"abschreibung-uebungen": [
+"Abschreibung Übungen",
+"die Abschreibung – mit Übungsaufgaben zu linear, monatsgenau, degressiv, Leistungsabschreibung und Anlagenverkauf"
+],
 "abschreibung": [
 "Abschreibung",
 "die Abschreibung – mit einem Abschreibungsplan für lineare und degressive Abschreibung"
@@ -55,6 +59,10 @@ export const LERNEN = {
 "aufwand-und-kosten": [
 "Auszahlung, Ausgabe, Aufwand und Kosten",
 "die Unterschiede zwischen Auszahlung, Ausgabe, Aufwand und Kosten – mit Geschäftsvorfällen zum Zuordnen und einer Abgrenzungsrechnung"
+],
+"bab-uebungen": [
+"BAB Übungen",
+"den Betriebsabrechnungsbogen (BAB) – mit Übungsaufgaben zu Verteilung, Zuschlagssätzen, Umlage und Über- und Unterdeckung"
 ],
 "balanced-scorecard": [
 "Balanced Scorecard",
@@ -163,6 +171,10 @@ export const LERNEN = {
 "dcf-verfahren": [
 "DCF-Verfahren (Unternehmensbewertung)",
 "das DCF-Verfahren zur Unternehmensbewertung – mit Free Cashflows, Terminal Value sowie Enterprise und Equity Value an einem durchgerechneten Beispiel"
+],
+"deckungsbeitrag-uebungen": [
+"Deckungsbeitrag Übungen",
+"den Deckungsbeitrag – mit Übungsaufgaben zu Break-even, Zusatzauftrag, DB I und DB II und Engpass"
 ],
 "deckungsbeitrag": [
 "Deckungsbeitrag",
@@ -363,6 +375,10 @@ export const LERNEN = {
 "kapitalerhoehung": [
 "Kapitalerhöhung",
 "die Kapitalerhöhung – Arten nach Aktiengesetz, Bezugsverhältnis, Mischkurs und Wert des Bezugsrechts sowie die Buchung mit Agio an einem Beispiel"
+],
+"kapitalwertmethode-uebungen": [
+"Kapitalwertmethode Übungen",
+"die Kapitalwertmethode – mit Übungsaufgaben zu Abzinsen, Rentenbarwertfaktor, Restwert, Vergleich und internem Zinsfuß"
 ],
 "kapitalwert": [
 "Kapitalwertmethode",
@@ -732,6 +748,10 @@ export const LERNEN = {
 "Umsatzsteuer und Vorsteuer buchen",
 "das Buchen von Umsatzsteuer und Vorsteuer – mit einem Beispiel zur Zahllast mit 19 % und 7 %"
 ],
+"umsatzsteuer-zahllast-uebungen": [
+"Umsatzsteuer-Zahllast Übungen",
+"wie man die Umsatzsteuer-Zahllast berechnet und bucht – mit Übungsaufgaben zu Brutto, 7 %, Skonto und Vorsteuerüberhang"
+],
 "unternehmenskultur": [
 "Unternehmenskultur",
 "die Unternehmenskultur – das 3-Ebenen-Modell nach Schein, starke und schwache Kultur, Kulturtypen und wie man Kultur an einem Beispiel misst"
@@ -803,6 +823,10 @@ export const LERNEN = {
 "zinsrechnung": [
 "Zinsrechnung",
 "die Zinsrechnung – Tageszinsen nach der deutschen Methode 30/360, das Umstellen der Zinsformel und die unterjährige Verzinsung an einem Beispiel"
+],
+"zuschlagskalkulation-uebungen": [
+"Zuschlagskalkulation Übungen",
+"die Zuschlagskalkulation – mit Übungsaufgaben vom Material bis zum Angebotspreis, rückwärts und mit Maschinenstundensatz"
 ],
 "zuschlagskalkulation": [
 "Zuschlagskalkulation",

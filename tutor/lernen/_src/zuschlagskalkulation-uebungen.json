@@ -1,0 +1,108 @@
+{
+ "slug": "zuschlagskalkulation-uebungen",
+ "name": "Zuschlagskalkulation Übungen",
+ "title": "Zuschlagskalkulation Übungen mit Lösungen",
+ "meta": "Zuschlagskalkulation üben: 5 Aufgaben mit Lösung – Selbstkosten, Angebotspreis mit Skonto und Rabatt, Rückwärts-, Differenzkalkulation, Maschinenstundensatz.",
+ "h1": "Zuschlagskalkulation Übungen mit Lösungen",
+ "kurz": "Bei der Zuschlagskalkulation addierst du zu den Einzelkosten prozentuale Zuschläge für die Gemeinkosten und kommst so von Material und Löhnen über Herstellkosten und Selbstkosten bis zum Angebotspreis. Hier findest du 5 Klausuraufgaben mit vollständigem Lösungsweg: Selbstkosten mit Sondereinzelkosten, Angebotspreis mit Gewinn, Skonto, Provision und Rabatt, Rückwärts- und Differenzkalkulation und die Kalkulation mit Maschinenstundensatz.",
+ "keywords": [
+  "Zuschlagskalkulation Übungen",
+  "Zuschlagskalkulation Aufgaben mit Lösungen",
+  "Zuschlagskalkulation Beispiel",
+  "Angebotspreis berechnen Übung",
+  "Selbstkosten berechnen Aufgabe",
+  "Rückwärtskalkulation Übung",
+  "Differenzkalkulation Aufgabe",
+  "Maschinenstundensatz Kalkulation Übung"
+ ],
+ "abschnitte": [
+  {
+   "h2": "Das Kalkulationsschema auf einen Blick",
+   "html": "<p>Die Theorie steht auf der Seite <a href=\"/lernen/zuschlagskalkulation\">Zuschlagskalkulation einfach erklärt</a>. Für alle Aufgaben brauchst du dieses Schema:</p><table><thead><tr><th>Schritt</th><th>Rechnung</th></tr></thead><tbody><tr><td>Fertigungsmaterial (FM)</td><td>Einzelkosten</td></tr><tr><td>+ Materialgemeinkosten</td><td>% von FM</td></tr><tr><td>+ Fertigungslöhne (FL)</td><td>Einzelkosten</td></tr><tr><td>+ Fertigungsgemeinkosten</td><td>% von FL</td></tr><tr><td>+ Sondereinzelkosten der Fertigung</td><td>direkt</td></tr><tr><td>= Herstellkosten</td><td></td></tr><tr><td>+ Verwaltungs- und Vertriebsgemeinkosten</td><td>% von den Herstellkosten</td></tr><tr><td>+ Sondereinzelkosten des Vertriebs</td><td>direkt</td></tr><tr><td>= Selbstkosten</td><td></td></tr><tr><td>+ Gewinnzuschlag</td><td>% von den Selbstkosten</td></tr><tr><td>= Barverkaufspreis</td><td></td></tr><tr><td>+ Kundenskonto und Provision</td><td>% vom Zielverkaufspreis („im Hundert“)</td></tr><tr><td>= Zielverkaufspreis</td><td></td></tr><tr><td>+ Kundenrabatt</td><td>% vom Listenverkaufspreis („im Hundert“)</td></tr><tr><td>= Listenverkaufspreis netto</td><td></td></tr></tbody></table><div class=\"merke\">Gewinn wird „vom Hundert“ auf die Selbstkosten gerechnet. Skonto, Provision und Rabatt beziehen sich auf den größeren Preis danach, deshalb teilt man: \\( \\text{Zielverkaufspreis} = \\text{Barverkaufspreis} \\div (1 - \\text{Skonto} - \\text{Provision}) \\).</div>"
+  },
+  {
+   "h2": "Selbstkosten und Angebotspreis (Aufgaben 1–2)",
+   "html": "<h3>Aufgabe 1</h3><p>Für einen Schreibtisch fallen an: Fertigungsmaterial 400 €, Fertigungslöhne 250 €, Sondereinzelkosten der Fertigung (Spezialwerkzeug) 50 €, Sondereinzelkosten des Vertriebs (Spezialverpackung) 34 €. Zuschläge laut BAB: MGK 25 %, FGK 160 %, VwGK 12 %, VtGK 6 %. Berechne die Selbstkosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td></td><td>400,00 €</td></tr><tr><td>+ MGK</td><td>25 % von 400</td><td>100,00 €</td></tr><tr><td>+ Fertigungslöhne</td><td></td><td>250,00 €</td></tr><tr><td>+ FGK</td><td>160 % von 250</td><td>400,00 €</td></tr><tr><td>+ SEK Fertigung</td><td></td><td>50,00 €</td></tr><tr><td><strong>= Herstellkosten</strong></td><td></td><td><strong>1.200,00 €</strong></td></tr><tr><td>+ VwGK</td><td>12 % von 1.200</td><td>144,00 €</td></tr><tr><td>+ VtGK</td><td>6 % von 1.200</td><td>72,00 €</td></tr><tr><td>+ SEK Vertrieb</td><td></td><td>34,00 €</td></tr><tr><td><strong>= Selbstkosten</strong></td><td></td><td><strong>1.450,00 €</strong></td></tr></tbody></table><p>Die Sondereinzelkosten bekommen keinen Zuschlag. Die der Fertigung gehören in die Herstellkosten, die des Vertriebs kommen erst nach den Verwaltungs- und Vertriebsgemeinkosten.</p></div><h3>Aufgabe 2</h3><p>Berechne den Listenverkaufspreis netto und brutto. Gewinnzuschlag 12 %, Kundenskonto 2 %, Vertreterprovision 3 %, Kundenrabatt 10 %, Umsatzsteuer 19 %.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Selbstkosten</td><td></td><td>1.450,00 €</td></tr><tr><td>+ Gewinn</td><td>12 % von 1.450</td><td>174,00 €</td></tr><tr><td><strong>= Barverkaufspreis</strong></td><td></td><td><strong>1.624,00 €</strong></td></tr><tr><td>+ Kundenskonto</td><td>2 % vom Zielverkaufspreis</td><td>34,19 €</td></tr><tr><td>+ Vertreterprovision</td><td>3 % vom Zielverkaufspreis</td><td>51,28 €</td></tr><tr><td><strong>= Zielverkaufspreis</strong></td><td>\\( 1.624{,}00 \\div 0{,}95 \\)</td><td><strong>1.709,47 €</strong></td></tr><tr><td>+ Kundenrabatt</td><td>10 % vom Listenpreis</td><td>189,94 €</td></tr><tr><td><strong>= Listenverkaufspreis netto</strong></td><td>\\( 1.709{,}47 \\div 0{,}90 \\)</td><td><strong>1.899,41 €</strong></td></tr><tr><td>+ Umsatzsteuer</td><td>19 %</td><td>360,89 €</td></tr><tr><td><strong>= Listenverkaufspreis brutto</strong></td><td></td><td><strong>2.260,30 €</strong></td></tr></tbody></table><p>Probe: 1.624,00 + 34,19 + 51,28 = 1.709,47 €. Wer Skonto und Provision einfach als 5 % auf den Barverkaufspreis aufschlägt, kommt auf 1.705,20 € und kalkuliert zu niedrig: Der Kunde zieht den Skonto ja vom höheren Preis ab.</p></div>"
+  },
+  {
+   "h2": "Rückwärts- und Differenzkalkulation (Aufgaben 3–4)",
+   "html": "<h3>Aufgabe 3</h3><p>Die Konkurrenz bietet einen vergleichbaren Schreibtisch für 1.800 € netto an. Der Kunde bekommt 10 % Rabatt und 2 % Skonto, eine Provision fällt nicht an. Wie hoch dürfen die Selbstkosten höchstens sein, wenn 12 % Gewinn bleiben sollen?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Rückwärts rechnen, also vom Listenpreis zu den Selbstkosten.</p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Listenverkaufspreis netto</td><td></td><td>1.800,00 €</td></tr><tr><td>− 10 % Rabatt</td><td>10 % von 1.800</td><td>180,00 €</td></tr><tr><td>= Zielverkaufspreis</td><td></td><td>1.620,00 €</td></tr><tr><td>− 2 % Skonto</td><td>2 % von 1.620</td><td>32,40 €</td></tr><tr><td>= Barverkaufspreis</td><td></td><td>1.587,60 €</td></tr><tr><td>− Gewinn</td><td>\\( 1.587{,}60 - 1.587{,}60 \\div 1{,}12 \\)</td><td>170,10 €</td></tr><tr><td><strong>= maximale Selbstkosten</strong></td><td>\\( 1.587{,}60 \\div 1{,}12 \\)</td><td><strong>1.417,50 €</strong></td></tr></tbody></table><p>Der Gewinn ist ein Aufschlag auf die Selbstkosten, deshalb teilt man durch 1,12 und zieht nicht einfach 12 % vom Barverkaufspreis ab. Die eigenen Selbstkosten aus Aufgabe 1 liegen mit 1.450,00 € um 32,50 € zu hoch. Mehr dazu unter <a href=\"/lernen/rueckwaertskalkulation-differenzkalkulation\">Rückwärts- und Differenzkalkulation</a>.</p></div><h3>Aufgabe 4</h3><p>Das Unternehmen verkauft trotzdem zum Konkurrenzpreis von 1.800 € (10 % Rabatt, 2 % Skonto). Wie hoch ist der Gewinn in Euro und in Prozent der Selbstkosten?</p><div class=\"beispiel\"><p><strong>Lösung:</strong> Barverkaufspreis wie oben 1.587,60 €. Gewinn = 1.587,60 − 1.450,00 = <strong>137,60 €</strong>. In Prozent: \\( 137{,}60 \\div 1.450{,}00 \\cdot 100 \\) = <strong>9,49 %</strong> statt der geplanten 12 %.</p></div>"
+  },
+  {
+   "h2": "Kalkulation mit Maschinenstundensatz (Aufgabe 5)",
+   "html": "<h3>Aufgabe 5</h3><p>Die Fertigung wird inzwischen weitgehend auf einer CNC-Fräse gemacht. Die maschinenabhängigen Fertigungsgemeinkosten werden über einen Maschinenstundensatz von 96 € verrechnet, die übrigen Fertigungsgemeinkosten mit 80 % auf die Fertigungslöhne. Der Schreibtisch braucht 2,5 Maschinenstunden. Material und Löhne wie in Aufgabe 1, ohne Sondereinzelkosten. Berechne die Selbstkosten.</p><div class=\"beispiel\"><p><strong>Lösung:</strong></p><table><thead><tr><th>Posten</th><th>Rechnung</th><th>Betrag</th></tr></thead><tbody><tr><td>Fertigungsmaterial</td><td></td><td>400,00 €</td></tr><tr><td>+ MGK</td><td>25 % von 400</td><td>100,00 €</td></tr><tr><td>+ Fertigungslöhne</td><td></td><td>250,00 €</td></tr><tr><td>+ Rest-FGK</td><td>80 % von 250</td><td>200,00 €</td></tr><tr><td>+ Maschinenkosten</td><td>2,5 h × 96 €</td><td>240,00 €</td></tr><tr><td><strong>= Herstellkosten</strong></td><td></td><td><strong>1.190,00 €</strong></td></tr><tr><td>+ VwGK</td><td>12 % von 1.190</td><td>142,80 €</td></tr><tr><td>+ VtGK</td><td>6 % von 1.190</td><td>71,40 €</td></tr><tr><td><strong>= Selbstkosten</strong></td><td></td><td><strong>1.404,20 €</strong></td></tr></tbody></table><p>Der Maschinenstundensatz verteilt die Kosten der Maschine nach der tatsächlichen Laufzeit. Das ist genauer als ein riesiger Zuschlag auf wenige Fertigungslöhne. Wie der Satz selbst berechnet wird, steht unter <a href=\"/lernen/maschinenstundensatz\">Maschinenstundensatz</a>.</p></div>"
+  },
+  {
+   "h2": "Kontrolle und Überblick",
+   "html": "<ol><li><strong>Basis prüfen:</strong> MGK auf FM, FGK auf FL, VwGK und VtGK auf die Herstellkosten, Gewinn auf die Selbstkosten.</li><li><strong>Im Hundert oder vom Hundert?</strong> Skonto, Provision und Rabatt beziehen sich auf den Preis danach. Vorwärts also durch 0,95 bzw. 0,90 teilen, rückwärts multiplizieren.</li><li><strong>Rückprobe:</strong> Vom errechneten Listenpreis 10 % Rabatt und 2 % Skonto abziehen. Es muss wieder der Barverkaufspreis herauskommen.</li></ol><table><thead><tr><th>Aufgabe</th><th>Thema</th><th>Ergebnis</th></tr></thead><tbody><tr><td>1</td><td>Selbstkosten</td><td>1.450,00 €</td></tr><tr><td>2</td><td>Angebotspreis</td><td>netto 1.899,41 € · brutto 2.260,30 €</td></tr><tr><td>3</td><td>Rückwärtskalkulation</td><td>max. Selbstkosten 1.417,50 €</td></tr><tr><td>4</td><td>Differenzkalkulation</td><td>Gewinn 137,60 € = 9,49 %</td></tr><tr><td>5</td><td>Maschinenstundensatz</td><td>1.404,20 €</td></tr></tbody></table>"
+  }
+ ],
+ "fehler": [
+  "Skonto und Rabatt vorwärts als Aufschlag auf den Barverkaufspreis rechnen. Sie beziehen sich auf den höheren Preis, deshalb wird durch 0,98 bzw. 0,90 geteilt.",
+  "Verwaltungs- und Vertriebsgemeinkosten auf die Fertigungslöhne beziehen. Ihre Basis sind die Herstellkosten.",
+  "Auf Sondereinzelkosten einen Zuschlag rechnen. Sie werden direkt addiert.",
+  "Bei der Rückwärtskalkulation 12 % Gewinn vom Barverkaufspreis abziehen. Der Gewinn ist ein Aufschlag auf die Selbstkosten, also durch 1,12 teilen.",
+  "Die Umsatzsteuer vor dem Rabatt aufschlagen. Kalkuliert wird netto; die Umsatzsteuer kommt erst ganz am Ende auf den Listenverkaufspreis."
+ ],
+ "faq": [
+  {
+   "q": "Wie berechnet man die Selbstkosten mit der Zuschlagskalkulation?",
+   "a": "Fertigungsmaterial plus Materialgemeinkosten plus Fertigungslöhne plus Fertigungsgemeinkosten (und Sondereinzelkosten der Fertigung) ergeben die Herstellkosten. Darauf kommen die Verwaltungs- und Vertriebsgemeinkosten in Prozent der Herstellkosten und die Sondereinzelkosten des Vertriebs."
+  },
+  {
+   "q": "Was bedeutet „im Hundert“ bei Skonto und Rabatt?",
+   "a": "Der Prozentsatz bezieht sich auf den größeren Preis, der erst noch berechnet wird. Deshalb teilt man den Barverkaufspreis durch (1 − Skontosatz), statt den Skonto auf ihn aufzuschlagen."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen Vorwärts-, Rückwärts- und Differenzkalkulation?",
+   "a": "Vorwärts geht man von den Kosten zum Angebotspreis, rückwärts vom Marktpreis zu den maximal zulässigen Kosten. Die Differenzkalkulation rechnet von beiden Seiten und ermittelt den Gewinn, der bei gegebenem Preis und gegebenen Kosten übrig bleibt."
+  },
+  {
+   "q": "Wo kommen die Zuschlagssätze her?",
+   "a": "Aus dem Betriebsabrechnungsbogen: Gemeinkosten einer Kostenstelle geteilt durch ihre Zuschlagsgrundlage. Wie das geht, zeigen die BAB-Übungen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "FM 200 €, MGK 10 %, FL 100 €, FGK 200 %. Wie hoch sind die Herstellkosten?",
+   "o": [
+    "320 €",
+    "500 €",
+    "520 €",
+    "420 €"
+   ],
+   "r": 2,
+   "e": "200 + 20 + 100 + 200 = 520 €."
+  },
+  {
+   "q": "Barverkaufspreis 980 €, Kundenskonto 2 %. Wie hoch ist der Zielverkaufspreis?",
+   "o": [
+    "999,60 €",
+    "1.000 €",
+    "960,40 €",
+    "982 €"
+   ],
+   "r": 1,
+   "e": "\\( 980 \\div 0{,}98 = 1.000 \\) €. Probe: 2 % von 1.000 = 20 €, 1.000 − 20 = 980 €."
+  },
+  {
+   "q": "Barverkaufspreis 1.120 €, Gewinnzuschlag 12 %. Wie hoch sind die Selbstkosten?",
+   "o": [
+    "985,60 €",
+    "1.000 €",
+    "1.108 €",
+    "1.254,40 €"
+   ],
+   "r": 1,
+   "e": "\\( 1.120 \\div 1{,}12 = 1.000 \\) €. 985,60 € entsteht, wenn man 12 % vom Barverkaufspreis abzieht."
+  }
+ ],
+ "verwandt": [
+  "zuschlagskalkulation",
+  "bab-uebungen",
+  "rueckwaertskalkulation-differenzkalkulation",
+  "maschinenstundensatz",
+  "deckungsbeitrag-uebungen"
+ ],
+ "ask": "die Zuschlagskalkulation – mit Übungsaufgaben vom Material bis zum Angebotspreis, rückwärts und mit Maschinenstundensatz"
+}

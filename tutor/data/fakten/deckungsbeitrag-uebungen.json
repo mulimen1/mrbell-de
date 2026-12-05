@@ -1,0 +1,207 @@
+{
+ "thema": "deckungsbeitrag-uebungen",
+ "name": "Deckungsbeitrag üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "deckungsbeitrag-uebungen-1",
+   "art": "definition",
+   "aussage": "Der Deckungsbeitrag ist ein Bruttogewinn: Erlös minus die als variabel angesehenen Kosten.",
+   "schlagworte": [
+    "Deckungsbeitrag",
+    "Bruttogewinn",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-2",
+   "art": "formel",
+   "aussage": "Die Summe aller Deckungsbeiträge deckt die Fixkosten; was darüber hinausgeht, ist Gewinn: Betriebsergebnis = DB_{ges} - K_f.",
+   "schlagworte": [
+    "Fixkostendeckung",
+    "Gewinn"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-3",
+   "art": "abgrenzung",
+   "aussage": "Der Stückdeckungsbeitrag allein eignet sich grundsätzlich nicht, um alternative Leistungen zu vergleichen; bei einem Engpass entscheidet der engpassbezogene Deckungsbeitrag über die Rangfolge.",
+   "schlagworte": [
+    "Engpass",
+    "Rangfolge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/deckungsbeitrag-27166",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-4",
+   "art": "formel",
+   "aussage": "Engpassbezogener Deckungsbeitrag = Deckungsbeitrag je Einheit des Engpassfaktors, z. B. je Maschinenminute: db_{eng} = db / a (a = Engpassbeanspruchung je Stück).",
+   "schlagworte": [
+    "engpassbezogener Deckungsbeitrag",
+    "Maschinenminute"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: engpassbezogener Deckungsbeitrag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/engpassbezogener-deckungsbeitrag-33758",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-5",
+   "art": "methode",
+   "aussage": "Die stufenweise Fixkostendeckungsrechnung zieht vom Deckungsbeitrag die Fixkosten nicht in einem Block, sondern nach Fixkostenschichten nacheinander ab, üblicherweise Erzeugnis-, Erzeugnisgruppen-, Kostenstellen-, Bereichs- und Unternehmensfixkosten.",
+   "schlagworte": [
+    "stufenweise Fixkostendeckungsrechnung",
+    "Fixkostenschichten",
+    "mehrstufige Deckungsbeitragsrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: stufenweise Fixkostendeckungsrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/stufenweise-fixkostendeckungsrechnung-45927",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-6",
+   "art": "methode",
+   "aussage": "Die kurzfristige Preisuntergrenze liegt bei den variablen Kosten, sofern der Verzicht auf Fixkostendeckung keine Rückwirkungen auf die Preispolitik hat; langfristig liegt sie bei den Durchschnittskosten einschließlich der Fixkosten.",
+   "schlagworte": [
+    "Preisuntergrenze",
+    "kurzfristig",
+    "langfristig"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-7",
+   "art": "methode",
+   "aussage": "Kurzfristig sind es die variablen Kosten; auf die Deckung der Fixkosten kann kurzfristig verzichtet werden, sofern dies keine Auswirkungen auf die Preispolitik hat.",
+   "schlagworte": [
+    "kurzfristig",
+    "variable Kosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-8",
+   "art": "methode",
+   "aussage": "Langfristig sind es die Durchschnittskosten je Einheit einschließlich der Fixkosten, weil auf Dauer auch die Fixkosten über die Preise gedeckt werden müssen.",
+   "schlagworte": [
+    "langfristig",
+    "Vollkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Preisuntergrenze",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/preisuntergrenze-43772",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-9",
+   "art": "methode",
+   "aussage": "Bei einem Engpass muss die Preisuntergrenze die Opportunitätskosten, also den entgehenden Deckungsbeitrag der besten Alternative, berücksichtigen.",
+   "schlagworte": [
+    "Engpass",
+    "Opportunitätskosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Opportunitätskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/opportunitaetskosten-42091",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-10",
+   "art": "methode",
+   "aussage": "Bei genau einem Engpass ist der engpassbezogene Deckungsbeitrag das Entscheidungskriterium; die knappe Kapazität geht zuerst an das Produkt mit dem höchsten Deckungsbeitrag je Engpasseinheit.",
+   "schlagworte": [
+    "Engpass",
+    "Rangfolge"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Produktionsprogrammplanung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/produktionsprogrammplanung-42402",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-11",
+   "art": "methode",
+   "aussage": "Liegen keine Kapazitätsengpässe vor, sind alle Produkte mit positivem Deckungsbeitrag ins Programm aufzunehmen.",
+   "schlagworte": [
+    "kein Engpass",
+    "positiver Deckungsbeitrag"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Plankostenrechnung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/plankostenrechnung-42329",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-12",
+   "art": "definition",
+   "aussage": "Der Break-even-Point ist der Beschäftigungsgrad, bei dem der Umsatz einer Periode die fixen Kosten und die angefallenen variablen Kosten gerade deckt.",
+   "schlagworte": [
+    "Break-even-Point",
+    "Beschäftigungsgrad"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Break-Even-Point",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/break-even-point-27541",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-13",
+   "art": "methode",
+   "aussage": "Im Break-even-Point ist die Summe aus fixen und variablen Kosten gleich dem Gesamterlös; gleichbedeutend deckt der Gesamtdeckungsbeitrag genau die Fixkosten.",
+   "schlagworte": [
+    "Erlös gleich Kosten",
+    "Deckungsbeitrag gleich Fixkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Break-Even-Analyse",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/break-even-analyse-31893",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "deckungsbeitrag-uebungen-14",
+   "art": "definition",
+   "aussage": "Opportunitätskosten sind in der Kostenrechnung die entgehenden Deckungsbeiträge einer nicht gewählten Handlungsmöglichkeit; bei Engpässen sind sie Vergleichsmaßstab, z. B. bei der Programmwahl.",
+   "schlagworte": [
+    "Opportunitätskosten",
+    "Programmwahl"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Opportunitätskosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/opportunitaetskosten-42091",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

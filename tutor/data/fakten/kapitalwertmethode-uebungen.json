@@ -1,0 +1,194 @@
+{
+ "thema": "kapitalwertmethode-uebungen",
+ "name": "Kapitalwertmethode üben",
+ "kat": "Investition",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "kapitalwertmethode-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Kapitalwertmethode zinst alle mit einer Investition verbundenen Ein- und Auszahlungen auf einen Bezugszeitpunkt ab; die Summe ist der Kapitalwert.",
+   "schlagworte": [
+    "Kapitalwert",
+    "Abzinsung",
+    "NPV"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwertmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwertmethode-37780",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-2",
+   "art": "methode",
+   "aussage": "Absolute Vorteilhaftigkeit: Ein Projekt ist vorteilhaft, wenn der Kapitalwert positiv ist. Relative Vorteilhaftigkeit: Bei mehreren Alternativen wird das Projekt mit dem höheren positiven Kapitalwert bevorzugt.",
+   "schlagworte": [
+    "Entscheidungsregel",
+    "positiver Kapitalwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwertmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwertmethode-37780",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-3",
+   "art": "formel",
+   "aussage": "KW_0 = -I_0 + \\sum_{t=1}^{n} C_t (1+i)^{-t} + R_n (1+i)^{-n}; I_0 Anschaffungsausgabe, C_t Einzahlungsüberschuss in t, i Kalkulationszinssatz, n Nutzungsdauer, R_n Restwert.",
+   "schlagworte": [
+    "Formel",
+    "Restwert",
+    "Einzahlungsüberschuss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwert-39806",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-4",
+   "art": "methode",
+   "aussage": "Bei positivem Kapitalwert wird mehr als die geforderte Mindestverzinsung erzielt, bei negativem Kapitalwert wird sie verfehlt.",
+   "schlagworte": [
+    "Mindestverzinsung",
+    "Interpretation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwert-39806",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-5",
+   "art": "definition",
+   "aussage": "Der Kalkulationszinssatz folgt dem Opportunitätskostenprinzip: Maßgeblich ist die Rendite der besten alternativen Kapitalverwendung des Investors; in der Praxis oft eine risikoäquivalente Kapitalmarktanlage (Ableitung z. B. über CAPM oder WACC).",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Opportunitätskosten",
+    "CAPM",
+    "WACC"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulationszinssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulationszinssatz-39911",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-6",
+   "art": "methode",
+   "aussage": "Die periodischen Einzahlungsüberschüsse sind die Differenz aus den Ein- und Auszahlungen des Projekts; ein Restwert im letzten Jahr der Nutzungsdauer wird ebenfalls auf den Bewertungsstichtag abgezinst.",
+   "schlagworte": [
+    "Einzahlungsüberschuss",
+    "Restwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kapitalwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kapitalwert-39806",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-7",
+   "art": "abgrenzung",
+   "aussage": "Der Kalkulationszinssatz hat entscheidenden Einfluss auf die Höhe des Kapitalwerts.",
+   "schlagworte": [
+    "Kalkulationszinssatz",
+    "Einfluss"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Kalkulationszinssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/kalkulationszinssatz-39911",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-8",
+   "art": "formel",
+   "aussage": "Der interne Zinsfuß r ist der Diskontierungszinssatz, bei dem der Kapitalwert null ist: 0 = -I_0 + \\sum_{t=1}^{n} C_t (1+r)^{-t}; Barwert der Einzahlungen und Barwert der Auszahlungen sind dann gleich.",
+   "schlagworte": [
+    "Kapitalwert gleich null",
+    "Formel"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: interner Zinsfuß",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/interner-zinsfuss-37882",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-9",
+   "art": "definition",
+   "aussage": "Lineare Interpolation ermittelt einen unbekannten Funktionswert näherungsweise aus bekannten Werten an benachbarten Stellen und unterstellt, dass die Funktion im betrachteten Bereich nahezu linear verläuft.",
+   "schlagworte": [
+    "Interpolation",
+    "Näherung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Interpolation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/interpolation-41549",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-10",
+   "art": "formel",
+   "aussage": "A = KW_0 \\cdot \\frac{i(1+i)^n}{(1+i)^n - 1}; der Faktor heißt Wiedergewinnungsfaktor (Annuitäten- bzw. Kapitaldienstfaktor) und hängt von Zinssatz i und Laufzeit n ab.",
+   "schlagworte": [
+    "Formel",
+    "Wiedergewinnungsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Wiedergewinnungsfaktor",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/wiedergewinnungsfaktor-49017",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-11",
+   "art": "methode",
+   "aussage": "Der Barwert aller über die Nutzungsdauer verrechneten Annuitäten entspricht dem Kapitalwert.",
+   "schlagworte": [
+    "Barwert",
+    "Kapitalwert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Annuitätenmethode",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/annuitaetenmethode-29301",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-12",
+   "art": "definition",
+   "aussage": "Der Barwert ist der heutige Wert zukünftiger Zahlungen bei einem bestimmten Zinssatz; dadurch werden Zahlungen zu verschiedenen Zeitpunkten vergleichbar.",
+   "schlagworte": [
+    "Barwert",
+    "Gegenwartswert"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Barwert",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/barwert-27685",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "kapitalwertmethode-uebungen-13",
+   "art": "formel",
+   "aussage": "Diskontierung einer Einzelzahlung: K_0 = \\frac{K_n}{q^n} mit Zinsfaktor q = 1 + \\frac{p}{100}; der Faktor 1/q^n heißt Abzinsungs- bzw. Diskontierungsfaktor.",
+   "schlagworte": [
+    "Abzinsungsfaktor",
+    "Zinsfaktor"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Diskontierung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/diskontierung-28103",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "thema": "zuschlagskalkulation-uebungen",
+ "name": "Zuschlagskalkulation üben",
+ "kat": "Kostenrechnung",
+ "stand": "2026-12-05",
+ "aussagen": [
+  {
+   "id": "zuschlagskalkulation-uebungen-1",
+   "art": "definition",
+   "aussage": "Die Zuschlagskalkulation ist ein verbreitetes Verfahren der Kostenträgerrechnung und gehört zur Vollkostenrechnung, weil alle Gemeinkosten über Zuschläge verrechnet werden.",
+   "schlagworte": [
+    "Zuschlagskalkulation",
+    "Vollkostenrechnung"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zuschlagskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zuschlagskalkulation-47491",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-2",
+   "art": "methode",
+   "aussage": "Ablauf: Einzelkosten werden den Kostenträgern direkt zugeordnet, die Gemeinkosten über einen prozentualen Zuschlagssatz auf die Einzelkosten aufgeschlagen.",
+   "schlagworte": [
+    "Einzelkosten",
+    "Gemeinkosten",
+    "Zuschlagssatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zuschlagskalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zuschlagskalkulation-47491",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-3",
+   "art": "methode",
+   "aussage": "Übliche Zuschlagsgrundlagen: Materialgemeinkosten auf das Fertigungsmaterial, Fertigungsgemeinkosten auf die Fertigungslöhne, Verwaltungs- und Vertriebsgemeinkosten auf die Herstellkosten.",
+   "schlagworte": [
+    "Zuschlagsgrundlage",
+    "Herstellkosten",
+    "Fertigungslöhne"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Zuschlagssatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/zuschlagssatz-50360",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-4",
+   "art": "definition",
+   "aussage": "Die Herstellkosten bestehen in der Kostenrechnung in der Regel aus Materialeinzelkosten, Materialgemeinkosten, Fertigungseinzelkosten und Fertigungsgemeinkosten.",
+   "schlagworte": [
+    "Herstellkosten"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Herstellkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/herstellkosten-33066",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-5",
+   "art": "methode",
+   "aussage": "Die Zuschlagssätze werden für jede Endkostenstelle aus dem Betriebsabrechnungsbogen (BAB) ermittelt.",
+   "schlagworte": [
+    "BAB",
+    "Endkostenstelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Gemeinkostenzuschlag",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/gemeinkostenzuschlag-35689",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-6",
+   "art": "definition",
+   "aussage": "Sondereinzelkosten sind über Einzelmaterial und Fertigungslöhne hinaus auftragsweise erfassbare Einzelkosten; sie laufen nicht durch die Kostenstellenrechnung, sondern werden den Kostenträgern direkt angelastet.",
+   "schlagworte": [
+    "Sondereinzelkosten",
+    "direkt zurechenbar"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Sondereinzelkosten",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/sondereinzelkosten-42473",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-7",
+   "art": "definition",
+   "aussage": "Zu den Sondereinzelkosten der Fertigung zählen z. B. auftragsweise erfassbare Werkzeugkosten, Patent- und Lizenzkosten, Kosten für Modelle und Schablonen sowie für Sonderanfertigungen.",
+   "schlagworte": [
+    "Sondereinzelkosten der Fertigung",
+    "Werkzeuge",
+    "Modelle"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Sondereinzelkosten der Fertigung",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/sondereinzelkosten-der-fertigung-42887",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-8",
+   "art": "definition",
+   "aussage": "Zu den Sondereinzelkosten des Vertriebs zählen auftragsweise erfassbare Vertriebskosten wie Provisionen, Ausgangsfrachten und -zölle, Verpackung und Verkaufslizenzen.",
+   "schlagworte": [
+    "Sondereinzelkosten des Vertriebs",
+    "Provision",
+    "Ausgangsfracht"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Sondereinzelkosten des Vertriebs",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/sondereinzelkosten-des-vertriebs-46605",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-9",
+   "art": "definition",
+   "aussage": "Die progressive Kalkulation schreitet von den einzelnen Kostenbestandteilen zu den Gesamtkosten fort und ist typisch für die Vollkostenrechnung.",
+   "schlagworte": [
+    "progressive Kalkulation",
+    "Vorwärtskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: progressive Kalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/progressive-kalkulation-42509",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-10",
+   "art": "definition",
+   "aussage": "Die retrograde Kalkulation setzt beim erzielbaren Marktpreis an und zieht schrittweise die zurechenbaren Kosten ab; sie wird häufig im Handel genutzt, um den maximalen Einkaufspreis zu bestimmen.",
+   "schlagworte": [
+    "retrograde Kalkulation",
+    "Rückwärtskalkulation"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: retrograde Kalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/retrograde-kalkulation-42994",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-11",
+   "art": "definition",
+   "aussage": "Die Rückwärtskalkulation (retrograde Kalkulation, Bezugskalkulation) geht vom vorgegebenen Verkaufspreis aus und ermittelt den maximal zu zahlenden Einkaufspreis.",
+   "schlagworte": [
+    "Rückwärtskalkulation",
+    "Bezugskalkulation",
+    "Höchsteinkaufspreis"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Warenkalkulation",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/warenkalkulation-50848",
+    "typ": "lexikon"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-12",
+   "art": "methode",
+   "aussage": "Die Differenzkalkulation wird dann angewendet, wenn der Marktpreis vorgegeben ist und der Einkaufspreis feststeht; sie zeigt, ob ein auskömmlicher Gewinn bleibt.",
+   "schlagworte": [
+    "Marktpreis",
+    "Gewinnsatz"
+   ],
+   "quelle": {
+    "name": "Lehrbuchstandard (nachgerechnet)",
+    "typ": "lehrbuchstandard"
+   }
+  },
+  {
+   "id": "zuschlagskalkulation-uebungen-13",
+   "art": "definition",
+   "aussage": "Der Maschinenstundensatz sind die Kosten einer Anlage bzw. einer Kostenstelle oder eines Kostenplatzes je Zeiteinheit der Anlagennutzung.",
+   "schlagworte": [
+    "Maschinenstundensatz"
+   ],
+   "quelle": {
+    "name": "Gabler Wirtschaftslexikon: Maschinenstundensatz",
+    "url": "https://wirtschaftslexikon.gabler.de/definition/maschinenstundensatz-40604",
+    "typ": "lexikon"
+   }
+  }
+ ]
+}
