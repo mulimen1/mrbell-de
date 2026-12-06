@@ -11645,3 +11645,11 @@ html.xm-on :is(.asst-quip, .asst-tip, .h5-qb) { display: none !important; }
 .h5 .h5-max:hover .h5-maxf { animation: h5hop .6s cubic-bezier(.34,1.56,.64,1); }
 @keyframes h5hop { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(2px) scale(1.06, .94); } 60% { transform: translateY(-10px) scale(.97, 1.04) rotate(-4deg); } 100% { transform: translateY(0) scale(1); } }
 @media (prefers-reduced-motion: reduce) { .h5 .h5-max:hover .h5-maxf { animation: none; } }
+/* Alle Max hüpfen beim Drüberfahren wie der große auf Heute */
+.tn-face-anim:hover .face, .asst-bub:hover .asst-bf { animation: h5hop .6s cubic-bezier(.34,1.56,.64,1); }
+@media (prefers-reduced-motion: reduce) { .tn-face-anim:hover .face, .asst-bub:hover .asst-bf { animation: none; } }
+/* Kleiderschrank-Kacheln: Bilder fest begrenzt (Safari nahm sonst die volle Bildgröße) */
+.wd-ico { width: 76px; height: 48px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.wd-ico img { width: auto !important; height: auto !important; max-width: 76px; max-height: 46px; object-fit: contain; }
+.wd-ico-h img { max-height: 48px; }
+.xm-fab { z-index: 84; }

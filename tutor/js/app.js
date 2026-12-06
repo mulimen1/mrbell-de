@@ -135,6 +135,7 @@ function buildShell() {
   };
   // Tutor-Knopf: der lebendige Max (blinzelt, schaut mit), mit demselben Outfit wie überall
   const tnFi = h('span', { class: 'tn-fi' }); face(tnFi, { follow: true });
+  { let t = 0; tnFi.addEventListener('pointerenter', () => { if (Date.now() - t < 900) return; t = Date.now(); try { tnFi.__face.pulse('happy', 1300); } catch (x) {} }); }
   const tnFace = h('span', { class: 'tn-face tn-face-anim' }, tnFi);
   const topnav = h('nav', { class: 'topnav', 'aria-label': L('Bereiche', 'Sections') },
     h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: tutorFromAd }, tnFace, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),

@@ -2010,6 +2010,8 @@ export function mountAssistant() {
   });
 
   const QUIPS = QUIPSf(), VERDICT = VERDICTf();
+  // Drüberfahren: Max freut sich und hüpft (wie der große Max auf Heute)
+  { let t = 0; bub.addEventListener('pointerenter', () => { if (Date.now() - t < 900 || bf.state !== 'idle') return; t = Date.now(); bf.pulse('happy', 1300); }); }
   const wdTease = () => { try { if (localStorage.getItem('tutor.look')) return false; const t = JSON.parse(localStorage.getItem('tutor.wd.tease') || '{"n":0,"t":0}'); if (t.n >= 4 || Date.now() - t.t < 4 * 864e5) return false; localStorage.setItem('tutor.wd.tease', JSON.stringify({ n: t.n + 1, t: Date.now() })); return true; } catch (e) { return false; } };
   const pick = a => a[Math.floor(Math.random() * a.length)];
   let quipT = 0, quipHide = 0, qi = Math.floor(Math.random() * QUIPS.length);

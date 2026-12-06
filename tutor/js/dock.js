@@ -60,7 +60,10 @@ function placeXm() {
   let r = null;
   if (bub) { const cs = getComputedStyle(bub), rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none') r = rr; }
   xmB.hidden = !r || !!document.querySelector('body > .modal-bg');
-  if (r) { const sz = xmB.offsetWidth || 54; xmB.style.right = Math.round(innerWidth - r.left + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
+  // Steht gerade der Hinweis „Klick mich“ links neben Max, sitzt der Knopf links davon
+  let lx = r ? r.left : 0; const tip = document.querySelector('.asst .asst-tip');
+  if (r && tip) { const tr = tip.getBoundingClientRect(), tc = getComputedStyle(tip); if (tr.width > 10 && tc.display !== 'none' && tc.visibility !== 'hidden' && +tc.opacity > .05 && tr.bottom > r.top && tr.top < r.bottom) lx = Math.min(lx, tr.left); }
+  if (r) { const sz = xmB.offsetWidth || 54; xmB.style.right = Math.round(innerWidth - lx + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
 }
 function place() {
   if (!dock) return;

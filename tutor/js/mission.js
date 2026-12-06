@@ -53,8 +53,11 @@ export function heuteSeite() {
   box.append(kopf, oben, faecher, lerntools());
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
-    h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}, L('Vorteile mit Semesterticket', 'Semester ticket perks')), h('small', {}, L('Alles freischalten · 39 €', 'Unlock everything · €39'))), h('span', { class: 'h5-tka', html: ico('right') }));
-  onAccount(a => { tkBtn.hidden = !!(a && a.pro); });
+    h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
+  // Ohne Ticket: „Semesterticket jetzt sichern“ – mit Ticket: dieselbe glänzende Karte als „Deine Ticket-Vorteile“
+  onAccount(a => { const pro = !!(a && a.pro); tkBtn.classList.toggle('pro', pro);
+    tkBtn.querySelector('.h5-tkt b').textContent = pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
+    tkBtn.querySelector('.h5-tkt small').textContent = pro ? L('Semesterticket aktiv · alles freigeschaltet', 'Semester ticket active · everything unlocked') : L('Alle Vorteile · nur 39 €', 'All perks · just €39'); });
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
