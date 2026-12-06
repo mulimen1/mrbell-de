@@ -58,11 +58,11 @@ const ACC_SVG = (u, only, not) => '<g class="fz-acc">' +
   for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzh-${id}); }\n`;
   // Weihnachten ohne eigenes Outfit: Max sieht aus wie das gezeichnete Weihnachtsbild (Mütze, Haare, Kragen aus dem Bild),
   // Augen, Mund und Brauen bleiben aus dem Code – darum blinzelt und schaut er weiter
-  const XM = 'html[data-mxhead="santa"]:not([data-mxstyle]):not([data-mxhair]):is([data-outfit="navy"], :not([data-outfit])) .face:not(.wd-own):not(.fz-marie)';
-  const XW = '.face.wd-own[data-mxhead="santa"]:not([data-mxstyle])[data-mxhair="blond"][data-outfit="navy"]';
+  const XM = 'html[data-mxhead="santa"]:not([data-mxstyle]):not([data-mxhair]) .face:not(.wd-own):not(.fz-marie)';
+  const XW = '.face.wd-own[data-mxhead="santa"]:not([data-mxstyle])[data-mxhair="blond"]';
   c += '.face .fz-xb { display: none; }\n';
   c += `${XM} .fz-xb, ${XW} .fz-xb { display: inline; }\n`;
-  for (const k of ['.fz-head', '.fz-hair', '.fz-collar', '.fz-a-head-santa']) c += `${XM} ${k}, ${XW} ${k} { display: none !important; }\n`;
+  for (const k of ['.fz-head', '.fz-hair', '.fz-a-head-santa']) c += `${XM} ${k}, ${XW} ${k} { display: none !important; }\n`;
   // Andere Frisur: die Standard-Haare ausblenden
   c += 'html[data-mxstyle] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own[data-mxstyle] .fz-hair { display: none; }\n';
   const st = document.createElement('style'); st.textContent = c; document.head.appendChild(st);
@@ -125,7 +125,7 @@ class Face {
     const marie = who === 'marie';
     svg.innerHTML = (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
-        ${marie ? '' : '<image class="fz-xb" data-h="/tutor/img/max-xmas-base.webp?v=1" x="-1.6" y="-59.8" width="1041.3" height="1041.3"/>'}
+        ${marie ? '' : '<image class="fz-xb" data-h="/tutor/img/max-xmas-base.webp?v=2" x="-1.6" y="-59.8" width="1041.3" height="1041.3"/>'}
         <ellipse class="fz-head" cx="512" cy="492" rx="262" ry="257"/>
         <g class="fz-look">
           <g class="fz-brows"><path class="fz-brow l" d="M378 452 Q414 432 452 444"/><path class="fz-brow r" d="M574 444 Q612 432 648 452"/></g>
