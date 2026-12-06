@@ -31,6 +31,12 @@ const GEO = {
 const img = (id, [w, hh, cx, y, W]) => `<image data-h="${WD}${id}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
 export const ACC = {};
 for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = () => img(id, g); }
+// Kopfhörer: aus drei Teilen gebaut (linke Muschel, Bügel, rechte Muschel), damit die Muscheln genau auf den Ohren sitzen
+const HP = [1.4, 1.9, 240, 784, 500];   // Maßstab x, Maßstab y, Mitte linke/rechte Muschel, Höhe der Muscheln
+const hpSvg = () => { const [sx, sy, lx, rx, cy] = HP, w = 140 * sx, hh = 232 * sy, y = cy - 165 * sy, xl = lx - 55 * sx, xr = rx - 85 * sx;
+  return `<image data-h="${WD}kopfhoerer-m.webp${WDV}" x="${xl + w - 2}" y="${y}" width="${xr - xl - w + 4}" height="${hh}" preserveAspectRatio="none"/><image data-h="${WD}kopfhoerer-l.webp${WDV}" x="${xl}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"/><image data-h="${WD}kopfhoerer-r.webp${WDV}" x="${xr}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"/>`; };
+export const _hp = v => { HP.splice(0, 5, ...v); };
+ACC.head.kopfhoerer = hpSvg;
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
 export const wdSrc = id => id === 'santa' ? HAT_SRC : WD + id + '.webp' + WDV;
 // Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
