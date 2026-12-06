@@ -7,6 +7,7 @@ import { XMAS } from './face.js';
 let mounted = false, dock, panel = null, which = '';
 const CSS_V = 11;
 
+export const HANGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6V7a2 2 0 1 0-2-2"/><path d="M12 7.6 3.4 13.9c-.9.7-.4 2.1.7 2.1h15.8c1.1 0 1.6-1.4.7-2.1z"/></svg>';
 const ICON = {
   calc: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="2.6"/><rect x="8" y="5.8" width="8" height="3.6" rx=".8"/><path d="M8.6 13h.01M12 13h.01M15.4 13h.01M8.6 16.6h.01M12 16.6h.01M15.4 16.6h.01"/></svg>',
   lex: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9.2 12.6 11 7.4h.1l1.8 5.2M9.8 11h2.6"/><path d="M14.6 9.2h2"/></svg>'
@@ -28,6 +29,9 @@ export function mountDock() {
   const b = (k, label) => h('button', { type: 'button', class: 'dk-b', 'data-k': k, 'aria-label': label, title: label, 'aria-expanded': 'false', onclick: () => toggle(k) }, h('span', { class: 'dk-ic', html: ICON[k] }), h('span', { class: 'dk-l' }, label === L('Taschenrechner', 'Calculator') ? L('Rechner', 'Calculator') : L('Lexikon', 'Glossary')));
   dock = h('div', { class: 'dk', role: 'toolbar', 'aria-label': L('Werkzeuge', 'Tools') }, b('lex', L('BWL-Lexikon', 'Business glossary')), b('calc', L('Taschenrechner', 'Calculator')));   // nebeneinander über Max: links Lexikon, rechts Rechner
   // Dezember bis 6. Januar: Weihnachts-Max (Mütze) – Max bekommt Bart und fragt dich nach deinem Wunschzettel
+  // Kleiderbügel: Max umziehen (Kleiderschrank)
+  dock.prepend(h('button', { type: 'button', class: 'dk-b dk-wd', 'data-k': 'wd', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('bügel')); } },
+    h('span', { class: 'dk-ic', html: HANGER }), h('span', { class: 'dk-l' }, L('Umziehen', 'Dress up'))));
   if (XMAS()) dock.prepend(h('button', { type: 'button', class: 'dk-b dk-xmas', 'data-k': 'xmas', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
     h('span', { class: 'dk-ic' }, h('img', { src: '/tutor/img/max-xmas-hat.webp?v=1', alt: '', width: 30, height: 19, decoding: 'async' })), h('span', { class: 'dk-l' }, L('Ho ho ho', 'Ho ho ho'))));
   document.body.appendChild(dock);

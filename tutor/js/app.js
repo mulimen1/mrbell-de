@@ -133,8 +133,9 @@ function buildShell() {
     import('./me.js').then(Mx => Mx.onMe(paint)).catch(() => {}); paint(); setInterval(paint, 30 * 6e4);
     return a;
   };
-  // Tutor-Knopf: überall dasselbe Max-Bild wie auf Lern- und Landingpages (Augen klar zu sehen), nicht das animierte Gesicht
-  const tnFace = h('span', { class: 'tn-face tn-face-img' }, h('img', { src: '/tutor/img/max-fav-192.png?v=21', alt: '', width: 42, height: 42, decoding: 'async' }));
+  // Tutor-Knopf: der lebendige Max (blinzelt, schaut mit), mit demselben Outfit wie überall
+  const tnFi = h('span', { class: 'tn-fi' }); face(tnFi, { follow: true });
+  const tnFace = h('span', { class: 'tn-face tn-face-anim' }, tnFi);
   const topnav = h('nav', { class: 'topnav', 'aria-label': L('Bereiche', 'Sections') },
     h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: tutorFromAd }, tnFace, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),
     homeBeta() ? navA('ueben', '#/app/ueben', document.documentElement.dataset.nv ? 'brain' : 'whistle', document.documentElement.dataset.nv ? L('Lernen & Bibliothek', 'Learn & library') : L('Training', 'Training')) : navA('lernen', '#/app/lernen', 'spark', L('Lernen', 'Learn')),

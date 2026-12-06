@@ -2,6 +2,9 @@
 // darunter die Serie-Karte (Flamme, Verlauf der letzten 7 Tage, Lernzeit/Karten/Trefferquote), dann Fahrplan, Tageschallenge und Lerntools.
 import { h, ico } from './util.js';
 import { onAccount } from './api.js';
+import { face } from './face.js';
+// Großer Max oben auf Heute: lebendig (blinzelt, schaut dem Mauszeiger nach), trägt dasselbe Outfit wie überall
+const heroFace = () => { const el = h('div', { class: 'h5-maxf' }); face(el, { follow: true, sleepy: true }); return el; };
 import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
@@ -56,7 +59,8 @@ export function heuteSeite() {
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
-      h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: () => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; } }, h('img', { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 104, height: 104 })),
+      h('div', { class: 'h5-mw' }, h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: e => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; try { e.currentTarget.querySelector('.face').__face.pulse('happy', 1400); } catch (x) {} } }, heroFace()),
+        h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) })),
       h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
     // Hero: weitermachen – in der Farbe des Fachs
     const [c1, c2] = np ? (PAL[np.f.farbe] || PAL.blau) : e ? (PAL[e.farbe] || PAL.blau) : ['#4f8ff7', '#1a5fc4'];

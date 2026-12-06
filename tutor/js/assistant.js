@@ -75,6 +75,8 @@ const SVG = {
 
 // ---------- Zustand (persistiert) ----------
 const cfg = Object.assign({ on: true, spk: true, bub: null }, ls.get(KEY, {}) || {});
+// Einmalig (12/2026): Max war bei manchen versehentlich ausgeblendet (kleines X am Kopf) – er ist wieder da, das X gibt es nicht mehr
+try { if (!ls.get('tutor.asst.reon1', 0)) { ls.set('tutor.asst.reon1', 1); if (cfg.on === false) { cfg.on = true; ls.set(KEY, cfg); } } } catch (e) {}
 if (cfg.v !== 3) { cfg.v = 3; cfg.spk = true; try { localStorage.setItem('tutor.voice', JSON.stringify('max')); } catch (e) {} ls.set(KEY, cfg); }
 const saveCfg = () => ls.set(KEY, cfg);
 export const isAssistantEnabled = () => cfg.on !== false;
@@ -2071,7 +2073,7 @@ export function mountAssistant() {
   function openCtx(x, y) {
     ctxm.replaceChildren(
       h('button', { class: 'asst-mi', type: 'button', onclick: () => { ctxm.hidden = true; setOpen(true); } }, h('span', { html: ico('chat') }), L('Max öffnen', 'Open Max')),
-      h('button', { class: 'asst-mi', type: 'button', onclick: () => { ctxm.hidden = true; import('./wardrobe.js').then(m => m.openWardrobe('kontextmenü')); } }, h('span', { html: ico('star') }), L('Max umziehen', 'Dress up Max')),
+      h('button', { class: 'asst-mi', type: 'button', onclick: () => { ctxm.hidden = true; import('./wardrobe.js').then(m => m.openWardrobe('kontextmenü')); } }, h('span', { html: ico('hanger') }), L('Max umziehen', 'Dress up Max')),
       h('button', { class: 'asst-mi', type: 'button', onclick: () => { ctxm.hidden = true; toggleQuips(); } }, h('span', { html: ico('bulb') }), cfg.quips === false ? L('Sprüche & Fragen an', 'Jokes & questions on') : L('Sprüche & Fragen aus', 'Jokes & questions off')),
       h('button', { class: 'asst-mi', type: 'button', onclick: () => { ctxm.hidden = true; setAssistantEnabled(false); } }, h('span', { html: ico('x') }), L('Max ausblenden', 'Hide Max')),
       h('small', {}, L('Zurückholen: unten in der Seitenleiste „Max einblenden“.', 'Bring back: “Show Max” at the bottom of the sidebar.')));

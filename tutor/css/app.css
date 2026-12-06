@@ -11578,3 +11578,26 @@ html:root[data-nv][data-nv][data-nv][data-nv] body .side .side-acc:has(.accchip.
 .wd-ico img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 4px rgba(20,30,70,.18)); }
 .wd-t:hover .wd-ico img { transform: scale(1.06); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
 .wd-ico { height: 48px; } .wd-t { gap: 8px; }
+/* Max ist immer da: kein X mehr am Kopf (wurde versehentlich angeklickt); Ausblenden nur noch bewusst über das Menü */
+.asst .asst-x { display: none !important; }
+/* Tutor-Knopf oben: animierter Max statt Bild */
+.tn-face.tn-face-anim { position: relative; overflow: visible; display: grid; place-items: center; }
+.tn-face-anim .tn-fi { display: block; width: 100%; height: 100%; }
+.tn-face-anim .face { width: 100%; height: 100%; }
+/* Heute: großer, animierter Max */
+.h5 .h5-max .h5-maxf { width: 104px; height: 104px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.18)); }
+.h5-max .h5-maxf { width: 52px; height: 52px; }
+@media (max-width: 760px) { .h5 .h5-max .h5-maxf { width: 76px; height: 76px; } }
+html:root body .dk .dk-b[data-k="wd"] { --kc1: #a78bfa; --kc2: #6d3fd6; }
+.dk .dk-b[data-k="wd"] .dk-ic svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cfg-ri[data-c="hanger"] { background: linear-gradient(135deg, #a78bfa, #6d3fd6); }
+/* Heute: Kleiderbügel neben dem großen Max (öffnet den Kleiderschrank) */
+.h5-mw { position: relative; flex: none; }
+.h5-wd { position: absolute; right: -6px; bottom: 0; z-index: 2; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: #fff;
+  background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.5) 50%, transparent 64%), linear-gradient(180deg, #b79cff 0%, #8b5cf6 55%, #6d3fd6 100%); background-size: 260% 100%, 100% 100%; background-position: 140% 0, 0 0; background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 0 3px var(--panel), 0 8px 18px -6px rgba(109,63,214,.7); animation: tkshine 5s ease-in-out infinite; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.h5-wd:hover { transform: rotate(-10deg) scale(1.1); }
+.h5-wd:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.h5-wd svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 760px) { .h5-wd { width: 30px; height: 30px; } .h5-wd svg { width: 16px; height: 16px; } }
+@media (prefers-reduced-motion: reduce) { .h5-wd { animation: none; } }

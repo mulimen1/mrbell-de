@@ -88,6 +88,7 @@ export function modal({ title, text, body, actions = [], onAction, cls = '', eye
 
 // Icons (Linien, 24er Raster)
 const I = {
+  hanger: '<path d="M12 7.6V7a2 2 0 1 0-2-2"/><path d="M12 7.6 3.4 13.9c-.9.7-.4 2.1.7 2.1h15.8c1.1 0 1.6-1.4.7-2.1z"/>',
   books: '<path d="M4 19.5h16"/><rect x="5" y="14" width="14" height="4" rx="1"/><rect x="6.5" y="9.5" width="12" height="4" rx="1"/><rect x="4.5" y="5" width="13" height="4" rx="1"/>',
   grad: '<path d="m2.5 9 9.5-4.5L21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3V11"/><path d="M21.5 9v5"/>',
   ball: '<circle cx="12" cy="12" r="9"/><path d="m12 7.5 3.8 2.8-1.5 4.5H9.7l-1.5-4.5z"/><path d="M12 3v4.5M20.4 9.5l-4.6.8M17.5 19l-3.2-4.2M6.5 19l3.2-4.2M3.6 9.5l4.6.8"/>',
