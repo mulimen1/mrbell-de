@@ -11653,3 +11653,14 @@ html.xm-on :is(.asst-quip, .asst-tip, .h5-qb) { display: none !important; }
 .wd-ico img { width: auto !important; height: auto !important; max-width: 76px; max-height: 46px; object-fit: contain; }
 .wd-ico-h img { max-height: 48px; }
 .xm-fab { z-index: 84; }
+/* Ticket-Knopf unter den Ecken-Knöpfen, eigene Farbe (Violett → Magenta), damit er nicht zwischen den orangen Karten untergeht */
+.rm-corner.has-tk { position: absolute; }
+.rm-corner .h5-tk { position: absolute; left: 0; right: 0; top: calc(100% + 10px); margin: 0; animation: tkshine 4.5s ease-in-out infinite; }
+.h5-tk { background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.45) 50%, transparent 64%), linear-gradient(135deg, #8b5cf6 0%, #7c3aed 40%, #db2777 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -3px 0 rgba(60,10,90,.2), 0 16px 32px -14px rgba(160,40,200,.7) !important; }
+.h5-tk .h5-tkt b { text-shadow: 0 1px 1px rgba(60,10,90,.35); }
+.h5-tk .h5-tki { background: rgba(255,255,255,.2); }
+.rm-corner .h5-tk { left: auto; right: 0; min-width: 100%; width: max-content; padding: 8px 14px 8px 8px; gap: 10px; }
+.rm-corner .h5-tk .h5-tkt b, .rm-corner .h5-tk .h5-tkt small { white-space: nowrap; }
+.rm-corner .h5-tk .h5-tki { width: 34px; height: 34px; border-radius: 10px; }
+.rm-corner .h5-tk .h5-tkt b { font-size: 14px; }
