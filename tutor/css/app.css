@@ -11186,3 +11186,19 @@ html[data-nv] .pstat-st, html[data-theme="dark"] .bms .pstat-st, .bms .pstat-st 
 @media (min-width: 601px) {
   .asst:not(.stage) .ai-feed, .asst:not(.stage).has-board:not(.board-min) .ai-feed { max-height: max(180px, calc(100vh - 156px - var(--isl-x, 0px) - var(--kb, 0px) - 150px)); }
 }
+
+/* Chatgröße einstellbar: Normal / Groß / Vollbild (nur Desktop) */
+.ai-b.ai-size { width: 36px; height: 36px; color: var(--mute); }
+.ai-b.ai-size .ico { width: 17px; height: 17px; }
+.asst:not(.open) .ai-size, .asst.stage .ai-size { display: none !important; }
+.ai-fsbg { display: none; }
+@media (max-width: 600px) { .ai-b.ai-size { display: none !important; } }
+@media (min-width: 601px) {
+  .asst.sz-l:not(.stage) { --dw: min(720px, calc(100vw - var(--sl, 0px) - 36px)); }
+  .asst.sz-f:not(.stage) { --dw: min(920px, calc(100vw - var(--sl, 0px) - 36px)); --dr: calc((100vw - var(--sl, 0px) - var(--dw)) / 2); }
+  .asst.sz-f:not(.stage) .ai-isl, .asst.sz-f:not(.stage) .ai-feed, .asst.sz-f:not(.stage) .ai-menu,
+  .asst.sz-f:not(.stage).has-board:not(.board-min) .ai-isl, .asst.sz-f:not(.stage).has-board:not(.board-min) .ai-board, .asst.sz-f:not(.stage).has-board:not(.board-min) .ai-cap { right: var(--dr) !important; }
+  .asst.sz-f.open:not(.stage) .ai-fsbg { display: block; position: fixed; top: 0; right: 0; bottom: 0; left: var(--sl, 0px); z-index: 83; background: var(--bg); }
+  .asst.sz-f:not(.stage) .ai-feed { max-height: calc(100vh - 130px - var(--kb)) !important; }
+  .asst.sz-f:not(.stage) .ai-fl { max-width: 860px; margin-inline: auto; }
+}

@@ -218,6 +218,21 @@ export function mountAssistant() {
   const stopBtn = B('ai-stop primary', L('Stopp', 'Stop'), SVG.stop);
   const muteBtn = B('ai-mute', '', SVG.spkOn);
   const closeBtn = B('ai-close', L('Einklappen', 'Collapse'), ico('x'));
+  // Chatgröße einstellbar (nur Desktop): Normal → Groß → Vollbild, wird gemerkt
+  const SZ = ['n', 'l', 'f'], SZL = { n: L('Normal', 'Normal'), l: L('Groß', 'Large'), f: L('Vollbild', 'Full screen') };
+  let sz = ls.get('tutor.asst.size', 'n'); if (!SZ.includes(sz)) sz = 'n';
+  const SZ_UP = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+  const SZ_DOWN = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7"/></svg>';
+  const sizeBtn = B('ai-size', '', SZ_UP);
+  const fsBg = h('div', { class: 'ai-fsbg', 'aria-hidden': 'true' });
+  function drawSize() {
+    root.classList.toggle('sz-l', sz === 'l'); root.classList.toggle('sz-f', sz === 'f');
+    const nx = SZ[(SZ.indexOf(sz) + 1) % SZ.length], t = L('Chatgröße: ', 'Chat size: ') + SZL[sz] + ' · ' + L('Klick für ', 'Click for ') + SZL[nx];
+    sizeBtn.title = t; sizeBtn.setAttribute('aria-label', t); sizeBtn.innerHTML = sz === 'f' ? SZ_DOWN : SZ_UP;
+  }
+  function setSize(v) { sz = v; ls.set('tutor.asst.size', sz); drawSize(); }
+  sizeBtn.addEventListener('click', () => setSize(SZ[(SZ.indexOf(sz) + 1) % SZ.length]));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sz === 'f' && root?.classList.contains('open')) setSize('n'); });
   // Dokumente rein: Knopf, Reinziehen oder ⌘V ins Eingabefeld
   const attIn = h('input', { type: 'file', multiple: true, hidden: true, accept: '.pdf,.ppt,.pptx,.doc,.docx,.txt,.md,.rtf,.odt,.odp,image/*', onchange: e => { const fs = [...(e.target.files || [])]; e.target.value = ''; addFiles(fs); } });
   const attBtn = h('button', { class: 'ai-att', type: 'button', 'aria-label': L('Dokument hinzufügen', 'Add a document'), title: L('Dokument hinzufügen – oder einfach reinziehen bzw. mit ⌘V einfügen', 'Add a document – or just drag it in or paste with ⌘V'), 'aria-haspopup': 'dialog', onclick: e => { e.stopPropagation(); toggleDrop(); } },
@@ -227,7 +242,7 @@ export function mountAssistant() {
   const tourBtn = h('button', { class: 'ai-tourb', type: 'button', title: L('Max zeigt dir mit seinem Cursor, was auf dieser Seite wichtig ist', 'Max shows you with his cursor what matters on this page'), onclick: () => pageTour() },
     h('span', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5 18.5 11 12.4 12.4 9.6 18.6z"/></svg>' }), h('span', { class: 'lbl' }, L('Führ mich durch', 'Walk me through')));
   const isl = h('div', { class: 'ai-isl', role: 'group', 'aria-label': L('Max', 'Max') },
-    moreBtn, dotsBtn, attBtn, cfgBtn, mid, muteBtn, micBtn, tourBtn, sendBtn, doneBtn, stopBtn, closeBtn, attIn);
+    moreBtn, dotsBtn, attBtn, cfgBtn, mid, muteBtn, micBtn, tourBtn, sendBtn, doneBtn, stopBtn, sizeBtn, closeBtn, attIn);
   const vDesc = h('div', { class: 'ai-vdesc' });
   const voiceChips = VOICES.map(([k, l, d]) => voiceChip(k, l, d, () => { ls.set('tutor.voice', k); drawMenu(); }));
   const menu = h('div', { class: 'ai-menu', role: 'menu', hidden: true },
@@ -463,7 +478,8 @@ export function mountAssistant() {
   const chip = h('button', { class: 'asst-back', type: 'button' }, h('span', { class: 'asst-cf' }), L('Max zurückholen', 'Bring Max back'));
   const quip = h('div', { class: 'asst-quip', role: 'status', hidden: true });
   const ctxm = h('div', { class: 'asst-ctx', role: 'menu', hidden: true });
-  const root = h('div', { class: 'asst' + (ls.get('tutor.asst.seen') ? ' seen' : '') + '', 'data-state': 'idle' }, bd, board, bTab, cap, feedTog, mHist, isl, menu, quip, ctxm, bub, pDim, pBtns, pBub, pMax);
+  const root = h('div', { class: 'asst' + (ls.get('tutor.asst.seen') ? ' seen' : '') + '', 'data-state': 'idle' }, fsBg, bd, board, bTab, cap, feedTog, mHist, isl, menu, quip, ctxm, bub, pDim, pBtns, pBub, pMax);
+  drawSize();
   // Laptop: Karteikarten-Knopf oben in der Leiste über der Tafel (neben Einstellungen) – nur bei offener Einstiegs-Tafel
   const syncDCards = () => {
     const on = !MOB.matches && root.classList.contains('m-entryb') && !root.classList.contains('m-bld') && root.classList.contains('has-board') && !root.classList.contains('board-min');
