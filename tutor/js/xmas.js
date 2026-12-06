@@ -75,6 +75,8 @@ let styled = false, card = null, endT = 0, prevHead = null;
 const H = document.documentElement;
 
 function target() {
+  // Zuerst Max unten rechts (dort sitzt der Weihnachtsknopf), sonst der größte sichtbare Max
+  const ab = document.querySelector('.asst:not(.open):not(.off) .asst-bub'); if (ab) { const r = ab.getBoundingClientRect(), cs = getComputedStyle(ab); if (r.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden') return ab; }
   let best = null, area = 0;
   document.querySelectorAll('.face').forEach(f => {
     if (f.closest('.modal-bg')) return;
@@ -101,7 +103,7 @@ function snow() {
 function end() {
   clearTimeout(endT);
   if (card) { const c = card; card = null; c.classList.add('out'); setTimeout(() => c.remove(), 320); }
-  delete H.dataset.mxbeard;
+  delete H.dataset.mxbeard; H.classList.remove('xm-on');
   if (prevHead !== null) { if (prevHead) H.dataset.mxhead = prevHead; else delete H.dataset.mxhead; prevHead = null; }
 }
 
@@ -113,7 +115,7 @@ export function playXmas(from = '') {
   try { window.BM && window.BM.track('Weihnachts-Max', String(i + 1) + (from ? ' · ' + from : '')); } catch (e) {}
   const el = target();
   prevHead = H.dataset.mxhead || '';
-  H.dataset.mxhead = 'santa'; H.dataset.mxbeard = 'bart';
+  H.dataset.mxhead = 'santa'; H.dataset.mxbeard = 'bart'; H.classList.add('xm-on');
   snow(); pulse(el, 'talk', 1600);
   const body = h('div', {}, h('p', {}, q), h('div', { class: 'xm-r' }, opts.map(([o, a]) => h('button', { type: 'button', class: 'xm-o', onclick: () => answer(o, a) }, o))));
   card = h('div', { class: 'xm-card', role: 'dialog', 'aria-label': L('Weihnachts-Max', 'Christmas Max') },

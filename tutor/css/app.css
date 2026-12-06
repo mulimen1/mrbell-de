@@ -11601,3 +11601,47 @@ html:root body .dk .dk-b[data-k="wd"] { --kc1: #a78bfa; --kc2: #6d3fd6; }
 .h5-wd svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 760px) { .h5-wd { width: 30px; height: 30px; } .h5-wd svg { width: 16px; height: 16px; } }
 @media (prefers-reduced-motion: reduce) { .h5-wd { animation: none; } }
+/* ================= Ticket-Fenster farbig wie die App (Runde 4) ================= */
+.modal.tk::after { height: 170px; background: linear-gradient(120deg, color-mix(in srgb, #3d8bff 26%, var(--panel)) 0%, color-mix(in srgb, #8b5cf6 22%, var(--panel)) 45%, color-mix(in srgb, #ff5d8f 18%, var(--panel)) 75%, color-mix(in srgb, #ff8f24 22%, var(--panel)) 100%); }
+.modal.tk .tk-eyebrow { display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 99px; color: #fff; background: linear-gradient(100deg, #3d8bff, #8b5cf6); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 6px 14px -8px rgba(80,90,240,.8); }
+.tk-urg { display: flex; align-items: center; gap: 8px; margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; font-size: 13px; color: color-mix(in srgb, #e0313f 75%, var(--ink)); background: color-mix(in srgb, #ff5d5d 12%, var(--panel)); border: 1px solid color-mix(in srgb, #ff5d5d 30%, transparent); }
+.tk-urg[hidden] { display: none; }
+.tk-urg b { color: var(--ink); }
+.tk-urgi { display: grid; flex: none; } .tk-urgi svg { width: 16px; height: 16px; }
+/* Ausgewählte Option: voll gefüllt und glänzend wie die Kacheln der App (Heute-Knopf), weiße Schrift */
+.modal.tk .tk-opt:has(input:focus-visible) { outline: none; }
+.modal.tk .tk-opt:has(input:checked) { border-color: transparent; color: #fff;
+  background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.28) 50%, transparent 64%), linear-gradient(135deg, #4f9bff 0%, #3d6cf0 45%, #7b4fe8 100%); background-size: 260% 100%, 100% 100%; background-position: 140% 0, 0 0; background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(20,20,90,.18), 0 18px 36px -16px rgba(70,80,230,.75); animation: tkshine 5s ease-in-out infinite; transform: translateY(-1px); }
+.modal.tk .tk-opt:has(input:checked) :is(b, .tk-name, small, .tk-sub, .tk-preis small) { color: #fff; }
+.modal.tk .tk-opt:has(input:checked) small { color: rgba(255,255,255,.88); }
+.modal.tk .tk-opt:has(input:checked) .tk-preis b { background: none; -webkit-text-fill-color: #fff; color: #fff; text-shadow: 0 2px 6px rgba(20,20,90,.35); }
+.modal.tk .tk-opt:has(input:checked) .tk-statt { color: rgba(255,255,255,.75); text-decoration-color: #ffd0d0; }
+.modal.tk .tk-opt:has(input:checked) .tk-spar { color: #fff; background: linear-gradient(180deg, #45d98a, #17a957); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 10px -4px rgba(23,169,87,.8); }
+.modal.tk .tk-opt:has(input:checked) .tk-perf { border-left-color: rgba(255,255,255,.4); }
+.modal.tk .tk-opt:has(input:checked) .tk-dot { background: #fff; border-color: #fff; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 10px #3d6cf0; }
+.modal.tk .tk-opt:not(:has(input:checked)) .tk-preis b { color: var(--ink); }
+.modal.tk .tk-opt:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px #3d6cf0 !important; }
+/* Vergleich: Ticket-Spalte farbig */
+.modal.tk .tk-ch .tk-cg { color: #fff; background: linear-gradient(100deg, #3d8bff, #8b5cf6); text-shadow: 0 1px 1px rgba(20,20,90,.3); }
+.modal.tk .tk-cg { background: linear-gradient(180deg, color-mix(in srgb, #3d8bff 12%, var(--panel)), color-mix(in srgb, #8b5cf6 12%, var(--panel))); color: color-mix(in srgb, #4b3fd6 70%, var(--ink)); }
+.modal.tk .tk-cx { color: color-mix(in srgb, #e0313f 60%, var(--mute)); background: color-mix(in srgb, #ff5d5d 10%, var(--panel)); }
+@media (prefers-reduced-motion: reduce) { .modal.tk .tk-opt:has(input:checked) { animation: none; } }
+/* Weihnachtsknopf links neben Max: Mütze + Bart, wackelt ab und zu */
+.xm-fab { position: fixed; z-index: 79; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 28%, #ff7a80, #d4202c 60%, #a3121c); box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 0 rgba(90,0,10,.25), 0 12px 24px -10px rgba(180,20,30,.75), 0 0 0 3px var(--panel);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1); animation: xmfab 4s ease-in-out infinite; }
+.xm-fab[hidden] { display: none; }
+.xm-fab img { width: 40px; height: 40px; display: block; filter: drop-shadow(0 2px 2px rgba(90,0,10,.35)); }
+.xm-fab:hover { transform: scale(1.12) rotate(-8deg); animation-play-state: paused; }
+.xm-fab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@keyframes xmfab { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -12deg; } 92% { rotate: 10deg; } 96% { rotate: -6deg; } }
+body:has(.modal-bg) .xm-fab, html.gt-on .xm-fab { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .xm-fab { animation: none; } }
+/* Weihnachts-Max spricht: andere Sprüche gehen so lange weg */
+html.xm-on :is(.asst-quip, .asst-tip, .h5-qb) { display: none !important; }
+/* Großer Max auf Heute: beim Drüberfahren freut er sich und hüpft */
+.h5 .h5-max:hover { transform: none; }
+.h5 .h5-max:hover .h5-maxf { animation: h5hop .6s cubic-bezier(.34,1.56,.64,1); }
+@keyframes h5hop { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(2px) scale(1.06, .94); } 60% { transform: translateY(-10px) scale(.97, 1.04) rotate(-4deg); } 100% { transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .h5 .h5-max:hover .h5-maxf { animation: none; } }

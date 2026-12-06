@@ -2018,7 +2018,7 @@ export function mountAssistant() {
   function hideQuip() { clearTimeout(quipHide); if (quip.hidden) return; quip.classList.add('out'); clearTimeout(quipOff); quipOff = setTimeout(() => { quip.hidden = true; quip.classList.remove('out'); root.classList.remove('quipping'); }, 900); }
   function showQuip() {
     if (cfg.quips !== false && root.classList.contains('landtop')) { clearTimeout(quipT); quipT = setTimeout(showQuip, 3000); return; }
-    if (cfg.quips === false || (learningNow() && !document.querySelector('.h5, .hb')) || open || tourActive() || !isAssistantEnabled() || document.hidden || root.classList.contains('covered') || root.classList.contains('nobub') || document.querySelector('body > .modal-bg, body > .voice')) return planQuip();
+    if (document.documentElement.classList.contains('xm-on') || cfg.quips === false || (learningNow() && !document.querySelector('.h5, .hb')) || open || tourActive() || !isAssistantEnabled() || document.hidden || root.classList.contains('covered') || root.classList.contains('nobub') || document.querySelector('body > .modal-bg, body > .voice')) return planQuip();
     // Kleiderschrank-Teaser: als dritter Spruch, höchstens alle 4 Tage, insgesamt 4×, nicht wer schon ein Outfit trägt
     if (quipN === 2 && wdTease()) {
       const go = e => { e.stopPropagation(); hideQuipNow(); import('./wardrobe.js').then(m => m.openWardrobe('spruch')); };

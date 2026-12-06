@@ -4,7 +4,7 @@ import { h, ico } from './util.js';
 import { onAccount } from './api.js';
 import { face } from './face.js';
 // Großer Max oben auf Heute: lebendig (blinzelt, schaut dem Mauszeiger nach), trägt dasselbe Outfit wie überall
-const heroFace = () => { const el = h('div', { class: 'h5-maxf' }); face(el, { follow: true, sleepy: true }); return el; };
+const heroFace = () => { const el = h('div', { class: 'h5-maxf' }); face(el, { follow: true, sleepy: true }); let t = 0; el.addEventListener('pointerenter', () => { if (Date.now() - t < 900) return; t = Date.now(); try { el.__face.pulse('happy', 1300); el.__face.blink && el.__face.blink(true); } catch (x) {} }); return el; };
 import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';

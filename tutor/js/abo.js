@@ -44,7 +44,7 @@ const dark = () => (document.documentElement.dataset.theme ? document.documentEl
 
 // Tickets: Einmalzahlung, kein Abo – enden von selbst. Preise hier nur zur Anzeige, maßgeblich ist der Server.
 export const TICKETS = {
-  semester: { name: () => L('Semesterticket', 'Semester ticket'), monate: 6, cent: 3900, dauer: () => L('6 Monate', '6 months'), pro: () => L('≈ 6,50 € im Monat', '≈ €6.50 a month') },
+  semester: { name: () => L('Semesterticket', 'Semester ticket'), monate: 6, cent: 3900, dauer: () => L('6 Monate', '6 months'), pro: () => L('nur 1,50 € pro Woche', 'just €1.50 a week') },
   monat: { name: () => L('Monatsticket', 'Month ticket'), monate: 1, cent: 1199, dauer: () => L('1 Monat', '1 month'), pro: () => L('einmalig', 'one-off') },
 };
 const eur = c => (c / 100).toFixed(2).replace('.', L(',', '.')) + ' €';
@@ -74,7 +74,12 @@ export async function openAbo({ ticket = 'semester' } = {}) {
   const kopf = () => h('div', { class: 'tk-head' },
     h('div', { class: 'tk-eyebrow' }, 'BWL Max'),
     h('h3', { class: 'tk-title' }, L('Dein Ticket ', 'Your ticket '), h('span', {}, L('fürs Semester', 'for the semester'))),
-    h('p', { class: 'tk-claim' }, h('b', {}, L('Kein Abo. Keine Kündigung.', 'No subscription. Nothing to cancel.')), ' ', L('Endet von selbst.', 'Ends on its own.')));
+    h('p', { class: 'tk-claim' }, h('b', {}, L('Kein Abo. Keine Kündigung.', 'No subscription. Nothing to cancel.')), ' ', L('Endet von selbst.', 'Ends on its own.')),
+    urg);
+  // Nächste Klausur bekannt: daran erinnern, wofür das Ticket ist (nur echte Daten, nichts erfunden)
+  const urg = h('p', { class: 'tk-urg', hidden: true });
+  import('./views/klausuren.js').then(K => { const x = K.nextExam && K.nextExam(); if (!x || x.days > 60) return; urg.hidden = false;
+    urg.replaceChildren(h('span', { class: 'tk-urgi', html: ico('clock') }), h('span', {}, x.days === 0 ? L(`Deine Klausur in ${x.f.name} ist heute.`, `Your ${x.f.name} exam is today.`) : L(`Noch ${x.days} ${x.days === 1 ? 'Tag' : 'Tage'} bis ${x.f.name}.`, `${x.days} ${x.days === 1 ? 'day' : 'days'} until ${x.f.name}.`), ' ', h('b', {}, L('Mit dem Ticket hast du alles dafür.', 'The ticket gives you everything for it.')))); }).catch(() => {});
 
   // ---------- Schritt 1: Ticket wählen ----------
   function schritt1() {

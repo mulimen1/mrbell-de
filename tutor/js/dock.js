@@ -4,7 +4,7 @@ import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import { XMAS } from './face.js';
 
-let mounted = false, dock, panel = null, which = '';
+let mounted = false, dock, panel = null, which = '', xmB = null;
 const CSS_V = 11;
 
 export const HANGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6V7a2 2 0 1 0-2-2"/><path d="M12 7.6 3.4 13.9c-.9.7-.4 2.1.7 2.1h15.8c1.1 0 1.6-1.4.7-2.1z"/></svg>';
@@ -32,8 +32,9 @@ export function mountDock() {
   // Kleiderbügel: Max umziehen (Kleiderschrank)
   dock.prepend(h('button', { type: 'button', class: 'dk-b dk-wd', 'data-k': 'wd', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('bügel')); } },
     h('span', { class: 'dk-ic', html: HANGER }), h('span', { class: 'dk-l' }, L('Umziehen', 'Dress up'))));
-  if (XMAS()) dock.prepend(h('button', { type: 'button', class: 'dk-b dk-xmas', 'data-k': 'xmas', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
-    h('span', { class: 'dk-ic' }, h('img', { src: '/tutor/img/max-xmas-hat.webp?v=1', alt: '', width: 30, height: 19, decoding: 'async' })), h('span', { class: 'dk-l' }, L('Ho ho ho', 'Ho ho ho'))));
+  // Dezember bis 6. Januar: eigener Knopf links neben Max (Mütze + Bart) – Weihnachts-Max mit Wunschzettel-Fragen
+  if (XMAS()) { xmB = h('button', { type: 'button', class: 'xm-fab', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
+    h('img', { src: '/tutor/img/xmas-btn.webp?v=1', alt: '', width: 40, height: 40, decoding: 'async' })); document.body.appendChild(xmB); }
   document.body.appendChild(dock);
   place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)
@@ -52,8 +53,18 @@ export function mountDock() {
 // Dock folgt Max’ Kopf (der lässt sich verschieben); ist Max weg, sitzt es unten rechts
 // Handy: Dock nur, wenn Max offen ist – dann als zwei kleine Knöpfe direkt über seinem Chatfeld
 const MOB = matchMedia('(max-width: 600px)');
+// Weihnachtsknopf: immer links neben Max' Kopf, mittig auf seiner Höhe; ist Max nicht zu sehen, ist auch der Knopf weg
+function placeXm() {
+  if (!xmB) return;
+  const bub = document.querySelector('.asst:not(.open):not(.off) .asst-bub');
+  let r = null;
+  if (bub) { const cs = getComputedStyle(bub), rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none') r = rr; }
+  xmB.hidden = !r || !!document.querySelector('body > .modal-bg');
+  if (r) { const sz = xmB.offsetWidth || 54; xmB.style.right = Math.round(innerWidth - r.left + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
+}
 function place() {
   if (!dock) return;
+  placeXm();
   if (MOB.matches) {
     const isl = document.querySelector('.asst.open .ai-isl');
     const rr = isl && isl.getBoundingClientRect();
