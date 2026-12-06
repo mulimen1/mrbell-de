@@ -17,6 +17,19 @@ const DOWNLOAD_NEEDS_ACCOUNT = true;            // Vorschau für alle, Download 
 const GEN_FREE = 1, GEN_PRO = 25;               // Generator: so viele KI-Dateien pro Tag (ohne Pro: 1)
 const DL_FREE = 2, DL_PRO = 200;                // Downloads pro Tag (ohne Pro: 2)
 const isPro = () => { const a = getAccount(); return !!(a && (a.pro || /pro/i.test(a.plan || ''))); };
+// Free: 3 Vorlagen darf man sich selbst dauerhaft freischalten, alle anderen gibt's mit dem Semesterticket
+const XL_FREE = 3;
+const xlMine = () => { const a = getAccount(); return a && Array.isArray(a.xl) ? a.xl : []; };
+const xlOpen = id => isPro() || xlMine().includes(id);
+const openTicket = () => import('../abo.js').then(m => m.openAbo());
+function xlSlots() {
+  const mine = xlMine(), left = Math.max(0, XL_FREE - mine.length);
+  return h('div', { class: 'xl-slots' },
+    h('div', { class: 'xl-slots-t' }, h('b', {}, left ? L(`Schalte dir ${left === XL_FREE ? '' : 'noch '}${left} ${left === 1 ? 'Vorlage' : 'Vorlagen'} gratis frei`, `Unlock ${left} more free ${left === 1 ? 'template' : 'templates'}`) : L('Deine 3 freien Vorlagen sind vergeben', 'Your 3 free templates are taken')),
+      h('small', {}, L(`Alle ${TEMPLATES.length} Vorlagen gibt's mit dem Semesterticket.`, `All ${TEMPLATES.length} templates come with the semester ticket.`))),
+    h('div', { class: 'xl-slots-r' }, [0, 1, 2].map(i => { const id = mine[i], t = id && byId(id); return t ? h('a', { class: 'xl-slot on', href: '#/app/excel/' + t.id, title: t.title }, h('span', { html: ico('check') }), h('i', {}, t.title)) : h('span', { class: 'xl-slot' }, h('span', { html: ico('plus') }), h('i', {}, L('frei', 'free'))); }),
+      h('button', { class: 'btn primary sm xl-slots-b', type: 'button', onclick: openTicket }, L(`Alle ${TEMPLATES.length} freischalten`, `Unlock all ${TEMPLATES.length}`))));
+}
 function dlCap() { const d = new Date().toDateString(); const s = ls.get('tutor.xldl', null); const used = s && s.d === d ? s.n : 0; const max = isPro() ? DL_PRO : DL_FREE; return { used, max, left: Math.max(0, max - used), use: () => ls.set('tutor.xldl', { d, n: used + 1 }) }; }
 // Kontingent aufgebraucht: kurz erklären und Pro anbieten
 async function proWall(what) { const { modal } = await import('../util.js'); const a = await modal({ title: L('Für heute aufgebraucht', 'Used up for today'), text: what + L(' Mit Pro geht’s ohne Tageslimit weiter – oder morgen wieder kostenlos.', ' With Pro there’s no daily limit – or come back tomorrow for free.'), actions: [{ label: L('Morgen weiter', 'Tomorrow'), value: 'no' }, { label: L('Pro ansehen', 'See Pro'), value: 'pro', primary: true }] }); if (a === 'pro') { try { (await import('../abo.js')).openAbo(); } catch (e) {} } }               // Generator: so viele Dateien pro Tag
@@ -63,7 +76,9 @@ function gallery(body) {
     hits.hidden = !q || !list.length; hits.textContent = L(`${list.length} ${list.length === 1 ? 'Treffer' : 'Treffer'} in allen Bereichen`, `${list.length} result${list.length === 1 ? '' : 's'} across all areas`);
     // Vorschaubilder erst nach Max' Flug und in kleinen Häppchen rechnen – sonst ruckelt der Wechsel aus dem Tutor
     const slots = [];
-    grid.replaceChildren(...list.map((t, i) => h('a', { class: 'xl-card', 'data-cat': t.cat, href: '#/app/excel/' + t.id, style: { '--d': (Math.min(i, 12) * 40) + 'ms' } },
+    const lockAll = !!getAccount() && !isPro(), freeLeft = Math.max(0, XL_FREE - xlMine().length);
+    grid.replaceChildren(...list.map((t, i) => h('a', { class: 'xl-card' + (lockAll && !xlOpen(t.id) ? ' xl-lockc' : '') + (lockAll && xlOpen(t.id) ? ' xl-mine' : ''), 'data-cat': t.cat, href: '#/app/excel/' + t.id, style: { '--d': (Math.min(i, 12) * 40) + 'ms' } },
+      lockAll ? (xlOpen(t.id) ? h('span', { class: 'xl-tag mine' }, h('span', { html: ico('check') }), L('Deine', 'Yours')) : h('span', { class: 'xl-tag' + (freeLeft ? ' can' : '') }, h('span', { html: ico('lock') }), freeLeft ? L('Gratis freischaltbar', 'Free to unlock') : L('Ticket', 'Ticket'))) : null,
       (() => { const ph = h('div', { class: 'xl-thumb xl-thph' }); slots.push([ph, t]); return ph; })(), h('div', { class: 'xl-cmeta' }, h('span', { class: 'xl-ccat' }, (CATS.find(c => c[0] === t.cat) || [, ''])[1]), h('b', {}, t.title), h('p', {}, t.desc),
         h('span', { class: 'xl-cgo' }, icoXL(), L('Öffnen & ausfüllen', 'Open & fill in'), h('span', { html: ico('right') }))))));
     // Vorschaubild erst, wenn die Karte gleich ins Bild kommt – einzeln, nie während eines Scroll-Frames, und nur einmal gebaut
@@ -76,7 +91,7 @@ function gallery(body) {
     if (io) slots.forEach(([ph]) => io.observe(ph)); else slots.forEach(([ph, t]) => ph.replaceWith(thumb(t)));
   };
   draw();
-  body.append(total, h('div', { class: 'xl-filter' }, search, chips), hits, grid, empty);
+  body.append(total, getAccount() && !isPro() ? xlSlots() : null, h('div', { class: 'xl-filter' }, search, chips), hits, grid, empty);
 }
 // Mini-Tabellenbild für die Karte (aus der echten Vorlage)
 const THUMBS = new Map();
@@ -95,11 +110,26 @@ function thumbBuild(t) {
 function openTemplate(body, t) {
   document.title = t.title + ' · Excel · BWL Max';
   const back = h('a', { class: 'xl-back', href: '#/app/excel' }, h('span', { html: ico('left') }), L('Alle Vorlagen', 'All templates'));
-  body.append(back, sheetView(t.build(), { title: t.title, file: t.file, keys: t.key, src: 'Vorlage' }));
+  const sv = sheetView(t.build(), { title: t.title, file: t.file, keys: t.key, src: 'Vorlage', tid: t.id });
+  if (!getAccount() || xlOpen(t.id)) { body.append(back, sv); return; }
+  const left = Math.max(0, XL_FREE - xlMine().length);
+  const err = h('p', { class: 'xl-lerr', role: 'alert' });
+  const unlock = h('button', { class: 'btn primary lg', type: 'button', onclick: async () => {
+    unlock.disabled = true; err.textContent = '';
+    try { await ask('xl', { opts: { tpl: t.id, unlock: true } }); toast(L(`„${t.title}“ gehört jetzt dir ✓`, `“${t.title}” is yours now ✓`)); body.replaceChildren(); openTemplate(body, t); }
+    catch (e) { unlock.disabled = false; if (e && e.code === 'cap') { const { apiError } = await import('../ui.js'); return apiError(e); } err.textContent = e && e.message || L('Das hat nicht geklappt.', 'That didn’t work.'); }
+  } }, h('span', { html: ico('lock') }), L(`Gratis freischalten · noch ${left} von ${XL_FREE}`, `Unlock for free · ${left} of ${XL_FREE} left`));
+  const card = h('div', { class: 'xl-lockcard' },
+    h('span', { class: 'tkp-badge' }, h('span', { html: ico('lock') }), left ? L('Noch nicht freigeschaltet', 'Not unlocked yet') : L('Semesterticket', 'Semester ticket')),
+    h('h2', {}, left ? L('Diese Vorlage freischalten?', 'Unlock this template?') : L('Alle Vorlagen mit dem Semesterticket', 'All templates with the semester ticket')),
+    h('p', {}, left ? L(`Du kannst dir ${XL_FREE} Vorlagen gratis aussuchen – sie gehören dann dauerhaft dir. Alle ${TEMPLATES.length} gibt's mit dem Semesterticket.`, `You can pick ${XL_FREE} templates for free – they're yours for good. All ${TEMPLATES.length} come with the semester ticket.`) : L(`Deine ${XL_FREE} freien Vorlagen sind vergeben. Mit dem Semesterticket nutzt du alle ${TEMPLATES.length} – ausfüllen, rechnen lassen, herunterladen.`, `Your ${XL_FREE} free templates are taken. With the semester ticket you get all ${TEMPLATES.length} – fill in, calculate, download.`)),
+    h('div', { class: 'lp-b' }, left ? unlock : null, h('button', { class: 'btn lg' + (left ? '' : ' primary'), type: 'button', onclick: openTicket }, left ? L(`Alle ${TEMPLATES.length} mit Ticket`, `All ${TEMPLATES.length} with a ticket`) : L('Semesterticket holen · 39 €', 'Get the semester ticket · €39'))),
+    err);
+  body.append(back, h('div', { class: 'xl-lockwrap' }, h('div', { class: 'xl-lockbg', inert: '', 'aria-hidden': 'true' }, sv), card));
 }
 
 // ---------- Tabellen-Vorschau (wie Excel, live gerechnet) ----------
-export function sheetView(spec, { title, file, keys = [], src = '' }) {
+export function sheetView(spec, { title, file, keys = [], src = '', tid = '' }) {
   const base = JSON.parse(JSON.stringify(spec.cells));
   let cells = JSON.parse(JSON.stringify(spec.cells)), values = {}, sel = null, page = 'sheet';
   const { rows, cols } = bounds(cells);
@@ -200,7 +230,7 @@ export function sheetView(spec, { title, file, keys = [], src = '' }) {
     }
     // Zählt als Erstellung (Free: 2 pro Tag, am ersten Tag 3) – der Server entscheidet; ohne Verbindung geht der Download trotzdem
     let left = null;
-    try { const r = await ask('xl', { opts: { tpl: String(file || '').slice(0, 60) } }); left = r && typeof r.left === 'number' ? r.left : null; }
+    try { const r = await ask('xl', { opts: { tpl: tid } }); left = r && typeof r.left === 'number' ? r.left : null; }
     catch (e) { if (e && ['cap', 'limit', 'need_account'].includes(e.code)) { const { apiError } = await import('../ui.js'); await apiError(e); return; } }
     dlBtn.disabled = true; const t0 = dlBtn.lastChild.textContent; dlBtn.lastChild.textContent = L('Datei wird gebaut …', 'Building file …');
     try {

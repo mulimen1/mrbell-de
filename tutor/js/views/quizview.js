@@ -6,7 +6,7 @@ import { face } from '../face.js';
 import { ask } from '../api.js';
 import { save, track } from '../state.js';
 import { forWhole, forChapter } from '../retrieve.js';
-import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben, gastSperre } from '../ui.js';
+import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben, gastSperre, hasTicket, ticketPreview } from '../ui.js';
 import { renderQuestion, normalize, TYPE_LABEL, explainPrompt } from '../quiz.js';
 import { feedbackButton } from '../feedback.js';
 import { ls as lsq } from '../util.js';
@@ -133,6 +133,7 @@ async function examSetup() {
 }
 async function exam(wrap, ctx) {
   if (isGuest()) return lockedPreview(wrap, { kind: 'exam', title: L('Probeklausur – mit kostenlosem Konto', 'Mock exam – with a free account'), onUnlock: () => exam(wrap, ctx), back: () => overview(wrap, ctx) });
+  if (!hasTicket() && !document.documentElement.classList.contains('bm-demo')) return ticketPreview(wrap, { kind: 'exam', title: L('Probeklausur unter echten Bedingungen', 'Mock exam under real conditions'), text: L('Mit Zeit, Punkten und Note – genau wie in deiner Klausur. Wer vorher eine Probeklausur schreibt, geht ruhiger rein.', 'With time, points and a grade – just like your real exam. Take a mock first and walk in calmer.'), back: () => overview(wrap, ctx) });
   const { doc } = ctx;
   const cfg = await examSetup(); if (!cfg) return;
   const ld = loading(wrap, L('Ich stelle deine Probeklausur zusammen …', 'Putting your mock exam together …'), L(['Wähle die wichtigsten Themen', 'Schreibe Rechenaufgaben', 'Baue Transferfragen', 'Prüfe alle Lösungen', 'Gleich geschafft'], ['Picking the key topics', 'Writing calculations', 'Building transfer questions', 'Checking all solutions', 'Almost done']), 'exam');

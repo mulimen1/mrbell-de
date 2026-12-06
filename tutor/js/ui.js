@@ -367,6 +367,25 @@ export function lockedPreview(wrap, { kind = 'zettel', title, text, onUnlock, ba
   // Gerade auf „Erstellen“ gedrückt: Anmeldefenster kommt direkt (danach legt Max sofort los)
   setTimeout(() => { if (regB && wrap.isConnected && isGuest() && !document.querySelector('.modal-bg')) regB.click(); }, 700);
 }
+// Nur mit Semesterticket (Podcast, Probeklausur, Trainer, Excel …): das Echte liegt verschwommen dahinter, davor die Ticket-Karte
+export const hasTicket = () => !!(getAccount() && getAccount().pro);
+export const TICKET_PERKS = () => [L('So viel erstellen, wie du brauchst', 'Create as much as you need'), L('Podcasts mit echten Stimmen', 'Podcasts with real voices'), L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), L('Alle 14 BWL-Trainer', 'All 14 business trainers'), L('Alle Excel-Vorlagen', 'All Excel templates')];
+export function ticketPreview(wrap, { kind = 'zettel', title, text, back, preview } = {}) {
+  const f = h('div', { class: 'face' });
+  wrap.replaceChildren(h('div', { class: 'lockprev tkprev' },
+    h('div', { class: 'lp-blur', 'aria-hidden': 'true' }, preview ? preview() : (PREV[kind] || PREV.zettel)()),
+    h('div', { class: 'lp-over' },
+      h('span', { class: 'tkp-badge' }, h('span', { html: ico('lock') }), L('Semesterticket', 'Semester ticket')),
+      f,
+      h('h2', {}, title || L('Das steckt im Semesterticket', 'This comes with the semester ticket')),
+      h('p', {}, text || L('Hol dir alles, was du für die Klausurphase brauchst – einmal zahlen, kein Abo.', 'Get everything you need for exam season – pay once, no subscription.')),
+      h('ul', { class: 'tkp-perks' }, TICKET_PERKS().map(p => h('li', {}, h('span', { html: ico('check') }), p))),
+      h('div', { class: 'lp-b' },
+        h('button', { class: 'btn primary lg tkp-cta', type: 'button', onclick: async () => (await import('./abo.js')).openAbo() }, L('Semesterticket holen', 'Get the semester ticket'), h('span', { class: 'tkp-pr' }, '39 €')),
+        back ? h('button', { class: 'btn lg tkp-back', type: 'button', onclick: back }, L('Zurück', 'Back')) : null),
+      h('small', {}, L('≈ 6,50 € im Monat · kein Abo · endet von selbst', '≈ €6.50 a month · no subscription · ends on its own')))));
+  face(f);
+}
 // Ohne Konto, aber schon gebaut (Karteikarten, Quiz …): das Echte liegt verschwommen da, darüber „kostenlos freischalten“.
 // frisch = gerade erstellt → Anmeldefenster kommt sofort. Nach dem Anmelden (auch in einem anderen Fenster) ist alles frei –
 // die Sachen liegen lokal und wandern beim Anmelden ins Konto (werke.js).

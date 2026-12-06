@@ -89,11 +89,11 @@ export async function openAbo({ ticket = 'semester' } = {}) {
           h('small', {}, T.dauer() + ' · ' + L(`gilt bis ${fmtDay(bisVon(k))}`, `valid until ${fmtDay(bisVon(k))}`)),
           k === 'semester' ? h('span', { class: 'tk-spar' }, L(`Du sparst ${eur(6 * TICKETS.monat.cent - T.cent)}`, `You save ${eur(6 * TICKETS.monat.cent - T.cent)}`)) : null),
         h('span', { class: 'tk-perf', 'aria-hidden': 'true' }),
-        h('span', { class: 'tk-preis' }, h('b', {}, eurKurz(T.cent)), h('small', {}, T.pro())));
+        h('span', { class: 'tk-preis' }, k === 'semester' ? h('s', { class: 'tk-statt' }, eur(6 * TICKETS.monat.cent)) : null, h('b', {}, eurKurz(T.cent)), h('small', {}, T.pro())));
     };
     // Knopf bleibt sichtbar aktiv; ohne Häkchen wird nur das Zustimmungsfeld hervorgehoben (kein blasser Knopf)
     const cb = h('input', { type: 'checkbox', onchange: () => { weiter.setAttribute('aria-disabled', String(!cb.checked)); okBox.classList.remove('nudge'); } });
-    const okBox = h('label', { class: 'tk-ok' }, cb, h('span', { class: 'tk-box', 'aria-hidden': 'true', html: ico('check') }), h('span', {}, L('Mein Ticket soll sofort starten. Widerrufe ich innerhalb von 14 Tagen, zahle ich nur den Anteil für die Zeit bis zum Widerruf (', 'I want my ticket to start right away. If I withdraw within 14 days, I only pay for the time until withdrawal ('), h('a', { href: legal('widerruf'), target: '_blank', rel: 'noopener' }, L('Widerrufsbelehrung', 'withdrawal notice')), ').'));
+    const okBox = h('label', { class: 'tk-ok' }, cb, h('span', { class: 'tk-box', 'aria-hidden': 'true', html: ico('check') }), h('span', {}, L('Mein Ticket soll sofort starten. Ich akzeptiere die ', 'Start my ticket right away. I accept the '), h('a', { href: legal('agb'), target: '_blank', rel: 'noopener' }, L('AGB', 'terms')), L(' und habe die ', ' and have read the '), h('a', { href: legal('widerruf'), target: '_blank', rel: 'noopener' }, L('Widerrufsbelehrung', 'withdrawal notice')), L(' gelesen.', '.')));
     const weiter = h('button', { class: 'btn primary lg tk-go', type: 'button', 'aria-disabled': 'true', onclick: () => {
       if (!cb.checked) { okBox.classList.remove('nudge'); void okBox.offsetWidth; okBox.classList.add('nudge'); cb.focus(); return; }
       schritt2();
@@ -101,10 +101,19 @@ export async function openAbo({ ticket = 'semester' } = {}) {
     box.replaceChildren(x, kopf(),
       laeuft ? h('p', { class: 'tk-note' }, L(`Dein aktuelles Ticket läuft noch bis ${fmtDay(laeuft)} – das neue schließt direkt daran an.`, `Your current ticket runs until ${fmtDay(laeuft)} – the new one starts right after.`)) : null,
       h('div', { class: 'tk-opts', role: 'radiogroup', 'aria-label': L('Ticket wählen', 'Choose a ticket') }, opt('semester'), opt('monat')),
-      h('ul', { class: 'tk-feat', 'aria-label': L('Mit Ticket', 'With a ticket') }, [L('Deutlich höhere Tageslimits', 'Much higher daily limits'), L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), L('Längere Podcasts mit KI-Stimmen', 'Longer podcasts with AI voices'), L('Sync auf allen Geräten', 'Sync on all devices')].map(t => h('li', {}, h('span', { html: ico('check') }), t))),
+      h('div', { class: 'tk-cmp', role: 'table', 'aria-label': L('Free und Ticket im Vergleich', 'Free vs. ticket') },
+        h('div', { class: 'tk-cr tk-ch', role: 'row' }, h('span', {}), h('span', {}, 'Free'), h('span', { class: 'tk-cg' }, L('Ticket', 'Ticket'))),
+        ...[[L('Erstellungen pro Tag', 'Creations per day'), '2', L('So viele du brauchst', 'As many as you need')],
+            [L('Podcasts mit echten Stimmen', 'Podcasts with real voices'), null, true],
+            [L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), null, true],
+            [L('BWL-Trainer', 'Business trainers'), L('1 von 14', '1 of 14'), L('Alle 14', 'All 14')],
+            [L('Excel-Vorlagen', 'Excel templates'), L('3 von 60', '3 of 60'), L('Alle 60', 'All 60')]].map(([t, f, p]) => h('div', { class: 'tk-cr', role: 'row' },
+          h('span', { class: 'tk-ct' }, t),
+          h('span', { class: 'tk-cf' }, f == null ? h('span', { class: 'tk-cx', html: ico('lock') }) : f),
+          h('span', { class: 'tk-cg' }, p === true ? h('span', { class: 'tk-cy', html: ico('check') }) : p)))),
       okBox,
       weiter,
-      h('p', { class: 'abo-small tk-small' }, L('Endpreis – nach § 19 UStG fällt keine Mehrwertsteuer an. Es gelten unsere ', 'Final price – no VAT is charged under § 19 UStG. Our '), h('a', { href: legal('agb'), target: '_blank', rel: 'noopener' }, L('AGB', 'terms')), L('.', ' apply.')));
+      h('p', { class: 'abo-small tk-small' }, L('Endpreis · nach § 19 UStG ohne Mehrwertsteuer · sichere Zahlung über Stripe', 'Final price · no VAT under § 19 UStG · secure payment via Stripe')));
   }
 
   // ---------- Schritt 2: bezahlen ----------

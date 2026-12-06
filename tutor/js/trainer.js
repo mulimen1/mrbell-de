@@ -4,6 +4,10 @@
 
 import { L as LL, EN, LOCALE } from './i18n.js';
 import { toast } from './util.js';
+import { getAccount } from './api.js';
+// Free: nur der Buchungssatz-Trainer, alle anderen mit Semesterticket (Gäste dürfen ihn einmal testen)
+const FREE_TRAINER = 'buchung';
+const trLocked = id => id !== FREE_TRAINER && !(getAccount() && getAccount().pro);
 
 const LS_KEY = 'tutor.trainer.v1';
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -1818,7 +1822,9 @@ function pickerView(ctx, q0 = '') {
   const grid = h('div', { class: 'tr-grid' });
   const card = (T, i, snip) => {
     const s = getStats(T.id);
-    const c = h('button', { type: 'button', class: 'tr-card', style: `animation-delay:${i * 30}ms` },
+    const lk = trLocked(T.id);
+    const c = h('button', { type: 'button', class: 'tr-card' + (lk ? ' tr-lock' : T.id === FREE_TRAINER && !(getAccount() && getAccount().pro) ? ' tr-free' : ''), style: `animation-delay:${i * 30}ms` },
+      lk ? h('span', { class: 'tr-tkt' }, svgIcon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'ico'), LL('Ticket', 'Ticket')) : T.id === FREE_TRAINER && !(getAccount() && getAccount().pro) ? h('span', { class: 'tr-tkt free' }, LL('Gratis', 'Free')) : null,
       h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'eyebrow' }, T.area), h('h3', null, T.title), h('p', null, snip ? h('span', { class: 'tr-snip' }, snip) : T.desc),
       h('div', { class: 'tr-card-f' }, s.attempts ? [h('span', null, LL(`${s.correct} gelöst`, `${s.correct} solved`)), h('span', null, LL(`Serie ${s.streak}`, `Streak ${s.streak}`))] : h('span', null, LL('Noch nicht geübt', 'Not practised yet')), svgIcon(I.next, 'ico tr-go')));
     c.addEventListener('click', () => openTrainer(ctx, T.id, true, q.value));
@@ -1835,11 +1841,31 @@ function pickerView(ctx, q0 = '') {
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = grid.querySelector('.tr-card'); if (f) f.click(); } if (e.key === 'Escape') { q.value = ''; draw(); } });
   draw();
   ctx.root.replaceChildren(h('div', { class: 'tr tr-picker' }, h('header', { class: 'tr-phead' }, h('div', { class: 'tr-pht' }, h('div', { class: 'eyebrow' }, 'Trainer'), h('h2', null, LL('Üben, bis es sitzt', 'Practise until it sticks')), h('p', null, LL('Unendlich viele Aufgaben, sofort geprüft. Jede Lösung wird berechnet – und bei Fehlern sagt dir der Trainer genau, wo es hakt.', 'Endless exercises, checked instantly. Every solution is calculated – and when you slip up, the trainer tells you exactly where.'))),
-    h('label', { class: 'tr-qw' }, svgIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 'ico'), q)), grid));
+    h('label', { class: 'tr-qw' }, svgIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 'ico'), q)),
+    getAccount() && getAccount().pro ? null : h('div', { class: 'tr-tkbar' }, h('span', { class: 'tr-tkbar-t' }, h('b', {}, LL(`${TRAINERS.length - 1} Trainer warten auf dich`, `${TRAINERS.length - 1} trainers are waiting for you`)), h('small', {}, LL('Buchungssätze übst du gratis – alle anderen sind im Semesterticket.', 'Booking entries are free – all others come with the semester ticket.'))), h('button', { class: 'btn primary sm tr-tkbar-b', type: 'button', onclick: () => import('./abo.js').then(m => m.openAbo()) }, LL('Alle freischalten', 'Unlock all'))),
+    grid));
   if (q0 || (typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches)) setTimeout(() => { q.focus(); if (q0) q.select(); }, 40);
 }
+// Gesperrter Trainer: Kopf und „Kurz erklärt“ sind frei (Vorgeschmack), die Übung liegt verschwommen hinter der Ticket-Karte
+function lockedTrainer(ctx, T, B, fromPicker, q) {
+  const wrap = h('div', { class: 'tr tr-page tr-locked' });
+  if (fromPicker) wrap.append(h('button', { class: 'btn ghost sm tr-back', type: 'button', onclick: () => pickerView(ctx, q) }, svgIcon(I.back), LL('Alle Trainer', 'All trainers')));
+  wrap.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));
+  const ex = h('details', { class: 'tr-explain', open: true }, h('summary', null, LL('Kurz erklärt', 'Quick explanation')));
+  const exb = h('div', { class: 'tr-explain-b' }); exb.innerHTML = B.explain; ex.append(exb); wrap.append(ex);
+  const stage = h('div', { class: 'tr-stage' });
+  wrap.append(stage);
+  ctx.root.replaceChildren(wrap);
+  import('./ui.js').then(m => m.ticketPreview(stage, {
+    title: LL(`${T.title}: unbegrenzt üben`, `${T.title}: unlimited practice`),
+    text: LL('Immer neue Aufgaben mit Lösungsweg, Fallen-Erkennung und Serie – bis es in der Klausur sitzt. Den Buchungssatz-Trainer kannst du gratis testen.', 'Endless new exercises with worked solutions, trap detection and streaks – until it sticks for the exam. The booking-entry trainer is free to try.'),
+    preview: () => h('div', { class: 'tr-fake' }, h('b', {}, LL('Aufgabe 1 von ∞', 'Exercise 1 of ∞')), h('i'), h('i'), h('i', { class: 's' }), h('div', { class: 'tr-fake-r' }, h('i'), h('i'), h('i'))),
+    back: fromPicker ? () => pickerView(ctx, q) : null }));
+}
+
 function openTrainer(ctx, id, fromPicker, q = '') {
   const T = TRAINERS.find(t => t.id === id), B = BUILD[id];
+  if (trLocked(id)) return lockedTrainer(ctx, T, B, fromPicker, q);
   const wrap = h('div', { class: 'tr tr-page' });
   if (fromPicker) wrap.append(h('button', { class: 'btn ghost sm tr-back', type: 'button', onclick: () => pickerView(ctx, q) }, svgIcon(I.back), q ? LL(`Zurück zur Suche „${q}“`, `Back to “${q}”`) : LL('Alle Trainer', 'All trainers')));
   wrap.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));

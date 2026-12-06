@@ -11202,3 +11202,101 @@ html[data-nv] .pstat-st, html[data-theme="dark"] .bms .pstat-st, .bms .pstat-st 
   .asst.sz-f:not(.stage) .ai-feed { max-height: calc(100vh - 130px - var(--kb)) !important; }
   .asst.sz-f:not(.stage) .ai-fl { max-width: 860px; margin-inline: auto; }
 }
+
+/* ================= Semesterticket: Premium-Look + Sperren mit FOMO (06.12.2026) ================= */
+/* Ticket-Kauf: immer die schwarze Karte mit Chrom-Kante, egal ob hell oder dunkel */
+.modal.tk { --tk-paper: #150f0b; --tk-paper2: rgba(255,255,255,.045); --tk-ink: #fff5ea; --tk-mute: #c4ab92; --tk-line: rgba(255,255,255,.09); --tk-line2: rgba(255,255,255,.18);
+  background: radial-gradient(120% 70% at 100% 0%, rgba(255,157,69,.16), transparent 55%), radial-gradient(90% 60% at 0% 100%, rgba(242,112,29,.10), transparent 60%), var(--graphite);
+  color: var(--tk-ink); border: 1px solid transparent; position: relative; overflow: hidden;
+  box-shadow: 0 50px 120px -40px rgba(0,0,0,.85), 0 0 0 1px rgba(255,181,71,.22), inset 0 1px 0 rgba(255,255,255,.08); }
+.modal.tk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--chrome-edge); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55; pointer-events: none; }
+.modal.tk h3.tk-title { background: var(--chrome-lt); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 30px; }
+.modal.tk .tk-eyebrow { color: #ffb547; }
+.modal.tk .tk-opt { background: rgba(255,255,255,.035); border-color: rgba(255,255,255,.1); }
+.modal.tk .tk-opt:has(input:checked) { background: linear-gradient(120deg, rgba(255,181,71,.20), rgba(242,112,29,.06) 70%), rgba(255,255,255,.03); border-color: #ffb547; box-shadow: 0 18px 40px -22px rgba(255,157,69,.55); }
+.modal.tk .tk-dot { background: #150f0b; }
+.modal.tk .tk-opt:has(input:checked) .tk-dot { box-shadow: inset 0 0 0 4px #150f0b, inset 0 0 0 10px #ffb547; border-color: #ffb547; }
+.modal.tk .tk-preis b { background: var(--chrome-lt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tk-statt { font: 600 12.5px var(--sans); color: #9c8670; text-decoration-thickness: 1.5px; text-decoration-color: #f2701d; }
+.modal.tk .tk-spar { background: rgba(255,181,71,.14); color: #ffcf8a; }
+.modal.tk .tk-ok { background: rgba(255,255,255,.03); border-color: rgba(255,255,255,.12); color: #d9c3ab; font-size: 13.5px; }
+.modal.tk .tk-ok a { color: #fff5ea; }
+.modal.tk .tk-box { background: transparent; border-color: rgba(255,255,255,.3); }
+.modal.tk .btn.tk-go { box-shadow: 0 18px 40px -16px rgba(242,112,29,.7) !important; }
+/* Vergleich Free ↔ Ticket */
+.tk-cmp { display: grid; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.09); background: rgba(255,255,255,.025); font-size: 13.5px; }
+.tk-cr { display: grid; grid-template-columns: minmax(0, 1.6fr) .8fr 1.2fr; align-items: center; min-height: 40px; }
+.tk-cr + .tk-cr { border-top: 1px solid rgba(255,255,255,.06); }
+.tk-cr > span { padding: 8px 12px; }
+.tk-ch { min-height: 32px; font: 700 10.5px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #9c8670; }
+.tk-ct { color: #eadbca; }
+.tk-cf { color: #9c8670; text-align: center; font-variant-numeric: tabular-nums; }
+.tk-cg { align-self: stretch; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 700; color: #ffcf8a; background: linear-gradient(180deg, rgba(255,181,71,.10), rgba(255,181,71,.04)); }
+.tk-ch .tk-cg { color: #ffb547; }
+.tk-cx, .tk-cy { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; }
+.tk-cx { color: #8a7560; background: rgba(255,255,255,.05); } .tk-cx svg { width: 12px; height: 12px; }
+.tk-cy { color: #2a1405; background: var(--tk-sun); } .tk-cy svg { width: 13px; height: 13px; stroke-width: 3; }
+@media (max-width: 600px) { .tk-cmp { font-size: 12.5px; } .tk-cr > span { padding: 7px 8px; } .modal.tk h3.tk-title { font-size: 25px; } }
+.icx-price s { color: #8d8d96; font-size: 13px; text-decoration-color: #f2701d; }
+
+/* Ticket-Vorschau (Podcast, Probeklausur, Trainer): das Echte verschwommen dahinter, davor die schwarze Ticket-Karte */
+.lockprev.tkprev { border: 0; background: var(--graphite); box-shadow: 0 0 0 1px rgba(255,181,71,.25), 0 40px 90px -40px rgba(0,0,0,.6); }
+.tkprev .lp-blur { opacity: .35; filter: blur(9px) saturate(1.3); }
+.tkprev .lp-over { background: radial-gradient(80% 60% at 50% 0%, rgba(255,157,69,.18), transparent 70%), linear-gradient(180deg, rgba(21,15,11,.55), rgba(21,15,11,.92)); color: #fff5ea; }
+.tkprev .lp-over h2 { background: var(--chrome-lt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tkprev .lp-over p { color: #d9c3ab; }
+.tkprev .lp-over small { color: #9c8670; }
+.tkp-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font: 700 11px var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #2a1405; background: var(--tk-sun); box-shadow: 0 10px 26px -10px rgba(242,112,29,.8); }
+.tkp-badge span { display: grid; } .tkp-badge svg { width: 13px; height: 13px; stroke-width: 2.4; }
+.tkp-perks { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 6px 14px; text-align: left; max-width: 480px; font-size: 13.5px; color: #eadbca; }
+.tkp-perks li { display: flex; gap: 8px; align-items: center; }
+.tkp-perks li span { display: grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; color: #2a1405; background: var(--tk-sun); } .tkp-perks svg { width: 11px; height: 11px; stroke-width: 3.2; }
+.tkprev .btn.tkp-cta { background: var(--tk-sun) !important; color: #2a1405 !important; border: 0 !important; font-weight: 750; box-shadow: 0 18px 40px -16px rgba(242,112,29,.75); gap: 10px; }
+.tkp-pr { padding: 2px 9px; border-radius: 999px; background: rgba(42,20,5,.16); font-size: 13px; }
+.tkprev .btn.tkp-back { background: rgba(255,255,255,.06) !important; color: #fff5ea !important; border-color: rgba(255,255,255,.14) !important; }
+.tkprev .face { width: 72px; height: 72px; }
+
+/* Trainer: gesperrte Karten sichtbar, aber „hinter Glas“ */
+.tr-card { position: relative; }
+.tr-card.tr-lock { background: linear-gradient(160deg, color-mix(in srgb, var(--panel) 92%, #ffb547), var(--panel)); }
+.tr-card.tr-lock > *:not(.tr-tkt) { opacity: .62; filter: saturate(.6); }
+.tr-card.tr-lock:hover > *:not(.tr-tkt) { opacity: .9; filter: none; }
+.tr-tkt { position: absolute; top: 12px; right: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font: 700 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: #2a1405; background: var(--tk-sun); box-shadow: 0 8px 20px -10px rgba(242,112,29,.8); }
+.tr-tkt .ico { width: 12px; height: 12px; stroke-width: 2.4; }
+.tr-tkt.free { color: #0f5132; background: #d7f5e3; box-shadow: none; }
+.tr-tkbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 0 0 16px; padding: 14px 16px; border-radius: 18px; color: #fff5ea; background: radial-gradient(90% 120% at 100% 0%, rgba(255,157,69,.25), transparent 60%), var(--graphite); box-shadow: 0 0 0 1px rgba(255,181,71,.22); }
+.tr-tkbar-t { display: grid; gap: 2px; } .tr-tkbar-t b { font-size: 15.5px; } .tr-tkbar-t small { color: #d9c3ab; font-size: 13px; }
+.tr-tkbar .btn.tr-tkbar-b { background: var(--tk-sun) !important; color: #2a1405 !important; border: 0 !important; font-weight: 750; }
+.tr-fake { display: grid; gap: 14px; } .tr-fake b { font-size: 20px; } .tr-fake i { display: block; height: 14px; border-radius: 7px; background: rgba(255,255,255,.25); width: 90%; } .tr-fake i.s { width: 55%; }
+.tr-fake-r { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; } .tr-fake-r i { height: 52px; border-radius: 14px; width: auto; }
+
+/* Excel: 3 freie Plätze + Schloss an allen anderen */
+.xl-slots { display: flex; align-items: center; justify-content: space-between; gap: 14px 18px; flex-wrap: wrap; margin: 4px 0 16px; padding: 16px 18px; border-radius: 20px; color: #fff5ea; background: radial-gradient(80% 140% at 100% 0%, rgba(29,111,66,.35), transparent 60%), var(--graphite); box-shadow: 0 0 0 1px rgba(255,181,71,.2); }
+.xl-slots-t { display: grid; gap: 3px; } .xl-slots-t b { font-size: 16px; } .xl-slots-t small { color: #d9c3ab; font-size: 13px; }
+.xl-slots-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.xl-slot { display: inline-flex; align-items: center; gap: 6px; max-width: 170px; padding: 7px 11px; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,.25); color: #c4ab92; font-size: 12.5px; text-decoration: none; }
+.xl-slot span { display: grid; } .xl-slot svg { width: 14px; height: 14px; } .xl-slot i { font-style: normal; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xl-slot.on { border-style: solid; border-color: rgba(107,209,148,.6); color: #d7f5e3; background: rgba(29,111,66,.25); }
+.xl-slots .btn.xl-slots-b { background: var(--tk-sun) !important; color: #2a1405 !important; border: 0 !important; font-weight: 750; }
+.xl-card { position: relative; }
+.xl-tag { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font: 700 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #2a1405; background: var(--tk-sun); box-shadow: 0 8px 20px -10px rgba(242,112,29,.8); }
+.xl-tag span { display: grid; } .xl-tag svg { width: 12px; height: 12px; stroke-width: 2.4; }
+.xl-tag.can { color: #0f3d24; background: linear-gradient(135deg, #d7f5e3, #9fe0bb); box-shadow: 0 8px 20px -10px rgba(29,111,66,.7); }
+.xl-tag.mine { color: #fff; background: #1d6f42; box-shadow: none; }
+.xl-card.xl-lockc .xl-thumb, .xl-card.xl-lockc .xl-thw { filter: blur(2.5px) saturate(.6); opacity: .75; }
+.xl-card.xl-lockc:hover .xl-thumb, .xl-card.xl-lockc:hover .xl-thw { filter: blur(1px); opacity: .95; }
+.xl-lockwrap { position: relative; border-radius: 24px; overflow: hidden; }
+.xl-lockbg { filter: blur(6px) saturate(.7); opacity: .55; pointer-events: none; user-select: none; max-height: 640px; overflow: hidden; }
+.xl-lockcard { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 32px)); display: grid; justify-items: center; gap: 10px; text-align: center; padding: 28px 24px; border-radius: 26px; color: #fff5ea; background: radial-gradient(90% 70% at 50% 0%, rgba(255,157,69,.2), transparent 70%), var(--graphite); box-shadow: 0 0 0 1px rgba(255,181,71,.28), 0 40px 90px -30px rgba(0,0,0,.7); }
+.xl-lockcard h2 { margin: 4px 0 0; font-size: clamp(22px, 3vw, 28px); letter-spacing: -.03em; background: var(--chrome-lt); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.xl-lockcard p { margin: 0; color: #d9c3ab; max-width: 420px; }
+.xl-lockcard .btn.primary { background: var(--tk-sun) !important; color: #2a1405 !important; border: 0 !important; font-weight: 750; gap: 8px; }
+.xl-lockcard .btn:not(.primary) { background: rgba(255,255,255,.06) !important; color: #fff5ea !important; border-color: rgba(255,255,255,.16) !important; }
+.xl-lockcard .btn svg { width: 16px; height: 16px; }
+.xl-lerr { margin: 0; color: #ffb4a8; font-size: 13px; } .xl-lerr:empty { display: none; }
+@media (max-width: 600px) { .xl-lockbg { max-height: 520px; } .xl-lockcard { padding: 22px 16px; } .xl-slot { max-width: 130px; } }
+@media (prefers-reduced-motion: reduce) { .tr-card.tr-lock > * { transition: none; } }
+/* Neues Design (data-nv) überschreibt Knöpfe sehr stark – die Ticket-Knöpfe bleiben orange bzw. dunkel */
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body :is(.tr-tkbar-b, .xl-slots-b, .tkp-cta, .xl-lockcard .btn.primary) { background: linear-gradient(135deg, #ffb547 0%, #f2701d 100%) !important; background-image: linear-gradient(135deg, #ffb547 0%, #f2701d 100%) !important; color: #2a1405 !important; border: 0 !important; box-shadow: 0 14px 32px -14px rgba(242,112,29,.75) !important; }
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body :is(.tr-tkbar-b, .xl-slots-b, .tkp-cta, .xl-lockcard .btn.primary) .ico { color: #2a1405 !important; }
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body :is(.tkp-back, .xl-lockcard .btn:not(.primary)) { background: rgba(255,255,255,.06) !important; background-image: none !important; color: #fff5ea !important; border: 1px solid rgba(255,255,255,.16) !important; box-shadow: none !important; }

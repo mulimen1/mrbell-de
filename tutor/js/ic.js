@@ -5,9 +5,11 @@ import { h, ico } from './util.js';
 import { L } from './i18n.js';
 
 const BEN = () => [
-  ['chat', L('Deutlich höhere Tageslimits', 'Much higher daily limits'), L('Mehr Fragen, Tafeln und Erklärungen pro Tag – auch mit Ticket gibt es ein Limit, nur ein deutlich höheres', 'More questions, boards and explanations a day – tickets have a limit too, just a much higher one')],
+  ['spark', L('So viel erstellen, wie du brauchst', 'Create as much as you need'), L('Lernzettel, Quiz, Karteikarten und Lernpfade ohne 2er-Limit', 'Study sheets, quizzes, flashcards and paths without the 2-a-day limit')],
+  ['pod', L('Podcasts mit echten Stimmen', 'Podcasts with real voices'), L('Dein Stoff zum Hören – für Bahn, Gym, Spaziergang', 'Your material to listen to – for the train, gym, a walk')],
   ['exam', L('Probeklausuren', 'Mock exams'), L('Im Klausur-Stil, mit Zeit, Punkten und Note', 'Real exam style, with time, points and a grade')],
-  ['pod', L('Längere Podcasts', 'Longer podcasts'), L('Mit KI-Stimmen – für Bahn, Gym, Spaziergang', 'With AI voices – for the train, gym, a walk')],
+  ['trophy', L('Alle 14 BWL-Trainer', 'All 14 business trainers'), L('Endlos üben mit Lösungsweg und Fallen-Erkennung', 'Endless practice with worked solutions and trap detection')],
+  ['library', L('Alle 60 Excel-Vorlagen', 'All 60 Excel templates'), L('Ausfüllen, rechnen lassen, herunterladen', 'Fill in, calculate, download')],
   ['refresh', L('Sync auf allen Geräten', 'Sync on all devices'), L('Handy, Laptop, Tablet – alles ist immer da', 'Phone, laptop, tablet – everything’s always there')],
 ];
 
@@ -51,15 +53,15 @@ export function ticketSheet({ reason = '', later = '' } = {}) {
     const onKey = e => { if (e.key === 'Escape') close(null); };
     const f = h('span', { class: 'icx-face' });
     const cta = h('button', { class: 'btn primary lg ic-btn icx-cta', type: 'button', disabled: ready ? null : true, onclick: () => { close('abo'); openAbo(); } },
-      ready ? L('Ticket wählen', 'Choose a ticket') : L('Bald verfügbar', 'Coming soon'));
+      ready ? L('Semesterticket holen', 'Get the semester ticket') : L('Bald verfügbar', 'Coming soon'));
     const box = h('div', { class: 'modal icx', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Semesterticket', 'Semester ticket') },
       h('button', { class: 'iconbtn mx', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: () => close(null) }),
       h('div', { class: 'icx-top' }, f, h('div', { class: 'icx-why' }, reason || L('Für heute hast du alles rausgeholt.', 'You’ve used everything for today.'))),
       h('h3', { class: 'ic-lt icx-title' }, L('Semesterticket', 'Semester ticket')),
       h('span', { class: 'icx-shine', 'aria-hidden': 'true' }),
-      h('p', { class: 'icx-lead' }, L('Lern weiter, wann du willst – mit deutlich höheren Limits. Kein Abo, endet von selbst.', 'Keep learning whenever you want – with much higher limits. No subscription, ends on its own.')),
+      h('p', { class: 'icx-lead' }, L('Alles freigeschaltet für deine Klausurphase. Einmal zahlen – kein Abo, endet von selbst.', 'Everything unlocked for exam season. Pay once – no subscription, ends on its own.')),
       h('ul', { class: 'icx-ben' }, BEN().map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'icx-bi', html: ico(ic) }), h('span', {}, h('b', {}, t), h('small', {}, s))))),
-      h('div', { class: 'icx-price' }, h('b', {}, L('39 € für 6 Monate', '€39 for 6 months')), h('span', {}, L('oder 11,99 € für einen Monat', 'or €11.99 for one month'))),
+      h('div', { class: 'icx-price' }, h('s', {}, '71,94 €'), h('b', {}, L('39 € für 6 Monate', '€39 for 6 months')), h('span', {}, L('≈ 6,50 € im Monat', '≈ €6.50 a month'))),
       cta,
       ready ? null : h('p', { class: 'icx-soon' }, L('Die Tickets starten in Kürze.', 'Tickets open soon.')),
       h('button', { class: 'icx-later', type: 'button', onclick: () => close('later') }, later || L('Morgen weiter – neue Antworten ab 0:00 Uhr', 'Carry on tomorrow – new answers from midnight')));

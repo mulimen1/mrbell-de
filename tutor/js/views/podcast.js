@@ -5,7 +5,7 @@ import { h, ico, uid, toast, modal, ls } from '../util.js';
 import { ask } from '../api.js';
 import { save } from '../state.js';
 import { forWhole, forChapter } from '../retrieve.js';
-import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben } from '../ui.js';
+import { loading, apiError, costBtn, moreOpts, freshen, isGuest, lockedPreview, lockedRest, GUEST_CARDS, GUEST_QUIZ, merkePruefung, siegelOben, hasTicket, ticketPreview } from '../ui.js';
 import { SPICE, getSpice } from '../max.js';
 import { getOutLang, setOutLang, L } from '../i18n.js';
 import { autoOpts, srcPicker, goSource, wishHint } from '../create.js';
@@ -107,6 +107,7 @@ const minutes = p => Math.max(1, Math.round(p.lines.reduce((a, l) => a + l.t.spl
 function wave() { const w = h('div', { class: 'wave' }); for (let i = 0; i < 30; i++) w.appendChild(h('i', { style: { '--h': (25 + Math.random() * 75) + '%', animationDelay: (i * 53 % 900) + 'ms', animationPlayState: 'paused' } })); return w; }
 
 async function generate(wrap, ctx, len, focus, tone = 2, plang = getOutLang(), mvoice = 'max', hint = '') {
+  if (!isGuest() && !hasTicket() && !document.documentElement.classList.contains('bm-demo')) return ticketPreview(wrap, { kind: 'podcast', title: L('Dein Stoff als Podcast', 'Your material as a podcast'), text: L('Marie und Max sprechen deinen Stoff mit echten Stimmen durch – für Bahn, Gym und Spaziergang. Lernen, ohne auf den Bildschirm zu schauen.', 'Marie and Max talk through your material with real voices – for the train, gym and walks. Learn without looking at a screen.'), back: () => intro(wrap, ctx) });
   if (isGuest()) return lockedPreview(wrap, { kind: 'podcast', title: L('Dein Podcast – mit kostenlosem Konto', 'Your podcast – with a free account'), onUnlock: () => generate(wrap, ctx, len, focus, tone, plang, mvoice), back: () => intro(wrap, ctx) });
   const { doc } = ctx;
   const ch = focus >= 0 ? doc.path.chapters[focus] : null;
