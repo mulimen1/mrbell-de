@@ -65,7 +65,7 @@ export function frageDesTages() {
         const letzte = i === satz.length - 1;
         fuss.replaceChildren(
           // Auflösung kommt von Max selbst: Kopf + Sprechblase
-          h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: '/tutor/img/max-face-logo.png', alt: '', width: 56, height: 56 }),
+          h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 56, height: 56 }),
             h('div', { class: 'fdt-sb' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null)),
           h('button', { class: 'fdt-next', type: 'button', onclick: () => zeige(i + 1) }, letzte ? L('Ergebnis', 'Result') : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
       } }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));

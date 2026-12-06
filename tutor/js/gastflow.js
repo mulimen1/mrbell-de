@@ -38,7 +38,7 @@ export function renderEigenes(root) {
   ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('on'); }));
   ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, () => zone.classList.remove('on')));
   zone.addEventListener('drop', e => { e.preventDefault(); los([...(e.dataTransfer.files || [])]); });
-  const max = h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 72, height: 72 }));
+  const max = h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 72, height: 72 }));
   wrap.append(
     h('header', { class: 'gf-head' }, max,
       h('div', {}, h('h1', {}, L('Dein Skript. ', 'Your slides. '), h('span', {}, L('Dein Lernstoff.', 'Your study kit.'))),
@@ -119,7 +119,7 @@ export function wahl(view, res, P) {
     });
     const gast = !getAccount();
     view.replaceChildren(h('div', { class: 'view-in gf' },
-      h('header', { class: 'gf-head small' }, h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 72, height: 72 })),
+      h('header', { class: 'gf-head small' }, h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 72, height: 72 })),
         h('div', {}, h('h1', {}, L('Gelesen. ', 'Read it. '), h('span', {}, L('Was soll ich dir bauen?', 'What should I build?'))),
           h('p', {}, L('Such dir aus, was du brauchst, und stell es ein. Alles nur aus deinem Stoff.', 'Pick what you need and set it up. All from your own material.')))),
       erkannt,

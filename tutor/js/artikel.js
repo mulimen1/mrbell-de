@@ -57,7 +57,7 @@ export function mountArtikel(lp) {
 
   // Nach der Kurzfassung (sonst nach dem ersten Abschnitt): Max erklärt live an der Tafel
   const card = document.createElement('aside'); card.className = 'ba-card'; card.setAttribute('aria-label', 'Mit Max weiterlernen');
-  card.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" alt="" width="58" height="58"></div>
+  card.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="58" height="58"></div>
     <div><h3>Lieber live erklärt bekommen?</h3><p>Max erklärt dir „${esc(name)}“ Schritt für Schritt an der Tafel, mit Beispiel und deinen Rückfragen. Danach prüft dich ein Mini-Check, ob es sitzt.</p>
     <ul class="ba-pts"><li>kostenlos</li><li>ohne Anmeldung starten</li><li>in 10 Sekunden da</li></ul></div>
     <div class="ba-row">${link('ba-btn', base + '-karte', 'Mit Max an der Tafel lernen', 'tafel')}${link('ba-btn ghost', base + '-karte&ziel=quiz', 'Klausurfragen üben', 'quiz1')}</div>`;
@@ -68,7 +68,7 @@ export function mountArtikel(lp) {
   const h2s = [...art.querySelectorAll('h2')];
   const quizH = h2s.find(h => /mini-quiz|teste dich/i.test(h.textContent)), faqH = h2s.find(h => /häufige fragen|faq/i.test(h.textContent));
   const q = document.createElement('aside'); q.className = 'ba-card q'; q.setAttribute('aria-label', 'Klausurfragen üben');
-  q.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" alt="" width="58" height="58"></div>
+  q.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="58" height="58"></div>
     <div><h3>Lust auf mehr? Probier die echten Klausurfragen.</h3><p>Aufgaben zu „${esc(name)}“ auf Klausurniveau, mit Lösungsweg. Liegst du daneben, erklärt Max dir genau deinen Fehler.</p>
     <ul class="ba-pts"><li>mit Lösungsweg</li><li>Fehler erklärt</li><li>Fortschritt wird gespeichert</li></ul></div>
     <div class="ba-row">${link('ba-btn', base + '-quiz&ziel=quiz', 'Klausurfragen starten', 'quiz2')}</div>`;
@@ -79,7 +79,7 @@ export function mountArtikel(lp) {
   let weg = false; try { weg = sessionStorage.getItem('ba.bar') === '1'; } catch (e) {}
   if (!weg) {
     const bar = document.createElement('div'); bar.className = 'ba-bar'; bar.setAttribute('role', 'complementary');
-    bar.innerHTML = `<img src="/tutor/img/max-face-logo.png" alt="" width="34" height="34"><span>Max erklärt dir „${esc(name)}“ an der Tafel</span>${link('ba-btn', base + '-bar', 'Los', 'bar')}<button class="ba-x" type="button" aria-label="Schließen">×</button>`;
+    bar.innerHTML = `<img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="34" height="34"><span>Max erklärt dir „${esc(name)}“ an der Tafel</span>${link('ba-btn', base + '-bar', 'Los', 'bar')}<button class="ba-x" type="button" aria-label="Schließen">×</button>`;
     document.body.append(bar);
     bar.querySelector('.ba-x').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('ba.bar', '1'); } catch (e) {} });
     const chk = () => { const h = document.documentElement.scrollHeight - innerHeight; const p = h > 0 ? scrollY / h : 0; bar.classList.toggle('on', p > 0.18 && p < 0.92); };
