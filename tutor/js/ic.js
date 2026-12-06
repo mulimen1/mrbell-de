@@ -59,7 +59,7 @@ export function ticketSheet({ reason = '', later = '' } = {}) {
       h('span', { class: 'icx-shine', 'aria-hidden': 'true' }),
       h('p', { class: 'icx-lead' }, L('Lern weiter, wann du willst – mit deutlich höheren Limits. Kein Abo, endet von selbst.', 'Keep learning whenever you want – with much higher limits. No subscription, ends on its own.')),
       h('ul', { class: 'icx-ben' }, BEN().map(([ic, t, s], i) => h('li', { style: { '--i': String(i) } }, h('span', { class: 'icx-bi', html: ico(ic) }), h('span', {}, h('b', {}, t), h('small', {}, s))))),
-      h('div', { class: 'icx-price' }, h('b', {}, L('49 € für 6 Monate', '€49 for 6 months')), h('span', {}, L('oder 11,99 € für einen Monat', 'or €11.99 for one month'))),
+      h('div', { class: 'icx-price' }, h('b', {}, L('39 € für 6 Monate', '€39 for 6 months')), h('span', {}, L('oder 11,99 € für einen Monat', 'or €11.99 for one month'))),
       cta,
       ready ? null : h('p', { class: 'icx-soon' }, L('Die Tickets starten in Kürze.', 'Tickets open soon.')),
       h('button', { class: 'icx-later', type: 'button', onclick: () => close('later') }, later || L('Morgen weiter – neue Antworten ab 0:00 Uhr', 'Carry on tomorrow – new answers from midnight')));

@@ -16,7 +16,7 @@ const icoXL = (cls = '') => h('span', { class: 'xl-ic ' + cls, html: XL_ICON });
 const DOWNLOAD_NEEDS_ACCOUNT = true;            // Vorschau für alle, Download mit kostenlosem Konto
 const GEN_FREE = 1, GEN_PRO = 25;               // Generator: so viele KI-Dateien pro Tag (ohne Pro: 1)
 const DL_FREE = 2, DL_PRO = 200;                // Downloads pro Tag (ohne Pro: 2)
-const isPro = () => { const a = getAccount(); return !!(a && /pro/i.test(a.plan || '')); };
+const isPro = () => { const a = getAccount(); return !!(a && (a.pro || /pro/i.test(a.plan || ''))); };
 function dlCap() { const d = new Date().toDateString(); const s = ls.get('tutor.xldl', null); const used = s && s.d === d ? s.n : 0; const max = isPro() ? DL_PRO : DL_FREE; return { used, max, left: Math.max(0, max - used), use: () => ls.set('tutor.xldl', { d, n: used + 1 }) }; }
 // Kontingent aufgebraucht: kurz erklären und Pro anbieten
 async function proWall(what) { const { modal } = await import('../util.js'); const a = await modal({ title: L('Für heute aufgebraucht', 'Used up for today'), text: what + L(' Mit Pro geht’s ohne Tageslimit weiter – oder morgen wieder kostenlos.', ' With Pro there’s no daily limit – or come back tomorrow for free.'), actions: [{ label: L('Morgen weiter', 'Tomorrow'), value: 'no' }, { label: L('Pro ansehen', 'See Pro'), value: 'pro', primary: true }] }); if (a === 'pro') { try { (await import('../abo.js')).openAbo(); } catch (e) {} } }               // Generator: so viele Dateien pro Tag
@@ -198,12 +198,15 @@ export function sheetView(spec, { title, file, keys = [], src = '' }) {
       await openAuth({ registerTitle: L('Excel-Datei kostenlos herunterladen', 'Download the Excel file for free'), registerSub: L('Mit kostenlosem Konto lädst du alle Vorlagen herunter – dauert 20 Sekunden.', 'With a free account you can download every template – takes 20 seconds.'), title: L('Anmelden zum Herunterladen', 'Sign in to download') });
       if (!getAccount()) return;
     }
-    const dc = dlCap(); if (!dc.left) { proWall(L(`Ohne Pro kannst du ${DL_FREE} Excel-Dateien pro Tag herunterladen.`, `Without Pro you can download ${DL_FREE} Excel files a day.`)); return; }
+    // Zählt als Erstellung (Free: 2 pro Tag, am ersten Tag 3) – der Server entscheidet; ohne Verbindung geht der Download trotzdem
+    let left = null;
+    try { const r = await ask('xl', { opts: { tpl: String(file || '').slice(0, 60) } }); left = r && typeof r.left === 'number' ? r.left : null; }
+    catch (e) { if (e && ['cap', 'limit', 'need_account'].includes(e.code)) { const { apiError } = await import('../ui.js'); await apiError(e); return; } }
     dlBtn.disabled = true; const t0 = dlBtn.lastChild.textContent; dlBtn.lastChild.textContent = L('Datei wird gebaut …', 'Building file …');
     try {
       const r = await recalc(false);
       const blob = await toXlsx({ title, file, sheet: Object.assign({}, spec, { cells }), values: r.values, explain: spec.explain });
-      download(blob, file); dc.use(); const lf = dlCap().left; toast(isPro() ? L('Excel-Datei ist heruntergeladen ✓', 'Excel file downloaded ✓') : L(`Excel-Datei ist heruntergeladen ✓ · heute noch ${lf} von ${DL_FREE}`, `Excel file downloaded ✓ · ${lf} of ${DL_FREE} left today`));
+      download(blob, file); toast(left == null ? L('Excel-Datei ist heruntergeladen ✓', 'Excel file downloaded ✓') : L(`Excel-Datei ist heruntergeladen ✓ · heute noch ${left} ${left === 1 ? 'freie Erstellung' : 'freie Erstellungen'}`, `Excel file downloaded ✓ · ${left} free ${left === 1 ? 'creation' : 'creations'} left today`));
       try { if (window.BM) window.BM.track('Excel heruntergeladen', src || 'Vorlage'); } catch (e) {}
     } catch (e) { toast(L('Das Herunterladen hat nicht geklappt. Bitte nochmal versuchen.', 'Download failed. Please try again.')); }
     dlBtn.disabled = false; dlBtn.lastChild.textContent = t0;

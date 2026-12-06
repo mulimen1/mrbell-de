@@ -44,7 +44,7 @@ const dark = () => (document.documentElement.dataset.theme ? document.documentEl
 
 // Tickets: Einmalzahlung, kein Abo – enden von selbst. Preise hier nur zur Anzeige, maßgeblich ist der Server.
 export const TICKETS = {
-  semester: { name: () => L('Semesterticket', 'Semester ticket'), monate: 6, cent: 4900, dauer: () => L('6 Monate', '6 months'), pro: () => L('≈ 8,17 € im Monat', '≈ €8.17 a month') },
+  semester: { name: () => L('Semesterticket', 'Semester ticket'), monate: 6, cent: 3900, dauer: () => L('6 Monate', '6 months'), pro: () => L('≈ 6,50 € im Monat', '≈ €6.50 a month') },
   monat: { name: () => L('Monatsticket', 'Month ticket'), monate: 1, cent: 1199, dauer: () => L('1 Monat', '1 month'), pro: () => L('einmalig', 'one-off') },
 };
 const eur = c => (c / 100).toFixed(2).replace('.', L(',', '.')) + ' €';
