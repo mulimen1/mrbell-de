@@ -59,6 +59,12 @@ function target() {
 }
 
 let busy = false, to = null;
+// Max darf nach dem Umziehen nie unsichtbar bleiben: Reste der Animation wegräumen (auch nach Fehlern)
+function unhide() {
+  document.querySelectorAll('.mx-out, .mx-gone, .mx-in').forEach(e => { e.classList.remove('mx-out', 'mx-gone', 'mx-in'); e.style.removeProperty('--mxd'); });
+  document.documentElement.classList.remove('mx-dress'); document.querySelectorAll('.asst.mx-busy').forEach(e => e.classList.remove('mx-busy'));
+}
+setInterval(() => { if (!busy) unhide(); }, 2500);
 function say(el, text, ms) {
   const b = document.createElement('div'); b.className = 'mx-say'; b.setAttribute('role', 'status'); b.textContent = text;
   document.body.appendChild(b);
@@ -83,7 +89,7 @@ addEventListener('bm:accent', e => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || !target()) { const ln = creatorLine(from0, id); if (ln) ln.play(); return; }
   const el = target();
   e.preventDefault(); to = id; busy = true;
-  run(el).catch(() => setOutfit(to)).finally(() => { busy = false; });
+  run(el).catch(() => setOutfit(to)).finally(() => { busy = false; unhide(); });
 });
 
 async function run(el) {
@@ -132,6 +138,6 @@ export async function dressLook(apply, line) {
     el.classList.remove('mx-out', 'mx-gone'); el.classList.add('mx-in'); await wait(720);
     el.classList.remove('mx-in'); el.style.removeProperty('--mxd');
     if (line) { say(el, line, 4500); pulse(el, 'smug', 1800); }
-  } catch (e) { apply(); }
-  finally { busy = false; H.classList.remove('mx-dress'); asst && asst.classList.remove('mx-busy'); }
+  } catch (e) { try { apply(); } catch (x) {} }
+  finally { busy = false; unhide(); }
 }

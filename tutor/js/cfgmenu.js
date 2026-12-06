@@ -20,6 +20,7 @@ async function open(btn) {
   const ex = document.querySelector('.uv-menu');
   if (ex) { const same = ex._btn === btn; ex._close ? ex._close() : ex.remove(); if (same) return; }
   const A = await import('./app.js');
+  const AS = await import('./assistant.js').catch(() => null);
   const row = (ic, label, ctl, onclick) => h(onclick ? 'button' : 'div', Object.assign({ class: 'cfg-row' + (onclick ? ' cfg-act' : '') }, onclick ? { type: 'button', onclick } : {}), h('span', { class: 'cfg-ri', 'data-c': ic, html: ico(ic) }), h('span', { class: 'cfg-rl' }, label), ctl || h('span', { class: 'cfg-chev', html: ico('right') }));
   const thTxt = h('span', {}, dark() ? L('An', 'On') : L('Aus', 'Off'));
   const sw = h('span', { class: 'cfg-sw' + (dark() ? ' on' : '') }, h('i'));
@@ -45,6 +46,7 @@ async function open(btn) {
     themeRow,
     h('div', { class: 'cfg-row cfg-col' }, h('span', { class: 'cfg-ri', 'data-c': 'spark', html: ico('spark') }), h('span', { class: 'cfg-rl' }, L('Farbe', 'Colour')), accs),
     (() => { const s = h('span', { class: 'cfg-sw' }, h('i')); const paint = on => s.classList.toggle('on', on); import('./wardrobe.js').then(m => paint(m.lookOn())); return row('star', L('Max-Outfit', 'Max outfit'), s, () => import('./wardrobe.js').then(m => { const on = !m.lookOn(); m.setLookOn(on); paint(on); })); })(),
+    AS && AS.isAssistantEnabled && !AS.isAssistantEnabled() ? row('star', L('Max einblenden', 'Show Max'), null, () => { close(); AS.setAssistantEnabled(true); }) : null,
     row('star', L('Max umziehen', 'Dress up Max'), h('span', { class: 'cfg-tkpill' + (getAccount()?.pro ? ' pro' : '') }, getAccount()?.pro ? L('Neu', 'New') : 'Ticket'), () => { close(); import('./wardrobe.js').then(m => m.openWardrobe('menü')); }),
     h('div', { class: 'cfg-sep' }),
     row('search', L('Suchen', 'Search'), h('kbd', {}, navigator.platform.includes('Mac') ? '⌘K' : 'Strg K'), () => { close(); import('./palette.js').then(m => m.openPalette()); }),
