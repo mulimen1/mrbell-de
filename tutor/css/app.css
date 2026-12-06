@@ -11401,3 +11401,16 @@ html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body .modal.wd .
 .wd-face { margin-top: 64px; }
 @media (max-width: 760px) { .wd-face { margin-top: 56px; } }
 @media (max-width: 760px) { .wd-say { right: 60px; top: 14px; } .wd-say::after { left: 60%; } }
+.wd-onrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--wd-line); }
+.wd-onrow > span { display: grid; gap: 2px; }
+.wd-onrow b { font-size: 13.5px; color: var(--wd-ink); }
+.wd-onrow small { font-size: 11.5px; color: var(--wd-mute); }
+.wd-sw2 { flex: none; width: 44px; height: 26px; border-radius: 99px; border: 0; padding: 0; background: rgba(255,255,255,.18); position: relative; cursor: pointer; transition: background .2s; }
+.wd-sw2 i { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.35); transition: transform .25s cubic-bezier(.3,1.4,.5,1); }
+.wd-sw2.on { background: linear-gradient(135deg, #ffb547, #f2701d); }
+.wd-sw2.on i { transform: translateX(18px); }
+.wd-sw2:focus-visible { outline: 2px solid #ffb547; outline-offset: 2px; }
+html:root body .dk .dk-b[data-k="xmas"] { --kc1: #ff5a5f; --kc2: #b3121d; background: linear-gradient(140deg, var(--kc1), var(--kc2)); color: #fff; }
+.dk .dk-b[data-k="xmas"] .dk-ic img { width: 30px; height: auto; display: block; transform: rotate(-8deg); filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); animation: xmwig 3.2s ease-in-out infinite; }
+@keyframes xmwig { 0%, 86%, 100% { transform: rotate(-8deg); } 90% { transform: rotate(6deg) translateY(-2px); } 95% { transform: rotate(-12deg); } }
+@media (prefers-reduced-motion: reduce) { .dk .dk-b[data-k="xmas"] .dk-ic img { animation: none; } }

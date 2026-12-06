@@ -7,7 +7,10 @@ import { getAccount, onAccount } from './api.js';
 import { face, ACC, HAIRS, XMAS, dressFace, setOutfit } from './face.js';
 import { accentChoices, getAccent } from './theme.js';
 
-const KEY = 'tutor.look', TRY = 'tutor.look.try';
+const KEY = 'tutor.look', TRY = 'tutor.look.try', OFF = 'tutor.look.off';
+// An/Aus: Max ganz ohne Outfit (auch ohne Weihnachtsmütze); die Auswahl bleibt gespeichert
+export const lookOn = () => { try { return localStorage.getItem(OFF) !== '1'; } catch (e) { return true; } };
+export function setLookOn(on) { try { on ? localStorage.removeItem(OFF) : localStorage.setItem(OFF, '1'); } catch (e) {} applyLook(); }
 const H = document.documentElement;
 const isPro = () => !!(getAccount() && getAccount().pro);
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || null; } catch (e) { return null; } };
@@ -33,10 +36,11 @@ const TEASE = [['Steht mir, oder? Mit dem Ticket trag ich das überall.', 'Suits
 
 // Max so anziehen, wie gespeichert (nur mit Ticket); sonst Standard – im Dezember mit Weihnachtsmütze
 export function applyLook() {
-  const lk = isPro() ? (load(KEY) || {}) : {};
+  const on = lookOn(), lk = on && isPro() ? (load(KEY) || {}) : {};
   const set = (k, v) => { if (v && v !== 'none') H.dataset[k] = v; else delete H.dataset[k]; };
   set('mxhair', lk.hair && lk.hair !== 'blond' ? lk.hair : '');
-  set('mxhead', lk.head || (XMAS() ? 'santa' : ''));
+  set('mxhead', lk.head || (on && XMAS() ? 'santa' : ''));
+  if (!on) H.dataset.mxhead = 'none';   // „none“ hält auch die automatische Weihnachtsmütze fern
   set('mxeyes', lk.eyes); set('mxneck', lk.neck);
   const top = lk.top && lk.top !== 'auto' ? lk.top : '';
   if ((H.dataset.mxtop || '') !== top) { set('mxtop', top); setOutfit(accOutfit()); }
@@ -135,6 +139,8 @@ export function openWardrobe(from = '') {
   };
   paintCta();
 
+  const onSw = h('button', { type: 'button', class: 'wd-sw2' + (lookOn() ? ' on' : ''), role: 'switch', 'aria-checked': lookOn() ? 'true' : 'false', 'aria-label': L('Outfit tragen', 'Wear outfit') }, h('i'));
+  onSw.onclick = () => { const on = !lookOn(); setLookOn(on); onSw.classList.toggle('on', on); onSw.setAttribute('aria-checked', on ? 'true' : 'false'); say(on ? L('Wieder angezogen. Gott sei Dank.', 'Dressed again. Thank god.') : L('Ganz klassisch. Auch schön. Also, ich.', 'Plain classic. Also nice. I mean, me.')); };
   const box = h('div', { class: 'modal wd', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Max umziehen', 'Dress up Max') },
     h('button', { class: 'wd-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: close }),
     stage,
@@ -142,6 +148,7 @@ export function openWardrobe(from = '') {
       h('div', { class: 'wd-eyebrow' }, pro ? L('Dein Ticket · Kleiderschrank', 'Your ticket · Wardrobe') : L('Kleiderschrank · nur mit Ticket', 'Wardrobe · ticket only')),
       h('h3', { class: 'wd-title' }, L('Zieh Max an, ', 'Dress Max '), h('span', {}, L('wie du willst', 'your way'))),
       h('p', { class: 'wd-lead' }, pro ? L('Haare, Krone, Brille, Goldkette – such dir was aus. Max trägt es danach überall.', 'Hair, crown, glasses, gold chain – pick anything. Max wears it everywhere after.') : L('Probier alles an – kostet nichts. Anziehen kann ihn nur, wer ein Ticket hat. Dann trägt Max dein Outfit überall auf BWL Max.', 'Try everything on – it’s free. Only ticket holders can make it stick. Then Max wears your outfit everywhere on BWL Max.')),
+      h('div', { class: 'wd-onrow' }, h('span', {}, h('b', {}, L('Outfit tragen', 'Wear outfit')), h('small', {}, L('Aus: Max ganz klassisch, auch ohne Mütze', 'Off: classic Max, no hat either'))), onSw),
       tabs, grid,
       h('div', { class: 'wd-foot' }, h('div', { class: 'wd-ctaw' }, cta, ctaSub), reset)));
   const bg = h('div', { class: 'modal-bg wd-bg', onclick: e => { if (e.target === bg) close(); } }, box);

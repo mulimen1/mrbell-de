@@ -44,6 +44,7 @@ async function open(btn) {
     row('chat', L('Max antwortet auf', 'Max answers in'), (() => { const o = A.outLangSwitch(); return o.querySelector('.seg') || o; })()),
     themeRow,
     h('div', { class: 'cfg-row cfg-col' }, h('span', { class: 'cfg-ri', 'data-c': 'spark', html: ico('spark') }), h('span', { class: 'cfg-rl' }, L('Farbe', 'Colour')), accs),
+    (() => { const s = h('span', { class: 'cfg-sw' }, h('i')); const paint = on => s.classList.toggle('on', on); import('./wardrobe.js').then(m => paint(m.lookOn())); return row('star', L('Max-Outfit', 'Max outfit'), s, () => import('./wardrobe.js').then(m => { const on = !m.lookOn(); m.setLookOn(on); paint(on); })); })(),
     row('star', L('Max umziehen', 'Dress up Max'), h('span', { class: 'cfg-tkpill' + (getAccount()?.pro ? ' pro' : '') }, getAccount()?.pro ? L('Neu', 'New') : 'Ticket'), () => { close(); import('./wardrobe.js').then(m => m.openWardrobe('menü')); }),
     h('div', { class: 'cfg-sep' }),
     row('search', L('Suchen', 'Search'), h('kbd', {}, navigator.platform.includes('Mac') ? '⌘K' : 'Strg K'), () => { close(); import('./palette.js').then(m => m.openPalette()); }),

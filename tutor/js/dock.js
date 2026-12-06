@@ -2,6 +2,7 @@
 // man bleibt genau da, wo man ist. Rechnen mit expr-eval (MIT), eigene Vorverarbeitung für %, Grad, ×/÷, Komma.
 import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
+import { XMAS } from './face.js';
 
 let mounted = false, dock, panel = null, which = '';
 const CSS_V = 11;
@@ -26,6 +27,9 @@ export function mountDock() {
   if (!document.querySelector('link[data-dock]')) document.head.appendChild(h('link', { rel: 'stylesheet', href: '/tutor/css/dock.css?v=' + CSS_V, 'data-dock': '1' }));
   const b = (k, label) => h('button', { type: 'button', class: 'dk-b', 'data-k': k, 'aria-label': label, title: label, 'aria-expanded': 'false', onclick: () => toggle(k) }, h('span', { class: 'dk-ic', html: ICON[k] }), h('span', { class: 'dk-l' }, label === L('Taschenrechner', 'Calculator') ? L('Rechner', 'Calculator') : L('Lexikon', 'Glossary')));
   dock = h('div', { class: 'dk', role: 'toolbar', 'aria-label': L('Werkzeuge', 'Tools') }, b('lex', L('BWL-Lexikon', 'Business glossary')), b('calc', L('Taschenrechner', 'Calculator')));   // nebeneinander über Max: links Lexikon, rechts Rechner
+  // Dezember bis 6. Januar: Weihnachts-Max (Mütze) – Max bekommt Bart und fragt dich nach deinem Wunschzettel
+  if (XMAS()) dock.prepend(h('button', { type: 'button', class: 'dk-b dk-xmas', 'data-k': 'xmas', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
+    h('span', { class: 'dk-ic' }, h('img', { src: '/tutor/img/max-xmas-hat.webp?v=1', alt: '', width: 30, height: 19, decoding: 'async' })), h('span', { class: 'dk-l' }, L('Ho ho ho', 'Ho ho ho'))));
   document.body.appendChild(dock);
   place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)

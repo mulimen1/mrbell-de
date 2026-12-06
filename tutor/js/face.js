@@ -13,7 +13,7 @@ const COLLAR_IMG = new Image(); COLLAR_IMG.src = COLLAR_SRC;
 // Weihnachten: Max trägt vom 1. Dezember bis 6. Januar eine Weihnachtsmütze (danach automatisch wieder ohne)
 export const XMAS = () => { try { if (/[?&]xmas=0/.test(location.search)) return false; if (/[?&]xmas=1/.test(location.search)) return true; } catch (e) {} const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); };
 const HAT_SRC = '/tutor/img/max-xmas-hat.webp?v=1';
-try { if (XMAS() && !('mxhead' in document.documentElement.dataset)) document.documentElement.dataset.mxhead = 'santa'; } catch (e) {}
+try { if (XMAS() && !('mxhead' in document.documentElement.dataset)) document.documentElement.dataset.mxhead = localStorage.getItem('tutor.look.off') === '1' ? 'none' : 'santa'; } catch (e) {}
 const HAT = [215, 75, 600, -10];
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Zubehör als Vektor, jedes Teil in seinem Platz (Kopf, Augen, Hals).
@@ -28,6 +28,9 @@ export const ACC = {
   eyes: {
     brille: () => `<g fill="rgba(255,255,255,.14)" stroke="#121212" stroke-width="15" stroke-linejoin="round"><rect x="358" y="454" width="116" height="126" rx="34"/><rect x="552" y="454" width="116" height="126" rx="34"/></g><path d="M474 506 Q513 484 552 506" fill="none" stroke="#121212" stroke-width="13" stroke-linecap="round"/><path d="M358 498 L292 480 M668 498 L734 480" stroke="#121212" stroke-width="13" stroke-linecap="round"/><path d="M380 476 L404 470" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>`,
     sonnenbrille: () => `<path d="M346 470 Q346 452 366 452 L470 452 Q488 452 486 472 Q480 544 432 568 Q392 584 366 556 Q346 532 346 470 Z" fill="#111" stroke="#050505" stroke-width="10" stroke-linejoin="round"/><path d="M680 470 Q680 452 660 452 L556 452 Q538 452 540 472 Q546 544 594 568 Q634 584 660 556 Q680 532 680 470 Z" fill="#111" stroke="#050505" stroke-width="10" stroke-linejoin="round"/><path d="M486 476 Q513 462 540 476" fill="none" stroke="#050505" stroke-width="13" stroke-linecap="round"/><path d="M346 474 L288 460 M680 474 L738 460" stroke="#050505" stroke-width="12" stroke-linecap="round"/><path d="M372 478 L420 478 M372 498 L396 498 M572 478 L620 478 M572 498 L596 498" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>`
+  },
+  beard: {
+    bart: () => `<g class="fz-bart"><path d="M276 506 C262 640 318 806 420 868 C470 900 554 900 604 868 C706 806 762 640 748 506 C724 568 690 606 650 622 C622 676 566 700 512 700 C458 700 402 676 374 622 C334 606 300 568 276 506 Z" fill="#fbfbfb" stroke="#1a1a1a" stroke-width="10" stroke-linejoin="round"/><path d="M330 640 C350 700 380 740 420 770 M694 640 C674 700 644 740 604 770 M440 760 C460 800 490 820 512 826 C534 820 564 800 584 760 M372 720 C392 770 420 800 450 820 M652 720 C632 770 604 800 574 820" fill="none" stroke="#c9ced6" stroke-width="8" stroke-linecap="round"/><path transform="translate(0 -22)" d="M512 606 C484 576 420 576 396 614 C424 636 478 634 512 612 C546 634 600 636 628 614 C604 576 540 576 512 606 Z" fill="#fbfbfb" stroke="#1a1a1a" stroke-width="9" stroke-linejoin="round"/></g>`
   },
   neck: {
     fliege: () => `<g stroke="#2a0a12" stroke-width="9" stroke-linejoin="round"><path d="M512 768 L438 730 Q426 768 438 806 Z" fill="#c8243e"/><path d="M512 768 L586 730 Q598 768 586 806 Z" fill="#c8243e"/><rect x="494" y="748" width="36" height="40" rx="12" fill="#a01a31"/></g><path d="M450 748 L470 760 M574 748 L554 760" stroke="#ff8fa0" stroke-width="6" stroke-linecap="round" opacity=".6"/>`,
