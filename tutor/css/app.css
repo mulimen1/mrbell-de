@@ -11574,3 +11574,7 @@ html.side-slim .acc-up { display: none; }
 @media (prefers-reduced-motion: reduce) { .h5-tk, .acc-up, .side .side-acc:has(.accchip.ic) { animation: none !important; } }
 html:root[data-nv][data-nv][data-nv][data-nv] body .side .side-acc:has(.accchip.ic) .side-gear, html:root:root:root:root body .side .side-acc:has(.accchip.ic) .side-gear { background: rgba(255,255,255,.2) !important; color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35) !important; }
 html:root[data-nv][data-nv][data-nv][data-nv] body .side .side-acc:has(.accchip.ic) .side-gear:hover, html:root:root:root:root body .side .side-acc:has(.accchip.ic) .side-gear:hover { background: rgba(255,255,255,.32) !important; }
+.wd-ico { width: 76px; height: 54px; }
+.wd-ico img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 4px rgba(20,30,70,.18)); }
+.wd-t:hover .wd-ico img { transform: scale(1.06); transition: transform .25s cubic-bezier(.34,1.56,.64,1); }
+.wd-ico { height: 48px; } .wd-t { gap: 8px; }

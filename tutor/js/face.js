@@ -16,43 +16,47 @@ const HAT_SRC = '/tutor/img/max-xmas-hat.webp?v=1';
 try { if (XMAS() && !('mxhead' in document.documentElement.dataset)) document.documentElement.dataset.mxhead = localStorage.getItem('tutor.look.off') === '1' ? 'none' : 'santa'; } catch (e) {}
 const HAT = [240, -30, 560, -7];
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
-// Max' Kleiderschrank (mit Ticket): Zubehör als Vektor, jedes Teil in seinem Platz (Kopf, Augen, Hals).
-// Alle Teile liegen in jedem Kopf, sichtbar wird per CSS nur, was <html data-mx…> (bzw. bei der Vorschau der Kopf selbst) sagt.
-export const ACC = {
-  head: {
-    santa: () => `<image href="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>`,
-    krone: u => `<g transform="rotate(-9 512 200)"><path d="M370 268 L348 134 L432 204 L512 100 L592 204 L676 134 L654 268 Z" fill="url(#fzgold${u})" stroke="#7a4b0c" stroke-width="9" stroke-linejoin="round"/><path d="M366 244 L658 244" stroke="#7a4b0c" stroke-width="7" opacity=".55"/><circle cx="348" cy="128" r="15" fill="#ffd84d" stroke="#7a4b0c" stroke-width="6"/><circle cx="512" cy="92" r="17" fill="#ffd84d" stroke="#7a4b0c" stroke-width="6"/><circle cx="676" cy="128" r="15" fill="#ffd84d" stroke="#7a4b0c" stroke-width="6"/><circle cx="512" cy="212" r="19" fill="#e0314b" stroke="#6d0f1c" stroke-width="6"/><circle cx="428" cy="226" r="12" fill="#2f7be0" stroke="#123b73" stroke-width="5"/><circle cx="596" cy="226" r="12" fill="#2fbf71" stroke="#0f5a33" stroke-width="5"/><path d="M392 170 L404 236" stroke="#fff6c9" stroke-width="7" stroke-linecap="round" opacity=".7"/></g>`,
-    kopfhoerer: () => `<path d="M246 500 C238 196 786 196 778 500" fill="none" stroke="#17171c" stroke-width="40" stroke-linecap="round"/><path d="M262 470 C262 226 762 226 762 470" fill="none" stroke="#3a3a44" stroke-width="10" stroke-linecap="round" opacity=".8"/><rect x="200" y="404" width="96" height="178" rx="44" fill="#1d1d23" stroke="#0a0a0c" stroke-width="8"/><rect x="728" y="404" width="96" height="178" rx="44" fill="#1d1d23" stroke="#0a0a0c" stroke-width="8"/><rect x="214" y="430" width="22" height="126" rx="11" fill="#f2701d"/><rect x="788" y="430" width="22" height="126" rx="11" fill="#f2701d"/>`,
-    muetze: () => `<path d="M256 352 C250 128 774 128 768 352 Z" fill="#c2452d" stroke="#3a120a" stroke-width="10" stroke-linejoin="round"/><path d="M330 312 C340 220 372 172 400 156 M424 316 C428 220 446 162 462 146 M512 316 L512 136 M600 316 C596 220 578 162 562 146 M694 312 C684 220 652 172 624 156" fill="none" stroke="#8f2a17" stroke-width="7" stroke-linecap="round" opacity=".7"/><rect x="236" y="304" width="552" height="88" rx="40" fill="#e0573b" stroke="#3a120a" stroke-width="10"/><path d="M290 326 L290 370 M350 326 L350 370 M410 326 L410 370 M470 326 L470 370 M530 326 L530 370 M590 326 L590 370 M650 326 L650 370 M710 326 L710 370" stroke="#a8361f" stroke-width="7" stroke-linecap="round"/><circle cx="512" cy="132" r="44" fill="#fff4ea" stroke="#3a120a" stroke-width="9"/>`
-  },
-  eyes: {
-    brille: () => `<g fill="rgba(255,255,255,.14)" stroke="#121212" stroke-width="15" stroke-linejoin="round"><rect x="358" y="454" width="116" height="126" rx="34"/><rect x="552" y="454" width="116" height="126" rx="34"/></g><path d="M474 506 Q513 484 552 506" fill="none" stroke="#121212" stroke-width="13" stroke-linecap="round"/><path d="M358 498 L292 480 M668 498 L734 480" stroke="#121212" stroke-width="13" stroke-linecap="round"/><path d="M380 476 L404 470" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>`,
-    sonnenbrille: () => `<path d="M346 470 Q346 452 366 452 L470 452 Q488 452 486 472 Q480 544 432 568 Q392 584 366 556 Q346 532 346 470 Z" fill="#111" stroke="#050505" stroke-width="10" stroke-linejoin="round"/><path d="M680 470 Q680 452 660 452 L556 452 Q538 452 540 472 Q546 544 594 568 Q634 584 660 556 Q680 532 680 470 Z" fill="#111" stroke="#050505" stroke-width="10" stroke-linejoin="round"/><path d="M486 476 Q513 462 540 476" fill="none" stroke="#050505" stroke-width="13" stroke-linecap="round"/><path d="M346 474 L288 460 M680 474 L738 460" stroke="#050505" stroke-width="12" stroke-linecap="round"/><path d="M372 478 L420 478 M372 498 L396 498 M572 478 L620 478 M572 498 L596 498" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/>`
-  },
-  beard: {
-    bart: () => `<g class="fz-bart"><path d="M276 506 C262 640 318 806 420 868 C470 900 554 900 604 868 C706 806 762 640 748 506 C724 568 690 606 650 622 C622 676 566 700 512 700 C458 700 402 676 374 622 C334 606 300 568 276 506 Z" fill="#fbfbfb" stroke="#1a1a1a" stroke-width="10" stroke-linejoin="round"/><path d="M330 640 C350 700 380 740 420 770 M694 640 C674 700 644 740 604 770 M440 760 C460 800 490 820 512 826 C534 820 564 800 584 760 M372 720 C392 770 420 800 450 820 M652 720 C632 770 604 800 574 820" fill="none" stroke="#c9ced6" stroke-width="8" stroke-linecap="round"/><path transform="translate(0 -22)" d="M512 606 C484 576 420 576 396 614 C424 636 478 634 512 612 C546 634 600 636 628 614 C604 576 540 576 512 606 Z" fill="#fbfbfb" stroke="#1a1a1a" stroke-width="9" stroke-linejoin="round"/></g>`
-  },
-  neck: {
-    fliege: () => `<g stroke="#2a0a12" stroke-width="9" stroke-linejoin="round"><path d="M512 768 L438 730 Q426 768 438 806 Z" fill="#c8243e"/><path d="M512 768 L586 730 Q598 768 586 806 Z" fill="#c8243e"/><rect x="494" y="748" width="36" height="40" rx="12" fill="#a01a31"/></g><path d="M450 748 L470 760 M574 748 L554 760" stroke="#ff8fa0" stroke-width="6" stroke-linecap="round" opacity=".6"/>`,
-    kette: u => `<path d="M372 742 Q512 846 652 742" fill="none" stroke="url(#fzgold${u})" stroke-width="16" stroke-linecap="round" stroke-dasharray="2 20"/><path d="M372 742 Q512 846 652 742" fill="none" stroke="#7a4b0c" stroke-width="4" opacity=".5"/><circle cx="512" cy="824" r="36" fill="url(#fzgold${u})" stroke="#7a4b0c" stroke-width="7"/><text x="512" y="838" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#7a4b0c">€</text>`
-  }
+// Max' Kleiderschrank (mit Ticket): Frisuren und Zubehör sind gezeichnete Bilder (ChatGPT, freigestellt) in tutor/img/wd/.
+// Jedes Teil sitzt an festen Koordinaten im Kopf-Raster (viewBox 140 110 750 790; Kopf: Mitte 512/492, Radius 262).
+// Bilder werden erst geladen, wenn ein Teil wirklich zu sehen ist (fillAcc) – sonst lädt keine Seite unnötig Grafiken.
+const WD = '/tutor/img/wd/', WDV = '?v=1';
+// [Breite, Höhe des Bildes (px), x, y, Breite im Raster]
+const GEO = {
+  style: { locken: [343, 214, 512, 112, 720], buzz: [293, 185, 512, 168, 600], tolle: [317, 216, 512, 96, 690], bun: [285, 265, 512, 10, 610], surfer: [362, 238, 512, 120, 760], banker: [297, 207, 512, 118, 680], iro: [275, 237, 512, 40, 640], afro: [376, 263, 512, 60, 820] },
+  head: { krone: [254, 192, 512, 18, 350], kopfhoerer: [280, 232, 512, 140, 700], muetze: [282, 234, 512, -60, 600], cap: [280, 185, 512, 10, 560], doktorhut: [299, 198, 512, -10, 600] },
+  eyes: { brille: [267, 97, 512, 470, 420], sonnenbrille: [266, 112, 512, 462, 420] },
+  beard: { bart: [280, 252, 512, 548, 470] },
+  neck: { fliege: [221, 119, 512, 722, 200], krawatte: [85, 199, 512, 742, 84], kette: [215, 206, 512, 696, 232] }
 };
-// Einen einzelnen Kopf anziehen (Vorschau im Kleiderschrank), ohne die anderen Köpfe zu ändern
+const img = (id, [w, hh, cx, y, W]) => `<image data-h="${WD}${id}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
+export const ACC = {};
+for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = () => img(id, g); }
+ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
+export const wdSrc = id => id === 'santa' ? HAT_SRC : WD + id + '.webp' + WDV;
+// Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
+export function fillAcc(el) {
+  const src = el.classList.contains('wd-own') ? el.dataset : document.documentElement.dataset;
+  for (const slot of Object.keys(ACC)) { const v = src['mx' + slot]; if (!v) continue; el.querySelectorAll(`.fz-a-${slot}-${v} image[data-h]`).forEach(im => { im.setAttribute('href', im.dataset.h); im.removeAttribute('data-h'); }); }
+}
+const fillAll = () => document.querySelectorAll('.face').forEach(fillAcc);
+try { new MutationObserver(fillAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mxstyle', 'data-mxhead', 'data-mxeyes', 'data-mxbeard', 'data-mxneck'] }); } catch (e) {}
 export function dressFace(el, id) {
   el.dataset.outfit = id || 'std';
   const C = outfitColors(id || 'std');
   el.querySelectorAll('.fz-collar [data-mz]').forEach(x => { const i = +x.dataset.mz - 1; x.style.setProperty(MZ_PROP[i], C[i]); });
 }
 export const HAIRS = { blond: null, braun: [-6, 1.15, .56, 0], schwarz: [0, .25, .3, 0], kupfer: [-18, 1.5, .85, 0], platin: [0, .15, 1.1, .06], pink: [-75, 1.4, 1, 0], blau: [185, 1.2, .85, 0], mint: [120, .9, .95, 0] };
-const ACC_SVG = u => `<defs><linearGradient id="fzgold${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".55" stop-color="#f4b53a"/><stop offset="1" stop-color="#c98516"/></linearGradient></defs><g class="fz-acc">` +
-  Object.entries(ACC).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot}-${id}">${f(u)}</g>`).join('')).join('') + '</g>';
+const ACC_SVG = u => '<g class="fz-acc">' +
+  Object.entries(ACC).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}">${f(u)}</g>`).join('')).join('') + '</g>';
 (function accCss() {
   if (typeof document === 'undefined') return;
   let c = '.face .fz-a { display: none; }\n';
   for (const [slot, o] of Object.entries(ACC)) for (const id of Object.keys(o)) c += `html[data-mx${slot}="${id}"] .face:not(.wd-own) .fz-a-${slot}-${id}, .face.wd-own[data-mx${slot}="${id}"] .fz-a-${slot}-${id} { display: inline; }\n`;
   for (const id of ['kobalt', 'aubergine', 'graphit', 'bordeaux', 'cognac', 'oliv', 'gruen', 'petrol', 'std']) c += `html[data-nv] .face.wd-own[data-outfit="${id}"] .fz-collar image { filter: url(#fzo-${id}) !important; }\n`;
   c += 'html[data-nv] .face.wd-own[data-outfit="navy"] .fz-collar image { filter: none !important; }\n';
-  for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own[data-mxhair="${id}"] .fz-hair { filter: url(#fzh-${id}); }\n`;
+  for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzh-${id}); }\n`;
+  // Andere Frisur: die Standard-Haare ausblenden
+  c += 'html[data-mxstyle] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own[data-mxstyle] .fz-hair { display: none; }\n';
   const st = document.createElement('style'); st.textContent = c; document.head.appendChild(st);
 })();
 let UID = 0; const UIDP = Math.random().toString(36).slice(2, 6);   // eindeutige IDs, auch wenn face.js doppelt geladen ist
@@ -134,6 +138,7 @@ class Face {
         <g class="fz-dots"><circle cx="812" cy="158" r="22"/><circle cx="858" cy="112" r="16"/><circle cx="894" cy="74" r="11"/></g>
       </g>` + (marie ? '' : '<circle class="fz-ring-t" cx="512" cy="505" r="400"/><circle class="fz-ring" cx="512" cy="505" r="400" pathLength="100"/>');
     el.replaceChildren(svg);
+    if (!marie) fillAcc(el);
     this.look = svg.querySelector('.fz-look');
     this.eyes = svg.querySelector('.fz-eyes');
     this.body = svg.querySelector('.fz-body');
