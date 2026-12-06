@@ -73,7 +73,7 @@ export async function openAbo({ ticket = 'semester' } = {}) {
 
   const kopf = () => h('div', { class: 'tk-head' },
     h('div', { class: 'tk-eyebrow' }, 'BWL Max'),
-    h('h3', { class: 'tk-title' }, L('Dein Ticket fürs Semester', 'Your ticket for the semester')),
+    h('h3', { class: 'tk-title' }, L('Dein Ticket ', 'Your ticket '), h('span', {}, L('fürs Semester', 'for the semester'))),
     h('p', { class: 'tk-claim' }, h('b', {}, L('Kein Abo. Keine Kündigung.', 'No subscription. Nothing to cancel.')), ' ', L('Endet von selbst.', 'Ends on its own.')));
 
   // ---------- Schritt 1: Ticket wählen ----------

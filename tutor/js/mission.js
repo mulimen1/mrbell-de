@@ -1,6 +1,7 @@
 // „Heute“ (Startseite mit Konto): oben Max mit Begrüßung und Spruch, daneben der große „Los geht’s“-/„Weiter geht’s“-Knopf;
 // darunter die Serie-Karte (Flamme, Verlauf der letzten 7 Tage, Lernzeit/Karten/Trefferquote), dann Fahrplan, Tageschallenge und Lerntools.
 import { h, ico } from './util.js';
+import { onAccount } from './api.js';
 import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
@@ -47,12 +48,16 @@ export function heuteSeite() {
   let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
   box.append(kopf, oben, faecher, lerntools());
+  // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
+  const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
+    h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}, L('Vorteile mit Semesterticket', 'Semester ticket perks')), h('small', {}, L('Alles freischalten · 39 €', 'Unlock everything · €39'))), h('span', { class: 'h5-tka', html: ico('right') }));
+  onAccount(a => { tkBtn.hidden = !!(a && a.pro); });
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
       h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: () => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; } }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '', width: 104, height: 104 })),
-      h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null));
+      h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
     // Hero: weitermachen – in der Farbe des Fachs
     const [c1, c2] = np ? (PAL[np.f.farbe] || PAL.blau) : e ? (PAL[e.farbe] || PAL.blau) : ['#4f8ff7', '#1a5fc4'];
     const eye = w ? (np ? np.f.name : L('Zuletzt gelernt', 'Last studied')) : L('Dein Start', 'Your start');
@@ -199,6 +204,8 @@ function maxUntenRechts(box) {
     const pruef = () => setTimeout(weg2, 50);
     addEventListener('hashchange', pruef);
     setTimeout(da, 600);
+    // Sicherheitsnetz: verschwindet Max unten rechts, obwohl „Heute“ noch offen ist, kommt er nach spätestens 2 s zurück
+    const iv = setInterval(() => { if (!box.isConnected) { clearInterval(iv); return; } da(); }, 2000);
     t = setTimeout(zeig, 8000); }
 }
 

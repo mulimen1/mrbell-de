@@ -328,6 +328,7 @@ export async function openAccount() {
 export function accountChip() {
   const wrap = h('div', { class: 'accwrap' });
   const chip = h('button', { class: 'accchip', type: 'button', onclick: () => openAccount() });
+  const up = h('button', { class: 'acc-up', type: 'button', onclick: () => { try { window.BM && window.BM.track('Seitenleiste: Premium freischalten'); } catch (e) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } }, h('span', { html: ico('star') }), L('Premium freischalten', 'Unlock premium'));
   const guest = h('div', { class: 'accguest' },
     h('div', { class: 'accg-b' },
       h('button', { class: 'btn sm', type: 'button', onclick: () => openLogin() }, L('Anmelden', 'Sign in')),
@@ -341,7 +342,7 @@ export function accountChip() {
     if (a.pro) ls.set('tutor.icHello', Date.now()); else ls.set('tutor.icHello', 0);
     chip.classList.toggle('ic-new', !!fresh);
     chip.replaceChildren(h('span', { class: 'av' }, ((getNick(a) || a.email)[0] || '?').toUpperCase()), h('span', { class: 'tx' }, h('b', {}, getNick(a) || a.email), h('small', {}, a.pro ? h('span', { class: 'ic-pill' }, h('span', { class: 'ic-lt' }, a.sub ? 'Abo' : 'Ticket')) : h('span', { class: 'plan-pill' }, 'Free'), a.pro && !a.sub && proEnd(a) > Date.now() && proDaysLeft(a) <= 400 ? L(` noch ${proDaysLeft(a)} ${proDaysLeft(a) === 1 ? 'Tag' : 'Tage'}`, ` ${proDaysLeft(a)} ${proDaysLeft(a) === 1 ? 'day' : 'days'} left`) : '')));
-    wrap.replaceChildren(chip);
+    wrap.replaceChildren(chip, a.pro ? null : up);
   });
   return wrap;
 }

@@ -14,7 +14,7 @@ const COLLAR_IMG = new Image(); COLLAR_IMG.src = COLLAR_SRC;
 export const XMAS = () => { try { if (/[?&]xmas=0/.test(location.search)) return false; if (/[?&]xmas=1/.test(location.search)) return true; } catch (e) {} const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); };
 const HAT_SRC = '/tutor/img/max-xmas-hat.webp?v=1';
 try { if (XMAS() && !('mxhead' in document.documentElement.dataset)) document.documentElement.dataset.mxhead = localStorage.getItem('tutor.look.off') === '1' ? 'none' : 'santa'; } catch (e) {}
-const HAT = [215, 75, 600, -10];
+const HAT = [240, -30, 560, -7];
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Zubehör als Vektor, jedes Teil in seinem Platz (Kopf, Augen, Hals).
 // Alle Teile liegen in jedem Kopf, sichtbar wird per CSS nur, was <html data-mx…> (bzw. bei der Vorschau der Kopf selbst) sagt.
