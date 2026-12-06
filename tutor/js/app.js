@@ -17,6 +17,7 @@ import { feedbackButton, openFeedback } from './feedback.js';
 import { fly } from './flight.js';
 import { homeBeta } from './beta.js';
 import { looseBoards } from './lib.js';
+import './wardrobe.js';
 
 const TABS = [
   ['hub', L('Übersicht', 'Overview'), 'home'],
@@ -133,7 +134,7 @@ function buildShell() {
     return a;
   };
   // Tutor-Knopf: überall dasselbe Max-Bild wie auf Lern- und Landingpages (Augen klar zu sehen), nicht das animierte Gesicht
-  const tnFace = h('span', { class: 'tn-face tn-face-img' }, h('img', { src: '/tutor/img/max-fav-192.png?v=20', alt: '', width: 42, height: 42, decoding: 'async' }));
+  const tnFace = h('span', { class: 'tn-face tn-face-img' }, h('img', { src: '/tutor/img/max-fav-192.png?v=21', alt: '', width: 42, height: 42, decoding: 'async' }));
   const topnav = h('nav', { class: 'topnav', 'aria-label': L('Bereiche', 'Sections') },
     h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: tutorFromAd }, tnFace, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),
     homeBeta() ? navA('ueben', '#/app/ueben', document.documentElement.dataset.nv ? 'brain' : 'whistle', document.documentElement.dataset.nv ? L('Lernen & Bibliothek', 'Learn & library') : L('Training', 'Training')) : navA('lernen', '#/app/lernen', 'spark', L('Lernen', 'Learn')),

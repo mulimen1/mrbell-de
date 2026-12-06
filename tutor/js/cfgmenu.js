@@ -2,7 +2,7 @@
 // Immer nur ein Menü offen: „Bereits erstellt“ und dieses schließen sich gegenseitig.
 import { h, ico } from './util.js';
 import { L } from './i18n.js';
-import { onAccount } from './api.js';
+import { onAccount, getAccount } from './api.js';
 import { getAccent, setAccent, accentChoices, ACC_STD } from './theme.js';
 
 const H = document.documentElement;
@@ -44,6 +44,7 @@ async function open(btn) {
     row('chat', L('Max antwortet auf', 'Max answers in'), (() => { const o = A.outLangSwitch(); return o.querySelector('.seg') || o; })()),
     themeRow,
     h('div', { class: 'cfg-row cfg-col' }, h('span', { class: 'cfg-ri', 'data-c': 'spark', html: ico('spark') }), h('span', { class: 'cfg-rl' }, L('Farbe', 'Colour')), accs),
+    row('star', L('Max umziehen', 'Dress up Max'), h('span', { class: 'cfg-tkpill' + (getAccount()?.pro ? ' pro' : '') }, getAccount()?.pro ? L('Neu', 'New') : 'Ticket'), () => { close(); import('./wardrobe.js').then(m => m.openWardrobe('menü')); }),
     h('div', { class: 'cfg-sep' }),
     row('search', L('Suchen', 'Search'), h('kbd', {}, navigator.platform.includes('Mac') ? '⌘K' : 'Strg K'), () => { close(); import('./palette.js').then(m => m.openPalette()); }),
     row('chat', L('Feedback geben', 'Give feedback'), null, () => { close(); import('./feedback.js').then(m => m.openFeedback()); }),

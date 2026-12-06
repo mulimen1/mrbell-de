@@ -60,7 +60,7 @@ function showAccent(id) { const H = document.documentElement; if (id) H.dataset.
 const remember = id => { try { localStorage.setItem(ACC_KEY, id || 'std'); } catch (e) {} };
 // Farbe wechseln – mit Animation: Kreis aus dem angeklickten Farbtupfer färbt die Seite um (wie Hell/Dunkel).
 // Gespeichert auf dem Gerät (bleibt nach Ab-/Anmelden) und in „Mein Bereich“ (mit Sync auch auf anderen Geräten).
-const dressNow = id => { document.documentElement.dataset.outfit = id || 'std'; import('./face.js').then(m => m.setOutfit(id)).catch(() => {}); };
+const dressNow = id => { document.documentElement.dataset.outfit = document.documentElement.dataset.mxtop || id || 'std'; import('./face.js').then(m => m.setOutfit(id)).catch(() => {}); };
 export function setAccent(id, from) {
   if (!ACCENTS.some(a => a[0] === id)) id = '';
   remember(id);

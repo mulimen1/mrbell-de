@@ -78,6 +78,7 @@ let from0 = null;
 addEventListener('bm:accent', e => {
   const id = e.detail.id || 'std';
   if (busy) { e.preventDefault(); to = id; return; }   // läuft schon: die zuletzt gewählte Farbe wird angezogen
+  if (document.documentElement.dataset.mxtop) return;   // Pulli im Kleiderschrank festgelegt: Max bleibt angezogen, wie er ist
   from0 = document.documentElement.dataset.accent || 'std';
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden || !target()) { const ln = creatorLine(from0, id); if (ln) ln.play(); return; }
   const el = target();
@@ -110,4 +111,27 @@ async function run(el) {
   if (ln) { say(el, ln.say, Math.max(3500, ln.say.length * 75)); ln.play(); return; }   // Stimme läuft weiter, Max ist schon wieder frei für den nächsten Farbwechsel
   const q = (document.documentElement.dataset.nv && LINES_NV[to]) || LINES[to] || LINES.aubergine;
   say(el, L(q[0], q[1]), 5200); pulse(el, 'smug', 1800);
+}
+
+// Kleiderschrank: Max fliegt raus, zieht das neue Outfit an (apply), kommt zurück und kommentiert
+export async function dressLook(apply, line) {
+  const el = target();
+  if (busy || !el || matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) { apply(); return; }
+  busy = true;
+  const H = document.documentElement, asst = el.closest('.asst');
+  try {
+    H.classList.add('mx-dress'); asst && asst.classList.add('mx-busy');
+    const [de, en] = OUT[Math.floor(Math.random() * OUT.length)];
+    const off = say(el, L(de, en)); pulse(el, 'talk', 1000);
+    await wait(1000);
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mxd', Math.round(innerWidth - r.left + 40) + 'px');
+    el.classList.add('mx-out'); await wait(300); off(); await wait(300);
+    el.classList.add('mx-gone'); await wait(400);
+    apply();
+    el.classList.remove('mx-out', 'mx-gone'); el.classList.add('mx-in'); await wait(720);
+    el.classList.remove('mx-in'); el.style.removeProperty('--mxd');
+    if (line) { say(el, line, 4500); pulse(el, 'smug', 1800); }
+  } catch (e) { apply(); }
+  finally { busy = false; H.classList.remove('mx-dress'); asst && asst.classList.remove('mx-busy'); }
 }

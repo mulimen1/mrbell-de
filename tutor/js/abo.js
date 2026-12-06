@@ -103,17 +103,17 @@ export async function openAbo({ ticket = 'semester' } = {}) {
       h('div', { class: 'tk-opts', role: 'radiogroup', 'aria-label': L('Ticket wählen', 'Choose a ticket') }, opt('semester'), opt('monat')),
       h('div', { class: 'tk-cmp', role: 'table', 'aria-label': L('Free und Ticket im Vergleich', 'Free vs. ticket') },
         h('div', { class: 'tk-cr tk-ch', role: 'row' }, h('span', {}), h('span', {}, 'Free'), h('span', { class: 'tk-cg' }, L('Ticket', 'Ticket'))),
-        ...[[L('Erstellungen pro Tag', 'Creations per day'), '2', L('So viele du brauchst', 'As many as you need')],
-            [L('Podcasts mit echten Stimmen', 'Podcasts with real voices'), null, true],
-            [L('Probeklausuren im Klausur-Stil', 'Mock exams in real exam style'), null, true],
+        ...[[L('Erstellungen pro Tag', 'Creations per day'), '2', L('Unbegrenzt*', 'Unlimited*')],
+            [L('Podcasts (echte Stimmen)', 'Podcasts (real voices)'), null, true],
+            [L('Probeklausuren', 'Mock exams'), null, true],
             [L('BWL-Trainer', 'Business trainers'), L('1 von 14', '1 of 14'), L('Alle 14', 'All 14')],
-            [L('Excel-Vorlagen', 'Excel templates'), L('3 von 60', '3 of 60'), L('Alle 60', 'All 60')]].map(([t, f, p]) => h('div', { class: 'tk-cr', role: 'row' },
+            [L('Excel-Vorlagen', 'Excel templates'), L('3 von 60', '3 of 60'), L('Alle 60', 'All 60')], [L('Max umziehen', 'Dress up Max'), null, true]].map(([t, f, p]) => h('div', { class: 'tk-cr', role: 'row' },
           h('span', { class: 'tk-ct' }, t),
           h('span', { class: 'tk-cf' }, f == null ? h('span', { class: 'tk-cx', html: ico('lock') }) : f),
           h('span', { class: 'tk-cg' }, p === true ? h('span', { class: 'tk-cy', html: ico('check') }) : p)))),
       okBox,
       weiter,
-      h('p', { class: 'abo-small tk-small' }, L('Endpreis · nach § 19 UStG ohne Mehrwertsteuer · sichere Zahlung über Stripe', 'Final price · no VAT under § 19 UStG · secure payment via Stripe')));
+      h('p', { class: 'abo-small tk-small' }, L('* im Rahmen fairer Nutzung · Endpreis, nach § 19 UStG ohne MwSt. · sichere Zahlung über Stripe', '* within fair use · final price, no VAT under § 19 UStG · secure payment via Stripe')));
   }
 
   // ---------- Schritt 2: bezahlen ----------
