@@ -11696,3 +11696,7 @@ html[data-persona="marie"] .wd-pb.on { background-image: linear-gradient(105deg,
 html[data-mxhead]:not([data-mxhead="none"]) :is(.tn-face, .asst-bub) .face svg { transform: translateY(7%) scale(.8); transform-origin: 50% 50%; }
 html:not([data-mxhead]) :is(.tn-face, .asst-bub) .face svg, html[data-mxhead="none"] :is(.tn-face, .asst-bub) .face svg { transform: translateY(2%) scale(.92); transform-origin: 50% 50%; }
 .tn-face.tn-face-anim, .asst-bub { overflow: hidden; }
+/* Ticket-Fenster: Schließen-Knopf oben rechts (wurde vom neuen Design global ausgeblendet) */
+html:root:root:root .modal.tk > .iconbtn.mx { display: grid !important; place-items: center; position: absolute; top: 14px; right: 14px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: var(--panel) !important; color: var(--mute) !important; border: 1px solid var(--line) !important; box-shadow: 0 2px 6px rgba(20,30,70,.08); }
+html:root:root:root .modal.tk > .iconbtn.mx:hover { color: var(--ink) !important; }
+.modal.tk .tk-head .tk-urg { margin-right: -36px; }
