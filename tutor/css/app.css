@@ -11824,3 +11824,24 @@ html:root[data-area][data-area] #view .ub-ltc { --hf1: var(--ar1) !important; --
 html:root[data-area][data-area] #view [style*="--hf1"], html:root[data-area][data-area] #view [style*="--a1"] { --hf1: var(--ar1) !important; --hf2: var(--ar2) !important; }
 
 html:root[data-area][data-nv][data-nv][data-nv][data-nv] body .nvp-me .me-card > .me-ct::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z'/%3E%3Cpath d='M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'/%3E%3C/svg%3E") center / 22px no-repeat, linear-gradient(135deg, var(--ar1), var(--ar2)) !important; box-shadow: 0 10px 18px -12px var(--ar2) !important; }
+/* Excel-Bereich: alles in Grün (Bereiche, Karten, Reiter, Neu-Plakette, Ticket-Knopf) */
+html:root[data-area="excel"][data-nv] :is(.xl-card, .xl-cats .chip, .kx-cat)[data-cat] { --xc1: #4cc38a !important; --xc2: #1d7a47 !important; }
+html:root[data-area="excel"] body .xl-tabs .xl-tab { --a1: #4cc38a !important; --a2: #1d7a47 !important; }
+html:root[data-area="excel"] body .xl-tabs .xl-tab.on { background: linear-gradient(135deg, #3fb57b, #1d7a47) !important; box-shadow: 0 8px 18px -12px rgba(29,122,71,.7) !important; }
+html:root[data-area="excel"] body .xl-tabs .xl-tab .xl-new { background: linear-gradient(180deg, #45d98a, #17a957) !important; color: #fff !important; }
+html:root[data-area="excel"] body .xl-tabs .xl-tab:not(.on) > span { color: #1d7a47 !important; }
+html:root[data-area="excel"] .xl-card.xl-lockc .xl-tag:not(.can) { background-image: linear-gradient(135deg, #3fb57b, #1d7a47); }
+/* Premium-Knöpfe: glänzendes Schwarz mit Gold-Stern, überall gleich */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.h5-tk, .fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) {
+  color: #fff !important; text-shadow: 0 1px 1px rgba(0,0,0,.5) !important;
+  background-color: #0b0b0d !important;
+  background-image: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.22) 50%, transparent 62%), linear-gradient(180deg, #3b3b40 0%, #1c1c20 46%, #08080a 54%, #141417 100%) !important;
+  background-size: 260% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -2px 0 rgba(0,0,0,.6), 0 14px 28px -14px rgba(0,0,0,.75) !important;
+  border: 0 !important; animation-name: tkshine !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.h5-tk, .fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up):hover { filter: brightness(1.18) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki { background: linear-gradient(180deg, #ffe08a, #e0a526 55%, #b97c0f) !important; color: #1a1205 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px -2px rgba(224,165,38,.7) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki svg { color: #1a1205 !important; stroke: currentColor; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) svg { color: #f3c14b !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt small { color: rgba(255,255,255,.72) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt b { text-shadow: 0 1px 1px rgba(0,0,0,.5) !important; }
