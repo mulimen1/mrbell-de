@@ -11790,3 +11790,8 @@ html:root .hl .hl-g4 .hl-t small { font-size: 14px; }
 .fb-dots i.on:nth-child(2)::after { animation-delay: .18s; } .fb-dots i.on:nth-child(3)::after { animation-delay: .36s; }
 @keyframes fbshine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 @media (prefers-reduced-motion: reduce) { .fb-dots i.on::after { animation: none; display: none; } }
+/* „Alle“-Links: Pfeil direkt neben dem Wort, auf gleicher Höhe */
+html:root .h5-sh a { display: inline-flex !important; align-items: center !important; gap: 2px !important; line-height: 1 !important; }
+html:root .h5-sh a > span { display: inline-grid !important; place-items: center; width: 16px; height: 16px; margin: 0 !important; transform: translateY(1px); transition: transform .2s; }
+html:root .h5-sh a > span svg, html:root .h5-sh a > span .ico { width: 15px !important; height: 15px !important; margin: 0 !important; }
+html:root .h5-sh a:hover > span { transform: translate(3px, 1px); }
