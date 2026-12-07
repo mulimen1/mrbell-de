@@ -2,7 +2,7 @@
 // Blinzelt, schaut dem Cursor nach. Zustände: idle, think, happy, sad, talk, smug, sleep.
 // Kopf, Augen, Mund und Kragen sind Vektor (in jeder Größe scharf), die Haare ein hochaufgelöstes Bild.
 // Der Kragen liegt hinter dem Kopf: Der Kopf bewegt sich wie immer, die Schultern gehen leicht mit.
-import { ACCENTS } from './theme.js';
+import { ACCENTS, accentChoices } from './theme.js';
 const NS = 'http://www.w3.org/2000/svg';
 const faces = new Set();
 // Haare einmal vorladen und dekodieren, damit jeder Kopf sofort mit Frisur erscheint
@@ -15,6 +15,9 @@ export const XMAS = () => { try { if (/[?&]xmas=0/.test(location.search)) return
 const HAT_SRC = '/tutor/img/max-xmas-hat.webp?v=1';
 try { if (XMAS() && !('mxhead' in document.documentElement.dataset)) document.documentElement.dataset.mxhead = localStorage.getItem('tutor.look.off') === '1' ? 'none' : 'santa'; } catch (e) {}
 const HAT = [240, -30, 560, -7];
+// BWL Marie: gezeichnetes Bild (ChatGPT), Augen/Mund/Brauen kommen animiert aus dem Code. Vier Varianten: normal/Weihnachten, mit/ohne Kragen (ohne Kragen = mit Oberteil)
+const MI = (cls, f) => `<image class="fz-mi ${cls}" href="/tutor/img/${f}.webp?v=1" x="13.3" y="2.9" width="999.6" height="999.6"/>`;
+const MARIE_IMG = MI('fz-mi-b', 'marie-base') + MI('fz-mi-bn', 'marie-base-nc') + MI('fz-mi-x', 'marie-xmas') + MI('fz-mi-xn', 'marie-xmas-nc');
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Frisuren und Zubehör sind gezeichnete Bilder (ChatGPT, freigestellt) in tutor/img/wd/.
 // Jedes Teil sitzt an festen Koordinaten im Kopf-Raster (viewBox 140 110 750 790; Kopf: Mitte 512/492, Radius 262).
@@ -22,21 +25,17 @@ if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 const WD = '/tutor/img/wd/', WDV = '?v=1';
 // [Breite, Höhe des Bildes (px), x, y, Breite im Raster]
 const GEO = {
-  style: { locken: [343, 214, 512, 112, 720], buzz: [293, 185, 512, 168, 600], tolle: [317, 216, 512, 96, 690], bun: [285, 265, 512, 10, 610], surfer: [362, 238, 512, 120, 760], banker: [297, 207, 512, 118, 680], iro: [275, 237, 512, 40, 640], afro: [376, 263, 512, 60, 820] },
-  head: { krone: [254, 192, 512, 92, 360], kopfhoerer: [280, 232, 512, 20, 860], muetze: [282, 234, 512, -60, 600], cap: [280, 185, 512, 28, 560], doktorhut: [299, 198, 512, 22, 640] },
-  eyes: { brille: [267, 97, 512, 462, 316], sonnenbrille: [266, 112, 512, 456, 316] },
-  neck: { fliege: [221, 119, 512, 736, 170], krawatte: [85, 199, 512, 748, 66], kette: [215, 206, 512, 748, 176] },
-  beard: { bart: [280, 252, 512, 548, 470] }
+  style: { locken: ['locken', 343, 214, 512, 112, 720], buzz: ['buzz', 293, 185, 512, 168, 600], tolle: ['tolle', 317, 216, 512, 96, 690], bun: ['bun', 285, 265, 512, 10, 610], surfer: ['surfer', 362, 238, 512, 120, 760], banker: ['banker', 297, 207, 512, 118, 680], iro: ['iro', 275, 237, 512, 40, 640], afro: ['afro', 376, 263, 512, 60, 820], seitenscheitel: ['h-seitenscheitel', 141, 108, 512, 55, 760], undercut: ['h-undercut', 129, 102, 512, 95, 700], lockenkurz: ['h-lockenkurz', 132, 107, 512, 115, 700], dreads: ['h-dreads', 129, 131, 512, 55, 760], pony: ['h-pony', 134, 106, 512, 25, 720], messy: ['h-messy', 137, 109, 512, 75, 720], fade: ['h-fade', 124, 107, 512, 95, 700], lang: ['h-lang', 152, 171, 512, 85, 820], wellen: ['h-wellen', 144, 176, 512, 85, 820], zopf: ['h-zopf', 127, 160, 512, -5, 760], dutt: ['h-dutt', 117, 147, 512, 5, 700], bob: ['h-bob', 138, 127, 512, 105, 760], ponylang: ['h-ponylang', 158, 180, 512, 95, 780], zoepfe: ['h-zoepfe', 108, 164, 512, 115, 760], lockenlang: ['h-lockenlang', 154, 187, 512, 95, 820], spacebuns: ['h-spacebuns', 153, 147, 512, 115, 700], pixie: ['h-pixie', 137, 113, 512, 30, 720] },
+  head: { 'krone': ['krone2', 223, 186, 512, -55, 380], 'kopfhoerer': ['kopfhoerer2', 249, 209, 512, -40, 900], 'muetze': ['muetze2', 235, 216, 512, -170, 600], 'cap': ['cap2', 234, 189, 512, -145, 640], 'capback': ['capback', 233, 164, 512, -100, 640], 'doktorhut': ['doktorhut2', 270, 185, 512, -130, 680], 'zylinder': ['zylinder', 231, 196, 512, -120, 560], 'fischerhut': ['fischerhut', 264, 176, 512, -50, 700], 'cowboy': ['cowboy', 273, 182, 512, -125, 800], 'barett': ['barett', 250, 169, 530, -100, 640], 'partyhut': ['partyhut', 191, 237, 512, -80, 300], 'stirnband': ['stirnband', 249, 116, 512, 215, 620], 'heiligenschein': ['heiligenschein', 246, 114, 512, -40, 520], 'teufel': ['teufel', 242, 174, 512, -130, 640], 'katze': ['katze', 246, 165, 512, -130, 640], 'wikinger': ['wikinger', 259, 192, 512, -100, 700] },
+  eyes: { 'brille': ['g-horn', 241, 108, 512, 412, 470], 'rund': ['g-rund', 245, 111, 512, 411, 470], 'sonnenbrille': ['g-pilot', 251, 118, 512, 405, 481], 'sonne': ['g-sonne', 245, 101, 512, 421, 470], 'herz': ['g-herz', 275, 135, 512, 397, 492], 'stern': ['g-stern', 284, 149, 512, 383, 515], 'ski': ['g-ski', 311, 164, 512, 381, 520], 'monokel': ['g-monokel', 161, 207, 610, 455, 160] },
+  neck: { 'fliege': ['n-fliege-rot', 119, 71, 512, 732, 190], 'fliege-schwarz': ['n-fliege-schwarz', 117, 70, 512, 732, 190], 'fliege-punkte': ['n-fliege-punkte', 117, 70, 512, 732, 190], 'krawatte': ['n-krawatte', 52, 145, 512, 742, 70], 'krawatte-streifen': ['n-krawatte-streifen', 53, 143, 512, 742, 70], 'krawatte-schmal': ['n-krawatte-schmal', 40, 142, 512, 742, 54], 'kette': ['n-kette', 125, 104, 512, 722, 230], 'perlen': ['n-perlen', 128, 97, 512, 722, 240], 'halstuch': ['n-halstuch', 149, 128, 512, 700, 300], 'schal': ['n-schal', 124, 143, 512, 690, 330], 'medaille': ['n-medaille', 99, 140, 512, 730, 150] },
+  beard: { 'bart': ['bart', 280, 252, 512, 548, 470] },
+  shirt: { 'hemd': ['t-hemd', 165, 118, 512, 590, 560], 'hemdkrawatte': ['t-hemdkrawatte', 167, 122, 512, 590, 560], 'rolli': ['t-rolli', 168, 120, 512, 590, 560], 'hoodie': ['t-hoodie', 171, 135, 512, 590, 560], 'strick': ['t-strick', 166, 109, 512, 590, 560], 'anzug': ['t-anzug', 167, 120, 512, 590, 560], 'polo': ['t-polo', 168, 121, 512, 590, 560], 'trikot': ['t-trikot', 172, 116, 512, 590, 560] }
 };
-const img = (id, [w, hh, cx, y, W]) => `<image data-h="${WD}${id}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
+const img = ([f, w, hh, cx, y, W]) => `<image data-h="${WD}${f}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
 export const ACC = {};
-for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = () => img(id, g); }
-// Kopfhörer: aus drei Teilen gebaut (linke Muschel, Bügel, rechte Muschel), damit die Muscheln genau auf den Ohren sitzen
-const HP = [1.4, 1.9, 240, 784, 500];   // Maßstab x, Maßstab y, Mitte linke/rechte Muschel, Höhe der Muscheln
-const hpSvg = () => { const [sx, sy, lx, rx, cy] = HP, w = 140 * sx, hh = 232 * sy, y = cy - 165 * sy, xl = lx - 55 * sx, xr = rx - 85 * sx;
-  return `<image data-h="${WD}kopfhoerer-m.webp${WDV}" x="${xl + w - 2}" y="${y}" width="${xr - xl - w + 4}" height="${hh}" preserveAspectRatio="none"/><image data-h="${WD}kopfhoerer-l.webp${WDV}" x="${xl}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"/><image data-h="${WD}kopfhoerer-r.webp${WDV}" x="${xr}" y="${y}" width="${w}" height="${hh}" preserveAspectRatio="none"/>`; };
-export const _hp = v => { HP.splice(0, 5, ...v); };
-ACC.head.kopfhoerer = hpSvg;
+for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = () => img(g); }
+export const _geo = (slot, id, v) => { GEO[slot][id] = v; ACC[slot][id] = () => img(v); };
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
 // Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
 export const PERSONA = () => { try { return localStorage.getItem('tutor.persona') === 'marie' ? 'marie' : 'max'; } catch (e) { return 'max'; } };
@@ -48,24 +47,31 @@ export function colorFx(hex) {
   const n = parseInt(hex, 16), c = [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
   const tv = k => [c[k] * .12, c[k] * .55, c[k], Math.min(1, c[k] * .55 + .5), Math.min(1, c[k] * .3 + .75)].map(v => v.toFixed(3)).join(' ');
   const f = `<filter id="fzc-${hex}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="${tv(0)}"/><feFuncG type="table" tableValues="${tv(1)}"/><feFuncB type="table" tableValues="${tv(2)}"/></feComponentTransfer></filter>`;
-  const put = () => { const d = document.querySelector('#fzo-defs defs'); if (!d) return setTimeout(put, 50); d.insertAdjacentHTML('beforeend', f); };
+  const ts = k => [c[k] * .1, c[k] * .45, c[k] * .85, c[k], Math.min(1, c[k] * .55 + .45)].map(v => v.toFixed(3)).join(' ');
+  const f2 = `<filter id="fzs-${hex}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="${ts(0)}"/><feFuncG type="table" tableValues="${ts(1)}"/><feFuncB type="table" tableValues="${ts(2)}"/></feComponentTransfer></filter>`;
+  const put = () => { const d = document.querySelector('#fzo-defs defs'); if (!d) return setTimeout(put, 50); d.insertAdjacentHTML('beforeend', f + f2); };
   put();
   const id = 'c-' + hex, st = document.createElement('style');
-  st.textContent = `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own:not(.fz-marie)[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzc-${hex}); }
+  st.textContent = `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own:not(.fz-marie)[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image), html[data-mxhair="${id}"] .face.fz-marie:not(.wd-own) .fz-a-style image, .face.fz-marie.wd-own[data-mxhair="${id}"] .fz-a-style image { filter: url(#fzc-${hex}); }
 html[data-nv][data-outfit="${id}"] .face:not(.wd-own) .fz-collar image, html[data-nv] .face.wd-own[data-outfit="${id}"] .fz-collar image { filter: url(#fzc-${hex}) !important; }`;
   document.head.appendChild(st);
   return hex;
 }
 try { for (const k of ['mxhair', 'outfit']) { const v = document.documentElement.dataset[k]; if (v && v.startsWith('c-')) colorFx(v.slice(2)); } } catch (e) {}
-export const wdSrc = id => id === 'santa' ? HAT_SRC : WD + id + '.webp' + WDV;
+export const wdSrc = (id, slot) => { if (id === 'santa') return HAT_SRC; const g = slot ? GEO[slot]?.[id] : Object.values(GEO).map(o => o[id]).find(Boolean); return WD + (g ? g[0] : id) + '.webp' + WDV; };
+export const accIds = slot => Object.keys(GEO[slot] || {});
 // Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
+// Oberteil (Hemd, Hoodie …) in der gewählten Pulli-Farbe einfärben
+const outHex = id => { if (!id || id === 'auto') id = document.documentElement.dataset.accent || 'navy'; if (id.startsWith('c-')) return id.slice(2); const a = accentChoices().find(x => (x.id || 'std') === id) || accentChoices().find(x => x.id === 'navy'); return (a ? a.c : '#2a7fe8').slice(1); };
+function tintShirt(el, src) { const im = el.querySelector(`.fz-a-shirt-${src.mxshirt} image`); if (!im) return; const hx = colorFx(outHex(el.classList.contains('wd-own') ? el.dataset.outfit : (document.documentElement.dataset.outfit || ''))); im.style.filter = `url(#fzs-${hx})`; }
 export function fillAcc(el) {
   const src = el.classList.contains('wd-own') ? el.dataset : document.documentElement.dataset;
+  if (src.mxshirt) setTimeout(() => tintShirt(el, src), 0);
   if (src.mxhead === 'santa') el.querySelectorAll('image.fz-xb[data-h]').forEach(im => { im.setAttribute('href', im.dataset.h); im.removeAttribute('data-h'); });
   for (const slot of Object.keys(ACC)) { const v = src['mx' + slot]; if (!v) continue; el.querySelectorAll(`.fz-a-${slot}-${v} image[data-h]`).forEach(im => { im.setAttribute('href', im.dataset.h); im.removeAttribute('data-h'); }); }
 }
 const fillAll = () => document.querySelectorAll('.face').forEach(fillAcc);
-try { new MutationObserver(fillAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mxstyle', 'data-mxhead', 'data-mxeyes', 'data-mxbeard', 'data-mxneck'] }); } catch (e) {}
+try { new MutationObserver(fillAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mxstyle', 'data-mxhead', 'data-mxeyes', 'data-mxbeard', 'data-mxneck', 'data-mxshirt', 'data-outfit'] }); } catch (e) {}
 export function dressFace(el, id) {
   el.dataset.outfit = id || 'std'; if (el.dataset.outfit.startsWith('c-')) colorFx(el.dataset.outfit.slice(2));
   const C = outfitColors(id || 'std');
@@ -88,6 +94,19 @@ const ACC_SVG = (u, only, not) => '<g class="fz-acc">' +
   c += '.face .fz-xb { display: none; }\n';
   c += `${XM} .fz-xb, ${XW} .fz-xb { display: inline; }\n`;
   for (const k of ['.fz-head', '.fz-hair', '.fz-a-head-santa']) c += `${XM} ${k}, ${XW} ${k} { display: none !important; }\n`;
+  c += 'html[data-mxshirt] .face:not(.wd-own) .fz-collar, .face.wd-own[data-mxshirt] .fz-collar { display: none; }\n';
+  // Marie: Bild-Modus (ohne eigene Frisur)
+  const MG = (cond) => `html${cond} .face.fz-marie:not(.wd-own)`, MO = (cond) => `.face.fz-marie.wd-own${cond}`;
+  const both = (cond, tail) => `${MG(cond)} ${tail}, ${MO(cond)} ${tail}`;
+  c += '.face .fz-mi { display: none; }\n';
+  c += both(':not([data-mxstyle]):not([data-mxhead="santa"]):not([data-mxshirt])', '.fz-mi-b') + ' { display: inline; }\n';
+  c += both(':not([data-mxstyle]):not([data-mxhead="santa"])[data-mxshirt]', '.fz-mi-bn') + ' { display: inline; }\n';
+  c += both(':not([data-mxstyle])[data-mxhead="santa"]:not([data-mxshirt])', '.fz-mi-x') + ' { display: inline; }\n';
+  c += both(':not([data-mxstyle])[data-mxhead="santa"][data-mxshirt]', '.fz-mi-xn') + ' { display: inline; }\n';
+  c += both(':not([data-mxstyle])', ':is(.fz-mtop, .fz-mback, .fz-mfront, .fz-head, .fz-a-head-santa)') + ' { display: none !important; }\n';
+  // Marie mit eigener Frisur: ihre gezeichneten Haare weg
+  c += 'html[data-mxstyle] .face.fz-marie:not(.wd-own) :is(.fz-mfront, .fz-mback), .face.fz-marie.wd-own[data-mxstyle] :is(.fz-mfront, .fz-mback) { display: none; }\n';
+  for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face.fz-marie:not(.wd-own) .fz-a-style image, .face.fz-marie.wd-own[data-mxhair="${id}"] .fz-a-style image { filter: url(#fzh-${id}); }\n`;
   // Andere Frisur: die Standard-Haare ausblenden
   c += 'html[data-mxstyle] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own:not(.fz-marie)[data-mxstyle] .fz-hair { display: none; }\n';
   const st = document.createElement('style'); st.textContent = c; document.head.appendChild(st);
@@ -160,6 +179,8 @@ class Face {
     const marie = who === 'marie';
     svg.innerHTML = (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
+        ${ACC_SVG(u, ['shirt'])}
+        ${marie ? MARIE_IMG : ''}
         ${marie ? '' : '<image class="fz-xb" data-h="/tutor/img/max-xmas-base.webp?v=2" x="-1.6" y="-59.8" width="1041.3" height="1041.3"/>'}
         <ellipse class="fz-head" cx="512" cy="492" rx="262" ry="257"/>
         <g class="fz-look">
@@ -179,7 +200,7 @@ class Face {
           ${ACC_SVG(u, ['eyes'])}
         </g>
         ${marie ? MARIE_FRONT(u) : `<image class="fz-hair" href="${HAIR_SRC}" x="162" y="131" width="709" height="399" preserveAspectRatio="none"/>`}
-        ${ACC_SVG(u, null, marie ? ['eyes', 'style', 'beard'] : ['eyes'])}
+        ${ACC_SVG(u, null, marie ? ['eyes', 'beard', 'shirt'] : ['eyes', 'shirt'])}
         <g class="fz-dots"><circle cx="812" cy="158" r="22"/><circle cx="858" cy="112" r="16"/><circle cx="894" cy="74" r="11"/></g>
       </g>` + (marie ? '' : '<circle class="fz-ring-t" cx="512" cy="505" r="400"/><circle class="fz-ring" cx="512" cy="505" r="400" pathLength="100"/>');
     el.replaceChildren(svg);

@@ -33,7 +33,12 @@ export function mountDock() {
   // Kleiderbügel hier raus (unten rechts zu voll) – Kleiderschrank gibt es neben dem großen Max auf Heute, in den Einstellungen und per Rechtsklick auf Max
   // Dezember bis 6. Januar: eigener Knopf links neben Max (Mütze + Bart) – Weihnachts-Max mit Wunschzettel-Fragen
   if (XMAS()) { xmB = h('button', { type: 'button', class: 'xm-fab', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
-    h('img', { src: '/tutor/img/xmas-btn.webp?v=1', alt: '', width: 40, height: 40, decoding: 'async' })); document.body.appendChild(xmB); }
+    h('img', { src: '/tutor/img/xmas-btn.webp?v=1', alt: '', width: 40, height: 40, decoding: 'async' }));
+    // Rechtsklick (lange drücken): Knopf ausblenden – im Max-Menü wieder einschaltbar
+    xmB.addEventListener('contextmenu', e => { e.preventDefault(); import('./xmas.js').then(m => { m.setXmas(false); import('./util.js').then(u => u.toast(L('Weihnachts-Max ist aus. Im Max-Menü (Rechtsklick auf Max) holst du ihn zurück.', 'Christmas Max is off. Bring him back from Max’s menu (right-click Max).'))); }); });
+    document.body.appendChild(xmB);
+    const xmSync = () => { let off = false; try { off = localStorage.getItem('tutor.xmas.off') === '1'; } catch (e) {} xmB.classList.toggle('xm-gone', off); };
+    xmSync(); addEventListener('bm:xmas', xmSync); }
   document.body.appendChild(dock);
   place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)

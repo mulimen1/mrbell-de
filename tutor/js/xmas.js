@@ -45,7 +45,10 @@ const R = [
     ['Mehr Sport', 'Mehr Sport. Bis zum 7. Januar. Ich kenn dich.'],
     ['Reich werden', 'Schritt 1: BWL bestehen. Schritt 2: so werden wie ich. Schritt 1 machen wir jetzt.']]]
 ];
-const KEY = 'tutor.xmas.i';
+const KEY = 'tutor.xmas.i', OFF = 'tutor.xmas.off';
+// Aus = Knopf weg. Automatisch aus, sobald alle 10 Runden gespielt sind; im Max-Menü (Rechtsklick) wieder einschaltbar
+export const xmasOn = () => { try { return localStorage.getItem(OFF) !== '1'; } catch (e) { return true; } };
+export function setXmas(on) { try { on ? localStorage.removeItem(OFF) : localStorage.setItem(OFF, '1'); if (on) localStorage.setItem(KEY, '0'); } catch (e) {} dispatchEvent(new CustomEvent('bm:xmas', { detail: on })); }
 
 const CSS = `
 .xm-card { position: fixed; z-index: 2147483001; width: min(330px, calc(100vw - 24px)); padding: 15px 16px 14px; border-radius: 20px; background: #fffaf3; color: #2a1405; border: 2px solid #d4202c; box-shadow: 0 22px 50px -18px rgba(90,10,10,.55); font: 600 14.5px/1.42 var(--sans, system-ui); animation: xmin .5s cubic-bezier(.34,1.56,.64,1) both; }
@@ -129,7 +132,10 @@ export function playXmas(from = '') {
   function answer(o, a) {
     if (!card) return;
     try { window.BM && window.BM.track('Weihnachts-Max Antwort', `${i + 1}: ${o}`); } catch (e) {}
-    body.replaceChildren(h('p', {}, a), h('button', { type: 'button', class: 'xm-more', onclick: () => { end(); setTimeout(() => playXmas('nochmal'), 380); } }, L('Noch eine Runde', 'Another round')));
+    const last = i === R.length - 1;
+    body.replaceChildren(h('p', {}, a), last ? h('p', { class: 'xm-fin' }, L('Das waren alle 10. Frohe Weihnachten! Der Knopf verschwindet jetzt – im Max-Menü kannst du mich wieder holen.', 'That was all 10. Merry Christmas! The button disappears now – bring me back from Max’s menu.'))
+      : h('button', { type: 'button', class: 'xm-more', onclick: () => { end(); setTimeout(() => playXmas('nochmal'), 380); } }, L('Noch eine Runde', 'Another round')));
+    if (last) setTimeout(() => setXmas(false), 1500);
     place(card, target()); pulse(target(), 'smug', 2200);
     clearTimeout(endT); endT = setTimeout(end, 9000);
   }

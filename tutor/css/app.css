@@ -11700,3 +11700,14 @@ html:not([data-mxhead]) :is(.tn-face, .asst-bub) .face svg, html[data-mxhead="no
 html:root:root:root .modal.tk > .iconbtn.mx { display: grid !important; place-items: center; position: absolute; top: 14px; right: 14px; z-index: 3; width: 36px; height: 36px; border-radius: 50%; background: var(--panel) !important; color: var(--mute) !important; border: 1px solid var(--line) !important; box-shadow: 0 2px 6px rgba(20,30,70,.08); }
 html:root:root:root .modal.tk > .iconbtn.mx:hover { color: var(--ink) !important; }
 .modal.tk .tk-head .tk-urg { margin-right: -36px; }
+.xm-fab.xm-gone { display: none !important; }
+.xm-card .xm-fin { margin-top: 8px; font-size: 13px; color: #1d6b3a; }
+/* Kleiderschrank: zwei kleine Twists – gewähltes Teil mit Häkchen, aktiver Reiter mit Farbverlauf-Strich */
+.wd-t.on::after { content: ""; position: absolute; top: 7px; left: 7px; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #4f9bff, #7b4fe8) center / 100% no-repeat; box-shadow: 0 3px 8px -3px rgba(80,90,230,.8);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E"); }
+.wd-t.on::before { content: ""; position: absolute; top: 12px; left: 11.5px; z-index: 1; width: 8px; height: 4.5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg); }
+.wd-tab { position: relative; }
+.wd-tab.on::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 3px; height: 2.5px; border-radius: 2px; background: linear-gradient(90deg, #4f9bff, #b14be8); }
+html[data-persona="marie"] .wd-tab.on::after { background: linear-gradient(90deg, #ff6fa8, #b14be8); }
+.wd-tabs { flex-wrap: nowrap; overflow-x: auto; }
+.wd-tab { flex: 1 0 auto; }
