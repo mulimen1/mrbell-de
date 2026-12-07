@@ -121,7 +121,13 @@ export function heuteSeite() {
       h('span', { class: 'h5-eye' }, L('Tageschallenge', 'Daily challenge')),
       h('b', {}, challengeStatus() || L('5 Klausurfragen', '5 exam questions')),
       h('small', {}, L('2 Minuten · jeden Tag neu', '2 minutes · new every day')),
-      h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })));
+      h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })),
+      h('span', { class: 'h5-chlos', hidden: true }));
+    // Los-Hinweis auf der Challenge-Karte: „1 Los offen“ (öffnet den Automaten) oder „Gewinn: 1 Teil“
+    import('./los.js').then(LO => { const p = chall.querySelector('.h5-chlos'); const paint = () => { const n = LO.losCount(); p.hidden = false; p.classList.toggle('offen', !!n);
+      p.replaceChildren(h('span', { html: ico('spark') }), n ? (n === 1 ? L('1 Los offen – ziehen', '1 ticket – draw') : L(`${n} Lose offen – ziehen`, `${n} tickets – draw`)) : LO.losToday() ? L('Nächstes Los morgen', 'Next ticket tomorrow') : L('Gewinn: ein Teil für Max', 'Prize: a new item for Max'));
+      p.onclick = n ? e => { e.stopPropagation(); LO.openAutomat(); } : null; };
+      paint(); addEventListener('bm:los', () => chall.isConnected && paint()); }).catch(() => {});
     oben.replaceChildren(hero, chall);
     void faecher;
   };

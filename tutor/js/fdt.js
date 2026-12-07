@@ -82,6 +82,10 @@ export function frageDesTages() {
         h('div', { class: 'fdt-et' }, h('b', {}, SP.ergebnis(r, n)),
           h('small', {}, se >= 2 ? L(`${se} Tage in Folge · morgen kommt die nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt die nächste Challenge.', 'Next challenge tomorrow.')),
           h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') }))));
+      // Belohnung: ein Los pro Tag, egal wie viele richtig waren
+      import('./los.js').then(LO => { LO.earnLos(); const n2 = LO.losCount();
+        el.appendChild(n2 ? h('button', { class: 'fdt-los', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Du hast ein Los gewonnen!', 'You won a ticket!')), h('small', {}, L('Zieh es und schalte ein neues Teil für Max frei', 'Draw it and unlock a new item'))), h('span', { class: 'fdt-losg' }, L('Ziehen', 'Draw')))
+          : h('p', { class: 'fdt-losn' }, L('Dein Los für heute hast du schon gezogen. Morgen gibt’s das nächste.', 'You’ve drawn today’s ticket. Next one tomorrow.'))); }).catch(() => {});
       if (r === n && !reduce()) card.appendChild(h('div', { class: 'fdt-burst gross', style: { left: '50%', top: '40%' } }, ...Array.from({ length: 22 }, (_, j) => h('i', { style: { '--a': (j * 16.4) + 'deg', '--d': (70 + (j % 5) * 22) + 'px' } }))));
       return el;
     }
