@@ -12687,3 +12687,45 @@ html:root:root:root body .qcard .feedback .sol { border-radius: 12px; background
 }
 html:root:root:root body .qcard .qtype { justify-content: flex-start !important; }
 html:root:root:root body .qcard .qtype .tag { margin: 0 !important; order: 0 !important; }
+/* Aufgaben-Karte: alte Gast-Flow-Regeln (lila Leiste, weiße Schrift bei Auswahl) neutralisieren */
+html:root:root:root body .qcard .qtype { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; color: inherit !important; box-shadow: none !important; }
+html:root:root:root body .qcard .opt, html:root:root:root body .qcard .opt.sel, html:root:root:root body .qcard .opt.on { color: var(--bmsInk, var(--ink)) !important; }
+html:root:root:root body .qcard .feedback { box-shadow: none !important; }
+html:root:root:root body .qcard .numrow .field { font-size: 22px !important; padding: 0 20px !important; }
+
+/* ===== Werkzeug-Kacheln in Quiz, Lernpfad usw. (.hub .tile): Karten-Design 5 statt voller Farbfläche ===== */
+.hub .tile { --t1: #5aa2f7; --t2: #1a5fc4; }
+.hub .tile[data-lt="exam"] { --t1: #fb7185; --t2: #be123c; }
+.hub .tile[data-lt="refresh"] { --t1: #f39b52; --t2: #d9601c; }
+.hub .tile[data-lt="path"] { --t1: #7a8cf7; --t2: #3f4fd6; }
+.hub .tile[data-lt="quiz"] { --t1: #9b7cf0; --t2: #5b3fc4; }
+.hub .tile[data-lt="cards"] { --t1: #3fc1c9; --t2: #0e7f8e; }
+.hub .tile[data-lt="board"] { --t1: #5aa2f7; --t2: #1a5fc4; }
+.hub .tile[data-lt="bulb"] { --t1: #f7c948; --t2: #b7791f; }
+html:root:root:root body .hub .tile { overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; min-height: 196px; padding: 22px 22px 22px !important; border-radius: 24px !important; color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 8%, var(--panel)) !important;
+  background: radial-gradient(circle 86px at calc(100% - 26px) calc(100% + 6px), color-mix(in srgb, var(--t1) 42%, var(--panel)) 98.5%, transparent 100%), var(--panel) !important;
+  box-shadow: 0 1px 2px rgba(20,20,60,.04), 0 16px 34px -26px rgba(20,20,60,.4) !important; }
+html:root:root:root body .hub .tile:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--t1) 50%, var(--panel)) !important; box-shadow: 0 24px 44px -26px color-mix(in srgb, var(--t2) 70%, transparent) !important; }
+html:root:root:root body .hub .tile .ti { width: 52px !important; height: 52px !important; border-radius: 16px !important; margin-bottom: 14px !important; background: linear-gradient(145deg, var(--t1), var(--t2)) !important; color: #fff !important; box-shadow: 0 10px 20px -12px var(--t2) !important; }
+html:root:root:root body .hub .tile .ti .ico, html:root:root:root body .hub .tile .ti svg { width: 25px; height: 25px; color: #fff; stroke: currentColor; }
+html:root:root:root body .hub .tile h3 { font: 800 21px/1.15 var(--sans) !important; letter-spacing: -.025em !important; color: var(--ink) !important; }
+html:root:root:root body .hub .tile p { color: color-mix(in srgb, var(--ink) 62%, var(--panel)) !important; font-size: 14.5px !important; line-height: 1.45; max-width: 46ch; padding-right: 40px; }
+html:root:root:root body .hub .tile .foot { color: var(--t2) !important; font: 650 12.5px var(--sans) !important; letter-spacing: 0 !important; padding-right: 56px; }
+html:root:root:root body .hub .tile::after { content: "" !important; position: absolute; right: 16px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; display: block !important;
+  background: var(--t2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center / 18px no-repeat !important;
+  box-shadow: 0 10px 20px -10px var(--t2); transition: transform .2s ease; opacity: 1 !important; inset: auto 16px 16px auto !important; }
+html:root:root:root body .hub .tile:hover::after { transform: translateX(3px); }
+html:root:root:root body .hub .tile[disabled]::after { opacity: .35 !important; }
+html:root:root:root body .hub .tile.dark .ring { background: conic-gradient(var(--t2) calc(var(--p) * 1%), color-mix(in srgb, var(--t1) 22%, var(--panel)) 0) !important; }
+html:root:root:root body .hub .tile.dark .ring > div { background: var(--panel) !important; color: var(--ink) !important; }
+/* Liste „Deine Quizzes/Stapel/Folgen“ */
+html:root:root:root body #view .list .li { border-radius: 18px !important; border: 1px solid color-mix(in srgb, var(--ink) 8%, var(--panel)) !important; background: var(--panel) !important; padding: 14px 16px !important; box-shadow: 0 10px 24px -22px rgba(20,20,60,.45) !important; transition: transform .16s ease, border-color .16s ease !important; }
+html:root:root:root body #view .list .li:hover { transform: translateY(-2px); border-color: color-mix(in srgb, #9b7cf0 45%, var(--panel)) !important; }
+html:root:root:root body #view .list .li > span:first-child { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 13px; background: linear-gradient(145deg, #9b7cf0, #5b3fc4); color: #fff; box-shadow: 0 8px 16px -10px #5b3fc4; }
+html:root:root:root body #view .list .li > span:first-child .ico, html:root:root:root body #view .list .li > span:first-child svg { width: 21px; height: 21px; color: #fff; stroke: currentColor; }
+html:root:root:root body #view .list .li .gr b { font: 750 16.5px var(--sans); letter-spacing: -.015em; }
+html:root:root:root body #view .list .li .tag { background: color-mix(in srgb, #9b7cf0 14%, var(--panel)) !important; color: #5b3fc4 !important; border: 0 !important; border-radius: 999px !important; font: 750 11.5px var(--sans) !important; letter-spacing: .04em; padding: 4px 10px !important; }
+html:root:root:root body #view .list .li .sc { color: #16794a; font: 800 15px var(--sans); }
+html:root:root:root body #view .qz-newb { height: 46px; padding: 0 22px !important; border-radius: 999px !important; border: 0 !important; background: linear-gradient(145deg, #9b7cf0, #5b3fc4) !important; color: #fff !important; font: 750 15px var(--sans) !important; box-shadow: 0 12px 24px -14px #5b3fc4 !important; display: inline-flex; align-items: center; gap: 8px; }
+html:root:root:root body #view .qz-newb .ico { width: 17px; height: 17px; color: #fff; }
