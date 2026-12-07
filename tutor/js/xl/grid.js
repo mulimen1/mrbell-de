@@ -5,14 +5,17 @@
 // in gleichwertige INDEX/VERGLEICH- bzw. SUMMEWENNS-Formeln (lower). In der Zelle steht weiter die Original-Formel.
 import { h } from './dom.js';
 import { DE, colL, colN, split, deFormula } from './core.js';
+import { XL, xt } from './lang.js';
 
 export const MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
 // Funktionsnamen: wie in core.js, dazu die Nachschlagefunktionen, die nur der Trainer kennt (core.js bleibt für die Vorlagen unverändert)
 const DE2 = Object.assign({}, DE, { VLOOKUP: 'SVERWEIS', XLOOKUP: 'XVERWEIS', HLOOKUP: 'WVERWEIS', LOOKUP: 'VERWEIS' });
 const EN = Object.fromEntries(Object.entries(DE2).map(([e, d]) => [d, e]));
 const NOT_EN = new Set(Object.keys(DE2).filter(k => DE2[k] !== k));   // englische Namen, die es im deutschen Excel anders heißt
-const nf = d => new Intl.NumberFormat('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
-const nfg = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4, useGrouping: false });   // Excel-Standardformat: ohne Tausenderpunkte
+const LOC = () => (XL.en ? 'en-GB' : 'de-DE');
+const nf = d => new Intl.NumberFormat(LOC(), { minimumFractionDigits: d, maximumFractionDigits: d });
+const nfgDE = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 4, useGrouping: false }), nfgEN = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 4, useGrouping: false });
+const nfg = { format: x => (XL.en ? nfgEN : nfgDE).format(x) };   // Excel-Standardformat: ohne Tausenderpunkte
 // Echte Excel-Funktionen, die der Trainer nicht rechnet (für eine ehrliche Meldung statt „vertippt?“)
 const REAL_FN = new Set(['DATUM', 'DATE', 'HEUTE', 'TODAY', 'JETZT', 'NOW', 'JAHR', 'YEAR', 'MONAT', 'MONTH', 'TAG', 'DAY', 'TAGE', 'DAYS', 'DATEDIF', 'EDATUM', 'EDATE', 'MONATSENDE', 'EOMONTH', 'NETTOARBEITSTAGE', 'NETWORKDAYS', 'ARBEITSTAG', 'WORKDAY', 'BRTEILJAHRE', 'YEARFRAC', 'WVERWEIS', 'HLOOKUP', 'VERWEIS', 'LOOKUP', 'TEXT', 'LINKS', 'LEFT', 'RECHTS', 'RIGHT', 'TEIL', 'MID', 'LÄNGE', 'LEN', 'GLÄTTEN', 'TRIM', 'GROSS', 'UPPER', 'KLEIN', 'LOWER', 'TEXTVERKETTEN', 'TEXTJOIN', 'VERKETTEN', 'CONCAT', 'WENNS', 'IFS', 'ERSTERWERT', 'SWITCH', 'WENNNV', 'IFNA', 'ANZAHLLEEREZELLEN', 'COUNTBLANK', 'MITTELWERTWENNS', 'AVERAGEIFS', 'MAXWENNS', 'MAXIFS', 'MINWENNS', 'MINIFS', 'RANG', 'RANK', 'RANG.GLEICH', 'RANK.EQ', 'QUANTIL', 'PERCENTILE', 'KÜRZEN', 'TRUNC', 'VRUNDEN', 'MROUND', 'FILTER', 'SORTIEREN', 'SORT', 'EINDEUTIG', 'UNIQUE', 'SEQUENZ', 'SEQUENCE', 'BEREICH.VERSCHIEBEN', 'OFFSET', 'INDIREKT', 'INDIRECT', 'ZEILE', 'ROW', 'SPALTE', 'COLUMN', 'ISTZAHL', 'ISNUMBER', 'ISTFEHLER', 'ISERROR', 'ISTLEER', 'ISBLANK', 'XODER', 'XOR', 'ZUFALLSZAHL', 'RAND', 'ZUFALLSBEREICH', 'RANDBETWEEN', 'GDA', 'GDA2', 'DIA', 'VDB', 'ZINSZ', 'KAPZ', 'ZZR', 'ZINS', 'ZW', 'BW', 'QIKV', 'XINTZINSFUSS', 'XIRR', 'XKAPITALWERT', 'XNPV', 'MITTELWERTWENN', 'AVERAGEIF', 'TEILERGEBNIS', 'SUBTOTAL', 'AGGREGAT', 'AGGREGATE']);
 
@@ -21,7 +24,7 @@ const REF_RE = /^\$?[A-Za-z]{1,2}\$?\d{1,4}(?![A-Za-z0-9(])/;
 export function toEN(src) {
   const s = String(src).replace(/^[=+]/, '');
   let eng = false; for (const m of s.matchAll(/[A-Za-z]+(?=\s*\()/g)) if (NOT_EN.has(m[0].toUpperCase())) eng = true;
-  const commaSep = !s.includes(';') && eng;   // „=SUM(A1,A2)“ englisch – sonst ist das Komma ein Dezimalkomma
+  const commaSep = !s.includes(';') && (eng || XL.en);   // „=SUM(A1,A2)“ englisch – sonst ist das Komma ein Dezimalkomma
   let out = '', i = 0;
   while (i < s.length) {
     const ch = s[i], rest = s.slice(i), prev = s[i - 1] || '';
@@ -42,7 +45,8 @@ export function toEN(src) {
   return out;
 }
 // Anzeige wie im deutschen Excel: Funktionsnamen deutsch, Semikolon, Dezimalkomma, WAHR/FALSCH
-export const toDE = f => { const d = deFormula('=' + f); let out = '', i = 0; while (i < d.length) { if (d[i] === '"') { const j = d.indexOf('"', i + 1); const k = j < 0 ? d.length : j + 1; out += d.slice(i, k); i = k; continue; } const fn = /^(VLOOKUP|XLOOKUP|HLOOKUP|LOOKUP)(?=\()/.exec(d.slice(i)); if (fn && !/[A-Z0-9_.$]/.test(d[i - 1] || '')) { out += DE2[fn[1]]; i += fn[1].length; continue; } const m = /^(TRUE|FALSE)(?![A-Z0-9_.(])/.exec(d.slice(i)); if (m && !/[A-Z0-9_.$]/.test(d[i - 1] || '')) { out += m[1] === 'TRUE' ? 'WAHR' : 'FALSCH'; i += m[1].length; continue; } out += d[i]; i++; } return out; };
+export const toDE = f => XL.en ? '=' + f : toDEx(f);
+const toDEx = f => { const d = deFormula('=' + f); let out = '', i = 0; while (i < d.length) { if (d[i] === '"') { const j = d.indexOf('"', i + 1); const k = j < 0 ? d.length : j + 1; out += d.slice(i, k); i = k; continue; } const fn = /^(VLOOKUP|XLOOKUP|HLOOKUP|LOOKUP)(?=\()/.exec(d.slice(i)); if (fn && !/[A-Z0-9_.$]/.test(d[i - 1] || '')) { out += DE2[fn[1]]; i += fn[1].length; continue; } const m = /^(TRUE|FALSE)(?![A-Z0-9_.(])/.exec(d.slice(i)); if (m && !/[A-Z0-9_.$]/.test(d[i - 1] || '')) { out += m[1] === 'TRUE' ? 'WAHR' : 'FALSCH'; i += m[1].length; continue; } out += d[i]; i++; } return out; };
 
 // ---------- Nachschlage- und Bedingungsfunktionen, die die Engine nicht (richtig) kann ----------
 // SVERWEIS(x; A2:C7; 3; FALSCH) → INDEX(A2:C7; VERGLEICH(x; A2:A7; 0); 3)   (WAHR/fehlt → VERGLEICH-Typ 1 = nächstkleinerer Wert)
@@ -59,7 +63,7 @@ export function lower(f) {
     if (m && !/[A-Z0-9_.$]/.test(f[i - 1] || '')) {
       let d = 0, q = false, j = i + m[1].length;
       for (; j < f.length; j++) { const ch = f[j]; if (ch === '"') q = !q; if (q) continue; if (ch === '(') d++; else if (ch === ')') { d--; if (!d) break; } }
-      if (j >= f.length) throw new LowerError('Da fehlt eine Klammer zu.');
+      if (j >= f.length) throw new LowerError(xt('Da fehlt eine Klammer zu.', 'A closing bracket is missing.'));
       const a = splitArgs(f.slice(i + m[1].length + 1, j)).map(x => lower(x.trim()));
       out += lowerCall(m[1], a); i = j + 1; continue;
     }
@@ -69,19 +73,19 @@ export function lower(f) {
 }
 function lowerCall(n, a) {
   if (n === 'VLOOKUP') {
-    if (a.length < 3 || a.length > 4 || a.some(x => !x)) throw new LowerError('SVERWEIS braucht 3 oder 4 Angaben: Suchwert; Tabelle; Spalte; FALSCH');
-    const R = RANGE_RE.exec(a[1]); if (!R) throw new LowerError('Bei SVERWEIS muss die Tabelle ein Bereich sein, z. B. A2:C7.');
+    if (a.length < 3 || a.length > 4 || a.some(x => !x)) throw new LowerError(xt('SVERWEIS braucht 3 oder 4 Angaben: Suchwert; Tabelle; Spalte; FALSCH', 'VLOOKUP needs 3 or 4 arguments: lookup value, table, column, FALSE'));
+    const R = RANGE_RE.exec(a[1]); if (!R) throw new LowerError(xt('Bei SVERWEIS muss die Tabelle ein Bereich sein, z. B. A2:C7.', 'In VLOOKUP the table must be a range, e.g. A2:C7.'));
     const first = R[1] + R[2] + ':' + R[1] + R[4];
     const mt = a.length < 4 || /^(TRUE|1)$/.test(a[3]) ? '1' : /^(FALSE|0)$/.test(a[3]) ? '0' : 'IF(' + a[3] + ',1,0)';
     return 'INDEX(' + a[1] + ',MATCH(' + a[0] + ',' + first + ',' + mt + '),' + a[2] + ')';
   }
   if (n === 'XLOOKUP') {
-    if (a.length < 3 || a.length > 4 || a.slice(0, 3).some(x => !x)) throw new LowerError(a.length > 4 ? 'Vergleichs- und Suchmodus von XVERWEIS kann der Trainer nicht – nimm drei oder vier Angaben: Suchwert; Suchbereich; Rückgabebereich; wenn nicht gefunden' : 'XVERWEIS braucht mindestens 3 Angaben: Suchwert; Suchbereich; Rückgabebereich');
+    if (a.length < 3 || a.length > 4 || a.slice(0, 3).some(x => !x)) throw new LowerError(a.length > 4 ? xt('Vergleichs- und Suchmodus von XVERWEIS kann der Trainer nicht – nimm drei oder vier Angaben: Suchwert; Suchbereich; Rückgabebereich; wenn nicht gefunden', 'The trainer can’t do XLOOKUP match and search modes – use three or four arguments: lookup value, lookup array, return array, if not found') : xt('XVERWEIS braucht mindestens 3 Angaben: Suchwert; Suchbereich; Rückgabebereich', 'XLOOKUP needs at least 3 arguments: lookup value, lookup array, return array'));
     const base = 'INDEX(' + a[2] + ',MATCH(' + a[0] + ',' + a[1] + ',0))';
     return a.length === 4 && a[3] ? 'IFERROR(' + base + ',' + a[3] + ')' : base;
   }
   // SUMIF
-  if (a.length < 2 || a.length > 3 || !a[0] || !a[1]) throw new LowerError('SUMMEWENN braucht 2 oder 3 Angaben: Bereich; Kriterium; Summe_Bereich');
+  if (a.length < 2 || a.length > 3 || !a[0] || !a[1]) throw new LowerError(xt('SUMMEWENN braucht 2 oder 3 Angaben: Bereich; Kriterium; Summe_Bereich', 'SUMIF needs 2 or 3 arguments: range, criteria, sum_range'));
   let sr = a[2] || a[0];
   const R = RANGE_RE.exec(a[0]) || (CELL_RE.exec(a[0]) && [a[0], CELL_RE.exec(a[0])[1], CELL_RE.exec(a[0])[2], CELL_RE.exec(a[0])[1], CELL_RE.exec(a[0])[2]]);
   const S = RANGE_RE.exec(sr) || (CELL_RE.exec(sr) && [sr, CELL_RE.exec(sr)[1], CELL_RE.exec(sr)[2], CELL_RE.exec(sr)[1], CELL_RE.exec(sr)[2]]);
@@ -136,6 +140,13 @@ export function toggleAbs(text, caret) {
 // Eingabe ohne = : Zahl (deutsch), Prozent, Euro – sonst Text
 export function parseRaw(raw) {
   const t = String(raw).trim(); if (!t) return null;
+  if (XL.en) {   // englisches Excel: 1,234.50 · €12.50 · 12.5%
+    let s = t.replace(/\s/g, ''), fmt; if (/^€|€$/.test(s)) { fmt = 'eur'; s = s.replace(/^€|€$/g, ''); } let pct = false; if (/%$/.test(s)) { pct = true; s = s.replace(/%$/, ''); }
+    if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+    if (/^-?\d+,\d{1,2}$/.test(s)) return { v: t, comma: true };   // „1,50“: im englischen Excel keine Zahl – bleibt Text
+    if (/^-?\d+(\.\d+)?$/.test(s)) { const n = +s; return pct ? { v: n / 100, fmt: 'pct' } : { v: n, fmt }; }
+    return { v: t };
+  }
   let s = t.replace(/\s/g, ''), fmt; if (/€$/.test(s)) { fmt = 'eur'; s = s.replace(/€$/, ''); } let pct = false; if (/%$/.test(s)) { pct = true; s = s.replace(/%$/, ''); }
   if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, '');
   s = s.replace(',', '.');
@@ -146,12 +157,12 @@ export function parseRaw(raw) {
 const ERR = { '#DIV/0!': '#DIV/0!', '#NAME?': '#NAME?', '#VALUE!': '#WERT!', '#REF!': '#BEZUG!', '#NUM!': '#ZAHL!', '#N/A': '#NV', '#ERROR!': '#FEHLER!', '#NULL!': '#NULL!' };
 export function display(v, fmt) {
   if (v == null || v === '') return '';
-  if (typeof v === 'object' && v.error) return ERR[v.error] || v.error;
-  if (typeof v === 'boolean') return v ? 'WAHR' : 'FALSCH';
+  if (typeof v === 'object' && v.error) return XL.en ? v.error : (ERR[v.error] || v.error);
+  if (typeof v === 'boolean') return XL.en ? (v ? 'TRUE' : 'FALSE') : (v ? 'WAHR' : 'FALSCH');
   if (typeof v === 'number') {
     if (!isFinite(v)) return '#ZAHL!'; const x = Math.abs(v) < 5e-10 ? 0 : v;
-    if (fmt === 'eur') return nf(2).format(x) + ' €';
-    if (fmt === 'pct') return nf(2).format(x * 100) + ' %';
+    if (fmt === 'eur') return XL.en ? (x < 0 ? '-€' : '€') + nf(2).format(Math.abs(x)) : nf(2).format(x) + ' €';
+    if (fmt === 'pct') return nf(2).format(x * 100) + (XL.en ? '%' : ' %');
     if (fmt === 'num') return nf(2).format(x);
     return nfg.format(x);
   }
@@ -209,14 +220,14 @@ export class Grid {
     const tb = h('tbody'); this.td = {};
     for (let r = 1; r <= this.rows; r++) { const tr = h('tr', {}, h('th', { class: 'xt-rh', 'data-r': r }, String(r))); for (let c = 1; c <= this.cols; c++) { const ref = colL(c) + r; const td = h('td', { 'data-ref': ref }); this.td[ref] = td; tr.append(td); } tb.append(tr); }
     t.append(cg, h('thead', {}, hr), tb);
-    this.selBox = h('div', { class: 'xt-sel' }, this.fh = h('div', { class: 'xt-fh', title: 'Ausfüllkästchen – ziehen oder doppelklicken' }));
+    this.selBox = h('div', { class: 'xt-sel' }, this.fh = h('div', { class: 'xt-fh', title: xt('Ausfüllkästchen – ziehen oder doppelklicken', 'Fill handle – drag or double-click') }));
     this.ants = h('div', { class: 'xt-ants', hidden: true }); this.tgt = h('div', { class: 'xt-tgt', hidden: true }); this.prev = h('div', { class: 'xt-prev', hidden: true }); this.refLayer = h('div', { class: 'xt-refs' });
     this.inner = h('div', { class: 'xt-inner' }, t, this.refLayer, this.tgt, this.ants, this.prev, this.selBox);
     this.scroll = h('div', { class: 'xt-scroll' }, this.inner);
     this.nameBox = h('span', { class: 'xt-nb' }, 'A1'); this.fxBox = h('div', { class: 'xt-fx' });
     this.msg = h('div', { class: 'xt-msg', hidden: true, role: 'status' });
     this.sr = h('div', { class: 'xt-sr', 'aria-live': 'polite', 'aria-atomic': 'true' });
-    this.el = h('div', { class: 'xt-grid', tabindex: 0, role: 'application', 'aria-roledescription': 'Tabelle', 'aria-label': 'Tabelle. Pfeiltasten bewegen, tippen schreibt in die markierte Zelle, Enter bestätigt.' },
+    this.el = h('div', { class: 'xt-grid', tabindex: 0, role: 'application', 'aria-roledescription': xt('Tabelle', 'Spreadsheet'), 'aria-label': xt('Tabelle. Pfeiltasten bewegen, tippen schreibt in die markierte Zelle, Enter bestätigt.', 'Spreadsheet. Arrow keys move, typing writes into the selected cell, Enter confirms.') },
       h('div', { class: 'xt-fbar' }, this.nameBox, h('i', { 'aria-hidden': 'true' }, 'fx'), this.fxBox), this.scroll, this.msg, this.sr);
     this.table = t; this.bind();
   }
@@ -299,14 +310,15 @@ export class Grid {
       if (unk || circ || (v && v.error === '#ERROR!') || (v && v.error === '#NAME?')) {
         const name = unk && /: (.+)$/.exec(unk.msg); const n = name ? name[1].split(',')[0].trim() : '';
         const de = DE2[n] || n;
-        this.showMsg(circ ? 'Die Formel zeigt auf sich selbst (Zirkelbezug) – nimm andere Zellen.' : unk ? (REAL_FN.has(n) || REAL_FN.has(de) ? `„${de}“ gibt es im echten Excel, im Trainer aber nicht – für diese Aufgabe brauchst du sie nicht.` : `„${de}“ kennt Excel nicht – vertippt?`) : 'Die Formel kann Excel so nicht lesen – fehlt eine Klammer, ein Semikolon oder ein Rechenzeichen?', 'bad');
+        const nm = XL.en ? n : de;
+        this.showMsg(circ ? xt('Die Formel zeigt auf sich selbst (Zirkelbezug) – nimm andere Zellen.', 'The formula refers to itself (circular reference) – use other cells.') : unk ? (REAL_FN.has(n) || REAL_FN.has(de) ? xt(`„${nm}“ gibt es im echten Excel, im Trainer aber nicht – für diese Aufgabe brauchst du sie nicht.`, `“${nm}” exists in real Excel but not in the trainer – you don't need it for this task.`) : xt(`„${nm}“ kennt Excel nicht – vertippt?`, `Excel doesn't know “${nm}” – a typo?`)) : xt('Die Formel kann Excel so nicht lesen – fehlt eine Klammer, ein Semikolon oder ein Rechenzeichen?', 'Excel can’t read this formula – is a bracket, comma or operator missing?'), 'bad');
         this.emit({ t: 'badformula', ref, raw }); return false;
       }
     }
     this.snap();
     const before = this.cells[ref] && this.cells[ref].fmt;
     this.setRawIn(ref, raw);
-    if (!/^[=+]/.test(raw)) { const pr = parseRaw(raw); if (pr && pr.dot) this.showMsg('Dezimalzahlen schreibt man im deutschen Excel mit Komma: ' + raw.trim().replace('.', ',') + '. Mit Punkt erkennt Excel darin keine Dezimalzahl.', 'bad'); }
+    if (!/^[=+]/.test(raw)) { const pr = parseRaw(raw); if (pr && pr.dot && !XL.en) this.showMsg('Dezimalzahlen schreibt man im deutschen Excel mit Komma: ' + raw.trim().replace('.', ',') + '. Mit Punkt erkennt Excel darin keine Dezimalzahl.', 'bad'); if (pr && pr.comma && XL.en) this.showMsg('In English Excel decimals use a point: ' + raw.trim().replace(',', '.') + '. With a comma Excel doesn’t see a number.', 'bad'); }
     this.inherit(ref, before);
     this.endEdit(); this.recalc();
     this.emit({ t: 'commit', ref, raw, how, f: this.fx(ref) });
@@ -374,13 +386,13 @@ export class Grid {
   }
   fillDbl() {
     const R = this.rect; let side = R.c1 > 1 && this.filled(R.c1 - 1, R.r2 + 1) ? R.c1 - 1 : R.c2 < this.cols && this.filled(R.c2 + 1, R.r2 + 1) ? R.c2 + 1 : 0;
-    if (!side) { this.showMsg('Doppelklick füllt bis zum Ende der Daten in der Spalte daneben – da ist gerade keine.', ''); return; }
+    if (!side) { this.showMsg(xt('Doppelklick füllt bis zum Ende der Daten in der Spalte daneben – da ist gerade keine.', 'Double-click fills down to the end of the data in the column next to it – there isn’t any right now.'), ''); return; }
     let end = R.r2; while (end + 1 <= this.rows && this.filled(side, end + 1)) end++;
     const keepA = colL(R.c1) + R.r1; this.fillTo(R, 'down', end, 'filldbl'); this.anc = keepA; this.select(colL(R.c2) + end, keepA, 'fill');
   }
   copy(cut) { const R = this.rect; this.clip = { rect: R, cut: !!cut, data: this.cellsIn(R).map(ref => [ref, this.cells[ref] ? JSON.parse(JSON.stringify(this.cells[ref])) : null]) }; this.paintSel(); this.emit({ t: cut ? 'cut' : 'copy', range: this.range }); }
   paste() {
-    const C = this.clip; if (!C) { this.showMsg('Erst kopieren (' + (MAC ? '⌘' : 'Strg') + ' + C), dann einfügen.', ''); return; }
+    const C = this.clip; if (!C) { this.showMsg(xt('Erst kopieren (' + (MAC ? '⌘' : 'Strg') + ' + C), dann einfügen.', 'Copy first (' + (MAC ? '⌘' : 'Ctrl') + ' + C), then paste.'), ''); return; }
     const R = this.rect, h0 = C.rect.r2 - C.rect.r1 + 1, w0 = C.rect.c2 - C.rect.c1 + 1;
     const th = (R.r2 - R.r1 + 1) % h0 === 0 ? R.r2 - R.r1 + 1 : h0, tw = (R.c2 - R.c1 + 1) % w0 === 0 ? R.c2 - R.c1 + 1 : w0;
     this.snap(); const map = Object.fromEntries(C.data);
@@ -398,12 +410,13 @@ export class Grid {
   toggleBold() { this.snap(); const on = !this.bold(this.act); this.cellsIn(this.rect).forEach(ref => { const c = this.cells[ref] || (this.cells[ref] = { raw: '' }); c.b = on; }); this.recalc(); this.emit({ t: 'bold', on, range: this.range }); }
   autosum() {
     const p = split(this.act); let r = p.r - 1; const num = (c, rr) => { const x = this.cells[colL(c) + rr]; const v = x ? (x.f != null ? this.values[colL(c) + rr] : x.v) : undefined; return typeof v === 'number'; };
-    let txt = '=SUMME()', a = null, b = null;
+    const SN = XL.en ? '=SUM(' : '=SUMME(', SL = SN.length;
+    let txt = SN + ')', a = null, b = null;
     if (r >= 1 && num(p.c, r)) { const end = r; while (r - 1 >= 1 && num(p.c, r - 1)) r--; a = colL(p.c) + r; b = colL(p.c) + end; }
     else { let c = p.c - 1; if (c >= 1 && num(c, p.r)) { const end = c; while (c - 1 >= 1 && num(c - 1, p.r)) c--; a = colL(c) + p.r; b = colL(end) + p.r; } }
     this.emit({ t: 'autosum', ref: this.act });
-    if (a) { txt = '=SUMME(' + a + ':' + b + ')'; this.startEdit(txt, 'enter'); const s = 7, e = 7 + (a + ':' + b).length; this.edit.pt = { a, c: b, s, e }; this.edit.input.setSelectionRange(e, e); this.paintRefs(); }
-    else { this.startEdit(txt, 'enter'); this.edit.input.setSelectionRange(7, 7); }
+    if (a) { txt = SN + a + ':' + b + ')'; this.startEdit(txt, 'enter'); const s = SL, e = SL + (a + ':' + b).length; this.edit.pt = { a, c: b, s, e }; this.edit.input.setSelectionRange(e, e); this.paintRefs(); }
+    else { this.startEdit(txt, 'enter'); this.edit.input.setSelectionRange(SL, SL); }
   }
 
   // ---- Eingaben ----

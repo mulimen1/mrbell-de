@@ -132,7 +132,7 @@ export async function toXlsx({ title, file, sheet, values, explain }) {
   ws.getRow(1).height = 30;
   const { rows } = bounds(sheet.cells);
   const foot = ws.getCell('A' + (rows + 2)); foot.value = 'Erstellt mit BWL Max · bwlmax.de · Blaue Felder ausfüllen, alles andere rechnet Excel.'; foot.font = { size: 9, italic: true, color: { argb: GREY } };
-  await ws.protect('', { selectLockedCells: true, selectUnlockedCells: true, formatColumns: true, formatRows: true, formatCells: false });
+  // Kein Blattschutz: die Datei gehört dir – Formeln, Texte und Layout darfst du in Excel frei bearbeiten (blaue Felder = Eingaben)
 
   // Zweites Blatt: So rechnet die Datei
   const ex = wb.addWorksheet('So rechnet die Datei', { properties: { tabColor: { argb: NAVY } }, views: [{ showGridLines: false }] });

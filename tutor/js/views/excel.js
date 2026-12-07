@@ -2,7 +2,7 @@
 // und ein Generator, der aus der Aufgabe eine Tabelle baut – jede Formel wird vor dem Download im Browser nachgerechnet.
 import { vertrauenBtn } from '../vertrauen.js';
 import { h, ico, toast, ls } from '../util.js';
-import { L } from '../i18n.js';
+import { L, EN as UI_EN } from '../i18n.js';
 import { getAccount, ask } from '../api.js';
 import { TEMPLATES, CATS, byId } from '../xl/templates.js';
 import * as XLT from '../xl/templates.js';
@@ -55,7 +55,7 @@ export function render(root, { arg = '' } = {}) {
   const body = h('div', { class: 'xl-body' });
   wrap.append(head, tabs, body, h('p', { class: 'foot-tm' }, TM));
   if (tpl) openTemplate(body, tpl);
-  else if (tab === 'train') { body.append(h('p', { class: 'xl-sub' }, L('Excel wird geladen …', 'Loading Excel …'))); Promise.all([import('../xl/trainer.js'), import('../face.js')]).then(([m, F]) => m.trainer(body, { app: true, key: 'tutor.xltrain', face: F.face, toast, track: (a, b) => { if (window.BM) window.BM.track(a, b); }, tplHref: id => '#/app/excel/' + id, full: (el, on) => { const w = el.closest('.xl'); if (w) w.classList.toggle('xt-full', on); if (on) scrollTo({ top: 0, behavior: 'smooth' }); } })).catch(() => body.replaceChildren(h('p', {}, L('Der Trainer konnte nicht geladen werden – bitte neu laden.', 'Could not load the trainer – please reload.')))); }
+  else if (tab === 'train') { body.append(h('p', { class: 'xl-sub' }, L('Excel wird geladen …', 'Loading Excel …'))); Promise.all([import('../xl/trainer.js'), import('../face.js'), import('../xl/lang.js'), EN ? import('../xl/lessons-en.js') : null]).then(([m, F, XG, LE]) => { XG.setXlEn(EN); return m.trainer(body, { app: true, key: 'tutor.xltrain', lessons: LE || undefined, face: F.face, toast, track: (a, b) => { if (window.BM) window.BM.track(a, b); }, tplHref: id => '#/app/excel/' + id, full: (el, on) => { const w = el.closest('.xl'); if (w) w.classList.toggle('xt-full', on); if (on) scrollTo({ top: 0, behavior: 'smooth' }); } }); }).catch(() => body.replaceChildren(h('p', {}, L('Der Trainer konnte nicht geladen werden – bitte neu laden.', 'Could not load the trainer – please reload.')))); }
   else gallery(body);
 }
 
@@ -114,23 +114,30 @@ function openTemplate(body, t) {
   document.title = t.title + ' · Excel · BWL Max';
   const back = h('a', { class: 'xl-back', href: '#/app/excel' }, h('span', { html: ico('left') }), L('Alle Vorlagen', 'All templates'));
   const sv = sheetView(t.build(), { title: t.title, file: t.file, keys: t.key, src: 'Vorlage', tid: t.id });
-  if (!getAccount() || xlOpen(t.id)) { body.append(back, sv); return; }
+  if (xlOpen(t.id)) { body.append(back, sv); return; }
+  if (!getAccount()) {
+    const gcard = h('div', { class: 'xl-lockcard' },
+      h('span', { class: 'tkp-badge' }, h('span', { html: ico('lock') }), L('Mit kostenlosem Konto', 'With a free account')),
+      h('h2', {}, L(`${XL_FREE} Vorlagen gratis aussuchen`, `Pick ${XL_FREE} templates for free`)),
+      h('p', {}, L(`Mit kostenlosem Konto suchst du dir ${XL_FREE} Vorlagen aus – die gehören dann dauerhaft dir: ausfüllen, rechnen lassen, herunterladen. Alle ${TEMPLATES.length} gibt's mit dem Semesterticket.`, `With a free account you pick ${XL_FREE} templates – they're yours for good: fill in, calculate, download. All ${TEMPLATES.length} come with the semester ticket.`)),
+      h('div', { class: 'lp-b' }, h('button', { class: 'btn primary lg', type: 'button', onclick: () => import('../account.js').then(m => m.openLogin({ why: 'Excel-Vorlage' })).then(() => { if (getAccount()) { body.replaceChildren(); openTemplate(body, t); } }) }, L('Kostenloses Konto · 30 Sekunden', 'Free account · 30 seconds'))));
+    body.append(back, h('div', { class: 'xl-lockwrap' }, h('div', { class: 'xl-lockbg', inert: '', 'aria-hidden': 'true' }, sv), gcard));
+    return;
+  }
   const left = Math.max(0, XL_FREE - xlMine().length);
   const err = h('p', { class: 'xl-lerr', role: 'alert' });
   const unlock = h('button', { class: 'btn primary lg', type: 'button', onclick: async () => {
     unlock.disabled = true; err.textContent = '';
     try { await ask('xl', { opts: { tpl: t.id, unlock: true } }); toast(L(`„${t.title}“ gehört jetzt dir ✓`, `“${t.title}” is yours now ✓`)); body.replaceChildren(); openTemplate(body, t); }
     catch (e) { unlock.disabled = false; if (e && e.code === 'cap') { const { apiError } = await import('../ui.js'); return apiError(e); } err.textContent = e && e.message || L('Das hat nicht geklappt.', 'That didn’t work.'); }
-  } }, h('span', { html: ico('lock') }), L(`Download gratis freischalten · noch ${left} von ${XL_FREE}`, `Unlock download for free · ${left} of ${XL_FREE} left`));
+  } }, h('span', { html: ico('lock') }), L(`Gratis freischalten · noch ${left} von ${XL_FREE}`, `Unlock for free · ${left} of ${XL_FREE} left`));
   const card = h('div', { class: 'xl-lockcard' },
-    h('span', { class: 'tkp-badge' }, h('span', { html: ico('lock') }), left ? L('Download noch nicht freigeschaltet', 'Download not unlocked yet') : L('Semesterticket', 'Semester ticket')),
-    h('h2', {}, left ? L('Als Excel-Datei mitnehmen?', 'Take it home as an Excel file?') : L('Download aller Vorlagen mit dem Semesterticket', 'Download all templates with the semester ticket')),
-    h('p', {}, left ? L(`Bearbeiten und rechnen kannst du hier frei. Als Excel-Datei herunterladen: ${XL_FREE} Vorlagen suchst du dir gratis aus, alle ${TEMPLATES.length} gibt's mit dem Semesterticket.`, `Editing and calculating here is free. To download as an Excel file: pick ${XL_FREE} templates for free, all ${TEMPLATES.length} come with the semester ticket.`) : L(`Bearbeiten und rechnen kannst du hier frei. Deine ${XL_FREE} Gratis-Downloads sind vergeben – mit dem Semesterticket lädst du alle ${TEMPLATES.length} herunter.`, `Editing and calculating here is free. Your ${XL_FREE} free downloads are used – with the semester ticket you can download all ${TEMPLATES.length}.`)),
+    h('span', { class: 'tkp-badge' }, h('span', { html: ico('lock') }), left ? L('Noch nicht freigeschaltet', 'Not unlocked yet') : L('Semesterticket', 'Semester ticket')),
+    h('h2', {}, left ? L('Diese Vorlage freischalten?', 'Unlock this template?') : L('Alle Vorlagen mit dem Semesterticket', 'All templates with the semester ticket')),
+    h('p', {}, left ? L(`Du kannst dir ${XL_FREE} Vorlagen gratis aussuchen – sie gehören dann dauerhaft dir. Alle ${TEMPLATES.length} gibt's mit dem Semesterticket.`, `You can pick ${XL_FREE} templates for free – they're yours for good. All ${TEMPLATES.length} come with the semester ticket.`) : L(`Deine ${XL_FREE} freien Vorlagen sind vergeben. Mit dem Semesterticket nutzt du alle ${TEMPLATES.length} – ausfüllen, rechnen lassen, herunterladen.`, `Your ${XL_FREE} free templates are taken. With the semester ticket you get all ${TEMPLATES.length} – fill in, calculate, download.`)),
     h('div', { class: 'lp-b' }, left ? unlock : null, h('button', { class: 'btn lg' + (left ? '' : ' primary'), type: 'button', onclick: openTicket }, left ? L(`Alle ${TEMPLATES.length} mit Ticket`, `All ${TEMPLATES.length} with a ticket`) : L('Semesterticket holen · 39 €', 'Get the semester ticket · €39'))),
     err);
-  // Bearbeiten und live rechnen ist für alle frei – freischalten (3 gratis / Ticket) gilt nur für den Download als Excel-Datei
-  card.classList.add('xl-lockslim');
-  body.append(back, card, sv);
+  body.append(back, h('div', { class: 'xl-lockwrap' }, h('div', { class: 'xl-lockbg', inert: '', 'aria-hidden': 'true' }, sv), card));
 }
 
 // ---------- Tabellen-Vorschau (wie Excel, live gerechnet) ----------
