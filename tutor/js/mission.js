@@ -34,6 +34,7 @@ import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
 import { getNick, nextSpruch } from './nick.js';
+import { thoughtFor } from './thoughts.js';
 import * as SP from './sprueche.js';
 import { S, onChange } from './state.js';
 import { reife } from './reife.js';
@@ -73,7 +74,7 @@ function weiter(nx) {
 // darunter deine Fächer (volle Farbe, Datei draufziehen) und die Lerntools. Keine Dauer-Animationen (flüssiges Scrollen).
 export function heuteSeite() {
   const box = h('div', { class: 'h5' });
-  let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
+  let spruch = ''; try { spruch = thoughtFor(); } catch (e) {}   // oben die frechen Max-Sprüche
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
   box.append(kopf, oben, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
@@ -88,7 +89,7 @@ export function heuteSeite() {
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
-      h('div', { class: 'h5-mw' }, h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: e => { try { spruch = nextSpruch(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; try { e.currentTarget.querySelector('.face').__face.pulse('happy', 1400); } catch (x) {} } }, heroFace()),
+      h('div', { class: 'h5-mw' }, h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: e => { try { spruch = thoughtFor(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; try { e.currentTarget.querySelector('.face').__face.pulse('happy', 1400); } catch (x) {} } }, heroFace()),
         h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) })),
       h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit

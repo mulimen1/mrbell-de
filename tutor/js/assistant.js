@@ -2021,18 +2021,23 @@ export function mountAssistant() {
   function showQuip() {
     if (cfg.quips !== false && root.classList.contains('landtop')) { clearTimeout(quipT); quipT = setTimeout(showQuip, 3000); return; }
     if (document.documentElement.classList.contains('xm-on') || cfg.quips === false || (learningNow() && !document.querySelector('.h5, .hb')) || open || tourActive() || !isAssistantEnabled() || document.hidden || root.classList.contains('covered') || root.classList.contains('nobub') || document.querySelector('body > .modal-bg, body > .voice')) return planQuip();
+    // Auf „Heute“ spricht Max oben in seiner großen Sprechblase – unten rechts bleibt es ruhig
+    const top = (() => { const t = document.querySelector('#view .h5 .h5-sp'); return t && t.getClientRects().length ? t : null; })();
+    const putTop = (kids, mood = 'smug') => { top.classList.add('h5-quip'); top.replaceChildren(...kids); try { top.animate([{ opacity: 0, transform: 'translateY(6px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch (e) {} try { document.querySelector('#view .h5-maxf')?.__face?.pulse(mood, 1400); } catch (e) {} };
     // Kleiderschrank-Teaser: als dritter Spruch, höchstens alle 4 Tage, insgesamt 4×, nicht wer schon ein Outfit trägt
     if (quipN === 2 && wdTease()) {
       const go = e => { e.stopPropagation(); hideQuipNow(); import('./wardrobe.js').then(m => m.openWardrobe('spruch')); };
       quip.replaceChildren(h('p', {}, L('Psst. Ich hab neue Klamotten. Krone, Goldkette, pinke Haare. Willst du mich umziehen?', 'Psst. I got new clothes. Crown, gold chain, pink hair. Want to dress me up?')),
         h('div', { class: 'q-r' }, h('button', { class: 'chip', type: 'button', onclick: go }, L('Zeig her', 'Show me')), h('button', { class: 'chip', type: 'button', onclick: e => { e.stopPropagation(); hideQuip(); } }, L('Später', 'Later'))),
         h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); hideQuip(); } }));
+      if (top) { putTop([h('span', {}, L('Psst. Ich hab neue Klamotten. Krone, Goldkette, pinke Haare. Willst du mich umziehen?', 'Psst. I got new clothes. Crown, gold chain, pink hair. Want to dress me up?')), h('span', { class: 'q-r' }, h('button', { class: 'chip', type: 'button', onclick: go }, L('Zeig her', 'Show me')))]); quipN++; return planQuip(); }
       quip.hidden = false; quipN++; root.classList.add('quipping'); bf.pulse('smug', 1400);
       clearTimeout(quipHide); quipHide = setTimeout(hideQuip, 12000);
       return planQuip();
     }
     // Abwechselnd: Spaßfrage zum Antippen – oder einfach ein Spruch (Rich-Kid, provokant, nie gemein)
     if (quipN % 2 === 1) {
+      if (top) { putTop([h('span', {}, thoughtFor())]); quipN++; return planQuip(); }
       quip.replaceChildren(h('p', { class: 'q-sp' }, thoughtFor()), h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); quipZu++; hideQuip(); } }));
       quip.hidden = false; quipN++; root.classList.add('quipping'); bf.pulse('smug', 1400);
       clearTimeout(quipHide); quipHide = setTimeout(hideQuip, 7500);
@@ -2051,6 +2056,13 @@ export function mountAssistant() {
           h('small', {}, L(`${v} % haben das auch gewählt.`, `${v} % picked that too.`) + ' ' + pick(VERDICT[tier]))));
       }
       quip.replaceChildren(...kids); bf.pulse('happy', 1200); clearTimeout(quipHide); quipHide = setTimeout(hideQuip, pct ? 6500 : 4500); };
+    if (top) {
+      const replyTop = i => { quipZu = 0; try { window.BM && window.BM.track('Spaßfrage beantwortet', opts[i]); } catch (e) {}
+        const v = pct?.[i] ? Math.max(3, Math.min(97, pct[i] + Math.round(Math.random() * 4 - 2))) : 0, tier = v >= 60 ? 'npc' : v <= 30 ? 'rare' : 'mid';
+        putTop([h('span', {}, ans[i]), v ? h('small', { class: 'q-tsub' }, L(`${v} % haben das auch gewählt.`, `${v} % picked that too.`) + ' ' + pick(VERDICT[tier])) : null].filter(Boolean), 'happy'); };
+      putTop([h('span', {}, q), h('span', { class: 'q-r' }, opts.map((o, i) => h('button', { class: 'chip', type: 'button', onclick: e => { e.stopPropagation(); replyTop(i); } }, o)))]);
+      quipN++; return planQuip();
+    }
     quip.replaceChildren(h('p', {}, q), h('div', { class: 'q-r' }, opts.map((o, i) => h('button', { class: 'chip', type: 'button', onclick: e => { e.stopPropagation(); reply(i); } }, o))),
       h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); quipZu++; hideQuip(); } }));
     quip.hidden = false; quipN++; root.classList.add('quipping'); bf.pulse('smug', 1400);
