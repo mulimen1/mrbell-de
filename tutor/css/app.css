@@ -11711,3 +11711,20 @@ html:root:root:root .modal.tk > .iconbtn.mx:hover { color: var(--ink) !important
 html[data-persona="marie"] .wd-tab.on::after { background: linear-gradient(90deg, #ff6fa8, #b14be8); }
 .wd-tabs { flex-wrap: nowrap; overflow-x: auto; }
 .wd-tab { flex: 1 0 auto; }
+/* Bezahlen: schwarz-weiß, edel – Knöpfe tiefschwarz mit Glanzkante und Lichtstreif (Dunkelmodus: weiß) */
+:root { --pay-btn: linear-gradient(180deg, #3a3a40 0%, #18181b 48%, #050506 100%); --pay-ink: #fff; --pay-glow: 0 18px 36px -16px rgba(0,0,0,.65); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pay-btn: linear-gradient(180deg, #ffffff 0%, #ececf0 55%, #d4d4d8 100%); --pay-ink: #0b0b0f; --pay-glow: 0 18px 36px -16px rgba(255,255,255,.25); } }
+:root[data-theme="dark"] { --pay-btn: linear-gradient(180deg, #ffffff 0%, #ececf0 55%, #d4d4d8 100%); --pay-ink: #0b0b0f; --pay-glow: 0 18px 36px -16px rgba(255,255,255,.25); }
+html:root:root:root:root:root:root:root:root body .modal.tk .btn.tk-go, html[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body .modal.tk .btn.tk-go {
+  background: var(--pay-btn) !important; background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.22) 50%, transparent 64%), var(--pay-btn) !important; background-size: 260% 100%, 100% 100% !important; background-repeat: no-repeat !important;
+  color: var(--pay-ink) !important; text-shadow: none !important; border: 0 !important; letter-spacing: .01em;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.35), var(--pay-glow) !important; }
+html:root:root:root:root:root:root:root:root body .modal.tk .btn.tk-go :is(.ico, svg), html[data-nv][data-nv][data-nv][data-nv][data-nv][data-nv][data-nv][data-nv] body .modal.tk .btn.tk-go :is(.ico, svg) { color: var(--pay-ink) !important; }
+/* Zusammenfassung im Bezahlschritt: neutral statt orange */
+.modal.tk .tk-sum { background: var(--panel); border: 1.5px solid var(--ink); box-shadow: 0 10px 24px -18px rgba(0,0,0,.4); }
+.modal.tk .tk-sum .tk-dot { border-color: var(--ink); box-shadow: inset 0 0 0 4px var(--panel), inset 0 0 0 10px var(--ink); background: var(--panel); }
+.modal.tk .tk-sum .tk-perf { border-left-color: var(--line); }
+.modal.tk .tk-sum .tk-perf::before, .modal.tk .tk-sum .tk-perf::after { display: none; }
+.modal.tk .tk-sum .tk-preis b { color: var(--ink); -webkit-text-fill-color: currentColor; background: none; }
+.modal.tk .tk-ok:has(input:checked) .tk-box { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.modal.tk .tk-ok:has(input:focus-visible) .tk-box, .modal.tk .tk-ok.nudge .tk-box { outline-color: var(--ink); border-color: var(--ink); }

@@ -144,7 +144,10 @@ export async function openAbo({ ticket = 'semester' } = {}) {
       const Stripe = await loadStripe();
       stripe = Stripe(PK, { locale: document.documentElement.lang === 'en' ? 'en' : 'de' });
       const d = dark();
-      elements = stripe.elements({ clientSecret: st.clientSecret, appearance: { theme: d ? 'night' : 'stripe', variables: { colorPrimary: '#f2701d', colorBackground: d ? '#1d140e' : '#fffaf3', colorText: d ? '#fff1e3' : '#1b1510', colorTextSecondary: d ? '#c9ae92' : '#7a6650', borderRadius: '14px', fontFamily: 'Geist, -apple-system, Segoe UI, Helvetica, Arial, sans-serif', spacingUnit: '4px' } } });
+      elements = stripe.elements({ clientSecret: st.clientSecret, appearance: { theme: d ? 'night' : 'stripe', variables: { colorPrimary: d ? '#ffffff' : '#0b0b0f', colorBackground: d ? '#141416' : '#ffffff', colorText: d ? '#f4f4f5' : '#0b0b0f', colorTextSecondary: d ? '#a1a1aa' : '#6b7280', colorTextPlaceholder: d ? '#71717a' : '#a1a1aa', colorDanger: '#e5484d', borderRadius: '12px', fontFamily: 'Geist, -apple-system, Segoe UI, Helvetica, Arial, sans-serif', spacingUnit: '4px', iconColor: d ? '#d4d4d8' : '#3f3f46' },
+        rules: { '.Input': { border: d ? '1px solid #2a2a2e' : '1px solid #e4e4e7', boxShadow: 'none' }, '.Input:focus': { border: d ? '1px solid #ffffff' : '1px solid #0b0b0f', boxShadow: d ? '0 0 0 3px rgba(255,255,255,.12)' : '0 0 0 3px rgba(11,11,15,.08)' },
+          '.Tab': { border: d ? '1px solid #2a2a2e' : '1px solid #e4e4e7', boxShadow: 'none', backgroundColor: d ? '#141416' : '#ffffff' }, '.Tab--selected': { border: d ? '1.5px solid #ffffff' : '1.5px solid #0b0b0f', boxShadow: 'none', backgroundColor: d ? '#1c1c20' : '#fafafa' },
+          '.Tab--selected .TabIcon, .Tab--selected .TabLabel': { color: d ? '#ffffff' : '#0b0b0f' }, '.Label': { fontWeight: '600' } } } });
       const el = elements.create('payment', { layout: 'tabs' });
       pe.replaceChildren(); el.mount(pe);
       el.on('ready', () => { btn.disabled = false; });
