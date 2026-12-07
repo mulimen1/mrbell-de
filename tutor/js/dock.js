@@ -58,10 +58,13 @@ function placeXm() {
   const bub = document.querySelector('.asst:not(.open):not(.off) .asst-bub');
   let r = null;
   if (bub) { const cs = getComputedStyle(bub), rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none') r = rr; }
+  // Spricht Max gerade (Hinweis „Klick mich“, Spruch, Spaßfrage): Weihnachtsknopf so lange ganz weg – kein Hin- und Herspringen
+  const shown = el => { if (!el || el.hidden) return false; const tr = el.getBoundingClientRect(), tc = getComputedStyle(el); return tr.width > 10 && tc.display !== 'none' && tc.visibility !== 'hidden' && +tc.opacity > .05; };
+  let talk = false;
+  if (r && ([...document.querySelectorAll('.asst .asst-tip, .asst-quip, .h5-qb, .xm-card')].some(shown) || document.querySelector('.asst.quipping'))) talk = true;
+  const lx = r ? r.left : 0;
   xmB.hidden = !r || !!document.querySelector('body > .modal-bg');
-  // Steht gerade der Hinweis „Klick mich“ links neben Max, sitzt der Knopf links davon
-  let lx = r ? r.left : 0; const tip = document.querySelector('.asst .asst-tip');
-  if (r && tip) { const tr = tip.getBoundingClientRect(), tc = getComputedStyle(tip); if (tr.width > 10 && tc.display !== 'none' && tc.visibility !== 'hidden' && +tc.opacity > .05 && tr.bottom > r.top && tr.top < r.bottom) lx = Math.min(lx, tr.left); }
+  xmB.classList.toggle('xm-off', talk);
   if (r) { const sz = xmB.offsetWidth || 44; xmB.style.right = Math.round(innerWidth - lx + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
 }
 function place() {

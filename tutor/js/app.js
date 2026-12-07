@@ -18,6 +18,7 @@ import { fly } from './flight.js';
 import { homeBeta } from './beta.js';
 import { looseBoards } from './lib.js';
 import './wardrobe.js';
+import './persona.js';
 
 const TABS = [
   ['hub', L('Übersicht', 'Overview'), 'home'],

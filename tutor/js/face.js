@@ -23,7 +23,7 @@ const WD = '/tutor/img/wd/', WDV = '?v=1';
 // [Breite, Höhe des Bildes (px), x, y, Breite im Raster]
 const GEO = {
   style: { locken: [343, 214, 512, 112, 720], buzz: [293, 185, 512, 168, 600], tolle: [317, 216, 512, 96, 690], bun: [285, 265, 512, 10, 610], surfer: [362, 238, 512, 120, 760], banker: [297, 207, 512, 118, 680], iro: [275, 237, 512, 40, 640], afro: [376, 263, 512, 60, 820] },
-  head: { krone: [254, 192, 512, 66, 330], kopfhoerer: [280, 232, 512, 20, 860], muetze: [282, 234, 512, -60, 600], cap: [280, 185, 512, 10, 560], doktorhut: [299, 198, 512, 22, 640] },
+  head: { krone: [254, 192, 512, 92, 360], kopfhoerer: [280, 232, 512, 20, 860], muetze: [282, 234, 512, -60, 600], cap: [280, 185, 512, 28, 560], doktorhut: [299, 198, 512, 22, 640] },
   eyes: { brille: [267, 97, 512, 462, 316], sonnenbrille: [266, 112, 512, 456, 316] },
   neck: { fliege: [221, 119, 512, 736, 170], krawatte: [85, 199, 512, 748, 66], kette: [215, 206, 512, 748, 176] },
   beard: { bart: [280, 252, 512, 548, 470] }
@@ -38,6 +38,25 @@ const hpSvg = () => { const [sx, sy, lx, rx, cy] = HP, w = 140 * sx, hh = 232 * 
 export const _hp = v => { HP.splice(0, 5, ...v); };
 ACC.head.kopfhoerer = hpSvg;
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
+// Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
+export const PERSONA = () => { try { return localStorage.getItem('tutor.persona') === 'marie' ? 'marie' : 'max'; } catch (e) { return 'max'; } };
+try { if (PERSONA() === 'marie') document.documentElement.dataset.persona = 'marie'; } catch (e) {}
+// Freie Farben (Haare, Pulli): Farbfilter auf Abruf – hell/dunkel des Bildes bleibt, der Farbton wird zur gewählten Farbe
+const cDone = new Set();
+export function colorFx(hex) {
+  hex = String(hex || '').toLowerCase().replace('#', ''); if (!/^[0-9a-f]{6}$/.test(hex) || cDone.has(hex)) return hex; cDone.add(hex);
+  const n = parseInt(hex, 16), c = [(n >> 16) / 255, (n >> 8 & 255) / 255, (n & 255) / 255];
+  const tv = k => [c[k] * .12, c[k] * .55, c[k], Math.min(1, c[k] * .55 + .5), Math.min(1, c[k] * .3 + .75)].map(v => v.toFixed(3)).join(' ');
+  const f = `<filter id="fzc-${hex}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="${tv(0)}"/><feFuncG type="table" tableValues="${tv(1)}"/><feFuncB type="table" tableValues="${tv(2)}"/></feComponentTransfer></filter>`;
+  const put = () => { const d = document.querySelector('#fzo-defs defs'); if (!d) return setTimeout(put, 50); d.insertAdjacentHTML('beforeend', f); };
+  put();
+  const id = 'c-' + hex, st = document.createElement('style');
+  st.textContent = `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own:not(.fz-marie)[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzc-${hex}); }
+html[data-nv][data-outfit="${id}"] .face:not(.wd-own) .fz-collar image, html[data-nv] .face.wd-own[data-outfit="${id}"] .fz-collar image { filter: url(#fzc-${hex}) !important; }`;
+  document.head.appendChild(st);
+  return hex;
+}
+try { for (const k of ['mxhair', 'outfit']) { const v = document.documentElement.dataset[k]; if (v && v.startsWith('c-')) colorFx(v.slice(2)); } } catch (e) {}
 export const wdSrc = id => id === 'santa' ? HAT_SRC : WD + id + '.webp' + WDV;
 // Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
 export function fillAcc(el) {
@@ -48,7 +67,7 @@ export function fillAcc(el) {
 const fillAll = () => document.querySelectorAll('.face').forEach(fillAcc);
 try { new MutationObserver(fillAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mxstyle', 'data-mxhead', 'data-mxeyes', 'data-mxbeard', 'data-mxneck'] }); } catch (e) {}
 export function dressFace(el, id) {
-  el.dataset.outfit = id || 'std';
+  el.dataset.outfit = id || 'std'; if (el.dataset.outfit.startsWith('c-')) colorFx(el.dataset.outfit.slice(2));
   const C = outfitColors(id || 'std');
   el.querySelectorAll('.fz-collar [data-mz]').forEach(x => { const i = +x.dataset.mz - 1; x.style.setProperty(MZ_PROP[i], C[i]); });
 }
@@ -61,7 +80,7 @@ const ACC_SVG = (u, only, not) => '<g class="fz-acc">' +
   for (const [slot, o] of Object.entries(ACC)) for (const id of Object.keys(o)) c += `html[data-mx${slot}="${id}"] .face:not(.wd-own) .fz-a-${slot}-${id}, .face.wd-own[data-mx${slot}="${id}"] .fz-a-${slot}-${id} { display: inline; }\n`;
   for (const id of ['kobalt', 'aubergine', 'graphit', 'bordeaux', 'cognac', 'oliv', 'gruen', 'petrol', 'std']) c += `html[data-nv] .face.wd-own[data-outfit="${id}"] .fz-collar image { filter: url(#fzo-${id}) !important; }\n`;
   c += 'html[data-nv] .face.wd-own[data-outfit="navy"] .fz-collar image { filter: none !important; }\n';
-  for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzh-${id}); }\n`;
+  for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face:not(.wd-own):not(.fz-marie) :is(.fz-hair, .fz-a-style image), .face.wd-own:not(.fz-marie)[data-mxhair="${id}"] :is(.fz-hair, .fz-a-style image) { filter: url(#fzh-${id}); }\n`;
   // Weihnachten ohne eigenes Outfit: Max sieht aus wie das gezeichnete Weihnachtsbild (Mütze, Haare, Kragen aus dem Bild),
   // Augen, Mund und Brauen bleiben aus dem Code – darum blinzelt und schaut er weiter
   const XM = 'html[data-mxhead="santa"]:not([data-mxstyle]):not([data-mxhair]) .face:not(.wd-own):not(.fz-marie)';
@@ -70,7 +89,7 @@ const ACC_SVG = (u, only, not) => '<g class="fz-acc">' +
   c += `${XM} .fz-xb, ${XW} .fz-xb { display: inline; }\n`;
   for (const k of ['.fz-head', '.fz-hair', '.fz-a-head-santa']) c += `${XM} ${k}, ${XW} ${k} { display: none !important; }\n`;
   // Andere Frisur: die Standard-Haare ausblenden
-  c += 'html[data-mxstyle] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own[data-mxstyle] .fz-hair { display: none; }\n';
+  c += 'html[data-mxstyle] .face:not(.wd-own):not(.fz-marie) .fz-hair, .face.wd-own:not(.fz-marie)[data-mxstyle] .fz-hair { display: none; }\n';
   const st = document.createElement('style'); st.textContent = c; document.head.appendChild(st);
 })();
 let UID = 0; const UIDP = Math.random().toString(36).slice(2, 6);   // eindeutige IDs, auch wenn face.js doppelt geladen ist
@@ -87,6 +106,7 @@ function hsl(hex) {
 }
 export function outfitColors(id) {
   if (!id || id === 'gruen') return GREEN;
+  if (/^c-[0-9a-f]{6}$/.test(id)) { const [hu, sa] = hsl('#' + id.slice(2)); return OUT_L.map((l, i) => `hsl(${hu}, ${Math.round(Math.min(sa, 70) * (i === 7 ? .8 : 1))}%, ${l}%)`); }
   if (id === 'gelb') return OUT_L.map((l, i) => `hsl(56, ${i === 7 ? 70 : 88}%, ${Math.min(62, l + 18)}%)`);   // ekliges Gelb (Creator-Sketch)
   const a = ACCENTS.find(x => x[0] === (id === 'std' ? '' : id)); if (!a) return GREEN;
   let [hu, sa] = a[0] ? hsl(a[3]) : [220, 7];
@@ -96,7 +116,7 @@ export function outfitColors(id) {
 const curOutfit = () => { const H = document.documentElement; return H.dataset.outfit || (H.dataset.accent || 'std'); };
 // Umziehen: alle Max-Köpfe auf der Seite bekommen den neuen Pulli
 export function setOutfit(id) {
-  id = document.documentElement.dataset.mxtop || id || 'std'; document.documentElement.dataset.outfit = id;
+  id = document.documentElement.dataset.mxtop || id || 'std'; if (id.startsWith('c-')) colorFx(id.slice(2)); document.documentElement.dataset.outfit = id;
   const C = outfitColors(id);
   document.querySelectorAll('.face:not(.wd-own) .fz-collar [data-mz]').forEach(el => { const i = +el.dataset.mz - 1; el.style.setProperty(MZ_PROP[i], C[i]); });
 }
@@ -115,12 +135,21 @@ setInterval(() => {
 
 export function face(el, opts = {}) {
   const f = new Face(el, opts);
+  f.opts = opts;
   faces.add(f);
   return f;
 }
+// Max ↔ Marie umschalten: alle Köpfe ohne feste Figur neu bauen (Podcast-Studio bleibt, wie es ist)
+export function setPersona(p) {
+  try { p === 'marie' ? localStorage.setItem('tutor.persona', 'marie') : localStorage.removeItem('tutor.persona'); } catch (e) {}
+  if (p === 'marie') document.documentElement.dataset.persona = 'marie'; else delete document.documentElement.dataset.persona;
+  [...faces].forEach(f => { if (f.opts && f.opts.who) return; if (!f.el.isConnected) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
+  dispatchEvent(new CustomEvent('bm:persona', { detail: p }));
+}
 
 class Face {
-  constructor(el, { follow = true, sleepy = false, who = 'max' } = {}) {
+  constructor(el, { follow = true, sleepy = false, who } = {}) {
+    if (!who) who = PERSONA();   // ohne Vorgabe: die gewählte Persona (Max oder Marie)
     this.el = el; el.__face = this; this.follow = follow; this.state = 'idle'; this.sleepy = sleepy; this.who = who;
     el.classList.add('face'); if (who === 'marie') el.classList.add('fz-marie');
     const svg = document.createElementNS(NS, 'svg');
@@ -147,14 +176,14 @@ class Face {
           <path class="fz-mouth m-sad" d="M466 632 Q512 606 558 632"/>
           <path class="fz-mouth m-think" d="M470 624 Q512 624 556 618"/>
           <ellipse class="fz-talk" cx="512" cy="622" rx="30" ry="18"/>
-          ${marie ? '' : ACC_SVG(u, ['eyes'])}
+          ${ACC_SVG(u, ['eyes'])}
         </g>
         ${marie ? MARIE_FRONT(u) : `<image class="fz-hair" href="${HAIR_SRC}" x="162" y="131" width="709" height="399" preserveAspectRatio="none"/>`}
-        ${marie ? '' : ACC_SVG(u, null, ['eyes'])}
+        ${ACC_SVG(u, null, marie ? ['eyes', 'style', 'beard'] : ['eyes'])}
         <g class="fz-dots"><circle cx="812" cy="158" r="22"/><circle cx="858" cy="112" r="16"/><circle cx="894" cy="74" r="11"/></g>
       </g>` + (marie ? '' : '<circle class="fz-ring-t" cx="512" cy="505" r="400"/><circle class="fz-ring" cx="512" cy="505" r="400" pathLength="100"/>');
     el.replaceChildren(svg);
-    if (!marie) fillAcc(el);
+    fillAcc(el);
     this.look = svg.querySelector('.fz-look');
     this.eyes = svg.querySelector('.fz-eyes');
     this.body = svg.querySelector('.fz-body');
@@ -246,6 +275,7 @@ class Face {
     }, 2600 + Math.random() * 3600);
   }
   loop(t) {
+    if (this.dead) return;
     if (!this.el.isConnected) { faces.delete(this); clearTimeout(this._bt); return; }
     let r = null;
     if (this.state === 'sleep') { this.tx = 0; this.ty = 14; }

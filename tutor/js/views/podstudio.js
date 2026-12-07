@@ -19,7 +19,7 @@ export function studio(p, api) {
   const lisaAv = h('div', { class: 'pst-av pst-marie' });
   const lf = face(lisaAv, { follow: false, who: 'marie' });
   const maxAv = h('div', { class: 'pst-av pst-max' });
-  const mf = face(maxAv, { follow: false });
+  const mf = face(maxAv, { follow: false, who: 'max' });
   const seatL = h('div', { class: 'pst-seat' }, h('div', { class: 'pst-ring' }, lisaAv), h('b', {}, 'Marie'), h('small', {}, L('erklärt', 'explains')));
   const seatM = h('div', { class: 'pst-seat' }, h('div', { class: 'pst-ring' }, maxAv), h('b', {}, 'Max'), h('small', {}, L('fragt nach', 'asks')));
   const cv = h('canvas', { class: 'pst-viz', width: 360, height: 90, 'aria-hidden': 'true' });
