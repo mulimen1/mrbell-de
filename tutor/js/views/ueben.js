@@ -138,11 +138,11 @@ export async function render(root, { sub = '' } = {}) {
     const checkKarten = [...right.children].filter(e => !e.classList.contains('ub-h') && !e.classList.contains('ln-gh'));
     const SECS = [
       ['stoff', 'brain', L('Aus deinem Stoff', 'From your material'), ['#9b7cf0', '#5b3fc4'], () => [h('div', { class: 'ub-sl ub-sl-full' }, grid, lec('#/app/video', YT, L('YouTube-Video → Lernstoff', 'YouTube video → study material'), L('Link rein – Transkript, Lernzettel, Karteikarten und Quiz raus. Perfekt für Vorlesungsaufzeichnungen.', 'Paste a link – get transcript, study sheet, flashcards and quiz. Perfect for lecture recordings.'), ['#ff6b6b', '#d63031']))]],
-      ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#7a8cf7', '#3f4fd6'], () => [lecRow]],
-      ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#f47ba0', '#c8336f'], () => [sim]],
-      ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#3fc1c9', '#0e7f8e'], () => [h('div', { class: 'ub-grid2' }, ...checkKarten)]],
-      ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#d18e06'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
-      ['tr', 'path', 'Trainer', ['#5aa2f7', '#1a5fc4'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
+      ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#38bdf8', '#0369a1'], () => [lecRow]],
+      ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#fb7185', '#be123c'], () => [sim]],
+      ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#2dd4bf', '#0f766e'], () => [h('div', { class: 'ub-grid2' }, ...checkKarten)]],
+      ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#b7791f'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
+      ['tr', 'path', 'Trainer', ['#5aa2f7', '#1f5fd0'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];
     let cur = 'stoff';   // Lernen startet bei „Aus deinem Stoff“
     try { const w = sessionStorage.getItem('tutor.ubTab'); if (w && SECS.some(x => x[0] === w)) cur = w; } catch (e) {}

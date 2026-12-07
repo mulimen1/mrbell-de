@@ -12312,3 +12312,23 @@ html:root:root:root body .kx :is(.x2-wi, .x2-ci, .x2-go, .x2-cta) svg { color: #
 html:root:root:root body .kx .x2-prev .rm-xlp { height: auto !important; padding: 10px; border-radius: 16px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--ink) 9%, var(--panel)); font-size: 12.5px; overflow: visible; }
 html:root:root:root body .kx .x2-prev .rm-xlg { display: grid !important; }
 html:root:root:root body .kx .x2-prev .rm-xlg i.hit { color: #1d7a47 !important; background: color-mix(in srgb, #4cc38a 18%, var(--panel)) !important; font-weight: 800; }
+/* Lernen-Karten: Symbol und Text linksbündig (nicht mittig) */
+html:root:root:root:root:root:root:root body #view .nvp-ub :is(.ub-pc, .ub-sim, .ub-up, .ub-lec, .tr-card.ub-tc, .ub-ltc) { align-items: flex-start !important; justify-content: flex-start !important; text-align: left !important; }
+html:root:root:root:root:root:root:root body #view .nvp-ub :is(.ub-pc, .ub-sim, .ub-up, .ub-lec, .tr-card.ub-tc, .ub-ltc) > :not(.ub-pcg):not(.ub-lecg):not(.ub-ltgo):not(.ub-ltn):not(.tr-card-f) { align-self: flex-start !important; margin-left: 0 !important; margin-right: 0 !important; }
+html:root:root:root:root:root:root:root body #view .nvp-ub :is(.ub-pct, .ub-lect) { width: 100%; justify-items: start; text-align: left !important; }
+/* Bereichs-Reiter: größer, jeder in seiner eigenen Farbe */
+html:root:root:root:root:root:root body #view .ub-tabs { gap: 12px !important; margin: 8px 0 26px !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab { height: 64px !important; padding: 0 24px 0 8px !important; gap: 12px !important; border-radius: 20px !important; font: 800 17px/1.1 var(--sans) !important; color: var(--ink) !important; background: var(--panel) !important; border: 2px solid color-mix(in srgb, var(--t1) 30%, var(--panel)) !important; box-shadow: 0 10px 22px -18px color-mix(in srgb, var(--t2) 70%, transparent) !important; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s, color .2s !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab .ub-ti { width: 48px !important; height: 48px !important; border-radius: 15px !important; color: #fff !important; background: linear-gradient(145deg, var(--t1), var(--t2)) !important; background-image: linear-gradient(145deg, var(--t1), var(--t2)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3) !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab .ub-ti svg { width: 24px !important; height: 24px !important; color: #fff !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab:hover { transform: translateY(-2px); border-color: var(--t1) !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab.on { color: #fff !important; border-color: transparent !important; background: linear-gradient(135deg, var(--t1), var(--t2)) !important; box-shadow: 0 14px 26px -14px var(--t2) !important; }
+html:root:root:root:root:root:root body #view .ub-tabs .ub-tab.on .ub-ti { background: rgba(255,255,255,.22) !important; background-image: none !important; }
+@media (max-width: 760px) { html:root:root:root:root:root:root body #view .ub-tabs .ub-tab { height: 56px !important; font-size: 14px !important; padding: 0 10px 0 6px !important; border-radius: 16px !important; } html:root:root:root:root:root:root body #view .ub-tabs .ub-tab .ub-ti { width: 40px !important; height: 40px !important; border-radius: 12px !important; } }
+/* Lernen-Reiter: eigene Farbe je Bereich (vor der Bereichsfarbe) */
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="stoff"] { --t1: #9b7cf0 !important; --t2: #5b3fc4 !important; }
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="vl"] { --t1: #38bdf8 !important; --t2: #0369a1 !important; }
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="sim"] { --t1: #fb7185 !important; --t2: #be123c !important; }
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="check"] { --t1: #2dd4bf !important; --t2: #0f766e !important; }
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="wk"] { --t1: #f7c948 !important; --t2: #b7791f !important; }
+html:root:root[data-area] body #view .ub-tabs .ub-tab[data-k="tr"] { --t1: #5aa2f7 !important; --t2: #1f5fd0 !important; }
