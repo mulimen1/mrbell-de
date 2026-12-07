@@ -44,22 +44,22 @@ export async function render(root, { sub = '' } = {}) {
   const tcard = (x, i) => { const s = all[x.id] || {}, k = PATH.indexOf(x.id);
     return h('a', Object.assign({ class: 'tr-card ub-tc', href: '#/app/trainer/' + x.id, onclick: fromHere, style: `animation-delay:${i * 25}ms` }, BEN ? { 'data-tone': TONE[x.id] || 'blue' } : {}),
       h('div', { class: 'tr-ico', html: svg(x.icon || '') }), h('div', { class: 'eyebrow' }, x.area), h('h3', null, x.title), h('p', null, x.desc),
-      h('div', { class: 'tr-card-f' }, s.attempts ? [h('span', null, L(`${s.correct | 0} gelöst`, `${s.correct | 0} solved`)), h('span', null, L(`Serie ${s.streak | 0}`, `Streak ${s.streak | 0}`))] : h('span', null, L('Noch nicht geübt', 'Not practised yet')), k >= 0 && k < doneN ? h('span', { class: 'ub-ok' }, '✓') : null)); };
+      h('span', { class: 'ub-ltgo', html: ico('right') }), h('div', { class: 'tr-card-f' }, s.attempts ? [h('span', null, L(`${s.correct | 0} gelöst`, `${s.correct | 0} solved`)), h('span', null, L(`Serie ${s.streak | 0}`, `Streak ${s.streak | 0}`))] : h('span', null, L('Noch nicht geübt', 'Not practised yet')), k >= 0 && k < doneN ? h('span', { class: 'ub-ok' }, '✓') : null)); };
   // Prüfen & Wettkampf: rechte Spalte
-  const pcard = (ic, t, sub2, go, tone) => h(typeof go === 'string' ? 'a' : 'button', Object.assign({ class: 'ub-pc' + (tone ? ' ' + tone : '') }, typeof go === 'string' ? { href: go, onclick: fromHere } : { type: 'button', onclick: go }),
+  const pcard = (ic, t, sub2, go, tone) => h(typeof go === 'string' ? 'a' : 'button', Object.assign({ class: 'ub-pc' + (tone ? ' ' + tone : ''), 'data-lt': ic }, typeof go === 'string' ? { href: go, onclick: fromHere } : { type: 'button', onclick: go }),
     h('span', { class: 'ub-pci', html: ico(ic) }), h('span', { class: 'ub-pct' }, h('b', {}, t), h('small', {}, sub2)), h('span', { class: 'ub-pcg', html: ico('right') }));
 
   const { XL_ICON: XL } = await import('./excel.js');
   // Prüfungssimulation: Klausur-Simulator und Quiz – wie in der echten Prüfung
-  const big = (ic, t, sub, go, hot) => h('button', { class: 'ub-sim' + (hot ? ' hot' : ''), type: 'button', onclick: () => { fromHere(); go(); } }, h('span', { class: 'ub-pci', html: ic }), h('span', { class: 'ub-pct' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'ub-pcg', html: ico('right') }));
+  const big = (ic, t, sub, go, hot, key) => h('button', { class: 'ub-sim' + (hot ? ' hot' : ''), 'data-lt': key, type: 'button', onclick: () => { fromHere(); go(); } }, h('span', { class: 'ub-pci', html: ic }), h('span', { class: 'ub-pct' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'ub-pcg', html: ico('right') }));
   const quizGo = () => { let id = null; try { const f = JSON.parse(localStorage.getItem('tutor.room.focus') || '[]'); id = f[0]; } catch (e) {} import('../state.js').then(st => { const d = id && st.S.list.find(x => x.id === id); if (d) location.hash = `#/app/${d.id}/quiz`; else import('../app.js').then(m => m.tryFeature('quiz')); }); };
   const sim = h('div', { class: 'ub-simrow' },
-    big(ico('exam'), L('Klausur-Simulator', 'Exam simulator'), L('Mit Zeit, Punkten und Notenschlüssel – wie in echt', 'With time, points and grading – like the real thing'), () => { location.hash = '#/app/ueben/simulator'; }, true),
-    big(ico('quiz'), 'Quiz', L('Klausurfragen mit Erklärung zu jeder Antwort', 'Exam questions with every answer explained'), () => { location.hash = '#/app/ueben/quiz'; }));
+    big(ico('exam'), L('Klausur-Simulator', 'Exam simulator'), L('Mit Zeit, Punkten und Notenschlüssel – wie in echt', 'With time, points and grading – like the real thing'), () => { location.hash = '#/app/ueben/simulator'; }, true, 'exam'),
+    big(ico('quiz'), 'Quiz', L('Klausurfragen mit Erklärung zu jeder Antwort', 'Exam questions with every answer explained'), () => { location.hash = '#/app/ueben/quiz'; }, false, 'quiz'));
   // Excel-Trainer als eigene Trainer-Karte
   const xlCard = h('a', { class: 'tr-card ub-tc ub-xlc', href: '#/app/excel/trainer', onclick: fromHere },
     h('div', { class: 'tr-ico', html: XL }), h('div', { class: 'eyebrow' }, 'Excel'), h('h3', null, L('Excel-Trainer', 'Excel trainer')), h('p', null, L('Echter Excel-Nachbau, echte Tastenkürzel, echte BWL-Aufgaben – Max führt dich Schritt für Schritt.', 'A real Excel replica, real shortcuts, real business tasks – Max guides you step by step.')),
-    h('div', { class: 'tr-card-f' }, h('span', null, xl.of ? L(`${xl.n} von ${xl.of} Lektionen`, `${xl.n} of ${xl.of} lessons`) : L('Noch nicht geübt', 'Not practised yet'))));
+    h('span', { class: 'ub-ltgo', html: ico('right') }), h('div', { class: 'tr-card-f' }, h('span', null, xl.of ? L(`${xl.n} von ${xl.of} Lektionen`, `${xl.n} of ${xl.of} lessons`) : L('Noch nicht geübt', 'Not practised yet'))));
   // Trainer: bei Ben als eigener, voll breiter Bereich unter Lernweg und Seitenspalte (drei Spalten statt zwei)
   const trSec = [h('div', { class: 'ln-gh ub-h ub-h2' + (BEN ? ' nvp-trh' : '') }, h('h2', {}, 'Trainer'), h('span', { class: 'eyebrow' }, L(`${T.length + 1} Themen`, `${T.length + 1} topics`))),
     h('div', { class: 'tr-grid ub-tgrid' }, PATH.map(byId).filter(Boolean).concat(T.filter(x => !PATH.includes(x.id))).map(tcard), xlCard)];
@@ -89,7 +89,7 @@ export async function render(root, { sub = '' } = {}) {
   const upIn = h('input', { type: 'file', class: 'sr', accept: 'image/*,application/pdf,.pdf,.doc,.docx,.ppt,.pptx,.txt', multiple: true });
   const check = fs => { fs = [...(fs || [])]; if (!fs.length) return; fromHere(); ls.set('tutor.target', 'check'); import('../app.js').then(m => m.startUpload(fs)); };
   upIn.addEventListener('change', () => { check(upIn.files); upIn.value = ''; });
-  const upCard = h('button', { class: 'ub-up', type: 'button', onclick: () => upIn.click() },
+  const upCard = h('button', { class: 'ub-up', 'data-lt': 'upload', type: 'button', onclick: () => upIn.click() },
     h('span', { class: 'ub-pci', html: ico('upload') }), h('span', { class: 'ub-pct' }, h('b', {}, L('Lösung prüfen lassen', 'Get your answer checked')), h('small', {}, L('Foto, Screenshot oder PDF – egal welches BWL-Thema. Max korrigiert Schritt für Schritt.', 'Photo, screenshot or PDF – any business topic. Max corrects it step by step.'))), upIn);
   { let n = 0; upCard.addEventListener('dragenter', e => { if (!e.dataTransfer?.types?.includes('Files')) return; e.preventDefault(); n++; upCard.classList.add('over'); }); upCard.addEventListener('dragover', e => e.preventDefault()); upCard.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; upCard.classList.remove('over'); } }); upCard.addEventListener('drop', e => { e.preventDefault(); n = 0; upCard.classList.remove('over'); check(e.dataTransfer?.files); }); }
   const wk = [h('div', { class: 'ln-gh ub-h ub-h2' + (BEN ? ' nvp-wkh' : '') }, h('h2', {}, L('Wettkampf', 'Compete'))),
@@ -128,7 +128,7 @@ export async function render(root, { sub = '' } = {}) {
     paintChips();
     { let seen = false; const off = onChange(() => { if (grid.isConnected) { seen = true; paintChips(); } else if (seen) off(); }); }
     // Aus der Vorlesung: Live-Mitschrift und YouTube-Transkript – eigene, hervorgehobene Reihe
-    const lec = (href, ic, t, sub, c) => h('a', { class: 'ub-lec', href, style: { '--l1': c[0], '--l2': c[1] } }, h('span', { class: 'ub-leci', html: ic }), h('span', { class: 'ub-lect' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'ub-lecg', html: ico('right') }));
+    const lec = (href, ic, t, sub, c) => h('a', { class: 'ub-lec', 'data-lt': href.includes('video') ? 'video' : 'pen', href, style: { '--l1': c[0], '--l2': c[1] } }, h('span', { class: 'ub-leci', html: ic }), h('span', { class: 'ub-lect' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'ub-lecg', html: ico('right') }));
     const YT = '<svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#d63031"/></svg>';
     const lecRow = h('div', { class: 'ub-lecs' }, h('div', { class: 'ub-lech' }, L('Aus der Vorlesung', 'From the lecture')),
       lec('#/app/mitschrift', ico('pen'), L('Mitschrift erstellen', 'Create notes'), L('In der Vorlesung tippen oder Tafel fotografieren – Max macht daraus eine saubere Mitschrift.', 'Type in the lecture or snap the board – Max turns it into clean notes.'), ['#7a8cf7', '#3f4fd6']),

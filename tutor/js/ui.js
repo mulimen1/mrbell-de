@@ -552,7 +552,10 @@ export function freeBar({ cta = L('Alle Lerninhalte freischalten', 'Unlock all l
   const el = h('div', { class: 'fb' });
   const draw = c => {
     const a = getAccount();
-    if (a && a.pro) { el.className = 'fb fb-pro'; el.replaceChildren(h('span', { class: 'fb-pi', html: ico('check') }), h('span', {}, h('b', {}, L('Semesterticket aktiv', 'Semester ticket active')), h('small', {}, L('Unbegrenzt erstellen', 'Unlimited creations')))); return; }
+    if (a && a.pro) { const tage = a.proUntil ? Math.max(0, Math.ceil((a.proUntil - Date.now()) / 864e5)) : 0;
+      el.className = 'fb fb-pro'; el.setAttribute('role', 'button'); el.tabIndex = 0; el.title = L('Deine Ticket-Vorteile', 'Your ticket perks');
+      el.onclick = () => import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); el.onkeydown = e => { if (e.key === 'Enter') el.click(); };
+      el.replaceChildren(h('span', { class: 'fb-pi', html: ico('star') }), h('span', {}, h('b', {}, L('Semesterticket aktiv', 'Semester ticket active')), h('small', {}, L('Alles freigeschaltet', 'Everything unlocked') + (tage ? L(` · noch ${tage} Tage`, ` · ${tage} days left`) : ''))), h('span', { class: 'fb-pok', html: ico('check') })); return; }
     el.className = 'fb' + (c.left === 0 ? ' fb-zero' : '');
     el.replaceChildren(
       h('div', { class: 'fb-ct', role: 'status', 'aria-label': L(`${c.left} von ${c.max} Erstellungen heute frei`, `${c.left} of ${c.max} creations left today`) },
