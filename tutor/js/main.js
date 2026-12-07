@@ -125,6 +125,8 @@ function initLanding() {
     }, 1300);
   }
 
+  // Max und Marie vorstellen (beide zum Anziehen)
+  import('./lp-tutoren.js').then(m => m.mount()).catch(() => {});
   // Ohne Skript: Max erklärt ein Thema
   $('#topicSlot')?.appendChild(topicForm());
   // Laptop: „Was soll ich dir erklären?“ direkt unter die Überschrift – wie bei ChatGPT sofort lostippen, statt 1900 px tiefer
