@@ -2,7 +2,8 @@
 // Lexikon bei „Lernen“ – die Unterseiten (tools/plan, tools/simulator, tools/lexikon) bleiben unter dieser Adresse.
 import { h, ico, ls } from '../util.js';
 import { xlEnglisch } from '../xlen.js';
-import { L, getOutLang } from '../i18n.js';
+import { L, getOutLang, getUserOutLang } from '../i18n.js';
+import { docOut, setDocOut } from '../srclang.js';
 import { S, save } from '../state.js';
 const fromTools = () => { try { sessionStorage.setItem('tutor.backTo', 'tools'); } catch (e) {} };
 export const toolsBack = () => h('a', { class: 'kt-back', href: '#/app/tools' }, h('span', { html: ico('left') }), L('Zurück zu Excel-Tools', 'Back to Excel tools'));
@@ -148,7 +149,7 @@ function studio(root, kind, { popup = false } = {}) {
   const K = T[kind]; if (!K) { if (!popup) location.replace('#/app/ueben'); return; }
   const wrap = h('div', { class: 'view-in kt kt-sub kt-studio', style: { '--c1': K.c[0], '--c2': K.c[1] } }); root.appendChild(wrap);
   const st = Object.assign({}, K.def, ls.get(K.key, {}) || {}); st.focus = -1; st.topic = ''; st.wish = st.wish || '';
-  if (!LANGS.some(x => x[0] === st.lang)) st.lang = 'de';
+  st.lang = getUserOutLang() || (LANGS.some(x => x[0] === st.lang) ? st.lang : getOutLang()); st.langPicked = false;
   // Stoff: beliebig viele Quellen – Skripte, Dateien, Themen. Mehrere → Max baut daraus ein Kombi-Skript
   const src = [];   // { k: 'doc'|'file'|'topic', d?, f?, t? }
   let doc = null;   // genau ein Skript und sonst nichts → direkt damit
@@ -157,7 +158,7 @@ function studio(root, kind, { popup = false } = {}) {
   // ---- Bausteine ----
   const seg = (opts, k, multi) => { const w = h('div', { class: 'ks-seg' + (multi ? ' ks-multi' : ''), style: SC[k] ? { '--s1': SC[k][0], '--s2': SC[k][1] } : null }); const on = v => multi ? st[k].includes(v) : String(st[k]) === String(v);
     const paint = () => w.querySelectorAll('button').forEach(b => b.classList.toggle('on', on(JSON.parse(b.dataset.v))));
-    opts.forEach(([v, t]) => w.append(h('button', { type: 'button', 'data-v': JSON.stringify(v), onclick: () => { if (multi) st[k] = st[k].includes(v) ? (st[k].length > 1 ? st[k].filter(x => x !== v) : st[k]) : [...st[k], v].sort(); else st[k] = v; paint(); check(); } }, t)));
+    opts.forEach(([v, t]) => w.append(h('button', { type: 'button', 'data-v': JSON.stringify(v), onclick: () => { if (multi) st[k] = st[k].includes(v) ? (st[k].length > 1 ? st[k].filter(x => x !== v) : st[k]) : [...st[k], v].sort(); else st[k] = v; if (k === 'lang') st.langPicked = true; paint(); check(); } }, t)));
     paint(); return w; };
   const row = (label, el, cls) => h('div', { class: 'ks-row' + (cls ? ' ' + cls : ''), style: el && el.style && el.style.getPropertyValue('--s1') ? { '--rs1': el.style.getPropertyValue('--s1'), '--rs2': el.style.getPropertyValue('--s2') } : null }, h('label', { class: 'ks-l' }, label), el);
   // ---- Stoff: Drag & Drop, eigene Skripte, Themen – kombinierbar ----
@@ -184,7 +185,7 @@ function studio(root, kind, { popup = false } = {}) {
       ...src.map((x, i) => h('div', { class: 'ks-pi ks-p-' + x.k }, h('span', { class: 'ks-pic', html: ico(x.k === 'doc' ? 'file' : x.k === 'file' ? 'upload' : 'spark') }), h('span', { class: 'ks-pt' }, h('b', {}, srcName(x)), h('small', {}, srcSub(x))),
         h('button', { type: 'button', class: 'ks-prm', 'aria-label': L('Entfernen', 'Remove'), title: L('Entfernen', 'Remove'), onclick: () => { src.splice(i, 1); sync(); } }, L('Entfernen', 'Remove'))))] : [h('div', { class: 'ks-pempty' }, L('Noch nichts ausgewählt – zieh Dateien rein, tipp Skripte an oder füg ein Thema hinzu. Du kannst alles kombinieren.', 'Nothing selected yet – drop files, tap slides or add a topic. You can combine everything.'))]));
     doc = src.length === 1 && src[0].k === 'doc' ? src[0].d : null;
-    if (doc && (doc.outLang || doc.srcLang) && LANGS.some(x => x[0] === (doc.outLang || doc.srcLang)) && langSeg) { st.lang = doc.outLang || doc.srcLang; const n2 = seg(LANGS, 'lang'); langSeg.replaceWith(n2); langSeg = n2; }
+    if (doc && !st.langPicked && LANGS.some(x => x[0] === docOut(doc)) && langSeg) { st.lang = docOut(doc); const n2 = seg(LANGS, 'lang'); langSeg.replaceWith(n2); langSeg = n2; }
     if (typeof drawScope === 'function') drawScope();
     check();
   }
@@ -220,7 +221,7 @@ function studio(root, kind, { popup = false } = {}) {
     go.disabled = !ok;
     hint.textContent = !has ? L('Wähl Stoff aus – einzeln oder kombiniert.', 'Choose material – single or combined.') : src.length === 1 ? L('Mit „', 'With “') + srcName(src[0]) + L('“', '”') : L(`Kombiniert aus ${src.length} Quellen`, `Combined from ${src.length} sources`);
   }
-  const saveSt = () => { const keep = Object.assign({}, st); delete keep.focus; delete keep.topic; ls.set(K.key, keep); if (kind === 'podcast') ls.set('tutor.podVoice', st.voice); };
+  const saveSt = () => { const keep = Object.assign({}, st); delete keep.focus; delete keep.topic; delete keep.langPicked; ls.set(K.key, keep); if (kind === 'podcast') ls.set('tutor.podVoice', st.voice); };
   async function start() {
     saveSt();
     try { sessionStorage.setItem('tutor.backTo', popup && /^#\/app\/tutor/.test(location.hash) ? 'tutor' : K.area === 'klausuren' && !location.hash.startsWith('#/app/ueben') ? 'klausuren' : 'ueben'); } catch (e) {}
@@ -233,7 +234,7 @@ function studio(root, kind, { popup = false } = {}) {
       else if (kind !== 'lernpfad') C.setCreate(K.tab, id, o);
     };
     const runDoc = d => {
-      if (st.lang && d.outLang !== st.lang) { d.outLang = st.lang; save(d); }
+      if (st.lang && st.langPicked) { setDocOut(d, st.lang); save(d); } else if (st.lang && d.outLang !== st.lang) { d.outLang = st.lang; save(d); }
       if (kind === 'lernpfad') C.applySpec('pfad', d, { depth: st.depth });
       prime(d.id);
       location.hash = kind === 'simulator' ? `#/app/${d.id}/quiz/exam` : kind === 'plan' ? `#/app/${d.id}/plan` : kind === 'tafel' ? `#/app/${d.id}/tutor` : `#/app/${d.id}/${K.tab}/auto`;

@@ -3,7 +3,7 @@
 import { h, ico, toast, uid } from './util.js';
 import { L } from './i18n.js';
 import { S } from './state.js';
-import { langName } from './srclang.js';
+import { langName, docOut } from './srclang.js';
 
 const W = () => [[1, L('Niedrig', 'Low')], [2, L('Normal', 'Normal')], [3, L('Hoch', 'High')]];
 const WN = w => ({ 1: L('niedrig', 'low'), 2: L('normal', 'normal'), 3: L('hoch', 'high') })[w] || L('normal', 'normal');
@@ -35,7 +35,7 @@ export function pageLabel(doc, a, b) {
 // Material für die Pfad-Erstellung: jede Quelle mit Überschrift + Gewichtung; Platz nach Gewichtung verteilt
 export function pathMaterial(doc, limit = 60000) {
   const depth = { kompakt: L('kompakt – wenige, große Kapitel (ca. 3–5)', 'compact – few, large chapters (about 3–5)'), gruendlich: L('gründlich – feiner aufgeteilt, mehr Kapitel (ca. 8–12)', 'thorough – finer split, more chapters (about 8–12)') }[doc.pathDepth] || '';
-  const lang = doc.outLang && doc.outLang !== 'de' ? L(`Schreib alle Titel, Ziele und Begriffe auf ${langName(doc.outLang)}.`, `Write all titles, goals and terms in ${langName(doc.outLang)}.`) : '';
+  const ol = docOut(doc), lang = ol && ol !== 'de' ? L(`Schreib alle Titel, Ziele und Begriffe auf ${langName(ol)}.`, `Write all titles, goals and terms in ${langName(ol)}.`) : '';
   const srcs = [{ name: doc.name, kind: 'main', w: doc.pathW || 2, pages: doc.pages || [] }, ...(doc.pathSrc || []).map(s => ({ name: s.name, kind: s.kind, w: s.weight || 2, pages: s.kind === 'topic' ? null : (s.pages || []) }))];
   if (srcs.length === 1 && !depth && !lang) return null;   // klassisch: Standard-Material
   const head = [];

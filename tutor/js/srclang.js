@@ -1,7 +1,7 @@
 // Sprache von Skript/Notizen erkennen und festlegen, in welcher Sprache Max Inhalte erstellt.
 // Standard: in der Sprache des Materials. Ist es nicht Deutsch, fragt Max vorher kurz nach.
-import { h } from './util.js';
-import { L, getOutLang } from './i18n.js';
+import { h, ls } from './util.js';
+import { L, getOutLang, getUserOutLang } from './i18n.js';
 
 // code → [Deutsch, Englisch, eigener Name]
 export const LANGS = {
@@ -73,8 +73,15 @@ export function detectLang(text) {
   return best[0];
 }
 
-// Ausgabe-Sprache für ein Skript: gewählt > erkannt > Einstellung
-export const docOut = d => (d && (d.outLang || d.srcLang)) || getOutLang();
+// Ausgabe-Sprache für ein Skript: für dieses Skript gewählt > „Max antwortet auf …“ > Sprache des Skripts > Oberfläche
+// Die jüngere Entscheidung gewinnt: Wahl fürs Skript vs. „Max antwortet auf …“
+export const docOut = d => {
+  const g = getUserOutLang(), gAt = +ls.get('tutor.outLangAt', 0) || 0;
+  if (d && d.outLangUser && d.outLang && (!g || (d.outLangAt || 0) >= gAt)) return d.outLang;
+  return g || (d && (d.outLang || d.srcLang)) || getOutLang();
+};
+// Wahl für ein Skript merken (gilt dann vor der allgemeinen Einstellung)
+export const setDocOut = (d, v) => { if (!d || !v) return false; const ch = d.outLang !== v || !d.outLangUser; d.outLang = v; d.outLangUser = true; d.outLangAt = Date.now(); return true; };
 
 // Auswahlzeile: erkannte Sprache, Deutsch, Englisch (+ weitere im Menü)
 export function langPicker(src, cur, onPick) {

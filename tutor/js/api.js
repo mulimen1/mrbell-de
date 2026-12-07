@@ -3,6 +3,7 @@ import { ls, uid } from './util.js';
 import { S } from './state.js';
 import { lang, getOutLang, L } from './i18n.js';
 import { repairDeep } from './math.js';
+import { docOut } from './srclang.js';
 import { rechenGate } from './rechengate.js';
 import { rechtsstandHinweis } from './faktendb.js';
 
@@ -106,7 +107,7 @@ async function askRaw(action, payload = {}, { signal, images, intern } = {}) {
   const ses = getSession(); if (ses) extra.session = ses;
   if (payload.material != null && S.doc?.generated) extra.src = 'max';
   // Inhalte in der Sprache des Skripts (gewählt beim Hochladen; Standard = Sprache des Materials)
-  if (payload.material != null && payload.lang == null && action !== 'analyse' && S.doc && (S.doc.outLang || S.doc.srcLang)) extra.lang = S.doc.outLang || S.doc.srcLang;
+  if (payload.material != null && payload.lang == null && action !== 'analyse' && S.doc) extra.lang = docOut(S.doc);
   const body = JSON.stringify({ action, device: device(), ui: lang, lang: getOutLang(), ...extra, ...payload });
   let j = await post(API_URL, body, signal);
   if (j.ok && j.job) {

@@ -6,7 +6,7 @@ import { msSwitch } from '../msswitch.js';
 import { L } from '../i18n.js';
 import { S, createDoc, save, onChange } from '../state.js';
 import { getAccount, getSession } from '../api.js';
-import { askLang, langPicker, langName, detectLang } from '../srclang.js';
+import { askLang, langPicker, langName, detectLang, docOut, setDocOut } from '../srclang.js';
 
 const HUB = 'https://hub.mrbell.de/api/bwlmax/video';
 const LOGO = p => h('img', { class: 'vt-logo vt-' + p, src: `/tutor/img/brands/${p}.svg`, alt: { youtube: 'YouTube', tiktok: 'TikTok', instagram: 'Instagram' }[p] || p, width: 20, height: 20 });
@@ -293,7 +293,7 @@ export function render(root) {
       const lines = v.lines || (d.pages || []).join('\n').split('\n').filter(Boolean).map(x => ({ t: -1, x }));
       // Transkript immer komplett zum Nachlesen (mit Zeitstempeln), egal was daraus gemacht wird
       const prev = h('div', { class: 'vt-tr' }, h('div', { class: 'vt-trh' }, h('b', {}, L('Transkript', 'Transcript')), h('small', {}, L(`${lines.length} Abschnitte`, `${lines.length} sections`))), h('div', { class: 'vt-prev' }, lines.map(l => h('p', {}, l.t >= 0 ? h('span', { class: 'vt-ts' }, mmss(l.t)) : null, l.x))));
-      const langRow = h('div', { class: 'vt-lang' }, h('small', {}, L('Erstellen auf', 'Create in')), langPicker(d.srcLang || 'de', d.outLang || d.srcLang || 'de', async c => { d.outLang = c; save(d); if (d.video && await relang(d, c)) { draw(); toast(L(`Transkript und alles Neue jetzt auf ${langName(c)}.`, `Transcript and everything new now in ${langName(c)}.`)); } else if (!d.video) toast(L(`Alles Neue erstelle ich auf ${langName(c)}.`, `I’ll create everything new in ${langName(c)}.`)); }));
+      const langRow = h('div', { class: 'vt-lang' }, h('small', {}, L('Erstellen auf', 'Create in')), langPicker(d.srcLang || 'de', docOut(d), async c => { setDocOut(d, c); save(d); if (d.video && await relang(d, c)) { draw(); toast(L(`Transkript und alles Neue jetzt auf ${langName(c)}.`, `Transcript and everything new now in ${langName(c)}.`)); } else if (!d.video) toast(L(`Alles Neue erstelle ich auf ${langName(c)}.`, `I’ll create everything new in ${langName(c)}.`)); }));
       return h('div', { class: 'vt-item open' }, head,
         h('div', { class: 'vt-ib' },
           h('div', { class: 'vt-acts' },

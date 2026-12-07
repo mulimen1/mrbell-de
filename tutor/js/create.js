@@ -1,11 +1,11 @@
 // „Kurz personalisieren“: bevor Max etwas Neues baut, ein kleines Pop-up mit den wichtigsten Wünschen.
 // Erst „Erstellen“ startet – die Auswahl wird an die Ansicht übergeben (einmalig, 5 Min. gültig) und fürs nächste Mal gemerkt.
 import { h, ico, ls, modal } from './util.js';
-import { L, getOutLang } from './i18n.js';
+import { L, getOutLang, getUserOutLang } from './i18n.js';
 import { COST } from './api.js';
 import { SPICE } from './max.js';
 import { S, save } from './state.js';
-import { langPicker, langName } from './srclang.js';
+import { langPicker, langName, docOut, setDocOut } from './srclang.js';
 import { ACCEPT } from './ingest.js';
 
 export function setCreate(tool, docId, opts) { ls.set('tutor.create', { tool, doc: docId, opts: opts || {}, at: Date.now() }); }
@@ -20,7 +20,8 @@ export function takeCreate(tool, docId) {
 // /auto ohne vorherige Auswahl (nach Thema/Upload, von Max oder einem Werkzeug-Knopf): erst kurz personalisieren, dann direkt erstellen
 export async function autoOpts(tab, doc) {
   const o = takeCreate(tab, doc.id);
-  if (o) return o;
+  // Sprache aus der Werkzeug-Karte gilt auch hier (vorher ging sie verloren und es kam die Sprache des Skripts)
+  if (o) { if (o.outLang && doc && doc.id && setDocOut(doc, o.outLang)) save(doc); return o; }
   // Kein Zwischenfenster mehr: sofort mit deinen letzten bzw. den Standard-Einstellungen loslegen – anpassen geht im Werkzeug selbst
   const q = quickOpts(tab);
   if (q && Object.keys(q).length) return q;
@@ -150,8 +151,8 @@ export async function personalise(tab, doc, { fresh = false, langP = null } = {}
   const langRow = () => {
     const box = h('div', { class: 'ik-langbox' });
     const paint = src => box.replaceChildren(langPicker(src || 'de', st.outLang, c => { st.outLang = c; picked = true; }));
-    st.outLang = doc.outLang || doc.srcLang || 'de'; paint(doc.srcLang);
-    if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked) st.outLang = src; paint(src); }).catch(() => {});
+    st.outLang = docOut(doc); paint(doc.srcLang);
+    if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked && !getUserOutLang() && !doc.outLangUser) st.outLang = src; paint(src); }).catch(() => {});
     return row(L('Sprache', 'Language'), box);
   };
   const r = await modal({
@@ -165,7 +166,7 @@ export async function personalise(tab, doc, { fresh = false, langP = null } = {}
   const keep = Object.assign({}, st); delete keep.focus;
   ls.set('tutor.pers.' + tab, keep);
   if (tab === 'podcast') ls.set('tutor.podVoice', st.voice);
-  if (fresh) { if (doc.id && st.outLang && st.outLang !== doc.outLang) { doc.outLang = st.outLang; save(doc); } return st; }
+  if (fresh) { if (doc.id && st.outLang && (picked ? setDocOut(doc, st.outLang) : st.outLang !== doc.outLang && (doc.outLang = st.outLang))) save(doc); return st; }
   if (!pick.here()) { st.focus = -1; goSource(tab, pick.get(), st); return null; }
   return st;
 }
@@ -244,8 +245,8 @@ async function specs(tab, doc, { langP = null } = {}) {
   let picked = false;
   const box = h('div', { class: 'ik-langbox' });
   const paintLang = src => box.replaceChildren(langPicker(src || 'de', st.outLang, c => { st.outLang = c; picked = true; }));
-  st.outLang = (doc && (doc.outLang || doc.srcLang)) || 'de'; paintLang(doc && doc.srcLang);
-  if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked) st.outLang = src; paintLang(src); }).catch(() => {});
+  st.outLang = docOut(doc); paintLang(doc && doc.srcLang);
+  if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked && !getUserOutLang() && !(doc && doc.outLangUser)) st.outLang = src; paintLang(src); }).catch(() => {});
   const fileRow = doc && doc.name ? row(L('Datei', 'File'), h('div', { class: 'ik-file1' }, h('span', { html: ico('file') }), h('b', {}, doc.name))) : null;
   let body = [];
   if (tab === 'tutor') {
@@ -293,7 +294,7 @@ export function specPlan(o) { return { exam: o.exam, weekdays: o.days === 'alle'
 // Einstellungen an der Unterlage festmachen (Sprache, Lernpfad-Quellen/Tiefe)
 export function applySpec(tab, doc, o) {
   if (!doc || !o) return;
-  if (o.outLang) doc.outLang = o.outLang;
+  if (o.outLang) setDocOut(doc, o.outLang);
   if (tab === 'pfad') { doc.pathDepth = o.depth || 'normal'; if (o.ps) { doc.pathW = o.ps.mainW || 2; doc.pathSrc = o.ps.src.filter(x => !x.loading).map(x => { const c = Object.assign({}, x); delete c.loading; return c; }); } }
   save(doc);
 }

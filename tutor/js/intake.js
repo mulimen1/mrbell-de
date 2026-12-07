@@ -10,7 +10,7 @@ import { readFile, isImage, imageToJpeg, pdfPages } from './ingest.js';
 import { isMedia } from './transcribe.js';
 import { createDoc, save, S } from './state.js';
 import * as M from './me.js';
-import { detectLang, langPicker, askLang, langName } from './srclang.js';
+import { detectLang, langPicker, askLang, langName, setDocOut } from './srclang.js';
 
 const TYP = { stundenplan: L('Stundenplan', 'Timetable'), pruefungsplan: L('Prüfungsplan', 'Exam schedule'), vorlesung: L('Vorlesung', 'Lecture'), uebung: L('Übungsblatt', 'Problem set'), altklausur: L('Altklausur', 'Past exam'), mitschrift: L('Mitschrift', 'Notes'), zusammenfassung: L('Zusammenfassung', 'Summary'), sonstiges: L('Unterlagen', 'Material'), thema: L('Kurzskript', 'Short script') };
 const ARTS = ['Vorlesung', 'Übung', 'Tutorium', 'Seminar', 'Praktikum', 'Sonstiges'];
@@ -374,7 +374,7 @@ async function materialStep(ui, res, P, tool = null) {
   const name = clean(ans.name || res.titel || P.name, 80) || L('Unterlagen', 'Material');
   // Kontingent leer? Speichern geht trotzdem – Max nimmt sich das Skript vor, sobald wieder Antworten da sind
   const q = currentQuota(), empty = res.noQuota || (q && q.limit && (q.limit - (q.used || 0)) <= 0);
-  const d = await createDoc({ name, pages, chars: pages.join('').length, extra: Object.assign({ kind: res.typ }, (() => { const fr = ls.get('tutor.upFrom'); ls.set('tutor.upFrom', null); return fr ? { from: fr } : {}; })(), srcLang ? { srcLang, outLang: ans.lang || srcLang } : ans.lang ? { outLang: ans.lang } : {}, thumb ? { thumb } : {}, P.kind ? { src: P.kind } : {}, ocr ? { ocr: true } : {}, P.media ? { media: true } : {}, res.thema ? { thema: clean(res.thema, 80) } : {}, empty ? { waiting: Date.now() } : {}) });
+  const d = await createDoc({ name, pages, chars: pages.join('').length, extra: Object.assign({ kind: res.typ }, (() => { const fr = ls.get('tutor.upFrom'); ls.set('tutor.upFrom', null); return fr ? { from: fr } : {}; })(), srcLang ? Object.assign({ srcLang, outLang: ans.lang || srcLang }, ans.lang ? { outLangUser: true, outLangAt: Date.now() } : {}) : ans.lang ? { outLang: ans.lang, outLangUser: true, outLangAt: Date.now() } : {}, thumb ? { thumb } : {}, P.kind ? { src: P.kind } : {}, ocr ? { ocr: true } : {}, P.media ? { media: true } : {}, res.thema ? { thema: clean(res.thema, 80) } : {}, empty ? { waiting: Date.now() } : {}) });
   applyPlace(d, ans);
   if (ans && res.note && res.note.text) ans.note = res.note.text;
   ls.set('tutor.learn.doc', d.id);   // In „Lernen“ ist danach genau dieses Skript ausgewählt
@@ -392,7 +392,7 @@ async function materialStep(ui, res, P, tool = null) {
     // Schon in der Werkzeug-Karte eingestellt (Lernen/Tutor-Lerntools)? Dann nicht nochmal fragen
     const cc = ls.get('tutor.create', null), stu = cc && cc.tool === tool && cc.doc === '*' && Date.now() - (cc.at || 0) < 90 * 60e3 ? Object.assign({}, cc.opts || {}) : null;
     const o = stu || (pre && pre.tool === tool && Date.now() - pre.at < 30 * 60e3 ? pre.o : await C.personalise(tool, d, { fresh: true }));
-    if (o && pre && o === pre.o && o.outLang && o.outLang !== d.outLang) { d.outLang = o.outLang; await save(d); }
+    if (o && o.outLang && (o === (pre && pre.o) || o === stu ? setDocOut(d, o.outLang) : o.outLang !== d.outLang && (d.outLang = o.outLang))) await save(d);
     if (!o) { location.hash = `#/app/${d.id}/hub`; return; }
     C.setCreate(tool, d.id, o); location.hash = `#/app/${d.id}/${tool}/auto`; return;
   }

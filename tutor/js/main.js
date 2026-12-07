@@ -39,7 +39,7 @@ function initLanding() {
     document.title = `${TH.name} einfach erklärt · BWL Max`;
   }
   // Sprachumschalter
-  $$('[data-setlang]').forEach(b => { b.classList.toggle('on', b.dataset.setlang === lang); b.setAttribute('aria-pressed', b.dataset.setlang === lang); b.addEventListener('click', () => { if (b.dataset.setlang !== lang) setLang(b.dataset.setlang); }); });
+  $$('[data-setlang]').forEach(b => { b.classList.toggle('on', b.dataset.setlang === lang); b.setAttribute('aria-pressed', b.dataset.setlang === lang); b.addEventListener('click', () => { if (b.dataset.setlang === lang) return; try { const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) {} setLang(b.dataset.setlang); }); });
 
   // Nach dem Wort-Erscheinen: Wörter wieder normaler Fließtext (sauberes Markieren ohne Kästchen)
   function settle(el) {
