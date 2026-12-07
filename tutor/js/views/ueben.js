@@ -81,7 +81,7 @@ export async function render(root, { sub = '' } = {}) {
       ['cards', L('Karteikarten', 'Flashcards'), L('Bis es sitzt', 'Until it sticks')],
       ['headphones', 'Podcast', L('Marie & Max', 'Marie & Max')],
       ['path', L('Lernpfad', 'Study path'), L('Kapitel für Kapitel', 'Chapter by chapter')],
-    ].map(([ic, t, sub]) => h('button', { class: 'ub-ltc', type: 'button', 'data-lt': ic, onclick: () => { if (ic === 'pen') { location.hash = '#/app/mitschrift'; return; } location.hash = '#/app/ueben/' + ({ board: 'tafel', note: 'zettel', quiz: 'quiz', cards: 'karten', headphones: 'podcast', path: 'lernpfad' })[ic]; } }, h('span', { class: 'ub-lti', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))),
+    ].map(([ic, t, sub]) => h('button', { class: 'ub-ltc', type: 'button', 'data-lt': ic, onclick: () => { if (ic === 'pen') { location.hash = '#/app/mitschrift'; return; } location.hash = '#/app/ueben/' + ({ board: 'tafel', note: 'zettel', quiz: 'quiz', cards: 'karten', headphones: 'podcast', path: 'lernpfad' })[ic]; } }, h('span', { class: 'ub-lti', html: ico(ic) }), h('b', {}, t), h('small', {}, sub), h('span', { class: 'ub-ltgo', html: ico('right') })))),
     h('div', { class: 'ln-gh ub-h' }, h('h2', {}, L('Prüfungssimulation', 'Exam simulation')), h('span', { class: 'eyebrow' }, L('Wie in der echten Klausur', 'Like the real exam'))),
     sim,
     ...(BEN ? [] : trSec));

@@ -12171,3 +12171,24 @@ html:root:root:root:root:root body #view .e2-t::after { width: 64px; height: 64p
 html:root:root:root:root:root body #view .e2-t.more { --t1: #94a3b8; --t2: #475569; }
 html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { width: 70px; height: 70px; right: -28px; bottom: -34px; }
 html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t:hover::after { transform: scale(1.15); }
+/* ===== Karten-Design 5: vollerer Halbkreis, Stand als Chip in der Toolfarbe, Pfeil als runder Knopf ===== */
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind)::after { width: 170px !important; height: 170px !important; right: -58px !important; bottom: -88px !important; background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 45%, var(--panel)), color-mix(in srgb, var(--t2) 35%, var(--panel))) !important; }
+html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 45%, var(--panel)), color-mix(in srgb, var(--t2) 35%, var(--panel))) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc) { padding-bottom: 66px !important; min-height: 0; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc) small { max-width: 88%; }
+/* runder Pfeil-Knopf unten rechts, im Halbkreis */
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-go, .ub-ltc .ub-ltgo) { position: absolute !important; right: 16px; bottom: 16px; margin: 0 !important; padding: 0 !important; width: 38px; height: 38px; display: grid !important; place-items: center; border-radius: 50%; color: #fff !important; background: var(--t2) !important; box-shadow: 0 8px 16px -8px var(--t2); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-go, .ub-ltc .ub-ltgo) svg { width: 18px !important; height: 18px !important; stroke-width: 2.6; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc):hover :is(.hl-go, .ub-ltgo) { transform: translateX(3px) !important; }
+/* Stand als Chip unten links */
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-ltc .ub-ltn) { position: absolute !important; left: 20px; right: auto !important; top: auto !important; bottom: 22px; height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; font: 750 12.5px/1 var(--sans); color: var(--t2) !important; background: color-mix(in srgb, var(--t1) 15%, var(--panel)) !important; max-width: calc(100% - 90px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-st[hidden] { display: none !important; }
+html:root:root:root:root:root body #view :is(.hl-st, .ub-ltn).hot { color: #fff !important; background: var(--t2) !important; }
+html:root:root:root:root:root body #view :is(.hl-st, .ub-ltn).ok { color: #15803d !important; background: color-mix(in srgb, #22c55e 14%, var(--panel)) !important; }
+html:root:root:root:root:root body #view .ub-ltc > span:last-child:not(.ub-lti):not(.ub-ltn) { color: #fff !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #view :is(.hl-st, .ub-ltn):not(.hot):not(.ok) { color: var(--t1) !important; } }
+:root[data-theme="dark"] #view :is(.hl-st, .ub-ltn):not(.hot):not(.ok) { color: var(--t1) !important; }
+@media (max-width: 760px) { html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc) { padding-bottom: 58px !important; } html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-go, .ub-ltc .ub-ltgo) { width: 32px; height: 32px; right: 12px; bottom: 12px; } html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-ltc .ub-ltn) { left: 14px; bottom: 16px; height: 22px; font-size: 11px; max-width: calc(100% - 60px); } }
+html:root:root:root:root:root:root body #view :is(.ub-ltc .ub-ltgo, .hl .hl-g4.hl-w .hl-go) svg { color: #fff !important; stroke: #fff !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-ltc .ub-ltn).hot { color: #fff !important; background: var(--t2) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-ltc .ub-ltn).ok { color: #15803d !important; background: color-mix(in srgb, #22c55e 14%, var(--panel)) !important; }

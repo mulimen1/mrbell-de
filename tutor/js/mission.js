@@ -201,11 +201,14 @@ export function lerntools({ gast = false } = {}) {
     if (sk === 'trainer') { try { sessionStorage.setItem('tutor.ubTab', 'tr'); } catch (e) {} location.hash = '#/app/ueben'; return; }
     import('./views/tools.js').then(m => m.openStudio(sk));
   };
-  return h('section', { class: 'h5-sec hl' },
+  const sec = h('section', { class: 'h5-sec hl' },
     h('div', { class: 'h5-sh' }, h('h3', {}, gast ? L('Das baut Max aus deinem Stoff', 'What Max builds from your material') : L('Lerntools', 'Study tools')), gast ? null : h('a', { href: '#/app/ueben' }, L(`Alle ${T.length} Lerntools`, `All ${T.length} study tools`), h('span', { html: ico('right') }))),
     // Nur die 4 wichtigsten als große Karten – alle anderen über „Alle“
     h('div', { class: 'hl-g hl-g4 hl-w' }, T.slice(0, 4).map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', 'data-lt': ic, style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
-      h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, HL_INFO()[ic] || sub), h('span', { class: 'hl-go', html: ico('right') })))));
+      h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, HL_INFO()[ic] || sub), h('span', { class: 'hl-st', hidden: true }), h('span', { class: 'hl-go', html: ico('right') })))));
+  const malStand = () => import('./stand.js').then(ST => { const st = ST.lernStand(); sec.querySelectorAll('.hl-t[data-lt]').forEach(c => { const x = st[c.dataset.lt], el = c.querySelector('.hl-st'); if (!el) return; el.hidden = !x; if (x) { el.textContent = x[0]; el.className = 'hl-st' + (x[1] ? ' ' + x[1] : ''); } }); }).catch(() => {});
+  if (!gast) { malStand(); let sah = false; const off = onChange(() => { if (sec.isConnected) { sah = true; malStand(); } else if (sah) off(); }); }
+  return sec;
 }
 
 
