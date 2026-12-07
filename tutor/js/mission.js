@@ -3,6 +3,22 @@
 import { h, ico } from './util.js';
 import { onAccount } from './api.js';
 import { face } from './face.js';
+// Großes Drop-Feld auf Heute: alles reinziehen (PDF, Folien, Screenshots, Fotos, Videos, Audio, Word) oder klicken
+const dropFeld = () => {
+  const typen = [L('PDF', 'PDF'), L('PowerPoint', 'PowerPoint'), L('Screenshots', 'Screenshots'), L('Fotos', 'Photos'), L('Videos', 'Videos'), L('Audio', 'Audio'), L('Word', 'Word')];
+  const z = h('label', { class: 'h5-drop', for: 'fileApp' },
+    h('span', { class: 'h5-dropi', html: ico('upload') }),
+    h('b', { class: 'h5-dropt' }, L('Alles hier reinziehen', 'Drop everything here')),
+    h('small', { class: 'h5-drops' }, L('oder klicken und Dateien auswählen – auch mehrere auf einmal', 'or click to choose files – several at once is fine')),
+    h('span', { class: 'h5-dropc' }, ...typen.map(t => h('i', {}, t))));
+  let n = 0;
+  const hat = e => [...(e.dataTransfer?.types || [])].includes('Files');
+  z.addEventListener('dragenter', e => { if (!hat(e)) return; e.preventDefault(); n++; z.classList.add('over'); });
+  z.addEventListener('dragover', e => { if (!hat(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  z.addEventListener('dragleave', () => { if (--n <= 0) { n = 0; z.classList.remove('over'); } });
+  z.addEventListener('drop', e => { e.preventDefault(); n = 0; z.classList.remove('over'); const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) import('./app.js').then(m => m.startUpload(fs)); });
+  return z;
+};
 // Großer Max oben auf Heute: lebendig (blinzelt, schaut dem Mauszeiger nach), trägt dasselbe Outfit wie überall
 const heroFace = () => { const el = h('div', { class: 'h5-maxf' }); face(el, { follow: true, sleepy: true }); let t = 0; el.addEventListener('pointerenter', () => { if (Date.now() - t < 900) return; t = Date.now(); try { el.__face.pulse('happy', 1300); el.__face.blink && el.__face.blink(true); } catch (x) {} }); return el; };
 import { L, LOCALE } from './i18n.js';
@@ -67,7 +83,10 @@ export function heuteSeite() {
         h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) })),
       h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
-    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk'); } }, 0);
+    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk');
+        let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+        const tgt = sc && sc !== document.body ? sc : window; const pruef = () => c.classList.toggle('tk-weg', (tgt === window ? scrollY : tgt.scrollTop) > 40);
+        tgt.addEventListener('scroll', pruef, { passive: true }); pruef(); } }, 0);
     // Hero: weitermachen – in der Farbe des Fachs
     const [c1, c2] = np ? (PAL[np.f.farbe] || PAL.blau) : e ? (PAL[e.farbe] || PAL.blau) : ['#4f8ff7', '#1a5fc4'];
     const eye = w ? (np ? np.f.name : L('Zuletzt gelernt', 'Last studied')) : L('Dein Start', 'Your start');
@@ -81,9 +100,10 @@ export function heuteSeite() {
         h('span', { class: 'h5-eye' }, eye),
         h('h2', {}, titel), h('p', {}, info),
         pct != null ? h('div', { class: 'h5-bar' }, h('i', { style: { width: Math.max(4, pct) + '%' } })) : null,
-        h('div', { class: 'h5-btns' },
+        w ? null : dropFeld(),
+        h('div', { class: 'h5-btns' + (w ? '' : ' h5-btns-drop') },
           w ? h('button', { class: 'h5-go', type: 'button', onclick: w.go }, h('span', { class: 'h5-gp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' }), np ? L('Weiter lernen', 'Keep studying') : L('Fortsetzen', 'Continue'))
-            : h('label', { class: 'h5-go', for: 'fileApp' }, h('span', { class: 'h5-gp', html: ico('upload') }), L('Skript hochladen', 'Upload slides')),
+            : null,
           h('button', { class: 'h5-alt', type: 'button', onclick: los }, w ? L('Etwas anderes', 'Something else') : L('Klausur planen', 'Plan an exam')))),
       h('a', { class: 'h5-streak', href: '#/app/fortschritt', title: L('Dein Fortschritt', 'Your progress') },
         h('span', { class: 'h5-fl' + (se.n ? '' : ' aus'), html: FLAMME }), h('b', {}, String(se.n)), h('small', {}, se.n === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')),

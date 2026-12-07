@@ -11845,3 +11845,65 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-t
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) svg { color: #fff !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt small { color: rgba(255,255,255,.72) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt b { text-shadow: 0 1px 1px rgba(0,0,0,.5) !important; }
+/* Ticket-Fenster: schwarz-weiß, clean, nur schwarze Akzente (Dunkelmodus: umgekehrt) */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk { background: var(--panel) !important; background-image: none !important; --tk-acc: var(--ink); --tk-blue: var(--ink); }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk :is(.tk-head, .tk-head::before, .tk-head::after) { background-image: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-eyebrow { background: var(--ink) !important; background-image: none !important; color: var(--panel) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-title span { background: none !important; -webkit-text-fill-color: currentColor !important; color: color-mix(in srgb, var(--ink) 42%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt { background: var(--panel) !important; background-image: none !important; border: 1.5px solid color-mix(in srgb, var(--ink) 12%, var(--panel)) !important; box-shadow: none !important; color: var(--ink) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:hover:not(:has(input:checked)) { border-color: color-mix(in srgb, var(--ink) 35%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt .tk-dot { background: transparent !important; border: 2px solid color-mix(in srgb, var(--ink) 28%, var(--panel)) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt .tk-perf { border-left-color: color-mix(in srgb, var(--ink) 14%, transparent) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt .tk-perf::before, html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt .tk-perf::after { display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt .tk-preis b { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--ink) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt :is(small, .tk-statt) { color: color-mix(in srgb, var(--ink) 55%, var(--panel)) !important; }
+/* gewähltes Ticket: tiefschwarze Glanzkarte */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:has(input:checked) { background: var(--pay-btn) !important; background-image: linear-gradient(115deg, rgba(255,255,255,.10), transparent 45%), var(--pay-btn) !important; border-color: transparent !important; color: var(--pay-ink) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 18px 36px -18px rgba(0,0,0,.6) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:has(input:checked) :is(.tk-name, .tk-preis b) { color: var(--pay-ink) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:has(input:checked) :is(small, .tk-statt) { color: color-mix(in srgb, var(--pay-ink) 66%, transparent) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:has(input:checked) .tk-dot { border-color: var(--pay-ink) !important; background: radial-gradient(circle, var(--pay-ink) 0 4px, transparent 4.6px) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:has(input:checked) .tk-perf { border-left-color: color-mix(in srgb, var(--pay-ink) 22%, transparent) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-spar { background: color-mix(in srgb, var(--pay-ink) 14%, transparent) !important; background-image: none !important; color: var(--pay-ink) !important; border: 1px solid color-mix(in srgb, var(--pay-ink) 22%, transparent) !important; box-shadow: none !important; text-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-opt:not(:has(input:checked)) .tk-spar { background: color-mix(in srgb, var(--ink) 6%, var(--panel)) !important; color: var(--ink) !important; border-color: color-mix(in srgb, var(--ink) 12%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-badge { background: var(--panel) !important; background-image: none !important; color: var(--ink) !important; border: 1.5px solid var(--ink) !important; box-shadow: 0 4px 10px -6px rgba(0,0,0,.4) !important; text-shadow: none !important; animation: none !important; }
+/* Vergleich */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-cmp { border-color: color-mix(in srgb, var(--ink) 12%, var(--panel)) !important; background: var(--panel) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-cr > span { border-color: color-mix(in srgb, var(--ink) 8%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-cg { background: color-mix(in srgb, var(--ink) 4%, var(--panel)) !important; background-image: none !important; color: var(--ink) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-ch .tk-cg { background: var(--ink) !important; background-image: none !important; color: var(--panel) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-cy { background: var(--ink) !important; background-image: none !important; color: var(--panel) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-cx { background: color-mix(in srgb, var(--ink) 6%, var(--panel)) !important; color: color-mix(in srgb, var(--ink) 45%, var(--panel)) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .tk-ok { background: color-mix(in srgb, var(--ink) 3%, var(--panel)) !important; border-color: color-mix(in srgb, var(--ink) 12%, var(--panel)) !important; }
+/* Knopf: auch beim Darüberfahren schwarz, kein oranger Schein */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .btn.tk-go:hover:not(:disabled) { background-position: -40% 0, 0 0 !important; filter: brightness(1.15) !important; transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.35), var(--pay-glow) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk .btn.tk-go { box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -2px 0 rgba(0,0,0,.35), var(--pay-glow) !important; }
+/* Karten-Icons auf Heute deutlich größer */
+html:root:root:root .hl .hl-g4 .hl-i { width: 64px; height: 64px; margin: -6px 0 0 -8px; }
+html:root:root:root .hl .hl-g4 .hl-i svg { width: 46px; height: 46px; stroke-width: 1.7; }
+html:root:root:root .h5-ch .h5-chi { width: 56px; height: 56px; }
+html:root:root:root .h5-ch .h5-chi svg { width: 48px; height: 48px; }
+@media (max-width: 760px) { html:root:root:root .hl .hl-g4 .hl-i { width: 48px; height: 48px; margin: -4px 0 0 -6px; } html:root:root:root .hl .hl-g4 .hl-i svg { width: 36px; height: 36px; } html:root:root:root .h5-ch .h5-chi svg { width: 38px; height: 38px; } }
+/* Ticket-Fenster: kein bunter Schleier oben */
+html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .modal.tk::after { display: none !important; }
+/* Ticket-Knopf oben rechts: beim Scrollen weg, damit er nichts verdeckt */
+.rm-corner .h5-tk { transition: opacity .25s ease, transform .25s ease, visibility .25s; }
+.rm-corner.tk-weg .h5-tk { opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none; }
+/* Großes Drop-Feld auf Heute */
+.h5-hero:has(.h5-drop) { align-items: start; }
+.h5-drop { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; margin-top: 14px; min-height: 210px; padding: 26px 20px; border-radius: 22px; cursor: pointer; text-align: center; color: #fff;
+  background: rgba(255,255,255,.12); border: 2.5px dashed rgba(255,255,255,.6); transition: background .2s ease, border-color .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1); }
+.h5-drop:hover { background: rgba(255,255,255,.18); border-color: #fff; }
+.h5-drop.over { background: rgba(255,255,255,.28); border-color: #fff; border-style: solid; transform: scale(1.015); }
+.h5-drop:focus-within, .h5-drop:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.h5-dropi { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--c2, #2559c7); box-shadow: 0 12px 26px -12px rgba(0,0,0,.45); transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.h5-dropi svg { width: 32px; height: 32px; }
+.h5-drop:hover .h5-dropi, .h5-drop.over .h5-dropi { transform: translateY(-4px); }
+.h5-dropt { font: 800 22px/1.15 var(--sans); letter-spacing: -.01em; }
+.h5-drops { font: 500 14px/1.35 var(--sans); color: rgba(255,255,255,.85); }
+.h5-dropc { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.h5-dropc i { font: 650 12px/1 var(--sans); font-style: normal; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28); }
+.h5-btns.h5-btns-drop { margin-top: 4px; }
+@media (max-width: 760px) { .h5-drop { min-height: 170px; padding: 20px 14px; } .h5-dropt { font-size: 18px; } .h5-dropi { width: 56px; height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .h5-drop, .h5-dropi { transition: none; } }
