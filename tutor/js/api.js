@@ -25,6 +25,20 @@ function setQuota(q) {
   ls.set('tutor.quota', quota);
   listeners.forEach(f => f(quota));
 }
+// Freie Erstellungen heute (Lernzettel, Quiz, Karten …): 2 pro Tag, am Anmeldetag 3. Der Server zählt verbindlich –
+// hier zählt das Gerät mit, damit man den Stand („2 von 2 frei“) sieht. Meldet der Server „aufgebraucht“, stimmt die Anzeige sofort.
+const CREATE = ['summary', 'quiz', 'exam', 'cards', 'podcast', 'path', 'mitschrift'];
+const crListeners = new Set();
+const berlinDay = t => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+export function creations() {
+  const a = account, today = berlinDay(Date.now());
+  const since = a && (a.c || a.since || a.created);
+  const max = since && berlinDay(since) === today ? 3 : 2;
+  let st = ls.get('tutor.cr', null); if (!st || st.day !== today) st = { day: today, n: 0 };
+  return { pro: !!(a && a.pro), made: Math.min(st.n, max), max, left: Math.max(0, max - st.n) };
+}
+export function onCreations(fn) { crListeners.add(fn); fn(creations()); return () => crListeners.delete(fn); }
+function crBump(set) { const today = berlinDay(Date.now()); let st = ls.get('tutor.cr', null); if (!st || st.day !== today) st = { day: today, n: 0 }; st.n = set != null ? set : st.n + 1; ls.set('tutor.cr', st); const c = creations(); crListeners.forEach(f => f(c)); }
 export function currentQuota() {
   if (quota && quota.day !== new Date().toDateString()) quota = { used: 0, limit: quota.limit, left: quota.limit, day: new Date().toDateString() };
   return quota;
@@ -103,6 +117,8 @@ async function askRaw(action, payload = {}, { signal, images, intern } = {}) {
   if ('account' in j) { if (j.account || ses) setAccount(j.account, j.account ? ses : null); }
   // Neues Konto: immer zählen (ohne Einwilligung nur die Anzahl, ohne Kennung und Ort)
   if (action === 'verify' && j.ok && j.fresh) { try { if (window.BM && window.BM.ok()) window.BM.track('Konto erstellt'); else fetch('/bm', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ ereignis: 'Konto erstellt', detail: '', seite: '/' }), keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (x) {} }
+  if (!j.ok && j.cap && j.cap.create) crBump(j.cap.max || 2);
+  if (j.ok && CREATE.includes(action) && !(account && account.pro)) crBump();
   if (!j.ok) throw Object.assign(new ApiError(j.error || 'error', j.message || L('Das hat nicht geklappt.', 'That didn’t work.')), { suggest: j.suggest || '' });
   // Inhaltsfilter: Max hat die Anfrage, das Bild oder das Material abgelehnt
   if (JSON.stringify(j).includes('[[GESPERRT]]')) throw new ApiError('blocked', L('Dabei helfe ich nicht. BWL Max ist zum Lernen da – sexuelle, beleidigende oder extremistische Inhalte verarbeite ich nicht.', 'I can’t help with that. BWL Max is for studying – I don’t process sexual, insulting or extremist content.'));

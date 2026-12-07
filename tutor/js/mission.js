@@ -58,6 +58,7 @@ export function heuteSeite() {
   onAccount(a => { const pro = !!(a && a.pro); tkBtn.classList.toggle('pro', pro);
     tkBtn.querySelector('.h5-tkt b').textContent = pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
     tkBtn.querySelector('.h5-tkt small').textContent = pro ? L('Semesterticket aktiv · alles freigeschaltet', 'Semester ticket active · everything unlocked') : L('Alle Vorteile · nur 39 €', 'All perks · just €39'); });
+  import('./api.js').then(A => A.onCreations(c => { if (c.pro) return; const sm = tkBtn.querySelector('.h5-tkt small'); if (sm) sm.textContent = c.left ? L(`Heute ${c.left} von ${c.max} Erstellungen frei · Ticket 39 €`, `${c.left} of ${c.max} creations left today · ticket €39`) : L('Heute aufgebraucht · mit Ticket sofort weiter', 'Used up today · continue now with the ticket'); }));
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();

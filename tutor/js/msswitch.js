@@ -13,9 +13,11 @@ export function msSwitch(active) {
 export function libSwitch(active) {
   if (!mergedNotes()) return null;
   const it = (key, href, icon, label) => h('a', { class: 'ms-sw-i' + (key === active ? ' on' : ''), href, 'aria-current': key === active ? 'page' : 'false' }, h('span', { html: ico(icon) }), h('span', {}, label));
-  return h('div', { class: 'view-in ms-swrow' }, h('nav', { class: 'ms-sw', 'data-area': 'lila', 'aria-label': L('Lernen & Bibliothek', 'Learn & library') },
+  const row = h('div', { class: 'view-in ms-swrow ms-swrow-fb' }, h('nav', { class: 'ms-sw', 'data-area': 'lila', 'aria-label': L('Lernen & Bibliothek', 'Learn & library') },
     it('lernen', '#/app/ueben', 'brain', L('Lernen', 'Learn')),
     it('bibliothek', '#/app/bibliothek', 'library', L('Bibliothek', 'Library'))));
+  import('./ui.js').then(m => row.appendChild(m.freeBar({ from: active }))).catch(() => {});
+  return row;
 }
 // „Meine Klausuren“: Klausuren und die Fächer-Übersicht mit Noten
 export function klSwitch(active) {

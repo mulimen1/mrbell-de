@@ -1,7 +1,7 @@
 // Gemeinsame UI-Bausteine: Ladeanzeige mit Gesicht, Fehler/Limit-Dialog
 import { h, ico, modal, toast, ls } from './util.js';
 import { face } from './face.js';
-import { COST, currentQuota, getAccount, onAccount } from './api.js';
+import { COST, currentQuota, getAccount, onAccount, onCreations } from './api.js';
 import { say, thinkLines } from './max.js';
 import { L } from './i18n.js';
 import { richText } from './sanitize.js';
@@ -545,4 +545,21 @@ export function siegelGespeichert(obj, onSave, src = 'doc') {
 // Nach dem Rendern oben in den Bereich setzen (einmal je Bereich)
 export function siegelOben(wrap, obj, onSave) {
   queueMicrotask(() => { try { if (!wrap || wrap.querySelector(':scope > .vt-siegel-top')) return; const sg = siegelGespeichert(obj, onSave); if (sg) wrap.prepend(h('div', { class: 'vt-siegel-top' }, sg)); } catch (e) {} });
+}
+
+// Free-Leiste: „2 von 2 Erstellungen heute frei“ + glänzender Knopf zum Ticket. Mit Ticket: schlichte Plakette „unbegrenzt“.
+export function freeBar({ cta = L('Alle Lerninhalte freischalten', 'Unlock all learning content'), from = '' } = {}) {
+  const el = h('div', { class: 'fb' });
+  const draw = c => {
+    const a = getAccount();
+    if (a && a.pro) { el.className = 'fb fb-pro'; el.replaceChildren(h('span', { class: 'fb-pi', html: ico('check') }), h('span', {}, h('b', {}, L('Semesterticket aktiv', 'Semester ticket active')), h('small', {}, L('Unbegrenzt erstellen', 'Unlimited creations')))); return; }
+    el.className = 'fb' + (c.left === 0 ? ' fb-zero' : '');
+    el.replaceChildren(
+      h('div', { class: 'fb-ct', role: 'status', 'aria-label': L(`${c.left} von ${c.max} Erstellungen heute frei`, `${c.left} of ${c.max} creations left today`) },
+        h('div', { class: 'fb-dots' }, ...Array.from({ length: c.max }, (_, i) => h('i', { class: i < c.left ? 'on' : '' }))),
+        h('span', {}, h('b', {}, c.left === 0 ? L('Heute aufgebraucht', 'Used up today') : L(`${c.left} von ${c.max} Erstellungen frei`, `${c.left} of ${c.max} creations left`)), h('small', {}, c.left === 0 ? L('Ab 0 Uhr wieder voll · mit Ticket sofort weiter', 'Refills at midnight · or continue now with the ticket') : L('heute · ab 0 Uhr wieder voll', 'today · refills at midnight')))),
+      h('button', { class: 'fb-go', type: 'button', onclick: () => { try { window.BM && window.BM.track('Free-Leiste → Ticket', from); } catch (e) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } }, h('span', { html: ico('star') }), cta));
+  };
+  onCreations(draw); onAccount(() => import('./api.js').then(m => draw(m.creations())));
+  return el;
 }

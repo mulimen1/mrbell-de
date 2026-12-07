@@ -24,11 +24,14 @@ const xlOpen = id => isPro() || xlMine().includes(id);
 const openTicket = () => import('../abo.js').then(m => m.openAbo());
 function xlSlots() {
   const mine = xlMine(), left = Math.max(0, XL_FREE - mine.length);
-  return h('div', { class: 'xl-slots' },
-    h('div', { class: 'xl-slots-t' }, h('b', {}, left ? L(`Schalte dir ${left === XL_FREE ? '' : 'noch '}${left} ${left === 1 ? 'Vorlage' : 'Vorlagen'} gratis frei`, `Unlock ${left} more free ${left === 1 ? 'template' : 'templates'}`) : L('Deine 3 freien Vorlagen sind vergeben', 'Your 3 free templates are taken')),
-      h('small', {}, L(`Alle ${TEMPLATES.length} Vorlagen gibt's mit dem Semesterticket.`, `All ${TEMPLATES.length} templates come with the semester ticket.`))),
-    h('div', { class: 'xl-slots-r' }, [0, 1, 2].map(i => { const id = mine[i], t = id && byId(id); return t ? h('a', { class: 'xl-slot on', href: '#/app/excel/' + t.id, title: t.title }, h('span', { html: ico('check') }), h('i', {}, t.title)) : h('span', { class: 'xl-slot' }, h('span', { html: ico('plus') }), h('i', {}, L('frei', 'free'))); }),
-      h('button', { class: 'btn primary sm xl-slots-b', type: 'button', onclick: openTicket }, L(`Alle ${TEMPLATES.length} freischalten`, `Unlock all ${TEMPLATES.length}`))));
+  // Drei Ticket-Plätze: belegt (grün, mit Namen) oder frei (gestrichelt). Rechts der Weg zu allen 60.
+  return h('div', { class: 'xl-slots xs2' },
+    h('div', { class: 'xs2-l' },
+      h('div', { class: 'xs2-k' }, h('span', { class: 'xs2-n' }, String(mine.length)), h('span', { class: 'xs2-of' }, `/ ${XL_FREE}`)),
+      h('div', { class: 'xl-slots-t' }, h('b', {}, left ? L(`Wähl dir ${left === XL_FREE ? '' : 'noch '}${left} ${left === 1 ? 'Vorlage' : 'Vorlagen'} gratis aus`, `Pick ${left} more free ${left === 1 ? 'template' : 'templates'}`) : L('Deine 3 Gratis-Vorlagen sind gewählt', 'Your 3 free templates are picked')),
+        h('small', {}, left ? L('Einmal gewählt, gehören sie dir – für immer.', 'Once picked, they’re yours – forever.') : L(`Die anderen ${TEMPLATES.length - XL_FREE} gibt’s mit dem Semesterticket.`, `The other ${TEMPLATES.length - XL_FREE} come with the semester ticket.`)))),
+    h('div', { class: 'xl-slots-r' }, [0, 1, 2].map(i => { const id = mine[i], t = id && byId(id); return t ? h('a', { class: 'xl-slot on', href: '#/app/excel/' + t.id, title: t.title }, h('span', { class: 'xs2-ck', html: ico('check') }), h('i', {}, t.title)) : h('span', { class: 'xl-slot' }, h('span', { class: 'xs2-num' }, String(i + 1)), h('i', {}, L('Platz frei', 'Free slot'))); }),
+      h('button', { class: 'btn primary sm xl-slots-b', type: 'button', onclick: openTicket }, h('span', { html: ico('star') }), L(`Alle ${TEMPLATES.length} freischalten`, `Unlock all ${TEMPLATES.length}`))));
 }
 function dlCap() { const d = new Date().toDateString(); const s = ls.get('tutor.xldl', null); const used = s && s.d === d ? s.n : 0; const max = isPro() ? DL_PRO : DL_FREE; return { used, max, left: Math.max(0, max - used), use: () => ls.set('tutor.xldl', { d, n: used + 1 }) }; }
 // Kontingent aufgebraucht: kurz erklären und Pro anbieten

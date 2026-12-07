@@ -11728,3 +11728,43 @@ html:root:root:root:root:root:root:root:root body .modal.tk .btn.tk-go :is(.ico,
 .modal.tk .tk-sum .tk-preis b { color: var(--ink); -webkit-text-fill-color: currentColor; background: none; }
 .modal.tk .tk-ok:has(input:checked) .tk-box { background: var(--ink); border-color: var(--ink); color: var(--panel); }
 .modal.tk .tk-ok:has(input:focus-visible) .tk-box, .modal.tk .tk-ok.nudge .tk-box { outline-color: var(--ink); border-color: var(--ink); }
+/* Free-Leiste (Lernen & Bibliothek): Zähler mit Punkten + glänzender Ticket-Knopf */
+.ms-swrow-fb { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; }
+.fb { display: inline-flex; align-items: center; gap: 12px; padding: 6px 6px 6px 14px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 26px -18px rgba(20,30,70,.4); }
+.fb-ct { display: flex; align-items: center; gap: 10px; }
+.fb-ct > span { display: grid; gap: 1px; } .fb-ct b { font: 750 13.5px/1.15 var(--sans); color: var(--ink); } .fb-ct small { font: 500 11.5px/1.2 var(--sans); color: var(--mute); }
+.fb-dots { display: flex; gap: 4px; }
+.fb-dots i { width: 11px; height: 11px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 12%, var(--panel)); box-shadow: inset 0 1px 2px rgba(0,0,0,.12); }
+.fb-dots i.on { background: linear-gradient(180deg, #45d98a, #17a957); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 2px 6px -2px rgba(23,169,87,.8); }
+.fb-zero .fb-ct b { color: color-mix(in srgb, #e0313f 75%, var(--ink)); }
+.fb-go { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 13px; border: 0; border-radius: 13px; cursor: pointer; color: #fff; font: 750 13.5px/1 var(--sans); text-shadow: 0 1px 1px rgba(60,10,90,.35);
+  background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.45) 50%, transparent 64%), linear-gradient(135deg, #8b5cf6 0%, #7c3aed 40%, #db2777 100%); background-size: 260% 100%, 100% 100%; background-position: 140% 0, 0 0; background-repeat: no-repeat;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(60,10,90,.2), 0 12px 26px -12px rgba(160,40,200,.75); animation: tkshine 4.5s ease-in-out infinite; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.fb-go:hover { transform: translateY(-2px); }
+.fb-go span { display: grid; } .fb-go svg { width: 16px; height: 16px; }
+.fb-go:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.fb.fb-pro { padding: 8px 14px 8px 8px; gap: 10px; }
+.fb-pi { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #45d98a, #17a957); } .fb-pi svg { width: 15px; height: 15px; }
+.fb-pro > span:last-child { display: grid; } .fb-pro b { font: 750 13px/1.1 var(--sans); } .fb-pro small { font: 500 11.5px/1.2 var(--sans); color: var(--mute); }
+@media (max-width: 760px) { .fb { width: 100%; justify-content: space-between; } .fb-go { padding: 0 12px; font-size: 12.5px; } }
+@media (prefers-reduced-motion: reduce) { .fb-go { animation: none; } }
+/* Excel: 3 Gratis-Plätze – klarer, wertiger */
+.xl-slots.xs2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 22px; padding: 16px 16px 16px 18px; border-radius: 22px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 18px 40px -28px rgba(20,30,70,.45); position: relative; overflow: hidden; }
+.xl-slots.xs2::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, #45d98a, #17a957); }
+.xs2-l { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.xs2-k { flex: none; display: flex; align-items: baseline; gap: 3px; padding: 8px 12px; border-radius: 16px; background: color-mix(in srgb, #1fbf6a 10%, var(--panel)); }
+.xs2-n { font: 800 30px/1 var(--sans); color: #17a957; font-variant-numeric: tabular-nums; } .xs2-of { font: 700 14px/1 var(--sans); color: var(--mute); }
+.xl-slots.xs2 .xl-slots-t b { font-size: 16px; color: var(--ink); } .xl-slots.xs2 .xl-slots-t small { color: var(--mute); }
+.xl-slots.xs2 .xl-slots-r { gap: 8px; }
+.xl-slots.xs2 .xl-slot { height: 46px; min-width: 120px; max-width: 190px; padding: 0 12px 0 8px; gap: 8px; border-radius: 14px; border: 1.5px dashed color-mix(in srgb, var(--ink) 22%, transparent); background: color-mix(in srgb, var(--ink) 2%, var(--panel)); color: var(--mute); font-size: 12.5px; font-weight: 600; }
+.xs2-num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font: 800 12px/1 var(--sans); color: var(--mute); background: color-mix(in srgb, var(--ink) 7%, var(--panel)); }
+.xl-slots.xs2 .xl-slot.on { border: 1.5px solid color-mix(in srgb, #1fbf6a 55%, transparent); background: color-mix(in srgb, #1fbf6a 10%, var(--panel)); color: color-mix(in srgb, #17a957 70%, var(--ink)); }
+.xs2-ck { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(180deg, #45d98a, #17a957); } .xs2-ck svg { width: 14px; height: 14px; }
+html:root:root:root:root:root:root:root:root:root:root:root body .xl-slots.xs2 .xl-slots-b { height: 46px; padding: 0 18px; border-radius: 14px; gap: 8px; background-image: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.45) 50%, transparent 64%), linear-gradient(135deg, #8b5cf6 0%, #7c3aed 40%, #db2777 100%) !important; text-shadow: 0 1px 1px rgba(60,10,90,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 12px 26px -12px rgba(160,40,200,.75) !important; }
+@media (max-width: 900px) { .xl-slots.xs2 { grid-template-columns: 1fr; } .xl-slots.xs2 .xl-slots-r { flex-wrap: wrap; } .xl-slots.xs2 .xl-slot { flex: 1 1 100px; } .xl-slots.xs2 .xl-slots-b { flex: 1 0 100%; } }
+/* Vorlagen-Karten: ruhiger, wertiger */
+.xl-card { border-radius: 20px; transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
+.xl-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -26px rgba(20,30,70,.5); }
+.xl-tag { top: 12px; right: 12px; padding: 4px 10px; border-radius: 99px; font-size: 10.5px; }
+.xl-tag.can { background-image: linear-gradient(180deg, #45d98a, #17a957); }
+.xl-card.xl-lockc .xl-tag:not(.can) { background-image: linear-gradient(135deg, #8b5cf6, #db2777); text-shadow: 0 1px 1px rgba(60,10,90,.35); }
