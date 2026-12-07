@@ -12458,3 +12458,99 @@ html:has(#view .h5) .dk { display: none !important; }
 .lr-tn > span { display: grid; gap: 2px; } .lr-tn b { font: 800 14.5px/1.1 var(--sans); color: var(--tc); } .lr-tn small { font: 500 12.5px/1.3 var(--sans); color: var(--mute); }
 .lr-p { text-align: right; font: 750 14px/1 var(--sans); color: var(--mute); font-variant-numeric: tabular-nums; } .lr-p.hi { color: var(--ink); }
 .lr-note { margin: 14px 0 0; font: 500 12.5px/1.4 var(--sans); color: var(--mute); }
+/* ===== Excel-Trainer Übersicht: Premium im Karten-Design ===== */
+html:root:root:root body #view .xt-levels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+html:root:root:root body #view .xt-lv { overflow: hidden; border-radius: 26px; border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)); background: var(--panel); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 18px 36px -28px rgba(20,40,80,.4); }
+html:root:root:root body #view .xt-lv > header { position: relative; overflow: hidden; display: grid; gap: 6px; padding: 22px 22px 18px; color: var(--ink) !important;
+  background: radial-gradient(circle 90px at calc(100% - 10px) -20px, color-mix(in srgb, var(--lc) 26%, var(--panel)) 98%, transparent 100%) no-repeat, color-mix(in srgb, var(--lc) 5%, var(--panel)) !important; border-bottom: 1px solid color-mix(in srgb, var(--lc) 14%, var(--panel)); }
+html:root:root:root body #view .xt-lv .xt-lvn { justify-self: start; padding: 5px 10px; border-radius: 999px; font: 800 11px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #fff !important; background: var(--lc); }
+html:root:root:root body #view .xt-lv > header b { font: 850 24px/1.1 var(--sans); letter-spacing: -.02em; color: var(--ink) !important; }
+html:root:root:root body #view .xt-lv > header small { font: 500 13.5px/1.45 var(--sans); color: var(--mute) !important; }
+html:root:root:root body #view .xt-lv .xt-bar { height: 8px; margin-top: 6px; border-radius: 99px; background: color-mix(in srgb, var(--lc) 14%, var(--panel)) !important; overflow: hidden; }
+html:root:root:root body #view .xt-lv .xt-bar i { display: block; height: 100%; border-radius: inherit; background: var(--lc) !important; min-width: 0; }
+html:root:root:root body #view .xt-lv ol { list-style: none; margin: 0; padding: 10px; display: grid; gap: 6px; }
+html:root:root:root body #view .xt-lv .xt-ls { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; border: 1px solid transparent; transition: background .2s, border-color .2s, transform .25s cubic-bezier(.34,1.56,.64,1); }
+html:root:root:root body #view .xt-lv .xt-ls:hover { background: color-mix(in srgb, var(--lc) 7%, var(--panel)); border-color: color-mix(in srgb, var(--lc) 22%, var(--panel)); transform: translateX(2px); }
+html:root:root:root body #view .xt-lv .xt-ls:focus-visible { outline: 3px solid var(--lc); outline-offset: 2px; }
+html:root:root:root body #view .xt-lv .xt-lsn { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; font: 800 14px/1 var(--sans); color: var(--lc); background: color-mix(in srgb, var(--lc) 12%, var(--panel)); }
+html:root:root:root body #view .xt-lv .xt-ls.done .xt-lsn { color: #fff; background: var(--lc); }
+html:root:root:root body #view .xt-lv .xt-lst { display: grid; gap: 3px; min-width: 0; }
+html:root:root:root body #view .xt-lv .xt-lst b { font: 750 15px/1.25 var(--sans); color: var(--ink); }
+html:root:root:root body #view .xt-lv .xt-lst small { font: 500 13px/1.4 var(--sans); color: var(--mute); }
+html:root:root:root body #view .xt-lv .xt-lsgo { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--lc); background: color-mix(in srgb, var(--lc) 10%, var(--panel)); transition: background .2s, color .2s; }
+html:root:root:root body #view .xt-lv .xt-lsgo svg { width: 16px; height: 16px; stroke-width: 2.6; }
+html:root:root:root body #view .xt-lv .xt-ls:hover .xt-lsgo { color: #fff; background: var(--lc); }
+/* nächste Lektion: klar hervorgehoben */
+html:root:root:root body #view .xt-lv .xt-ls.next { position: relative; background: color-mix(in srgb, var(--lc) 9%, var(--panel)); border-color: var(--lc); box-shadow: 0 10px 22px -16px var(--lc); padding-top: 26px; }
+html:root:root:root body #view .xt-lv .xt-ls.next::before { content: "Hier weiter"; position: absolute; left: 58px; top: 8px; font: 800 10.5px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--lc); }
+html:root:root:root body #view .xt-lv .xt-ls.next .xt-lsgo { color: #fff; background: var(--lc); box-shadow: 0 6px 12px -6px var(--lc); }
+html:root:root:root body #view .xt-lv .xt-lst em { margin-left: 6px; padding: 2px 7px; border-radius: 99px; font: 750 11px/1.4 var(--sans); font-style: normal; color: #92400e; background: #fef3c7; vertical-align: 2px; }
+@media (max-width: 1000px) { html:root:root:root body #view .xt-levels { grid-template-columns: 1fr; } }
+/* Excel-Trainer Kopf: clean statt Comic-Rahmen, Knöpfe in Excel-Grün */
+html:root:root:root body #view .xt-hero { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 18px 36px -28px rgba(20,60,40,.45) !important;
+  background: radial-gradient(circle 120px at calc(100% - 20px) calc(100% + 30px), color-mix(in srgb, #4cc38a 30%, var(--panel)) 98%, transparent 100%) no-repeat, var(--panel) !important; border-radius: 28px !important; }
+html:root:root:root body #view .xt-hero .go-btn.go-lg { height: 56px; padding: 0 28px; font-size: 18px; color: #fff !important; background: linear-gradient(135deg, #3fb57b, #1d7a47) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 24px -14px #1d7a47 !important; }
+html:root:root:root body #view .xt-hero .xt-hbtn .btn.ghost { height: 56px; padding: 0 20px; border-radius: 999px; font: 750 15px/1 var(--sans); color: #1d7a47 !important; background: var(--panel) !important; border: 1.5px solid color-mix(in srgb, #4cc38a 50%, var(--panel)) !important; }
+html:root:root:root body #view .xt-hero .xt-hbtn .btn.ghost:hover { background: color-mix(in srgb, #4cc38a 10%, var(--panel)) !important; }
+/* Lernen → Trainer: Lernweg-Kopf clean im Karten-Design (weiß, Kreis, Blau-Akzent) */
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero { --t1: #5aa2f7; --t2: #1f5fd0; position: relative; overflow: hidden; color: var(--ink) !important; border-radius: 28px !important;
+  background: radial-gradient(circle 130px at calc(100% - 30px) calc(100% + 40px), color-mix(in srgb, var(--t1) 30%, var(--panel)) 98%, transparent 100%) no-repeat, var(--panel) !important; background-image: radial-gradient(circle 130px at calc(100% - 30px) calc(100% + 40px), color-mix(in srgb, var(--t1) 30%, var(--panel)) 98%, transparent 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 18px 36px -28px rgba(20,40,110,.4) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero :is(b, .uv-bub b) { color: var(--ink) !important; text-shadow: none !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero small { color: var(--mute) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .uv-bub { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .nvp-ubtag { color: var(--t2) !important; background: color-mix(in srgb, var(--t1) 12%, var(--panel)) !important; border: 0 !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .nvp-ubtag * { color: var(--t2) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-face { background: color-mix(in srgb, var(--t1) 10%, var(--panel)) !important; border-radius: 22px; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-dot { background: color-mix(in srgb, var(--t1) 22%, var(--panel)) !important; border: 0 !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-dot.ok { background: var(--t2) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-dot.cur { background: var(--panel) !important; box-shadow: 0 0 0 3px var(--t2) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-cta .btn.primary { color: #fff !important; background: linear-gradient(135deg, var(--t1), var(--t2)) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 22px -14px var(--t2) !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-cta .btn.primary * { color: #fff !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-cta .btn:not(.primary) { color: #1d7a47 !important; background: var(--panel) !important; border: 1.5px solid color-mix(in srgb, #4cc38a 50%, var(--panel)) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root body #view .nvp-ub .ub-trtop .ub-hero .ub-cta .btn:not(.primary) .ub-xln { color: #1d7a47 !important; background: color-mix(in srgb, #4cc38a 14%, var(--panel)) !important; }
+/* ===== Excel-Vorlagen: Premium im Karten-Design, jeder Bereich mit eigener Farbe (wie auf der Excel-Startseite) ===== */
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="invest"] { --xc1: #5aa2f7 !important; --xc2: #1a5fc4 !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="finanz"] { --xc1: #9b7cf0 !important; --xc2: #5b3fc4 !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="kosten"] { --xc1: #f39b52 !important; --xc2: #d9601c !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="controlling"] { --xc1: #3fc1c9 !important; --xc2: #0e7f8e !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="rewe"] { --xc1: #f7c948 !important; --xc2: #b7791f !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="logistik"] { --xc1: #7a8cf7 !important; --xc2: #3f4fd6 !important; }
+html:root:root:root:root:root:root:root:root body #view :is(.xl-card, .xl-cats .chip)[data-cat="marketing"] { --xc1: #f47ba0 !important; --xc2: #c8336f !important; }
+
+html:root:root:root:root:root:root:root:root body #view .xl-total { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 16px; padding: 18px 26px 18px 22px; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; border-left: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important;
+  background: radial-gradient(circle 60px at calc(100% - 6px) calc(100% + 20px), color-mix(in srgb, #4cc38a 30%, var(--panel)) 98%, transparent 100%) no-repeat, var(--panel) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -24px rgba(20,60,40,.4) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-total > b { font: 900 46px/1 var(--sans) !important; letter-spacing: -.04em; color: #1d7a47 !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-total > span { display: grid; gap: 3px; font: 800 18px/1.2 var(--sans); color: var(--ink); } html:root:root:root:root:root:root:root:root body #view .xl-total small { font: 500 13.5px/1.4 var(--sans); color: var(--mute); }
+html:root:root:root:root:root:root:root:root body #view .xl-search { height: 52px !important; border-radius: 16px !important; border: 1px solid color-mix(in srgb, var(--ink) 9%, var(--panel)) !important; background: var(--panel) !important; box-shadow: 0 8px 20px -18px rgba(20,30,70,.4) !important; padding: 0 18px !important; font: 500 15px/1 var(--sans) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-search:focus { outline: none; border-color: #4cc38a !important; box-shadow: 0 0 0 4px color-mix(in srgb, #4cc38a 20%, transparent) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats.xl-catbig { gap: 10px !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat] { height: 50px !important; padding: 0 12px 0 16px !important; gap: 10px !important; border-radius: 16px !important; font: 750 15px/1 var(--sans) !important; color: var(--ink) !important; background: var(--panel) !important; background-image: none !important; border: 1.5px solid color-mix(in srgb, var(--xc1) 35%, var(--panel)) !important; box-shadow: none !important; transition: transform .25s cubic-bezier(.34,1.56,.64,1), background .2s !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat]::before { background: var(--xc2) !important; width: 10px !important; height: 10px !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--xc1) 25%, transparent) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat]:hover { transform: translateY(-2px); border-color: var(--xc1) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat] :is(i, small, .n, b) { color: var(--xc2) !important; background: color-mix(in srgb, var(--xc1) 14%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat].on { color: #fff !important; border-color: transparent !important; background: linear-gradient(135deg, var(--xc1), var(--xc2)) !important; box-shadow: 0 12px 22px -14px var(--xc2) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat].on::before { background: #fff !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-cats .chip[data-cat].on :is(i, small, .n, b) { color: #fff !important; background: rgba(255,255,255,.22) !important; }
+/* Vorlagen-Karten */
+html:root:root:root:root:root:root:root:root body #view .xl-grid { gap: 18px !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] { position: relative; overflow: hidden; border-radius: 26px !important; border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; border-top: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important;
+  background: radial-gradient(circle 70px at calc(100% - 12px) calc(100% + 14px), color-mix(in srgb, var(--xc1) 34%, var(--panel)) 98%, transparent 100%) no-repeat, var(--panel) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -24px rgba(20,40,110,.35) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat]::before, html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat]::after { display: none !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat]:hover { transform: translateY(-4px); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 24px 40px -24px color-mix(in srgb, var(--xc2) 60%, transparent) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-thw { margin: 10px 10px 0; border-radius: 18px; overflow: hidden; background: color-mix(in srgb, var(--xc1) 7%, var(--panel)) !important; border: 1px solid color-mix(in srgb, var(--xc1) 18%, var(--panel)); }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-thbar { background: transparent !important; border-bottom: 1px solid color-mix(in srgb, var(--xc1) 18%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cmeta { padding: 16px 20px 72px !important; gap: 6px; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-ccat { justify-self: start; align-self: flex-start; padding: 5px 10px !important; border-radius: 999px !important; font: 800 11px/1 var(--sans) !important; letter-spacing: .06em; color: var(--xc2) !important; background: color-mix(in srgb, var(--xc1) 14%, var(--panel)) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cmeta b { font: 800 18px/1.25 var(--sans) !important; letter-spacing: -.01em; color: var(--ink) !important; hyphens: manual !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cmeta p { font: 500 13.5px/1.5 var(--sans) !important; color: var(--mute) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cgo { position: absolute; left: 20px; right: 20px; bottom: 18px; display: inline-flex !important; align-items: center; justify-content: space-between; gap: 8px; height: 42px; padding: 0 6px 0 14px; border-radius: 14px; font: 750 14px/1 var(--sans) !important; color: var(--xc2) !important; background: color-mix(in srgb, var(--xc1) 10%, var(--panel)) !important; border: 1px solid color-mix(in srgb, var(--xc1) 28%, var(--panel)); }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cgo > span:last-child { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: #fff !important; background: var(--xc2) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cgo > span:last-child svg { width: 16px; height: 16px; stroke: #fff !important; color: #fff !important; stroke-width: 2.6; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cgo > svg:first-child, html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cgo > span:first-child:not(:last-child) { display: none !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat]:hover .xl-cgo { color: #fff !important; background: var(--xc2) !important; }
+html:root:root:root:root:root:root:root:root body #view .xl-card[data-cat]:hover .xl-cgo > span:last-child { background: rgba(255,255,255,.22) !important; }
+html:root:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] { background: var(--panel) !important; }
+html:root:root:root:root:root:root:root:root:root body #view .xl-card[data-cat] .xl-cmeta b { hyphens: auto !important; overflow-wrap: normal !important; word-break: normal !important; }
+html:root:root:root:root:root:root:root:root:root body #view .xl-total { border-left-width: 1px !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -24px rgba(20,60,40,.4) !important; }
+html:root:root:root:root:root:root:root:root:root body #view .xl-total::before, html:root:root:root:root:root:root:root:root:root body #view .xl-total::after { display: none !important; }
