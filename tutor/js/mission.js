@@ -10,6 +10,8 @@ const HL_INFO = () => ({
   cards: L('Wiederholen mit System, bis es sitzt.', 'Systematic review until it sticks.'),
   quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'),
 });
+// Automat-Symbol für die Tageschallenge
+const SLOT_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="4" width="32" height="11" rx="5.5" fill="#ff5d7a"/><rect x="17" y="7" width="24" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="7" y="13" width="44" height="47" rx="10" fill="#fff"/><rect x="11" y="20" width="36" height="21" rx="5" fill="#1d3aa6"/><g class="c2-r"><rect x="14" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="24.5" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="35" y="23" width="9" height="15" rx="2.5" fill="#fff"/><circle cx="18.5" cy="30.5" r="2.6" fill="#ff5d7a"/><path d="M29 27.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#2f6fe8"/><circle cx="39.5" cy="30.5" r="2.6" fill="#22c55e"/></g><rect x="14" y="46" width="30" height="7" rx="3.5" fill="#dfe8ff"/><g class="c2-lever"><path d="M51 36h5V19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="15" r="5" fill="#ff5d7a"/></g></svg>';
 // Großes Drop-Feld auf Heute: alles reinziehen (PDF, Folien, Screenshots, Fotos, Videos, Audio, Word) oder klicken
 const dropFeld = () => {
   const typen = [L('PDF', 'PDF'), L('PowerPoint', 'PowerPoint'), L('Screenshots', 'Screenshots'), L('Fotos', 'Photos'), L('Videos', 'Videos'), L('Audio', 'Audio'), L('Word', 'Word')];
@@ -116,16 +118,20 @@ export function heuteSeite() {
         h('span', { class: 'h5-fl' + (se.n ? '' : ' aus'), html: FLAMME }), h('b', {}, String(se.n)), h('small', {}, se.n === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')),
         h('span', { class: 'h5-wk' }, se.woche.map(x => h('i', { class: (x.an ? 'an' : '') + (x.heute ? ' heute' : '') })))));
     if (w && w.doc) import('./views/plan.js').then(m => { const n = m.naechsterSchritt(w.doc); if (!n || !hero.isConnected) return; const e1 = hero.querySelector('.h5-eye'), t1 = hero.querySelector('h2'), p1 = hero.querySelector('.h5-ht > p'); if (e1) e1.textContent = w.sub; if (t1) t1.textContent = n.label; const kl = (M.fachOf && M.fachOf(w.doc.id) || {}).klausur || (w.doc.plan && w.doc.plan.exam) || '', tb = kl ? tageBis(kl) : -1; if (p1) p1.textContent = n.sub + (tb >= 0 ? ' · ' + L(`Klausur in ${tb} ${tb === 1 ? 'Tag' : 'Tagen'}`, `Exam in ${tb} ${tb === 1 ? 'day' : 'days'}`) : ''); }).catch(() => {});
-    const chall = h('button', { class: 'h5-ch', type: 'button', onclick: () => challengeOeffnen() },
-      h('span', { class: 'h5-chi', html: ico('spark') }),
-      h('span', { class: 'h5-eye' }, L('Tageschallenge', 'Daily challenge')),
-      h('b', {}, challengeStatus() || L('5 Klausurfragen', '5 exam questions')),
-      h('small', {}, L('2 Minuten · jeden Tag neu', '2 minutes · new every day')),
-      h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })),
-      h('span', { class: 'h5-chlos', hidden: true }));
-    // Los-Hinweis auf der Challenge-Karte: „1 Los offen“ (öffnet den Automaten) oder „Gewinn: 1 Teil“
-    import('./los.js').then(LO => { const p = chall.querySelector('.h5-chlos'); const paint = () => { const n = LO.losCount(); p.hidden = false; p.classList.toggle('offen', !!n);
-      p.replaceChildren(h('span', { html: ico('spark') }), n ? (n === 1 ? L('1 Los offen – ziehen', '1 ticket – draw') : L(`${n} Lose offen – ziehen`, `${n} tickets – draw`)) : LO.losToday() ? L('Nächstes Los morgen', 'Next ticket tomorrow') : L('Gewinn: ein Teil für Max', 'Prize: a new item for Max'));
+    // Tageschallenge mit Gewinn: Automaten-Symbol, kleines Walzen-Fenster mit Teilen, die man gewinnen kann
+    const reel = h('span', { class: 'c2-reel', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('i', {}, h('img', { alt: '', decoding: 'async' }))));
+    const chall = h('button', { class: 'h5-ch h5-ch2', type: 'button', onclick: () => challengeOeffnen() },
+      h('span', { class: 'c2-top' }, h('span', { class: 'c2-ico', html: SLOT_SVG }),
+        h('span', { class: 'c2-tx' }, h('span', { class: 'h5-eye' }, L('Tageschallenge', 'Daily challenge')), h('b', {}, challengeStatus() || L('5 Fragen = 1 Los', '5 questions = 1 ticket')))),
+      h('small', {}, L('Jeden Tag ein neues Teil für Max gewinnen – egal, wie viele du richtig hast.', 'Win a new item for Max every day – no matter how many you get right.')),
+      reel,
+      h('span', { class: 'c2-foot' }, h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })), h('span', { class: 'h5-chlos', hidden: true })));
+    { const P = ['krone2', 'kopfhoerer2', 'g-herz', 'cowboy', 'g-pilot', 'zylinder', 'muetze2', 'doktorhut2', 'katze', 'g-stern', 'wikinger', 'partyhut', 'n-kette', 'g-ski'].map(f => '/tutor/img/wd/' + f + '.webp?v=1');
+      let k = 0; const imgs = reel.querySelectorAll('img'); const set = () => imgs.forEach((im, n) => { im.src = P[(k + n) % P.length]; });
+      set(); const t = setInterval(() => { if (!reel.isConnected) return clearInterval(t); if (document.hidden) return; reel.classList.remove('roll'); void reel.offsetWidth; reel.classList.add('roll'); setTimeout(() => { k = (k + 1) % P.length; set(); }, 220); }, 2200); }
+    // Los-Hinweis auf der Karte: „1 Los offen – ziehen“ (öffnet den Automaten)
+    import('./los.js').then(LO => { const p = chall.querySelector('.h5-chlos'); const paint = () => { const n = LO.losCount(); p.hidden = !n && !LO.losToday(); p.classList.toggle('offen', !!n);
+      p.replaceChildren(h('span', { html: ico('spark') }), n ? (n === 1 ? L('1 Los offen – ziehen', '1 ticket – draw') : L(`${n} Lose offen – ziehen`, `${n} tickets – draw`)) : L('Nächstes Los morgen', 'Next ticket tomorrow'));
       p.onclick = n ? e => { e.stopPropagation(); LO.openAutomat(); } : null; };
       paint(); addEventListener('bm:los', () => chall.isConnected && paint()); }).catch(() => {});
     oben.replaceChildren(hero, chall);

@@ -209,15 +209,33 @@ function addCard() {
   return h('button', { class: 'kl-card kl-add', type: 'button', onclick: () => anlegen() }, h('span', { class: 'kl-addi', html: ico('plus') }), h('b', {}, L('Klausur anlegen', 'Add exam')), h('small', {}, L('Fach, Datum, Wunschnote – fertig', 'Subject, date, target grade – done')));
 }
 
+// Noch keine Klausur: links in drei Schritten zum Lernplan (Fach antippen öffnet Datum + Zeit pro Tag), rechts eine Vorschau, wie es danach aussieht
 function empty() {
-  return h('section', { class: 'kl-empty' },
-    h('span', { class: 'kl-emi', html: ico('klausur') }),
-    h('h2', {}, getAccount() ? L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?') : L('Wann ist deine erste Klausur?', 'When is your first exam?')),
-    h('p', {}, getAccount() ? L('Tipp dein Fach an. Termin rein, Zeit pro Tag wählen – und dein Fahrplan steht. Ganz ohne Upload.', 'Tap your subject. Add the date, pick your daily time – and your plan is ready. No upload needed.') : L('Fach und Datum reichen. Max zählt runter, zeigt dir die Prüfungsreife und baut den Lernplan rückwärts bis zum Termin.', 'Subject and date are enough. Max counts down, shows your readiness and builds the plan backwards to the date.')),
-    // Ein Tipp aufs Fach öffnet den Start (Termin, Zeit pro Tag) – danach steht der Fahrplan, ohne Upload
-    getAccount() ? h('div', { class: 'kl-pick' }, FP.FACH_CHIPS.map(([n, , ic], k) => h('button', { class: 'kl-pc', type: 'button', style: { '--i': String(k) }, onclick: () => import('../startwiz.js').then(m => m.oeffnen({ fach: n })) }, h('span', { html: ico(ic) }), n)),
-      h('button', { class: 'kl-pc mehr', type: 'button', onclick: () => import('../startwiz.js').then(m => m.oeffnen()) }, L('Anderes Fach', 'Other subject'), h('span', { html: ico('right') }))) : null,
-    h('button', { class: 'kl-new big' + (getAccount() ? ' kl-ghost' : ''), type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), getAccount() ? L('Mit Uhrzeit und Wunschnote anlegen', 'Add with time and target grade') : L('Erste Klausur anlegen', 'Add your first exam')));
+  const acc = !!getAccount();
+  const wiz = fach => acc ? import('../startwiz.js').then(m => m.oeffnen(fach ? { fach } : undefined)) : anlegen();
+  const step = (n, t) => h('li', {}, h('b', {}, String(n)), h('span', {}, t));
+  const tile = ([n, , ic], k) => h('button', { class: 'e2-t', type: 'button', style: { '--i': String(k) }, onclick: () => wiz(n) }, h('span', { class: 'e2-ti', html: ico(ic) }), h('span', { class: 'e2-tn' }, n), h('span', { class: 'e2-tg', html: ico('right') }));
+  // Vorschau: Beispiel, klar als solches beschriftet
+  const tage = 23, reife = 64;
+  const prev = h('div', { class: 'e2-prev', 'aria-hidden': 'true' },
+    h('span', { class: 'e2-pl' }, L('So sieht das danach aus', 'This is what you’ll get')),
+    h('div', { class: 'e2-pc' },
+      h('div', { class: 'e2-pt' }, h('span', { class: 'e2-pbad', html: ico('calc') }), h('span', {}, h('b', {}, 'Kostenrechnung'), h('small', {}, L('Klausur · Fr., 10:00', 'Exam · Fri, 10:00'))), h('span', { class: 'e2-pex' }, L('Beispiel', 'Example'))),
+      h('div', { class: 'e2-pm' },
+        h('div', { class: 'e2-cd' }, h('b', {}, String(tage)), h('small', {}, L('Tage', 'days'))),
+        h('div', { class: 'e2-ring', style: { '--p': String(reife) } }, h('b', {}, reife + ' %'), h('small', {}, L('bereit', 'ready')))),
+      h('div', { class: 'e2-today' }, h('span', { class: 'e2-tdl' }, L('Heute dran', 'Today')), h('b', {}, L('Kapitel 3 · Zuschlagskalkulation', 'Chapter 3 · Overhead costing')), h('small', {}, L('25 Min · 12 Karten · 1 Quiz', '25 min · 12 cards · 1 quiz'))),
+      h('div', { class: 'e2-days' }, ...Array.from({ length: 14 }, (_, k) => h('i', { class: k < 4 ? 'ok' : k === 4 ? 'now' : '' })))));
+  return h('section', { class: 'kl-e2' },
+    h('div', { class: 'e2-l' },
+      h('span', { class: 'e2-eye' }, L('In 30 Sekunden zum Lernplan', 'Your study plan in 30 seconds')),
+      h('h2', {}, acc ? L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?') : L('Wann ist deine erste Klausur?', 'When is your first exam?')),
+      h('p', {}, L('Fach antippen, Datum wählen – Max rechnet rückwärts, was du jeden Tag lernen musst. Ohne Upload.', 'Tap your subject, pick the date – Max works out backwards what to study each day. No upload.')),
+      h('ol', { class: 'e2-steps' }, step(1, L('Fach', 'Subject')), step(2, L('Datum', 'Date')), step(3, L('Plan steht', 'Plan ready'))),
+      h('div', { class: 'e2-grid' }, ...FP.FACH_CHIPS.map(tile), h('button', { class: 'e2-t more', type: 'button', onclick: () => wiz() }, h('span', { class: 'e2-ti', html: ico('plus') }), h('span', { class: 'e2-tn' }, L('Anderes Fach', 'Other subject')), h('span', { class: 'e2-tg', html: ico('right') }))),
+      h('p', { class: 'e2-hint' }, h('span', { html: ico('clock') }), L('Je früher du sie einträgst, desto weniger musst du pro Tag lernen.', 'The earlier you add it, the less you need to study per day.')),
+      h('button', { class: 'e2-more', type: 'button', onclick: () => anlegen() }, L('Mit Uhrzeit und Wunschnote anlegen', 'Add with time and target grade'), h('span', { html: ico('right') }))),
+    prev);
 }
 
 // ---------- Klausur anlegen ----------
