@@ -43,8 +43,8 @@ export function applyLook() {
   const set = (k, v) => { if (v && v !== 'none') H.dataset[k] = v; else delete H.dataset[k]; };
   if (lk.hair && lk.hair.startsWith('c-')) colorFx(lk.hair.slice(2));
   set('mxhair', lk.hair && lk.hair !== 'blond' ? lk.hair : '');
-  set('mxstyle', lk.style && lk.style !== 'std' ? lk.style : '');
-  set('mxshirt', lk.shirt && lk.shirt !== 'none' ? lk.shirt : '');
+  set('mxstyle', lk.style && ['locken', 'buzz', 'tolle', 'bun', 'surfer', 'banker', 'iro', 'afro'].includes(lk.style) ? lk.style : '');
+  set('mxshirt', '');
   set('mxhead', lk.head || (on && XMAS() ? 'santa' : ''));
   if (!on) H.dataset.mxhead = 'none';   // „none“ hält auch die automatische Weihnachtsmütze fern
   set('mxeyes', lk.eyes); set('mxneck', lk.neck);
@@ -74,8 +74,9 @@ export function openWardrobe(from = '') {
   try { window.BM && window.BM.track('Kleiderschrank geöffnet', from || 'direkt'); } catch (e) {}
   const pro = isPro();
   const saved = load(KEY) || {};
-  const cur = { shirt: saved.shirt || 'none', style: saved.style || 'std', hair: saved.hair || 'blond', head: saved.head || (XMAS() ? 'santa' : 'none'), eyes: saved.eyes || 'none', neck: saved.neck || 'none', top: saved.top || 'auto' };
-  if (!pro) { const t = load(TRY); if (t) Object.assign(cur, t); }
+  const OKST = ['std', 'locken', 'buzz', 'tolle', 'bun', 'surfer', 'banker', 'iro', 'afro'];
+  const cur = { shirt: 'none', style: OKST.includes(saved.style) ? saved.style : 'std', hair: saved.hair || 'blond', head: saved.head || (XMAS() ? 'santa' : 'none'), eyes: saved.eyes || 'none', neck: saved.neck || 'none', top: saved.top || 'auto' };
+  if (!pro) { const t = load(TRY); if (t) { Object.assign(cur, t); if (!OKST.includes(cur.style)) cur.style = 'std'; cur.shirt = 'none'; } }
   let tab = 'style', tries = 0;
 
   const fEl = h('div', { class: 'wd-face' });
@@ -104,13 +105,15 @@ export function openWardrobe(from = '') {
   let sayT = 0;
   const say = t => { bubble.textContent = t; bubble.hidden = false; bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); clearTimeout(sayT); sayT = setTimeout(() => { bubble.hidden = true; }, 4200); };
 
-  const TABS = [['style', L('Frisur', 'Hairstyle')], ['hair', L('Haarfarbe', 'Hair colour')], ['head', L('Kopf', 'Head')], ['eyes', L('Brille', 'Eyes')], ['neck', L('Hals', 'Neck')], ['shirt', L('Oberteil', 'Top')], ['top', L('Oberteil-Farbe', 'Top colour')]];
+  const TABS = [['style', L('Frisur', 'Hairstyle')], ['hair', L('Haarfarbe', 'Hair colour')], ['head', L('Kopf', 'Head')], ['eyes', L('Brille', 'Eyes')], ['neck', L('Hals', 'Neck')], ['top', L('Oberteil-Farbe', 'Top colour')]];
   const tabs = h('div', { class: 'wd-tabs', role: 'tablist' });
   const grid = h('div', { class: 'wd-grid' });
   const options = slot => {
     if (slot === 'top') return [{ id: 'pick', name: L('Eigene Farbe', 'Own colour'), pick: true }, { id: 'auto', name: L('Wie deine Farbe', 'Like your colour'), auto: true }].concat(accentChoices().map(a => ({ id: a.id || 'std', name: L(a.de, a.en), c: a.c })), TOPC.map(([hx, de, en]) => ({ id: 'c-' + hx.slice(1), name: L(de, en), c: hx })));
     if (slot === 'hair') return [{ id: 'pick', name: L('Eigene Farbe', 'Own colour'), pick: true }].concat(['blond', 'dunkelblond', 'braun', 'schwarz', 'rot', 'kupfer', 'orange', 'grau', 'platin', 'weiss', 'pink', 'lila', 'blau', 'tuerkis', 'mint', 'gruen'].map(id => ({ id, name: L(...NAMES.hair[id]) })));
-    const o = slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot]);
+    // Neue Frisuren und Oberteile erst wieder zeigen, wenn sie in hoher Auflösung da sind (die ersten Bilder waren zu klein)
+    const HIDE = { style: ['seitenscheitel', 'undercut', 'lockenkurz', 'dreads', 'pony', 'messy', 'fade', 'lang', 'wellen', 'zopf', 'dutt', 'bob', 'ponylang', 'zoepfe', 'lockenlang', 'spacebuns', 'pixie'], shirt: ['hemd', 'hemdkrawatte', 'anzug', 'polo', 'rolli', 'strick', 'hoodie', 'trikot'] };
+    const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k));
     return o.map(id => ({ id, name: L(...NAMES[slot][id]) }));
   };
   const isDefault = (slot, id) => id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
@@ -127,7 +130,6 @@ export function openWardrobe(from = '') {
   function pickIt(slot, id) {
     if (id === 'pick') { grid.querySelector('.wd-cpick')?.click(); return; }
     if (id.startsWith('c-')) colorFx(id.slice(2));
-    if (slot === 'hair' && PERSONA() === 'marie' && cur.style === 'std') cur.style = 'wellen';   // Maries gezeichnete Haare lassen sich nicht färben – sie bekommt dieselben Wellen als färbbare Frisur
     cur[slot] = id; paintFace(); drawGrid();
     tries++;
     const ln = slot === 'top' || slot === 'shirt' || id.startsWith('c-') ? LINE.top : ((LINE[slot] || {})[id] || LINE.top);
