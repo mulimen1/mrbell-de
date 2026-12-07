@@ -11907,3 +11907,20 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root body 
 .h5-btns.h5-btns-drop { margin-top: 4px; }
 @media (max-width: 760px) { .h5-drop { min-height: 170px; padding: 20px 14px; } .h5-dropt { font-size: 18px; } .h5-dropi { width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .h5-drop, .h5-dropi { transition: none; } }
+/* Lerntool-Karten auf Heute: weiß wie auf der Lerntools-Seite, Akzent blau, mit kurzer Erklärung */
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t { --b1: #5aa2f7; --b2: #1f5fd0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left; min-height: 0; padding: 22px 22px 18px; border-radius: 26px;
+  background: var(--panel) !important; background-image: none !important; color: var(--ink) !important; border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -22px rgba(20,40,110,.35) !important;
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 22px 40px -24px rgba(31,95,208,.45) !important; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-i { width: 64px; height: 64px; margin: 0 0 4px; border-radius: 20px; display: grid !important; place-items: center !important; place-content: center !important; grid-template-columns: none !important; color: #fff !important; background: linear-gradient(145deg, var(--b1), var(--b2)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 20px -10px rgba(31,95,208,.7) !important; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-i svg { width: 32px; height: 32px; stroke-width: 1.9; justify-self: center !important; align-self: center !important; margin: 0 !important; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t b { font: 800 20px/1.15 var(--sans); color: var(--ink) !important; text-shadow: none !important; margin-top: 4px; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t small { display: block; font: 500 14px/1.45 var(--sans); color: var(--mute) !important; opacity: 1 !important; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-go { margin-top: auto; padding-top: 6px; color: var(--b2); display: grid; transition: transform .25s ease; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-go svg { width: 20px; height: 20px; stroke-width: 2.4; }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t:hover .hl-go { transform: translateX(4px); }
+html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t::before, html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t::after { display: none !important; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hl .hl-g4.hl-w .hl-go { color: var(--b1); } }
+:root[data-theme="dark"] .hl .hl-g4.hl-w .hl-go { color: var(--b1); }
+@media (max-width: 760px) { html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t { padding: 16px 14px 14px; gap: 6px; } html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-i { width: 50px; height: 50px; border-radius: 16px; } html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-i svg { width: 26px; height: 26px; } html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t b { font-size: 17px; } html:root:root:root:root:root body #view .hl .hl-g4.hl-w .hl-t small { font-size: 12.5px; } }

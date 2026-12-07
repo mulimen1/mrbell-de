@@ -3,6 +3,13 @@
 import { h, ico } from './util.js';
 import { onAccount } from './api.js';
 import { face } from './face.js';
+// Lerntool-Karten auf Heute: kurze Erklärung, was das Werkzeug macht (wie auf der Lerntools-Seite)
+const HL_INFO = () => ({
+  board: L('Max erklärt jedes Thema Schritt für Schritt – mit Beispiel und Rechenweg.', 'Max explains any topic step by step – with example and workings.'),
+  note: L('Alles Wichtige auf einer Seite, plus Mindmap.', 'Everything important on one page, plus a mind map.'),
+  cards: L('Wiederholen mit System, bis es sitzt.', 'Systematic review until it sticks.'),
+  quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'),
+});
 // Großes Drop-Feld auf Heute: alles reinziehen (PDF, Folien, Screenshots, Fotos, Videos, Audio, Word) oder klicken
 const dropFeld = () => {
   const typen = [L('PDF', 'PDF'), L('PowerPoint', 'PowerPoint'), L('Screenshots', 'Screenshots'), L('Fotos', 'Photos'), L('Videos', 'Videos'), L('Audio', 'Audio'), L('Word', 'Word')];
@@ -66,7 +73,7 @@ export function heuteSeite() {
   const box = h('div', { class: 'h5' });
   let spruch = ''; try { spruch = nextSpruch(); } catch (e) {}
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
-  box.append(kopf, oben, faecher, lerntools());
+  box.append(kopf, oben, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
@@ -116,7 +123,7 @@ export function heuteSeite() {
       h('small', {}, L('2 Minuten · jeden Tag neu', '2 minutes · new every day')),
       h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })));
     oben.replaceChildren(hero, chall);
-    zeichneFaecher5(faecher);
+    void faecher;
   };
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
@@ -184,8 +191,8 @@ export function lerntools({ gast = false } = {}) {
   return h('section', { class: 'h5-sec hl' },
     h('div', { class: 'h5-sh' }, h('h3', {}, gast ? L('Das baut Max aus deinem Stoff', 'What Max builds from your material') : L('Lerntools', 'Study tools')), gast ? null : h('a', { href: '#/app/ueben' }, L(`Alle ${T.length} Lerntools`, `All ${T.length} study tools`), h('span', { html: ico('right') }))),
     // Nur die 4 wichtigsten als große Karten – alle anderen über „Alle“
-    h('div', { class: 'hl-g hl-g4' }, T.slice(0, 4).map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
-      h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))));
+    h('div', { class: 'hl-g hl-g4 hl-w' }, T.slice(0, 4).map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
+      h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, HL_INFO()[ic] || sub), h('span', { class: 'hl-go', html: ico('right') })))));
 }
 
 
