@@ -162,8 +162,9 @@ export function lerntools({ gast = false } = {}) {
     import('./views/tools.js').then(m => m.openStudio(sk));
   };
   return h('section', { class: 'h5-sec hl' },
-    h('div', { class: 'h5-sh' }, h('h3', {}, gast ? L('Das baut Max aus deinem Stoff', 'What Max builds from your material') : L('Lerntools', 'Study tools')), gast ? null : h('a', { href: '#/app/ueben' }, L('Alle', 'All'), h('span', { html: ico('right') }))),
-    h('div', { class: 'hl-g' }, T.map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
+    h('div', { class: 'h5-sh' }, h('h3', {}, gast ? L('Das baut Max aus deinem Stoff', 'What Max builds from your material') : L('Lerntools', 'Study tools')), gast ? null : h('a', { href: '#/app/ueben' }, L(`Alle ${T.length} Lerntools`, `All ${T.length} study tools`), h('span', { html: ico('right') }))),
+    // Nur die 4 wichtigsten als große Karten – alle anderen über „Alle“
+    h('div', { class: 'hl-g hl-g4' }, T.slice(0, 4).map(([ic, sk, t, sub, a, b], i) => h('button', { class: 'hl-t', type: 'button', style: { '--a1': a, '--a2': b, '--i': String(i) }, onclick: () => auf(sk) },
       h('span', { class: 'hl-i', html: ico(ic) }), h('b', {}, t), h('small', {}, sub)))));
 }
 

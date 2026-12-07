@@ -46,14 +46,8 @@ export function render(root, { sub = '' } = {}) {
         h('span', { class: 'kx-bi', html: ico('play') }),
         h('span', { class: 'kx-bt' }, h('small', {}, L('Excel-Trainer', 'Excel trainer')), h('b', {}, tn ? L('Weiter üben', 'Keep practising') : L('Excel lernen, wie es die Klausur will', 'Learn Excel the way the exam wants')), h('span', {}, tof ? L(`${tn} von ${tof} Lektionen · echte Tastenkürzel`, `${tn} of ${tof} lessons · real shortcuts`) : L('Echte Tastenkürzel, echte BWL-Aufgaben', 'Real shortcuts, real business tasks'))),
         h('span', { class: 'kx-ring', style: { '--p': String(pct) } }, h('b', {}, pct + ' %'))));
-    const go = k => () => { try { sessionStorage.setItem('tutor.xlcat', k); } catch (e) {} };
-    bereiche.replaceChildren(
-      h('div', { class: 'kx-sh' }, h('h2', {}, L('Nach Bereich', 'By area'))),
-      h('div', { class: 'kx-cats' }, ...CATS.filter(([k]) => n(k)).map(([k, t], i) => h('a', { class: 'kx-cat', href: '#/app/excel', 'data-cat': k, style: { '--i': String(i) }, onclick: go(k) }, h('b', {}, t), h('span', {}, L(`${n(k)} Vorlagen`, `${n(k)} templates`)), h('span', { class: 'kx-cg', html: ico('right') })))));
-    const top = CATS.map(([k]) => TEMPLATES.find(t => t.cat === k)).filter(Boolean).slice(0, 6);
-    beliebt.replaceChildren(
-      h('div', { class: 'kx-sh' }, h('h2', {}, L('Oft gebraucht', 'Often needed')), h('a', { href: '#/app/excel' }, L('Alle Vorlagen', 'All templates'), h('span', { html: ico('right') }))),
-      h('div', { class: 'kx-list' }, ...top.map(t => h('a', { class: 'kx-row', href: '#/app/excel/' + t.id }, h('span', { class: 'kx-ri', html: XLS }), h('span', { class: 'kx-rt' }, h('b', {}, t.title), h('small', {}, t.desc)), h('span', { class: 'kx-rg', html: ico('right') })))));
+    // „Nach Bereich“ und „Oft gebraucht“ entfernt (Ben, 07.12.2026) – die Bereiche gibt es in der Vorlagen-Übersicht
+    bereiche.remove(); beliebt.remove();
   }).catch(() => {});
 }
 

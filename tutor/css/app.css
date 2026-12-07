@@ -11768,3 +11768,16 @@ html:root:root:root:root:root:root:root:root:root:root:root body .xl-slots.xs2 .
 .xl-tag { top: 12px; right: 12px; padding: 4px 10px; border-radius: 99px; font-size: 10.5px; }
 .xl-tag.can { background-image: linear-gradient(180deg, #45d98a, #17a957); }
 .xl-card.xl-lockc .xl-tag:not(.can) { background-image: linear-gradient(135deg, #8b5cf6, #db2777); text-shadow: 0 1px 1px rgba(60,10,90,.35); }
+/* Heute: 4 große Lerntool-Karten */
+html:root .hl .hl-g.hl-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+html:root .hl .hl-g4 .hl-t { min-height: 178px; padding: 22px; border-radius: 24px; }
+html:root .hl .hl-g4 .hl-i { width: 52px; height: 52px; border-radius: 16px; }
+html:root .hl .hl-g4 .hl-i svg { width: 26px; height: 26px; }
+html:root .hl .hl-g4 .hl-t b { font-size: 21px; }
+html:root .hl .hl-g4 .hl-t small { font-size: 14px; }
+@media (max-width: 760px) { html:root .hl .hl-g.hl-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } html:root .hl .hl-g4 .hl-t { min-height: 130px; padding: 16px; } html:root .hl .hl-g4 .hl-t b { font-size: 17px; } html:root .hl .hl-g4 .hl-t small { display: block; font-size: 12.5px; } }
+/* Erstellungs-Punkte pulsieren (grüner Lichtring, leicht versetzt) */
+.fb-dots i.on { position: relative; animation: fbpulse 2s ease-in-out infinite; }
+.fb-dots i.on:nth-child(2) { animation-delay: .35s; } .fb-dots i.on:nth-child(3) { animation-delay: .7s; }
+@keyframes fbpulse { 0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 0 rgba(23,169,87,.55); } 50% { transform: scale(1.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 6px rgba(23,169,87,0); } }
+@media (prefers-reduced-motion: reduce) { .fb-dots i.on { animation: none; } }
