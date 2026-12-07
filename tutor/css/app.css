@@ -11795,3 +11795,32 @@ html:root .h5-sh a { display: inline-flex !important; align-items: center !impor
 html:root .h5-sh a > span { display: inline-grid !important; place-items: center; width: 16px; height: 16px; margin: 0 !important; transform: translateY(1px); transition: transform .2s; }
 html:root .h5-sh a > span svg, html:root .h5-sh a > span .ico { width: 15px !important; height: 15px !important; margin: 0 !important; }
 html:root .h5-sh a:hover > span { transform: translate(3px, 1px); }
+/* ================= Eine Farbe pro Bereich (07.12.2026) =================
+   Heute = Blau · Meine Klausuren = Orange · Lernen & Bibliothek = Lila · Excel-Tools = Grün.
+   Alles Bunte im Bereich (Karten, Symbole, Knöpfe, Rechner/Lexikon unten rechts) nimmt die Bereichsfarbe an. Weihnachtsknopf bleibt rot. */
+html[data-area="tutor"] { --ar1: #5aa2f7; --ar2: #1a5fc4; --ar3: #eaf2fe; }
+html[data-area="faecher"] { --ar1: #f39b52; --ar2: #d9601c; --ar3: #fdf0e6; }
+html[data-area="ueben"] { --ar1: #9b7cf0; --ar2: #5b3fc4; --ar3: #f1ecfd; }
+html[data-area="excel"] { --ar1: #4cc38a; --ar2: #1d7a47; --ar3: #e7f6ee; }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"])[data-area] { --ar3: color-mix(in srgb, var(--ar1) 18%, var(--panel)); } }
+html[data-theme="dark"][data-area] { --ar3: color-mix(in srgb, var(--ar1) 18%, var(--panel)); }
+/* Karten und Symbol-Kacheln mit eigener Farbe → Bereichsfarbe */
+html:root[data-area] #view :is(.hl-t, .ub-ti, .ub-lti, .nvp-ki, .nvp-ebi, .nvp-dri, .tt-di, .uv-pi, .kl-emi, .h5-tki) { --a1: var(--ar1) !important; --a2: var(--ar2) !important; --c1: var(--ar1) !important; --c2: var(--ar2) !important; }
+html:root[data-area] #view :is(.ub-ti, .ub-lti, .nvp-ki, .nvp-ebi, .nvp-dri, .tt-di, .uv-pi, .kl-emi) { background: linear-gradient(140deg, var(--ar1), var(--ar2)) !important; background-image: linear-gradient(140deg, var(--ar1), var(--ar2)) !important; }
+html:root[data-area] #view .hl .hl-t { background: linear-gradient(150deg, var(--ar1), var(--ar2)) !important; }
+/* Heute: Tageschallenge in Blau statt Orange */
+html:root[data-area="tutor"] #view .h5-ch { background: linear-gradient(150deg, #3d7fe6 0%, #1a4fb0 100%) !important; background-image: linear-gradient(150deg, #3d7fe6 0%, #1a4fb0 100%) !important; box-shadow: 0 18px 40px -22px rgba(26,79,176,.6) !important; }
+/* Lernen: YouTube-Banner in Lila */
+html:root[data-area="ueben"] #view .ub-lec { background: linear-gradient(135deg, #8b6cf0, #5b3fc4) !important; background-image: linear-gradient(135deg, #8b6cf0, #5b3fc4) !important; box-shadow: 0 18px 40px -22px rgba(91,63,196,.6) !important; }
+/* Excel: Trainer-Karte grün */
+html:root[data-area="excel"] #view .kx-big.kx-trn { background: linear-gradient(135deg, #2fa868, #17643c) !important; background-image: linear-gradient(135deg, #2fa868, #17643c) !important; box-shadow: 0 18px 40px -22px rgba(23,100,60,.6) !important; }
+/* Pfeile/Akzente in Karten */
+html:root[data-area] #view :is(.ub-t, .ub-lt) :is(.ub-go, .ub-arr) { color: var(--ar2) !important; }
+/* Rechner & Lexikon unten rechts in der Bereichsfarbe */
+html:root[data-area][data-area] body .dk .dk-b[data-k="lex"], html:root[data-area][data-area] body .dk .dk-b[data-k="calc"] { --kc1: var(--ar1); --kc2: var(--ar2); }
+html:root[data-area] #view .ub-ltc :is(.ub-lgo, .ub-lta, span:last-child:not(.ub-lti)), html:root[data-area] #view .ub-ltc > svg, html:root[data-area] #view .ub-ltc .ico:not(.ub-lti .ico) { color: var(--ar2) !important; }
+html:root[data-area] #view .ub-tab { --t1: var(--ar1) !important; --t2: var(--ar2) !important; }
+html:root[data-area][data-area] #view .ub-ltc { --hf1: var(--ar1) !important; --hf2: var(--ar2) !important; }
+html:root[data-area][data-area] #view [style*="--hf1"], html:root[data-area][data-area] #view [style*="--a1"] { --hf1: var(--ar1) !important; --hf2: var(--ar2) !important; }
+
+html:root[data-area][data-nv][data-nv][data-nv][data-nv] body .nvp-me .me-card > .me-ct::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z'/%3E%3Cpath d='M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3'/%3E%3C/svg%3E") center / 22px no-repeat, linear-gradient(135deg, var(--ar1), var(--ar2)) !important; box-shadow: 0 10px 18px -12px var(--ar2) !important; }
