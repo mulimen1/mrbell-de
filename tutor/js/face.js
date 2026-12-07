@@ -18,18 +18,20 @@ const HAT = [240, -30, 560, -7];
 // BWL Marie: gezeichnetes Bild (ChatGPT), Augen/Mund/Brauen kommen animiert aus dem Code. Vier Varianten: normal/Weihnachten, mit/ohne Kragen (ohne Kragen = mit Oberteil)
 const MI = (cls, f) => `<image class="fz-mi ${cls}" href="/tutor/img/${f}.webp?v=2" x="13.3" y="2.9" width="999.6" height="999.6"/>`;
 const MARIE_IMG = MI('fz-mi-b', 'marie-base') + MI('fz-mi-bn', 'marie-base-nc') + MI('fz-mi-x', 'marie-xmas') + MI('fz-mi-xn', 'marie-xmas-nc');
+// Marie: Jackett als eigene Ebene, damit „Oberteil-Farbe“ auch bei ihr wirkt (wie Max' Kragen)
+const MARIE_TOPIMG = '<g class="fz-collar fz-mcol">' + MI('fz-mi-b', 'marie-base-top') + MI('fz-mi-x', 'marie-xmas-top') + '</g>';
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Frisuren und Zubehör sind gezeichnete Bilder (ChatGPT, freigestellt) in tutor/img/wd/.
 // Jedes Teil sitzt an festen Koordinaten im Kopf-Raster (viewBox 140 110 750 790; Kopf: Mitte 512/492, Radius 262).
 // Bilder werden erst geladen, wenn ein Teil wirklich zu sehen ist (fillAcc) – sonst lädt keine Seite unnötig Grafiken.
-const WD = '/tutor/img/wd/', WDV = '?v=1';
+const WD = '/tutor/img/wd/', WDV = '?v=2';
 // [Datei, Breite, Höhe des Bildes (px), Mitte x, oben y, Breite im Raster]. Brillen: Glasmitten exakt auf den Augen (415/610, 518), Augen passen ganz ins Glas, Mund bleibt frei
 const GEO = {
   style: { locken: ['locken', 343, 214, 512, 112, 720], buzz: ['buzz', 293, 185, 512, 168, 600], tolle: ['tolle', 317, 216, 512, 96, 690], bun: ['bun', 285, 265, 512, 10, 610], surfer: ['surfer', 362, 238, 512, 120, 760], banker: ['banker', 297, 207, 512, 118, 680], iro: ['iro', 275, 237, 512, 40, 640], afro: ['afro', 376, 263, 512, 60, 820], seitenscheitel: ['h-seitenscheitel', 141, 108, 512, 55, 760], undercut: ['h-undercut', 129, 102, 512, 95, 700], lockenkurz: ['h-lockenkurz', 132, 107, 512, 115, 700], dreads: ['h-dreads', 129, 131, 512, 55, 760], pony: ['h-pony', 134, 106, 512, 25, 720], messy: ['h-messy', 137, 109, 512, 75, 720], fade: ['h-fade', 124, 107, 512, 95, 700], lang: ['h-lang', 152, 171, 512, 85, 820], wellen: ['h-wellen', 144, 176, 512, 85, 820], zopf: ['h-zopf', 127, 160, 512, -5, 760], dutt: ['h-dutt', 117, 147, 512, 5, 700], bob: ['h-bob', 138, 127, 512, 105, 760], ponylang: ['h-ponylang', 158, 180, 512, 95, 780], zoepfe: ['h-zoepfe', 108, 164, 512, 115, 760], lockenlang: ['h-lockenlang', 154, 187, 512, 95, 820], spacebuns: ['h-spacebuns', 153, 147, 512, 115, 700], pixie: ['h-pixie', 137, 113, 512, 30, 720] },
-  head: { 'krone': ['krone2', 223, 186, 512, -110, 470], 'kopfhoerer': ['kopfhoerer2', 249, 209, 512, 45, 770], 'muetze': ['muetze2', 235, 216, 512, -170, 600], 'cap': ['cap2', 234, 189, 512, -145, 640], 'capback': ['capback', 233, 164, 512, -100, 640], 'doktorhut': ['doktorhut2', 270, 185, 512, -50, 680], 'zylinder': ['zylinder', 231, 196, 512, -120, 560], 'fischerhut': ['fischerhut', 264, 176, 512, -50, 700], 'cowboy': ['cowboy', 273, 182, 512, -85, 730], 'barett': ['barett', 250, 169, 530, -55, 640], 'partyhut': ['partyhut', 191, 237, 535, -175, 390], 'stirnband': ['stirnband', 249, 116, 512, 215, 620], 'heiligenschein': ['heiligenschein', 246, 114, 512, -20, 470], 'katze': ['katze', 246, 165, 512, -100, 660], 'wikinger': ['wikinger', 259, 192, 512, -100, 700] },
+  head: { 'krone': ['hd-krone', 612, 452, 512, -95, 470], 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 73, 688], 'muetze': ['hd-muetze', 573, 555, 512, -160, 600], 'cap': ['cap2', 234, 189, 512, -145, 640], 'capback': ['capback', 233, 164, 512, -100, 640], 'doktorhut': ['doktorhut2', 270, 185, 512, -50, 680], 'zylinder': ['zylinder', 231, 196, 512, -120, 560], 'fischerhut': ['fischerhut', 264, 176, 512, -50, 700], 'cowboy': ['cowboy', 273, 182, 512, -85, 730], 'barett': ['barett', 250, 169, 530, -55, 640], 'partyhut': ['partyhut', 191, 237, 535, -175, 390], 'stirnband': ['stirnband', 249, 116, 512, 215, 620], 'heiligenschein': ['heiligenschein', 246, 114, 512, -20, 470], 'katze': ['katze', 246, 165, 512, -100, 660], 'wikinger': ['wikinger', 259, 192, 512, -100, 700] },
   eyes: { 'brille': ['g-horn', 241, 108, 516, 426, 425], 'rund': ['g-rund', 245, 111, 512, 423, 426], 'sonnenbrille': ['g-pilot', 251, 118, 528, 443, 414], 'sonne': ['g-sonne', 245, 101, 512, 445, 392], 'herz': ['g-herz', 275, 135, 512, 438, 403], 'stern': ['g-stern', 284, 149, 519, 416, 403], 'ski': ['g-ski', 311, 164, 512, 414, 404], 'monokel': ['g-monokel', 161, 207, 623, 430, 201] },
   neck: { 'fliege': ['n-fliege-rot', 119, 71, 512, 732, 190], 'fliege-schwarz': ['n-fliege-schwarz', 117, 70, 512, 732, 190], 'fliege-punkte': ['n-fliege-punkte', 117, 70, 512, 732, 190], 'krawatte': ['n-krawatte', 52, 145, 512, 728, 100], 'krawatte-streifen': ['n-krawatte-streifen', 53, 143, 512, 728, 100], 'krawatte-schmal': ['n-krawatte-schmal', 40, 142, 512, 728, 78], 'kette': ['n-kette', 125, 104, 512, 722, 230], 'perlen': ['n-perlen', 128, 97, 512, 722, 240], 'halstuch': ['n-halstuch', 149, 128, 512, 700, 300], 'schal': ['n-schal', 124, 143, 512, 690, 330], 'medaille': ['n-medaille', 99, 140, 512, 715, 200] },
-  beard: { 'bart': ['bart', 280, 252, 512, 548, 470] },
+  beard: { 'bart': ['hd-bart', 572, 513, 512, 540, 480] },
   shirt: { 'hemd': ['t-hemd', 165, 118, 512, 590, 560], 'hemdkrawatte': ['t-hemdkrawatte', 167, 122, 512, 590, 560], 'rolli': ['t-rolli', 168, 120, 512, 590, 560], 'hoodie': ['t-hoodie', 171, 135, 512, 590, 560], 'strick': ['t-strick', 166, 109, 512, 590, 560], 'anzug': ['t-anzug', 167, 120, 512, 590, 560], 'polo': ['t-polo', 168, 121, 512, 590, 560], 'trikot': ['t-trikot', 172, 116, 512, 590, 560] }
 };
 const img = ([f, w, hh, cx, y, W]) => `<image data-h="${WD}${f}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
@@ -185,7 +187,7 @@ class Face {
     svg.innerHTML = (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
         ${ACC_SVG(u, ['shirt'])}
-        ${marie ? MARIE_IMG : ''}
+        ${marie ? MARIE_IMG + MARIE_TOPIMG : ''}
         ${marie ? '' : '<image class="fz-xb" data-h="/tutor/img/max-xmas-base.webp?v=2" x="-1.6" y="-59.8" width="1041.3" height="1041.3"/>'}
         <ellipse class="fz-head" cx="512" cy="492" rx="262" ry="257"/>
         <g class="fz-look">

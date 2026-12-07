@@ -132,9 +132,9 @@ export function heuteSeite() {
     // Tageschallenge mit Gewinn: Automaten-Symbol, kleines Walzen-Fenster mit Teilen, die man gewinnen kann
     const reel = h('span', { class: 'c2-reel', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('i', {}, h('img', { alt: '', decoding: 'async' }))));
     const chall = h('button', { class: 'h5-ch h5-ch2', type: 'button', onclick: () => challengeOeffnen() },
-      h('span', { class: 'c2-top' }, h('span', { class: 'c2-ico', html: SLOT_SVG }),
-        h('span', { class: 'c2-tx' }, h('b', { class: 'c2-title' }, L('Tagesquiz', 'Daily quiz')), h('span', { class: 'c2-sub' }, challengeStatus() || L('5 Fragen = 1 Los', '5 questions = 1 ticket')))),
-      h('small', {}, L('Jeden Tag ein neues Accessoire für Max gewinnen – egal, wie viele du richtig hast.', 'Win a new item for Max every day – no matter how many you get right.')),
+      h('span', { class: 'c2-top' }, h('span', { class: 'c2-i', role: 'button', tabindex: '0', 'aria-label': L('Spielregeln', 'Rules'), onclick: e => { e.stopPropagation(); import('./los.js').then(m => m.openRules()); }, onkeydown: e => { if (e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); import('./los.js').then(m => m.openRules()); } } }, 'i'), h('span', { class: 'c2-ico', html: SLOT_SVG }),
+        h('span', { class: 'c2-tx' }, h('b', { class: 'c2-title' }, L('Tagesquiz', 'Daily quiz')), h('span', { class: 'c2-sub' }, challengeStatus() || L('5 Fragen · bis zu 1 Los', '5 questions · up to 1 ticket')))),
+      h('small', {}, L('Mindestens 1 richtig = 1 Los. Je mehr richtig, desto seltener das Accessoire.', 'At least 1 right = 1 ticket. The more right, the rarer the item.')),
       reel,
       h('span', { class: 'c2-foot' }, h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ansehen', 'View') : L('Starten', 'Start'), h('span', { html: ico('right') })), h('span', { class: 'h5-chlos', hidden: true })));
     { const P = ['krone2', 'kopfhoerer2', 'g-herz', 'cowboy', 'g-pilot', 'zylinder', 'muetze2', 'doktorhut2', 'katze', 'g-stern', 'wikinger', 'partyhut', 'n-kette', 'g-ski'].map(f => '/tutor/img/wd/' + f + '.webp?v=1');

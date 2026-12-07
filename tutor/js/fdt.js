@@ -39,14 +39,15 @@ export function frageDesTages() {
     const andere = ((bereich && bereich.themen) || Object.values(kat).flatMap(b => b.themen || [])).filter(x => x.t && x.s !== w.t.s);
     const t2 = andere.length ? andere[hash(tag + 'z') % andere.length] : null;
     const fragen2 = t2 ? await lade(t2) : [];
-    const nimm = (arr, n, salz) => { const st = hash(tag + salz) % Math.max(1, arr.length); return [...Array(Math.min(n, arr.length))].map((_, i) => arr[(st + i) % arr.length]); };
+    const alt0 = ls.get('bm.fdt', null), vers = alt0 && alt0.d === tag && alt0.t === w.t.t ? (alt0.v || 0) : 0;   // Versuch 1–3: jeder Versuch andere Fragen
+    const nimm = (arr, n, salz) => { const st = hash(tag + salz + (vers ? 'v' + vers : '')) % Math.max(1, arr.length); return [...Array(Math.min(n, arr.length))].map((_, i) => arr[(st + i) % arr.length]); };
     const a1 = nimm(fragen, fragen2.length ? 3 : 5, w.t.t), satz = a1.concat(nimm(fragen2, 5 - a1.length, t2 ? t2.t : '')).slice(0, 5);
     const alt = ls.get('bm.fdt', null);
-    const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [] };
+    const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [], v: 0 };
     const card = h('section', { class: 'fdt' });
     const dots = h('div', { class: 'fdt-dots' }, satz.map(() => h('i')));
     const n0 = serie();
-    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily quiz')), dots);
+    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily quiz'), h('button', { class: 'fdt-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i')), dots);
     const body = h('div', { class: 'fdt-b' });
     card.append(kopf, h('small', { class: 'fdt-th' }, L(`${satz.length} Fragen · ${w.t.n}${t2 && satz.length > 3 ? ' & ' + t2.n : ''}`, `${satz.length} questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
     const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
@@ -80,11 +81,17 @@ export function frageDesTages() {
       const el = h('div', { class: 'fdt-end' },
         h('div', { class: 'fdt-score' }, h('b', {}, `${r}/${n}`), h('small', {}, L('richtig', 'correct'))),
         h('div', { class: 'fdt-et' }, h('b', {}, SP.ergebnis(r, n)),
-          h('small', {}, se >= 2 ? L(`${se} Tage in Folge · morgen kommt das nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt das nächste Tagesquiz.', 'Next quiz tomorrow.')),
+          h('small', {}, !r && (st.v || 0) < 2 ? L('Noch nicht vorbei – du hast weitere Versuche.', 'Not over yet – you have more tries.') : se >= 2 ? L(`${se} Tage in Folge · morgen kommt das nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt das nächste Tagesquiz.', 'Next quiz tomorrow.')),
           h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') }))));
       // Belohnung: ein Los pro Tag, egal wie viele richtig waren
-      import('./los.js').then(LO => { LO.earnLos(); const n2 = LO.losCount();
-        el.appendChild(n2 ? h('button', { class: 'fdt-los', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Du hast ein Los gewonnen!', 'You won a ticket!')), h('small', {}, L('Zieh es und schalte ein neues Accessoire für Max frei', 'Draw it and unlock a new item'))), h('span', { class: 'fdt-losg' }, L('Ziehen', 'Draw')))
+      import('./los.js').then(LO => {
+        // Mindestens 1 richtig = Los. Alles falsch: bis zu 3 Versuche am Tag
+        if (!r) { const left = 2 - (st.v || 0);
+          el.appendChild(left > 0 ? h('button', { class: 'fdt-los fdt-retry', type: 'button', onclick: () => { ls.set('bm.fdt', { d: tag, t: w.t.t, a: [], v: (st.v || 0) + 1 }); slot.replaceWith(frageDesTages()); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Noch kein Los – versuch’s nochmal', 'No ticket yet – try again')), h('small', {}, L(`Mindestens 1 richtig = 1 Los · noch ${left} ${left === 1 ? 'Versuch' : 'Versuche'} mit neuen Fragen`, `At least 1 right = 1 ticket · ${left} ${left === 1 ? 'try' : 'tries'} left with new questions`))), h('span', { class: 'fdt-losg' }, L('Nochmal', 'Retry')))
+            : h('p', { class: 'fdt-losn' }, L('Heute kein Los – morgen gibt’s neue Fragen und eine neue Chance.', 'No ticket today – new questions and a new chance tomorrow.')));
+          return; }
+        LO.earnLos(r); const n2 = LO.losCount();
+        el.appendChild(n2 ? h('button', { class: 'fdt-los', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Du hast ein Los gewonnen!', 'You won a ticket!')), h('small', {}, L(`${r} von ${n} richtig – je mehr richtig, desto seltener das Accessoire`, `${r} of ${n} right – the more right, the rarer the item`))), h('span', { class: 'fdt-losg' }, L('Ziehen', 'Draw')))
           : h('p', { class: 'fdt-losn' }, L('Dein Los für heute hast du schon gezogen. Morgen gibt’s das nächste.', 'You’ve drawn today’s ticket. Next one tomorrow.'))); }).catch(() => {});
       if (r === n && !reduce()) card.appendChild(h('div', { class: 'fdt-burst gross', style: { left: '50%', top: '40%' } }, ...Array.from({ length: 22 }, (_, j) => h('i', { style: { '--a': (j * 16.4) + 'deg', '--d': (70 + (j % 5) * 22) + 'px' } }))));
       return el;
