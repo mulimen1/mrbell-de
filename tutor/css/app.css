@@ -11831,7 +11831,7 @@ html:root[data-area="excel"] body .xl-tabs .xl-tab.on { background: linear-gradi
 html:root[data-area="excel"] body .xl-tabs .xl-tab .xl-new { background: linear-gradient(180deg, #45d98a, #17a957) !important; color: #fff !important; }
 html:root[data-area="excel"] body .xl-tabs .xl-tab:not(.on) > span { color: #1d7a47 !important; }
 html:root[data-area="excel"] .xl-card.xl-lockc .xl-tag:not(.can) { background-image: linear-gradient(135deg, #3fb57b, #1d7a47); }
-/* Premium-Knöpfe: glänzendes Schwarz mit Gold-Stern, überall gleich */
+/* Premium-Knöpfe: glänzendes Schwarz, weißer Stern, überall gleich */
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.h5-tk, .fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) {
   color: #fff !important; text-shadow: 0 1px 1px rgba(0,0,0,.5) !important;
   background-color: #0b0b0d !important;
@@ -11840,8 +11840,8 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.
   box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 1px rgba(255,255,255,.06), inset 0 -2px 0 rgba(0,0,0,.6), 0 14px 28px -14px rgba(0,0,0,.75) !important;
   border: 0 !important; animation-name: tkshine !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.h5-tk, .fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up):hover { filter: brightness(1.18) !important; }
-html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki { background: linear-gradient(180deg, #ffe08a, #e0a526 55%, #b97c0f) !important; color: #1a1205 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 6px -2px rgba(224,165,38,.7) !important; }
-html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki svg { color: #1a1205 !important; stroke: currentColor; }
-html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) svg { color: #f3c14b !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki { background: rgba(255,255,255,.12) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.08) !important; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki svg { color: #fff !important; stroke: currentColor; }
+html:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up) svg { color: #fff !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt small { color: rgba(255,255,255,.72) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tkt b { text-shadow: 0 1px 1px rgba(0,0,0,.5) !important; }
