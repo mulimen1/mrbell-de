@@ -11781,3 +11781,12 @@ html:root .hl .hl-g4 .hl-t small { font-size: 14px; }
 .fb-dots i.on:nth-child(2) { animation-delay: .35s; } .fb-dots i.on:nth-child(3) { animation-delay: .7s; }
 @keyframes fbpulse { 0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 0 rgba(23,169,87,.55); } 50% { transform: scale(1.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 0 0 6px rgba(23,169,87,0); } }
 @media (prefers-reduced-motion: reduce) { .fb-dots i.on { animation: none; } }
+/* Erstellungs-Anzeige: schlanke Ladebalken-Segmente statt Punkte, mit wanderndem Lichtstreif */
+.fb-dots { gap: 4px; padding: 3px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 6%, var(--panel)); box-shadow: inset 0 1px 2px rgba(0,0,0,.08); }
+.fb-dots i, .fb-dots i.on { width: 20px; height: 9px; border-radius: 5px; transform: none !important; animation: none; box-shadow: none; }
+.fb-dots i { background: color-mix(in srgb, var(--ink) 10%, var(--panel)); }
+.fb-dots i.on { position: relative; overflow: hidden; background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 0 10px -2px rgba(34,197,94,.7); }
+.fb-dots i.on::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, rgba(255,255,255,.75) 50%, transparent 80%); transform: translateX(-120%); animation: fbshine 2.6s ease-in-out infinite; }
+.fb-dots i.on:nth-child(2)::after { animation-delay: .18s; } .fb-dots i.on:nth-child(3)::after { animation-delay: .36s; }
+@keyframes fbshine { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .fb-dots i.on::after { animation: none; display: none; } }
