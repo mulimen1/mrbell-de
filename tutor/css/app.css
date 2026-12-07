@@ -12386,3 +12386,11 @@ html:root:root body .h5 .h5-wd svg { width: 23px !important; height: 23px !impor
 @keyframes h5xmwob { 0%, 88%, 100% { transform: rotate(0); } 92% { transform: rotate(-10deg); } 96% { transform: rotate(8deg); } }
 @media (max-width: 760px) { html:root:root body .h5 .h5-wd { width: 38px !important; height: 38px !important; } html:root:root body .h5 .h5-wd svg { width: 19px !important; height: 19px !important; } .h5 .h5-xmb { width: 38px; height: 38px; } .h5 .h5-xmb img { width: 33px; height: 33px; } }
 @media (prefers-reduced-motion: reduce) { .h5 .h5-xmb { animation: none; } }
+/* Heute: Knöpfe am großen Max einheitlich – weiße Chips mit feinem Rand, gleich ausgerichtet; Weihnachts-Max etwas kleiner */
+html:root:root:root body .h5 .h5-wd { width: 40px !important; height: 40px !important; right: -6px !important; bottom: 2px !important; color: #6d4fd8 !important; background: var(--panel) !important; background-image: none !important; border: 1px solid color-mix(in srgb, var(--ink) 10%, var(--panel)) !important; box-shadow: 0 6px 14px -8px rgba(30,30,80,.45) !important; animation: none !important; }
+html:root:root:root body .h5 .h5-wd svg { width: 21px !important; height: 21px !important; color: #6d4fd8 !important; stroke: #6d4fd8 !important; }
+html:root:root:root body .h5 .h5-wd:hover { transform: scale(1.08); }
+html:root:root:root body .h5 .h5-xmb { width: 34px; height: 34px; left: -2px; bottom: 5px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--ink) 10%, var(--panel)); box-shadow: 0 6px 14px -8px rgba(30,30,80,.45); animation: none; }
+html:root:root:root body .h5 .h5-xmb img { width: 28px; height: 28px; }
+@media (max-width: 760px) { html:root:root:root body .h5 .h5-wd { width: 34px !important; height: 34px !important; } html:root:root:root body .h5 .h5-wd svg { width: 18px !important; height: 18px !important; } html:root:root:root body .h5 .h5-xmb { width: 30px; height: 30px; } html:root:root:root body .h5 .h5-xmb img { width: 24px; height: 24px; } }
+html:root:root:root:root body .h5 .h5-xmb { width: 30px; height: 30px; bottom: 7px; left: 2px; } html:root:root:root:root body .h5 .h5-xmb img { width: 23px; height: 23px; }
