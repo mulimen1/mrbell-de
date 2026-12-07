@@ -11664,3 +11664,6 @@ html.xm-on :is(.asst-quip, .asst-tip, .h5-qb) { display: none !important; }
 .rm-corner .h5-tk .h5-tkt b, .rm-corner .h5-tk .h5-tkt small { white-space: nowrap; }
 .rm-corner .h5-tk .h5-tki { width: 34px; height: 34px; border-radius: 10px; }
 .rm-corner .h5-tk .h5-tkt b { font-size: 14px; }
+/* Weihnachtsknopf etwas kleiner (unten rechts weniger voll) */
+.xm-fab { width: 44px; height: 44px; box-shadow: inset 0 2px 0 rgba(255,255,255,.4), inset 0 -3px 0 rgba(90,0,10,.25), 0 10px 20px -10px rgba(180,20,30,.75), 0 0 0 2.5px var(--panel); }
+.xm-fab img { width: 33px; height: 33px; }

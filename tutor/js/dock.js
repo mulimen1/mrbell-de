@@ -30,8 +30,7 @@ export function mountDock() {
   dock = h('div', { class: 'dk', role: 'toolbar', 'aria-label': L('Werkzeuge', 'Tools') }, b('lex', L('BWL-Lexikon', 'Business glossary')), b('calc', L('Taschenrechner', 'Calculator')));   // nebeneinander über Max: links Lexikon, rechts Rechner
   // Dezember bis 6. Januar: Weihnachts-Max (Mütze) – Max bekommt Bart und fragt dich nach deinem Wunschzettel
   // Kleiderbügel: Max umziehen (Kleiderschrank)
-  dock.prepend(h('button', { type: 'button', class: 'dk-b dk-wd', 'data-k': 'wd', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('bügel')); } },
-    h('span', { class: 'dk-ic', html: HANGER }), h('span', { class: 'dk-l' }, L('Umziehen', 'Dress up'))));
+  // Kleiderbügel hier raus (unten rechts zu voll) – Kleiderschrank gibt es neben dem großen Max auf Heute, in den Einstellungen und per Rechtsklick auf Max
   // Dezember bis 6. Januar: eigener Knopf links neben Max (Mütze + Bart) – Weihnachts-Max mit Wunschzettel-Fragen
   if (XMAS()) { xmB = h('button', { type: 'button', class: 'xm-fab', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => { haptic(); import('./xmas.js').then(m => m.playXmas('knopf')); } },
     h('img', { src: '/tutor/img/xmas-btn.webp?v=1', alt: '', width: 40, height: 40, decoding: 'async' })); document.body.appendChild(xmB); }
@@ -63,7 +62,7 @@ function placeXm() {
   // Steht gerade der Hinweis „Klick mich“ links neben Max, sitzt der Knopf links davon
   let lx = r ? r.left : 0; const tip = document.querySelector('.asst .asst-tip');
   if (r && tip) { const tr = tip.getBoundingClientRect(), tc = getComputedStyle(tip); if (tr.width > 10 && tc.display !== 'none' && tc.visibility !== 'hidden' && +tc.opacity > .05 && tr.bottom > r.top && tr.top < r.bottom) lx = Math.min(lx, tr.left); }
-  if (r) { const sz = xmB.offsetWidth || 54; xmB.style.right = Math.round(innerWidth - lx + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
+  if (r) { const sz = xmB.offsetWidth || 44; xmB.style.right = Math.round(innerWidth - lx + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
 }
 function place() {
   if (!dock) return;
