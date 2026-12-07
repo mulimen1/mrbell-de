@@ -161,12 +161,15 @@ export function face(el, opts = {}) {
   return f;
 }
 // Max ↔ Marie umschalten: alle Köpfe ohne feste Figur neu bauen (Podcast-Studio bleibt, wie es ist)
-export function setPersona(p) {
-  try { p === 'marie' ? localStorage.setItem('tutor.persona', 'marie') : localStorage.removeItem('tutor.persona'); } catch (e) {}
+export function setPersona(p, save = true) {
+  if (save) try { p === 'marie' ? localStorage.setItem('tutor.persona', 'marie') : localStorage.removeItem('tutor.persona'); } catch (e) {}
   if (p === 'marie') document.documentElement.dataset.persona = 'marie'; else delete document.documentElement.dataset.persona;
-  [...faces].forEach(f => { if (f.opts && f.opts.who) return; if (!f.el.isConnected) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
+  // auch Köpfe auf gerade versteckten Seiten (kommen beim Zurückwechseln wieder) neu bauen – sonst stehen kurz Max und Marie nebeneinander
+  [...faces].forEach(f => { if (f.opts && f.opts.who) return; if (f.dead || (f.who || 'max') === p) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
   dispatchEvent(new CustomEvent('bm:persona', { detail: p }));
 }
+// In einem anderen Tab umgestellt: hier gleich mitziehen
+addEventListener('storage', e => { if (e.key === 'tutor.persona') setPersona(e.newValue === 'marie' ? 'marie' : 'max', false); });
 
 class Face {
   constructor(el, { follow = true, sleepy = false, who } = {}) {

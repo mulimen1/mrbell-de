@@ -12192,3 +12192,7 @@ html:root:root:root:root:root body #view .ub-ltc > span:last-child:not(.ub-lti):
 html:root:root:root:root:root:root body #view :is(.ub-ltc .ub-ltgo, .hl .hl-g4.hl-w .hl-go) svg { color: #fff !important; stroke: #fff !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-ltc .ub-ltn).hot { color: #fff !important; background: var(--t2) !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-ltc .ub-ltn).ok { color: #15803d !important; background: color-mix(in srgb, #22c55e 14%, var(--panel)) !important; }
+/* Halbkreis als Hintergrund statt eigenem Element: bleibt beim Scrollen sicher in der Karte (Safari) */
+html:root:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind)::after, html:root:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { content: none !important; display: none !important; }
+html:root:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind) { background: radial-gradient(circle 85px at calc(100% - 27px) calc(100% + 3px), color-mix(in srgb, var(--t1) 42%, var(--panel)) 98.5%, transparent 100%) no-repeat, var(--panel) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s !important; }
+html:root:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t { background: radial-gradient(circle 35px at calc(100% - 7px) calc(100% + 1px), color-mix(in srgb, var(--t1) 42%, var(--panel)) 97%, transparent 100%) no-repeat, var(--panel) !important; }
