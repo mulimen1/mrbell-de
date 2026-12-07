@@ -131,10 +131,12 @@ export function tempoText(P, L) {
 export const katalog = () => DATA || {};
 // Fächer, für die es fertige Themen gibt (Start-Auswahl)
 export const FACH_CHIPS = [
-  ['BWL', 'management', 'briefcase'], ['Kostenrechnung', 'kostenrechnung', 'calc'], ['Buchführung & Bilanz', 'rechnungswesen', 'books'], ['Investition', 'investitionsrechnung', 'chart'],
-  ['Finanzierung', 'finanzierung', 'euro'], ['Marketing', 'marketing', 'spark'], ['Statistik', 'statistik', 'chart'],
-  ['VWL', 'vwl', 'globe'], ['Management', 'management', 'people']
+  ['BWL', 'management', 'briefcase', 'blau'], ['Kostenrechnung', 'kostenrechnung', 'calc', 'orange'], ['Buchführung & Bilanz', 'rechnungswesen', 'books', 'gelb'], ['Investition', 'investitionsrechnung', 'chart', 'petrol'],
+  ['Finanzierung', 'finanzierung', 'euro', 'gruen'], ['Marketing', 'marketing', 'spark', 'pink'], ['Statistik', 'statistik', 'chart', 'indigo'],
+  ['VWL', 'vwl', 'globe', 'rot'], ['Management', 'management', 'people', 'lila']
 ];
+// Feste Farbe je Fach (überall gleich: Anlegen, Karten, Klausuren)
+export const fachFarbe = name => (FACH_CHIPS.find(c => c[0] === name) || [])[3] || null;
 const slugify = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Fach ohne fertige Themen: Max stellt einmalig eine Themenliste aus dem Fachnamen zusammen
 export async function eigeneThemen(name) {

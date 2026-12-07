@@ -63,7 +63,7 @@ export function oeffnen({ fach = '', los = false } = {}) {
     weiter.addEventListener('click', () => nimm(eig.value.trim()));
     return h('div', { class: 'stw-s' },
       kopf(L('Schritt 1 von 3', 'Step 1 of 3'), L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?'), L('Ich bau dir daraus deinen Fahrplan – ohne dass du etwas hochladen musst.', 'I’ll build your plan from it – no upload needed.')),
-      h('div', { class: 'stw-chips' }, FP.FACH_CHIPS.map(([n, , ic], k) => h('button', { class: 'stw-chip' + (st.fach === n ? ' on' : ''), type: 'button', style: { '--i': String(k) }, onclick: () => nimm(n) }, h('span', { class: 'stw-ci', html: ico(ic) }), h('b', {}, n)))),
+      h('div', { class: 'stw-chips' }, FP.FACH_CHIPS.map(([n, , ic, fb], k) => h('button', { class: 'stw-chip' + (st.fach === n ? ' on' : ''), type: 'button', style: { '--i': String(k), '--t1': (PAL[fb] || PAL.blau)[0], '--t2': (PAL[fb] || PAL.blau)[1] }, onclick: () => nimm(n) }, h('span', { class: 'stw-ci', html: ico(ic) }), h('b', {}, n)))),
       h('div', { class: 'stw-row' }, eig, weiter));
   }
   function schritt2() {
@@ -109,7 +109,7 @@ export function oeffnen({ fach = '', los = false } = {}) {
       const t0 = Date.now();
       await FP.ladeThemen();
       let f = gespeichert || M.findFach(st.fach);
-      f = f ? JSON.parse(JSON.stringify(f)) : { id: uid(), created: Date.now(), name: st.fach, kurz: '', ects: '', docs: [], farbe: AUTO[[...st.fach].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 0) % AUTO.length] };
+      f = f ? JSON.parse(JSON.stringify(f)) : { id: uid(), created: Date.now(), name: st.fach, kurz: '', ects: '', docs: [], farbe: FP.fachFarbe(st.fach) || AUTO[[...st.fach].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 0) % AUTO.length] };
       M.addTerminTo(f, { art: st.art, datum: st.iso });
       f.fp = Object.assign({ done: [] }, f.fp || {}, { min: st.min });
       if (!FP.bereicheFuer(f.name).length && !(f.fp.eigene || []).length) {

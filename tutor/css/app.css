@@ -12139,3 +12139,35 @@ html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root 
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body :is(.h5-tk, .fb-go, .xl-slots.xs2 .xl-slots-b, .acc-up, .fdt-los, .wd-los, .lo-go, .lo-wear):hover { filter: brightness(1.1) !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk .h5-tki { background: rgba(255,255,255,.14) !important; box-shadow: none !important; }
 html:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root body .h5-tk { text-shadow: none !important; }
+/* ===== Jedes Lerntool hat seine eigene Farbe – überall gleich ===== */
+html:root:root:root:root body [data-lt="board"] { --t1: #5aa2f7 !important; --t2: #1f5fd0 !important; }
+html:root:root:root:root body [data-lt="note"] { --t1: #f7b23b !important; --t2: #d47406 !important; }
+html:root:root:root:root body [data-lt="cards"] { --t1: #2dd4bf !important; --t2: #0f766e !important; }
+html:root:root:root:root body [data-lt="quiz"] { --t1: #9b7cf0 !important; --t2: #5b3fc4 !important; }
+html:root:root:root:root body :is([data-lt="headphones"], [data-lt="pod"]) { --t1: #e07be8 !important; --t2: #a02bb5 !important; }
+html:root:root:root:root body [data-lt="path"] { --t1: #7a8cf7 !important; --t2: #3f4fd6 !important; }
+html:root:root:root:root body [data-lt="pen"] { --t1: #38bdf8 !important; --t2: #0369a1 !important; }
+html:root:root:root:root body [data-lt="exam"] { --t1: #fb7185 !important; --t2: #be123c !important; }
+html:root:root:root:root body [data-lt="calendar"] { --t1: #f39b52 !important; --t2: #d9601c !important; }
+/* ===== Karten-Design A: weiße Karte, farbige Symbol-Kachel, Halbkreis unten rechts in der eigenen Farbe ===== */
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t) {
+  position: relative; overflow: hidden; isolation: isolate; background: var(--panel) !important; background-image: none !important; color: var(--ink) !important;
+  border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -24px rgba(20,40,110,.35) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t)::after { content: ""; position: absolute; z-index: -1; right: -62px; bottom: -74px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 30%, var(--panel)), color-mix(in srgb, var(--t2) 22%, var(--panel))); transition: transform .45s cubic-bezier(.34,1.56,.64,1); display: block !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t):hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 22px 40px -24px color-mix(in srgb, var(--t2) 60%, transparent) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t):hover::after { transform: scale(1.12); }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-i, .ub-ltc .ub-lti, .nvp-kind .nvp-ki, .e2-t .e2-ti) { color: #fff !important; background: linear-gradient(145deg, var(--t1), var(--t2)) !important; background-image: linear-gradient(145deg, var(--t1), var(--t2)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 20px -12px var(--t2) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-go) { color: var(--t2) !important; }
+html:root:root:root:root:root body #view .ub-ltc :is(b, small, .ub-ltgo, svg:not(.ub-lti svg)) { position: relative; }
+html:root:root:root:root:root body #view .ub-ltc > :not(.ub-lti) { color: inherit; }
+html:root:root:root:root:root body #view .ub-ltc > span:last-child:not(.ub-lti):not(.ub-ltn) { color: var(--t2) !important; }
+html:root:root:root:root:root body #view .e2-t::after { width: 90px; height: 90px; right: -34px; bottom: -40px; }
+html:root:root:root:root:root body #view .e2-t { border-color: color-mix(in srgb, var(--ink) 8%, var(--panel)) !important; }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root:root body #view :is(.hl-t, .ub-ltc, .nvp-kind, .e2-t), html:root:root:root:root:root body #view :is(.hl-t, .ub-ltc, .nvp-kind, .e2-t)::after { transition: none; } }
+/* Start-Fenster: Fach-Symbole in der festen Fachfarbe */
+html:root:root body .stw-chip[style*="--t1"] .stw-ci { background: linear-gradient(135deg, var(--t1), var(--t2)) !important; }
+html:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind):not([data-lt]) { --t1: var(--ar1, #5aa2f7); --t2: var(--ar2, #1f5fd0); }
+html:root:root:root:root:root body #view .e2-t::after { width: 64px; height: 64px; right: -26px; bottom: -30px; }
+html:root:root:root:root:root body #view .e2-t.more { --t1: #94a3b8; --t2: #475569; }
+html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { width: 70px; height: 70px; right: -28px; bottom: -34px; }
+html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t:hover::after { transform: scale(1.15); }

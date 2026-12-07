@@ -214,7 +214,7 @@ function empty() {
   const acc = !!getAccount();
   const wiz = fach => acc ? import('../startwiz.js').then(m => m.oeffnen(fach ? { fach } : undefined)) : anlegen();
   const step = (n, t) => h('li', {}, h('b', {}, String(n)), h('span', {}, t));
-  const tile = ([n, , ic], k) => h('button', { class: 'e2-t', type: 'button', style: { '--i': String(k) }, onclick: () => wiz(n) }, h('span', { class: 'e2-ti', html: ico(ic) }), h('span', { class: 'e2-tn' }, n), h('span', { class: 'e2-tg', html: ico('right') }));
+  const tile = ([n, , ic, fb], k) => h('button', { class: 'e2-t', type: 'button', style: { '--i': String(k), '--t1': (PAL[fb] || PAL.blau)[0], '--t2': (PAL[fb] || PAL.blau)[1] }, onclick: () => wiz(n) }, h('span', { class: 'e2-ti', html: ico(ic) }), h('span', { class: 'e2-tn' }, n), h('span', { class: 'e2-tg', html: ico('right') }));
   // Vorschau: Beispiel, klar als solches beschriftet
   const tage = 23, reife = 64;
   const prev = h('div', { class: 'e2-prev', 'aria-hidden': 'true' },
