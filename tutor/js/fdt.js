@@ -46,7 +46,7 @@ export function frageDesTages() {
     const card = h('section', { class: 'fdt' });
     const dots = h('div', { class: 'fdt-dots' }, satz.map(() => h('i')));
     const n0 = serie();
-    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tageschallenge', 'Daily challenge')), dots);
+    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily challenge')), dots);
     const body = h('div', { class: 'fdt-b' });
     card.append(kopf, h('small', { class: 'fdt-th' }, L(`${satz.length} Fragen · ${w.t.n}${t2 && satz.length > 3 ? ' & ' + t2.n : ''}`, `${satz.length} questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
     const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
@@ -84,7 +84,7 @@ export function frageDesTages() {
           h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') }))));
       // Belohnung: ein Los pro Tag, egal wie viele richtig waren
       import('./los.js').then(LO => { LO.earnLos(); const n2 = LO.losCount();
-        el.appendChild(n2 ? h('button', { class: 'fdt-los', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Du hast ein Los gewonnen!', 'You won a ticket!')), h('small', {}, L('Zieh es und schalte ein neues Teil für Max frei', 'Draw it and unlock a new item'))), h('span', { class: 'fdt-losg' }, L('Ziehen', 'Draw')))
+        el.appendChild(n2 ? h('button', { class: 'fdt-los', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { class: 'fdt-losi', html: ico('spark') }), h('span', {}, h('b', {}, L('Du hast ein Los gewonnen!', 'You won a ticket!')), h('small', {}, L('Zieh es und schalte ein neues Accessoire für Max frei', 'Draw it and unlock a new item'))), h('span', { class: 'fdt-losg' }, L('Ziehen', 'Draw')))
           : h('p', { class: 'fdt-losn' }, L('Dein Los für heute hast du schon gezogen. Morgen gibt’s das nächste.', 'You’ve drawn today’s ticket. Next one tomorrow.'))); }).catch(() => {});
       if (r === n && !reduce()) card.appendChild(h('div', { class: 'fdt-burst gross', style: { left: '50%', top: '40%' } }, ...Array.from({ length: 22 }, (_, j) => h('i', { style: { '--a': (j * 16.4) + 'deg', '--d': (70 + (j % 5) * 22) + 'px' } }))));
       return el;
