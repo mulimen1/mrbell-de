@@ -8,6 +8,7 @@ import { L } from './i18n.js';
 
 export const TYPE_LABEL = L({ mc: 'Multiple Choice', tf: 'Richtig oder falsch', match: 'Zuordnen', order: 'Reihenfolge', cloze: 'Lückentext', num: 'Rechenaufgabe' }, { mc: 'Multiple choice', tf: 'True or false', match: 'Matching', order: 'Ordering', cloze: 'Fill in the blanks', num: 'Calculation' });
 const KEYS = 'ABCDEFGH';
+const QT_IC = { mc: 'quiz', tf: 'check', match: 'apps', order: 'chart', cloze: 'pen', num: 'calc' };
 
 // letzte Zahl nach dem letzten „=“ im Rechenweg (deutsche oder englische Schreibweise, ohne LaTeX-Reste)
 const plainSol = s => String(s || '').replace(/\\[()\[\]]/g, ' ').replace(/\\(?:text|mathrm)\{([^}]*)\}/g, '$1').replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\{,\}/g, ',').replace(/\\[a-z]+/gi, ' ').replace(/[{}]/g, '');
@@ -48,8 +49,8 @@ export function normalize(q) {
 // silent: Klausurbedingungen – keine Rückmeldung pro Aufgabe, direkt weiter; ausgewertet wird am Ende
 export function renderQuestion(root, q, { compact = false, onAsk, onHelp, nextLabel = L('Weiter', 'Next'), onNext, showType = true, face, silent = false } = {}) {
   root.replaceChildren();
-  const card = h('div', { class: 'qcard' + (compact ? ' compact' : '') });
-  if (showType) card.appendChild(h('div', { class: 'qtype' }, h('span', { class: 'tag' }, TYPE_LABEL[q.type] || L('Frage', 'Question')), q.page ? h('span', { class: 'eyebrow' }, L('Seite ', 'Page ') + q.page) : null));
+  const card = h('div', { class: 'qcard' + (compact ? ' compact' : ''), 'data-qt': q.type });
+  if (showType) card.appendChild(h('div', { class: 'qtype' }, h('span', { class: 'qt-ic', 'aria-hidden': 'true', html: ico(QT_IC[q.type] || 'quiz') }), h('span', { class: 'tag' }, TYPE_LABEL[q.type] || L('Frage', 'Question')), q.page ? h('span', { class: 'eyebrow' }, L('Seite ', 'Page ') + q.page) : null));
   const qtext = q.type === 'cloze' ? null : h('div', { class: 'q' }, richText(q.type === 'mc' && (q.correct.length > 1 || /mehrere richtig/i.test(q.q)) ? String(q.q).replace(/\s*\((?:mehrere|mehrere Antworten) richtig\)/i, '') : q.q));
   if (qtext) card.appendChild(qtext);
   const area = h('div', { class: 'qarea' });

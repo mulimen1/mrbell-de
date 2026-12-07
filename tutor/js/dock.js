@@ -4,7 +4,7 @@ import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import { XMAS } from './face.js';
 
-let mounted = false, dock, panel = null, which = '', xmB = null;
+let mounted = false, dock, panel = null, which = '', xmB = null, wdB = null;
 const CSS_V = 11;
 
 export const HANGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.6V7a2 2 0 1 0-2-2"/><path d="M12 7.6 3.4 13.9c-.9.7-.4 2.1.7 2.1h15.8c1.1 0 1.6-1.4.7-2.1z"/></svg>';
@@ -39,6 +39,9 @@ export function mountDock() {
     document.body.appendChild(xmB);
     const xmSync = () => { let off = false; try { off = localStorage.getItem('tutor.xmas.off') === '1'; } catch (e) {} xmB.classList.toggle('xm-gone', off); };
     xmSync(); addEventListener('bm:xmas', xmSync); }
+  // Ankleideraum: kleiner Knopf links neben Max (unter der Mütze, falls die da ist)
+  wdB = h('button', { type: 'button', class: 'wd-fab', 'aria-label': L('Ankleideraum', 'Dressing room'), title: L('Ankleideraum', 'Dressing room'), html: HANGER, onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('knopf')); } });
+  document.body.appendChild(wdB);
   document.body.appendChild(dock);
   place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)
@@ -59,7 +62,7 @@ export function mountDock() {
 const MOB = matchMedia('(max-width: 600px)');
 // Weihnachtsknopf: immer links neben Max' Kopf, mittig auf seiner Höhe; ist Max nicht zu sehen, ist auch der Knopf weg
 function placeXm() {
-  if (!xmB) return;
+  if (!xmB && !wdB) return;
   const bub = document.querySelector('.asst:not(.open):not(.off) .asst-bub');
   let r = null;
   if (bub) { const cs = getComputedStyle(bub), rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none') r = rr; }
@@ -68,9 +71,20 @@ function placeXm() {
   let talk = false;
   if (r && ([...document.querySelectorAll('.asst .asst-tip, .asst-quip, .h5-qb, .xm-card')].some(shown) || document.querySelector('.asst.quipping'))) talk = true;
   const lx = r ? r.left : 0;
-  xmB.hidden = !r || !!document.querySelector('body > .modal-bg');
-  xmB.classList.toggle('xm-off', talk);
-  if (r) { const sz = xmB.offsetWidth || 44; xmB.style.right = Math.round(innerWidth - lx + 12) + 'px'; xmB.style.bottom = Math.round(innerHeight - r.bottom + (r.height - sz) / 2) + 'px'; }
+  const modal = !!document.querySelector('body > .modal-bg');
+  const xmOn = !!xmB && !xmB.classList.contains('xm-gone');
+  if (xmB) { xmB.hidden = !r || modal; xmB.classList.toggle('xm-off', talk); }
+  if (wdB) { wdB.hidden = !r || modal; wdB.classList.toggle('xm-off', talk); }
+  if (!r) return;
+  // Beide Knöpfe übereinander, zusammen mittig auf Max' Kopfhöhe (Mütze oben, Bügel unten); ohne Mütze sitzt der Bügel allein mittig
+  const sz = (xmB && xmB.offsetWidth) || (wdB && wdB.offsetWidth) || 44, gap = 8, mid = innerHeight - r.bottom + r.height / 2;
+  const right = Math.round(innerWidth - lx + 12) + 'px';
+  if (xmOn && wdB) {
+    xmB.style.right = right; xmB.style.bottom = Math.round(mid + gap / 2) + 'px';
+    wdB.style.right = right; wdB.style.bottom = Math.round(mid - gap / 2 - sz) + 'px';
+  } else {
+    const b = xmOn ? xmB : wdB; if (b) { b.style.right = right; b.style.bottom = Math.round(mid - sz / 2) + 'px'; }
+  }
 }
 function place() {
   if (!dock) return;

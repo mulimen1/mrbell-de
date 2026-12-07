@@ -107,6 +107,8 @@ function initLanding() {
     // Neues Design: Tools zuerst, „Frag Max“ als Zweitweg darunter
     if (document.documentElement.dataset.nv) { const ml = document.querySelector('.hero .mq-l'), ts = document.querySelector('.hero .ts-top'); const after = fr.parentElement.querySelector('.lp-trust') || fr; if (ts) after.after(ts); if (ml && ts) ts.before(ml); }
     fr.append(rowT, rowR);
+    // Karten-Design: runder Pfeil unten rechts in der Werkzeugfarbe
+    rowT.querySelectorAll('.feat.big').forEach(b => b.appendChild(h('span', { class: 'f-go', 'aria-hidden': 'true', html: ico('right') })));
     // Ruhiger Hinweis: ein weicher Leuchtrand wandert der Reihe nach über ALLE Werkzeuge (große Karten, dann die Pillen) –
     // nur Rand und Schein, Form und Lage bleiben exakt gleich. Maus drüber oder Tippen pausiert ihn.
     const fs = [...rowT.children, ...rowR.children].filter(x => x.tagName === 'BUTTON'); let fi = 0, pause = false;
