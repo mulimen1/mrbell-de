@@ -2,7 +2,7 @@
 // darunter die Serie-Karte (Flamme, Verlauf der letzten 7 Tage, Lernzeit/Karten/Trefferquote), dann Fahrplan, Tageschallenge und Lerntools.
 import { h, ico } from './util.js';
 import { onAccount } from './api.js';
-import { face } from './face.js';
+import { face, XMAS } from './face.js';
 // Lerntool-Karten auf Heute: kurze Erklärung, was das Werkzeug macht (wie auf der Lerntools-Seite)
 const HL_INFO = () => ({
   board: L('Max erklärt jedes Thema Schritt für Schritt – mit Beispiel und Rechenweg.', 'Max explains any topic step by step – with example and workings.'),
@@ -12,6 +12,16 @@ const HL_INFO = () => ({
 });
 // Automat-Symbol für die Tageschallenge
 const SLOT_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="4" width="32" height="11" rx="5.5" fill="#ff5d7a"/><rect x="17" y="7" width="24" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="7" y="13" width="44" height="47" rx="10" fill="#fff"/><rect x="11" y="20" width="36" height="21" rx="5" fill="#1d3aa6"/><g class="c2-r"><rect x="14" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="24.5" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="35" y="23" width="9" height="15" rx="2.5" fill="#fff"/><circle cx="18.5" cy="30.5" r="2.6" fill="#ff5d7a"/><path d="M29 27.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#2f6fe8"/><circle cx="39.5" cy="30.5" r="2.6" fill="#22c55e"/></g><rect x="14" y="46" width="30" height="7" rx="3.5" fill="#dfe8ff"/><g class="c2-lever"><path d="M51 36h5V19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="15" r="5" fill="#ff5d7a"/></g></svg>';
+// Weihnachts-Max auf Heute: neben dem großen Max oben links (unten rechts steht dort kein Max)
+const xmasBtn = () => {
+  if (!XMAS()) return null;
+  const b = h('button', { class: 'h5-xmb', type: 'button', 'aria-label': L('Weihnachts-Max', 'Christmas Max'), title: L('Ho ho ho!', 'Ho ho ho!'), onclick: () => import('./xmas.js').then(m => m.playXmas('heute')) },
+    h('img', { src: '/tutor/img/xmas-btn.webp?v=1', alt: '', width: 40, height: 40, decoding: 'async' }));
+  const sync = () => { let off = false; try { off = localStorage.getItem('tutor.xmas.off') === '1'; } catch (e) {} b.hidden = off; };
+  sync(); addEventListener('bm:xmas', sync);
+  b.addEventListener('contextmenu', e => { e.preventDefault(); import('./xmas.js').then(m => m.setXmas(false)); });
+  return b;
+};
 // Großes Drop-Feld auf Heute: alles reinziehen (PDF, Folien, Screenshots, Fotos, Videos, Audio, Word) oder klicken
 const dropFeld = () => {
   const typen = [L('PDF', 'PDF'), L('PowerPoint', 'PowerPoint'), L('Screenshots', 'Screenshots'), L('Fotos', 'Photos'), L('Videos', 'Videos'), L('Audio', 'Audio'), L('Word', 'Word')];
@@ -90,7 +100,7 @@ export function heuteSeite() {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
       h('div', { class: 'h5-mw' }, h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: e => { try { spruch = thoughtFor(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; try { e.currentTarget.querySelector('.face').__face.pulse('happy', 1400); } catch (x) {} } }, heroFace()),
-        h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) })),
+        h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) }), xmasBtn()),
       h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
     setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk');
@@ -231,7 +241,7 @@ function maxUntenRechts(box) {
   { const QS = QUIPS(), V = VERDICT(); let n = 0, qi = Math.floor(Math.random() * QS.length), zu = 0, weg = 0, t = 0;
     const pick = a => a[Math.floor(Math.random() * a.length)];
     const fz = h('div', { class: 'face' });
-    const kopfR = h('button', { class: 'h5-qm', type: 'button', 'aria-label': 'Max', onclick: () => { if (bub.hidden) { clearTimeout(t); zeig(); } else ende(true); } }, fz);
+    const kopfR = h('button', { class: 'h5-qm', type: 'button', 'aria-label': 'Max', onclick: () => { const oben = document.querySelector('#view .h5 .h5-max'); if (oben) { oben.click(); return; } if (bub.hidden) { clearTimeout(t); zeig(); } else ende(true); } }, fz);
     const bub = h('div', { class: 'asst-quip h5-qb', role: 'status', hidden: true });
     let fertig = false;
     const ende = (selbst) => { clearTimeout(weg); if (fertig) return; fertig = true; bub.classList.add('out'); setTimeout(() => { bub.hidden = true; bub.classList.remove('out'); }, 300); if (selbst) zu++; };   // Max bleibt unten rechts stehen, nur die Blase geht
@@ -239,6 +249,8 @@ function maxUntenRechts(box) {
     const x = () => h('button', { class: 'q-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: e => { e.stopPropagation(); ende(true); } });
     function zeig() {
       if (!box.isConnected || !kopfR.isConnected) return;
+      // Auf „Heute“ (mit Konto) spricht Max nur oben in der großen Sprechblase – unten rechts keine Kommentare
+      if (document.querySelector('#view .h5')) return;
       if (document.hidden || document.querySelector('.h5-bg, .modal-bg, .m-rl') || !document.querySelector('.h5, .hs-gast')) return plan();
       fertig = false;
       if (n++ % 2 === 1) { let sp = ''; try { sp = nextSpruch(); } catch (e) {} bub.replaceChildren(h('p', { class: 'q-sp' }, sp), x()); bub.hidden = false; weg = setTimeout(() => ende(), 7500); return plan(); }

@@ -626,6 +626,7 @@ export function mountAssistant() {
   setInterval(() => {
     const app = inApp();
     if (tipOff || (!app && ls.get('tutor.asst.seen'))) { if (root.classList.contains('tip-on')) hideTip(); return; }
+    if (document.querySelector('#view .h5')) { if (root.classList.contains('tip-on')) hideTip(); return; }   // Heute: Max redet nur oben, unten rechts keine Hinweise
     const vis = !open && !document.hidden && isAssistantEnabled() && !STAGE && !tourActive() && !['landtop', 'covered', 'nobub', 'quipping', 'dragging', 'off'].some(c => root.classList.contains(c));
     if (!vis) { tipVisSince = 0; if (root.classList.contains('tip-on')) hideTip(); return; }
     const now = Date.now();
@@ -2023,6 +2024,7 @@ export function mountAssistant() {
     if (document.documentElement.classList.contains('xm-on') || cfg.quips === false || (learningNow() && !document.querySelector('.h5, .hb')) || open || tourActive() || !isAssistantEnabled() || document.hidden || root.classList.contains('covered') || root.classList.contains('nobub') || document.querySelector('body > .modal-bg, body > .voice')) return planQuip();
     // Auf „Heute“ spricht Max oben in seiner großen Sprechblase – unten rechts bleibt es ruhig
     const top = (() => { const t = document.querySelector('#view .h5 .h5-sp'); return t && t.getClientRects().length ? t : null; })();
+    if (!top && document.querySelector('#view .h5')) return planQuip();   // Heute ohne Sprechblase oben: unten rechts trotzdem still
     const putTop = (kids, mood = 'smug') => { top.classList.add('h5-quip'); top.replaceChildren(...kids); try { top.animate([{ opacity: 0, transform: 'translateY(6px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch (e) {} try { document.querySelector('#view .h5-maxf')?.__face?.pulse(mood, 1400); } catch (e) {} };
     // Kleiderschrank-Teaser: als dritter Spruch, höchstens alle 4 Tage, insgesamt 4×, nicht wer schon ein Outfit trägt
     if (quipN === 2 && wdTease()) {

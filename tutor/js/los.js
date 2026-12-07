@@ -91,7 +91,7 @@ export async function openAutomat() {
     btn.replaceChildren(h('span', { html: ico('spark') }), n ? L('Los ziehen', 'Draw') : L('Kein Los offen', 'No ticket left'));
     note.textContent = !win.length ? L('Du hast schon alles gewonnen. Neue Accessoires kommen bald.', 'You’ve won everything. New items are coming soon.')
       : n ? L(`Noch ${win.length} Accessoires zu gewinnen – gewonnene Accessoires gehören dir für immer.`, `${win.length} items left to win – what you win is yours forever.`)
-      : losToday() ? L('Morgen gibt’s nach dem Tagesquiz das nächste Los.', 'Next ticket tomorrow after the daily challenge.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily challenge to get a ticket.');
+      : losToday() ? L('Morgen gibt’s nach dem Tagesquiz das nächste Los.', 'Next ticket tomorrow after the daily quiz.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily quiz to get a ticket.');
   };
   paint();
 

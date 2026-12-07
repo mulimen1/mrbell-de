@@ -46,7 +46,7 @@ export function frageDesTages() {
     const card = h('section', { class: 'fdt' });
     const dots = h('div', { class: 'fdt-dots' }, satz.map(() => h('i')));
     const n0 = serie();
-    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily challenge')), dots);
+    const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily quiz')), dots);
     const body = h('div', { class: 'fdt-b' });
     card.append(kopf, h('small', { class: 'fdt-th' }, L(`${satz.length} Fragen · ${w.t.n}${t2 && satz.length > 3 ? ' & ' + t2.n : ''}`, `${satz.length} questions · ${w.t.n}`) + (n0 >= 2 ? L(` · ${n0} Tage in Folge`, ` · ${n0}-day streak`) : '')), body);
     const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
@@ -80,7 +80,7 @@ export function frageDesTages() {
       const el = h('div', { class: 'fdt-end' },
         h('div', { class: 'fdt-score' }, h('b', {}, `${r}/${n}`), h('small', {}, L('richtig', 'correct'))),
         h('div', { class: 'fdt-et' }, h('b', {}, SP.ergebnis(r, n)),
-          h('small', {}, se >= 2 ? L(`${se} Tage in Folge · morgen kommt die nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt die nächste Challenge.', 'Next challenge tomorrow.')),
+          h('small', {}, se >= 2 ? L(`${se} Tage in Folge · morgen kommt das nächste`, `${se}-day streak · next one tomorrow`) : L('Morgen kommt das nächste Tagesquiz.', 'Next quiz tomorrow.')),
           h('a', { class: 'fdt-go', href: FP.themaHref(w.t, w.f) }, L(`${w.t.n} an der Tafel`, `${w.t.n} on the board`), h('span', { html: ico('right') }))));
       // Belohnung: ein Los pro Tag, egal wie viele richtig waren
       import('./los.js').then(LO => { LO.earnLos(); const n2 = LO.losCount();
