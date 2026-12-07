@@ -13,7 +13,8 @@ export const lang = (() => {
 export const EN = lang === 'en';
 export const L = (de, en) => (EN && en != null ? en : de);
 export const LOCALE = EN ? 'en-GB' : 'de-DE';
-export function setLang(v) { ls.set('tutor.lang', v); location.reload(); }
+// Sprache umstellen = alles in dieser Sprache (Oberfläche und Inhalte); die jüngste Wahl schlägt ältere Einstellungen einzelner Skripte
+export function setLang(v) { ls.set('tutor.lang', v); ls.set('tutor.outLang', v); ls.set('tutor.outLangAt', Date.now()); location.reload(); }
 document.documentElement.lang = lang;
 
 // Sprache der Inhalte (Max' Antworten, Quiz, Podcast …) – unabhängig von der Oberfläche einstellbar

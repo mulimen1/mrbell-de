@@ -6,7 +6,7 @@
 // /home/claude/seo/demo_start.py), der Podcast als fertige Audiodateien in /tutor/audio/demo/<skript>/<zeile>.mp3
 // (einmalig mit den echten Stimmen Marie & Max vertont). Solange die Demo offen ist (html.bm-demo) sperrt api.js alle KI-Aufrufe für Gäste.
 import { h, ico, sleep } from './util.js';
-import { face } from './face.js';
+import { face, tutorFace } from './face.js';
 import { S, migrate } from './state.js';
 import { getAccount, onAccount } from './api.js';
 import { L, EN } from './i18n.js';
@@ -148,7 +148,7 @@ function hello() {
       h('a', { class: 'brand bms-brand', href: '/', 'aria-label': L('BWL Max – zur Startseite', 'BWL Max – home'), title: L('Zur Startseite', 'Home'), onclick: e => { e.preventDefault(); leave(); } }, mini, h('span', { class: 'bn' }, 'BWL Max')),
       h('span', { class: 'bms-demo-pill' }, h('i'), L('Demo · ohne Konto', 'Demo · no account'))),
     h('div', { class: 'bms-tc' },
-      h('button', { class: 'go-btn bms-topmade', type: 'button', onclick: () => cta('Oben: Mit deinem Skript') }, h('span', { class: 'bms-tmf' }, h('img', { src: '/tutor/img/max-fav-96.png', alt: '', width: 96, height: 96 })), h('span', {}, L('Mit deinem Skript loslegen', 'Start with your script')))),
+      h('button', { class: 'go-btn bms-topmade', type: 'button', onclick: () => cta('Oben: Mit deinem Skript') }, h('span', { class: 'bms-tmf' }, h('img', { src: tutorFace().src, alt: '', width: 96, height: 96 })), h('span', {}, L('Mit deinem Skript loslegen', 'Start with your script')))),
     h('div', { class: 'bms-tr' },
       h('button', { class: 'navlogin bms-login', type: 'button', onclick: () => cta('Oben: Anmelden', true) }, L('Anmelden', 'Log in')),
       h('button', { class: 'go-btn bms-topgo', type: 'button', onclick: () => cta('Oben: Kostenlos starten') }, L('Kostenlos starten', 'Start for free'))));

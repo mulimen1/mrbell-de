@@ -29,8 +29,8 @@ const WD = '/tutor/img/wd/', WDV = '?v=3';
 const GEO = {
   style: { locken: ['locken', 343, 214, 512, 112, 720], buzz: ['buzz', 293, 185, 512, 168, 600], tolle: ['tolle', 317, 216, 512, 96, 690], bun: ['bun', 285, 265, 512, 10, 610], surfer: ['surfer', 362, 238, 512, 120, 760], banker: ['banker', 297, 207, 512, 118, 680], iro: ['iro', 275, 237, 512, 40, 640], afro: ['afro', 376, 263, 512, 60, 820], seitenscheitel: ['x-h-seitenscheitel', 615, 392, 510, 58, 755], undercut: ['x-h-undercut', 594, 372, 515, 98, 696], lockenkurz: ['h-lockenkurz', 132, 107, 512, 115, 700], dreads: ['h-dreads', 129, 131, 512, 55, 760], pony: ['x-h-pony', 613, 420, 513, 28, 712], messy: ['h-messy', 137, 109, 512, 75, 720], fade: ['x-h-fade', 577, 418, 510, 99, 694], lang: ['h-lang', 152, 171, 512, 85, 820], wellen: ['h-wellen', 144, 176, 512, 85, 820], zopf: ['h-zopf', 127, 160, 512, -5, 760], dutt: ['h-dutt', 117, 147, 512, 5, 700], bob: ['h-bob', 138, 127, 512, 105, 760], ponylang: ['h-ponylang', 158, 180, 512, 95, 780], zoepfe: ['h-zoepfe', 108, 164, 512, 115, 760], lockenlang: ['h-lockenlang', 154, 187, 512, 95, 820], spacebuns: ['h-spacebuns', 153, 147, 512, 115, 700], pixie: ['h-pixie', 137, 113, 512, 30, 720] },
   head: { 'krone': ['hd-krone', 612, 452, 512, -95, 470], 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 73, 688], 'muetze': ['hd-muetze', 573, 555, 512, -160, 600], 'cap': ['x-cap', 484, 381, 512, -129, 641], 'capback': ['x-capback', 502, 353, 516, -100, 645], 'doktorhut': ['x-doktorhut', 595, 385, 513, -26, 682], 'zylinder': ['x-zylinder', 567, 459, 512, -99, 559], 'fischerhut': ['x-fischerhut', 578, 356, 510, -13, 703], 'cowboy': ['x-cowboy', 585, 378, 512, -70, 733], 'barett': ['x-barett', 594, 387, 534, -44, 647], 'partyhut': ['x-partyhut', 422, 533, 535, -186, 393], 'stirnband': ['x-stirnband', 555, 281, 514, 191, 623], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -16, 470], 'katze': ['x-katze', 569, 397, 513, -118, 659], 'wikinger': ['x-wikinger', 628, 425, 513, -56, 703] },
-  eyes: { 'brille': ['x-brille', 596, 242, 515, 433, 425], 'rund': ['x-rund', 591, 278, 514, 418, 426], 'sonnenbrille': ['x-sonnenbrille', 606, 275, 529, 447, 413], 'sonne': ['x-sonne', 611, 248, 512, 446, 388], 'herz': ['x-herz', 612, 272, 512, 447, 405], 'stern': ['x-stern', 613, 296, 518, 424, 404], 'ski': ['x-ski', 601, 332, 513, 408, 407], 'monokel': ['x-monokel', 387, 455, 622, 441, 201] },
-  neck: { 'fliege': ['x-fliege', 573, 328, 512, 730, 192], 'fliege-schwarz': ['x-fliege-schwarz', 571, 332, 512, 730, 194], 'fliege-punkte': ['x-fliege-punkte', 573, 325, 512, 730, 192], 'krawatte': ['x-krawatte', 261, 614, 512, 749, 93], 'krawatte-streifen': ['x-krawatte-streifen', 273, 586, 513, 749, 90], 'krawatte-schmal': ['x-krawatte-schmal', 164, 586, 511, 748, 74], 'kette': ['x-kette', 553, 462, 512, 720, 234], 'perlen': ['x-perlen', 568, 451, 511, 721, 242], 'halstuch': ['x-halstuch', 547, 474, 512, 697, 303], 'schal': ['x-schal', 515, 550, 511, 688, 338], 'medaille': ['x-medaille', 454, 588, 513, 715, 202] },
+  eyes: { 'brille': ['x-brille', 596, 242, 512, 434, 403], 'rund': ['x-rund', 591, 278, 512, 435, 342], 'sonnenbrille': ['x-sonnenbrille', 606, 275, 512, 435, 355], 'sonne': ['x-sonne', 611, 248, 512, 435, 398], 'herz': ['x-herz', 612, 272, 512, 436, 363], 'stern': ['x-stern', 613, 296, 512, 433, 343], 'ski': ['x-ski', 601, 332, 512, 418, 292], 'monokel': ['x-monokel', 387, 455, 610, 459, 137] },
+  neck: { 'fliege': ['x-fliege', 573, 328, 512, 730, 192], 'fliege-schwarz': ['x-fliege-schwarz', 571, 332, 512, 730, 194], 'fliege-punkte': ['x-fliege-punkte', 573, 325, 512, 730, 192], 'krawatte': ['x-krawatte', 261, 614, 512, 749, 93], 'krawatte-streifen': ['x-krawatte-streifen', 273, 586, 513, 749, 90], 'krawatte-schmal': ['x-krawatte-schmal', 164, 586, 511, 748, 74], 'kette': ['x-kette', 553, 462, 512, 720, 234], 'perlen': ['x-perlen', 568, 451, 511, 721, 242], 'halstuch': ['x-halstuch', 547, 474, 512, 697, 303], 'schal': ['x-schal', 515, 550, 511, 688, 338], 'medaille': ['x-medaille', 454, 588, 513, 728, 118] },
   beard: { 'bart': ['hd-bart', 572, 513, 512, 540, 480] },
   shirt: { 'hemd': ['x-t-hemd', 619, 345, 512, 589, 563], 'hemdkrawatte': ['x-t-hemdkrawatte', 619, 347, 512, 589, 564], 'rolli': ['x-t-rolli', 616, 393, 512, 587, 560], 'hoodie': ['x-t-hoodie', 616, 413, 512, 588, 566], 'strick': ['x-t-strick', 620, 350, 512, 588, 561], 'anzug': ['x-t-anzug', 619, 350, 511, 587, 564], 'polo': ['x-t-polo', 619, 350, 512, 587, 561], 'trikot': ['x-t-trikot', 622, 352, 514, 589, 565] }
 };
@@ -40,15 +40,18 @@ for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g
 export const _geo = (slot, id, v) => { GEO[slot][id] = v; ACC[slot][id] = () => img(v); };
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
 // Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
-// Standard ist immer BWL Max. Wer Marie wählt, behält sie: mit Konto dauerhaft, als Gast nur für diesen Besuch (neuer Besuch = wieder Max)
+// Standard ist immer BWL Max. Die Wahl gilt in allen Tabs gleich (localStorage): mit Konto dauerhaft, als Gast 12 Stunden (danach wieder Max)
 const hasAcc = () => { try { return !!JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return false; } };
-const pStore = () => hasAcc() ? localStorage : sessionStorage;
+const GAST_MS = 12 * 3600e3;
 export const PERSONA = () => { try {
-  if (hasAcc() && sessionStorage.getItem('tutor.persona') === 'marie' && !localStorage.getItem('tutor.persona')) { localStorage.setItem('tutor.persona', 'marie'); sessionStorage.removeItem('tutor.persona'); }
-  return pStore().getItem('tutor.persona') === 'marie' ? 'marie' : 'max'; } catch (e) { return 'max'; } };
+  try { if (sessionStorage.getItem('tutor.persona')) { if (!localStorage.getItem('tutor.persona') && sessionStorage.getItem('tutor.persona') === 'marie') { localStorage.setItem('tutor.persona', 'marie'); localStorage.setItem('tutor.persona.at', String(Date.now())); } sessionStorage.removeItem('tutor.persona'); } } catch (e) {}
+  if (localStorage.getItem('tutor.persona') !== 'marie') return 'max';
+  if (!hasAcc() && Date.now() - (+localStorage.getItem('tutor.persona.at') || 0) > GAST_MS) return 'max';
+  return 'marie'; } catch (e) { return 'max'; } };
 // Marie erst zeigen, wenn ihre Bilder da sind – sonst stehen kurz nur Augen und Mund im leeren Kreis
 const MARIE_P = new Map();
 const loadImg = u => { if (!MARIE_P.has(u)) { const im = new Image(); im.src = u; MARIE_P.set(u, (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {}).then(() => { MARIE_P.set(u, true); })); } return MARIE_P.get(u); };
+export const tutorFace = () => PERSONA() === 'marie' ? { src: '/tutor/img/marie-face-164.png', srcset: '/tutor/img/marie-face-164.png 2x' } : { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x' };
 export const preloadMarie = () => Promise.all(['marie-base', 'marie-base-nc', 'marie-xmas', 'marie-xmas-nc', 'marie-base-top', 'marie-xmas-top'].map(f => loadImg(`/tutor/img/${f}.webp?v=2`)));
 try { if (PERSONA() === 'marie') { document.documentElement.dataset.persona = 'marie'; preloadMarie(); } } catch (e) {}
 // Freie Farben (Haare, Pulli): Farbfilter auf Abruf – hell/dunkel des Bildes bleibt, der Farbton wird zur gewählten Farbe
@@ -89,8 +92,11 @@ export function dressFace(el, id) {
   el.querySelectorAll('.fz-collar [data-mz]').forEach(x => { const i = +x.dataset.mz - 1; x.style.setProperty(MZ_PROP[i], C[i]); });
 }
 export const HAIRS = { blond: null, braun: [-8, 1.45, .5, 0], schwarz: [0, .35, .24, 0], kupfer: [-20, 2.1, .82, 0], platin: [0, .12, 1.12, .07], pink: [-78, 2.2, .98, 0], blau: [188, 2.1, .78, 0], mint: [125, 1.8, .9, 0] };
+// Halssachen bei Max nur innerhalb von Kragen/Oberteil zeigen – nichts hängt unten frei in der Luft (Krawatte, Schal, Medaille)
+const NECK_PATH = 'M280 622 L301 652 L325 677 L321 681 L315 701 L302 750 L302 767 L309 783 L336 811 L367 834 L401 853 L439 868 L480 879 L542 879 L577 871 L623 852 L663 829 L687 810 L707 790 L719 773 L721 763 L719 742 L701 682 L697 676 L720 653 L743 622 L724 622 L707 648 L680 676 L658 694 L637 708 L616 719 L583 731 L561 737 L532 741 L492 741 L472 739 L441 731 L409 719 L376 701 L344 676 L317 648 L300 622 Z';
+const NECK_CLIP = (u, marie) => `<defs><clipPath id="${u}-nk">${marie ? '<rect x="-300" y="-300" width="1700" height="1700"/>' : `<path d="${NECK_PATH}"/><rect x="330" y="560" width="364" height="200"/>`}</clipPath></defs>`;
 const ACC_SVG = (u, only, not) => '<g class="fz-acc">' +
-  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}">${f(u)}</g>`).join('')).join('') + '</g>';
+  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${f(u)}</g>`).join('')).join('') + '</g>';
 (function accCss() {
   if (typeof document === 'undefined') return;
   let c = '.face .fz-a { display: none; }\n';
@@ -173,7 +179,7 @@ export function face(el, opts = {}) {
 }
 // Max ↔ Marie umschalten: alle Köpfe ohne feste Figur neu bauen (Podcast-Studio bleibt, wie es ist)
 export function setPersona(p, save = true) {
-  if (save) try { const st = pStore(); p === 'marie' ? st.setItem('tutor.persona', 'marie') : st.removeItem('tutor.persona'); } catch (e) {}
+  if (save) try { if (p === 'marie') { localStorage.setItem('tutor.persona', 'marie'); localStorage.setItem('tutor.persona.at', String(Date.now())); } else localStorage.removeItem('tutor.persona'); sessionStorage.removeItem('tutor.persona'); } catch (e) {}
   if (p === 'marie') document.documentElement.dataset.persona = 'marie'; else delete document.documentElement.dataset.persona;
   // auch Köpfe auf gerade versteckten Seiten (kommen beim Zurückwechseln wieder) neu bauen – sonst stehen kurz Max und Marie nebeneinander
   const rebuild = () => {
@@ -196,7 +202,7 @@ class Face {
     svg.setAttribute('aria-hidden', 'true');
     svg.style.cssText = 'width:100%;height:100%;overflow:visible;display:block';
     const marie = who === 'marie';
-    svg.innerHTML = (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
+    svg.innerHTML = NECK_CLIP(u, marie) + (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
         ${ACC_SVG(u, ['shirt'])}
         ${marie ? MARIE_IMG + MARIE_TOPIMG : ''}

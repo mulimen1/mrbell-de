@@ -1,5 +1,6 @@
 // Start in 20 Sekunden: Nach dem Konto drei Antippen (Fach, Termin, Zeit pro Tag) – danach steht der Klausur-Fahrplan,
 // ganz ohne Upload. Fächer ohne fertige Themen bekommen einmalig eine Themenliste von Max (fahrplan.js → eigeneThemen).
+import { tutorFace } from './face.js';
 import { h, ico, uid, ls } from './util.js';
 import { L, LOCALE } from './i18n.js';
 import * as M from './me.js';
@@ -52,7 +53,7 @@ export function oeffnen({ fach = '', los = false } = {}) {
   bg.addEventListener('click', e => { if (e.target === bg && i < 3) zu(); });
   back.addEventListener('click', () => { if (i === 0 && los) return zeigeLos(-1); if (i > 0 && i < 3) zeige(i - 1, -1); });
 
-  const kopf = (eye, t, sub) => h('div', { class: 'stw-h' }, h('img', { class: 'stw-max', src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 52, height: 52 }), h('div', {}, h('span', { class: 'stw-eye' }, eye), h('h2', {}, t), sub ? h('p', {}, sub) : null));
+  const kopf = (eye, t, sub) => h('div', { class: 'stw-h' }, h('img', { class: 'stw-max', src: tutorFace().src, srcset: tutorFace().srcset, alt: '', width: 52, height: 52 }), h('div', {}, h('span', { class: 'stw-eye' }, eye), h('h2', {}, t), sub ? h('p', {}, sub) : null));
 
   function schritt1() {
     const eig = h('input', { class: 'field stw-in', maxlength: 60, placeholder: L('Anderes Fach, z. B. Wirtschaftsrecht', 'Other subject, e.g. business law'), value: st.fach && !FP.FACH_CHIPS.some(c => c[0] === st.fach) ? st.fach : '', autocomplete: 'off', enterkeyhint: 'next' });

@@ -1,8 +1,9 @@
 // Tageschallenge: jeden Tag drei echte Klausurfragen (data/mc/<thema>.json) direkt auf „Heute“.
 // Mit Fahrplan aus Themen, die schon dran waren (Wiederholen festigt), sonst aus dem heutigen Paket, sonst aus allen 210 Themen.
 // Ergebnis bleibt für den Tag stehen; die Serie der gelösten Tage steht im Kopf der Karte.
+import { tutorFace } from './face.js';
 import { h, ico, ls } from './util.js';
-import { L } from './i18n.js';
+import { L, EN } from './i18n.js';
 import * as M from './me.js';
 import * as FP from './fahrplan.js';
 import * as XP from './xp.js';
@@ -36,7 +37,7 @@ export function frageDesTages() {
     await FP.ladeThemen();
     const w = waehle(); if (!w) return;
     // 5 Fragen: bis zu 3 zum Hauptthema, der Rest aus einem zweiten Thema desselben Bereichs (oder irgendeinem)
-    const lade = async t => { try { const j = await fetch(`/tutor/data/mc/${encodeURIComponent(t.t)}.json?v=1`).then(r => r.json()); return (Array.isArray(j) ? j : []).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2); } catch (e) { return []; } };
+    const lade = async t => { try { const j = await (EN ? fetch(`/tutor/data/mc-en/${encodeURIComponent(t.t)}.json?v=1`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => fetch(`/tutor/data/mc/${encodeURIComponent(t.t)}.json?v=1`).then(r => r.json())) : fetch(`/tutor/data/mc/${encodeURIComponent(t.t)}.json?v=1`).then(r => r.json())); return (Array.isArray(j) ? j : []).filter(q => q && q[0] && Array.isArray(q[1]) && q[1].length >= 2); } catch (e) { return []; } };
     const tag = dkey();
     const fragen = await lade(w.t); if (!fragen.length) return;
     const kat = FP.katalog(), bereich = Object.values(kat).find(b => (b.themen || []).some(x => x.s === w.t.s));
@@ -70,7 +71,7 @@ export function frageDesTages() {
         const letzte = i === satz.length - 1;
         fuss.replaceChildren(
           // Auflösung kommt von Max selbst: Kopf + Sprechblase
-          h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 56, height: 56 }),
+          h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: tutorFace().src, srcset: tutorFace().srcset, alt: '', width: 56, height: 56 }),
             h('div', { class: 'fdt-sb' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null)),
           h('button', { class: 'fdt-next', type: 'button', onclick: () => zeige(i + 1) }, letzte ? L('Ergebnis', 'Result') : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
       } }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));

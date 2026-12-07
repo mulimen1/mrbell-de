@@ -74,11 +74,11 @@ export function detectLang(text) {
 }
 
 // Ausgabe-Sprache für ein Skript: für dieses Skript gewählt > „Max antwortet auf …“ > Sprache des Skripts > Oberfläche
-// Die jüngere Entscheidung gewinnt: Wahl fürs Skript vs. „Max antwortet auf …“
+// Die jüngere Entscheidung gewinnt: Wahl fürs Skript vs. „Max antwortet auf …“ bzw. Sprachumschalter
 export const docOut = d => {
   const g = getUserOutLang(), gAt = +ls.get('tutor.outLangAt', 0) || 0;
   if (d && d.outLangUser && d.outLang && (!g || (d.outLangAt || 0) >= gAt)) return d.outLang;
-  return g || (d && (d.outLang || d.srcLang)) || getOutLang();
+  return g || getOutLang();   // sonst: Sprache der Oberfläche (Englisch eingestellt = alles Englisch)
 };
 // Wahl für ein Skript merken (gilt dann vor der allgemeinen Einstellung)
 export const setDocOut = (d, v) => { if (!d || !v) return false; const ch = d.outLang !== v || !d.outLangUser; d.outLang = v; d.outLangUser = true; d.outLangAt = Date.now(); return true; };

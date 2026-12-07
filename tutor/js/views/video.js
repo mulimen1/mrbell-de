@@ -258,7 +258,7 @@ export function render(root) {
       const title = (v.title || `${PLAT[v.platform] || 'Video'} · ${new Date().toLocaleDateString('de-DE')}`).slice(0, 120);
       let d;
       if (dup) { d = S.doc && S.doc.id === dup.id ? S.doc : dup; Object.assign(d, { name: title, pages: toPages(v.lines), chars: v.lines.reduce((a, l) => a + l.x.length, 0), video: v, srcLang: src, outLang: out }); save(d); }
-      else d = await createDoc({ name: title, pages: toPages(v.lines), chars: v.lines.reduce((a, l) => a + l.x.length, 0), extra: { kind: 'video', from: 'video', video: v, srcLang: src, outLang: out } });
+      else d = await createDoc({ name: title, pages: toPages(v.lines), chars: v.lines.reduce((a, l) => a + l.x.length, 0), extra: Object.assign({ kind: 'video', from: 'video', video: v, srcLang: src, outLang: out }, src && src !== 'de' ? { outLangUser: true, outLangAt: Date.now() } : {}) });
       url.value = ''; say(L(`Fertig: „${title.slice(0, 70)}“ – unten liegt dein Transkript. Wähl, was du daraus machen willst.`, `Done: “${title.slice(0, 70)}” – your transcript is below. Pick what to make from it.`), 'ok');
       if (j.quota) quotaEl.textContent = L(`Heute ${Math.max(0, j.quota.limit - j.quota.used)} von ${j.quota.limit} Video-Transkripten übrig`, `${Math.max(0, j.quota.limit - j.quota.used)} of ${j.quota.limit} left today`);
       openId = d.id; draw();

@@ -12818,3 +12818,16 @@ html:root:root:root body #view .qz-newb .ico { width: 17px; height: 17px; color:
   .lpt-cta button { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .lpt-face, .lpt-glow, .lpt-track, .lpt-dot { animation: none !important; } .lpt-card { transition: none; opacity: 1; transform: none; } }
+/* Heute: Weihnachts- und Ankleide-Knopf untereinander rechts am Kopf – überlappen nie (auch bei Marie und nach dem Umziehen) */
+html:root:root:root:root:root body .h5 .h5-chips { position: absolute; right: -16px; bottom: -2px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+html:root:root:root:root:root body .h5 .h5-chips > .h5-wd, html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; bottom: auto !important; top: auto !important; margin: 0 !important; }
+html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb { width: 34px; height: 34px; } html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb img { width: 27px; height: 27px; }
+html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb[hidden] { display: none; }
+/* Excel-Vorlage: Bearbeiten frei, schmale Leiste für den Download */
+.xl-lockcard.xl-lockslim { position: static !important; transform: none !important; inset: auto !important; max-width: none !important; width: auto !important; margin: 0 0 14px !important; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 18px; padding: 14px 18px !important; border-radius: 18px !important; text-align: left !important; }
+.xl-lockcard.xl-lockslim .tkp-badge { grid-column: 1 / -1; justify-self: start; }
+.xl-lockcard.xl-lockslim h2 { margin: 0 !important; font-size: 17px !important; grid-column: 1; }
+.xl-lockcard.xl-lockslim p { margin: 0 !important; font-size: 14px !important; grid-column: 1; }
+.xl-lockcard.xl-lockslim .lp-b { grid-column: 2; grid-row: 2 / span 2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin: 0 !important; }
+.xl-lockcard.xl-lockslim .lp-b .btn { min-height: 42px !important; font-size: 14px !important; }
+@media (max-width: 760px) { .xl-lockcard.xl-lockslim { grid-template-columns: 1fr; } .xl-lockcard.xl-lockslim .lp-b { grid-column: 1; grid-row: auto; justify-content: stretch; } }

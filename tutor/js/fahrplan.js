@@ -2,13 +2,19 @@
 // dieselben Themen wie die Lernseiten) rückwärts bis zum Termin – jeden Tag ein paar Themen, der letzte Tag bleibt für die Generalprobe.
 // Erledigtes steht am Fach (f.fp.done), damit es mit dem Konto auf jedes Gerät mitwandert.
 import * as M from './me.js';
+import { L, EN } from './i18n.js';
 import { landingTopic } from './themen.js';
 import * as XP from './xp.js';
 
 let DATA = null, LOADING = null;
 export function ladeThemen() {
   if (DATA) return Promise.resolve(DATA);
-  if (!LOADING) LOADING = fetch('/tutor/data/fahrplan.json?v=1').then(r => r.json()).then(j => (DATA = j)).catch(() => (DATA = {}));
+  // Seite auf Englisch: Themen- und Bereichsnamen englisch (data/themen-en.json), Struktur bleibt gleich
+  const en = EN ? fetch('/tutor/data/themen-en.json?v=1').then(r => r.json()).catch(() => null) : Promise.resolve(null);
+  if (!LOADING) LOADING = Promise.all([fetch('/tutor/data/fahrplan.json?v=1').then(r => r.json()), en]).then(([j, e]) => {
+    if (e) for (const [k, v] of Object.entries(j)) { if (e.bereiche && e.bereiche[k]) v.name = e.bereiche[k]; for (const t of v.themen || []) if (e.themen && e.themen[t.s]) t.n = e.themen[t.s]; }
+    return (DATA = j);
+  }).catch(() => (DATA = {}));
   return LOADING;
 }
 export const themenGeladen = () => !!DATA;
@@ -131,12 +137,14 @@ export function tempoText(P, L) {
 export const katalog = () => DATA || {};
 // Fächer, für die es fertige Themen gibt (Start-Auswahl)
 export const FACH_CHIPS = [
-  ['BWL', 'management', 'briefcase', 'blau'], ['Kostenrechnung', 'kostenrechnung', 'calc', 'orange'], ['Buchführung & Bilanz', 'rechnungswesen', 'books', 'gelb'], ['Investition', 'investitionsrechnung', 'chart', 'petrol'],
-  ['Finanzierung', 'finanzierung', 'euro', 'gruen'], ['Marketing', 'marketing', 'spark', 'pink'], ['Statistik', 'statistik', 'chart', 'indigo'],
-  ['VWL', 'vwl', 'globe', 'rot'], ['Management', 'management', 'people', 'lila']
+  [L('BWL', 'Business studies'), 'management', 'briefcase', 'blau'], [L('Kostenrechnung', 'Cost accounting'), 'kostenrechnung', 'calc', 'orange'], [L('Buchführung & Bilanz', 'Accounting & balance sheet'), 'rechnungswesen', 'books', 'gelb'], [L('Investition', 'Investment appraisal'), 'investitionsrechnung', 'chart', 'petrol'],
+  [L('Finanzierung', 'Finance'), 'finanzierung', 'euro', 'gruen'], ['Marketing', 'marketing', 'spark', 'pink'], [L('Statistik', 'Statistics'), 'statistik', 'chart', 'indigo'],
+  [L('VWL', 'Economics'), 'vwl', 'globe', 'rot'], ['Management', 'management', 'people', 'lila']
 ];
 // Feste Farbe je Fach (überall gleich: Anlegen, Karten, Klausuren)
-export const fachFarbe = name => (FACH_CHIPS.find(c => c[0] === name) || [])[3] || null;
+const FACH_DE = { 'Cost accounting': 'Kostenrechnung', 'Accounting & balance sheet': 'Buchführung & Bilanz', 'Investment appraisal': 'Investition', 'Finance': 'Finanzierung', 'Statistics': 'Statistik', 'Economics': 'VWL', 'Business studies': 'BWL' };
+const FACH_FB = { BWL: 'blau', Kostenrechnung: 'orange', 'Buchführung & Bilanz': 'gelb', Investition: 'petrol', Finanzierung: 'gruen', Marketing: 'pink', Statistik: 'indigo', VWL: 'rot', Management: 'lila' };
+export const fachFarbe = name => (FACH_CHIPS.find(c => c[0] === name) || [])[3] || FACH_FB[FACH_DE[name] || name] || null;
 const slugify = s => String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 // Fach ohne fertige Themen: Max stellt einmalig eine Themenliste aus dem Fachnamen zusammen
 export async function eigeneThemen(name) {

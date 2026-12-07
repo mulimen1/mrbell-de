@@ -1,6 +1,7 @@
 // Eigenes Skript ohne Konto: eine eigene, geführte Seite statt Fenster über der App.
 // 1 Skript hochladen → 2 Max ordnet ein (Fach änderbar) → 3 auswählen, was gebaut wird (mit Einstellungen) → 4 „wird erstellt“ → mit Konto öffnen.
 // Das Erste wird sofort gebaut (Gast-Regeln wie bisher), der Rest wartet in einer Schlange und kommt nach dem Anmelden mit einem Klick.
+import { tutorFace } from './face.js';
 import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import { getAccount } from './api.js';
@@ -38,7 +39,7 @@ export function renderEigenes(root) {
   ['dragenter', 'dragover'].forEach(t => zone.addEventListener(t, e => { e.preventDefault(); zone.classList.add('on'); }));
   ['dragleave', 'drop'].forEach(t => zone.addEventListener(t, () => zone.classList.remove('on')));
   zone.addEventListener('drop', e => { e.preventDefault(); los([...(e.dataTransfer.files || [])]); });
-  const max = h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 72, height: 72 }));
+  const max = h('span', { class: 'gf-max' }, h('img', { src: tutorFace().src, srcset: tutorFace().srcset, alt: '', width: 72, height: 72 }));
   wrap.append(
     h('header', { class: 'gf-head' }, max,
       h('div', {}, h('h1', {}, L('Dein Skript. ', 'Your slides. '), h('span', {}, L('Dein Lernstoff.', 'Your study kit.'))),
@@ -119,7 +120,7 @@ export function wahl(view, res, P) {
     });
     const gast = !getAccount();
     view.replaceChildren(h('div', { class: 'view-in gf' },
-      h('header', { class: 'gf-head small' }, h('span', { class: 'gf-max' }, h('img', { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x', alt: '', width: 72, height: 72 })),
+      h('header', { class: 'gf-head small' }, h('span', { class: 'gf-max' }, h('img', { src: tutorFace().src, srcset: tutorFace().srcset, alt: '', width: 72, height: 72 })),
         h('div', {}, h('h1', {}, L('Gelesen. ', 'Read it. '), h('span', {}, L('Was soll ich dir bauen?', 'What should I build?'))),
           h('p', {}, L('Such dir aus, was du brauchst, und stell es ein. Alles nur aus deinem Stoff.', 'Pick what you need and set it up. All from your own material.')))),
       erkannt,

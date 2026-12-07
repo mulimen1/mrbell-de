@@ -152,7 +152,7 @@ export async function personalise(tab, doc, { fresh = false, langP = null } = {}
     const box = h('div', { class: 'ik-langbox' });
     const paint = src => box.replaceChildren(langPicker(src || 'de', st.outLang, c => { st.outLang = c; picked = true; }));
     st.outLang = docOut(doc); paint(doc.srcLang);
-    if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked && !getUserOutLang() && !doc.outLangUser) st.outLang = src; paint(src); }).catch(() => {});
+    if (langP) langP.then(src => { if (!src || !box.isConnected) return; paint(src); }).catch(() => {});
     return row(L('Sprache', 'Language'), box);
   };
   const r = await modal({
@@ -246,7 +246,7 @@ async function specs(tab, doc, { langP = null } = {}) {
   const box = h('div', { class: 'ik-langbox' });
   const paintLang = src => box.replaceChildren(langPicker(src || 'de', st.outLang, c => { st.outLang = c; picked = true; }));
   st.outLang = docOut(doc); paintLang(doc && doc.srcLang);
-  if (langP) langP.then(src => { if (!src || !box.isConnected) return; if (!picked && !getUserOutLang() && !(doc && doc.outLangUser)) st.outLang = src; paintLang(src); }).catch(() => {});
+  if (langP) langP.then(src => { if (!src || !box.isConnected) return; paintLang(src); }).catch(() => {});
   const fileRow = doc && doc.name ? row(L('Datei', 'File'), h('div', { class: 'ik-file1' }, h('span', { html: ico('file') }), h('b', {}, doc.name))) : null;
   let body = [];
   if (tab === 'tutor') {

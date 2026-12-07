@@ -1,9 +1,9 @@
 // Weihnachts-Max: Knopf mit Mütze neben Max. Antippen → Max bekommt Rauschebart, fragt „Was darf’s sein?“,
 // man wählt, Max antwortet frech. 10 Runden, der Reihe nach (gemerkt im Browser), danach geht’s von vorn los.
 import { h, ico } from './util.js';
-import { L } from './i18n.js';
+import { L, EN } from './i18n.js';
 
-const R = [
+const R_DE = [
   ['Ho ho ho! Was darf’s dieses Weihnachten sein? Porsche oder Aston Martin? Oder bist du so ein E-Auto-Versager?', [
     ['Porsche 911', 'Gute Wahl. Steht schon unterm Baum – auf deinem Handy-Hintergrund.'],
     ['Aston Martin', 'Aston Martin. James Bond fährt ihn. Du fährst ihn … im Traum. Aber mit Stil.'],
@@ -45,6 +45,49 @@ const R = [
     ['Mehr Sport', 'Mehr Sport. Bis zum 7. Januar. Ich kenn dich.'],
     ['Reich werden', 'Schritt 1: BWL bestehen. Schritt 2: so werden wie ich. Schritt 1 machen wir jetzt.']]]
 ];
+const R_EN = [
+  ['Ho ho ho! What will it be this Christmas? Porsche or Aston Martin? Or are you one of those EV losers?', [
+    ['Porsche 911', 'Good choice. It’s already under the tree – as your phone wallpaper.'],
+    ['Aston Martin', 'Aston Martin. James Bond drives one. You drive one … in your dreams. But with style.'],
+    ['EV', 'Knew it. Range anxiety. Better charge your brain, the exam is coming.']]],
+  ['Ho ho ho! Have you been good this year?', [
+    ['Yes, very', 'Don’t lie to Santa. I can see your screen time.'],
+    ['Well …', 'Honest. I like it. Still only getting coal – the heating kind.'],
+    ['I studied!', 'Haha. Good one. I’ve seen your study log.']]],
+  ['Ho ho ho! What do you wish for: a Rolex, a stock portfolio or passing cost accounting?', [
+    ['Rolex', 'A Rolex. So you can see exactly how late it is for your exam prep.'],
+    ['Portfolio', 'A portfolio. First position: your grade. Sadly in the red.'],
+    ['Passing', 'The only gift even I can’t buy. But I’ll help you. Just this once.']]],
+  ['Ho ho ho! Where are you spending Christmas?', [
+    ['Sylt', 'Sylt. How modest. I’m in Gstaad, but fine.'],
+    ['St. Moritz', 'St. Moritz. Finally someone with standards. Enjoy the slopes – don’t forget the balance sheet.'],
+    ['At Mum’s', 'Free food, laundry done. Unbeatable business case. Respect.']]],
+  ['Ho ho ho! What should be under the tree?', [
+    ['New iPhone', 'Another iPhone. So you can not-study even more efficiently.'],
+    ['MacBook', 'A MacBook. So you can watch Netflix in lectures with more style.'],
+    ['Study sheets', 'Study sheets?! You’re my favourite customer. I’ll make them – no chimney needed.']]],
+  ['Ho ho ho! What are you drinking on Christmas Eve?', [
+    ['Mulled wine', 'Mulled wine. Classic. My butler makes it with Dom Pérignon.'],
+    ['Champagne', 'Champagne. Finally you speak my language.'],
+    ['Hot chocolate', 'Hot chocolate. Sweet. Like your hope of passing without studying.']]],
+  ['Ho ho ho! Which stock should I put in your portfolio?', [
+    ['Nvidia', 'Nvidia. Good pick – they do all my maths anyway.'],
+    ['Tesla', 'Tesla. Bold for someone with range anxiety.'],
+    ['Bitcoin', 'Bitcoin. Swings more than your motivation. And that says something.']]],
+  ['Ho ho ho! What are you giving your parents?', [
+    ['Gift card', 'A gift card. The surrender of all presents.'],
+    ['Expensive perfume', 'Perfume, paid with their money. Respect – that’s the circular economy.'],
+    ['Good grades', 'Good grades. The most expensive gift – it costs you time. Shall we start?']]],
+  ['Ho ho ho! How are you getting home: reindeer, private jet or Deutsche Bahn?', [
+    ['Reindeer', 'Reindeer. Sustainable. But the delivery time is a disaster.'],
+    ['Private jet', 'Private jet. Obviously. I have three, the fourth is in for service.'],
+    ['Deutsche Bahn', 'Deutsche Bahn? You’ll arrive after the exam is over.']]],
+  ['Ho ho ho! Your New Year’s resolution?', [
+    ['Study more', 'You say that every year. This time I believe you – I’m watching.'],
+    ['More sport', 'More sport. Until 7 January. I know you.'],
+    ['Get rich', 'Step 1: pass business studies. Step 2: become like me. Let’s do step 1 now.']]]
+];
+const R = EN ? R_EN : R_DE;
 const KEY = 'tutor.xmas.i', OFF = 'tutor.xmas.off';
 // Aus = Knopf weg. Automatisch aus, sobald alle 10 Runden gespielt sind; im Max-Menü (Rechtsklick) wieder einschaltbar
 export const xmasOn = () => { try { return localStorage.getItem(OFF) !== '1'; } catch (e) { return true; } };
