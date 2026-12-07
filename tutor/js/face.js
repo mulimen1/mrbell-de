@@ -28,7 +28,7 @@ const WD = '/tutor/img/wd/', WDV = '?v=3';
 // [Datei, Breite, Höhe des Bildes (px), Mitte x, oben y, Breite im Raster]. Brillen: Glasmitten exakt auf den Augen (415/610, 518), Augen passen ganz ins Glas, Mund bleibt frei
 const GEO = {
   style: { locken: ['locken', 343, 214, 512, 112, 720], buzz: ['buzz', 293, 185, 512, 168, 600], tolle: ['tolle', 317, 216, 512, 96, 690], bun: ['bun', 285, 265, 512, 10, 610], surfer: ['surfer', 362, 238, 512, 120, 760], banker: ['banker', 297, 207, 512, 118, 680], iro: ['iro', 275, 237, 512, 40, 640], afro: ['afro', 376, 263, 512, 60, 820], seitenscheitel: ['x-h-seitenscheitel', 615, 392, 510, 58, 755], undercut: ['x-h-undercut', 594, 372, 515, 98, 696], lockenkurz: ['h-lockenkurz', 132, 107, 512, 115, 700], dreads: ['h-dreads', 129, 131, 512, 55, 760], pony: ['x-h-pony', 613, 420, 513, 28, 712], messy: ['h-messy', 137, 109, 512, 75, 720], fade: ['x-h-fade', 577, 418, 510, 99, 694], lang: ['h-lang', 152, 171, 512, 85, 820], wellen: ['h-wellen', 144, 176, 512, 85, 820], zopf: ['h-zopf', 127, 160, 512, -5, 760], dutt: ['h-dutt', 117, 147, 512, 5, 700], bob: ['h-bob', 138, 127, 512, 105, 760], ponylang: ['h-ponylang', 158, 180, 512, 95, 780], zoepfe: ['h-zoepfe', 108, 164, 512, 115, 760], lockenlang: ['h-lockenlang', 154, 187, 512, 95, 820], spacebuns: ['h-spacebuns', 153, 147, 512, 115, 700], pixie: ['h-pixie', 137, 113, 512, 30, 720] },
-  head: { 'krone': ['hd-krone', 612, 452, 512, -95, 470], 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 73, 688], 'muetze': ['hd-muetze', 573, 555, 512, -160, 600], 'cap': ['x-cap', 484, 381, 512, -129, 641], 'capback': ['x-capback', 502, 353, 516, -100, 645], 'doktorhut': ['x-doktorhut', 595, 385, 513, -26, 682], 'zylinder': ['x-zylinder', 567, 459, 512, -99, 559], 'fischerhut': ['x-fischerhut', 578, 356, 510, -13, 703], 'cowboy': ['x-cowboy', 585, 378, 512, -70, 733], 'barett': ['x-barett', 594, 387, 534, -44, 647], 'partyhut': ['x-partyhut', 422, 533, 535, -186, 393], 'stirnband': ['x-stirnband', 555, 281, 514, 191, 623], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -16, 470], 'katze': ['x-katze', 569, 397, 513, -88, 659], 'wikinger': ['x-wikinger', 628, 425, 513, -56, 703] },
+  head: { 'krone': ['hd-krone', 612, 452, 512, -105, 520], 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 73, 688], 'muetze': ['hd-muetze', 573, 555, 512, -160, 600], 'cap': ['x-cap', 484, 381, 512, -129, 641], 'capback': ['x-capback', 502, 353, 516, -100, 645], 'doktorhut': ['x-doktorhut', 595, 385, 513, -26, 682], 'zylinder': ['x-zylinder', 567, 459, 512, -99, 559], 'fischerhut': ['x-fischerhut', 578, 356, 510, -13, 703], 'cowboy': ['x-cowboy', 585, 378, 512, -70, 733], 'barett': ['x-barett', 594, 387, 534, -44, 647], 'partyhut': ['x-partyhut', 422, 533, 535, -186, 393], 'stirnband': ['x-stirnband', 555, 281, 514, 191, 623], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -16, 470], 'katze': ['x-katze', 569, 397, 513, -88, 659], 'wikinger': ['x-wikinger', 628, 425, 513, -56, 703] },
   eyes: { 'brille': ['x-brille', 596, 242, 512, 434, 403], 'rund': ['x-rund', 591, 278, 512, 435, 342], 'sonnenbrille': ['x-sonnenbrille', 606, 275, 512, 435, 355], 'sonne': ['x-sonne', 611, 248, 512, 435, 398], 'herz': ['x-herz', 612, 272, 512, 436, 363], 'stern': ['x-stern', 613, 296, 512, 433, 343], 'ski': ['x-ski', 601, 332, 512, 418, 292], 'monokel': ['x-monokel', 387, 455, 610, 459, 137] },
   neck: { 'fliege': ['x-fliege', 573, 328, 512, 730, 192], 'fliege-schwarz': ['x-fliege-schwarz', 571, 332, 512, 730, 194], 'fliege-punkte': ['x-fliege-punkte', 573, 325, 512, 730, 192], 'krawatte': ['x-krawatte', 261, 614, 512, 749, 93], 'krawatte-streifen': ['x-krawatte-streifen', 273, 586, 513, 749, 90], 'krawatte-schmal': ['x-krawatte-schmal', 164, 586, 511, 748, 74], 'kette': ['x-kette', 553, 462, 512, 720, 234], 'perlen': ['x-perlen', 568, 451, 511, 721, 242], 'halstuch': ['x-halstuch', 547, 474, 512, 697, 303], 'schal': ['x-schal', 515, 550, 511, 700, 300], 'medaille': ['x-medaille', 454, 588, 513, 712, 150] },
   beard: { 'bart': ['hd-bart', 572, 513, 512, 540, 480] },
@@ -39,12 +39,40 @@ const img = ([f, w, hh, cx, y, W, H]) => `<image data-h="${WD}${f}.webp${WDV}" x
 export const ACC = {};
 // BWL Marie hat mehr Haarvolumen und eine andere Kinnlinie: eigene Koordinaten, wo nötig (sonst die von Max)
 const GEO_M = {
-  head: { 'krone': ['hd-krone', 612, 452, 512, -193, 526], 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 2, 684, 650], 'muetze': ['hd-muetze', 573, 555, 512, -281, 672], 'cap': ['x-cap', 484, 381, 512, -231, 718], 'capback': ['x-capback', 502, 353, 516, -214, 722], 'doktorhut': ['x-doktorhut', 595, 385, 513, -101, 764], 'zylinder': ['x-zylinder', 567, 459, 512, -197, 626], 'fischerhut': ['x-fischerhut', 578, 356, 510, -116, 787], 'cowboy': ['x-cowboy', 585, 378, 512, -180, 821], 'barett': ['x-barett', 594, 387, 537, -151, 725], 'partyhut': ['x-partyhut', 422, 533, 538, -310, 440], 'stirnband': ['x-stirnband', 555, 281, 514, 112, 698], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -120, 526], 'katze': ['x-katze', 569, 397, 513, -160, 738], 'wikinger': ['x-wikinger', 628, 425, 513, -164, 787] },
+  head: { 'kopfhoerer': ['hd-kopfhoerer2', 997, 771, 512, 2, 684, 650], 'partyhut': ['x-partyhut', 422, 533, 538, -310, 440], 'stirnband': ['x-stirnband', 555, 281, 514, 112, 698], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -120, 526], 'katze': ['x-katze', 569, 397, 513, -160, 738] },
   neck: { 'schal': ['x-schal', 515, 550, 511, 688, 338] }
 };
 for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = (u, marie) => img((marie && GEO_M[slot]?.[id]) || g); }
 export const _geo = (slot, id, v, marie) => { if (marie) (GEO_M[slot] = GEO_M[slot] || {})[id] = v; else GEO[slot][id] = v; const g = GEO[slot][id]; ACC[slot][id] = (u, m) => img((m && GEO_M[slot]?.[id]) || g); };
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
+// Hüte: Unterkante jedes Hutbilds (Anteil an Breite/Höhe, 0–1000). Haare über dieser Linie verschwinden unter dem Hut –
+// so sitzt der Hut AUF dem Kopf statt oben auf der Frisur zu kleben (gilt für Max und Marie gleich)
+const BRIM = {
+  krone: '0,471 41,524 83,677 124,929 165,954 208,965 248,973 289,980 332,985 373,989 413,989 456,991 497,991 538,989 580,985 621,982 662,978 704,971 745,962 786,954 828,938 869,781 910,631 953,518 993,458',
+  cap: '21,892 60,961 101,971 140,961 180,940 219,913 260,885 300,864 339,843 380,827 419,816 459,811 500,808 539,811 579,819 618,829 659,845 698,864 738,887 779,913 818,940 857,961 897,971 938,963 977,903',
+  muetze: '9,840 51,978 91,991 133,973 173,932 215,914 255,901 297,890 337,883 379,877 419,876 461,874 503,874 543,874 585,876 625,877 667,881 707,888 749,897 789,910 831,932 871,987 913,991 953,968 995,802',
+  doktorhut: '66,392 103,465 138,496 175,525 210,831 247,873 282,891 319,909 356,919 392,930 429,935 464,938 501,940 538,938 573,932 610,927 645,917 682,904 719,886 755,865 792,530 827,500 864,470 899,430 936,384',
+  zylinder: '19,732 60,826 99,865 139,895 180,917 220,935 261,948 300,956 340,965 381,972 420,976 460,978 501,978 541,978 582,974 621,969 661,963 702,954 741,946 781,932 822,915 862,891 903,861 942,819 982,719',
+  fischerhut: '21,876 61,930 100,952 140,963 180,969 221,966 261,958 301,944 341,933 381,924 420,919 460,916 502,913 542,913 581,919 621,924 661,933 701,944 740,958 780,966 820,972 862,963 901,952 941,927 981,862',
+  cowboy: '17,519 58,677 97,746 137,799 178,841 219,876 258,902 297,923 338,942 379,955 419,963 458,968 499,971 540,968 579,963 619,955 660,942 701,923 740,902 779,876 821,841 862,799 901,749 940,677 981,521',
+  barett: '17,731 57,855 98,891 138,904 178,966 217,969 258,951 298,935 338,922 379,910 419,902 460,894 498,891 539,889 579,889 620,891 660,897 700,902 741,912 781,925 822,935 860,899 901,783 941,724 981,587',
+  wikinger: '16,402 56,574 97,649 137,972 177,958 217,941 258,929 298,920 338,913 379,908 419,904 459,901 500,901 540,904 580,906 619,908 661,913 701,920 740,929 782,944 822,960 861,972 901,647 943,574 982,400'
+};
+const brimPath = (id, marie) => {
+  const b = BRIM[id], g = (marie && GEO_M.head?.[id]) || GEO.head[id]; if (!b || !g) return '';
+  const [, w, hh, cx, y, W, H0] = g, H = H0 || Math.round(W * hh / w), x0 = cx - W / 2;
+  const P = b.split(' ').map(t => t.split(',').map(Number)).map(([px, py]) => [Math.round(x0 + px * W / 1000), Math.round(y + py * H / 1000)]);
+  const [l, r] = [P[0], P[P.length - 1]];
+  // seitlich schräg nach oben auslaufen: Haare direkt neben dem Hut verschwinden mit, weiter außen bleiben sie
+  return `M${l[0] - 260} ${l[1] - 260} L${P.map(p => p.join(' ')).join(' L')} L${r[0] + 260} ${r[1] - 260} L1500 ${r[1] - 260} L1500 1600 L-500 1600 L-500 ${l[1] - 260} Z`;
+};
+const HAT_CLIP = (u, marie) => Object.keys(BRIM).map(id => `<clipPath id="${u}-hc-${id}"><path d="${brimPath(id, marie)}"/></clipPath>`).join('');
+const HAIR_SEL = '.fz-hair, .fz-a-style, .fz-body > image.fz-mi, .fz-mback, .fz-mfront';
+function hatClip(el, src) {
+  const svg = el.querySelector(':scope > svg'), u = svg && svg.dataset.u; if (!u) return;
+  const id = src.mxhead, on = id && BRIM[id];
+  svg.querySelectorAll(HAIR_SEL).forEach(n => { if (on) n.setAttribute('clip-path', `url(#${u}-hc-${id})`); else n.removeAttribute('clip-path'); });
+}
 // Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
 // Standard ist immer BWL Max. Die Wahl gilt in allen Tabs gleich (localStorage): mit Konto dauerhaft, als Gast 12 Stunden (danach wieder Max)
 const hasAcc = () => { try { return !!JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return false; } };
@@ -86,6 +114,7 @@ const outHex = id => { if (!id || id === 'auto') id = document.documentElement.d
 function tintShirt(el, src) { const im = el.querySelector(`.fz-a-shirt-${src.mxshirt} image`); if (!im || /\/x-t-/.test(im.getAttribute('href') || im.dataset.h || '')) return; const hx = colorFx(outHex(el.classList.contains('wd-own') ? el.dataset.outfit : (document.documentElement.dataset.outfit || ''))); im.style.filter = `url(#fzs-${hx})`; }
 export function fillAcc(el) {
   const src = el.classList.contains('wd-own') ? el.dataset : document.documentElement.dataset;
+  hatClip(el, src);
   if (src.mxshirt) setTimeout(() => tintShirt(el, src), 0);
   if (src.mxhead === 'santa') el.querySelectorAll('image.fz-xb[data-h]').forEach(im => { im.setAttribute('href', im.dataset.h); im.removeAttribute('data-h'); });
   for (const slot of Object.keys(ACC)) { const v = src['mx' + slot]; if (!v) continue; el.querySelectorAll(`.fz-a-${slot}-${v} image[data-h]`).forEach(im => { im.setAttribute('href', im.dataset.h); im.removeAttribute('data-h'); }); }
@@ -210,7 +239,8 @@ class Face {
     svg.setAttribute('aria-hidden', 'true');
     svg.style.cssText = 'width:100%;height:100%;overflow:visible;display:block';
     const marie = who === 'marie';
-    svg.innerHTML = NECK_CLIP(u, marie) + (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
+    svg.dataset.u = u;
+    svg.innerHTML = NECK_CLIP(u, marie).replace('</defs>', HAT_CLIP(u, marie) + '</defs>') + (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
         ${ACC_SVG(u, ['shirt'], null, marie)}
         ${marie ? MARIE_IMG + MARIE_TOPIMG : ''}
