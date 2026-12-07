@@ -11,7 +11,7 @@ const HL_INFO = () => ({
   quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'),
 });
 // Automat-Symbol für die Tageschallenge
-const SLOT_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="4" width="32" height="11" rx="5.5" fill="#ff5d7a"/><rect x="17" y="7" width="24" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="7" y="13" width="44" height="47" rx="10" fill="#fff"/><rect x="11" y="20" width="36" height="21" rx="5" fill="#1d3aa6"/><g class="c2-r"><rect x="14" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="24.5" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="35" y="23" width="9" height="15" rx="2.5" fill="#fff"/><circle cx="18.5" cy="30.5" r="2.6" fill="#ff5d7a"/><path d="M29 27.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#2f6fe8"/><circle cx="39.5" cy="30.5" r="2.6" fill="#22c55e"/></g><rect x="14" y="46" width="30" height="7" rx="3.5" fill="#dfe8ff"/><g class="c2-lever"><path d="M51 36h5V19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="15" r="5" fill="#ff5d7a"/></g></svg>';
+import { SLOT_SVG } from './fdt.js';
 // Weihnachts-Max auf Heute: neben dem großen Max oben links (unten rechts steht dort kein Max)
 const xmasBtn = () => {
   if (!XMAS()) return null;
@@ -164,15 +164,7 @@ function challengeStatus() {
   try { const st = JSON.parse(localStorage.getItem('bm.fdt') || 'null'); if (st && st.d === dkey() && Array.isArray(st.a) && st.a.length >= 5) return L(`${st.a.filter(Boolean).length} von 5 richtig`, `${st.a.filter(Boolean).length} of 5 correct`); } catch (e) {}
   return '';
 }
-function challengeOeffnen() {
-  import('./fdt.js').then(F => {
-    const zu = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 250); removeEventListener('keydown', esc); };
-    const esc = e => { if (e.key === 'Escape') zu(); };
-    const card = h('div', { class: 'h5-mod hs', role: 'dialog', 'aria-modal': 'true' }, h('button', { class: 'h5-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: zu }), F.frageDesTages());
-    const bg = h('div', { class: 'h5-bg', onclick: e => { if (e.target === bg) zu(); } }, card);
-    document.body.appendChild(bg); addEventListener('keydown', esc); requestAnimationFrame(() => bg.classList.add('on'));
-  });
-}
+function challengeOeffnen() { import('./fdt.js').then(F => F.openTagesquiz()); }
 function zeichneFaecher5(el) {
   const fs = (M.getMe().faecher || []).slice().sort((a, b) => (a.klausur || '9') < (b.klausur || '9') ? -1 : 1);
   const byId = id => S.list.find(d => d.id === id);

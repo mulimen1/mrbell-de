@@ -8,6 +8,7 @@ import * as FP from './fahrplan.js';
 import * as XP from './xp.js';
 import * as SP from './sprueche.js';
 
+export const SLOT_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="13" y="4" width="32" height="11" rx="5.5" fill="#ff5d7a"/><rect x="17" y="7" width="24" height="5" rx="2.5" fill="#fff" opacity=".9"/><rect x="7" y="13" width="44" height="47" rx="10" fill="#fff"/><rect x="11" y="20" width="36" height="21" rx="5" fill="#1d3aa6"/><g class="c2-r"><rect x="14" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="24.5" y="23" width="9" height="15" rx="2.5" fill="#fff"/><rect x="35" y="23" width="9" height="15" rx="2.5" fill="#fff"/><circle cx="18.5" cy="30.5" r="2.6" fill="#ff5d7a"/><path d="M29 27.6l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#2f6fe8"/><circle cx="39.5" cy="30.5" r="2.6" fill="#22c55e"/></g><rect x="14" y="46" width="30" height="7" rx="3.5" fill="#dfe8ff"/><g class="c2-lever"><path d="M51 36h5V19" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="15" r="5" fill="#ff5d7a"/></g></svg>';
 const dkey = (d = new Date()) => d.toLocaleDateString('sv-SE');
 const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
@@ -106,4 +107,16 @@ export function frageDesTages() {
     slot.replaceChildren(card);
   })();
   return slot;
+}
+
+
+// Tagesquiz als Fenster – von überall (Heute, Kleiderschrank, Gastseite), mit und ohne Konto
+export const heuteGespielt = () => { try { const st = JSON.parse(localStorage.getItem('bm.fdt') || 'null'); return !!(st && st.d === dkey() && Array.isArray(st.a) && st.a.length >= 5); } catch (e) { return false; } };
+export function openTagesquiz() {
+  const zu = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 250); removeEventListener('keydown', esc); };
+  const esc = e => { if (e.key === 'Escape') zu(); };
+  const card = h('div', { class: 'h5-mod hs', role: 'dialog', 'aria-modal': 'true' }, h('button', { class: 'h5-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: zu }), frageDesTages());
+  const bg = h('div', { class: 'h5-bg', onclick: e => { if (e.target === bg) zu(); } }, card);
+  document.body.appendChild(bg); addEventListener('keydown', esc); requestAnimationFrame(() => bg.classList.add('on'));
+  tr('Tagesquiz geöffnet', '');
 }

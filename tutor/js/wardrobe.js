@@ -4,7 +4,8 @@
 import { h, ico, toast } from './util.js';
 import { L } from './i18n.js';
 import { getAccount, onAccount } from './api.js';
-import { face, XMAS, dressFace, setOutfit, fillAcc, wdSrc, PERSONA, setPersona, colorFx } from './face.js';
+import { heuteGespielt, SLOT_SVG } from './fdt.js';
+import { face, XMAS, dressFace, setOutfit, fillAcc, wdSrc, PERSONA, setPersona, colorFx, preloadMarie } from './face.js';
 import { accentChoices, getAccent } from './theme.js';
 import { canWear, isRare, isNew, newOnes, seen, losCount, openAutomat } from './los.js';
 
@@ -107,7 +108,8 @@ export function openWardrobe(from = '', focus = null) {
     if (PERSONA() === k) return;
     setPersona(k);
     try { window.BM && window.BM.track('Figur gewechselt', k); } catch (e) {}
-    fEl.classList.remove('fz-marie'); f.dead = true; f = face(fEl, { follow: true, who: k }); fEl.classList.add('wd-own'); paintFace();
+    const swapF = () => { fEl.classList.remove('fz-marie'); f.dead = true; f = face(fEl, { follow: true, who: k }); fEl.classList.add('wd-own'); paintFace(); };
+    k === 'marie' ? preloadMarie().then(swapF) : swapF();
     box.querySelectorAll('.wd-pb').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
     if (k === 'marie' && (tab === 'style' || tab === 'hair')) tab = 'head'; drawTabs(); drawGrid();
     say(L('Hi, ich bin Marie. Ab jetzt hilft dir die Klügere.', 'Hi, I’m Marie. From now on the smarter one helps you.'));
@@ -139,7 +141,9 @@ export function openWardrobe(from = '', focus = null) {
     if (slot === 'hair') return [{ id: 'pick', name: L('Eigene Farbe', 'Own colour'), pick: true }].concat(['blond', 'dunkelblond', 'braun', 'schwarz', 'rot', 'kupfer', 'orange', 'grau', 'platin', 'weiss', 'pink', 'lila', 'blau', 'tuerkis', 'mint', 'gruen'].map(id => ({ id, name: L(...NAMES.hair[id]) })));
     // Neue Frisuren und Oberteile erst wieder zeigen, wenn sie in hoher Auflösung da sind (die ersten Bilder waren zu klein)
     const HIDE = { head: ['barett'], neck: ['schal'], style: ['bun', 'iro', 'surfer', 'seitenscheitel', 'undercut', 'lockenkurz', 'dreads', 'pony', 'messy', 'fade', 'lang', 'wellen', 'zopf', 'dutt', 'bob', 'ponylang', 'zoepfe', 'lockenlang', 'spacebuns', 'pixie'], shirt: ['hemd', 'hemdkrawatte', 'anzug', 'polo', 'rolli', 'strick', 'hoodie', 'trikot'] };
-    const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k));
+    // Max trägt nur kurze Frisuren, Marie nur lange (ihre kommen als eigene Bilder)
+    const LONG = ['surfer', 'dreads', 'bun', 'lang', 'wellen', 'lockenlang', 'ponylang', 'bob', 'pixie', 'zopf', 'dutt', 'zoepfe', 'spacebuns'];
+    const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && LONG.includes(k)));
     return o.map(id => ({ id, name: L(...NAMES[slot][id]) }));
   };
   const isDefault = (slot, id) => id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
@@ -200,15 +204,26 @@ export function openWardrobe(from = '', focus = null) {
 
   const onSw = h('button', { type: 'button', class: 'wd-sw2' + (lookOn() ? ' on' : ''), role: 'switch', 'aria-checked': lookOn() ? 'true' : 'false', 'aria-label': L('Outfit tragen', 'Wear outfit') }, h('i'));
   onSw.onclick = () => { const on = !lookOn(); setLookOn(on); onSw.classList.toggle('on', on); onSw.setAttribute('aria-checked', on ? 'true' : 'false'); say(on ? L('Wieder angezogen. Gott sei Dank.', 'Dressed again. Thank god.') : L('Ganz klassisch. Auch schön. Also, ich.', 'Plain classic. Also nice. I mean, me.')); };
+  // Gratis-Weg zu neuen Accessoires: Tagesquiz – groß und klar, mit Knopf direkt hinein (auch ohne Konto)
+  const dailyCard = () => {
+    const done = heuteGespielt();
+    return h('button', { type: 'button', class: 'wd-daily' + (done ? ' done' : ''), onclick: () => { close(); import('./fdt.js').then(F => F.openTagesquiz()); } },
+      h('span', { class: 'wd-dsl', html: SLOT_SVG }),
+      h('span', { class: 'wd-dtx' }, h('small', {}, done ? L('Heute schon gespielt', 'Played today') : L('Gratis · jeden Tag · ohne Konto', 'Free · every day · no account')),
+        h('b', {}, done ? L('Morgen wartet das nächste Accessoire', 'Tomorrow brings the next item') : L('Tagesquiz spielen, Accessoire gewinnen', 'Play the daily quiz, win an item')),
+        h('em', {}, done ? L('Nochmal reinschauen: dein Ergebnis von heute', 'Have a look: today’s result') : L('5 Fragen · 1 richtig = 1 Los · jedes Los ein Accessoire', '5 questions · 1 right = 1 ticket · every ticket an item'))),
+      h('span', { class: 'wd-dgo' }, done ? L('Ansehen', 'View') : L('Spielen', 'Play'), h('span', { html: ico('right') })));
+  };
   const box = h('div', { class: 'modal wd', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Max umziehen', 'Dress up Max') },
     h('button', { class: 'wd-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: close }),
     stage,
     h('div', { class: 'wd-side' },
       h('div', { class: 'wd-eyebrow' }, pro ? L('Dein Ticket · Kleiderschrank', 'Your ticket · Wardrobe') : L('Kleiderschrank', 'Wardrobe')),
       h('h3', { class: 'wd-title' }, L('Zieh Max an, ', 'Dress Max '), h('span', {}, L('wie du willst', 'your way'))),
-      h('p', { class: 'wd-lead' }, pro ? L('Frisur, Krone, Brille, Goldkette – such dir was aus. Max trägt es danach überall.', 'Hair, crown, glasses, gold chain – pick anything. Max wears it everywhere after.') : L('Probier alles an. Jeden Tag gewinnst du mit dem Tagesquiz ein Accessoire dazu – mit Ticket gehört dir sofort alles.', 'Try everything on. Win a new item every day with the daily quiz – with the ticket, everything is yours right away.')),
+      h('p', { class: 'wd-lead' }, pro ? L('Frisur, Krone, Brille, Goldkette – such dir was aus. Max trägt es danach überall.', 'Hair, crown, glasses, gold chain – pick anything. Max wears it everywhere after.') : L('Probier alles an. Gewinnen kostet nichts: Jeden Tag ein Tagesquiz, jeden Tag ein neues Accessoire.', 'Try everything on. Winning is free: one daily quiz a day, one new item a day.')),
       h('div', { class: 'wd-pers', role: 'radiogroup', 'aria-label': L('Figur', 'Character') }, ...[['max', 'BWL Max'], ['marie', 'BWL Marie']].map(([k, n]) => h('button', { type: 'button', role: 'radio', 'data-k': k, class: 'wd-pb' + (PERSONA() === k ? ' on' : ''), 'aria-checked': PERSONA() === k ? 'true' : 'false', onclick: () => persona(k) }, n))),
       h('div', { class: 'wd-onrow' }, h('span', {}, h('b', {}, L('Outfit tragen', 'Wear outfit')), h('small', {}, L('Aus: Max ganz klassisch, auch ohne Mütze', 'Off: classic Max, no hat either'))), onSw),
+      !losCount() ? dailyCard() : null,
       losCount() ? h('button', { type: 'button', class: 'wd-los', onclick: () => { close(); openAutomat(); } }, h('span', { class: 'wd-losi', html: ico('spark') }), h('span', {}, h('b', {}, losCount() === 1 ? L('Du hast 1 Los offen', 'You have 1 ticket') : L(`Du hast ${losCount()} Lose offen`, `You have ${losCount()} tickets`)), h('small', {}, L('Jetzt ziehen und ein neues Accessoire gewinnen', 'Draw now and win a new item'))), h('span', { html: ico('right') })) : null,
       tabs, grid,
       h('div', { class: 'wd-foot' }, h('div', { class: 'wd-ctaw' }, cta, ctaSub), reset)));

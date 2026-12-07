@@ -40,9 +40,17 @@ for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g
 export const _geo = (slot, id, v) => { GEO[slot][id] = v; ACC[slot][id] = () => img(v); };
 ACC.head = Object.assign({ santa: () => `<image data-h="${HAT_SRC}" x="${HAT[0]}" y="${HAT[1]}" width="${HAT[2]}" height="${HAT[2] * 514 / 800}" transform="rotate(${HAT[3]} 512 300)"/>` }, ACC.head);
 // Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
-// Standard ist immer BWL Max: Marie nur, wenn sie jemand mit Konto selbst gewählt hat (Startseite und Gast-Flow zeigen immer Max)
-export const PERSONA = () => { try { return localStorage.getItem('tutor.persona') === 'marie' && !!JSON.parse(localStorage.getItem('tutor.account') || 'null') ? 'marie' : 'max'; } catch (e) { return 'max'; } };
-try { if (PERSONA() === 'marie') document.documentElement.dataset.persona = 'marie'; } catch (e) {}
+// Standard ist immer BWL Max. Wer Marie wählt, behält sie: mit Konto dauerhaft, als Gast nur für diesen Besuch (neuer Besuch = wieder Max)
+const hasAcc = () => { try { return !!JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return false; } };
+const pStore = () => hasAcc() ? localStorage : sessionStorage;
+export const PERSONA = () => { try {
+  if (hasAcc() && sessionStorage.getItem('tutor.persona') === 'marie' && !localStorage.getItem('tutor.persona')) { localStorage.setItem('tutor.persona', 'marie'); sessionStorage.removeItem('tutor.persona'); }
+  return pStore().getItem('tutor.persona') === 'marie' ? 'marie' : 'max'; } catch (e) { return 'max'; } };
+// Marie erst zeigen, wenn ihre Bilder da sind – sonst stehen kurz nur Augen und Mund im leeren Kreis
+const MARIE_P = new Map();
+const loadImg = u => { if (!MARIE_P.has(u)) { const im = new Image(); im.src = u; MARIE_P.set(u, (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {}).then(() => { MARIE_P.set(u, true); })); } return MARIE_P.get(u); };
+export const preloadMarie = () => Promise.all(['marie-base', 'marie-base-nc', 'marie-xmas', 'marie-xmas-nc', 'marie-base-top', 'marie-xmas-top'].map(f => loadImg(`/tutor/img/${f}.webp?v=2`)));
+try { if (PERSONA() === 'marie') { document.documentElement.dataset.persona = 'marie'; preloadMarie(); } } catch (e) {}
 // Freie Farben (Haare, Pulli): Farbfilter auf Abruf – hell/dunkel des Bildes bleibt, der Farbton wird zur gewählten Farbe
 const cDone = new Set();
 export function colorFx(hex) {
@@ -165,10 +173,13 @@ export function face(el, opts = {}) {
 }
 // Max ↔ Marie umschalten: alle Köpfe ohne feste Figur neu bauen (Podcast-Studio bleibt, wie es ist)
 export function setPersona(p, save = true) {
-  if (save) try { p === 'marie' ? localStorage.setItem('tutor.persona', 'marie') : localStorage.removeItem('tutor.persona'); } catch (e) {}
+  if (save) try { const st = pStore(); p === 'marie' ? st.setItem('tutor.persona', 'marie') : st.removeItem('tutor.persona'); } catch (e) {}
   if (p === 'marie') document.documentElement.dataset.persona = 'marie'; else delete document.documentElement.dataset.persona;
   // auch Köpfe auf gerade versteckten Seiten (kommen beim Zurückwechseln wieder) neu bauen – sonst stehen kurz Max und Marie nebeneinander
+  const rebuild = () => {
   [...faces].forEach(f => { if (f.opts && f.opts.who) return; if (f.dead || (f.who || 'max') === p) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
+  };
+  if (p === 'marie') preloadMarie().then(rebuild); else rebuild();
   dispatchEvent(new CustomEvent('bm:persona', { detail: p }));
 }
 // In einem anderen Tab umgestellt: hier gleich mitziehen
@@ -212,6 +223,7 @@ class Face {
         <g class="fz-dots"><circle cx="812" cy="158" r="22"/><circle cx="858" cy="112" r="16"/><circle cx="894" cy="74" r="11"/></g>
       </g>` + (marie ? '' : '<circle class="fz-ring-t" cx="512" cy="505" r="400"/><circle class="fz-ring" cx="512" cy="505" r="400" pathLength="100"/>');
     el.replaceChildren(svg);
+    if (marie) { const us = [...svg.querySelectorAll('image.fz-mi')].map(i => i.getAttribute('href')); if (!us.every(u => MARIE_P.get(u) === true)) { svg.style.visibility = 'hidden'; const show = () => { svg.style.visibility = ''; }; Promise.all(us.map(loadImg)).then(show); setTimeout(show, 3000); } }
     fillAcc(el);
     this.look = svg.querySelector('.fz-look');
     this.eyes = svg.querySelector('.fz-eyes');
