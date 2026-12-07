@@ -75,7 +75,7 @@ export function losItems() {
   const out = [];
   for (const id of OKST_ALL) if (id !== 'std') out.push({ slot: 'style', id, name: L(...NAMES.style[id]) });
   for (const id of HAIRS) if (id !== 'blond') out.push({ slot: 'hair', id, name: L('Haarfarbe ', 'Hair colour ') + L(...NAMES.hair[id]), c: SWATCH[id] });
-  for (const slot of ['head', 'eyes', 'neck']) for (const id of Object.keys(NAMES[slot])) if (id !== 'none' && id !== 'santa' && id !== 'schal' && id !== 'barett') out.push({ slot, id, name: L(...NAMES[slot][id]), rare: isRare(slot, id) });
+  for (const slot of ['head', 'eyes', 'neck']) for (const id of Object.keys(NAMES[slot])) if (id !== 'none' && id !== 'santa') out.push({ slot, id, name: L(...NAMES[slot][id]), rare: isRare(slot, id) });
   return out;
 }
 
@@ -140,7 +140,7 @@ export function openWardrobe(from = '', focus = null) {
     if (slot === 'top') return [{ id: 'pick', name: L('Eigene Farbe', 'Own colour'), pick: true }, { id: 'auto', name: L('Wie deine Farbe', 'Like your colour'), auto: true }].concat(accentChoices().map(a => ({ id: a.id || 'std', name: L(a.de, a.en), c: a.c })), TOPC.map(([hx, de, en]) => ({ id: 'c-' + hx.slice(1), name: L(de, en), c: hx })));
     if (slot === 'hair') return [{ id: 'pick', name: L('Eigene Farbe', 'Own colour'), pick: true }].concat(['blond', 'dunkelblond', 'braun', 'schwarz', 'rot', 'kupfer', 'orange', 'grau', 'platin', 'weiss', 'pink', 'lila', 'blau', 'tuerkis', 'mint', 'gruen'].map(id => ({ id, name: L(...NAMES.hair[id]) })));
     // Neue Frisuren und Oberteile erst wieder zeigen, wenn sie in hoher Auflösung da sind (die ersten Bilder waren zu klein)
-    const HIDE = { head: ['barett'], neck: ['schal'], style: ['bun', 'iro', 'surfer', 'seitenscheitel', 'undercut', 'lockenkurz', 'dreads', 'pony', 'messy', 'fade', 'lang', 'wellen', 'zopf', 'dutt', 'bob', 'ponylang', 'zoepfe', 'lockenlang', 'spacebuns', 'pixie'], shirt: ['hemd', 'hemdkrawatte', 'anzug', 'polo', 'rolli', 'strick', 'hoodie', 'trikot'] };
+    const HIDE = { style: ['bun', 'iro', 'surfer', 'seitenscheitel', 'undercut', 'lockenkurz', 'dreads', 'pony', 'messy', 'fade', 'lang', 'wellen', 'zopf', 'dutt', 'bob', 'ponylang', 'zoepfe', 'lockenlang', 'spacebuns', 'pixie'], shirt: ['hemd', 'hemdkrawatte', 'anzug', 'polo', 'rolli', 'strick', 'hoodie', 'trikot'] };
     // Max trägt nur kurze Frisuren, Marie nur lange (ihre kommen als eigene Bilder)
     const LONG = ['surfer', 'dreads', 'bun', 'lang', 'wellen', 'lockenlang', 'ponylang', 'bob', 'pixie', 'zopf', 'dutt', 'zoepfe', 'spacebuns'];
     const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && LONG.includes(k)));
