@@ -42,7 +42,8 @@ const TEASE = [['Steht mir, oder? Mit dem Ticket trag ich das überall.', 'Suits
 
 // Max so anziehen, wie gespeichert (nur mit Ticket); sonst Standard – im Dezember mit Weihnachtsmütze
 // BWL Marie: nur lange Frisuren, eigene Haarfarbe (Standard braun) – gespeichert als styleM/hairM, getrennt von Max
-export const MARIE_ST = ['std', 'lang', 'wellen', 'lockenlang', 'dreads'];
+// Maries lange Frisuren kommen als neue, passend gezeichnete Bilder – bis dahin nur ihre eigenen Haare
+export const MARIE_ST = ['std'];
 const OKST_ALL = ['std', 'locken', 'buzz', 'tolle', 'banker', 'afro', 'seitenscheitel', 'undercut', 'fade', 'pony'];   // nur kurze Frisuren (Max)
 export function applyLook() {
   const on = lookOn(), pro = isPro(), lk0 = on ? (load(KEY) || {}) : {}, lk = {};
@@ -99,7 +100,7 @@ export function openWardrobe(from = '', focus = null) {
   const cur = { shirt: saved.shirt || 'none', style: OKST.includes(saved.style) ? saved.style : 'std', hair: saved.hair || 'blond', head: saved.head || (XMAS() ? 'santa' : 'none'), eyes: saved.eyes || 'none', neck: saved.neck || 'none', face: saved.face || 'none', top: saved.top || 'auto', styleM: MARIE_ST.includes(saved.styleM) ? saved.styleM : 'std', hairM: saved.hairM || 'braun' };
   const K = sl => PERSONA() === 'marie' && (sl === 'style' || sl === 'hair') ? sl + 'M' : sl;
   if (!pro) { const t = load(TRY); if (t) { Object.assign(cur, t); if (!OKST.includes(cur.style)) cur.style = 'std'; } }
-  let tab = 'style', tries = 0;
+  let tab = PERSONA() === 'marie' && MARIE_ST.length < 2 ? 'head' : 'style', tries = 0;
   // Neu gewonnen: direkt diesen Reiter zeigen (und das Teil gleich anprobieren)
   { const nk = focus ? focus.slot + ':' + focus.id : newOnes().find(k => PERSONA() !== 'marie' || !/^shirt:/.test(k)); if (nk) { const [sl, id] = nk.split(':'); tab = sl; if (focus) cur[K(sl)] = id; } }
 
@@ -116,7 +117,7 @@ export function openWardrobe(from = '', focus = null) {
     const swapF = () => { fEl.classList.remove('fz-marie'); f.dead = true; f = face(fEl, { follow: true, who: k }); fEl.classList.add('wd-own'); paintFace(); };
     k === 'marie' ? preloadMarie().then(swapF) : swapF();
     box.querySelectorAll('.wd-pb').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-     drawTabs(); drawGrid();
+    if (!tabsNow().some(([t]) => t === tab)) tab = 'head'; drawTabs(); drawGrid();
     say(L('Hi, ich bin Marie. Ab jetzt hilft dir die Klügere.', 'Hi, I’m Marie. From now on the smarter one helps you.'));
   };
   fEl.classList.add('wd-own');
@@ -156,7 +157,7 @@ export function openWardrobe(from = '', focus = null) {
     return o.map(id => ({ id, name: slot === 'shirt' && id === 'none' && PERSONA() === 'marie' ? L('Blauer Blazer', 'Blue blazer') : L(...NAMES[slot][id]) }));
   };
   const isDefault = (slot, id) => (slot === 'hair' && PERSONA() === 'marie' && id === 'braun') || id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
-  const tabsNow = () => TABS;   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
+  const tabsNow = () => TABS.filter(([k]) => PERSONA() !== 'marie' || MARIE_ST.length > 1 || (k !== 'style' && k !== 'hair'));   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
   const drawTabs = () => tabs.replaceChildren(...tabsNow().map(([k, n]) => h('button', { type: 'button', role: 'tab', class: 'wd-tab' + (k === tab ? ' on' : ''), 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); drawGrid(); } }, n)));
   const sorted = slot => { const o = options(slot); return o.filter(x => isNew(slot, x.id)).concat(o.filter(x => !isNew(slot, x.id))); };
   const drawGrid = () => grid.replaceChildren(...sorted(tab).map(o => h('button', { type: 'button', 'data-id': o.id, class: 'wd-t' + (isNew(tab, o.id) ? ' wd-new' : '') + (isRare(tab, o.id) ? ' wd-rare' : '') + (cur[K(tab)] === o.id || (o.pick && (cur[K(tab)] || '').startsWith('c-') && !options(tab).some(x => x.id === cur[K(tab)])) ? ' on' : ''), 'aria-pressed': cur[K(tab)] === o.id ? 'true' : 'false', onclick: () => pickIt(tab, o.id) },
