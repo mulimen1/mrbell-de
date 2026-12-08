@@ -9202,7 +9202,7 @@ html:root .bms .script .line[data-s="Max"].now > span:last-child { background: l
 html[data-theme="dark"] .bms .script .line > span:last-child { background: #2a1820; color: #f5e9ee; box-shadow: inset 0 0 0 1.5px #4a2333; }
 html[data-theme="dark"] .bms .script .line[data-s="Max"] > span:last-child { background: #16233a; color: #e6eefb; box-shadow: inset 0 0 0 1.5px #24406b; }
 @media (max-width: 760px) { html:root .bms .script .line > span:last-child { max-width: 86%; font-size: 15.5px; padding: 11px 15px; } html:root .bms .script .line .who { width: 34px; height: 34px; } }
-html:root .bms .script .line .who { background: #fff url(/tutor/img/marie-face-164.png) center / cover no-repeat; }
+html:root .bms .script .line .who { background: #fff url(/tutor/img/marie-face2-164.png) center / cover no-repeat; }
 html:root .bms .script .line .who::before { content: none; }
 html:root .bms .script .line[data-s="Max"] .who { background: #fff url(/tutor/img/max-fav-96.png) center 70% / 88% no-repeat; }
 
@@ -12827,3 +12827,5 @@ html:root:root:root:root:root body .h5 .h5-chips { position: absolute; right: -1
 html:root:root:root:root:root body .h5 .h5-chips > .h5-wd, html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; bottom: auto !important; top: auto !important; margin: 0 !important; }
 html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb { width: 34px; height: 34px; } html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb img { width: 27px; height: 27px; }
 html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb[hidden] { display: none; }
+/* Hut/Mütze auf Max: Platz zur Überschrift „Für BWL- & Wiwi-Studenten.“, damit nichts drüberragt */
+html[data-mxhead]:not([data-mxhead="none"]) .rm-col .rm-topic { margin-bottom: 30px !important; }

@@ -16,8 +16,7 @@ const CSS = `
 html.bm-artikel:root{background:#ebe4d8!important}html.bm-artikel:root body,html.bm-artikel:root[data-theme] body{background:#ebe4d8 radial-gradient(rgba(0,0,0,.3) 1.3px,transparent 1.7px) 0 0/22px 22px fixed!important;color:#0a0a0a}
 html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display:none!important}
 .lp-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:16px max(20px,calc((100vw - 1500px)/2));font-family:Geist,system-ui,sans-serif;transition:background .25s,box-shadow .25s}
-html.lp-hid .lp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.lp-top{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .25s,background .25s,box-shadow .25s}html.lp-hid .lp-side{top:20px}
-.lp-side{transition:top .35s cubic-bezier(.16,1,.3,1)}
+.lp-top{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .25s,background .25s,box-shadow .25s}.lp-side{transition:top .35s cubic-bezier(.16,1,.3,1)}
 .lp-top.sc{background:rgba(235,228,216,.86);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 10px 30px -22px rgba(60,40,10,.45)}
 .lp-brand{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:#0a0a0a;font:850 19px/1 Geist,system-ui,sans-serif;letter-spacing:-.025em}
 
@@ -26,11 +25,11 @@ html.lp-hid .lp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.l
 .lp-tn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%);transform:translateX(-120%);transition:transform .7s}
 .lp-tn:hover{transform:translateY(-2px);filter:brightness(1.06)}.lp-tn:hover::after{transform:translateX(120%)}
 .lp-tn .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.lp-tn .lp-ib.lp-ibx{background:#fff!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}.lp-ib.lp-ibx .lp-xls{width:28px;height:28px;padding:0;background:none}
+.lp-tn .lp-ib,html.bm-artikel:root .lp-top .lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.22)!important;background-image:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.lp-tn .lp-ib.lp-ibx,html.bm-artikel:root .lp-top .lp-tn .lp-ib.lp-ibx{background:#fff!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}.lp-ib.lp-ibx .lp-xls{width:28px;height:28px;padding:0;background:none}
 .lp-tutor{background:linear-gradient(110deg,#1a5fc4,#1f6fe0 38%,#2a7fe8 72%,#7bb0f1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 2.5px #fff,0 0 0 4.5px #1a5fc4,0 14px 26px -14px #1a5fc4}
 .lp-tf{width:44px;height:44px;border-radius:50%;background:#fff;flex:none;overflow:hidden;margin-left:-8px}
-.lp-tf{display:grid;place-items:center}.lp-tf .face{width:84%;height:84%;margin-top:6%}
+.lp-tf{display:grid;place-items:center}.lp-tf .face{width:70%;height:70%;margin-top:12%}
 .lp-or{background:linear-gradient(110deg,#c2500f,#e0681f 40%,#f39b52)}
 .lp-li{background:linear-gradient(110deg,#4a30b0,#6a4ee0 42%,#9b7cf0)}
 .lp-gr{background:linear-gradient(110deg,#0d6b38,#179a52 45%,#4cc38a)}
@@ -39,9 +38,9 @@ html.lp-hid .lp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.l
 .lp-cta{flex:none;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:999px;background:#fff;color:#1a5fc4!important;text-decoration:none!important;font:800 16px/1 Geist,sans-serif;box-shadow:0 0 0 1.5px rgba(26,95,196,.25),0 12px 24px -16px rgba(26,95,196,.6);transition:transform .18s}
 .lp-cta:hover{transform:translateY(-2px)}
 .lp-wrap{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:30px;max-width:1500px;margin:6px auto 60px;padding:0 max(20px,calc((100vw - 1500px)/2));align-items:start;font-family:Geist,system-ui,sans-serif}
-.lp-side{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:2px;max-height:calc(100vh - 110px)}
+.lp-side{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 20px;height:calc(100vh - 110px);min-height:560px}
 .lp-for{margin:0;font:900 28px/1.05 Geist,sans-serif;letter-spacing:-.035em;text-align:center}.lp-for span{color:#6f6a62}
-.lp-face{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
+.lp-side .lp-face{margin-top:30px}.lp-face{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
 .lp-face .face{width:100%;height:100%}
 .lp-bub{position:relative;width:100%;background:#fff;border-radius:24px;padding:16px 20px;text-align:center;box-shadow:0 20px 40px -26px rgba(60,40,10,.55)}
 .lp-bub::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:4px}
@@ -72,7 +71,9 @@ html.lp-hid .lp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.l
 .lp-tbar b{flex:1;min-width:0;font:750 16px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lp-zeig{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 15px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6);box-shadow:0 10px 20px -12px #1a5fc4}
 .lp-zeig svg{width:14px;height:14px}
-.lp-fs[hidden]{display:none!important}.lp-fs{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1.5px solid #e7e1d6;background:#fff;box-shadow:0 10px 20px -16px rgba(60,40,10,.5);cursor:pointer;color:#0a0a0a;transition:background .15s}.lp-fs:hover{background:#f4f1ea}.lp-fs .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-fs[hidden]{display:none!important}
+.lp-tfs{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1.5px solid #e7e1d6;background:#fff;cursor:pointer;color:#0a0a0a}.lp-tfs:hover{background:#f4f1ea}.lp-tfs .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html.lp-only .lp-top,html.lp-only .lp-side,html.lp-only .lp-mob{display:none!important}html.lp-only .lp-wrap{grid-template-columns:minmax(0,1fr);max-width:1100px;margin-top:20px}.lp-fs{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1.5px solid #e7e1d6;background:#fff;box-shadow:0 10px 20px -16px rgba(60,40,10,.5);cursor:pointer;color:#0a0a0a;transition:background .15s}.lp-fs:hover{background:#f4f1ea}.lp-fs .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .lp-tafel .seo-art{max-width:none!important;margin:0!important;padding:26px clamp(20px,3.4vw,46px) 40px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 .lp-test{margin:26px 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f3efff,#faf8ff 55%,#fff);border:2px solid #d9cffb;box-shadow:0 18px 40px -30px rgba(74,48,176,.6)}
@@ -158,8 +159,7 @@ export function mountArtikel(lp) {
   // ---------- Kopfleiste wie in der App ----------
   const top = document.createElement('header'); top.className = 'lp-top';
   const ib = n => `<span class="lp-ib">${ico(n)}</span>`;
-  top.innerHTML = `<a class="lp-brand" href="/" aria-label="BWL Max Startseite"><b>BWL Max</b></a>
-    <nav class="lp-nav" aria-label="Bereiche">
+  top.innerHTML = `    <nav class="lp-nav" aria-label="Bereiche">
       <a rel="nofollow" class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-tf"></span>Tutor</a>
       <a rel="nofollow" class="lp-tn lp-or" href="${app('klausuren', 'nav')}" data-lp="nav-klausuren">${ib('exam')}Meine Klausuren</a>
       <a rel="nofollow" class="lp-tn lp-li" href="${app('ueben', 'nav')}" data-lp="nav-lernen">${ib('brain')}Lernen &amp; Bibliothek</a>
@@ -167,7 +167,7 @@ export function mountArtikel(lp) {
     </nav><button class="lp-fs" type="button" aria-label="Vollbild" title="Vollbild">${ico('expand')}</button>`;
   document.body.prepend(top);
   // Beim Lesen verschwindet die Kopfleiste, ganz oben ist sie wieder da
-  const onSc = () => { top.classList.toggle('sc', scrollY > 8); D0.classList.toggle('lp-hid', scrollY > 140); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
+  const onSc = () => { top.classList.toggle('sc', scrollY > 8); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
 
   // ---------- Links: Max/Marie, Karten, Frag Max ----------
   const hi = gpt ? `Von ChatGPT hier? Gute Wahl.` : `„${esc(name)}“? Kriegen wir hin.`;
@@ -187,7 +187,7 @@ export function mountArtikel(lp) {
   // ---------- Rechts: der Erklärtext als Tafel ----------
   const wrap = document.createElement('div'); wrap.className = 'lp-wrap';
   const tafel = document.createElement('main'); tafel.className = 'lp-tafel';
-  tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" rel="nofollow" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a></div><div class="lp-tbody"></div>`;
+  tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" rel="nofollow" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a><button class="lp-tfs" type="button" aria-label="Nur die Erklärung groß" title="Nur die Erklärung groß">${ico('expand')}</button></div><div class="lp-tbody"></div>`;
   art.before(wrap); wrap.append(side, tafel); tafel.querySelector('.lp-tbody').append(art);
 
   // Vollansicht (oben rechts an der Tafel): nur die Tafel über den ganzen Bildschirm, wo der Browser es kann echtes Vollbild
@@ -200,6 +200,11 @@ export function mountArtikel(lp) {
   });
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => fsSet(fsOn())));
   if (!(D.requestFullscreen || D.webkitRequestFullscreen)) fsB.hidden = true;
+  // Nur die Erklärung groß: Kopfleiste und linke Spalte weg, Tafel über die ganze Breite (zurück mit demselben Knopf oder Esc)
+  const tfs = tafel.querySelector('.lp-tfs');
+  const only = on => { D.classList.toggle('lp-only', on); tfs.innerHTML = ico(on ? 'shrink' : 'expand'); tfs.title = on ? 'Zurück zur normalen Ansicht' : 'Nur die Erklärung groß'; tfs.setAttribute('aria-label', tfs.title); };
+  tfs.addEventListener('click', () => { const on = !D.classList.contains('lp-only'); only(on); tr('Lernseite Karte', slug + ':nur-erklaerung'); tafel.scrollIntoView({ block: 'start' }); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && D.classList.contains('lp-only')) only(false); });
   // Handy: Max/Marie und der Start-Knopf direkt unter der Kurzfassung (dort, wo man ohne Scrollen hinschaut)
   const mob = document.createElement('div'); mob.className = 'lp-mob';
   mob.innerHTML = `<div class="lp-mrow"><div class="lp-face"></div><div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div></div>${goBtn('handy')}${free}`;

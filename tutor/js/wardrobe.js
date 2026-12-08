@@ -87,7 +87,7 @@ function icon(slot, id) {
   if (slot === 'hair') return h('i', { class: 'wd-sw', style: { '--c': SWATCH[id] } });
   if (slot === 'top') return h('i', { class: 'wd-sw wd-swt', style: { '--c': id.c } });
   if (id === 'none') return slot === 'shirt' ? h('i', { class: 'wd-sw wd-swt', style: { '--c': '#2a7fe8' } }) : h('i', { class: 'wd-none' });
-  return h('i', { class: 'wd-ico' + (slot === 'style' ? ' wd-ico-h' : '') + (slot === 'shirt' ? ' wd-ico-s' : '') }, h('img', { src: slot === 'style' && id === 'std' ? (PERSONA() === 'marie' ? '/tutor/img/marie-face-164.png' : '/tutor/img/max-hair.webp?v=2') : wdSrc(id, slot), alt: '', loading: 'lazy', decoding: 'async' }));
+  return h('i', { class: 'wd-ico' + (slot === 'style' ? ' wd-ico-h' : '') + (slot === 'shirt' ? ' wd-ico-s' : '') }, h('img', { src: slot === 'style' && id === 'std' ? (PERSONA() === 'marie' ? '/tutor/img/marie-face2-164.png' : '/tutor/img/max-hair.webp?v=2') : wdSrc(id, slot), alt: '', loading: 'lazy', decoding: 'async' }));
 }
 
 export function openWardrobe(from = '', focus = null) {

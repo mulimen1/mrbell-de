@@ -155,6 +155,13 @@
     'Max gefragt': 'Max gefragt', 'Skript hochgeladen': 'Skript hochgeladen', 'Bereich geöffnet': 'Bereich geöffnet', 'Führung gestartet': 'Führung gestartet', 'Google-Knopf fehlt': 'Google-Knopf fehlt',
     'Demo Skript gewählt': 'Demo Skript gewählt', 'Demo erstellt': 'Demo erstellt', 'Demo heruntergeladen': 'Demo heruntergeladen', 'Demo Konto-Knopf': 'Demo Konto-Knopf' };
   function srcStep(ereignis, detail) {
+    // Lernseiten (ab 08.12.): jeder Schritt einzeln zählbar – Probeklausur, Knöpfe, Anmeldung
+    if (ereignis === 'Lernseite Karte') {
+      var d = String(detail || '').split(':').pop();
+      var LS = { 'probe-start': 'LS Probe gestartet', 'probe-frei': 'LS Auflösung geklickt', 'probe-angemeldet': 'LS Auflösung frei', 'links': 'LS Tafel-Knopf', 'handy': 'LS Tafel-Knopf', 'tafel-zeig': 'LS Tafel-Knopf', 'karte-quiz': 'LS Klausurfragen-Karte', 'karte-karten': 'LS Karteikarten-Karte', 'frag': 'LS Frag Max', 'vollansicht': 'LS Vollbild', 'nur-erklaerung': 'LS Nur Erklärung' };
+      var n2 = LS[d] || (/^probe-\d\/\d$/.test(d) ? 'LS Probe ausgewertet' : /^nav-/.test(d) ? 'LS Kopfleiste' : '');
+      if (n2) srcEv(n2, true); return;
+    }
     var n = STEP[ereignis]; if (!n) return;
     if (ereignis === 'Anmeldung begonnen' || ereignis === 'Konto erstellt') { srcEv(n, true); if (/google/i.test(detail || '')) srcEv(n + ' (Google)'); else if (/mail/i.test(detail || '')) srcEv(n + ' (E-Mail)'); return; }
     srcEv(n, ereignis !== 'Verlassen-Hinweis' && ereignis !== 'Lernseite Verlassen-Hinweis' && ereignis !== 'Google-Knopf fehlt');

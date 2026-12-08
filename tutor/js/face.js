@@ -19,7 +19,7 @@ const HAT = [240, -30, 560, -7];
 const MI = (cls, f) => `<image class="fz-mi ${cls}" href="/tutor/img/${f}.webp?v=2" x="13.3" y="2.9" width="999.6" height="999.6"/>`;
 const MARIE_IMG = MI('fz-mi-b', 'marie-base') + MI('fz-mi-bn', 'marie-base-nc') + MI('fz-mi-x', 'marie-xmas') + MI('fz-mi-xn', 'marie-xmas-nc');
 // Marie: Jackett als eigene Ebene, damit „Oberteil-Farbe“ auch bei ihr wirkt (wie Max' Kragen)
-const MARIE_TOPIMG = '<g class="fz-collar fz-mcol">' + MI('fz-mi-b', 'marie-base-top') + MI('fz-mi-x', 'marie-xmas-top') + '</g>';
+const MARIE_TOPIMG = '<g class="fz-collar fz-mcol">' + MI('fz-mi-b', 'marie-base-top') + MI('fz-mi-x', 'marie-xmas-top') + MI('fz-mi-bd', 'marie-body') + '</g>';
 if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Frisuren und Zubehör sind gezeichnete Bilder (ChatGPT, freigestellt) in tutor/img/wd/.
 // Jedes Teil sitzt an festen Koordinaten im Kopf-Raster (viewBox 140 110 750 790; Kopf: Mitte 512/492, Radius 262).
@@ -72,7 +72,10 @@ const HAT_CLIP = (u, marie) => Object.keys(BRIM).map(id => `<clipPath id="${u}-h
 const HAIR_SEL = '.fz-hair, .fz-a-style, .fz-body > image.fz-mi, .fz-mback, .fz-mfront';
 function hatClip(el, src) {
   const svg = el.querySelector(':scope > svg'), u = svg && svg.dataset.u; if (!u) return;
-  const id = src.mxhead, on = id && BRIM[id];
+  const id = src.mxhead, hat = id && svg.querySelector(`.fz-a-head-${id}`);
+  let on = !!(id && BRIM[id] && hat);
+  // nur kürzen, wenn der Hut wirklich zu sehen ist – sonst bleiben die Haare ganz
+  if (on) { try { on = getComputedStyle(hat).display !== 'none'; } catch (e) {} }
   svg.querySelectorAll(HAIR_SEL).forEach(n => { if (on) n.setAttribute('clip-path', `url(#${u}-hc-${id})`); else n.removeAttribute('clip-path'); });
 }
 // Persona: BWL Max oder BWL Marie (im Kleiderschrank umschaltbar, auf dem Gerät gespeichert)
@@ -87,8 +90,8 @@ export const PERSONA = () => { try {
 // Marie erst zeigen, wenn ihre Bilder da sind – sonst stehen kurz nur Augen und Mund im leeren Kreis
 const MARIE_P = new Map();
 const loadImg = u => { if (!MARIE_P.has(u)) { const im = new Image(); im.src = u; MARIE_P.set(u, (im.decode ? im.decode() : new Promise(r => { im.onload = im.onerror = r; })).catch(() => {}).then(() => { MARIE_P.set(u, true); })); } return MARIE_P.get(u); };
-export const tutorFace = () => PERSONA() === 'marie' ? { src: '/tutor/img/marie-face-164.png', srcset: '/tutor/img/marie-face-164.png 2x' } : { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x' };
-export const preloadMarie = () => Promise.all(['marie-base', 'marie-base-nc', 'marie-xmas', 'marie-xmas-nc', 'marie-base-top', 'marie-xmas-top'].map(f => loadImg(`/tutor/img/${f}.webp?v=2`)));
+export const tutorFace = () => PERSONA() === 'marie' ? { src: '/tutor/img/marie-face2-164.png', srcset: '/tutor/img/marie-face2-328.png 2x' } : { src: '/tutor/img/max-face-logo.png', srcset: '/tutor/img/max-face-hd.webp?v=1 2x' };
+export const preloadMarie = () => Promise.all(['marie-base', 'marie-base-nc', 'marie-xmas', 'marie-xmas-nc', 'marie-base-top', 'marie-xmas-top', 'marie-body'].map(f => loadImg(`/tutor/img/${f}.webp?v=2`)));
 try { if (PERSONA() === 'marie') { document.documentElement.dataset.persona = 'marie'; preloadMarie(); } } catch (e) {}
 // Freie Farben (Haare, Pulli): Farbfilter auf Abruf – hell/dunkel des Bildes bleibt, der Farbton wird zur gewählten Farbe
 const cDone = new Set();
@@ -162,6 +165,9 @@ const ACC_SVG = (u, only, not, marie) => '<g class="fz-acc">' +
   c += both(':not([data-mxstyle])', ':is(.fz-mtop, .fz-mback, .fz-mfront, .fz-head, .fz-a-head-santa)') + ' { display: none !important; }\n';
   // Marie hat mehr Haarvolumen als Max: Kopfteile sitzen bei ihr etwas höher und breiter
   c += '.face.fz-marie .fz-a-head-santa { transform-box: view-box; transform-origin: 512px 330px; transform: translateY(-62px) scale(1.12); }\n';
+  // Marie mit eigener Frisur: Körper aus ihrem neuen Bild (blauer Blazer), nie die alte gezeichnete Version
+  c += '.face .fz-mtop { display: none !important; }\n';
+  c += both('[data-mxstyle]', '.fz-mcol .fz-mi-bd') + ' { display: inline !important; }\n';
   // Marie mit eigener Frisur: ihre gezeichneten Haare weg
   c += 'html[data-mxstyle] .face.fz-marie:not(.wd-own) :is(.fz-mfront, .fz-mback), .face.fz-marie.wd-own[data-mxstyle] :is(.fz-mfront, .fz-mback) { display: none; }\n';
   for (const id of Object.keys(HAIRS)) if (HAIRS[id]) c += `html[data-mxhair="${id}"] .face.fz-marie:not(.wd-own) .fz-a-style image, .face.fz-marie.wd-own[data-mxhair="${id}"] .fz-a-style image { filter: url(#fzh-${id}); }\n`;

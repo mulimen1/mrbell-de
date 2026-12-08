@@ -726,6 +726,24 @@ html, body { background-color: var(--bg); background-image: radial-gradient(rgba
       '</section></section>';
   }
 
+  // ---------- Lernseiten (neues Design ab 08.12.): Trichter je Quelle und je Seite ----------
+  function lern(d) {
+    var l = d.lernseiten; if (!l) return '';
+    var Q = l.quellen || {}, P = l.seiten || [];
+    var st = [['Gelandet', 'Gelandet'], ['LS Probe gestartet', 'Probe gestartet'], ['LS Probe ausgewertet', 'Probe ausgewertet'], ['LS Auflösung geklickt', 'Auflösung geklickt'], ['LS Tafel-Knopf', 'Tafel-Knopf'], ['LS Klausurfragen-Karte', 'Klausurfragen'], ['LS Karteikarten-Karte', 'Karteikarten'], ['LS Frag Max', 'Frag Max'], ['Anmeldung begonnen', 'Anmeldung begonnen'], ['Konto erstellt', 'Konto erstellt']];
+    var pc = function (a, b) { return b ? Math.round(a / b * 1000) / 10 + ' %' : '–'; };
+    var quelle = function (name) {
+      var o = Q[name] || {}, g = o.Gelandet || 0;
+      return '<div class="card"><div class="hd"><h2>' + esc(name === 'SEO' ? 'Google & Links' : name) + '</h2><small>' + fmt(g) + ' gelandet · ' + pc(o['Konto erstellt'] || 0, g) + ' Konto</small></div>' +
+        '<table style="width:100%;border-collapse:collapse;font-size:14px">' + st.map(function (x) { var n = o[x[0]] || 0; return '<tr><td style="padding:5px 0">' + esc(x[1]) + '</td><td class="num" style="text-align:right;font-weight:700">' + fmt(n) + '</td><td class="num" style="text-align:right;color:var(--mute);width:64px">' + (x[0] === 'Gelandet' ? '' : pc(n, g)) + '</td></tr>'; }).join('') + '</table></div>';
+    };
+    var cols = [['Gelandet', 'Landungen'], ['LS Probe gestartet', 'Probe'], ['LS Auflösung geklickt', 'Auflösung'], ['LS Tafel-Knopf', 'Tafel'], ['Konto erstellt', 'Konto']];
+    var tab = P.length ? '<div class="card"><div class="hd"><h2>Je Lernseite</h2><small>seit ' + new Date(l.ab).toLocaleDateString('de-DE') + '</small></div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><tr><th style="text-align:left;padding:4px 0">Seite</th>' + cols.map(function (c) { return '<th class="num" style="text-align:right;padding:4px 6px">' + c[1] + '</th>'; }).join('') + '</tr>' +
+      P.map(function (r) { return '<tr><td style="padding:4px 0">' + esc(r[0].replace(/^\/lernen\//, '')) + '</td>' + cols.map(function (c) { return '<td class="num" style="text-align:right;padding:4px 6px">' + fmt(r[1][c[0]] || 0) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div></div>' : '<div class="card"><div class="empty">Seit dem neuen Design noch keine Besuche gezählt.</div></div>';
+    return '<section class="gsec"><div class="ghead"><div><h2>Lernseiten (neues Design)</h2><small>gezählt seit ' + new Date(l.ab).toLocaleDateString('de-DE') + ' · jeder Schritt einmal pro Besuch, ohne Kennung</small></div></div>' +
+      '<section class="grid g4">' + quelle('ChatGPT') + quelle('SEO') + '</section>' + tab + '</section>';
+  }
+
   // ---------- Zeichnen ----------
   function draw() {
     var d = data, k = d.basis.kennzahlen || {}, vor = d.basis.vorher, reihe = d.basis.reihe || {}, achse = d.zeitraum.achse, keys = d.basis.achse || [];
@@ -826,6 +844,7 @@ html, body { background-color: var(--bg); background-image: radial-gradient(rgba
     app.innerHTML =
       google(d) +
       ki(d) +
+      lern(d) +
       werkzeug(d) +
       '<div class="gsep"><h2>Auf der Seite</h2><small>' + esc(d.zeitraum.name) + '</small></div>' +
       '<section class="grid g7">' + kpis + '</section>' +
