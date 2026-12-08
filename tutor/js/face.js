@@ -124,7 +124,8 @@ html[data-nv][data-outfit="${id}"] .face:not(.wd-own) .fz-collar image, html[dat
   return hex;
 }
 try { for (const k of ['mxhair', 'outfit']) { const v = document.documentElement.dataset[k]; if (v && v.startsWith('c-')) colorFx(v.slice(2)); } } catch (e) {}
-export const wdSrc = (id, slot) => { if (id === 'santa') return HAT_SRC; const g = slot ? GEO[slot]?.[id] : Object.values(GEO).map(o => o[id]).find(Boolean); return WD + (g ? g[0] : id) + '.webp' + WDV; };
+export const wdSrc = (id, slot) => { if (id === 'santa') return HAT_SRC; if (id === 'creolen' || id === 'perlenohr') return WD + 'z-' + id + '-ico.webp' + WDV;   // Ohrringe: als Symbol ein einzelner Ohrring (das Paar-Bild ist zu breit)
+  const g = slot ? GEO[slot]?.[id] : Object.values(GEO).map(o => o[id]).find(Boolean); return WD + (g ? g[0] : id) + '.webp' + WDV; };
 export const accIds = slot => Object.keys(GEO[slot] || {});
 // Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
 // Oberteil (Hemd, Hoodie …) in der gewählten Pulli-Farbe einfärben

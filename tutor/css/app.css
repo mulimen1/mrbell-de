@@ -12836,3 +12836,6 @@ html:root .rm-topic span.bm-wm { color: var(--ink, #0a0a0a) !important; opacity:
 @media (max-width: 600px) { html:root .rm-topic .bm-wm { font-size: 26px; margin-bottom: 8px; } }
 /* Max/Marie in runden Rahmen (Kopfleiste, Max unten rechts, Seitenleiste, Lernseite): Figur passt komplett in den Kreis */
 html:root :is(.tn-face, .asst-bf, .lp-tf, .side .mini) > .face > svg, html:root :is(.tn-face, .lp-tf) .face > svg, html:root .face.asst-bf > svg, html:root .face.mini > svg { transform: scale(.82); transform-origin: 50% 58%; }
+/* Haarfarben im Los: als Haar-Silhouette in der Farbe statt als Kugel (Kugeln sahen nach Fehler aus) */
+html:root .lo-sw { border-radius: 0; box-shadow: none; background: var(--c); -webkit-mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; width: 84px; height: 48px; }
+html:root .lo-tile.big .lo-sw { width: 120px; height: 68px; }
