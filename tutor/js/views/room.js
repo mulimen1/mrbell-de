@@ -124,7 +124,7 @@ export function render(root, ctx = {}) {
   const boardSlot = h('div', { class: 'rm-board' });
   // Gespräch: Max' Kopf bleibt groß oben, darunter das Gespräch; rechts daneben die Tafel
   let topicHead = ''; try { topicHead = sessionStorage.getItem('tutor.topicHead') || ''; sessionStorage.removeItem('tutor.topicHead'); } catch (e) {}
-  const topicEl = topicHead ? h('div', { class: 'rm-topic', role: 'heading', 'aria-level': '2' }, L('Für BWL- & Wiwi-', 'For business & economics '), h('span', {}, L('Studenten.', 'students.'))) : null;
+  const topicEl = topicHead ? h('div', { class: 'rm-topic', role: 'heading', 'aria-level': '2' }, h('span', { class: 'bm-wm', 'aria-hidden': 'true' }, 'BWL ', h('b', {}, 'Max')), L('Für BWL- & Wiwi-', 'For business & economics '), h('span', {}, L('Studenten.', 'students.'))) : null;
   // Themen-Einstieg ohne Chat (Beta): links statt Gespräch die stärksten Werkzeuge – „Was du daraus machen kannst“
   const toolsMode = !!topicHead && homeBeta() && innerWidth > 900;
   const toolsEl = toolsMode ? entryTools(topicHead) : null; let toolsAsks = 0;

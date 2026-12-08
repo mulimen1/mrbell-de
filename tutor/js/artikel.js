@@ -39,6 +39,7 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-cta:hover{transform:translateY(-2px)}
 .lp-wrap{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:30px;max-width:1500px;margin:6px auto 60px;padding:0 max(20px,calc((100vw - 1500px)/2));align-items:start;font-family:Geist,system-ui,sans-serif}
 .lp-side{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 20px;height:calc(100vh - 110px);min-height:560px}
+.bm-wm{margin:0 0 -4px;font:900 20px/1 Geist,system-ui,sans-serif;letter-spacing:-.02em;color:#0a0a0a;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px}.bm-wm b{font-weight:900;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lp-for{margin:0;font:900 28px/1.05 Geist,sans-serif;letter-spacing:-.035em;text-align:center}.lp-for span{color:#6f6a62}
 .lp-side .lp-face{margin-top:30px}.lp-face{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
 .lp-face .face{width:100%;height:100%}
@@ -181,7 +182,7 @@ export function mountArtikel(lp) {
   const free = '';
   const ask = `<form class="lp-ask" data-lp="frag"><input type="text" maxlength="300" placeholder="z. B. Erklär mir ${esc(name)} an einem Beispiel" aria-label="Frag ${who}"><button type="submit">Frag ${who}</button></form>`;
   const side = document.createElement('aside'); side.className = 'lp-side'; side.setAttribute('aria-label', `Mit ${who} lernen`);
-  side.innerHTML = `<h2 class="lp-for">Für BWL- &amp; Wiwi-<span>Studenten.</span></h2><div class="lp-face"></div>
+  side.innerHTML = `<div class="bm-wm" aria-hidden="true">BWL <b>Max</b></div><h2 class="lp-for">Für BWL- &amp; Wiwi-<span>Studenten.</span></h2><div class="lp-face"></div>
     <div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div>${goBtn('links')}${free}${cards}${ask}`;
 
   // ---------- Rechts: der Erklärtext als Tafel ----------
