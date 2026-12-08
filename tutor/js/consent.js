@@ -130,7 +130,9 @@
     SRC = sessionStorage.getItem('bm.src') || '';
     if (!SRC) {
       var pth = location.pathname, qs = location.search;
-      SRC = /^\/start\/?$/.test(pth) ? (/[?&]utm_source=youtube(&|$)/i.test(qs) ? 'YouTube' : /[?&]utm_source=reddit(&|$)/i.test(qs) ? 'Reddit' : 'Demo')   // Demo-Landingpage bwlmax.de/start
+      // Klick aus einer ChatGPT-Antwort (Links haben ?utm_source=chatgpt.com, sonst der Referrer): eigene Quelle
+      var GPT = /[?&]utm_source=[^&]*(chatgpt|openai)/i.test(qs) || /chatgpt\.com|openai\.com/i.test(document.referrer || '');
+      SRC = GPT ? 'ChatGPT' : /^\/start\/?$/.test(pth) ? (/[?&]utm_source=youtube(&|$)/i.test(qs) ? 'YouTube' : /[?&]utm_source=reddit(&|$)/i.test(qs) ? 'Reddit' : 'Demo')   // Demo-Landingpage bwlmax.de/start
         : GADS || (/[?&]thema=/.test(qs) && !/[?&]utm_source=seo/.test(qs) && !/^\/(tutor\/)?(lernen|ueber)(\/|$)/.test(pth)) ? 'Ads'
         : /^\/(tutor\/)?(lernen|ueber)(\/|$)/.test(pth) || /[?&]utm_source=seo/.test(qs) ? 'SEO' : 'Start';
       sessionStorage.setItem('bm.src', SRC);

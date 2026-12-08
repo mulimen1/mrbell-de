@@ -224,10 +224,10 @@ async function bmEreignis(req, ctx, bwlmax) {
   let d; try { d = JSON.parse((await req.text()).slice(0, 2000)); } catch (e) { return new Response(null, { status: 400 }); }
   const ereignis = kurz(d && d.ereignis, 40);
   // „Quelle · Schritt“ (Ads/SEO/Start): reine Anzahl, auch ohne Einwilligung – feste Namen aus consent.js, nichts Freies
-  const quellSchritt = /^(Ads|SEO|Start) · [A-Za-zÄÖÜäöüß0-9 .:/()\-–]{1,34}$/.test(ereignis);
+  const quellSchritt = /^(Ads|SEO|Start|ChatGPT|Demo|YouTube|Reddit) · [A-Za-zÄÖÜäöüß0-9 .:/()\-–]{1,34}$/.test(ereignis);
   if (!quellSchritt && BM_EREIGNISSE.indexOf(ereignis) < 0) return new Response(null, { status: 204 });
   if (!quellSchritt && !bmKennung(req) && BM_OHNE.indexOf(ereignis) < 0) return new Response(null, { status: 204 });
-  const offen = bmMelden({ ereignis: ereignis, detail: kurz(d.detail, 60), seite: kurz(d.seite, 60), herkunft: d && d.ads ? 'Google Ads' : d && d.src === 'SEO' ? 'Google SEO' : d && d.src === 'Start' ? 'Startseite' : '', geraet: geraet(ua) }, req, ctx, bwlmax);
+  const offen = bmMelden({ ereignis: ereignis, detail: kurz(d.detail, 60), seite: kurz(d.seite, 60), herkunft: d && d.ads ? 'Google Ads' : d && d.src === 'ChatGPT' ? 'ChatGPT' : d && d.src === 'SEO' ? 'Google SEO' : d && d.src === 'Start' ? 'Startseite' : '', geraet: geraet(ua) }, req, ctx, bwlmax);
   if (offen) await Promise.race([offen, new Promise(function (r) { setTimeout(r, 1500); })]);
   return new Response(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 }

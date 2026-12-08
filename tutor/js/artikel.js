@@ -1,89 +1,274 @@
-// Lernseite als Artikel (Google-Suche, Links, Googlebot): Der Erklärtext ist die Seite. Max kommt als Einladung dazu –
-// oben eine schlanke Leiste, nach der Kurzfassung die Max-Karte (Tafel live), nach dem Mini-Quiz die Klausurfragen,
-// am Handy beim Lesen eine kleine Leiste unten. Alles führt in den App-Einstieg zum Thema (?thema=…), dort geht's ohne Konto los.
+// Lernseite (bwlmax.de/lernen/…) im Look der App, aber als eigene Seite: Kopfleiste wie in der App, Punkte-Hintergrund,
+// links Max/Marie mit Karten und „Frag Max“, rechts der Erklärtext als Tafel. Oben eine Probeklausur (3 Aufgaben):
+// Ergebnis sofort, Auflösung und Lösungswege mit kostenlosem Konto (Anmeldung direkt hier, man bleibt auf der Seite).
+// Unten rechts Lexikon und Taschenrechner. Jeder Knopf führt nahtlos in die App zum Thema.
+import { ico, ls } from './util.js';
+import { face, PERSONA, tutorFace } from './face.js';
+
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const XLS = '<svg class="lp-xls" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#1D6F42"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.6" fill="#fff">XLS</text></svg>';
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>';
+const BOARD = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
 
 const CSS = `
-.ba-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;height:56px;padding:0 max(16px,calc((100vw - 980px)/2));background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid #ececef;font-family:Geist,system-ui,sans-serif}
-.ba-logo{display:flex;align-items:center;gap:9px;color:#0a0a0a;text-decoration:none;font:800 17px/1 Geist,system-ui,sans-serif;letter-spacing:-.02em}
-.ba-logo img{width:30px;height:30px;border-radius:50%}
-.ba-sp{flex:1}
-.ba-nav{display:flex;gap:4px}.ba-nav a{color:#3f3f46;text-decoration:none;font:600 14px/1 Geist,system-ui,sans-serif;padding:9px 10px;border-radius:999px}.ba-nav a:hover{background:#f4f4f5;color:#0a0a0a}
-.ba-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:750 15px/1 Geist,system-ui,sans-serif;color:#fff;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -12px #1a5fc4;transition:transform .15s,filter .15s;white-space:nowrap}
-.ba-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
-.seo-art a.ba-btn,a.ba-btn{color:#fff!important;text-decoration:none!important;border-bottom:0!important}.seo-art a.ba-btn.ghost,a.ba-btn.ghost{color:#0a0a0a!important}
-.ba-btn.ghost{background:#fff;color:#0a0a0a;border:1.5px solid #d4d4d8;box-shadow:none}
-.ba-btn.sm{height:38px;padding:0 15px;font-size:14px}
-.ba-card{display:grid;grid-template-columns:auto 1fr;gap:16px 18px;align-items:center;margin:28px 0;padding:22px 22px 20px;border-radius:22px;background:linear-gradient(135deg,#eef5ff,#f7faff 60%,#fff);border:1px solid #d6e5fb;font-family:Geist,system-ui,sans-serif}
-.ba-card.q{background:linear-gradient(135deg,#fff4ec,#fffaf6 60%,#fff);border-color:#f6dcc8}
-.ba-face{width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -10px rgba(26,95,196,.5);display:grid;place-items:center;overflow:hidden}
-.ba-face img{width:58px;height:58px}
-.ba-card h3{margin:0 0 4px!important;font:800 19px/1.25 Geist,system-ui,sans-serif!important;letter-spacing:-.015em;color:#0a0a0a}
-.ba-card p{margin:0!important;color:#3f3f46;font-size:15.5px;line-height:1.5}
-.ba-card .ba-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
-.ba-pts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0 0!important;padding:0!important;list-style:none;color:#3f3f46;font-size:14px}
-.ba-pts li{display:flex;align-items:center;gap:6px;margin:0!important}.ba-pts li::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f7cf6}
-.ba-card.q .ba-pts li::before{background:#e0681f}
-.ba-card.q .ba-btn:not(.ghost){background:linear-gradient(110deg,#c2500f,#e0681f 45%,#f39b52);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -12px #d9601c}
-.ba-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:18px;background:#0a0a0a;color:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);font:600 14px/1.3 Geist,system-ui,sans-serif;transform:translateY(140%);transition:transform .35s cubic-bezier(.16,1,.3,1)}
-.ba-bar.on{transform:none}
-.ba-bar img{width:34px;height:34px;border-radius:50%;background:#fff;flex:none}
-.ba-bar span{flex:1;min-width:0}
-.ba-bar .ba-btn{height:38px;padding:0 14px;font-size:14px}
-.ba-bar .ba-x{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
-@media (min-width:761px){.ba-bar{display:none}}
-@media (max-width:760px){.ba-nav{display:none}.ba-top .ba-btn{height:38px;padding:0 14px;font-size:14px}.ba-card{grid-template-columns:1fr;padding:18px}.ba-face{width:52px;height:52px}.ba-face img{width:47px;height:47px}.ba-card .ba-btn{flex:1}}
-@media (prefers-reduced-motion:reduce){.ba-bar{transition:none}.ba-btn{transition:none}}
+html.bm-artikel body{background:#ebe4d8 radial-gradient(rgba(0,0,0,.3) 1.3px,transparent 1.7px) 0 0/22px 22px!important;color:#0a0a0a}
+html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display:none!important}
+.lp-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:16px max(20px,calc((100vw - 1500px)/2));font-family:Geist,system-ui,sans-serif;transition:background .25s,box-shadow .25s}
+.lp-top.sc{background:rgba(235,228,216,.86);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 10px 30px -22px rgba(60,40,10,.45)}
+.lp-brand{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:#0a0a0a;font:850 19px/1 Geist,system-ui,sans-serif;letter-spacing:-.025em}
+.lp-brand img{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+.lp-nav{flex:1;min-width:0;display:flex;gap:10px}
+.lp-tn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 18px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 18px/1 Geist,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12),0 12px 24px -16px rgba(0,0,0,.5);transition:transform .18s cubic-bezier(.16,1,.3,1),filter .18s;position:relative;overflow:hidden}
+.lp-tn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%);transform:translateX(-120%);transition:transform .7s}
+.lp-tn:hover{transform:translateY(-2px);filter:brightness(1.06)}.lp-tn:hover::after{transform:translateX(120%)}
+.lp-tn .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.2)}
+.lp-tutor{background:linear-gradient(110deg,#1a5fc4,#1f6fe0 38%,#2a7fe8 72%,#7bb0f1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 2.5px #fff,0 0 0 4.5px #1a5fc4,0 14px 26px -14px #1a5fc4}
+.lp-tf{width:44px;height:44px;border-radius:50%;background:#fff;flex:none;overflow:hidden;margin-left:-8px}
+.lp-tf .face{width:100%;height:100%}
+.lp-or{background:linear-gradient(110deg,#c2500f,#e0681f 40%,#f39b52)}
+.lp-li{background:linear-gradient(110deg,#4a30b0,#6a4ee0 42%,#9b7cf0)}
+.lp-gr{background:linear-gradient(110deg,#0d6b38,#179a52 45%,#4cc38a)}
+.lp-xls{width:26px;height:26px;background:#fff;border-radius:7px;padding:2px}
+.lp-new{font:800 11px/1 Geist,sans-serif;letter-spacing:.06em;background:#fff;color:#0d6b38;padding:5px 8px;border-radius:999px}
+.lp-cta{flex:none;display:inline-flex;align-items:center;height:52px;padding:0 22px;border-radius:999px;background:#fff;color:#1a5fc4!important;text-decoration:none!important;font:800 16px/1 Geist,sans-serif;box-shadow:0 0 0 1.5px rgba(26,95,196,.25),0 12px 24px -16px rgba(26,95,196,.6);transition:transform .18s}
+.lp-cta:hover{transform:translateY(-2px)}
+.lp-wrap{display:grid;grid-template-columns:minmax(360px,430px) minmax(0,1fr);gap:30px;max-width:1500px;margin:6px auto 60px;padding:0 max(20px,calc((100vw - 1500px)/2));align-items:start;font-family:Geist,system-ui,sans-serif}
+.lp-side{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:2px;max-height:calc(100vh - 110px)}
+.lp-for{margin:0;font:900 28px/1.05 Geist,sans-serif;letter-spacing:-.035em;text-align:center}.lp-for span{color:#6f6a62}
+.lp-face{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
+.lp-face .face{width:100%;height:100%}
+.lp-bub{position:relative;width:100%;background:#fff;border-radius:24px;padding:16px 20px;text-align:center;box-shadow:0 20px 40px -26px rgba(60,40,10,.55)}
+.lp-bub::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:4px}
+.lp-bub b{display:block;font:800 19px/1.25 Geist,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
+.lp-bub span{display:block;color:#52525b;font-size:15px;line-height:1.45}
+.lp-bub .lp-gpt{display:inline-flex;width:auto;color:#fff;font-size:12px;line-height:1;align-items:center;gap:6px;margin-bottom:10px;padding:5px 11px;border-radius:999px;background:#0a0a0a;color:#fff;font:700 12px/1 Geist,sans-serif;letter-spacing:.02em}
+.lp-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border-radius:20px;color:#fff!important;text-decoration:none!important;font:850 18px/1 Geist,sans-serif;letter-spacing:-.01em;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 30px -16px #1a5fc4;position:relative;overflow:hidden;transition:transform .18s}
+.lp-go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 45%,transparent 60%);animation:lpShine 3.4s ease-in-out infinite}
+.lp-go:hover{transform:translateY(-2px)}
+.lp-go svg{width:20px;height:20px}
+@keyframes lpShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.lp-free{margin:-4px 0 0;color:#6f6a62;font-size:13.5px;text-align:center}.lp-free b{color:#0a0a0a}
+.lp-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.lp-card{display:flex;flex-direction:column;gap:5px;padding:13px 14px;border-radius:20px;background:#fff;text-decoration:none!important;color:#0a0a0a!important;border:1.5px solid #e4dcf8;box-shadow:0 16px 30px -24px rgba(60,40,10,.6);transition:transform .18s,box-shadow .18s;position:relative}
+.lp-card:hover{transform:translateY(-3px);box-shadow:0 22px 34px -22px rgba(60,40,10,.6)}
+.lp-card.k{border-color:#cdeee9}
+.lp-ci{display:grid;place-items:center;width:36px;height:36px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#6a4ee0,#9b7cf0)}
+.lp-card.k .lp-ci{background:linear-gradient(135deg,#0f9b8e,#36c2b2)}
+.lp-ci .ico{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-card b{font:800 15.5px/1.25 Geist,sans-serif;color:#4a30b0}.lp-card.k b{color:#0b7a70}
+.lp-card small{color:#71717a;font-size:13px;line-height:1.4}
+.lp-ask{display:flex;align-items:center;gap:8px;width:100%;padding:8px 8px 8px 18px;border-radius:999px;background:#fff;box-shadow:0 16px 30px -22px rgba(60,40,10,.6);border:1.5px solid #e7e1d6}
+.lp-ask input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 15.5px/1.3 Geist,sans-serif;color:#0a0a0a}
+.lp-ask button{flex:none;height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:800 15px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6)}
+.lp-tafel{min-width:0;background:#fff;border-radius:28px;box-shadow:0 30px 60px -34px rgba(60,40,10,.55),0 0 0 1px rgba(0,0,0,.04);overflow:hidden}
+.lp-tbar{display:flex;align-items:center;gap:12px;padding:14px 18px 14px 22px;border-bottom:1px solid #f0ece4;background:linear-gradient(#fff,#fdfbf8)}
+.lp-tbar>svg{width:22px;height:22px;flex:none;stroke:#0a0a0a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-tbar b{flex:1;min-width:0;font:750 16px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-zeig{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 15px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6);box-shadow:0 10px 20px -12px #1a5fc4}
+.lp-zeig svg{width:14px;height:14px}
+.lp-tafel .seo-art{max-width:none!important;margin:0!important;padding:26px clamp(20px,3.4vw,46px) 40px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.lp-test{margin:26px 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f3efff,#faf8ff 55%,#fff);border:2px solid #d9cffb;box-shadow:0 18px 40px -30px rgba(74,48,176,.6)}
+.lp-test .lp-th{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
+.lp-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:linear-gradient(110deg,#4a30b0,#6a4ee0);color:#fff;font:800 11.5px/1 Geist,sans-serif;letter-spacing:.08em}
+.lp-test h3{flex:1 1 100%;margin:0!important;font:850 23px/1.2 Geist,sans-serif!important;letter-spacing:-.025em;color:#1c1340}
+.lp-test .lp-th small{color:#6b6390;font-size:14px}
+.lp-q{padding:14px 0;border-top:1px solid #e6defd}
+.lp-q p.lp-qt{margin:0 0 10px!important;font:650 16px/1.45 Geist,sans-serif;color:#0a0a0a}
+.lp-os{display:grid;gap:8px}
+.lp-o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid #e4e4e7;background:#fff;cursor:pointer;font:500 15.5px/1.35 Geist,sans-serif;color:#0a0a0a;transition:border-color .15s,background .15s,transform .15s}
+.lp-o:hover:not(:disabled){border-color:#6a4ee0;transform:translateX(2px)}
+.lp-o .k{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#f4f4f5;font:800 13px/1 Geist,sans-serif;color:#52525b}
+.lp-o.on{border-color:#6a4ee0;background:#f3efff}.lp-o.on .k{background:#6a4ee0;color:#fff}
+.lp-o.ok{border-color:#1f7a45;background:#e7f6ec}.lp-o.ok .k{background:#1f7a45;color:#fff}
+.lp-o.no{border-color:#b42318;background:#fdecec}.lp-o.no .k{background:#b42318;color:#fff}
+.lp-o.hid{filter:blur(0);background:#f6f3ff;border-color:#d9cffb}.lp-o.hid .k{background:#bdb0f3;color:#fff}
+.lp-o:disabled{cursor:default}
+.lp-why{margin:10px 0 0!important;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #ece7fd;color:#3f3f46;font-size:15px;line-height:1.55}
+.lp-why.blur{filter:blur(5px);user-select:none;pointer-events:none}
+.lp-cf{display:flex;justify-content:flex-end;padding-top:10px}.lp-cf[hidden],.lp-sum[hidden]{display:none!important}
+.lp-check{height:52px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:850 16px/1 Geist,sans-serif;background:linear-gradient(110deg,#4a30b0,#6a4ee0 55%,#9b7cf0);box-shadow:0 14px 26px -14px #4a30b0}
+.lp-check:disabled{opacity:.45;cursor:default;box-shadow:none}
+.lp-sum{margin-top:16px;padding:18px;border-radius:20px;background:#fff;border:1.5px solid #d9cffb;text-align:center}
+.lp-score{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 6px!important}
+.lp-ring{--p:0;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#6a4ee0 calc(var(--p)*1%),#ece7fd 0);font:900 22px/1 Geist,sans-serif;color:#1c1340;position:relative}
+.lp-ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}.lp-ring span{position:relative}
+.lp-score b{font:850 20px/1.25 Geist,sans-serif;text-align:left;letter-spacing:-.02em}
+.lp-sum p{margin:6px 0 14px!important;color:#52525b;font-size:15px;line-height:1.5}
+.lp-unlock{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:850 17px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:0 16px 30px -14px #1a5fc4;position:relative;overflow:hidden}
+.lp-unlock::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 45%,transparent 60%);animation:lpShine 3s ease-in-out infinite}
+.lp-unlock svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.lp-sum small{display:block;margin-top:10px;color:#71717a;font-size:13px}
+.lp-next{display:inline-flex;margin-top:12px;font:800 15px/1 Geist,sans-serif;color:#4a30b0!important}
+.lp-mob{display:none}
+.lp-top *,.lp-wrap *,.lp-top,.lp-wrap{box-sizing:border-box}
+.lp-go svg,.lp-zeig svg,.lp-unlock svg{display:inline-block;flex:none}
+.lp-go,.lp-zeig,.lp-unlock{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important}.lp-zeig{display:inline-flex!important}
+.seo-art section.lp-test{margin:26px 0;padding:22px}
+.seo-art .lp-mob{margin:16px 0 18px}
+@media (max-width:1099px){
+ .lp-top{gap:10px;padding:10px 12px}
+ .lp-brand b,.lp-cta{display:none}.lp-brand img{width:38px;height:38px}
+ .lp-nav{overflow-x:auto;scrollbar-width:none;gap:8px;padding:4px 2px 6px}.lp-nav::-webkit-scrollbar{display:none}
+ .lp-tn{flex:0 0 auto;height:46px;font-size:15px;padding:0 14px;gap:8px}.lp-tf{width:34px;height:34px;margin-left:-6px}.lp-tn .lp-ib{width:28px;height:28px;border-radius:9px}.lp-tn .ico{width:19px;height:19px}.lp-new{display:none}
+ .lp-tutor{margin-left:5px}
+ .lp-wrap{grid-template-columns:1fr;padding:0 10px;margin-top:4px;gap:0}
+ .lp-side{display:none}
+ .lp-tafel{border-radius:24px}
+ .lp-tbar{padding:10px 12px 10px 16px}.lp-zeig{height:38px;padding:0 14px;font-size:14px}
+ .lp-mob{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+ .lp-mob .lp-mrow{display:flex;align-items:center;gap:12px}
+ .lp-mob .lp-face{width:68px;height:68px;flex:none}
+ .lp-mob .lp-bub{text-align:left;padding:14px 16px;border:1.5px solid #ece6db;box-shadow:none}
+ .lp-mob .lp-bub::before{top:50%;left:-9px;transform:translateY(-50%) rotate(45deg);border-left:1.5px solid #ece6db;border-bottom:1.5px solid #ece6db}
+ .lp-mob .lp-bub b{font-size:17px}.lp-mob .lp-bub span{font-size:14.5px}
+ .lp-test{margin:20px -6px;padding:18px 14px}.lp-test h3{font-size:20px!important}
+}
+@media (prefers-reduced-motion:reduce){.lp-go::after,.lp-unlock::after{animation:none}.lp-tn,.lp-card,.lp-go{transition:none}}
 `;
 
 export function mountArtikel(lp) {
   const art = document.getElementById('seo-art');
-  if (!art || document.querySelector('.ba-top')) return;
+  if (!art || document.querySelector('.lp-top')) return;
   const slug = lp.slug || '', thema = lp.thema || slug || 'bwl';
-  const name = String(lp.title || '').split(/[:|–]/)[0].trim() || (art.querySelector('h1') || {}).textContent || 'BWL';
-  const base = `/?thema=${encodeURIComponent(thema)}&utm_source=seo&utm_medium=lernen&utm_campaign=${encodeURIComponent(slug)}`;
+  const full = String(lp.title || '').split(/[:|–]/)[0].trim() || (art.querySelector('h1') || {}).textContent || 'BWL';
+  // Thema ohne Anhängsel („Abschreibung Übungen mit Lösungen“ → „Abschreibung“)
+  const name = full.replace(/\s+(Übungen|Aufgaben|Klausuraufgaben|Klausur)\b.*$/i, '').replace(/\s+(einfach erklärt|berechnen|erklärt|lernen)\b.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || full;
+  const marie = PERSONA() === 'marie', who = marie ? 'Marie' : 'Max';
+  const q0 = location.search;
+  const gpt = /[?&]utm_source=[^&]*(chatgpt|openai)/i.test(q0) || /chatgpt\.com|openai\.com/i.test(document.referrer || '');
+  const src = gpt ? 'chatgpt' : 'seo';
+  const U = w => `utm_source=${src}&utm_medium=lernen&utm_campaign=${encodeURIComponent(slug)}-${w}`;
+  const base = w => `/?thema=${encodeURIComponent(thema)}&${U(w)}`;
+  const app = (route, w) => `/?${U(w)}#/app/${route}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   document.body.style.overflow = '';
   tr('Lernseite geöffnet', slug);
-  const link = (cls, href, txt, k) => `<a class="${cls}" href="${href}" rel="nofollow" data-ba="${k}">${txt}</a>`;
+  if (gpt) tr('Lernseite ChatGPT', slug);
 
-  // Oben: schlanke Leiste
-  const top = document.createElement('header'); top.className = 'ba-top';
-  top.innerHTML = `<a class="ba-logo" href="/"><img src="/tutor/img/max-fav-96.png" alt="" width="30" height="30">BWL Max</a><span class="ba-sp"></span>
-    <nav class="ba-nav" aria-label="Bereiche"><a href="/lernen">Alle Themen</a><a href="/tools/excel-vorlagen">Excel-Vorlagen</a><a href="/rechner/statistik-rechner">Rechner</a></nav>
-    ${link('ba-btn sm', base + '-leiste', 'Mit Max lernen', 'leiste')}`;
+  // ---------- Kopfleiste wie in der App ----------
+  const top = document.createElement('header'); top.className = 'lp-top';
+  const ib = n => `<span class="lp-ib">${ico(n)}</span>`;
+  top.innerHTML = `<a class="lp-brand" href="/" aria-label="BWL Max Startseite"><img src="/tutor/img/max-fav-96.png?v=20" alt="" width="42" height="42"><b>BWL Max</b></a>
+    <nav class="lp-nav" aria-label="Bereiche">
+      <a class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-tf"></span>Tutor</a>
+      <a class="lp-tn lp-or" href="${app('klausuren', 'nav')}" data-lp="nav-klausuren">${ib('exam')}Meine Klausuren</a>
+      <a class="lp-tn lp-li" href="${app('ueben', 'nav')}" data-lp="nav-lernen">${ib('brain')}Lernen &amp; Bibliothek</a>
+      <a class="lp-tn lp-gr" href="${app('tools', 'nav')}" data-lp="nav-excel">${ib('sheet')}Excel-Tools ${XLS}<span class="lp-new">NEU</span></a>
+    </nav>
+    <a class="lp-cta" href="/?konto=1&${U('konto')}#/app/tutor" data-lp="nav-konto">Kostenlos starten</a>`;
   document.body.prepend(top);
+  const onSc = () => top.classList.toggle('sc', scrollY > 8); addEventListener('scroll', onSc, { passive: true }); onSc();
 
-  // Nach der Kurzfassung (sonst nach dem ersten Abschnitt): Max erklärt live an der Tafel
-  const card = document.createElement('aside'); card.className = 'ba-card'; card.setAttribute('aria-label', 'Mit Max weiterlernen');
-  card.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="58" height="58"></div>
-    <div><h3>Lieber live erklärt bekommen?</h3><p>Max erklärt dir „${esc(name)}“ Schritt für Schritt an der Tafel, mit Beispiel und deinen Rückfragen. Danach prüft dich ein Mini-Check, ob es sitzt.</p>
-    <ul class="ba-pts"><li>kostenlos</li><li>ohne Anmeldung starten</li><li>in 10 Sekunden da</li></ul></div>
-    <div class="ba-row">${link('ba-btn', base + '-karte', 'Mit Max an der Tafel lernen', 'tafel')}${link('ba-btn ghost', base + '-karte&ziel=quiz', 'Klausurfragen üben', 'quiz1')}</div>`;
-  const anker = art.querySelector('.ln-kurz') || art.querySelector('.lg-toc') || art.querySelector('h2');
-  if (anker) (anker.closest('section') && anker.closest('section') !== art ? anker.closest('section') : anker).after(card);
+  // ---------- Links: Max/Marie, Karten, Frag Max ----------
+  const hi = gpt ? `Von ChatGPT hier? Gute Wahl.` : `Moin! „${esc(name)}“ – das kriegen wir hin.`;
+  const sub = gpt ? `ChatGPT gibt dir Text. Ich rechne dir „${esc(name)}“ an der Tafel vor, Schritt für Schritt, und du kannst jederzeit nachfragen.`
+    : `Ich erkläre dir das Thema an der Tafel, Schritt für Schritt mit Beispiel. Danach prüfe ich, ob es für die Klausur sitzt.`;
+  const cards = `<div class="lp-cards">
+      <a class="lp-card" href="/?thema=${encodeURIComponent(thema)}&ziel=quiz&${U('quiz')}" data-lp="karte-quiz"><span class="lp-ci">${ico('exam')}</span><b>Klausurfragen zu ${esc(name)}</b><small>Auf Klausurniveau, mit Musterlösung</small></a>
+      <a class="lp-card k" href="/?thema=${encodeURIComponent(thema)}&ziel=karten&${U('karten')}" data-lp="karte-karten"><span class="lp-ci">${ico('cards')}</span><b>Karteikarten &amp; Podcast</b><small>Zum Wiederholen, in Sekunden fertig</small></a>
+    </div>`;
+  const goBtn = w => `<a class="lp-go" href="${base(w)}" data-lp="${w}">${PLAY}Mit ${who} an der Tafel lernen</a>`;
+  const free = '<p class="lp-free"><b>Kostenlos</b> · ohne Anmeldung starten · in 10 Sekunden da</p>';
+  const ask = `<form class="lp-ask" data-lp="frag"><input type="text" maxlength="300" placeholder="z. B. Erklär mir ${esc(name)} an einem Beispiel" aria-label="Frag ${who}"><button type="submit">Frag ${who}</button></form>`;
+  const side = document.createElement('aside'); side.className = 'lp-side'; side.setAttribute('aria-label', `Mit ${who} lernen`);
+  side.innerHTML = `<h2 class="lp-for">Für BWL- &amp; Wiwi-<span>Studenten.</span></h2><div class="lp-face"></div>
+    <div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div>${goBtn('links')}${free}${cards}${ask}`;
 
-  // Nach dem Mini-Quiz (sonst vor den häufigen Fragen): echte Klausurfragen
-  const h2s = [...art.querySelectorAll('h2')];
-  const quizH = h2s.find(h => /mini-quiz|teste dich/i.test(h.textContent)), faqH = h2s.find(h => /häufige fragen|faq/i.test(h.textContent));
-  const q = document.createElement('aside'); q.className = 'ba-card q'; q.setAttribute('aria-label', 'Klausurfragen üben');
-  q.innerHTML = `<div class="ba-face"><img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="58" height="58"></div>
-    <div><h3>Lust auf mehr? Probier die echten Klausurfragen.</h3><p>Aufgaben zu „${esc(name)}“ auf Klausurniveau, mit Lösungsweg. Liegst du daneben, erklärt Max dir genau deinen Fehler.</p>
-    <ul class="ba-pts"><li>mit Lösungsweg</li><li>Fehler erklärt</li><li>Fortschritt wird gespeichert</li></ul></div>
-    <div class="ba-row">${link('ba-btn', base + '-quiz&ziel=quiz', 'Klausurfragen starten', 'quiz2')}</div>`;
-  const nachQuiz = quizH ? (() => { let n = quizH, last = quizH; while ((n = n.nextElementSibling) && n.tagName !== 'H2') last = n; return last; })() : null;
-  if (nachQuiz) nachQuiz.after(q); else if (faqH) faqH.before(q); else art.append(q);
+  // ---------- Rechts: der Erklärtext als Tafel ----------
+  const wrap = document.createElement('div'); wrap.className = 'lp-wrap';
+  const tafel = document.createElement('main'); tafel.className = 'lp-tafel';
+  tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a></div><div class="lp-tbody"></div>`;
+  art.before(wrap); wrap.append(side, tafel); tafel.querySelector('.lp-tbody').append(art);
 
-  // Handy: kleine Leiste unten, sobald man liest (wegklickbar, kommt in dieser Sitzung nicht wieder)
-  let weg = false; try { weg = sessionStorage.getItem('ba.bar') === '1'; } catch (e) {}
-  if (!weg) {
-    const bar = document.createElement('div'); bar.className = 'ba-bar'; bar.setAttribute('role', 'complementary');
-    bar.innerHTML = `<img src="/tutor/img/max-face-logo.png" srcset="/tutor/img/max-face-hd.webp?v=1 2x" alt="" width="34" height="34"><span>Max erklärt dir „${esc(name)}“ an der Tafel</span>${link('ba-btn', base + '-bar', 'Los', 'bar')}<button class="ba-x" type="button" aria-label="Schließen">×</button>`;
-    document.body.append(bar);
-    bar.querySelector('.ba-x').addEventListener('click', () => { bar.remove(); try { sessionStorage.setItem('ba.bar', '1'); } catch (e) {} });
-    const chk = () => { const h = document.documentElement.scrollHeight - innerHeight; const p = h > 0 ? scrollY / h : 0; bar.classList.toggle('on', p > 0.18 && p < 0.92); };
-    addEventListener('scroll', chk, { passive: true }); chk();
-  }
-  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-ba]'); if (a) tr('Lernseite Karte', slug + ':' + a.dataset.ba); });
+  // Handy: Max/Marie und der Start-Knopf direkt unter der Kurzfassung (dort, wo man ohne Scrollen hinschaut)
+  const mob = document.createElement('div'); mob.className = 'lp-mob';
+  mob.innerHTML = `<div class="lp-mrow"><div class="lp-face"></div><div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div></div>${goBtn('handy')}${free}`;
+  const kurz = art.querySelector('.ln-kurz'), meta = art.querySelector('.ln-meta');
+  (art.querySelector('h1') || meta || kurz).after(mob);
+
+  // ---------- Probeklausur (aus dem Mini-Quiz der Seite) ----------
+  probe(art, { slug, thema, name, who, U, after: kurz || mob });
+  // Karten und „Frag Max“ am Handy nach der Probeklausur
+  const mob2 = document.createElement('div'); mob2.className = 'lp-mob'; mob2.innerHTML = cards + ask;
+  (art.querySelector('.lp-test') || mob).after(mob2);
+
+  // Gesichter: lebendig, in der gewählten Persona
+  document.querySelectorAll('.lp-face, .lp-tf').forEach(el => { try { face(el, { follow: !el.classList.contains('lp-tf') }); } catch (e) { const t = tutorFace(); el.innerHTML = `<img src="${t.src}" alt="" style="width:100%;height:100%">`; } });
+
+  // Frag Max: Frage mitnehmen in die App, dort antwortet Max sofort an der Tafel
+  document.querySelectorAll('.lp-ask').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault(); const v = f.querySelector('input').value.trim();
+    ls.set('tutor.pendingAsk', v ? `${v} (Thema: ${name})` : `Erklär mir „${name}“ von Grund auf – mit Beispiel an der Tafel.`);
+    tr('Lernseite Karte', slug + ':frag'); location.href = `/?${U('frag')}#/app/tutor`;
+  }));
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('[data-lp]'); if (a && a.tagName === 'A') tr('Lernseite Karte', slug + ':' + a.dataset.lp); });
+
+  // Unten rechts: Lexikon und Taschenrechner (wie in der App)
+  import('./dock.js').then(m => m.mountDock()).catch(() => {});
+}
+
+function probe(art, { slug, thema, name, who, U, after }) {
+  const sec = art.querySelector('.ln-quiz') && art.querySelector('.ln-quiz').closest('section');
+  const raw = [...art.querySelectorAll('.ln-quiz .ln-q')].map(el => ({
+    q: (el.querySelector('p.q') || {}).innerHTML || '', r: +el.dataset.r,
+    o: [...el.querySelectorAll('ol > li')].map(li => li.innerHTML),
+    e: (el.querySelector('details p.e') || {}).innerHTML || ''
+  })).filter(x => x.q && x.o.length > 1);
+  if (!raw.length) return;
+  const box = document.createElement('section'); box.className = 'lp-test'; box.id = 'probetest'; box.setAttribute('aria-label', 'Probeklausur');
+  box.innerHTML = `<div class="lp-th"><span class="lp-tag">${LOCK.replace('<svg', '<svg width="12" height="12" style="stroke:#fff;fill:none;stroke-width:2.4"')} PROBEKLAUSUR</span><small>${raw.length} Aufgaben · 60 Sekunden · Ergebnis sofort</small><h3>Wärst du bei „${esc(name)}“ klausurbereit?</h3></div>`
+    + raw.map((x, i) => `<div class="lp-q" data-r="${x.r}"><p class="lp-qt">${x.q.replace(/^\s*\d+\.\s*/, `<b>${i + 1}.</b> `)}</p><div class="lp-os">${x.o.map((o, j) => `<button class="lp-o" type="button"><span class="k">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div class="lp-why" hidden>${x.e}</div></div>`).join('')
+    + '<div class="lp-cf"><button class="lp-check" type="button" disabled>Auswerten</button></div><div class="lp-sum" hidden></div>';
+  after.after(box);
+  // Das alte Mini-Quiz mit offenen Lösungen fällt weg – die Probeklausur ersetzt es (Inhaltsverzeichnis zeigt dorthin)
+  if (sec) sec.remove();
+  art.querySelectorAll('a[href="#quiz"]').forEach(a => { a.setAttribute('href', '#probetest'); a.textContent = 'Probeklausur: ' + raw.length + ' Aufgaben'; });
+
+  const qs = [...box.querySelectorAll('.lp-q')].map(el => ({ el, r: +el.dataset.r, pick: -1, btns: [...el.querySelectorAll('.lp-o')], why: el.querySelector('.lp-why') }));
+  const go = box.querySelector('.lp-check'), sum = box.querySelector('.lp-sum');
+  const acc = () => { try { return JSON.parse(localStorage.getItem('tutor.account') || 'null'); } catch (e) { return null; } };
+  let started = false;
+  qs.forEach(q => q.btns.forEach((b, i) => b.addEventListener('click', () => {
+    if (box.classList.contains('done')) return;
+    if (!started) { started = true; tr('Lernseite Karte', slug + ':probe-start'); }
+    q.pick = i; q.btns.forEach((x, j) => x.classList.toggle('on', j === i));
+    go.disabled = qs.some(x => x.pick < 0);
+  })));
+  const reveal = () => {
+    box.classList.add('open');
+    qs.forEach(q => {
+      q.btns.forEach(b => b.classList.remove('ok', 'no', 'hid', 'on'));
+      q.btns[q.pick].classList.add(q.pick === q.r ? 'ok' : 'no'); q.btns[q.r].classList.add('ok');
+      q.why.hidden = false; q.why.classList.remove('blur');
+    });
+    sum.querySelectorAll('.lp-lock').forEach(x => x.remove());
+    const a = document.createElement('a'); a.className = 'lp-next'; a.href = `/?thema=${encodeURIComponent(thema)}&ziel=quiz&${U('probe-weiter')}`;
+    a.textContent = 'Weiter mit echten Klausuraufgaben →'; sum.append(a);
+  };
+  const result = () => {
+    if (box.classList.contains('done')) return;
+    box.classList.add('done');
+    const n = qs.length, score = qs.filter(q => q.pick === q.r).length;
+    tr('Lernseite Karte', `${slug}:probe-${score}/${n}`);
+    qs.forEach(q => { q.btns.forEach(b => { b.disabled = true; b.classList.remove('on'); }); q.btns[q.pick].classList.add('hid'); q.why.hidden = false; q.why.classList.add('blur'); });
+    go.parentElement.hidden = true;
+    const msg = score === n ? 'Stark. Alles richtig – fast.' : score === n - 1 ? 'Knapp. Eine hat dich erwischt.' : score ? 'Da geht noch was.' : 'Gut, dass das jetzt passiert und nicht in der Klausur.';
+    sum.innerHTML = `<div class="lp-score"><span class="lp-ring" style="--p:${Math.round(score / n * 100)}"><span>${score}/${n}</span></span><b>${score} von ${n} richtig.<br>${msg}</b></div>`;
+    sum.hidden = false;
+    if (acc()) { reveal(); return; }
+    sum.insertAdjacentHTML('beforeend', `<p class="lp-lock">Welche Antwort falsch war, die richtige Lösung und den kompletten Lösungsweg siehst du mit deinem kostenlosen Konto. Mit Google in zwei Klicks – du bleibst auf dieser Seite.</p>
+      <button class="lp-unlock lp-lock" type="button">${LOCK}Auflösung freischalten – kostenlos</button><small class="lp-lock">Kostenlos · kein Abo · keine Kreditkarte</small>`);
+    sum.querySelector('.lp-unlock').addEventListener('click', async () => {
+      tr('Lernseite Karte', slug + ':probe-frei');
+      try {
+        const m = await import('./account.js');
+        await m.openAuth({ registerTitle: 'Auflösung freischalten', loginTitle: 'Willkommen zurück', registerSub: `Kostenlos mit Google – dann siehst du sofort, welche richtig war und warum. ${who} erklärt dir danach jeden Fehler.`, why: 'Lernseite Probeklausur', strong: true });
+      } catch (e) {}
+      if (acc()) { tr('Lernseite Karte', slug + ':probe-angemeldet'); reveal(); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
+    });
+  };
+  go.addEventListener('click', result);
 }
