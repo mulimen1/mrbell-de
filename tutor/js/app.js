@@ -200,8 +200,9 @@ function buildShell() {
   document.documentElement.classList.remove('tb-hide'); ls.set('tutor.tbHide', 0);
   const main = h('div', { class: 'main' }, h('div', { class: 'topbar' }, sideBtn, topnav, fsBtn, palBtn, mActs, topset, tcorner), docbar, view);
   const bbar = bottomBar(() => app);
-  const app = h('div', { class: 'app' + (ls.get('tutor.sideClosed', false) ? ' side-closed' : '') }, side, main, bbar);
-  function setSide(open) { app.classList.toggle('side-closed', !open); ls.set('tutor.sideClosed', !open); sideBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  // Linke Leiste: standardmäßig zu – sie öffnet sich nur, wenn man sie selbst aufmacht (dann bleibt sie offen, bis man sie schließt)
+  const app = h('div', { class: 'app' + (ls.get('tutor.sideOpenManual', false) === true ? '' : ' side-closed') }, side, main, bbar);
+  function setSide(open) { app.classList.toggle('side-closed', !open); ls.set('tutor.sideOpenManual', !!open); sideBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key === '\\' && location.hash.startsWith('#/app')) { e.preventDefault(); if (isMob()) app.classList.toggle('sideopen'); else setSide(app.classList.contains('side-closed')); } });
   app.addEventListener('click', e => { if (app.classList.contains('sideopen') && !e.target.closest('.side') && !e.target.closest('.side-tog') && !e.target.closest('.bb-side') && !e.target.closest('.m-tools')) app.classList.remove('sideopen'); });
   root.replaceChildren(app);
@@ -345,7 +346,9 @@ export async function mountApp(parts) {
     let th = ''; try { th = sessionStorage.getItem('tutor.lastTopic') || (landingTopic() || {}).name || ''; } catch (e) {}
     const pk = (prevHash.match(/^#\/app\/([^/?]+)/) || [])[1];
     const back = (!pk || pk === 'tutor') && th && th !== 'BWL' ? { label: L(`Zurück zu ${th}`, `Back to ${th}`), href: '#/app/tutor' } : pk === 'tutor' && th && th !== 'BWL' ? { label: L(`Zurück zu ${th}`, `Back to ${th}`), href: prevHash } : pk && NM[pk] ? { label: L('Zurück ', 'Back ') + NM[pk], href: prevHash } : { label: L('Zurück zum Tutor', 'Back to the tutor'), href: '#/app/tutor' };
-    import('./roomlock.js').then(m => m.lockArea({ t: A.t, s: A.s, back })).catch(() => {});
+    let lpb = null; try { lpb = JSON.parse(sessionStorage.getItem('tutor.lpBack') || 'null'); } catch (e) {}
+    const back2 = lpb && /^\/lernen\/[a-z0-9-]+$/.test(lpb.href) ? { label: L(`Zurück zu ${lpb.name}`, `Back to ${lpb.name}`), href: lpb.href } : back;
+    import('./roomlock.js').then(m => m.lockArea({ t: A.t, s: A.s, back: back2 })).catch(() => {});
   }
   // Aus „Lernen“ gekommen? Dann gibt’s oben „← Lernen“ – bis man woanders hin wechselt
   let bkTools = false; try { bkTools = sessionStorage.getItem('tutor.backTo') === 'tools'; } catch (e) {}
@@ -929,6 +932,8 @@ function authFor(a, b) {
 }
 // Auf Google-Anzeigen- und Lernseiten führt „Tutor“ weg von der Themen-Tafel in den richtigen Tutorbereich; Gäste melden sich dort an
 function tutorFromAd(e) {
+  // Von einer Lernseite gekommen: „Tutor“ führt genau dorthin zurück, wo man gelandet ist
+  try { const lb = JSON.parse(sessionStorage.getItem('tutor.lpBack') || 'null'); if (lb && /^\/lernen\/[a-z0-9-]+$/.test(lb.href) && !e.metaKey && !e.ctrlKey) { e.preventDefault(); location.href = lb.href; return; } } catch (x) {}
   if (!(adsLanding() || window.BM_LP) || e.metaKey || e.ctrlKey) return;
   e.preventDefault();
   try { sessionStorage.removeItem('tutor.topicHead'); } catch (x) {}

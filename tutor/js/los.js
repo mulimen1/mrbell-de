@@ -32,7 +32,7 @@ const TIER_OF = {
 export const tierOf = (slot, id) => { const k = slot + ':' + id; for (const [t, xs] of Object.entries(TIER_OF)) if (xs.includes(k)) return TIERS.find(x => x.k === t); return TIERS[0]; };
 // Chancen je Stufe (Azubi, Junior, Manager, Vorstand, Unicorn) nach Anzahl richtiger Antworten
 export const CHANCE = { 1: [70, 24, 5, 1, 0], 2: [52, 32, 12, 3, 1], 3: [36, 34, 20, 8, 2], 4: [22, 32, 28, 14, 4], 5: [10, 26, 32, 22, 10] };
-const FREE = { style: ['std'], hair: ['blond'], head: ['none', 'santa'], eyes: ['none'], neck: ['none'], top: ['auto'], shirt: ['none'] };
+const FREE = { style: ['std'], hair: ['blond'], head: ['none', 'santa'], eyes: ['none'], neck: ['none'], face: ['none'], top: ['auto'], shirt: ['none'] };
 
 export const owned = () => ls.get(OWN, []) || [];
 export const owns = (slot, id) => owned().includes(slot + ':' + id);

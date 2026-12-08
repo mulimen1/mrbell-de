@@ -7251,7 +7251,11 @@ html:root[data-nv] #landing .hero .featrow { margin-top: 30px !important; }
 html:root .room .rm-tbub span, html:root .room.rm-tools-mode .rm-tbub span { font-size: 19px !important; line-height: 1.5 !important; color: #3d3d45 !important; }
 @media (max-width: 760px) { html:root .room .rm-tbub span, html:root .room.rm-tools-mode .rm-tbub span { font-size: 16.5px !important; } }
 /* Popups: kein Schließen-X mehr – zu geht's per Klick daneben oder Esc */
-html:root :is(.modal > .mx, .lclose, .m-rl-x, .lmx-x, .kg-x, .cb-x, .hn-x, .mt2x) { display: none !important; }
+html:root :is(.modal > .mx, .m-rl-x, .kg-x, .cb-x, .hn-x, .mt2x) { display: none !important; }
+/* Anmelde-Fenster: immer ein dezentes X oben rechts (die Seite dahinter ist frei). Gesperrte Bereiche haben stattdessen „Zurück zu …“ */
+html:root .modal.login > .lclose, html:root .lmx-x { display: grid !important; place-items: center; position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--mute, #71717a); cursor: pointer; z-index: 3; transition: background .15s, color .15s; }
+html:root .modal.login > .lclose:hover, html:root .lmx-x:hover { background: color-mix(in srgb, var(--ink, #0a0a0a) 8%, transparent); color: var(--ink, #0a0a0a); }
+html:root .modal.login > .lclose svg, html:root .lmx-x svg { width: 18px; height: 18px; }
 /* Punkt-Überschriften überall: farbiges Verlaufs-Quadrat vor Abschnittstiteln, Farbe nach Bereich */
 html:root { --sqa: #5aa2f7; --sqb: #1a5fc4; }
 html:root[data-area="faecher"] { --sqa: #f39b52; --sqb: #d9601c; }

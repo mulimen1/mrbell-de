@@ -323,6 +323,8 @@ async function route() {
       else onAccount(acc => { if (acc && localStorage.getItem('bm.lmBack')) { localStorage.removeItem('bm.lmBack'); setTimeout(() => { location.href = lb.u; }, 500); } });
     }
   } catch (e) {}
+  // Von einer Lernseite in ein Lerntool (Karteikarten, Quiz …): Thema ist dort schon als Stoff gewählt, „Zurück“ führt auf die Lernseite
+  try { const sp0 = new URLSearchParams(location.search), lt = sp0.get('lpthema'), lb = sp0.get('lpback'), ls0 = sp0.get('lptool'); if (lt && lb && /^\/lernen\/[a-z0-9-]+$/.test(lb) && !sp0.get('thema')) { if (ls0) sessionStorage.setItem('tutor.studioTopic', lt.slice(0, 80)); sessionStorage.setItem('tutor.lpBack', JSON.stringify({ href: lb, name: lt.slice(0, 60) })); } } catch (e) {}
   const inApp = hash.startsWith('#/app');
   // Lernseite ohne Startseiten-Teil: wer zur Startseite will, kommt auf die echte Startseite
   // Lernseite als Artikel (Google-Suche, Links, Googlebot): Erklärtext bleibt die Seite, Max lädt als Einladung dazu – kein App-Umbau

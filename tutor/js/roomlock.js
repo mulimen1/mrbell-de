@@ -77,7 +77,7 @@ function show() {
       g,
       h('button', { class: 'm-rl-b m-rl-mail', type: 'button', onclick: () => auth('register') }, L('Mit E-Mail registrieren', 'Sign up with email')),
       h('button', { class: 'm-rl-l', type: 'button', onclick: () => auth('login') }, L('Ich hab schon ein Konto', 'I already have an account')),
-      h('a', { class: 'm-rl-bk', href: area && area.back ? area.back.href : '#', onclick: e => { e.preventDefault(); const bk = area && area.back; unlockRoom(); if (bk && bk.href) location.hash = bk.href; else back(); } }, h('span', { html: ico('left') }), area && area.back ? area.back.label : backLabel()),
+      h('a', { class: 'm-rl-bk', href: area && area.back ? area.back.href : '#', onclick: e => { e.preventDefault(); const bk = area && area.back; unlockRoom(); if (bk && bk.href) { if (bk.href.startsWith('/')) location.href = bk.href; else location.hash = bk.href; } else back(); } }, h('span', { html: ico('left') }), area && area.back ? area.back.label : backLabel()),
       legalNote(false)));
   document.body.append(el);
 }

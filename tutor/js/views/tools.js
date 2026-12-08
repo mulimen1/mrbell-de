@@ -152,6 +152,7 @@ function studio(root, kind, { popup = false } = {}) {
   st.lang = getUserOutLang() || (LANGS.some(x => x[0] === st.lang) ? st.lang : getOutLang()); st.langPicked = false;
   // Stoff: beliebig viele Quellen – Skripte, Dateien, Themen. Mehrere → Max baut daraus ein Kombi-Skript
   const src = [];   // { k: 'doc'|'file'|'topic', d?, f?, t? }
+  try { const t0 = sessionStorage.getItem('tutor.studioTopic'); if (t0) { sessionStorage.removeItem('tutor.studioTopic'); src.push({ k: 'topic', t: t0 }); } } catch (e) {}
   let doc = null;   // genau ein Skript und sonst nichts → direkt damit
   const MAXSRC = 6;
   const docs = S.list.filter(d => !d.sample); const list = (docs.length ? docs : S.list).slice(0, 40);

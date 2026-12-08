@@ -13,21 +13,24 @@ const BOARD = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" wid
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
 
 const CSS = `
-html.bm-artikel body{background:#ebe4d8 radial-gradient(rgba(0,0,0,.3) 1.3px,transparent 1.7px) 0 0/22px 22px!important;color:#0a0a0a}
+html.bm-artikel:root{background:#ebe4d8!important}html.bm-artikel:root body,html.bm-artikel:root[data-theme] body{background:#ebe4d8 radial-gradient(rgba(0,0,0,.3) 1.3px,transparent 1.7px) 0 0/22px 22px fixed!important;color:#0a0a0a}
 html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display:none!important}
 .lp-top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:16px max(20px,calc((100vw - 1500px)/2));font-family:Geist,system-ui,sans-serif;transition:background .25s,box-shadow .25s}
+html.lp-hid .lp-top{transform:translateY(-110%);opacity:0;pointer-events:none}.lp-top{transition:transform .35s cubic-bezier(.16,1,.3,1),opacity .25s,background .25s,box-shadow .25s}html.lp-hid .lp-side{top:20px}
+.lp-side{transition:top .35s cubic-bezier(.16,1,.3,1)}
 .lp-top.sc{background:rgba(235,228,216,.86);-webkit-backdrop-filter:saturate(1.3) blur(14px);backdrop-filter:saturate(1.3) blur(14px);box-shadow:0 10px 30px -22px rgba(60,40,10,.45)}
 .lp-brand{flex:none;display:flex;align-items:center;gap:9px;text-decoration:none;color:#0a0a0a;font:850 19px/1 Geist,system-ui,sans-serif;letter-spacing:-.025em}
-.lp-brand img{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+
 .lp-nav{flex:1;min-width:0;display:flex;gap:10px}
 .lp-tn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 18px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 18px/1 Geist,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(0,0,0,.12),0 12px 24px -16px rgba(0,0,0,.5);transition:transform .18s cubic-bezier(.16,1,.3,1),filter .18s;position:relative;overflow:hidden}
 .lp-tn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%);transform:translateX(-120%);transition:transform .7s}
 .lp-tn:hover{transform:translateY(-2px);filter:brightness(1.06)}.lp-tn:hover::after{transform:translateX(120%)}
 .lp-tn .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.2)}
+.lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.lp-tn .lp-ib.lp-ibx{background:#fff!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}.lp-ib.lp-ibx .lp-xls{width:28px;height:28px;padding:0;background:none}
 .lp-tutor{background:linear-gradient(110deg,#1a5fc4,#1f6fe0 38%,#2a7fe8 72%,#7bb0f1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 2.5px #fff,0 0 0 4.5px #1a5fc4,0 14px 26px -14px #1a5fc4}
 .lp-tf{width:44px;height:44px;border-radius:50%;background:#fff;flex:none;overflow:hidden;margin-left:-8px}
-.lp-tf .face{width:100%;height:100%}
+.lp-tf{display:grid;place-items:center}.lp-tf .face{width:84%;height:84%;margin-top:6%}
 .lp-or{background:linear-gradient(110deg,#c2500f,#e0681f 40%,#f39b52)}
 .lp-li{background:linear-gradient(110deg,#4a30b0,#6a4ee0 42%,#9b7cf0)}
 .lp-gr{background:linear-gradient(110deg,#0d6b38,#179a52 45%,#4cc38a)}
@@ -45,9 +48,9 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-bub b{display:block;font:800 19px/1.25 Geist,sans-serif;letter-spacing:-.02em;margin-bottom:6px}
 .lp-bub span{display:block;color:#52525b;font-size:15px;line-height:1.45}
 .lp-bub .lp-gpt{display:inline-flex;width:auto;color:#fff;font-size:12px;line-height:1;align-items:center;gap:6px;margin-bottom:10px;padding:5px 11px;border-radius:999px;background:#0a0a0a;color:#fff;font:700 12px/1 Geist,sans-serif;letter-spacing:.02em}
-.lp-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:60px;border-radius:20px;color:#fff!important;text-decoration:none!important;font:850 18px/1 Geist,sans-serif;letter-spacing:-.01em;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 30px -16px #1a5fc4;position:relative;overflow:hidden;transition:transform .18s}
-.lp-go::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 45%,transparent 60%);animation:lpShine 3.4s ease-in-out infinite}
-.lp-go:hover{transform:translateY(-2px)}
+.lp-go{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:50px;padding:0 24px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 16px/1 Geist,sans-serif;letter-spacing:-.01em;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 22px -14px #1a5fc4;position:relative;overflow:hidden;transition:transform .18s}
+.lp-go::after{content:none}
+.lp-go:hover{transform:translateY(-2px)}.lp-side .lp-go,.lp-mob .lp-go{align-self:center}
 .lp-go svg{width:20px;height:20px}
 @keyframes lpShine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 .lp-free{margin:-4px 0 0;color:#6f6a62;font-size:13.5px;text-align:center}.lp-free b{color:#0a0a0a}
@@ -69,6 +72,8 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-tbar b{flex:1;min-width:0;font:750 16px/1.2 Geist,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lp-zeig{flex:none;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;color:#fff!important;text-decoration:none!important;font:800 15px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6);box-shadow:0 10px 20px -12px #1a5fc4}
 .lp-zeig svg{width:14px;height:14px}
+.lp-fs[hidden]{display:none!important}.lp-fs{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;border:1.5px solid #e7e1d6;background:#fff;box-shadow:0 10px 20px -16px rgba(60,40,10,.5);cursor:pointer;color:#0a0a0a;transition:background .15s}.lp-fs:hover{background:#f4f1ea}.lp-fs .ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 .lp-tafel .seo-art{max-width:none!important;margin:0!important;padding:26px clamp(20px,3.4vw,46px) 40px!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 .lp-test{margin:26px 0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f3efff,#faf8ff 55%,#fff);border:2px solid #d9cffb;box-shadow:0 18px 40px -30px rgba(74,48,176,.6)}
 .lp-test .lp-th{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:16px}
@@ -100,6 +105,7 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-unlock{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;color:#fff;font:850 17px/1 Geist,sans-serif;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);box-shadow:0 16px 30px -14px #1a5fc4;position:relative;overflow:hidden}
 .lp-unlock::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.32) 45%,transparent 60%);animation:lpShine 3s ease-in-out infinite}
 .lp-unlock svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.lp-sum .lp-unlock{margin:0 auto!important;width:fit-content;max-width:100%}
 .lp-sum small{display:block;margin-top:10px;color:#71717a;font-size:13px}
 .lp-next{display:inline-flex;margin-top:12px;font:800 15px/1 Geist,sans-serif;color:#4a30b0!important}
 .lp-mob{display:none}
@@ -110,7 +116,7 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .seo-art .lp-mob{margin:16px 0 18px}
 @media (max-width:1099px){
  .lp-top{gap:10px;padding:10px 12px}
- .lp-brand b,.lp-cta{display:none}.lp-brand img{width:38px;height:38px}
+ .lp-brand,.lp-cta{display:none}
  .lp-nav{overflow-x:auto;scrollbar-width:none;gap:8px;padding:4px 2px 6px}.lp-nav::-webkit-scrollbar{display:none}
  .lp-tn{flex:0 0 auto;height:46px;font-size:15px;padding:0 14px;gap:8px}.lp-tf{width:34px;height:34px;margin-left:-6px}.lp-tn .lp-ib{width:28px;height:28px;border-radius:9px}.lp-tn .ico{width:19px;height:19px}.lp-new{display:none}
  .lp-tutor{margin-left:5px}
@@ -140,9 +146,10 @@ export function mountArtikel(lp) {
   const q0 = location.search;
   const gpt = /[?&]utm_source=[^&]*(chatgpt|openai)/i.test(q0) || /chatgpt\.com|openai\.com/i.test(document.referrer || '');
   const src = gpt ? 'chatgpt' : 'seo';
-  const U = w => `utm_source=${src}&utm_medium=lernen&utm_campaign=${encodeURIComponent(slug)}-${w}`;
+  const U = w => `utm_source=${src}&utm_medium=lernen&utm_campaign=${encodeURIComponent(slug)}-${w}&lpthema=${encodeURIComponent(name)}&lpback=${encodeURIComponent('/lernen/' + slug)}`;
   const base = w => `/?thema=${encodeURIComponent(thema)}&${U(w)}`;
   const app = (route, w) => `/?${U(w)}#/app/${route}`;
+  const tool = k => `/?${U(k)}&lptool=1#/app/ueben/${k}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   document.body.style.overflow = '';
   tr('Lernseite geöffnet', slug);
@@ -151,27 +158,27 @@ export function mountArtikel(lp) {
   // ---------- Kopfleiste wie in der App ----------
   const top = document.createElement('header'); top.className = 'lp-top';
   const ib = n => `<span class="lp-ib">${ico(n)}</span>`;
-  top.innerHTML = `<a class="lp-brand" href="/" aria-label="BWL Max Startseite"><img src="/tutor/img/max-fav-96.png?v=20" alt="" width="42" height="42"><b>BWL Max</b></a>
+  top.innerHTML = `<a class="lp-brand" href="/" aria-label="BWL Max Startseite"><b>BWL Max</b></a>
     <nav class="lp-nav" aria-label="Bereiche">
-      <a class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-tf"></span>Tutor</a>
-      <a class="lp-tn lp-or" href="${app('klausuren', 'nav')}" data-lp="nav-klausuren">${ib('exam')}Meine Klausuren</a>
-      <a class="lp-tn lp-li" href="${app('ueben', 'nav')}" data-lp="nav-lernen">${ib('brain')}Lernen &amp; Bibliothek</a>
-      <a class="lp-tn lp-gr" href="${app('tools', 'nav')}" data-lp="nav-excel">${ib('sheet')}Excel-Tools ${XLS}<span class="lp-new">NEU</span></a>
-    </nav>
-    <a class="lp-cta" href="/?konto=1&${U('konto')}#/app/tutor" data-lp="nav-konto">Kostenlos starten</a>`;
+      <a rel="nofollow" class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-tf"></span>Tutor</a>
+      <a rel="nofollow" class="lp-tn lp-or" href="${app('klausuren', 'nav')}" data-lp="nav-klausuren">${ib('exam')}Meine Klausuren</a>
+      <a rel="nofollow" class="lp-tn lp-li" href="${app('ueben', 'nav')}" data-lp="nav-lernen">${ib('brain')}Lernen &amp; Bibliothek</a>
+      <a rel="nofollow" class="lp-tn lp-gr" href="${app('tools', 'nav')}" data-lp="nav-excel"><span class="lp-ib lp-ibx">${XLS}</span>Excel-Tools<span class="lp-new">NEU</span></a>
+    </nav><button class="lp-fs" type="button" aria-label="Vollbild" title="Vollbild">${ico('expand')}</button>`;
   document.body.prepend(top);
-  const onSc = () => top.classList.toggle('sc', scrollY > 8); addEventListener('scroll', onSc, { passive: true }); onSc();
+  // Beim Lesen verschwindet die Kopfleiste, ganz oben ist sie wieder da
+  const onSc = () => { top.classList.toggle('sc', scrollY > 8); D0.classList.toggle('lp-hid', scrollY > 140); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
 
   // ---------- Links: Max/Marie, Karten, Frag Max ----------
-  const hi = gpt ? `Von ChatGPT hier? Gute Wahl.` : `Moin! „${esc(name)}“ – das kriegen wir hin.`;
-  const sub = gpt ? `ChatGPT gibt dir Text. Ich rechne dir „${esc(name)}“ an der Tafel vor, Schritt für Schritt, und du kannst jederzeit nachfragen.`
-    : `Ich erkläre dir das Thema an der Tafel, Schritt für Schritt mit Beispiel. Danach prüfe ich, ob es für die Klausur sitzt.`;
+  const hi = gpt ? `Von ChatGPT hier? Gute Wahl.` : `„${esc(name)}“? Kriegen wir hin.`;
+  const sub = gpt ? `Ich rechne dir „${esc(name)}“ an der Tafel vor – kostenlos, ohne Anmeldung.`
+    : `Ich rechne es dir an der Tafel vor – kostenlos, ohne Anmeldung.`;
   const cards = `<div class="lp-cards">
-      <a class="lp-card" href="/?thema=${encodeURIComponent(thema)}&ziel=quiz&${U('quiz')}" data-lp="karte-quiz"><span class="lp-ci">${ico('exam')}</span><b>Klausurfragen zu ${esc(name)}</b><small>Auf Klausurniveau, mit Musterlösung</small></a>
-      <a class="lp-card k" href="/?thema=${encodeURIComponent(thema)}&ziel=karten&${U('karten')}" data-lp="karte-karten"><span class="lp-ci">${ico('cards')}</span><b>Karteikarten &amp; Podcast</b><small>Zum Wiederholen, in Sekunden fertig</small></a>
+      <a class="lp-card" href="${tool('quiz')}" rel="nofollow" data-lp="karte-quiz"><span class="lp-ci">${ico('exam')}</span><b>Klausurfragen zu ${esc(name)}</b><small>Auf Klausurniveau, mit Musterlösung</small></a>
+      <a class="lp-card k" href="${tool('karten')}" rel="nofollow" data-lp="karte-karten"><span class="lp-ci">${ico('cards')}</span><b>Karteikarten &amp; Podcast</b><small>Zum Wiederholen, in Sekunden fertig</small></a>
     </div>`;
-  const goBtn = w => `<a class="lp-go" href="${base(w)}" data-lp="${w}">${PLAY}Mit ${who} an der Tafel lernen</a>`;
-  const free = '<p class="lp-free"><b>Kostenlos</b> · ohne Anmeldung starten · in 10 Sekunden da</p>';
+  const goBtn = w => `<a class="lp-go" rel="nofollow" href="${base(w)}" data-lp="${w}">${PLAY}Mit ${who} an der Tafel lernen</a>`;
+  const free = '';
   const ask = `<form class="lp-ask" data-lp="frag"><input type="text" maxlength="300" placeholder="z. B. Erklär mir ${esc(name)} an einem Beispiel" aria-label="Frag ${who}"><button type="submit">Frag ${who}</button></form>`;
   const side = document.createElement('aside'); side.className = 'lp-side'; side.setAttribute('aria-label', `Mit ${who} lernen`);
   side.innerHTML = `<h2 class="lp-for">Für BWL- &amp; Wiwi-<span>Studenten.</span></h2><div class="lp-face"></div>
@@ -180,9 +187,19 @@ export function mountArtikel(lp) {
   // ---------- Rechts: der Erklärtext als Tafel ----------
   const wrap = document.createElement('div'); wrap.className = 'lp-wrap';
   const tafel = document.createElement('main'); tafel.className = 'lp-tafel';
-  tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a></div><div class="lp-tbody"></div>`;
+  tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" rel="nofollow" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a></div><div class="lp-tbody"></div>`;
   art.before(wrap); wrap.append(side, tafel); tafel.querySelector('.lp-tbody').append(art);
 
+  // Vollansicht (oben rechts an der Tafel): nur die Tafel über den ganzen Bildschirm, wo der Browser es kann echtes Vollbild
+  const fsB = top.querySelector('.lp-fs'), D = document.documentElement;
+  const fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const fsSet = on => { fsB.innerHTML = ico(on ? 'shrink' : 'expand'); fsB.setAttribute('aria-label', on ? 'Vollansicht beenden' : 'Vollansicht'); fsB.title = fsB.getAttribute('aria-label'); };
+  fsB.addEventListener('click', () => {
+    const on = !fsOn(); fsSet(on); tr('Lernseite Karte', slug + ':vollansicht');
+    try { if (on) { const rq = D.requestFullscreen || D.webkitRequestFullscreen; if (rq) rq.call(D); } else if (fsOn()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+  });
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => fsSet(fsOn())));
+  if (!(D.requestFullscreen || D.webkitRequestFullscreen)) fsB.hidden = true;
   // Handy: Max/Marie und der Start-Knopf direkt unter der Kurzfassung (dort, wo man ohne Scrollen hinschaut)
   const mob = document.createElement('div'); mob.className = 'lp-mob';
   mob.innerHTML = `<div class="lp-mrow"><div class="lp-face"></div><div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div></div>${goBtn('handy')}${free}`;

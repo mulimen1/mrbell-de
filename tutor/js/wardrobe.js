@@ -22,8 +22,9 @@ const accOutfit = () => getAccent() || 'std';
 export const NAMES = {
   style: { std: ['Klassisch', 'Classic'], seitenscheitel: ['Seitenscheitel', 'Side part'], undercut: ['Undercut', 'Undercut'], fade: ['Fade', 'Fade'], tolle: ['Tolle', 'Quiff'], pony: ['Pony', 'Fringe'], messy: ['Messy', 'Messy'], lockenkurz: ['Locken kurz', 'Short curls'], locken: ['Locken', 'Curls'], buzz: ['Buzzcut', 'Buzz cut'], banker: ['Banker', 'Banker'], surfer: ['Surfer', 'Surfer'], bun: ['Man Bun', 'Man bun'], iro: ['Irokese', 'Mohawk'], dreads: ['Dreads', 'Dreads'], afro: ['Afro', 'Afro'], lang: ['Lang glatt', 'Long straight'], wellen: ['Wellen', 'Waves'], lockenlang: ['Locken lang', 'Long curls'], ponylang: ['Pony lang', 'Long fringe'], bob: ['Bob', 'Bob'], pixie: ['Pixie', 'Pixie'], zopf: ['Pferdeschwanz', 'Ponytail'], dutt: ['Dutt', 'Bun'], zoepfe: ['Zöpfe', 'Braids'], spacebuns: ['Space Buns', 'Space buns'] },
   hair: { dunkelblond: ['Dunkelblond', 'Dark blond'], rot: ['Rot', 'Red'], grau: ['Grau', 'Grey'], weiss: ['Weiß', 'White'], lila: ['Lila', 'Purple'], gruen: ['Grün', 'Green'], tuerkis: ['Türkis', 'Turquoise'], orange: ['Orange', 'Orange'], blond: ['Blond', 'Blond'], braun: ['Braun', 'Brown'], schwarz: ['Schwarz', 'Black'], kupfer: ['Kupfer', 'Copper'], platin: ['Platin', 'Platinum'], pink: ['Pink', 'Pink'], blau: ['Blau', 'Blue'], mint: ['Mint', 'Mint'] },
-  head: { none: ['Ohne', 'None'], santa: ['Weihnachtsmütze', 'Santa hat'], krone: ['Krone', 'Crown'], kopfhoerer: ['Kopfhörer', 'Headphones'], muetze: ['Beanie', 'Beanie'], cap: ['Cap', 'Cap'], doktorhut: ['Doktorhut', 'Grad cap'], zylinder: ['Zylinder', 'Top hat'], fischerhut: ['Fischerhut', 'Bucket hat'], cowboy: ['Cowboyhut', 'Cowboy hat'], barett: ['Barett', 'Beret'], partyhut: ['Partyhut', 'Party hat'], stirnband: ['Stirnband', 'Headband'], heiligenschein: ['Heiligenschein', 'Halo'], katze: ['Katzenohren', 'Cat ears'], wikinger: ['Wikingerhelm', 'Viking helmet'] },
-  eyes: { none: ['Ohne', 'None'], brille: ['Hornbrille', 'Horn-rims'], rund: ['Runde Brille', 'Round glasses'], sonnenbrille: ['Pilotenbrille', 'Aviators'], sonne: ['Sonnenbrille', 'Sunglasses'], herz: ['Herzbrille', 'Heart glasses'], stern: ['Sternbrille', 'Star glasses'], ski: ['Skibrille', 'Ski goggles'], monokel: ['Monokel', 'Monocle'] },
+  head: { none: ['Ohne', 'None'], santa: ['Weihnachtsmütze', 'Santa hat'], krone: ['Krone', 'Crown'], kopfhoerer: ['Kopfhörer', 'Headphones'], muetze: ['Beanie', 'Beanie'], cap: ['Cap', 'Cap'], doktorhut: ['Doktorhut', 'Grad cap'], zylinder: ['Zylinder', 'Top hat'], fischerhut: ['Fischerhut', 'Bucket hat'], cowboy: ['Cowboyhut', 'Cowboy hat'], barett: ['Barett', 'Beret'], partyhut: ['Partyhut', 'Party hat'], stirnband: ['Stirnband', 'Headband'], heiligenschein: ['Heiligenschein', 'Halo'], katze: ['Katzenohren', 'Cat ears'], wikinger: ['Wikingerhelm', 'Viking helmet'], lorbeer: ['Lorbeerkranz', 'Laurel wreath'], blumenkranz: ['Blumenkranz', 'Flower crown'], hibiskus: ['Hibiskuskranz', 'Hibiscus crown'], tiara: ['Tiara', 'Tiara'], schleife: ['Haarschleife', 'Hair bow'], hase: ['Hasenohren', 'Bunny ears'], rentier: ['Rentiergeweih', 'Reindeer antlers'], ohrenschuetzer: ['Ohrenschützer', 'Earmuffs'] },
+  eyes: { none: ['Ohne', 'None'], brille: ['Hornbrille', 'Horn-rims'], rund: ['Runde Brille', 'Round glasses'], sonnenbrille: ['Pilotenbrille', 'Aviators'], sonne: ['Sonnenbrille', 'Sunglasses'], herz: ['Herzbrille', 'Heart glasses'], stern: ['Sternbrille', 'Star glasses'], ski: ['Skibrille', 'Ski goggles'], monokel: ['Monokel', 'Monocle'], cateye: ['Cat-Eye-Brille', 'Cat-eye glasses'], klar: ['Nerdbrille', 'Nerd glasses'], skiweiss: ['Skibrille weiß', 'White ski goggles'], schnorchel: ['Taucherbrille', 'Snorkel mask'], schlafmaske: ['Schlafmaske', 'Sleep mask'] },
+  face: { none: ['Ohne', 'None'], bandana: ['Wildwest-Tuch', 'Outlaw bandana'], opmaske: ['OP-Maske', 'Face mask'], katzenmaske: ['Katzenmaske', 'Cat mask'], creolen: ['Creolen', 'Hoop earrings'], perlenohr: ['Perlenohrringe', 'Pearl earrings'] },
   neck: { none: ['Ohne', 'None'], fliege: ['Fliege rot', 'Red bow tie'], 'fliege-schwarz': ['Fliege schwarz', 'Black bow tie'], 'fliege-punkte': ['Fliege gepunktet', 'Dotted bow tie'], krawatte: ['Krawatte', 'Tie'], 'krawatte-streifen': ['Krawatte gestreift', 'Striped tie'], 'krawatte-schmal': ['Krawatte schmal', 'Skinny tie'], kette: ['Goldkette', 'Gold chain'], perlen: ['Perlenkette', 'Pearls'], halstuch: ['Halstuch', 'Bandana'], schal: ['Schal', 'Scarf'], medaille: ['Medaille', 'Medal'] },
   shirt: { none: ['Klassischer Kragen', 'Classic collar'], hemd: ['Hemd', 'Shirt'], hemdkrawatte: ['Hemd mit Krawatte', 'Shirt & tie'], anzug: ['Anzug', 'Suit'], polo: ['Polo', 'Polo'], rolli: ['Rollkragen', 'Turtleneck'], strick: ['Strickpulli', 'Knit sweater'], hoodie: ['Hoodie', 'Hoodie'], trikot: ['Trikot', 'Jersey'] },
 };
@@ -40,6 +41,8 @@ const LINE = {
 const TEASE = [['Steht mir, oder? Mit dem Ticket trag ich das überall.', 'Suits me, right? With the ticket I wear it everywhere.'], ['Sag nichts. Ich weiß. Nur mit Ticket.', 'Don’t say it. I know. Ticket only.']];
 
 // Max so anziehen, wie gespeichert (nur mit Ticket); sonst Standard – im Dezember mit Weihnachtsmütze
+// BWL Marie: nur lange Frisuren, eigene Haarfarbe (Standard braun) – gespeichert als styleM/hairM, getrennt von Max
+export const MARIE_ST = ['std', 'lang', 'wellen', 'lockenlang', 'dreads'];
 const OKST_ALL = ['std', 'locken', 'buzz', 'tolle', 'banker', 'afro', 'seitenscheitel', 'undercut', 'fade', 'pony'];   // nur kurze Frisuren (Max)
 export function applyLook() {
   const on = lookOn(), pro = isPro(), lk0 = on ? (load(KEY) || {}) : {}, lk = {};
@@ -49,11 +52,11 @@ export function applyLook() {
   set('mxhair', lk.hair && lk.hair !== 'blond' ? lk.hair : '');
   const marie = PERSONA() === 'marie';
   set('mxstyle', !marie && lk.style && OKST_ALL.includes(lk.style) && lk.style !== 'std' ? lk.style : '');
-  if (marie) set('mxhair', '');
+  if (marie) { const ms = lk.styleM && MARIE_ST.includes(lk.styleM) && lk.styleM !== 'std' ? lk.styleM : ''; set('mxstyle', ms); set('mxhair', ms ? (lk.hairM || 'braun') : ''); if (lk.hairM && lk.hairM.startsWith('c-')) colorFx(lk.hairM.slice(2)); }
   set('mxshirt', !marie && lk.shirt && lk.shirt !== 'none' ? lk.shirt : '');
   set('mxhead', (lk.head === 'capback' ? 'cap' : lk.head) || (on && XMAS() ? 'santa' : ''));   // „Cap rückwärts“ gibt es nicht mehr (sah von vorne wie der Hinterkopf aus) – wer sie hat, trägt die Cap
   if (!on) H.dataset.mxhead = 'none';   // „none“ hält auch die automatische Weihnachtsmütze fern
-  set('mxeyes', lk.eyes); set('mxneck', lk.neck);
+  set('mxeyes', lk.eyes); set('mxneck', lk.neck); set('mxface', lk.face);
   const top = lk.top && lk.top !== 'auto' ? lk.top : '';
   if ((H.dataset.mxtop || '') !== top) { set('mxtop', top); setOutfit(accOutfit()); }
 }
@@ -75,7 +78,8 @@ export function losItems() {
   const out = [];
   for (const id of OKST_ALL) if (id !== 'std') out.push({ slot: 'style', id, name: L(...NAMES.style[id]) });
   for (const id of HAIRS) if (id !== 'blond') out.push({ slot: 'hair', id, name: L('Haarfarbe ', 'Hair colour ') + L(...NAMES.hair[id]), c: SWATCH[id] });
-  for (const slot of ['head', 'eyes', 'neck']) for (const id of Object.keys(NAMES[slot])) if (id !== 'none' && id !== 'santa') out.push({ slot, id, name: L(...NAMES[slot][id]), rare: isRare(slot, id) });
+  for (const id of MARIE_ST) if (id !== 'std') out.push({ slot: 'style', id, name: L(...NAMES.style[id]) + ' (Marie)' });
+  for (const slot of ['head', 'eyes', 'neck', 'face']) for (const id of Object.keys(NAMES[slot])) if (id !== 'none' && id !== 'santa') out.push({ slot, id, name: L(...NAMES[slot][id]), rare: isRare(slot, id) });
   return out;
 }
 
@@ -83,7 +87,7 @@ function icon(slot, id) {
   if (slot === 'hair') return h('i', { class: 'wd-sw', style: { '--c': SWATCH[id] } });
   if (slot === 'top') return h('i', { class: 'wd-sw wd-swt', style: { '--c': id.c } });
   if (id === 'none') return slot === 'shirt' ? h('i', { class: 'wd-sw wd-swt', style: { '--c': '#2a7fe8' } }) : h('i', { class: 'wd-none' });
-  return h('i', { class: 'wd-ico' + (slot === 'style' ? ' wd-ico-h' : '') + (slot === 'shirt' ? ' wd-ico-s' : '') }, h('img', { src: slot === 'style' && id === 'std' ? '/tutor/img/max-hair.webp?v=2' : wdSrc(id, slot), alt: '', loading: 'lazy', decoding: 'async' }));
+  return h('i', { class: 'wd-ico' + (slot === 'style' ? ' wd-ico-h' : '') + (slot === 'shirt' ? ' wd-ico-s' : '') }, h('img', { src: slot === 'style' && id === 'std' ? (PERSONA() === 'marie' ? '/tutor/img/marie-face-164.png' : '/tutor/img/max-hair.webp?v=2') : wdSrc(id, slot), alt: '', loading: 'lazy', decoding: 'async' }));
 }
 
 export function openWardrobe(from = '', focus = null) {
@@ -92,11 +96,12 @@ export function openWardrobe(from = '', focus = null) {
   const pro = isPro();
   const saved = load(KEY) || {};
   const OKST = OKST_ALL;
-  const cur = { shirt: saved.shirt || 'none', style: OKST.includes(saved.style) ? saved.style : 'std', hair: saved.hair || 'blond', head: saved.head || (XMAS() ? 'santa' : 'none'), eyes: saved.eyes || 'none', neck: saved.neck || 'none', top: saved.top || 'auto' };
+  const cur = { shirt: saved.shirt || 'none', style: OKST.includes(saved.style) ? saved.style : 'std', hair: saved.hair || 'blond', head: saved.head || (XMAS() ? 'santa' : 'none'), eyes: saved.eyes || 'none', neck: saved.neck || 'none', face: saved.face || 'none', top: saved.top || 'auto', styleM: MARIE_ST.includes(saved.styleM) ? saved.styleM : 'std', hairM: saved.hairM || 'braun' };
+  const K = sl => PERSONA() === 'marie' && (sl === 'style' || sl === 'hair') ? sl + 'M' : sl;
   if (!pro) { const t = load(TRY); if (t) { Object.assign(cur, t); if (!OKST.includes(cur.style)) cur.style = 'std'; } }
-  let tab = PERSONA() === 'marie' ? 'head' : 'style', tries = 0;
+  let tab = 'style', tries = 0;
   // Neu gewonnen: direkt diesen Reiter zeigen (und das Teil gleich anprobieren)
-  { const nk = focus ? focus.slot + ':' + focus.id : newOnes().find(k => PERSONA() !== 'marie' || !/^(style|hair):/.test(k)); if (nk) { const [sl, id] = nk.split(':'); tab = sl; if (focus) cur[sl] = id; } }
+  { const nk = focus ? focus.slot + ':' + focus.id : newOnes().find(k => PERSONA() !== 'marie' || !/^shirt:/.test(k)); if (nk) { const [sl, id] = nk.split(':'); tab = sl; if (focus) cur[K(sl)] = id; } }
 
   const fEl = h('div', { class: 'wd-face' });
   const bubble = h('div', { class: 'wd-say', hidden: true });
@@ -111,13 +116,16 @@ export function openWardrobe(from = '', focus = null) {
     const swapF = () => { fEl.classList.remove('fz-marie'); f.dead = true; f = face(fEl, { follow: true, who: k }); fEl.classList.add('wd-own'); paintFace(); };
     k === 'marie' ? preloadMarie().then(swapF) : swapF();
     box.querySelectorAll('.wd-pb').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    if (k === 'marie' && (tab === 'style' || tab === 'hair')) tab = 'head'; drawTabs(); drawGrid();
+    if (k === 'marie' && tab === 'shirt') tab = 'style'; drawTabs(); drawGrid();
     say(L('Hi, ich bin Marie. Ab jetzt hilft dir die Klügere.', 'Hi, I’m Marie. From now on the smarter one helps you.'));
   };
   fEl.classList.add('wd-own');
   const paintFace = () => {
     const mar = PERSONA() === 'marie';
-    for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'shirt']) { if ((k === 'style' && (cur.style === 'std' || mar)) || (k === 'hair' && mar) || (k === 'shirt' && cur.shirt === 'none')) delete fEl.dataset['mx' + k]; else fEl.dataset['mx' + k] = cur[k]; }
+    for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'shirt']) {
+      const v = cur[K(k)];
+      const off = (k === 'style' && v === 'std') || (k === 'hair' && mar && cur.styleM === 'std') || (k === 'shirt' && (mar || v === 'none')) || ((k === 'face' || k === 'neck' || k === 'eyes') && v === 'none');
+      if (off) delete fEl.dataset['mx' + k]; else fEl.dataset['mx' + k] = v; }
     fillAcc(fEl);
     dressFace(fEl, cur.top === 'auto' ? accOutfit() : cur.top);
   };
@@ -133,7 +141,7 @@ export function openWardrobe(from = '', focus = null) {
   addEventListener('resize', placeSay);
   const say = t => { bubble.textContent = t; bubble.hidden = false; placeSay(); bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop'); clearTimeout(sayT); sayT = setTimeout(() => { bubble.hidden = true; }, 4200); };
 
-  const TABS = [['style', L('Frisur', 'Hairstyle')], ['hair', L('Haarfarbe', 'Hair colour')], ['head', L('Kopf', 'Head')], ['eyes', L('Brille', 'Eyes')], ['neck', L('Hals', 'Neck')], ['shirt', L('Oberteil', 'Top')], ['top', L('Oberteil-Farbe', 'Top colour')]];
+  const TABS = [['style', L('Frisur', 'Hairstyle')], ['hair', L('Haarfarbe', 'Hair colour')], ['head', L('Kopf', 'Head')], ['eyes', L('Brille', 'Eyes')], ['neck', L('Hals', 'Neck')], ['face', L('Gesicht', 'Face')], ['shirt', L('Oberteil', 'Top')], ['top', L('Oberteil-Farbe', 'Top colour')]];
   const tabs = h('div', { class: 'wd-tabs', role: 'tablist' });
   const grid = h('div', { class: 'wd-grid' });
   const options = slot => {
@@ -143,26 +151,27 @@ export function openWardrobe(from = '', focus = null) {
     const HIDE = { style: ['bun', 'iro', 'surfer', 'lockenkurz', 'dreads', 'messy', 'lang', 'wellen', 'zopf', 'dutt', 'bob', 'ponylang', 'zoepfe', 'lockenlang', 'spacebuns', 'pixie'] };
     // Max trägt nur kurze Frisuren, Marie nur lange (ihre kommen als eigene Bilder)
     const LONG = ['surfer', 'dreads', 'bun', 'lang', 'wellen', 'lockenlang', 'ponylang', 'bob', 'pixie', 'zopf', 'dutt', 'zoepfe', 'spacebuns'];
+    if (slot === 'style' && PERSONA() === 'marie') return MARIE_ST.map(id => ({ id, name: id === 'std' ? L('Ihre eigenen', 'Her own') : L(...NAMES.style[id]) }));
     const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && LONG.includes(k)));
     return o.map(id => ({ id, name: L(...NAMES[slot][id]) }));
   };
-  const isDefault = (slot, id) => id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
-  const tabsNow = () => TABS.filter(([k]) => PERSONA() !== 'marie' || (k !== 'style' && k !== 'hair' && k !== 'shirt'));   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
+  const isDefault = (slot, id) => (slot === 'hair' && PERSONA() === 'marie' && id === 'braun') || id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
+  const tabsNow = () => TABS.filter(([k]) => PERSONA() !== 'marie' || k !== 'shirt');   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
   const drawTabs = () => tabs.replaceChildren(...tabsNow().map(([k, n]) => h('button', { type: 'button', role: 'tab', class: 'wd-tab' + (k === tab ? ' on' : ''), 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); drawGrid(); } }, n)));
   const sorted = slot => { const o = options(slot); return o.filter(x => isNew(slot, x.id)).concat(o.filter(x => !isNew(slot, x.id))); };
-  const drawGrid = () => grid.replaceChildren(...sorted(tab).map(o => h('button', { type: 'button', 'data-id': o.id, class: 'wd-t' + (isNew(tab, o.id) ? ' wd-new' : '') + (isRare(tab, o.id) ? ' wd-rare' : '') + (cur[tab] === o.id || (o.pick && (cur[tab] || '').startsWith('c-') && !options(tab).some(x => x.id === cur[tab])) ? ' on' : ''), 'aria-pressed': cur[tab] === o.id ? 'true' : 'false', onclick: () => pickIt(tab, o.id) },
+  const drawGrid = () => grid.replaceChildren(...sorted(tab).map(o => h('button', { type: 'button', 'data-id': o.id, class: 'wd-t' + (isNew(tab, o.id) ? ' wd-new' : '') + (isRare(tab, o.id) ? ' wd-rare' : '') + (cur[K(tab)] === o.id || (o.pick && (cur[K(tab)] || '').startsWith('c-') && !options(tab).some(x => x.id === cur[K(tab)])) ? ' on' : ''), 'aria-pressed': cur[K(tab)] === o.id ? 'true' : 'false', onclick: () => pickIt(tab, o.id) },
     o.pick ? pickTile(tab) : o.auto ? h('i', { class: 'wd-sw wd-auto', style: { '--c': (accentChoices().find(a => (a.id || 'std') === accOutfit()) || {}).c || '#2a7fe8' } }) : icon(tab, tab === 'top' ? o : o.id),
     h('span', {}, o.name),
     isNew(tab, o.id) ? h('b', { class: 'wd-newb' }, L('NEU', 'NEW')) : isRare(tab, o.id) && !canWear(tab, o.id, pro) ? h('b', { class: 'wd-losb' }, L('Los', 'Draw')) : !canWear(tab, o.id, pro) ? h('b', { class: 'wd-lk', html: ico('lock') }) : null)));
   // Eigene Farbe: Farbwähler des Systems, jede Farbe möglich
-  const pickTile = slot => { const cv = (cur[slot] || '').startsWith('c-') ? '#' + cur[slot].slice(2) : (slot === 'hair' ? '#e2b36a' : '#2a7fe8');
-    const inp = h('input', { type: 'color', value: cv, class: 'wd-cpick', 'aria-label': L('Eigene Farbe', 'Own colour'), onclick: e => e.stopPropagation(), oninput: e => { const hx = colorFx(e.target.value); cur[slot] = 'c-' + hx; paintFace(); }, onchange: e => { const hx = colorFx(e.target.value); pickIt(slot, 'c-' + hx); } });
+  const pickTile = slot => { const cv = (cur[K(slot)] || '').startsWith('c-') ? '#' + cur[K(slot)].slice(2) : (slot === 'hair' ? '#e2b36a' : '#2a7fe8');
+    const inp = h('input', { type: 'color', value: cv, class: 'wd-cpick', 'aria-label': L('Eigene Farbe', 'Own colour'), onclick: e => e.stopPropagation(), oninput: e => { const hx = colorFx(e.target.value); cur[K(slot)] = 'c-' + hx; paintFace(); }, onchange: e => { const hx = colorFx(e.target.value); pickIt(slot, 'c-' + hx); } });
     return h('i', { class: 'wd-sw wd-rainbow' }, inp); };
   function pickIt(slot, id) {
     if (id === 'pick') { grid.querySelector('.wd-cpick')?.click(); return; }
     if (id.startsWith('c-')) colorFx(id.slice(2));
     if (isNew(slot, id)) seen(slot, id);
-    cur[slot] = id; paintFace(); drawGrid(); requestAnimationFrame(placeSay);
+    cur[K(slot)] = id; paintFace(); drawGrid(); requestAnimationFrame(placeSay);
     tries++;
     const ln = slot === 'top' || slot === 'shirt' || id.startsWith('c-') ? LINE.top : ((LINE[slot] || {})[id] || LINE.top);
     say(!pro && tries % 3 === 0 ? L(...TEASE[(tries / 3) % 2 | 0]) : L(...ln));
@@ -174,21 +183,21 @@ export function openWardrobe(from = '', focus = null) {
   const close = () => { bg.remove(); document.removeEventListener('keydown', onKey); removeEventListener('resize', placeSay); clearTimeout(sayT); };
   const onKey = e => { if (e.key === 'Escape') close(); };
   const reset = h('button', { type: 'button', class: 'wd-reset' }, L('Zurücksetzen', 'Reset'));
-  reset.onclick = () => { Object.assign(cur, { shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' }); paintFace(); drawGrid(); say(L('Zurück zum Original. Mutig.', 'Back to the original. Bold.')); if (!pro) save(TRY, null); paintCta(); };
+  reset.onclick = () => { Object.assign(cur, { shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', face: 'none', top: 'auto', styleM: 'std', hairM: 'braun' }); paintFace(); drawGrid(); say(L('Zurück zum Original. Mutig.', 'Back to the original. Bold.')); if (!pro) save(TRY, null); paintCta(); };
   const cta = h('button', { type: 'button', class: 'btn primary wd-cta' });
   const ctaSub = h('small', { class: 'wd-ctasub' });
-  const blocked = () => ['style', 'hair', 'head', 'eyes', 'neck', 'top'].filter(k => !canWear(k, cur[k], pro));
+  const blocked = () => ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'top'].filter(k => !canWear(k, cur[K(k)], pro));
   const paintCta = () => {
-    const b = blocked(); cta.classList.toggle('wd-cta-los', !!b.length && b.every(k => isRare(k, cur[k])));
-    if (b.length && b.every(k => isRare(k, cur[k]))) { cta.replaceChildren(h('span', { html: ico('spark') }), L('Nur per Los zu gewinnen', 'Only from the daily ticket')); ctaSub.textContent = losCount() ? L('Du hast ein Los offen – zieh es jetzt.', 'You have a ticket – draw it now.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily quiz to get a ticket.'); return; }
+    const b = blocked(); cta.classList.toggle('wd-cta-los', !!b.length && b.every(k => isRare(k, cur[K(k)])));
+    if (b.length && b.every(k => isRare(k, cur[K(k)]))) { cta.replaceChildren(h('span', { html: ico('spark') }), L('Nur per Los zu gewinnen', 'Only from the daily ticket')); ctaSub.textContent = losCount() ? L('Du hast ein Los offen – zieh es jetzt.', 'You have a ticket – draw it now.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily quiz to get a ticket.'); return; }
     if (pro || !b.length) { cta.replaceChildren(h('span', { html: ico('check') }), L('So anziehen', 'Put it on')); ctaSub.textContent = L('Max trägt das dann überall auf BWL Max.', 'Max then wears it everywhere on BWL Max.'); return; }
-    const any = ['shirt', 'style', 'hair', 'head', 'eyes', 'neck', 'top'].some(k => !isDefault(k, cur[k]));
+    const any = ['shirt', 'style', 'hair', 'head', 'eyes', 'neck', 'face', 'top'].some(k => !isDefault(k, cur[K(k)]));
     cta.replaceChildren(h('span', { html: ico('lock') }), any ? L('Outfit anziehen – mit Ticket', 'Put this on – with ticket') : L('Mit Ticket freischalten', 'Unlock with ticket'));
     ctaSub.textContent = L('Semesterticket 39 € · kein Abo · dein Outfit bleibt gespeichert', 'Semester ticket €39 · no subscription · your outfit is kept');
   };
   cta.onclick = async () => {
     const b = blocked();
-    if (b.length && b.every(k => isRare(k, cur[k]))) { if (losCount()) { close(); openAutomat(); } else { close(); document.querySelector('.h5-ch')?.click(); } return; }
+    if (b.length && b.every(k => isRare(k, cur[K(k)]))) { if (losCount()) { close(); openAutomat(); } else { close(); document.querySelector('.h5-ch')?.click(); } return; }
     if (b.length) {
       save(TRY, cur);
       try { window.BM && window.BM.track('Kleiderschrank → Ticket', [cur.style, cur.hair, cur.head, cur.eyes, cur.neck, cur.top].join('/')); } catch (e) {}
