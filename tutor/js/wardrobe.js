@@ -18,9 +18,10 @@ const isPro = () => !!(getAccount() && getAccount().pro);
 const load = k => { try { return JSON.parse(localStorage.getItem(k) || 'null') || null; } catch (e) { return null; } };
 const save = (k, v) => { try { v ? localStorage.setItem(k, JSON.stringify(v)) : localStorage.removeItem(k); } catch (e) {} };
 const accOutfit = () => getAccent() || 'std';
+const marieHair = id => !id || id === 'braun' ? '' : id.startsWith('c-') ? id : (SWATCH[id] ? 'c-' + colorFx(SWATCH[id].slice(1)) : '');
 
 export const NAMES = {
-  style: { std: ['Klassisch', 'Classic'], seitenscheitel: ['Seitenscheitel', 'Side part'], undercut: ['Undercut', 'Undercut'], fade: ['Fade', 'Fade'], tolle: ['Tolle', 'Quiff'], pony: ['Pony', 'Fringe'], messy: ['Messy', 'Messy'], lockenkurz: ['Locken kurz', 'Short curls'], locken: ['Locken', 'Curls'], buzz: ['Buzzcut', 'Buzz cut'], banker: ['Banker', 'Banker'], surfer: ['Surfer', 'Surfer'], bun: ['Man Bun', 'Man bun'], iro: ['Irokese', 'Mohawk'], dreads: ['Dreads', 'Dreads'], afro: ['Afro', 'Afro'], lang: ['Lang glatt', 'Long straight'], wellen: ['Wellen', 'Waves'], lockenlang: ['Locken lang', 'Long curls'], ponylang: ['Pony lang', 'Long fringe'], bob: ['Bob', 'Bob'], pixie: ['Pixie', 'Pixie'], zopf: ['Pferdeschwanz', 'Ponytail'], dutt: ['Dutt', 'Bun'], zoepfe: ['Zöpfe', 'Braids'], spacebuns: ['Space Buns', 'Space buns'] },
+  style: { mlang: ['Lang glatt', 'Long straight'], mwellen: ['Wellen', 'Waves'], mlocken: ['Locken', 'Curls'], mzopf: ['Pferdeschwanz', 'Ponytail'], mseitenzopf: ['Seitenzopf', 'Side braid'], mzoepfe: ['Zwei Zöpfe', 'Two braids'], mpony: ['Pony', 'Bangs'], mdutt: ['Halber Dutt', 'Half-up bun'], std: ['Klassisch', 'Classic'], seitenscheitel: ['Seitenscheitel', 'Side part'], undercut: ['Undercut', 'Undercut'], fade: ['Fade', 'Fade'], tolle: ['Tolle', 'Quiff'], pony: ['Pony', 'Fringe'], messy: ['Messy', 'Messy'], lockenkurz: ['Locken kurz', 'Short curls'], locken: ['Locken', 'Curls'], buzz: ['Buzzcut', 'Buzz cut'], banker: ['Banker', 'Banker'], surfer: ['Surfer', 'Surfer'], bun: ['Man Bun', 'Man bun'], iro: ['Irokese', 'Mohawk'], dreads: ['Dreads', 'Dreads'], afro: ['Afro', 'Afro'], lang: ['Lang glatt', 'Long straight'], wellen: ['Wellen', 'Waves'], lockenlang: ['Locken lang', 'Long curls'], ponylang: ['Pony lang', 'Long fringe'], bob: ['Bob', 'Bob'], pixie: ['Pixie', 'Pixie'], zopf: ['Pferdeschwanz', 'Ponytail'], dutt: ['Dutt', 'Bun'], zoepfe: ['Zöpfe', 'Braids'], spacebuns: ['Space Buns', 'Space buns'] },
   hair: { dunkelblond: ['Dunkelblond', 'Dark blond'], rot: ['Rot', 'Red'], grau: ['Grau', 'Grey'], weiss: ['Weiß', 'White'], lila: ['Lila', 'Purple'], gruen: ['Grün', 'Green'], tuerkis: ['Türkis', 'Turquoise'], orange: ['Orange', 'Orange'], blond: ['Blond', 'Blond'], braun: ['Braun', 'Brown'], schwarz: ['Schwarz', 'Black'], kupfer: ['Kupfer', 'Copper'], platin: ['Platin', 'Platinum'], pink: ['Pink', 'Pink'], blau: ['Blau', 'Blue'], mint: ['Mint', 'Mint'] },
   head: { none: ['Ohne', 'None'], santa: ['Weihnachtsmütze', 'Santa hat'], krone: ['Krone', 'Crown'], kopfhoerer: ['Kopfhörer', 'Headphones'], muetze: ['Beanie', 'Beanie'], cap: ['Cap', 'Cap'], doktorhut: ['Doktorhut', 'Grad cap'], zylinder: ['Zylinder', 'Top hat'], fischerhut: ['Fischerhut', 'Bucket hat'], cowboy: ['Cowboyhut', 'Cowboy hat'], barett: ['Barett', 'Beret'], partyhut: ['Partyhut', 'Party hat'], stirnband: ['Stirnband', 'Headband'], heiligenschein: ['Heiligenschein', 'Halo'], katze: ['Katzenohren', 'Cat ears'], wikinger: ['Wikingerhelm', 'Viking helmet'], lorbeer: ['Lorbeerkranz', 'Laurel wreath'], blumenkranz: ['Blumenkranz', 'Flower crown'], hibiskus: ['Hibiskuskranz', 'Hibiscus crown'], tiara: ['Tiara', 'Tiara'], schleife: ['Haarschleife', 'Hair bow'], hase: ['Hasenohren', 'Bunny ears'], rentier: ['Rentiergeweih', 'Reindeer antlers'], ohrenschuetzer: ['Ohrenschützer', 'Earmuffs'] },
   eyes: { none: ['Ohne', 'None'], brille: ['Hornbrille', 'Horn-rims'], rund: ['Runde Brille', 'Round glasses'], sonnenbrille: ['Pilotenbrille', 'Aviators'], sonne: ['Sonnenbrille', 'Sunglasses'], herz: ['Herzbrille', 'Heart glasses'], stern: ['Sternbrille', 'Star glasses'], ski: ['Skibrille', 'Ski goggles'], monokel: ['Monokel', 'Monocle'], cateye: ['Cat-Eye-Brille', 'Cat-eye glasses'], klar: ['Nerdbrille', 'Nerd glasses'], skiweiss: ['Skibrille weiß', 'White ski goggles'], schnorchel: ['Taucherbrille', 'Snorkel mask'], schlafmaske: ['Schlafmaske', 'Sleep mask'] },
@@ -43,7 +44,7 @@ const TEASE = [['Steht mir, oder? Mit dem Ticket trag ich das überall.', 'Suits
 // Max so anziehen, wie gespeichert (nur mit Ticket); sonst Standard – im Dezember mit Weihnachtsmütze
 // BWL Marie: nur lange Frisuren, eigene Haarfarbe (Standard braun) – gespeichert als styleM/hairM, getrennt von Max
 // Maries lange Frisuren kommen als neue, passend gezeichnete Bilder – bis dahin nur ihre eigenen Haare
-export const MARIE_ST = ['std'];
+export const MARIE_ST = ['std', 'mlang', 'mwellen', 'mlocken', 'mzopf', 'mseitenzopf', 'mzoepfe', 'mpony', 'mdutt'];
 const OKST_ALL = ['std', 'locken', 'buzz', 'tolle', 'banker', 'afro', 'seitenscheitel', 'undercut', 'fade', 'pony'];   // nur kurze Frisuren (Max)
 export function applyLook() {
   const on = lookOn(), pro = isPro(), lk0 = on ? (load(KEY) || {}) : {}, lk = {};
@@ -53,7 +54,7 @@ export function applyLook() {
   set('mxhair', lk.hair && lk.hair !== 'blond' ? lk.hair : '');
   const marie = PERSONA() === 'marie';
   set('mxstyle', !marie && lk.style && OKST_ALL.includes(lk.style) && lk.style !== 'std' ? lk.style : '');
-  if (marie) { const ms = lk.styleM && MARIE_ST.includes(lk.styleM) && lk.styleM !== 'std' ? lk.styleM : ''; set('mxstyle', ms); set('mxhair', ms ? (lk.hairM || 'braun') : ''); if (lk.hairM && lk.hairM.startsWith('c-')) colorFx(lk.hairM.slice(2)); }
+  if (marie) { const ms = lk.styleM && MARIE_ST.includes(lk.styleM) && lk.styleM !== 'std' ? lk.styleM : ''; set('mxstyle', ms); set('mxhair', ms ? marieHair(lk.hairM || 'braun') : ''); if (lk.hairM && lk.hairM.startsWith('c-')) colorFx(lk.hairM.slice(2)); }
   set('mxshirt', lk.shirt && lk.shirt !== 'none' ? lk.shirt : '');
   set('mxhead', (lk.head === 'capback' ? 'cap' : lk.head) || (on && XMAS() ? 'santa' : ''));   // „Cap rückwärts“ gibt es nicht mehr (sah von vorne wie der Hinterkopf aus) – wer sie hat, trägt die Cap
   if (!on) H.dataset.mxhead = 'none';   // „none“ hält auch die automatische Weihnachtsmütze fern
@@ -124,8 +125,8 @@ export function openWardrobe(from = '', focus = null) {
   const paintFace = () => {
     const mar = PERSONA() === 'marie';
     for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'shirt']) {
-      const v = cur[K(k)];
-      const off = (k === 'style' && v === 'std') || (k === 'hair' && mar && cur.styleM === 'std') || (k === 'shirt' && v === 'none') || ((k === 'face' || k === 'neck' || k === 'eyes') && v === 'none');
+      let v = cur[K(k)]; if (k === 'hair' && mar) v = marieHair(v);
+      const off = (k === 'style' && v === 'std') || (k === 'hair' && mar && (cur.styleM === 'std' || !v)) || (k === 'shirt' && v === 'none') || ((k === 'face' || k === 'neck' || k === 'eyes') && v === 'none');
       if (off) delete fEl.dataset['mx' + k]; else fEl.dataset['mx' + k] = v; }
     fillAcc(fEl);
     dressFace(fEl, cur.top === 'auto' ? accOutfit() : cur.top);

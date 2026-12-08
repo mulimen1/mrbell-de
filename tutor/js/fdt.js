@@ -18,16 +18,29 @@ const hash = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>>
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Was schon dran war (Fragen und Themen der letzten Tage) – damit sich das Tagesquiz nicht wiederholt
+const SEEN = 'bm.fdtSeen', THS = 'bm.fdtTh';
+const gesehen = tag => new Set((ls.get(SEEN, []) || []).filter(x => x.d < tag).map(x => x.q));
+const themenZuletzt = tag => new Set((ls.get(THS, []) || []).filter(x => x.d < tag && x.d >= dkey(new Date(Date.now() - 21 * 864e5))).map(x => x.t));
+function merke(tag, fragen, themen) {
+  try {
+    const s1 = (ls.get(SEEN, []) || []).filter(x => !(x.d === tag && fragen.includes(x.q))); fragen.forEach(q => s1.push({ q, d: tag })); ls.set(SEEN, s1.slice(-600));
+    const s2 = (ls.get(THS, []) || []).filter(x => x.d !== tag); themen.filter(Boolean).forEach(t => s2.push({ t, d: tag })); ls.set(THS, s2.slice(-60));
+  } catch (e) {}
+}
+const tagNr = tag => Math.floor(Date.parse(tag + 'T12:00:00Z') / 864e5);
+// aus einer Liste das Element für heute: zuerst alles, was in den letzten 3 Wochen nicht dran war, der Reihe nach (kein Zufall, der sich wiederholt)
+const fuerHeute = (arr, tag, key, salz = 0) => { if (!arr.length) return null; const z = themenZuletzt(tag); const frei = arr.filter(x => !z.has(key(x))); const l = frei.length ? frei : arr; return l[(tagNr(tag) * 7 + salz) % l.length]; };
 function waehle() {
   const tag = dkey(), seed = hash(tag);
   for (const f of (M.getMe().faecher || []).filter(x => x.klausur && x.klausur >= tag).sort((a, b) => (a.klausur < b.klausur ? -1 : 1))) {
     const P = FP.planFuer(f); if (!P) continue;
     const pool = P.themen.filter(t => t.t && P.done.has(t.s));
-    const t = pool.length ? pool[seed % pool.length] : P.heute.find(x => x.t) || P.themen.find(x => x.t);
+    const t = pool.length ? fuerHeute(pool, tag, x => x.t) : P.heute.find(x => x.t) || fuerHeute(P.themen.filter(x => x.t), tag, x => x.t);
     if (t) return { t, f };
   }
   const alle = Object.values(FP.katalog()).flatMap(b => b.themen || []);
-  return alle.length ? { t: alle[seed % alle.length], f: null } : null;
+  return alle.length ? { t: fuerHeute(alle.filter(x => x.t), tag, x => x.t), f: null } : null;
 }
 function serie() { const d = ls.get('bm.fdtTage', []) || []; let n = 0; const x = new Date(); if (!d.includes(dkey(x))) x.setDate(x.getDate() - 1); while (d.includes(dkey(x))) { n++; x.setDate(x.getDate() - 1); } return n; }
 
@@ -42,11 +55,14 @@ export function frageDesTages() {
     const fragen = await lade(w.t); if (!fragen.length) return;
     const kat = FP.katalog(), bereich = Object.values(kat).find(b => (b.themen || []).some(x => x.s === w.t.s));
     const andere = ((bereich && bereich.themen) || Object.values(kat).flatMap(b => b.themen || [])).filter(x => x.t && x.s !== w.t.s);
-    const t2 = andere.length ? andere[hash(tag + 'z') % andere.length] : null;
+    const t2 = andere.length ? fuerHeute(andere, tag, x => x.t, 3) : null;
     const fragen2 = t2 ? await lade(t2) : [];
     const alt0 = ls.get('bm.fdt', null), vers = alt0 && alt0.d === tag && alt0.t === w.t.t ? (alt0.v || 0) : 0;   // Versuch 1–3: jeder Versuch andere Fragen
-    const nimm = (arr, n, salz) => { const st = hash(tag + salz + (vers ? 'v' + vers : '')) % Math.max(1, arr.length); return [...Array(Math.min(n, arr.length))].map((_, i) => arr[(st + i) % arr.length]); };
+    // Fragen, die du an früheren Tagen schon hattest, kommen erst wieder, wenn alle anderen dran waren
+    const alt1 = gesehen(tag);
+    const nimm = (arr, n, salz) => { const neu = arr.filter(q => !alt1.has(q[0])), rest = arr.filter(q => alt1.has(q[0])); const ord = l => l.map(q => [hash(tag + salz + q[0] + (vers ? 'v' + vers : '')), q]).sort((a, b) => a[0] - b[0]).map(x => x[1]); return ord(neu).concat(ord(rest)).slice(0, Math.min(n, arr.length)); };
     const a1 = nimm(fragen, fragen2.length ? 3 : 5, w.t.t), satz = a1.concat(nimm(fragen2, 5 - a1.length, t2 ? t2.t : '')).slice(0, 5);
+    merke(tag, satz.map(q => q[0]), [w.t.t, t2 && satz.length > a1.length ? t2.t : null]);
     const alt = ls.get('bm.fdt', null);
     const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [], v: 0 };
     const card = h('section', { class: 'fdt' });
