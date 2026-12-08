@@ -7,7 +7,7 @@ import { face, PERSONA, tutorFace } from './face.js';
 
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const XLS = '<svg class="lp-xls" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#1D6F42"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.6" fill="#fff">XLS</text></svg>';
+const XLS = '<svg class="lp-xls" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#179a52"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="6.6" fill="#fff">XLS</text></svg>';
 const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>';
 const BOARD = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>';
@@ -110,6 +110,7 @@ html.lp-only .lp-top,html.lp-only .lp-side,html.lp-only .lp-mob{display:none!imp
 .lp-sum .lp-unlock{margin:0 auto!important;width:fit-content;max-width:100%}
 .lp-sum small{display:block;margin-top:10px;color:#71717a;font-size:13px}
 .lp-next{display:inline-flex;margin-top:12px;font:800 15px/1 Geist,sans-serif;color:#4a30b0!important}
+.lp-tm{margin:0;padding:14px clamp(20px,3.4vw,46px) 22px;border-top:1px solid #f0ece4;color:#8a857c;font-size:12.5px;line-height:1.5}
 .lp-mob{display:none}
 .lp-top *,.lp-wrap *,.lp-top,.lp-wrap{box-sizing:border-box}
 .lp-go svg,.lp-zeig svg,.lp-unlock svg{display:inline-block;flex:none}
@@ -190,6 +191,8 @@ export function mountArtikel(lp) {
   const tafel = document.createElement('main'); tafel.className = 'lp-tafel';
   tafel.innerHTML = `<div class="lp-tbar">${BOARD}<b>${esc(full)}</b><a class="lp-zeig" rel="nofollow" href="${base('tafel')}" data-lp="tafel-zeig">${PLAY}${who} zeigt’s dir</a><button class="lp-tfs" type="button" aria-label="Nur die Erklärung groß" title="Nur die Erklärung groß">${ico('expand')}</button></div><div class="lp-tbody"></div>`;
   art.before(wrap); wrap.append(side, tafel); tafel.querySelector('.lp-tbody').append(art);
+  // Markenhinweis (Excel, YouTube werden nur als Wort genannt, keine fremden Logos)
+  tafel.insertAdjacentHTML('beforeend', '<p class="lp-tm">Microsoft und Excel sind Marken der Microsoft Corporation, YouTube ist eine Marke von Google LLC. BWL Max steht in keiner Verbindung zu diesen Unternehmen und wird von ihnen weder unterstützt noch gesponsert.</p>');
 
   // Vollansicht (oben rechts an der Tafel): nur die Tafel über den ganzen Bildschirm, wo der Browser es kann echtes Vollbild
   const fsB = top.querySelector('.lp-fs'), D = document.documentElement;

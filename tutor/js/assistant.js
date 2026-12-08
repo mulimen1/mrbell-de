@@ -516,13 +516,14 @@ export function mountAssistant() {
     const r = route();
     const side = document.querySelector('#app .app.sideopen');
     const land = !r.tab && !document.getElementById('landing')?.classList.contains('hidden');
+    // erst messen, dann Klassen setzen (sonst muss der Browser bei jedem Bereichswechsel zweimal das Layout rechnen)
+    const sb = document.querySelector('#app:not(.hidden) .side');
+    const sr = sb ? sb.getBoundingClientRect() : null;
     root.classList.toggle('land', land);
     root.classList.toggle('landtop', land && scrollY < 140);
     root.classList.toggle('covered', covered);
     root.classList.toggle('nobub', !!side);
     // Insel & Untertitel mittig über dem Inhalt (ohne Seitenleiste)
-    const sb = document.querySelector('#app:not(.hidden) .side');
-    const sr = sb ? sb.getBoundingClientRect() : null;
     root.style.setProperty('--sl', sr && sr.left >= 0 && sr.width > 0 && innerWidth > 760 ? Math.round(sr.right) + 'px' : '0px');
   };
   let ccRaf = 0;

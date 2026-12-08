@@ -124,25 +124,30 @@ if (H.dataset.nv) {
 // data-icc=<Icon-Name>; app.css färbt es nach Bedeutung (Quiz lila, Karteikarten türkis, Klausurplan orange …).
 if (H.dataset.nv) {
   const opaqueBg = c => (c.backgroundColor !== 'rgba(0, 0, 0, 0)' && c.backgroundColor !== 'transparent') || c.backgroundImage !== 'none';
-  const tag = () => {
-    document.querySelectorAll('svg.ico').forEach(svg => {
+  // Nur neue Teile prüfen (nicht bei jeder Änderung die ganze Seite messen – das hat beim Bereichswechsel geruckelt)
+  let pend = [];
+  const tag = (roots) => {
+    const list = roots ? roots.flatMap(r => r.matches?.('svg.ico') ? [r] : [...(r.querySelectorAll ? r.querySelectorAll('svg.ico') : [])]) : [...document.querySelectorAll('svg.ico')];
+    const W = [];   // erst alles messen, dann schreiben – sonst rechnet der Browser nach jedem Icon das Layout neu
+    list.forEach(svg => {
       const box = svg.parentElement; if (!box || box.dataset.icc !== undefined || box.dataset.icn === '1') return;
       // Kästchen mit fester Bereichsfarbe (data-tone, z. B. Bibliothek-Filter und -Überschriften) nicht umfärben – sonst springt die Farbe nach jedem Klick
-      if (box.closest('.topnav, .lp-top, .lp-wrap, .bib-tab, .bib-sh, .nvp-kind, .xl-tab, .hs, .h5, .kx, .kl, .ld-q, .stw, .fpl, .hb, .tf, .hg')) { box.dataset.icn = '1'; return; }   // Heute, Start-Fenster und Fahrplan-Leiste haben eigene Farben
-      if (!/^(SPAN|DIV|I)$/.test(box.tagName) || box.children.length !== 1 || box.textContent.trim()) { box.dataset.icn = '1'; return; }
-      if (box.closest('.m-mc-teasei, .m-mc-heroi, .xo-heroi, .cfg-ri, .lp-goi, .zt-chip, .zt-ck, .fc-ask, .nx-ic, .pst-b, .pst-play, .fc-rk, .cfg-std, .cfg-dot, .qr-k, .qr-i, .srk-ic, .srk-go, .made-ok, .made-open, .sn-i, .me-upzi, .me-upi, .side-ib, .ub-leci, .ub-lecg, .me-bico, .me-sym, .me-fprev, .rm-tkic, .ks-pic, .ks-di, .ks-ic, .ub-ti, .tn-tutor, .ai-talk, .lm-cta, .lm-tutor, .btn, .kt-start, .kt-go, .kt-sec, .rm-acc, .topbar .iconbtn, .side-col, .side-tog')) { box.dataset.icn = '1'; return; }
+      if (box.closest('.topnav, .lp-top, .lp-wrap, .bib-tab, .bib-sh, .nvp-kind, .xl-tab, .hs, .h5, .kx, .kl, .ld-q, .stw, .fpl, .hb, .tf, .hg')) { W.push([box, 'icn', '1']); return; }   // Heute, Start-Fenster und Fahrplan-Leiste haben eigene Farben
+      if (!/^(SPAN|DIV|I)$/.test(box.tagName) || box.children.length !== 1 || box.textContent.trim()) { W.push([box, 'icn', '1']); return; }
+      if (box.closest('.m-mc-teasei, .m-mc-heroi, .xo-heroi, .cfg-ri, .lp-goi, .zt-chip, .zt-ck, .fc-ask, .nx-ic, .pst-b, .pst-play, .fc-rk, .cfg-std, .cfg-dot, .qr-k, .qr-i, .srk-ic, .srk-go, .made-ok, .made-open, .sn-i, .me-upzi, .me-upi, .side-ib, .ub-leci, .ub-lecg, .me-bico, .me-sym, .me-fprev, .rm-tkic, .ks-pic, .ks-di, .ks-ic, .ub-ti, .tn-tutor, .ai-talk, .lm-cta, .lm-tutor, .btn, .kt-start, .kt-go, .kt-sec, .rm-acc, .topbar .iconbtn, .side-col, .side-tog')) { W.push([box, 'icn', '1']); return; }
       const r = box.getBoundingClientRect(); if (!r.width) return;
       const c = getComputedStyle(box);
-      if (r.width < 24 || r.width > 80 || !opaqueBg(c)) { box.dataset.icn = '1'; return; }
+      if (r.width < 24 || r.width > 80 || !opaqueBg(c)) { W.push([box, 'icn', '1']); return; }
       const n = [...svg.classList].find(k => k.startsWith('i-')); const nm = n ? n.slice(2) : '';
-      if (/^(right|left|up|down|x|plus|menu|send|check)$/.test(nm) || box.closest('[class*="chev"], [class*="-go"]')) { box.dataset.icn = '1'; return; }
-      box.dataset.icc = nm;
+      if (/^(right|left|up|down|x|plus|menu|send|check)$/.test(nm) || box.closest('[class*="chev"], [class*="-go"]')) { W.push([box, 'icn', '1']); return; }
+      W.push([box, 'icc', nm]);
     });
+    W.forEach(([b, k, v]) => { b.dataset[k] = v; });
   };
   // gleich im nächsten Bild färben (nicht erst nach 300 ms) – sonst blitzt nach jedem Neuzeichnen kurz die Grundfarbe auf
-  let t2 = 0; const later2 = () => { if (t2) return; t2 = requestAnimationFrame(() => { t2 = 0; tag(); }); };
-  new MutationObserver(later2).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener('hashchange', later2); later2();
+  let t2 = 0; const later2 = full => { if (full) pend = null; if (t2) return; t2 = requestAnimationFrame(() => { t2 = 0; const r = pend; pend = []; tag(r && r.length ? r : r === null ? null : []); }); };
+  new MutationObserver(ms => { if (pend) for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) pend.push(n); later2(); }).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('hashchange', () => setTimeout(() => later2(true), 350)); later2(true);
 }
 
 // Popups ohne X: Klick daneben schließt (bei Fenstern mit Hintergrund macht das der Hintergrund selbst)

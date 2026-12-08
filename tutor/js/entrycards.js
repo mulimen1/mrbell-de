@@ -6,7 +6,7 @@ import { landingTopic } from './themen.js';
 import { ET } from './entrytext.js';
 // Werkzeug-Karten neben der Themen-Tafel – wie im „Du willst schon gehen?“-Fenster (das konvertiert):
 // Excel-Helfer · Klausurfragen · Karteikarten & Podcast · Video → Lernzettel. Darunter Lexikon/Rechner, Ablage und das Schreibfeld.
-const XLS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#1D6F42"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.6" text-anchor="middle" font-size="7.4" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">XLS</text></svg>';
+const XLS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 1.5h8.3l5.3 5.3v13.7a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2z" fill="#179a52"/><path d="M14.5 1.5v3.6a1.7 1.7 0 0 0 1.7 1.7h3.6z" fill="#8fd1ac"/><text x="12" y="17.6" text-anchor="middle" font-size="7.4" font-weight="800" fill="#fff" font-family="Arial,Helvetica,sans-serif">XLS</text></svg>';
 // Klausurfragen/Karteikarten zum Thema: ohne Konto erst kostenlos anmelden, dann baut Max es sofort (auch von den Lernseiten: ?ziel=quiz|karten)
 export async function runTool(target, topic, label) {
   if (!getAccount()) {

@@ -43,7 +43,7 @@ export function mountDock() {
   wdB = h('button', { type: 'button', class: 'wd-fab', 'aria-label': L('Ankleideraum', 'Dressing room'), title: L('Ankleideraum', 'Dressing room'), html: HANGER, onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('knopf')); } });
   document.body.appendChild(wdB);
   document.body.appendChild(dock);
-  place(); setInterval(() => { if (!document.hidden) place(); }, 350); addEventListener('resize', place);
+  place(); setInterval(() => { if (!document.hidden) place(); }, 700); addEventListener('resize', place);
   // Max öffnet/schließt: sofort nachziehen (nicht erst beim nächsten Takt)
   const watch = () => { const a = document.querySelector('.asst'); if (!a) return setTimeout(watch, 600); new MutationObserver(() => { place(); setTimeout(place, 120); setTimeout(place, 420); }).observe(a, { attributes: true, attributeFilter: ['class'] }); };
   watch();
