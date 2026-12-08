@@ -42,6 +42,7 @@ export const ACC = {};
 const GEO_M = {
   head: { 'kopfhoerer': ['y-kopfhoerer2', 1100, 689, 512, 7, 758, 640], 'partyhut': ['x-partyhut', 422, 533, 538, -310, 440], 'stirnband': ['y-stirnband', 1100, 495, 512, 190, 600], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -120, 526], 'katze': ['y-katze', 1100, 688, 512, 10, 640], 'lorbeer': ['z-lorbeer', 1100, 612, 512, 54, 640], 'blumenkranz': ['z-blumenkranz', 1100, 630, 512, 43, 640], 'schleife': ['z-schleife', 1100, 890, 512, -108, 640], 'hase': ['z-hase', 1100, 869, 512, -96, 640], 'rentier': ['z-rentier', 1100, 818, 512, -66, 640], 'hibiskus': ['z-hibiskus', 1100, 755, 512, -29, 640], 'tiara': ['z-tiara', 1100, 804, 512, -58, 640], 'ohrenschuetzer': ['z-ohrenschuetzer', 1100, 846, 512, 60, 865, 688] },
   face: { 'creolen': ['z-creolen', 1941, 261, 512, 592, 558], 'perlenohr': ['z-perlenohr', 1941, 304, 512, 588, 558] },
+  shirt: { 'hemd': ['x-t-hemd', 619, 345, 512, 629, 608], 'hemdkrawatte': ['x-t-hemdkrawatte', 619, 347, 512, 629, 609], 'rolli': ['x-t-rolli', 616, 393, 512, 627, 605], 'hoodie': ['x-t-hoodie', 616, 413, 512, 628, 611], 'strick': ['x-t-strick', 620, 350, 512, 628, 606], 'anzug': ['x-t-anzug', 619, 350, 511, 627, 609], 'polo': ['x-t-polo', 619, 350, 512, 627, 606], 'trikot': ['x-t-trikot', 622, 352, 514, 629, 610] },
   neck: { 'schal': ['z-schal', 1100, 647, 512, 700, 360], 'halstuch': ['z-halstuch', 1100, 688, 512, 715, 300] }
 };
 for (const [slot, o] of Object.entries(GEO)) { ACC[slot] = {}; for (const [id, g] of Object.entries(o)) ACC[slot][id] = (u, marie) => img((marie && GEO_M[slot]?.[id]) || g); }
@@ -69,7 +70,7 @@ const brimPath = (id, marie) => {
   return `M${l[0] - 260} ${l[1] - 260} L${P.map(p => p.join(' ')).join(' L')} L${r[0] + 260} ${r[1] - 260} L1500 ${r[1] - 260} L1500 1600 L-500 1600 L-500 ${l[1] - 260} Z`;
 };
 const HAT_CLIP = (u, marie) => Object.keys(BRIM).map(id => `<clipPath id="${u}-hc-${id}"><path d="${brimPath(id, marie)}"/></clipPath>`).join('');
-const HAIR_SEL = '.fz-hair, .fz-a-style, .fz-body > image.fz-mi, .fz-mback, .fz-mfront';
+const HAIR_SEL = '.fz-hair, .fz-a-style image, .fz-body > image.fz-mi, .fz-mback, .fz-mfront';
 // Hohe Frisuren/Hüte ragen über den Rahmen (oben y=110): dann den Bildausschnitt nach oben vergrößern, damit nie etwas abgeschnitten wird
 // (unten bleibt alles gleich, die Figur wird nur so viel kleiner wie nötig)
 function fitBox(el, src) {
@@ -128,7 +129,7 @@ export const accIds = slot => Object.keys(GEO[slot] || {});
 // Bilder der gerade getragenen Teile laden (Kopf mit eigener Vorschau: .wd-own, sonst die Auswahl auf <html>)
 // Oberteil (Hemd, Hoodie …) in der gewählten Pulli-Farbe einfärben
 const outHex = id => { if (!id || id === 'auto') id = document.documentElement.dataset.accent || 'navy'; if (id.startsWith('c-')) return id.slice(2); const a = accentChoices().find(x => (x.id || 'std') === id) || accentChoices().find(x => x.id === 'navy'); return (a ? a.c : '#2a7fe8').slice(1); };
-function tintShirt(el, src) { const im = el.querySelector(`.fz-a-shirt-${src.mxshirt} image`); if (!im || /\/x-t-/.test(im.getAttribute('href') || im.dataset.h || '')) return; const hx = colorFx(outHex(el.classList.contains('wd-own') ? el.dataset.outfit : (document.documentElement.dataset.outfit || ''))); im.style.filter = `url(#fzs-${hx})`; }
+function tintShirt(el, src) { const im = el.querySelector(`.fz-a-shirt-${src.mxshirt} image`); if (!im) return; const hx = colorFx(outHex(el.classList.contains('wd-own') ? el.dataset.outfit : (document.documentElement.dataset.outfit || ''))); im.style.filter = `url(#fzs-${hx})`; }
 export function fillAcc(el) {
   const src = el.classList.contains('wd-own') ? el.dataset : document.documentElement.dataset;
   hatClip(el, src);
@@ -149,9 +150,9 @@ export const HAIRS = { blond: null, braun: [-8, 1.45, .5, 0], schwarz: [0, .35, 
 const NECK_PATH = 'M280 622 L301 652 L325 677 L321 681 L315 701 L302 750 L302 767 L309 783 L336 811 L367 834 L401 853 L439 868 L480 879 L542 879 L577 871 L623 852 L663 829 L687 810 L707 790 L719 773 L721 763 L719 742 L701 682 L697 676 L720 653 L743 622 L724 622 L707 648 L680 676 L658 694 L637 708 L616 719 L583 731 L561 737 L532 741 L492 741 L472 739 L441 731 L409 719 L376 701 L344 676 L317 648 L300 622 Z';
 // Kinn vor den Halssachen: Krawatte, Schal, Kette … kommen unter dem Kinn hervor (wie echt am Hals), statt vorne übers Gesicht zu hängen
 const CHIN_E = 'M298 655 A271 266 0 0 0 726 655 Z', CHIN_M = 'M296 654 339 699 389 733 442 755 501 766 554 763 612 745 639 731 673 709 728 654Z';
-const NECK_CLIP = (u, marie) => `<defs><clipPath id="${u}-ch"><path d="${CHIN_E}"/>${marie ? `<path d="${CHIN_M}"/>` : ''}</clipPath><clipPath id="${u}-nk">${marie ? '<rect x="-300" y="-300" width="1700" height="1700"/>' : `<path d="${NECK_PATH}"/><rect x="330" y="560" width="364" height="200"/>`}</clipPath></defs>`;
+const NECK_CLIP = (u, marie) => `<defs><clipPath id="${u}-hf"><path clip-rule="evenodd" d="M-300 -400H1400V1600H-300Z M250 560a262 290 0 1 0 524 0a262 290 0 1 0 -524 0Z"/></clipPath><clipPath id="${u}-ch"><path d="${CHIN_E}"/>${marie ? `<path d="${CHIN_M}"/>` : ''}</clipPath><clipPath id="${u}-nk">${marie ? '<rect x="-300" y="-300" width="1700" height="1700"/>' : `<path d="${NECK_PATH}"/><rect x="330" y="560" width="364" height="200"/>`}</clipPath></defs>`;
 const ACC_SVG = (u, only, not, marie) => '<g class="fz-acc">' +
-  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${f(u, marie)}</g>`).join('')).join('') + '</g>';
+  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : slot === 'style' && marie && !only ? ` clip-path="url(#${u}-hf)"` : ''}>${f(u, marie)}</g>`).join('')).join('') + '</g>';
 (function accCss() {
   if (typeof document === 'undefined') return;
   let c = '.face .fz-a { display: none; }\n';
@@ -264,7 +265,7 @@ class Face {
     svg.innerHTML = NECK_CLIP(u, marie).replace('</defs>', HAT_CLIP(u, marie) + '</defs>') + (marie ? MARIE_TOP(u) + MARIE_BACK(u) : COLLAR(u)) + `
       <g class="fz-body">
         ${ACC_SVG(u, ['shirt'], null, marie)}
-        ${marie ? MARIE_IMG + MARIE_TOPIMG : ''}
+        ${marie ? MARIE_IMG + MARIE_TOPIMG + ACC_SVG(u, ['style'], null, marie).replace('class="fz-acc"', 'class="fz-acc fz-mhb"') : ''}
         ${marie ? '' : '<image class="fz-xb" data-h="/tutor/img/max-xmas-base.webp?v=2" x="-1.6" y="-59.8" width="1041.3" height="1041.3"/>'}
         <ellipse class="fz-head" cx="512" cy="492" rx="262" ry="257"/>
         ${ACC_SVG(u, ['neck'], null, marie)}

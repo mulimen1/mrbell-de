@@ -12830,7 +12830,9 @@ html:root:root:root:root:root body .h5 .h5-chips > .h5-xmb[hidden] { display: no
 /* Hut/Mütze auf Max: Platz zur Überschrift „Für BWL- & Wiwi-Studenten.“, damit nichts drüberragt */
 html[data-mxhead]:not([data-mxhead="none"]) .rm-col .rm-topic { margin-bottom: 30px !important; }
 /* BWL-Max-Schriftzug über „Für BWL- & Wiwi-Studenten.“ (Google-Ads-Einstieg, Lernseiten, Tutor-Raum) */
-html:root .rm-topic .bm-wm { display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0 0 8px; font: 900 20px/1 Geist, system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink, #0a0a0a); }
+html:root .rm-topic .bm-wm { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 0 12px; font: 900 34px/1 Geist, system-ui, sans-serif; letter-spacing: -.02em; color: var(--ink, #0a0a0a); }
 html:root .rm-topic .bm-wm b { font-weight: 900; color: #1f6fe0 !important; background: none !important; -webkit-text-fill-color: #1f6fe0; opacity: 1 !important; }
 html:root .rm-topic span.bm-wm { color: var(--ink, #0a0a0a) !important; opacity: 1 !important; }
-@media (max-width: 600px) { html:root .rm-topic .bm-wm { font-size: 17px; margin-bottom: 6px; } }
+@media (max-width: 600px) { html:root .rm-topic .bm-wm { font-size: 26px; margin-bottom: 8px; } }
+/* Max/Marie in runden Rahmen (Kopfleiste, Max unten rechts, Seitenleiste, Lernseite): Figur passt komplett in den Kreis */
+html:root :is(.tn-face, .asst-bf, .lp-tf, .side .mini) > .face > svg, html:root :is(.tn-face, .lp-tf) .face > svg, html:root .face.asst-bf > svg, html:root .face.mini > svg { transform: scale(.82); transform-origin: 50% 58%; }

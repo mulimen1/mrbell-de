@@ -53,7 +53,7 @@ export function applyLook() {
   const marie = PERSONA() === 'marie';
   set('mxstyle', !marie && lk.style && OKST_ALL.includes(lk.style) && lk.style !== 'std' ? lk.style : '');
   if (marie) { const ms = lk.styleM && MARIE_ST.includes(lk.styleM) && lk.styleM !== 'std' ? lk.styleM : ''; set('mxstyle', ms); set('mxhair', ms ? (lk.hairM || 'braun') : ''); if (lk.hairM && lk.hairM.startsWith('c-')) colorFx(lk.hairM.slice(2)); }
-  set('mxshirt', !marie && lk.shirt && lk.shirt !== 'none' ? lk.shirt : '');
+  set('mxshirt', lk.shirt && lk.shirt !== 'none' ? lk.shirt : '');
   set('mxhead', (lk.head === 'capback' ? 'cap' : lk.head) || (on && XMAS() ? 'santa' : ''));   // „Cap rückwärts“ gibt es nicht mehr (sah von vorne wie der Hinterkopf aus) – wer sie hat, trägt die Cap
   if (!on) H.dataset.mxhead = 'none';   // „none“ hält auch die automatische Weihnachtsmütze fern
   set('mxeyes', lk.eyes); set('mxneck', lk.neck); set('mxface', lk.face);
@@ -116,7 +116,7 @@ export function openWardrobe(from = '', focus = null) {
     const swapF = () => { fEl.classList.remove('fz-marie'); f.dead = true; f = face(fEl, { follow: true, who: k }); fEl.classList.add('wd-own'); paintFace(); };
     k === 'marie' ? preloadMarie().then(swapF) : swapF();
     box.querySelectorAll('.wd-pb').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    if (k === 'marie' && tab === 'shirt') tab = 'style'; drawTabs(); drawGrid();
+     drawTabs(); drawGrid();
     say(L('Hi, ich bin Marie. Ab jetzt hilft dir die Klügere.', 'Hi, I’m Marie. From now on the smarter one helps you.'));
   };
   fEl.classList.add('wd-own');
@@ -124,7 +124,7 @@ export function openWardrobe(from = '', focus = null) {
     const mar = PERSONA() === 'marie';
     for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'shirt']) {
       const v = cur[K(k)];
-      const off = (k === 'style' && v === 'std') || (k === 'hair' && mar && cur.styleM === 'std') || (k === 'shirt' && (mar || v === 'none')) || ((k === 'face' || k === 'neck' || k === 'eyes') && v === 'none');
+      const off = (k === 'style' && v === 'std') || (k === 'hair' && mar && cur.styleM === 'std') || (k === 'shirt' && v === 'none') || ((k === 'face' || k === 'neck' || k === 'eyes') && v === 'none');
       if (off) delete fEl.dataset['mx' + k]; else fEl.dataset['mx' + k] = v; }
     fillAcc(fEl);
     dressFace(fEl, cur.top === 'auto' ? accOutfit() : cur.top);
@@ -153,10 +153,10 @@ export function openWardrobe(from = '', focus = null) {
     const LONG = ['surfer', 'dreads', 'bun', 'lang', 'wellen', 'lockenlang', 'ponylang', 'bob', 'pixie', 'zopf', 'dutt', 'zoepfe', 'spacebuns'];
     if (slot === 'style' && PERSONA() === 'marie') return MARIE_ST.map(id => ({ id, name: id === 'std' ? L('Ihre eigenen', 'Her own') : L(...NAMES.style[id]) }));
     const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && LONG.includes(k)));
-    return o.map(id => ({ id, name: L(...NAMES[slot][id]) }));
+    return o.map(id => ({ id, name: slot === 'shirt' && id === 'none' && PERSONA() === 'marie' ? L('Blauer Blazer', 'Blue blazer') : L(...NAMES[slot][id]) }));
   };
   const isDefault = (slot, id) => (slot === 'hair' && PERSONA() === 'marie' && id === 'braun') || id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
-  const tabsNow = () => TABS.filter(([k]) => PERSONA() !== 'marie' || k !== 'shirt');   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
+  const tabsNow = () => TABS;   // Marie: ihre eigenen langen Haare (Langhaar-Frisuren folgen)
   const drawTabs = () => tabs.replaceChildren(...tabsNow().map(([k, n]) => h('button', { type: 'button', role: 'tab', class: 'wd-tab' + (k === tab ? ' on' : ''), 'aria-selected': k === tab ? 'true' : 'false', onclick: () => { tab = k; drawTabs(); drawGrid(); } }, n)));
   const sorted = slot => { const o = options(slot); return o.filter(x => isNew(slot, x.id)).concat(o.filter(x => !isNew(slot, x.id))); };
   const drawGrid = () => grid.replaceChildren(...sorted(tab).map(o => h('button', { type: 'button', 'data-id': o.id, class: 'wd-t' + (isNew(tab, o.id) ? ' wd-new' : '') + (isRare(tab, o.id) ? ' wd-rare' : '') + (cur[K(tab)] === o.id || (o.pick && (cur[K(tab)] || '').startsWith('c-') && !options(tab).some(x => x.id === cur[K(tab)])) ? ' on' : ''), 'aria-pressed': cur[K(tab)] === o.id ? 'true' : 'false', onclick: () => pickIt(tab, o.id) },
