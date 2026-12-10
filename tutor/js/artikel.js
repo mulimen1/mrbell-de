@@ -41,7 +41,7 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-side{position:sticky;top:100px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 20px;height:calc(100vh - 110px);min-height:560px}
 .bm-wm{margin:0 0 2px;font:900 34px/1 Geist,system-ui,sans-serif;letter-spacing:-.02em;color:#0a0a0a;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px}.bm-wm b{font-weight:900;background:linear-gradient(110deg,#1a5fc4,#2f7cf6 55%,#5aa2f7);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lp-for{margin:0;font:900 28px/1.05 Geist,sans-serif;letter-spacing:-.035em;text-align:center}.lp-for span{color:#6f6a62}
-.lp-side .lp-face{margin-top:30px}.lp-face{width:96px;height:96px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
+.lp-side .lp-face{margin-top:30px}.lp-face{width:124px;height:124px;filter:drop-shadow(0 14px 18px rgba(60,40,10,.25))}
 .lp-face .face{width:100%;height:100%}
 .lp-bub{position:relative;width:100%;background:#fff;border-radius:24px;padding:16px 20px;text-align:center;box-shadow:0 20px 40px -26px rgba(60,40,10,.55)}
 .lp-bub::before{content:"";position:absolute;top:-9px;left:50%;width:18px;height:18px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:4px}
@@ -131,7 +131,7 @@ html.lp-only .lp-top,html.lp-only .lp-side,html.lp-only .lp-mob{display:none!imp
  .lp-tbar{padding:10px 12px 10px 16px}.lp-zeig{height:38px;padding:0 14px;font-size:14px}
  .lp-mob{display:flex;flex-direction:column;gap:12px;margin:18px 0}
  .lp-mob .lp-mrow{display:flex;align-items:center;gap:12px}
- .lp-mob .lp-face{width:68px;height:68px;flex:none}
+ .lp-mob .lp-face{width:80px;height:80px;flex:none}
  .lp-mob .lp-bub{text-align:left;padding:14px 16px;border:1.5px solid #ece6db;box-shadow:none}
  .lp-mob .lp-bub::before{top:50%;left:-9px;transform:translateY(-50%) rotate(45deg);border-left:1.5px solid #ece6db;border-bottom:1.5px solid #ece6db}
  .lp-mob .lp-bub b{font-size:17px}.lp-mob .lp-bub span{font-size:14.5px}
