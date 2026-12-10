@@ -79,6 +79,8 @@ function fitBox(el, src) {
   const g1 = src.mxstyle && GEO.style[src.mxstyle]; if (g1) top = Math.min(top, g1[4]);
   const hd = src.mxhead; const g2 = hd && hd !== 'none' && hd !== 'santa' && ((marie && GEO_M.head?.[hd]) || GEO.head[hd]);
   if (g2) top = Math.min(top, g2[4]);
+  // Weihnachtsmütze ohne eigene Frisur: Max' Mützenbild reicht bis y −48, Maries bis y 8 – Kreis so weit vergrößern, dass die Mütze ganz drin ist
+  if (hd === 'santa' && !g1) top = Math.min(top, marie ? 2 : -54);
   top = top < 110 ? top - 6 : 110;
   const hh = 900 - top, w = hh * 750 / 790;
   svg.setAttribute('viewBox', top === 110 ? '140 110 750 790' : `${Math.round(515 - w / 2)} ${top} ${Math.round(w)} ${hh}`);
