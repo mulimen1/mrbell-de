@@ -84,6 +84,10 @@ export const LERNEN = {
 "Aufbauorganisation und Ablauforganisation",
 "die Aufbauorganisation und die Ablauforganisation – Aufgabenanalyse und -synthese, Stelle und Instanz sowie Durchlaufzeit und Flussgrad an einem Beispiel"
 ],
+"aufwand-und-kosten-uebungen": [
+"Aufwand und Kosten Übungen",
+"die Abgrenzung von Auszahlung, Ausgabe, Aufwand und Kosten – mit Übungsaufgaben zur Abgrenzungsrechnung"
+],
 "aufwand-und-kosten": [
 "Auszahlung, Ausgabe, Aufwand und Kosten",
 "die Unterschiede zwischen Auszahlung, Ausgabe, Aufwand und Kosten – mit Geschäftsvorfällen zum Zuordnen und einer Abgrenzungsrechnung"
@@ -388,6 +392,10 @@ export const LERNEN = {
 "Geringwertige Wirtschaftsgüter (GWG)",
 "geringwertige Wirtschaftsgüter – die GWG-Grenzen, den Sammelposten und das Wahlrecht an einem durchgerechneten Beispiel"
 ],
+"gesamtkostenverfahren-umsatzkostenverfahren-uebungen": [
+"GKV und UKV Übungen",
+"das Gesamtkostenverfahren und das Umsatzkostenverfahren – mit Übungsaufgaben zur GuV und zu Bestandsveränderungen"
+],
 "gesamtkostenverfahren-umsatzkostenverfahren": [
 "Gesamtkostenverfahren und Umsatzkostenverfahren",
 "das Gesamtkostenverfahren und das Umsatzkostenverfahren – mit Bestandsveränderungen, aktivierten Eigenleistungen und der Überleitung an einem durchgerechneten Beispiel"
@@ -583,6 +591,10 @@ export const LERNEN = {
 "konjunkturzyklus": [
 "Konjunktur und Konjunkturzyklus",
 "den Konjunkturzyklus – die vier Phasen, die Output-Lücke und Konjunkturindikatoren an einem Beispiel mit Quartalsdaten"
+],
+"konsumentenrente-produzentenrente-uebungen": [
+"Konsumentenrente und Produzentenrente Übungen",
+"die Konsumenten- und Produzentenrente – mit Übungsaufgaben zu Höchstpreis, Mindestpreis und Mengensteuer"
 ],
 "konsumentenrente-produzentenrente": [
 "Konsumentenrente und Produzentenrente",
@@ -1039,6 +1051,10 @@ export const LERNEN = {
 "rueckwaertskalkulation-differenzkalkulation": [
 "Rückwärts- und Differenzkalkulation",
 "die Rückwärtskalkulation und die Differenzkalkulation – mit vom, auf und im Hundert an einem durchgerechneten Handelsbeispiel"
+],
+"sensitivitaetsanalyse-uebungen": [
+"Sensitivitätsanalyse Übungen",
+"die Sensitivitätsanalyse – mit Übungsaufgaben zu kritischen Werten einer Investition"
 ],
 "sensitivitaetsanalyse": [
 "Sensitivitätsanalyse",

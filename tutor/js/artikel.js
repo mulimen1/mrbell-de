@@ -109,6 +109,8 @@ html.lp-only .lp-top,html.lp-only .lp-side,html.lp-only .lp-mob{display:none!imp
 .lp-unlock svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
 .lp-sum .lp-unlock{margin:0 auto!important;width:fit-content;max-width:100%}
 .lp-sum small{display:block;margin-top:10px;color:#71717a;font-size:13px}
+.lp-sum .lp-g{position:relative;max-width:420px;margin:4px auto 0}.lp-sum .lp-g[hidden]{display:none!important}
+.lp-mail{display:block;margin:12px auto 0;padding:6px 10px;border:0;background:none;color:#5b3fc4;font:700 14px/1.2 Geist,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lp-next{display:inline-flex;margin-top:12px;font:800 15px/1 Geist,sans-serif;color:#4a30b0!important}
 .lp-tm{margin:0;padding:14px clamp(20px,3.4vw,46px) 22px;border-top:1px solid #f0ece4;color:#8a857c;font-size:12.5px;line-height:1.5}
 .lp-mob{display:none}
@@ -279,21 +281,30 @@ function probe(art, { slug, thema, name, who, U, after }) {
     box.classList.add('done');
     const n = qs.length, score = qs.filter(q => q.pick === q.r).length;
     tr('Lernseite Karte', `${slug}:probe-${score}/${n}`);
-    qs.forEach(q => { q.btns.forEach(b => { b.disabled = true; b.classList.remove('on'); }); q.btns[q.pick].classList.add('hid'); q.why.hidden = false; q.why.classList.add('blur'); });
+    // Eigene Antwort zeigt sofort richtig/falsch – welche stattdessen richtig ist und warum, kommt mit dem Konto
+    qs.forEach(q => { q.btns.forEach(b => { b.disabled = true; b.classList.remove('on'); }); q.btns[q.pick].classList.add(acc() ? 'hid' : q.pick === q.r ? 'ok' : 'no'); q.why.hidden = false; q.why.classList.add('blur'); });
     go.parentElement.hidden = true;
     const msg = score === n ? 'Stark. Alles richtig – fast.' : score === n - 1 ? 'Knapp. Eine hat dich erwischt.' : score ? 'Da geht noch was.' : 'Gut, dass das jetzt passiert und nicht in der Klausur.';
     sum.innerHTML = `<div class="lp-score"><span class="lp-ring" style="--p:${Math.round(score / n * 100)}"><span>${score}/${n}</span></span><b>${score} von ${n} richtig.<br>${msg}</b></div>`;
     sum.hidden = false;
     if (acc()) { reveal(); return; }
-    sum.insertAdjacentHTML('beforeend', `<p class="lp-lock">Welche Antwort falsch war, die richtige Lösung und den kompletten Lösungsweg siehst du mit deinem kostenlosen Konto. Mit Google in zwei Klicks – du bleibst auf dieser Seite.</p>
-      <button class="lp-unlock lp-lock" type="button">${LOCK}Auflösung freischalten – kostenlos</button><small class="lp-lock">Kostenlos · kein Abo · keine Kreditkarte</small>`);
-    sum.querySelector('.lp-unlock').addEventListener('click', async () => {
-      tr('Lernseite Karte', slug + ':probe-frei');
+    const falsch = n - score;
+    sum.insertAdjacentHTML('beforeend', `<p class="lp-lock">${falsch ? `${falsch === 1 ? 'Eine Antwort war' : falsch + ' Antworten waren'} falsch. Welche richtig gewesen wäre und den kompletten Lösungsweg siehst du mit deinem kostenlosen Konto – ein Klick mit Google, du bleibst auf dieser Seite.` : 'Den kompletten Lösungsweg zu jeder Aufgabe siehst du mit deinem kostenlosen Konto – ein Klick mit Google, du bleibst auf dieser Seite.'}</p>
+      <div class="m-rl-gw lp-g lp-lock"></div><button class="lp-mail lp-lock" type="button">oder mit E-Mail freischalten</button><small class="lp-lock">Kostenlos · kein Abo · keine Kreditkarte</small>`);
+    const done = () => { if (!acc()) return; tr('Lernseite Karte', slug + ':probe-angemeldet'); reveal(); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); };
+    // Google-Knopf direkt im Ergebnis: ein Klick statt erst Fenster öffnen
+    const gEl = sum.querySelector('.lp-g');
+    import('./google.js').then(m => m.googleButton(gEl, () => { try { window.BM && window.BM.track('Anmeldung begonnen', 'Google'); } catch (x) {} done(); })).catch(() => { gEl.hidden = true; });
+    // Klick in Googles Rahmen sieht die Seite nicht direkt – der Fokus wandert dabei ins iframe
+    let gSeen = false; const gClick = () => setTimeout(() => { if (!gSeen && gEl.contains(document.activeElement)) { gSeen = true; tr('Lernseite Karte', slug + ':probe-frei'); } }, 0);
+    window.addEventListener('blur', gClick);
+    sum.querySelector('.lp-mail').addEventListener('click', async () => {
+      tr('Lernseite Karte', slug + ':probe-mail');
       try {
         const m = await import('./account.js');
-        await m.openAuth({ registerTitle: 'Auflösung freischalten', loginTitle: 'Willkommen zurück', registerSub: `Kostenlos mit Google – dann siehst du sofort, welche richtig war und warum. ${who} erklärt dir danach jeden Fehler.`, why: 'Lernseite Probeklausur', strong: true });
+        await m.openAuth({ registerTitle: 'Auflösung freischalten', loginTitle: 'Willkommen zurück', registerSub: `Kostenlos – dann siehst du sofort, welche richtig war und warum. ${who} erklärt dir danach jeden Fehler.`, why: 'Lernseite Probeklausur', strong: true });
       } catch (e) {}
-      if (acc()) { tr('Lernseite Karte', slug + ':probe-angemeldet'); reveal(); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300); }
+      done();
     });
   };
   go.addEventListener('click', result);

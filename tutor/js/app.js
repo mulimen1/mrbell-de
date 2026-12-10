@@ -209,6 +209,8 @@ function buildShell() {
   face(faceEl, {}); 
   shell = { root, app, side, title, tabs, docbar, topnav, view, quotaEl, backEl };
   onQuota(renderQuota);
+  // Gründer-Konto: dieses Gerät zählt nie in den Zahlen mit (Cookie gilt auch auf den Lernseiten, ein Jahr)
+  onAccount(a => { if (a) import('./views/zahlen.js').then(m => { if (m.isAdmin(a)) document.cookie = 'mb_intern=1; max-age=31536000; path=/; secure; samesite=lax'; }).catch(() => {}); });
   onAccount(a => { accBtn.classList.toggle('in', !!a); accBtn.setAttribute('aria-label', a ? L('Dein Konto', 'Your account') : L('Anmelden oder Konto erstellen', 'Sign in or create account')); renderQuota(currentQuota()); import('./views/zahlen.js').then(m => { const z = cPanel.querySelector('.tc-zahlen'); if (z) z.hidden = !m.isAdmin(a); }); });
   refreshAccount();
   phoneShell(topnav, app);
