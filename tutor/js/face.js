@@ -252,7 +252,9 @@ export function setPersona(p, save = true) {
   if (p === 'marie') document.documentElement.dataset.persona = 'marie'; else delete document.documentElement.dataset.persona;
   // auch Köpfe auf gerade versteckten Seiten (kommen beim Zurückwechseln wieder) neu bauen – sonst stehen kurz Max und Marie nebeneinander
   const rebuild = () => {
-  [...faces].forEach(f => { if (f.opts && f.opts.who) return; if (f.dead || (f.who || 'max') === p) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
+  // auch Köpfe, die gerade kurz nicht im Dokument hingen (z. B. Tutor-Knopf beim Aufbau) und deshalb aus der Liste gefallen sind
+  const all = new Set([...faces, ...[...document.querySelectorAll('.face')].map(e => e.__face).filter(Boolean)]);
+  [...all].forEach(f => { if (f.opts && f.opts.who) return; if (f.dead || (f.who || 'max') === p) return; f.dead = true; faces.delete(f); clearTimeout(f._bt); clearTimeout(f.flickT); f.el.classList.remove('fz-marie'); const n = face(f.el, f.opts || {}); if (f.state && f.state !== 'idle') n.set(f.state); });
   };
   if (p === 'marie') preloadMarie().then(rebuild); else rebuild();
   dispatchEvent(new CustomEvent('bm:persona', { detail: p }));
@@ -397,7 +399,7 @@ class Face {
   scheduleBlink() {
     clearTimeout(this._bt);
     this._bt = setTimeout(() => {
-      if (!this.el.isConnected) { faces.delete(this); return; }
+      if (!this.el.isConnected && !this.dead && Date.now() - (this._dc || Date.now()) > 15000) { faces.delete(this); return; }
       if (this.state !== 'happy' && this.state !== 'sleep') this.blink(Math.random() < .22);
       if (this.state === 'idle' && Math.random() < .12) this.pulse('smug', 1400);
       this.scheduleBlink();
@@ -405,7 +407,9 @@ class Face {
   }
   loop(t) {
     if (this.dead) return;
-    if (!this.el.isConnected) { faces.delete(this); clearTimeout(this._bt); return; }
+    // noch nicht (oder kurz nicht) im Dokument, z. B. der Tutor-Knopf beim Aufbau: 15 s lang weiter nachsehen, erst dann aufgeben
+    if (!this.el.isConnected) { this._dc = this._dc || Date.now(); if (Date.now() - this._dc < 15000) { setTimeout(() => requestAnimationFrame(this.loop), 400); return; } faces.delete(this); clearTimeout(this._bt); return; }
+    this._dc = 0;
     let r = null;
     if (this.state === 'sleep') { this.tx = 0; this.ty = 14; }
     else if (this.forced && t < this.forced.until) { this.tx = this.forced.x; this.ty = this.forced.y; }
