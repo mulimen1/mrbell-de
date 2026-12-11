@@ -48,7 +48,7 @@ export const losCount = () => (ls.get(LOS, {}) || {}).n || 0;
 export const losToday = () => (ls.get(LOS, {}) || {}).last === dkey();
 // Ein Dreh am Automaten: pro Tag einer fürs gewonnene Tagesduell (quelle 'tag') und höchstens einer für Siege gegen Kommilitonen ('freund')
 export function earnLos(score = 3, quelle = 'tag') {
-  const st = ls.get(LOS, {}) || {}, k = quelle === 'freund' ? 'lastF' : 'last'; if (st[k] === dkey()) return false;
+  const st = ls.get(LOS, {}) || {}, k = quelle === 'freund' ? 'lastF' : quelle === 'schach' ? 'lastS' : 'last'; if (st[k] === dkey()) return false;
   st[k] = dkey(); st.n = (st.n || 0) + 1; st.q = (st.q || []).concat(Math.max(1, Math.min(5, score))); ls.set(LOS, st); tr('Los bekommen'); dispatchEvent(new Event('bm:los')); return true;
 }
 const nextScore = () => { const st = ls.get(LOS, {}) || {}; return (st.q && st.q.length) ? Math.max(...st.q) : 3; };

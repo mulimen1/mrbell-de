@@ -92,6 +92,21 @@ const CSS = `
   .dt-m{padding-right:10px}
 }
 @media (prefers-reduced-motion:reduce){.dt-go.hot::after{animation:none}.dt-m,.dt-go{transition:none}}
+.sct{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;margin-top:16px;padding:18px 22px;border-radius:24px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#1d1150 0%,#3b22a8 60%,#5b3fc4 100%);box-shadow:0 20px 40px -30px rgba(40,20,120,.8);transition:transform .15s}
+.sct:hover{transform:translateY(-2px)}
+.sct::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.1;background-image:linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%),linear-gradient(45deg,#fff 25%,transparent 25%,transparent 75%,#fff 75%);background-size:40px 40px;background-position:0 0,20px 20px;mask-image:linear-gradient(90deg,transparent 30%,#000);-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000)}
+.sct-b{width:76px;height:76px;border-radius:14px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.25);transform:rotate(-6deg)}
+.sct-b i{background:#efeafd}.sct-b i:nth-child(8n+2),.sct-b i:nth-child(8n+4),.sct-b i:nth-child(8n+5),.sct-b i:nth-child(8n+7){background:#8c74d9}
+.sct-b{position:relative}.sct-b svg{position:absolute;inset:14%;width:72%;height:72%}
+.sct-t{display:grid;gap:4px;min-width:0}
+.sct-e{font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.sct-t b{font:900 26px/1 var(--sans);letter-spacing:-.03em}
+.sct-t span{font:550 14px/1.4 var(--sans);color:rgba(255,255,255,.85)}
+.sct-r{display:flex;align-items:center;gap:12px}
+.sct-m{display:flex;gap:4px}.sct-m svg{width:30px;height:30px}.sct-m svg.aus{opacity:.25;filter:grayscale(1)}
+.sct-go{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;background:linear-gradient(110deg,#f7c948,#f59e0b);color:#2b1a00;font:850 15px/1 var(--sans);white-space:nowrap}
+.sct-go .ico{width:16px;height:16px}
+@media (max-width:700px){.sct{grid-template-columns:auto 1fr;gap:14px;padding:16px}.sct-b{width:60px;height:60px}.sct-r{grid-column:1/-1;justify-content:space-between}.sct-t b{font-size:22px}}
 `;
 let cssOn = false;
 const css = () => { if (cssOn) return; cssOn = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); };
@@ -200,4 +215,19 @@ export function duellTeaser({ wo = 'heute', modus = 'tag' } = {}) {
   addEventListener('bm:tdu', neu); addEventListener('bm:los', neu);
   mergeFromAccount().then(() => auffrischen()).then(ch => { if (ch && el.isConnected) paint(); }).catch(() => {});
   return el;
+}
+
+// Kleine Karte „BWL-Schach“ (Lernen → BWL-Duell & Wettkampf, Duell-Seite): Abzeichen Bronze/Silber/Gold, Knopf zur Partie
+const MED = { bronze: ['#e3a66b', '#9a5a26'], silber: ['#e5e9f2', '#8a95ab'], gold: ['#ffe066', '#c48a00'] };
+const med = (k, an) => `<svg viewBox="0 0 64 64" class="${an ? '' : 'aus'}" aria-hidden="true"><path d="M20 4h10l6 18-8 4zM44 4H34l-6 18 8 4z" fill="#8b6cff" stroke="#1a181c" stroke-width="2"/><circle cx="32" cy="40" r="19" fill="${MED[k][0]}" stroke="#1a181c" stroke-width="3"/><path d="M32 32l2.4 5 5.4.8-3.9 3.8.9 5.4L32 44.5 27.2 47l.9-5.4-3.9-3.8 5.4-.8z" fill="${MED[k][1]}"/></svg>`;
+export function schachTeaser() {
+  css();
+  const a = ls.get('bm.schachAbz', {}) || {}, lauf = (ls.get('bm.schach', null) || {});
+  const offen = lauf.zuege && !lauf.ende;
+  return h('a', { class: 'sct', href: '#/app/schach' },
+    h('span', { class: 'sct-b' }, ...Array.from({ length: 16 }, () => h('i')), h('span', { html: '<svg viewBox="0 0 100 100"><g stroke="#1a181c" stroke-width="4" stroke-linejoin="round" fill="#fff"><path d="M28 70h44v8H28z"/><path d="M20 78h60a4 4 0 0 1 4 4v6H16v-6a4 4 0 0 1 4-4z"/><path d="M33 72c-2-12 4-20 12-27-6 1-11 4-17 3-5-1-7-6-4-11 7-9 14-17 22-21l3-8 5 8c14 4 22 18 19 34-2 9-5 15-5 22z"/></g><circle cx="47" cy="26" r="3.2" fill="#1a181c"/></svg>' })),
+    h('span', { class: 'sct-t' }, h('span', { class: 'sct-e' }, L('Neu · gegen Prof. Bilanz', 'New · vs Prof. Bilanz')), h('b', {}, L('BWL-Schach', 'Business chess')),
+      h('span', {}, L('Echtes Schach: Wer schlagen will, muss eine BWL-Frage richtig beantworten.', 'Real chess: to capture, answer a business question correctly.'))),
+    h('span', { class: 'sct-r' }, h('span', { class: 'sct-m', title: L('Abzeichen: Assistent, Professor, Dekan', 'Badges: assistant, professor, dean'), html: med('bronze', a.assistent) + med('silber', a.professor) + med('gold', a.dekan) }),
+      h('span', { class: 'sct-go' }, offen ? L('Partie fortsetzen', 'Resume game') : L('Partie spielen', 'Play'), h('span', { html: ico('right') }))));
 }

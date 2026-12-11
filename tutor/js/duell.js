@@ -449,7 +449,7 @@ async function lobby(ctx) {
   const sb = (k, c, c2, icon, title, text, chips, cta) => { const b = h('button', { class: 'dx-start', type: 'button', style: { '--c': c, '--c2': c2 }, onclick: () => start(k, b) }, h('span', { class: 'dx-mi', html: ico(icon) }), h('b', {}, title), h('p', {}, text), h('span', { class: 'dx-chips' }, chips.map(([t, hot]) => h('span', { class: hot ? 'hot' : '' }, t))), h('span', { class: 'dx-cta' }, cta, h('span', { html: ico('right') }))); return b; };
   const list = h('div', { class: 'dx-list' });
   const tages = h('div', { class: 'dx-tdu' });
-  import('./duellteaser.js').then(m => tages.replaceChildren(m.duellTeaser({ wo: 'duell' }))).catch(() => {});
+  import('./duellteaser.js').then(m => tages.replaceChildren(m.duellTeaser({ wo: 'duell' }), m.schachTeaser())).catch(() => {});
   wrap.replaceChildren(
     tages,
     arena({ left: me.el, right: opp.el,

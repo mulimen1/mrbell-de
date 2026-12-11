@@ -105,7 +105,8 @@ function buildShell() {
         document.documentElement.dataset.nv ? null : tool('a', { href: '#/app/trainer/buchung', 'data-nav': 'foto', onclick: () => setTimeout(() => toast(L('Löse die Aufgabe auf Papier und tipp unten auf „Foto deiner Lösung“ – ich trag sie ein und du prüfst.', 'Solve it on paper and tap “Photo of your solution” below – I’ll fill it in and you check.'), 5200), 400) }, 'camera', L('Fotocheck Buchungssätze', 'Photo check: entries')),
         tool('a', { href: '#/app/rechner', 'data-nav': 'rechner' }, 'calc', L('Rechner', 'Calculators')),
         tool('a', { href: '#/app/challenge', 'data-nav': 'challenge' }, 'trophy', L('Wochen-Challenge', 'Weekly challenge'), h('span', { class: 'lockb', 'data-lockb': '', html: ico('lock') })),
-        tool('a', { href: '#/app/duell', 'data-nav': 'duell' }, 'spark', L('BWL-Duell', 'Business duel'), h('span', { class: 'newb' }, L('Neu', 'New')))]),
+        tool('a', { href: '#/app/duell', 'data-nav': 'duell' }, 'spark', L('BWL-Duell', 'Business duel')),
+        tool('a', { href: '#/app/schach', 'data-nav': 'schach' }, 'trophy', L('BWL-Schach', 'Business chess'), h('span', { class: 'newb' }, L('Neu', 'New')))]),
         document.documentElement.dataset.nv && !document.documentElement.dataset.nv ? tool('a', { href: '#/app/fortschritt', 'data-nav': 'fortschritt' }, 'chart', L('Fortschritt', 'Progress')) : null,
         ...(document.documentElement.dataset.nv ? sideExtras(tool) : []))),
     // Unten: klein und ruhig – Sprache, Konto, Menü; Kündigen bleibt sichtbar (§ 312k BGB)
@@ -298,8 +299,8 @@ function renderList() {
   if (!shell) return;
   const hs = location.hash;
   const inDoc = !!(S.doc && hs.includes(S.doc.id));
-  const tn = { ueben: hs.startsWith('#/app/ueben') || (backTarget()?.key === 'ueben' && /^#\/app\/(trainer|excel\/trainer|challenge|duell|rechner)/.test(hs)), tutor: hs.startsWith('#/app/tutor'), lernen: hs.startsWith('#/app/lernen') || backToLearn(), faecher: hs.startsWith('#/app/faecher') || hs.startsWith('#/app/stundenplan'), mitschrift: hs.startsWith('#/app/mitschrift'), bibliothek: hs.startsWith('#/app/bibliothek') || (inDoc && !backToLearn() && backTarget()?.key !== 'video'), gemerkt: hs.startsWith('#/app/gemerkt'), fortschritt: hs.startsWith('#/app/fortschritt'), zahlen: hs.startsWith('#/app/zahlen') , video: hs.startsWith('#/app/video') || (inDoc && backTarget()?.key === 'video'), excel: (hs.startsWith('#/app/excel') || hs.startsWith('#/app/tools')) && !/^#\/app\/tools\/(plan|lexikon|simulator)/.test(hs)};
-  if (document.documentElement.dataset.nv) { tn.faecher = tn.faecher || hs.startsWith('#/app/klausuren') || hs.startsWith('#/app/tools/plan'); tn.ueben = (tn.ueben || !!tn.bibliothek || hs.startsWith('#/app/bibliothek') || /^#\/app\/(trainer|challenge|duell|mitschrift|rechner|tools\/lexikon|tools\/simulator)/.test(hs)) && !tn.faecher; }   // Test: vier Bereiche
+  const tn = { ueben: hs.startsWith('#/app/ueben') || (backTarget()?.key === 'ueben' && /^#\/app\/(trainer|excel\/trainer|challenge|duell|schach|rechner)/.test(hs)), tutor: hs.startsWith('#/app/tutor'), lernen: hs.startsWith('#/app/lernen') || backToLearn(), faecher: hs.startsWith('#/app/faecher') || hs.startsWith('#/app/stundenplan'), mitschrift: hs.startsWith('#/app/mitschrift'), bibliothek: hs.startsWith('#/app/bibliothek') || (inDoc && !backToLearn() && backTarget()?.key !== 'video'), gemerkt: hs.startsWith('#/app/gemerkt'), fortschritt: hs.startsWith('#/app/fortschritt'), zahlen: hs.startsWith('#/app/zahlen') , video: hs.startsWith('#/app/video') || (inDoc && backTarget()?.key === 'video'), excel: (hs.startsWith('#/app/excel') || hs.startsWith('#/app/tools')) && !/^#\/app\/tools\/(plan|lexikon|simulator)/.test(hs)};
+  if (document.documentElement.dataset.nv) { tn.faecher = tn.faecher || hs.startsWith('#/app/klausuren') || hs.startsWith('#/app/tools/plan'); tn.ueben = (tn.ueben || !!tn.bibliothek || hs.startsWith('#/app/bibliothek') || /^#\/app\/(trainer|challenge|duell|schach|mitschrift|rechner|tools\/lexikon|tools\/simulator)/.test(hs)) && !tn.faecher; }   // Test: vier Bereiche
   document.documentElement.dataset.area = ['tutor', 'faecher', 'ueben', 'excel'].find(k => tn[k]) || '';   // Bereichsfarbe für Punkt-Überschriften
   $$('[data-tn]', shell.topnav).forEach(a => { const on = !!tn[a.dataset.tn]; a.classList.toggle('on', on); a.setAttribute('aria-current', on ? 'page' : 'false'); });
   requestAnimationFrame(navIntoView);
@@ -307,6 +308,7 @@ function renderList() {
   $$('[data-nav="foto"]', shell.side).forEach(a => a.classList.toggle('on', hs.startsWith('#/app/trainer/buchung')));
   $$('[data-nav="challenge"]', shell.side).forEach(a => a.classList.toggle('on', hs.includes('/challenge')));
   $$('[data-nav="duell"]', shell.side).forEach(a => a.classList.toggle('on', hs.startsWith('#/app/duell')));
+  $$('[data-nav="schach"]', shell.side).forEach(a => a.classList.toggle('on', hs.startsWith('#/app/schach')));
   $$('[data-nav="rechner"]', shell.side).forEach(a => a.classList.toggle('on', hs.startsWith('#/app/rechner')));
   $$('[data-nav="exam"]', shell.side).forEach(a => a.classList.toggle('on', /\/(exam|probeklausur)\b/.test(hs)));   // Quiz-Reiter ist nicht der Klausur-Simulator
   $$('[data-lockb]', shell.side).forEach(x => { x.hidden = !!getAccount(); });
@@ -334,7 +336,7 @@ export async function mountApp(parts) {
   shell.app.classList.remove('sideopen');
   let [a, b, c] = parts;
   // Erst nutzen, Konto später (Ben, 11.12.2026): diese Bereiche sind ohne Konto offen – angemeldet wird erst beim Erstellen/Speichern (Server meldet need_account → Anmeldefenster)
-  const OFFEN_GAST = new Set(['ueben', 'mitschrift', 'video', 'excel', 'tools', 'rechner', 'trainer', 'challenge', 'duell']);
+  const OFFEN_GAST = new Set(['ueben', 'mitschrift', 'video', 'excel', 'tools', 'rechner', 'trainer', 'challenge', 'duell', 'schach']);
   // Alte Adressen (Mein Bereich mit Unterseiten) auf die neuen Bereiche umleiten
   const OLD = { faecher: 'faecher', stats: 'fortschritt', favs: 'bibliothek/gemerkt', plan: 'stundenplan' };
   // Gemerkt wohnt jetzt in der Bibliothek
@@ -374,6 +376,7 @@ export async function mountApp(parts) {
   });
   if (a === 'rechner') return page('rechner:' + (b || ''), L('Rechner', 'Calculators'), async root => { const { render } = await import('./views/rechner.js'); return render(root, { arg: b || '', onAsk: t => viaMax(m => m.ask(t)).then(ok => { if (!ok) askTutorAbout(t, { confirm: false }); }) }); });
   if (a === 'challenge') return page('challenge', L('Wochen-Challenge', 'Weekly challenge'), async root => { const { renderChallenge } = await import('./challenge.js'); renderChallenge(root, { onLogin: () => openAuth({ title: L('Anmelden für die Challenge', 'Sign in for the challenge'), registerTitle: L('Kostenloses Konto für die Challenge', 'Free account for the challenge') }) }); });
+  if (a === 'schach') return page('schach', L('BWL-Schach', 'Business chess'), async root => { const { renderSchach } = await import('./schach.js'); return renderSchach(root); });
   if (a === 'duell') return page('duell:' + (b || ''), L('BWL-Duell', 'Business duel'), async root => { const { renderDuell } = await import('./duell.js'); return renderDuell(root, { code: b || '' }); });
   // Zahlen ist Bens internes Dashboard – alle anderen landen im Tutor
   if (a === 'zahlen') { const z = await import('./views/zahlen.js'); if (!z.isAdmin(getAccount())) { location.replace('#/app/tutor'); return; } }
@@ -530,7 +533,7 @@ function backPill(root) {
   let fixed = false;
   { const a0 = hs.split('/')[2];
     const LERN = { h: '#/app/ueben', l: L('Lernen', 'Learn'), c: '#5b3fc4' }, KT = { h: '#/app/tools', l: L('Excel-Tools', 'Excel tools'), c: '#1a8a4a' };
-    const P = { mitschrift: LERN, video: LERN, challenge: LERN, duell: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
+    const P = { mitschrift: LERN, video: LERN, challenge: LERN, duell: LERN, schach: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
     if (P) { from = P; fixed = true; } }
   if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   root.querySelectorAll(':scope > .ub-libback, :scope .view-back').forEach(e => e.remove());

@@ -145,7 +145,7 @@ export async function render(root, { sub = '' } = {}) {
       ['tr', 'path', 'Trainer', ['#5aa2f7', '#1f5fd0'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];
     // BWL-Duell als große Karte (dieselbe wie auf Heute)
-    function duellKarte() { const w = h('div', { class: 'ub-du' }); import('../duellteaser.js').then(m => w.replaceChildren(m.duellTeaser({ wo: 'lernen' }))).catch(() => {}); return w; }
+    function duellKarte() { const w = h('div', { class: 'ub-du' }); import('../duellteaser.js').then(m => w.replaceChildren(m.duellTeaser({ wo: 'lernen' }), m.schachTeaser())).catch(() => {}); return w; }
     let cur = 'stoff';   // Lernen startet bei „Aus deinem Stoff“
     try { const w = sessionStorage.getItem('tutor.ubTab'); if (w && SECS.some(x => x[0] === w)) cur = w; } catch (e) {}
     const body = h('div', { class: 'ub-body' });
