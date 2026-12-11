@@ -65,11 +65,12 @@ paintDot();
 // Gewonnene Teile vom Konto übernehmen (anderes Gerät)
 import('./me.js').then(M => { const m = M.getMe && M.getMe(); const r = (m && m.wdOwn) || []; if (!r.length) return; const o = owned(); const all = [...new Set(o.concat(r))]; if (all.length !== o.length) ls.set(OWN, all); }).catch(() => {});
 
-// Alles, was man gewinnen kann (ohne Standard). Marie: keine Frisuren/Haarfarben (sie hat ihre eigenen Haare)
+// Alles, was man gewinnen kann (ohne Standard). Frisuren passend zur Figur, Marie ohne Haarfarben
 async function pool() {
   const W = await import('./wardrobe.js');
   const pro = !!(getAccount() && getAccount().pro), marie = PERSONA() === 'marie';
-  const all = W.losItems().filter(x => !(marie && (x.slot === 'style' || x.slot === 'hair')));
+  // Max gewinnt nur kurze Frisuren, Marie nur ihre langen (keine Haarfarben)
+  const all = W.losItems().filter(x => W.fitsPersona(x.slot, x.id, marie) && !(marie && x.slot === 'hair'));
   return { all, win: all.filter(x => !canWear(x.slot, x.id, pro) && (!pro || isRare(x.slot, x.id))) };
 }
 const tile = (x, big) => h('span', { class: 'lo-tile' + (x.rare ? ' rare' : '') + (big ? ' big' : ''), style: big ? { '--tc': tierOf(x.slot, x.id).c } : null },

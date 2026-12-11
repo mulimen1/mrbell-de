@@ -45,6 +45,8 @@ const TEASE = [['Steht mir, oder? Mit dem Ticket trag ich das überall.', 'Suits
 // BWL Marie: nur lange Frisuren, eigene Haarfarbe (Standard braun) – gespeichert als styleM/hairM, getrennt von Max
 // Maries lange Frisuren kommen als neue, passend gezeichnete Bilder – bis dahin nur ihre eigenen Haare
 export const MARIE_ST = ['std', 'mlang', 'mwellen', 'mlocken', 'mzopf', 'mseitenzopf', 'mzoepfe', 'mpony', 'mdutt'];
+// Passt das Teil zur Figur? Lange Frisuren (Marie) nur für BWL Marie, kurze nur für BWL Max
+export const fitsPersona = (slot, id, marie = PERSONA() === 'marie') => slot !== 'style' || id === 'std' || (marie ? MARIE_ST.includes(id) : OKST_ALL.includes(id));
 const OKST_ALL = ['std', 'locken', 'buzz', 'tolle', 'banker', 'afro', 'seitenscheitel', 'undercut', 'fade', 'pony'];   // nur kurze Frisuren (Max)
 export function applyLook() {
   const on = lookOn(), pro = isPro(), lk0 = on ? (load(KEY) || {}) : {}, lk = {};
@@ -103,7 +105,8 @@ export function openWardrobe(from = '', focus = null) {
   if (!pro) { const t = load(TRY); if (t) { Object.assign(cur, t); if (!OKST.includes(cur.style)) cur.style = 'std'; } }
   let tab = PERSONA() === 'marie' && MARIE_ST.length < 2 ? 'head' : 'style', tries = 0;
   // Neu gewonnen: direkt diesen Reiter zeigen (und das Teil gleich anprobieren)
-  { const nk = focus ? focus.slot + ':' + focus.id : newOnes().find(k => PERSONA() !== 'marie' || !/^shirt:/.test(k)); if (nk) { const [sl, id] = nk.split(':'); tab = sl; if (focus) cur[K(sl)] = id; } }
+  { const fits = k => { const [sl, id] = k.split(':'); return fitsPersona(sl, id) && (PERSONA() !== 'marie' || sl !== 'shirt'); };
+    const nk = focus && fits(focus.slot + ':' + focus.id) ? focus.slot + ':' + focus.id : newOnes().find(fits); if (nk) { const [sl, id] = nk.split(':'); tab = sl; if (focus && nk === focus.slot + ':' + focus.id) cur[K(sl)] = id; } }
 
   const fEl = h('div', { class: 'wd-face' });
   const bubble = h('div', { class: 'wd-say', hidden: true });
@@ -154,7 +157,7 @@ export function openWardrobe(from = '', focus = null) {
     // Max trägt nur kurze Frisuren, Marie nur lange (ihre kommen als eigene Bilder)
     const LONG = ['surfer', 'dreads', 'bun', 'lang', 'wellen', 'lockenlang', 'ponylang', 'bob', 'pixie', 'zopf', 'dutt', 'zoepfe', 'spacebuns'];
     if (slot === 'style' && PERSONA() === 'marie') return MARIE_ST.map(id => ({ id, name: id === 'std' ? L('Ihre eigenen', 'Her own') : L(...NAMES.style[id]) }));
-    const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && LONG.includes(k)));
+    const o = (slot === 'head' ? Object.keys(NAMES.head).filter(k => k !== 'santa' || XMAS()) : Object.keys(NAMES[slot])).filter(k => !(HIDE[slot] || []).includes(k) && !(slot === 'style' && (LONG.includes(k) || !fitsPersona('style', k))));
     return o.map(id => ({ id, name: slot === 'shirt' && id === 'none' && PERSONA() === 'marie' ? L('Blauer Blazer', 'Blue blazer') : L(...NAMES[slot][id]) }));
   };
   const isDefault = (slot, id) => (slot === 'hair' && PERSONA() === 'marie' && id === 'braun') || id === ({ shirt: 'none', style: 'std', hair: 'blond', head: XMAS() ? 'santa' : 'none', eyes: 'none', neck: 'none', top: 'auto' })[slot] || id === 'none';
