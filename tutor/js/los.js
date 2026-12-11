@@ -53,7 +53,7 @@ export function earnLos(score = 3) {
 }
 const nextScore = () => { const st = ls.get(LOS, {}) || {}; return (st.q && st.q.length) ? Math.max(...st.q) : 3; };
 function useLos() { const st = ls.get(LOS, {}) || {}; st.n = Math.max(0, (st.n || 0) - 1); const q = st.q || []; if (q.length) q.splice(q.indexOf(Math.max(...q)), 1); st.q = q; ls.set(LOS, st); dispatchEvent(new Event('bm:los')); }
-function grant(slot, id) {
+export function grant(slot, id) {
   const k = slot + ':' + id, o = owned(); if (!o.includes(k)) { o.push(k); ls.set(OWN, o); }
   const n = newOnes(); if (!n.includes(k)) { n.unshift(k); ls.set(NEU, n); }
   paintDot(); sync();

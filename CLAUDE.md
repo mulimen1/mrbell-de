@@ -20,3 +20,8 @@
 - Gestaltung der Übersicht, Fach-Karten und der Navigation zwischen den Klausuren: tutor/altklausuren/ak.css (?v= über CSSV in ak_build.py). ak_build.py schreibt außerdem tutor/altklausuren/katalog.json – daraus liest „Meine Klausuren“ (tutor/js/views/klausuren.js) die verfügbaren Probeklausuren.
 - Ergebnisse (nicht die Antworten) landen in localStorage „tutor.lib.ak“ (lib.js akResults/saveAkResult), mit Konto über werke.js im Konto (Feld ak, zusammengeführt, Gelöschtes per tomb „ak:<slug>:<start>“). Angezeigt in der Bibliothek (Bereich „Probeklausuren“) und in „Meine Klausuren“.
 - Inhalte sind eigene Aufgaben nach dem Muster echter Klausuren – niemals fremde Klausuren übernehmen. Zahlen zur Auswertung (ak-stats.json) stammen aus akscan.py auf dem VPS (~/ak): nur Struktur, kein Text gespeichert.
+
+## BWL Max: BWL-Duell (#/app/duell)
+- Client: tutor/js/duell.js (eigene CSS mit Präfix dx-, im JS eingebettet). Jeder Spieler mit seiner angezogenen Figur (wardrobe.js myFig(), wird bei jedem Aufruf mitgeschickt). Klassik: 6 Runden aus challenge-bank(2).js; Mein Stoff: 4 Runden aus per KI erstellten Fragen (Free 1× pro Tag, localStorage „tutor.duellEigen“). Sieger bekommt ein legendäres Teil (los.js grant), einmal pro Duell („tutor.duellPreis“).
+- Server: n8n-Workflow „🎓 Tutor — Duell (Web)“ (Upuqi0rwLDYe9Ncr), Code im Knoten „Anwenden“, Daten in der n8n-Datentabelle WnRaGW1YshDX2SnA. Alte Duelle löscht /opt/duell/aufraeumen.py (cron /etc/cron.d/duell-aufraeumen, 180 Tage nach dem letzten Zug – so steht es in der Datenschutzerklärung).
+- Einladungslinks #/app/duell/<CODE> sind ohne Konto sichtbar (Ausnahme im Gast-Riegel in app.js); Annehmen öffnet die Anmeldung.

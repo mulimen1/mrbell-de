@@ -66,6 +66,13 @@ export function applyLook() {
 }
 applyLook();
 addEventListener('bm:persona', () => applyLook());
+// Meine Figur, wie sie gerade aussieht (für das Duell: der Gegner sieht dich so)
+export function myFig() {
+  const d = H.dataset, f = { p: PERSONA() === 'marie' ? 'marie' : 'max' };
+  for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'shirt']) if (d['mx' + k]) f[k] = d['mx' + k];
+  const top = d.mxtop || accOutfit(); if (top && top !== 'std') f.top = top;
+  return f;
+}
 let lastPro = null;
 onAccount(a => {
   const pro = !!(a && a.pro);
