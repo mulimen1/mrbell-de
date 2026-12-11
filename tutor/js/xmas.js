@@ -125,7 +125,7 @@ function target() {
   const ab = document.querySelector('.asst:not(.open):not(.off) .asst-bub'); if (ab) { const r = ab.getBoundingClientRect(), cs = getComputedStyle(ab); if (r.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden') return ab; }
   let best = null, area = 0;
   document.querySelectorAll('.face').forEach(f => {
-    if (f.closest('.modal-bg')) return;
+    if (f.closest('.modal-bg, .dt, .dx')) return;   // Duell-Figuren sind nicht Max – die Karte gehört an den echten Max
     const el = f.closest('.asst-bub') || f, r = el.getBoundingClientRect();
     if (r.width < 36 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.2) return; }
@@ -159,7 +159,9 @@ export function playXmas(from = '') {
   let i = 0; try { i = (+localStorage.getItem(KEY) || 0) % R.length; localStorage.setItem(KEY, String(i + 1)); } catch (e) {}
   const [q, opts] = R[i];
   try { window.BM && window.BM.track('Weihnachts-Max', String(i + 1) + (from ? ' · ' + from : '')); } catch (e) {}
-  const el = target();
+  // Auf Heute: an den großen Max oben (dort sitzt der Knopf), nicht an irgendeine Figur mitten auf der Seite
+  const hm = from === 'heute' ? document.querySelector('#view .h5 .h5-max') : null;
+  const el = hm && hm.getBoundingClientRect().width ? hm : target();
   prevHead = H.dataset.mxhead || '';
   H.dataset.mxhead = 'santa'; H.dataset.mxbeard = 'bart'; H.classList.add('xm-on');
   snow(); pulse(el, 'talk', 1600);

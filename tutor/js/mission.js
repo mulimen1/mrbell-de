@@ -94,7 +94,7 @@ export function heuteSeite() {
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
   // Ohne Ticket: „Semesterticket jetzt sichern“ – mit Ticket: dieselbe glänzende Karte als „Deine Ticket-Vorteile“
-  onAccount(a => { const pro = !!(a && a.pro); tkBtn.classList.toggle('pro', pro);
+  onAccount(a => { const pro = !!(a && a.pro); tkBtn.classList.toggle('pro', pro); tkBtn.hidden = pro;   // mit Ticket nicht nochmal bewerben – oben rechts sonst zu voll
     tkBtn.querySelector('.h5-tkt b').textContent = pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
     tkBtn.querySelector('.h5-tkt small').textContent = pro ? L('Semesterticket aktiv · alles freigeschaltet', 'Semester ticket active · everything unlocked') : L('Alle Vorteile · nur 39 €', 'All perks · just €39'); });
   import('./api.js').then(A => A.onCreations(c => { if (c.pro) return; const sm = tkBtn.querySelector('.h5-tkt small'); if (sm) sm.textContent = c.left ? L(`Heute ${c.left} von ${c.max} Erstellungen frei · Ticket 39 €`, `${c.left} of ${c.max} creations left today · ticket €39`) : L('Heute aufgebraucht · mit Ticket sofort weiter', 'Used up today · continue now with the ticket'); }));

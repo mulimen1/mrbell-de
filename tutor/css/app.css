@@ -12852,3 +12852,4 @@ html:root :is(.tn-face, .asst-bf, .lp-tf, .side .mini) > .face > svg, html:root 
 /* Haarfarben im Los: als Haar-Silhouette in der Farbe statt als Kugel (Kugeln sahen nach Fehler aus) */
 html:root .lo-sw { border-radius: 0; box-shadow: none; background: var(--c); -webkit-mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; width: 84px; height: 48px; }
 html:root .lo-tile.big .lo-sw { width: 120px; height: 68px; }
+.h5-tk[hidden] { display: none !important; }
