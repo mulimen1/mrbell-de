@@ -143,6 +143,30 @@ const CSS = `
 .td-end h3{margin:0;font:900 clamp(28px,4.5vw,36px)/1.05 var(--sans);letter-spacing:-.03em}
 .td-end.win h3{color:#16a34a}.td-end.lost h3{color:#dc2626}
 .td-end p{margin:0;max-width:44ch;color:var(--ink2);line-height:1.5}
+.td-ee{padding:6px 14px;border-radius:999px;background:var(--panel2,#f4f2fa);font:800 12.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.td-end.win .td-ee{background:#dcfce7;color:#15803d}.td-end.lost .td-ee{background:#fee2e2;color:#b91c1c}
+.td-ers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.td-er{position:relative;overflow:hidden;display:grid;gap:4px;justify-items:start;padding:12px 14px;border-radius:18px;color:#fff;text-align:left;background:linear-gradient(150deg,var(--c),var(--c2));animation:tdrk .5s cubic-bezier(.16,1,.3,1) calc(var(--i) * 110ms + 200ms) both}
+.td-er small{font:750 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.td-ert{font:700 13px/1.25 var(--sans);opacity:.95;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.td-er b{font:900 30px/1 var(--sans);letter-spacing:-.03em}
+.td-erd{display:grid;gap:4px}.td-erd span{display:flex;gap:4px}.td-erd i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}.td-erd i.ok{background:#4ade80}.td-erd i.no{background:#fca5a5}
+.td-er em{font-style:normal;font:800 11.5px/1 var(--sans);padding:4px 8px;border-radius:999px;background:rgba(0,0,0,.22)}
+.td-er.du em{background:#ffd23f;color:#3b1600}
+.td-es{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.td-es > div{display:grid;gap:4px;justify-items:center;padding:12px 8px;border-radius:16px;background:var(--panel2,#f6f4fd);border:1px solid var(--line)}
+.td-es b{font:900 22px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.td-es b.st i{background:#d6d0ea}.td-es b.st i.on{background:#f59e0b}
+.td-es b.st .td-st i{width:15px;height:15px}
+.td-es small{font:650 12px/1.2 var(--sans);color:var(--mute)}
+.td-fb > .td-go{margin-left:auto}
+@media (max-width:900px){.td-ers{grid-template-columns:1fr}.td-er{grid-template-columns:auto 1fr auto;align-items:center;gap:8px}.td-er .td-erd,.td-er em{display:none}.td-es{grid-template-columns:repeat(2,1fr)}}
+.td-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;width:100%}
+.td-btns .td-go{flex:1 1 260px;max-width:340px;white-space:nowrap}
+.td-end > .td-ers,.td-end > .td-es{justify-self:stretch}
+.td-go.ghost{color:#4c2fc4;background:var(--panel);border:2px solid #c4b5fd;box-shadow:none}
+.td-go.ghost:hover{background:#f5f3ff}
+:root[data-theme="dark"] .td-go.ghost{color:#c4b5fd;border-color:#5b3fc4}
 .td-lnks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
 .td-warn{display:grid;justify-items:center;gap:10px;padding:8px 4px;text-align:center}
 .td-warn .wi{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#fb923c,#dc2626)}
@@ -157,7 +181,83 @@ const CSS = `
 :root[data-theme="dark"] .td-ob.ok{background:#0f2a1a}:root[data-theme="dark"] .td-ob.no{background:#2a1212}
 :root[data-theme="dark"] .td-prize{background:linear-gradient(110deg,#3a2c08,#4a3409);border-color:#7a5a14;color:#ffe7a8}
 :root[data-theme="dark"] .td-bd{background:#1b1a22}
-.h5-mod.td-mod{width:min(660px,100%)}
+.h5-mod.td-mod{width:min(1180px,100%);height:min(820px,calc(100dvh - 32px));max-height:none;overflow:hidden;border-radius:30px;background:var(--panel)}
+.h5-mod.td-mod > .fdt-slot{height:100%}
+.td-stt{display:none}
+.td-main{position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.td-fb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative}
+.td-vd .rd{background:#ede9fe;color:#4c2fc4}
+.td-why{position:relative}
+.td-why summary{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;background:var(--panel2,#f4f2fa);font:750 13px/1.2 var(--sans);list-style:none}
+.td-why summary::-webkit-details-marker{display:none}
+.td-why[open] p{position:absolute;left:0;bottom:calc(100% + 8px);z-index:6;width:min(520px,80vw);margin:0;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 40px -20px rgba(20,10,60,.5);font-size:14.5px;line-height:1.5;color:var(--ink)}
+.td-mod .td{height:100%;box-sizing:border-box;border:0;border-radius:0;padding:0;gap:0;box-shadow:none;grid-template-columns:minmax(300px,.38fr) 1fr;grid-template-rows:1fr;display:grid}
+.td-mod .td-sb{border-radius:0;grid-template-columns:1fr;grid-template-rows:auto 1fr auto 1fr;align-content:stretch;align-items:center;justify-items:center;padding:26px 20px;gap:8px}
+.td-mod .td-stt{display:flex;align-items:center;gap:8px;align-self:start;font:700 12px/1 var(--mono,ui-monospace,monospace);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+.td-mod .td-stt .ico{width:16px;height:16px}
+.td-mod .td-p{gap:8px}
+.td-mod .td-f,.td-mod .td.gross .td-f{width:clamp(110px,15vh,160px)}
+.td-mod .td-p b{font-size:15px;padding:6px 14px}
+.td-mod .td-dots i{width:11px;height:11px}
+.td-mod .td-mid{gap:10px}
+.td-mod .td-sc{font-size:clamp(48px,8vh,72px);text-shadow:0 8px 24px rgba(0,0,0,.25)}
+.td-mod .td-rd{font-size:12.5px;padding:6px 12px}
+.td-mod .td.gross .td-sc{display:none}
+.td-mod .td-vs{width:64px;height:64px;font-size:22px}
+.td-mod .td-main{padding:22px 30px 24px;gap:14px;overflow:hidden}
+.td-mod .td-h{padding-right:44px;min-height:34px}
+.td-mod .td-h .td-hl{display:none}
+.td-mod .td-main > .td-b{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;overflow:auto}
+.td-mod .td-main > .td-b > .td-b{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
+.td-mod .td-qh{font-size:14px}
+.td-mod .td-q{font-size:clamp(19px,2.8vh,25px);line-height:1.35;padding:22px 26px;border-radius:22px;letter-spacing:-.01em}
+.td-mod .td-time{height:10px}
+.td-mod .td-o{gap:12px}
+.td-mod .td-ob{min-height:clamp(56px,8vh,70px);font-size:clamp(15.5px,2.1vh,18px);padding:10px 18px;border-radius:18px;border-width:2px}
+.td-mod .td-ob .k{width:38px;height:38px;border-radius:12px;font-size:15px}
+.td-mod .td-bd{width:46px;height:46px;margin-top:-23px}.td-mod .td-bd > div{width:42px;height:42px}
+.td-mod .td-bd.op.two{right:62px!important}
+.td-mod .td-ob.has-badge{padding-right:116px}
+.td-mod .td-fb{margin-top:auto}
+.td-mod .td-fb .td-go{height:56px;padding:0 30px;font-size:17px}
+.td-mod .td-in{gap:14px;align-content:center;flex:1}
+.td-mod .td-in h3{font-size:clamp(26px,3.8vh,36px)}
+.td-mod .td-in p{font-size:16px}
+.td-mod .td-bub{justify-self:start;font-size:16px;padding:14px 18px;border-radius:4px 18px 18px 18px}
+.td-mod .td-bub::before{left:-11px;right:auto;top:14px;border-top:0;border-right:0;border-left:2px solid #1a181c;border-bottom:2px solid #1a181c;transform:rotate(45deg)}
+.td-mod .td-rk{padding:16px 18px 18px;min-height:96px}
+.td-mod .td-rk b{font-size:38px}
+.td-mod .td-rk span{font-size:14.5px}
+.td-mod .td-end{flex:1;align-content:center;gap:14px}
+.td-mod .td-end h3{font-size:clamp(34px,6vh,54px)}
+.td-mod .td-end p{font-size:17px}
+.td-mod .td-end .td-go{width:min(420px,100%)}
+.td-mod .td-warn{flex:1;align-content:center}
+.td-mod .td-spl{left:30px;right:30px;top:76px;bottom:24px;min-height:0}
+.td-mod .td-spl b{font-size:clamp(34px,6vh,52px)}
+@media (max-width:900px){
+  .h5-bg:has(.td-mod){padding:0}
+  .h5-mod.td-mod{width:100%;height:100dvh;border-radius:0}
+  .td-mod .td{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .td-mod .td-sb{grid-template-columns:1fr auto 1fr;grid-template-rows:auto;padding:14px 12px 12px;gap:6px}
+  .td-mod .td-stt{display:none}
+  .td-mod .td-f,.td-mod .td.gross .td-f{width:74px}
+  .td-mod .td-sc{font-size:38px}
+  .td-mod .td-vs{width:46px;height:46px;font-size:17px}
+  .td-mod .td-p b{font-size:13px;padding:4px 10px;max-width:120px}
+  .td-mod .td-dots i{width:7px;height:7px}
+  .td-mod .td-main{padding:12px 14px 14px;gap:10px}
+  .td-mod .td-q{font-size:17px;padding:14px 16px}
+  .td-mod .td-ob{min-height:52px;font-size:15px;padding:8px 12px}
+  .td-mod .td-ob .k{width:32px;height:32px}
+  .td-mod .td-fb .td-go{width:100%;height:52px}
+  .td-mod .td-spl{left:14px;right:14px;top:60px;bottom:14px}
+  .td-mod .td-in h3{font-size:24px}
+  .td-mod .td-rds{grid-template-columns:1fr}
+  .td-mod .td-rk{min-height:0;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;padding:10px 14px}
+  .td-mod .td-rk b{font-size:24px}
+  .td-mod .td-bub{border-radius:16px}.td-mod .td-bub::before{display:none}
+}
 .td-h .td-ton{margin-left:auto}
 .td-ton{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel2,#f1eefb);color:#5b3fc4}
 .td-ton svg{width:18px;height:18px}
@@ -333,9 +433,11 @@ export function frageDesTages() {
     };
     const body = h('div', { class: 'td-b' });
     const ton = TON.tonKnopf('td-ton');
-    const card = h('section', { class: 'td' },
-      h('div', { class: 'td-h' }, h('span', { html: ico('trophy') }), L('Tagesduell', 'Daily duel'), h('button', { class: 'td-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i'), ton),
-      tafel, body);
+    tafel.prepend(h('div', { class: 'td-stt' }, h('span', { html: ico('trophy') }), L('Tagesduell', 'Daily duel')));
+    const main = h('div', { class: 'td-main' },
+      h('div', { class: 'td-h' }, h('span', { class: 'td-hl', html: ico('trophy') }), h('span', { class: 'td-hl' }, L('Tagesduell', 'Daily duel')), h('button', { class: 'td-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i'), ton),
+      body);
+    const card = h('section', { class: 'td' }, tafel, main);
     ['copy', 'cut', 'contextmenu'].forEach(t => card.addEventListener(t, e => { if (!e.target.closest('details')) e.preventDefault(); }));   // Fragen nicht in eine KI kopieren
     const zeige = (el, art = 'auf') => { if (body.firstChild && !reduce()) el.animate(art === 'seite' ? [{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'translateY(12px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' }); body.replaceChildren(el); };
     const musikAn = () => { ton.dataset.laeuft = '1'; TON.start(); };
@@ -400,7 +502,7 @@ export function frageDesTages() {
       const t = plan[r].t, p = punkte();
       card.classList.add('splash');
       const el = h('div', { class: 'td-spl', style: { '--c': RFARBE[r][0], '--c2': RFARBE[r][1] } }, h('small', {}, L(`Runde ${r + 1} von ${R}`, `Round ${r + 1} of ${R}`)), h('b', {}, t.n), r ? h('span', {}, `${p.me} : ${p.op}`) : h('span', {}, L('Los geht’s', 'Let’s go')));
-      card.append(el); TON.sfx('runde');
+      main.append(el); TON.sfx('runde');
       setTimeout(() => { el.classList.add('aus'); card.classList.remove('splash'); setTimeout(() => el.remove(), 300); weiterFn(); }, reduce() ? 300 : 1250);
     }
 
@@ -442,9 +544,9 @@ export function frageDesTages() {
           TON.sfx('gegner'); fOp.pulse(ook ? 'happy' : 'sad', 1400); malTafel();
           const letzte = s.a.length % Q === 0, p = punkte();
           fuss.replaceChildren(
-            h('div', { class: 'td-vd' }, h('span', { class: ok ? 'ok' : 'no' }, o == null ? L('Du: Zeit um', 'You: time’s up') : ok ? L('Du: richtig', 'You: correct') : L('Du: falsch', 'You: wrong')), h('span', { class: ook ? 'ok' : 'no' }, `${g.n}: ` + (ook ? L('richtig', 'correct') : L('falsch', 'wrong')))),
-            erkl ? h('details', { class: 'td-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null,
-            letzte ? h('div', { class: 'td-rb' }, h('small', {}, L(`Runde ${s.a.length / Q} vorbei`, `Round ${s.a.length / Q} done`)), h('b', {}, `${p.me} : ${p.op}`), h('span', {}, p.me > p.op ? L('Du führst.', 'You’re ahead.') : p.me < p.op ? L(`${g.n} führt.`, `${g.n} is ahead.`) : L('Gleichstand.', 'Tied.'))) : null,
+            h('div', { class: 'td-vd' }, h('span', { class: ok ? 'ok' : 'no' }, o == null ? L('Du: Zeit um', 'You: time’s up') : ok ? L('Du: richtig', 'You: correct') : L('Du: falsch', 'You: wrong')), h('span', { class: ook ? 'ok' : 'no' }, `${g.n}: ` + (ook ? L('richtig', 'correct') : L('falsch', 'wrong'))),
+              letzte ? h('span', { class: 'rd' }, L(`Runde ${s.a.length / Q} vorbei · `, `Round ${s.a.length / Q} done · `) + (p.me > p.op ? L('du führst', 'you lead') : p.me < p.op ? L(`${g.n} führt`, `${g.n} leads`) : L('Gleichstand', 'tied'))) : null,
+              erkl ? h('details', { class: 'td-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null),
             h('button', { class: 'td-go purple', type: 'button', onclick: weiter }, s.a.length >= N ? L('Zum Ergebnis', 'See result') : letzte ? L(`Runde ${s.a.length / Q + 1} starten`, `Start round ${s.a.length / Q + 1}`) : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
           fuss.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
         }, reduce() ? 0 : 650);
@@ -471,21 +573,37 @@ export function frageDesTages() {
       fMe.set(erg === 's' ? 'happy' : erg === 'n' ? 'sad' : 'smug'); fOp.set(erg === 's' ? 'sad' : erg === 'n' ? 'happy' : 'smug');
       if (neu) { TON.sfx(erg === 's' ? 'sieg' : 'niederlage'); const d = ls.get('bm.fdtTage', []) || []; if (!d.includes(tag)) { d.push(tag); ls.set('bm.fdtTage', d.slice(-60)); } XP.gib('frage', 1); tr('Tagesduell', erg + ' ' + p.me + ':' + op + ' ' + g.id); if (erg === 's') ls.set('bm.tduSiege', (ls.get('bm.tduSiege', 0) || 0) + 1); }
       dispatchEvent(new Event('bm:tdu'));
+      // Auswertung: jede Runde einzeln + Zahlen
+      const rTiles = plan.map((x, r) => { let a = 0, b = 0; const dm = [], dg = []; for (let k = 0; k < Q; k++) { const i = r * Q + k; if (i >= s.a.length) continue; const m = meOk(i), o2 = opOk[i]; a += m; b += o2; dm.push(m); dg.push(o2); }
+        const sieger = a > b ? L('Runde an dich', 'Your round') : a < b ? L(`Runde an ${g.n}`, `${g.n}’s round`) : L('Unentschieden', 'Tied');
+        return h('div', { class: 'td-er' + (a > b ? ' du' : a < b ? ' er' : ''), style: { '--c': RFARBE[r][0], '--c2': RFARBE[r][1], '--i': r } },
+          h('small', {}, L(`Runde ${r + 1}`, `Round ${r + 1}`)), h('span', { class: 'td-ert' }, (s.e && Object.keys(s.e).length ? x.t.n : x.t.n)),
+          h('b', {}, `${a} : ${b}`), h('span', { class: 'td-erd' }, h('span', {}, dm.map(v => h('i', { class: v ? 'ok' : 'no' }))), h('span', {}, dg.map(v => h('i', { class: v ? 'ok' : 'no' })))), h('em', {}, sieger)); });
+      let best = 0, cur = 0; for (let i = 0; i < s.a.length; i++) { if (meOk(i)) { cur++; best = Math.max(best, cur); } else cur = 0; }
+      const quote = Math.round(100 * p.me / Math.max(1, s.a.length));
+      const stats = h('div', { class: 'td-es' },
+        h('div', {}, h('b', {}, quote + ' %'), h('small', {}, L('Trefferquote', 'Hit rate'))),
+        h('div', {}, h('b', {}, String(best)), h('small', {}, L('beste Serie', 'best streak'))),
+        h('div', {}, h('b', {}, String(serie())), h('small', {}, L('Tage in Folge', 'day streak'))),
+        h('div', {}, h('b', { class: 'st' }, sterne(g.st)), h('small', {}, staerkeWort(g.st))));
       const el = h('div', { class: 'td-end ' + (erg === 's' ? 'win' : erg === 'n' ? 'lost' : '') },
+        h('span', { class: 'td-ee' }, L(`Endstand ${p.me} : ${op} gegen ${g.n}`, `Final ${p.me} : ${op} vs ${g.n}`)),
         h('h3', {}, s.dq ? L('Disqualifiziert', 'Disqualified') : erg === 's' ? L('Gewonnen!', 'You won!') : erg === 'n' ? L('Verloren', 'Lost') : L('Unentschieden', 'Draw')),
         h('p', {}, s.dq ? L('Du hast dreimal während einer Frage geschummelt. Morgen wartet ein neuer Herausforderer.', 'You cheated three times during a question. A new challenger is waiting tomorrow.')
-          : erg === 's' ? L(`${p.me} : ${op} gegen ${g.n}. Dein Preis: ein Dreh am Automaten.`, `${p.me} : ${op} against ${g.n}. Your prize: a spin on the machine.`)
-            : erg === 'n' ? L(`${p.me} : ${op} gegen ${g.n}. Morgen wartet ein neuer Herausforderer – und eine neue Chance auf den Automaten.`, `${p.me} : ${op} against ${g.n}. A new challenger is waiting tomorrow – and a new chance to spin.`)
+          : erg === 's' ? L(`Du hast ${g.n} geschlagen. Dein Preis: ein Dreh am Automaten.`, `You beat ${g.n}. Your prize: a spin on the machine.`)
+            : erg === 'n' ? L(`${g.n} war heute stärker. Morgen wartet ein neuer Herausforderer – und eine neue Chance auf den Automaten.`, `${g.n} was stronger today. A new challenger is waiting tomorrow – and a new chance to spin.`)
               : L(`${p.me} : ${op}. Knapp – für den Automaten brauchst du einen Sieg. Morgen nochmal.`, `${p.me} : ${op}. Close – you need a win to spin. Try again tomorrow.`)));
+      el.append(h('div', { class: 'td-ers' }, rTiles), stats);
       if (erg === 's') import('./los.js').then(LO => {
         LO.earnLos(p.me >= 9 ? 5 : p.me >= 7 ? 4 : p.me >= 5 ? 3 : 2, 'tag');
         el.insertBefore(LO.losCount() ? h('button', { class: 'td-go gross', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { html: ico('spark') }), L('Am Automaten drehen', 'Spin the machine'))
-          : h('p', {}, L('Deinen Dreh von heute hast du schon genutzt.', 'You’ve already used today’s spin.')), el.children[2] || null);
+          : h('p', {}, L('Deinen Dreh von heute hast du schon genutzt.', 'You’ve already used today’s spin.')), el.querySelector('.td-btns'));
         if (neu && !reduce()) { const b = h('div', { class: 'td-burst', style: { left: '50%', top: '22%' } }); for (let j = 0; j < 34; j++) b.appendChild(h('i', { style: { '--x': (Math.random() * 2 - 1) * 260 + 'px', '--y': -(Math.random() * 180 + 30) + 'px', '--r': Math.random() * 540 + 'deg', '--h': j % 6 } })); card.appendChild(b); setTimeout(() => b.remove(), 1700); }
       }).catch(() => {});
-      el.append(h('div', { class: 'td-lnks' },
-        h('a', { class: 'td-lk', href: '#/app/duell', onclick: () => document.querySelector('.h5-bg')?.click() }, L('Kommilitonen herausfordern', 'Challenge classmates'), h('span', { html: ico('right') })),
-        h('a', { class: 'td-lk', href: FP.themaHref(plan[0].t, TT.w.f), onclick: () => document.querySelector('.h5-bg')?.click() }, L(`${plan[0].t.n} an der Tafel`, `${plan[0].t.n} on the board`), h('span', { html: ico('right') }))));
+      const zu = () => document.querySelector('.h5-bg')?.click();
+      el.append(h('div', { class: 'td-btns' },
+        h('a', { class: 'td-go purple', href: '#/app/duell', onclick: () => { tr('Tagesduell', 'Ende: Kommilitonen'); zu(); } }, h('span', { html: ico('people') }), L('Kommilitonen herausfordern', 'Challenge classmates')),
+        h('a', { class: 'td-go ghost', href: '#/app/tutor', onclick: () => { tr('Tagesduell', 'Ende: Heute'); zu(); } }, h('span', { html: ico('home') }), L('Zurück zu „Heute“', 'Back to “Today”'))));
       zeige(el);
     }
 
