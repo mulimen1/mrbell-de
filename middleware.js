@@ -14,7 +14,7 @@
 
 export const config = {
   matcher: ['/', '/index.html', '/tutor', '/tutor/', '/tutor/index.html', '/bm', '/gs', '/impressum', '/impressum.html', '/datenschutz', '/datenschutz.html',
-    '/agb', '/agb.html', '/avv', '/avv.html', '/widerruf', '/widerruf.html', '/kuendigen', '/kuendigen.html', '/widerrufen', '/widerrufen.html', '/kontakt', '/kontakt.html', '/bewertung', '/bewertung.html', '/go/:ziel*', '/p', '/wa', '/zahlen', '/ads', '/lernen', '/lernen/:slug*', '/ueben', '/ueben/:slug*', '/internet-und-ki', '/internet-fuehrerschein', '/app', '/erstes-handy', '/kind-schuetzen', '/klassenchat', '/mediennutzungsvertrag', '/ki-fuer-kinder', '/ratgeber', '/ratgeber/:slug*', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/pruefen', '/urkunde', '/favicon.ico', '/partner', '/partner-bedingungen', '/partnerbereich', '/partner-area', '/vorschau-b899cdb2db', '/partner-terms', '/tiktok', '/tt', '/nl', '/notfall', '/verify', '/certificate', '/privacy', '/terms', '/imprint', '/emergency', '/refund', '/test', '/testen', '/try', '/guides', '/guides/:slug*']
+    '/agb', '/agb.html', '/avv', '/avv.html', '/widerruf', '/widerruf.html', '/kuendigen', '/kuendigen.html', '/widerrufen', '/widerrufen.html', '/kontakt', '/kontakt.html', '/bewertung', '/bewertung.html', '/go/:ziel*', '/p', '/wa', '/zahlen', '/ads', '/lernen', '/lernen/:slug*', '/altklausuren', '/altklausuren/:slug*', '/ueben', '/ueben/:slug*', '/internet-und-ki', '/internet-fuehrerschein', '/app', '/erstes-handy', '/kind-schuetzen', '/klassenchat', '/mediennutzungsvertrag', '/ki-fuer-kinder', '/ratgeber', '/ratgeber/:slug*', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/pruefen', '/urkunde', '/favicon.ico', '/partner', '/partner-bedingungen', '/partnerbereich', '/partner-area', '/vorschau-b899cdb2db', '/partner-terms', '/tiktok', '/tt', '/nl', '/notfall', '/verify', '/certificate', '/privacy', '/terms', '/imprint', '/emergency', '/refund', '/test', '/testen', '/try', '/guides', '/guides/:slug*']
 };
 
 const ZIEL = 'https://hub.mrbell.de/n8n/webhook/mb-ping';
@@ -214,7 +214,7 @@ function bmSeite(req, ctx, url, bwlmax, recht) {
   // Herkunft: Kampagnen-Kennung schlägt Referrer (Google Ads ?gclid, ?utm_source=…, eigene Links ?ref=lmu1), Thema-Einstieg ins Detail
   const p = url.searchParams, ref = kurz(p.get('ref') || '', 30), utm = kurz(p.get('utm_source') || '', 20), thema = kurz(p.get('thema') || p.get('q') || '', 30);
   const quelle = p.get('gclid') || p.get('gbraid') || p.get('wbraid') || /^(google|gads)$/i.test(utm) && /cpc|paid|ads/i.test(p.get('utm_medium') || '') ? 'Google Ads' : utm ? (kiAssistent(utm) || 'Kampagne: ' + utm) : ref ? 'Link: ' + ref : '';
-  bmMelden({ ereignis: recht ? 'Rechtstext geöffnet' : 'Seite geöffnet', detail: recht ? (recht === 'impressum' ? 'Impressum' : 'Datenschutz') : (thema ? 'Thema: ' + thema : ''), seite: recht ? '/' + recht : (/^\/lernen/.test(url.pathname) ? kurz(url.pathname, 60) : '/'),
+  bmMelden({ ereignis: recht ? 'Rechtstext geöffnet' : 'Seite geöffnet', detail: recht ? (recht === 'impressum' ? 'Impressum' : 'Datenschutz') : (thema ? 'Thema: ' + thema : ''), seite: recht ? '/' + recht : (/^\/(lernen|altklausuren)/.test(url.pathname) ? kurz(url.pathname, 60) : '/'),
     herkunft: quelle || herkunft(req.headers.get('referer') || '', url), geraet: geraet(ua) }, req, ctx, bwlmax);
 }
 async function bmEreignis(req, ctx, bwlmax) {
@@ -305,7 +305,7 @@ export default async function middleware(req, ctx) {
     const start = url.pathname === '/' || url.pathname === '/index.html' || /^\/tutor\/?(index\.html)?$/.test(url.pathname);
     const recht = bwlmax && /^\/(impressum|datenschutz|agb|widerruf|kuendigen|widerrufen|kontakt)$/.test(url.pathname.replace(/\.html$/, '')) ? url.pathname.replace(/^\/|\.html$/g, '') : '';
     // Lernseiten (bwlmax.de/lernen/…) zählen wie die Startseite, mit Seitenpfad
-    const lern = bwlmax && /^\/lernen(\/[a-z0-9-]+)?\/?$/.test(url.pathname);
+    const lern = bwlmax && /^\/(lernen|altklausuren)(\/[a-z0-9-]+)?\/?$/.test(url.pathname);
     if (start || recht || lern) bmSeite(req, ctx, url, bwlmax, recht);
     // App-Einstiege mit Parametern (?thema=, ?q=, utm_…, gclid) sind keine eigenen Seiten: crawlen ja, indexieren nein
     const param = /[?&](thema|q|konto|fp|gclid|gbraid|wbraid|gad_source|utm_[a-z]+)=/i.test(url.search);

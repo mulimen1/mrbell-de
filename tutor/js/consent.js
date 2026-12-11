@@ -133,8 +133,8 @@
       // Klick aus einer ChatGPT-Antwort (Links haben ?utm_source=chatgpt.com, sonst der Referrer): eigene Quelle
       var GPT = /[?&]utm_source=[^&]*(chatgpt|openai)/i.test(qs) || /chatgpt\.com|openai\.com/i.test(document.referrer || '');
       SRC = GPT ? 'ChatGPT' : /^\/start\/?$/.test(pth) ? (/[?&]utm_source=youtube(&|$)/i.test(qs) ? 'YouTube' : /[?&]utm_source=reddit(&|$)/i.test(qs) ? 'Reddit' : 'Demo')   // Demo-Landingpage bwlmax.de/start
-        : GADS || (/[?&]thema=/.test(qs) && !/[?&]utm_source=seo/.test(qs) && !/^\/(tutor\/)?(lernen|ueber)(\/|$)/.test(pth)) ? 'Ads'
-        : /^\/(tutor\/)?(lernen|ueber)(\/|$)/.test(pth) || /[?&]utm_source=seo/.test(qs) ? 'SEO' : 'Start';
+        : GADS || (/[?&]thema=/.test(qs) && !/[?&]utm_source=seo/.test(qs) && !/^\/(tutor\/)?(lernen|ueber|altklausuren)(\/|$)/.test(pth)) ? 'Ads'
+        : /^\/(tutor\/)?(lernen|ueber|altklausuren)(\/|$)/.test(pth) || /[?&]utm_source=seo/.test(qs) ? 'SEO' : 'Start';
       sessionStorage.setItem('bm.src', SRC);
     }
   } catch (e) {}
@@ -159,6 +159,9 @@
     if (ereignis === 'Lernseite Karte') {
       var d = String(detail || '').split(':').pop();
       var LS = { 'probe-start': 'LS Probe gestartet', 'probe-frei': 'LS Auflösung geklickt', 'probe-angemeldet': 'LS Auflösung frei', 'probe-mail': 'LS Auflösung E-Mail', 'links': 'LS Tafel-Knopf', 'handy': 'LS Tafel-Knopf', 'tafel-zeig': 'LS Tafel-Knopf', 'karte-quiz': 'LS Klausurfragen-Karte', 'karte-karten': 'LS Karteikarten-Karte', 'frag': 'LS Frag Max', 'vollansicht': 'LS Vollbild', 'nur-erklaerung': 'LS Nur Erklärung' };
+      // Probeklausuren (Altklausuren-Seiten): ak:<slug>:<schritt>
+      var AK = { 'geoeffnet': 'AK geöffnet', 'start': 'AK gestartet', 'tipp': 'AK Tipp', 'abgabe': 'AK abgegeben', 'abgabe-zeit': 'AK abgegeben', 'anmelden': 'AK Anmeldefenster', 'angemeldet': 'AK freigeschaltet', 'loesung': 'AK Lösung gesehen', 'pdf-klick': 'AK PDF-Knopf', 'pdf': 'AK PDF geladen', 'teilen': 'AK geteilt', 'drucken': 'AK gedruckt', 'cta-oben': 'AK Banner-Knopf' };
+      if (/^ak:/.test(String(detail || ''))) { if (AK[d]) srcEv(AK[d], d !== 'tipp'); return; }
       var n2 = LS[d] || (/^probe-\d\/\d$/.test(d) ? 'LS Probe ausgewertet' : /^nav-/.test(d) ? 'LS Kopfleiste' : '');
       if (n2) srcEv(n2, true); return;
     }

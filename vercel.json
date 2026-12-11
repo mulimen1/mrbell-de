@@ -2,6 +2,39 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/tutor/altklausuren/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/altklausuren",
+      "permanent": true
+    },
+    {
+      "source": "/tutor/altklausuren/:slug([a-z0-9-]+).html",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/altklausuren/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/altklausuren/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/altklausuren",
+      "permanent": true
+    },
+    {
       "source": "/tutor/lernen/index.html",
       "has": [
         {
@@ -299,6 +332,26 @@
         }
       ],
       "destination": "/tutor/tools/:slug.html"
+    },
+    {
+      "source": "/altklausuren",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/tutor/altklausuren/index.html"
+    },
+    {
+      "source": "/altklausuren/:slug([a-z0-9-]+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/tutor/altklausuren/:slug.html"
     },
     {
       "source": "/lernen",

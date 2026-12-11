@@ -146,7 +146,8 @@ export function mountArtikel(lp) {
   const slug = lp.slug || '', thema = lp.thema || slug || 'bwl';
   const full = String(lp.title || '').split(/[:|–]/)[0].trim() || (art.querySelector('h1') || {}).textContent || 'BWL';
   // Thema ohne Anhängsel („Abschreibung Übungen mit Lösungen“ → „Abschreibung“)
-  const name = full.replace(/\s+(Übungen|Aufgaben|Klausuraufgaben|Klausur)\b.*$/i, '').replace(/\s+(einfach erklärt|berechnen|erklärt|lernen)\b.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || full;
+  const ak = lp.ak || '';
+  const name = ak && lp.fach ? lp.fach : full.replace(/\s+(Übungen|Aufgaben|Klausuraufgaben|Klausur)\b.*$/i, '').replace(/\s+(einfach erklärt|berechnen|erklärt|lernen)\b.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || full;
   const marie = PERSONA() === 'marie', who = marie ? 'Marie' : 'Max';
   const q0 = location.search;
   const gpt = /[?&]utm_source=[^&]*(chatgpt|openai)/i.test(q0) || /chatgpt\.com|openai\.com/i.test(document.referrer || '');
@@ -174,16 +175,19 @@ export function mountArtikel(lp) {
   const onSc = () => { top.classList.toggle('sc', scrollY > 8); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
 
   // ---------- Links: Max/Marie, Karten, Frag Max ----------
-  const hi = gpt ? `Von ChatGPT hier? Gute Wahl.` : `„${esc(name)}“? Kriegen wir hin.`;
-  const sub = gpt ? `Ich rechne dir „${esc(name)}“ an der Tafel vor – kostenlos, ohne Anmeldung.`
+  const hi = ak === 'exam' ? `${esc(name)}-Klausur? Ich drück dir die Daumen.` : ak ? 'Klausur-Training wie an der Uni.' : gpt ? `Von ChatGPT hier? Gute Wahl.` : `„${esc(name)}“? Kriegen wir hin.`;
+  const sub = ak === 'exam' ? 'Timer an, Handy weg. Wenn du hängst, hab ich bei jeder Teilaufgabe einen Tipp für dich.' : ak ? 'Eigene Probeklausuren nach dem Muster echter Uni-Klausuren – mit Timer, Punkten und Note.' : gpt ? `Ich rechne dir „${esc(name)}“ an der Tafel vor – kostenlos, ohne Anmeldung.`
     : `Ich rechne es dir an der Tafel vor – kostenlos, ohne Anmeldung.`;
-  const cards = `<div class="lp-cards">
+  const cards = ak ? `<div class="lp-cards">
+      <a class="lp-card" href="/altklausuren" data-lp="ak-alle"><span class="lp-ci">${ico('exam')}</span><b>Alle Probeklausuren</b><small>Nach Fach suchen, jede mit Timer und Note</small></a>
+      <a class="lp-card k" href="${app('klausuren', 'ak')}" rel="nofollow" data-lp="ak-plan"><span class="lp-ci">${ico('cards')}</span><b>Klausurplan &amp; Lerntools</b><small>Kostenlos freischalten, bis zur Klausur durchgetaktet</small></a>
+    </div>` : `<div class="lp-cards">
       <a class="lp-card" href="${tool('quiz')}" rel="nofollow" data-lp="karte-quiz"><span class="lp-ci">${ico('exam')}</span><b>Klausurfragen zu ${esc(name)}</b><small>Auf Klausurniveau, mit Musterlösung</small></a>
       <a class="lp-card k" href="${tool('karten')}" rel="nofollow" data-lp="karte-karten"><span class="lp-ci">${ico('cards')}</span><b>Karteikarten &amp; Podcast</b><small>Zum Wiederholen, in Sekunden fertig</small></a>
     </div>`;
-  const goBtn = w => `<a class="lp-go" rel="nofollow" href="${base(w)}" data-lp="${w}">${PLAY}Mit ${who} an der Tafel lernen</a>`;
+  const goBtn = w => ak === 'exam' ? `<a class="lp-go lp-akgo" href="#ak-start" data-lp="ak-${w}">${PLAY}Klausur starten</a>` : ak ? `<a class="lp-go" href="#ak-liste" data-lp="ak-${w}">${PLAY}Probeklausur auswählen</a>` : `<a class="lp-go" rel="nofollow" href="${base(w)}" data-lp="${w}">${PLAY}Mit ${who} an der Tafel lernen</a>`;
   const free = '';
-  const ask = `<form class="lp-ask" data-lp="frag"><input type="text" maxlength="300" placeholder="z. B. Erklär mir ${esc(name)} an einem Beispiel" aria-label="Frag ${who}"><button type="submit">Frag ${who}</button></form>`;
+  const ask = ak ? '' : `<form class="lp-ask" data-lp="frag"><input type="text" maxlength="300" placeholder="z. B. Erklär mir ${esc(name)} an einem Beispiel" aria-label="Frag ${who}"><button type="submit">Frag ${who}</button></form>`;
   const side = document.createElement('aside'); side.className = 'lp-side'; side.setAttribute('aria-label', `Mit ${who} lernen`);
   side.innerHTML = `<div class="bm-wm" aria-hidden="true">BWL <b>Max</b></div><h2 class="lp-for">Für BWL- &amp; Wiwi-<span>Studenten.</span></h2><div class="lp-face"></div>
     <div class="lp-bub">${gpt ? '<span class="lp-gpt">Von ChatGPT empfohlen</span>' : ''}<b>${hi}</b><span>${sub}</span></div>${goBtn('links')}${free}${cards}${ask}`;
@@ -218,7 +222,9 @@ export function mountArtikel(lp) {
   (art.querySelector('h1') || meta || kurz).after(mob);
 
   // ---------- Probeklausur (aus dem Mini-Quiz der Seite) ----------
-  probe(art, { slug, thema, name, who, U, after: kurz || mob });
+  if (!ak) probe(art, { slug, thema, name, who, U, after: kurz || mob });
+  else import('./altklausur.js').then(m => { if (ak === 'exam') m.mountAK(art, { slug, who }); else m.mountAKIndex(art); }).catch(() => {});
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.lp-akgo'); if (!a) return; e.preventDefault(); const b = document.querySelector('.ak-bar [data-k=start]'); if (b && /starten/.test(b.textContent)) b.click(); else (document.querySelector('.ak-bar') || art).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   // Karten und „Frag Max“ am Handy nach der Probeklausur
   const mob2 = document.createElement('div'); mob2.className = 'lp-mob'; mob2.innerHTML = cards + ask;
   (art.querySelector('.lp-test') || mob).after(mob2);
