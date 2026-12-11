@@ -7459,8 +7459,8 @@ html:root[data-nv] body .kt-studio .kt-back.kt-backl { color: #5b3fc4 !important
 /* Jede Einstellung eigene Farbe */
 .ks-seg button.on { background: linear-gradient(135deg, var(--s1, var(--c1)), var(--s2, var(--c2))) !important; box-shadow: 0 6px 14px -8px var(--s2, var(--c2)) !important; color: #fff !important; }
 .ks-seg button:hover:not(.on) { background: color-mix(in srgb, var(--s1, var(--c1)) 18%, #fff); }
-.ks-row:has(.ks-seg[style]) .ks-l { display: flex; align-items: center; gap: 8px; }
-.ks-row:has(.ks-seg[style]) .ks-l::before { content: ""; width: 9px; height: 9px; border-radius: 3px; flex: none; background: linear-gradient(135deg, var(--rs1, #ccc), var(--rs2, #999)); }
+.ks-row:has(.ks-seg.ks-col) .ks-l { display: flex; align-items: center; gap: 8px; }
+.ks-row:has(.ks-seg.ks-col) .ks-l::before { content: ""; width: 9px; height: 9px; border-radius: 3px; flex: none; background: linear-gradient(135deg, var(--rs1, #ccc), var(--rs2, #999)); }
 /* Klausur-Tools: „Vorlagen öffnen“ und „Excel-Trainer“ deutlich hervorheben */
 
 @keyframes ktshine { 55%, 100% { transform: translateX(120%); } }

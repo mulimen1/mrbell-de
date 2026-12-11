@@ -7,8 +7,7 @@ import { wdSrc } from './face.js';
 import { call, store, remember, mergeFromAccount, figFace, myFigNow, eigenFrei, pro } from './duellkern.js';
 
 const CSS = `
-.dt{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:30px 32px;border-radius:30px;color:#fff;background:radial-gradient(120% 120% at 80% 0%,#8b6cff 0%,#5636d6 42%,#24146a 100%);box-shadow:0 30px 60px -38px rgba(40,20,120,.75);isolation:isolate}
-.dt::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none;z-index:-1}
+.dt{position:relative;overflow:hidden;contain:layout paint style;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:30px 32px;border-radius:30px;color:#fff;background:radial-gradient(120% 120% at 80% 0%,#8b6cff 0%,#5636d6 42%,#24146a 100%);box-shadow:0 30px 60px -38px rgba(40,20,120,.75);isolation:isolate}
 .dt::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,90,.28),transparent);pointer-events:none;z-index:-1}
 .ub-du{margin-bottom:16px}
 .dt-l{display:grid;gap:14px;align-content:start;min-width:0}
@@ -35,15 +34,16 @@ const CSS = `
 .dt-go > i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55)}
 .dt-go > i .ico{width:22px;height:22px}
 .dt-go > .ico{width:20px;height:20px}
-.dt-go.turn{animation:dtpulse 2.2s ease-in-out infinite}
-@keyframes dtpulse{50%{box-shadow:0 18px 30px -14px rgba(245,158,11,.9),0 0 0 8px rgba(255,210,63,.22)}}
+.dt-go{position:relative}
+.dt-go.turn::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:3px solid rgba(255,210,63,.55);animation:dtpulse 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes dtpulse{0%,100%{opacity:0;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
 .dt-all{display:inline-flex;align-items:center;gap:6px;color:#fff;font:750 14.5px/1 var(--sans);text-decoration:none;opacity:.9}
 .dt-all:hover{opacity:1;text-decoration:underline}
 .dt-all .ico{width:15px;height:15px}
 .dt-r{display:grid;gap:14px;align-content:start;min-width:0}
 .dt-ar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;padding:14px 10px 8px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
 .dt-st{display:grid;justify-items:center;gap:6px;min-width:0}
-.dt-f{position:relative;width:clamp(96px,11vw,128px);aspect-ratio:1;filter:drop-shadow(0 12px 14px rgba(10,0,40,.45))}
+.dt-f{position:relative;width:clamp(96px,11vw,128px);aspect-ratio:1;}
 .dt-f.fz-marie{margin-bottom:8px}
 .dt-gh{display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);border:3px dashed rgba(255,255,255,.45);font:900 48px/1 var(--sans);color:rgba(255,255,255,.85)}
 .dt-st b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font:800 13px/1.1 var(--sans)}
@@ -74,7 +74,7 @@ const CSS = `
   .dt-k strong{font-size:22px}
   .dt-pz{display:none}
 }
-@media (prefers-reduced-motion:reduce){.dt-go.turn{animation:none}.dt-m,.dt-go{transition:none}}
+@media (prefers-reduced-motion:reduce){.dt-go.turn::after{animation:none}.dt-m,.dt-go{transition:none}}
 `;
 let cssOn = false;
 const css = () => { if (cssOn) return; cssOn = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); };

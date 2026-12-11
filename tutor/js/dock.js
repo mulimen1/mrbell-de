@@ -3,6 +3,10 @@
 import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import { XMAS } from './face.js';
+// Nur schreiben, wenn sich etwas ändert: place() läuft alle 0,7 s – jedes „hidden“ neu setzen ließ wegen :has(…[hidden])-Regeln die ganze Seite neu berechnen (Ruckeln)
+const setHid = (el, v) => { if (el.hidden !== v) el.hidden = v; };
+const setSt = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; };
+const tgc = (el, c, v) => { v = !!v; if (el.classList.contains(c) !== v) el.classList.toggle(c, v); };
 
 let mounted = false, dock, panel = null, which = '', xmB = null, wdB = null;
 const CSS_V = 11;
@@ -37,7 +41,7 @@ export function mountDock() {
     // Rechtsklick (lange drücken): Knopf ausblenden – im Max-Menü wieder einschaltbar
     xmB.addEventListener('contextmenu', e => { e.preventDefault(); import('./xmas.js').then(m => { m.setXmas(false); import('./util.js').then(u => u.toast(L('Weihnachts-Max ist aus. Im Max-Menü (Rechtsklick auf Max) holst du ihn zurück.', 'Christmas Max is off. Bring him back from Max’s menu (right-click Max).'))); }); });
     document.body.appendChild(xmB);
-    const xmSync = () => { let off = false; try { off = localStorage.getItem('tutor.xmas.off') === '1'; } catch (e) {} xmB.classList.toggle('xm-gone', off); };
+    const xmSync = () => { let off = false; try { off = localStorage.getItem('tutor.xmas.off') === '1'; } catch (e) {} tgc(xmB, 'xm-gone', off); };
     xmSync(); addEventListener('bm:xmas', xmSync); }
   // Ankleideraum: kleiner Knopf links neben Max (unter der Mütze, falls die da ist)
   wdB = h('button', { type: 'button', class: 'wd-fab', 'aria-label': L('Ankleideraum', 'Dressing room'), title: L('Ankleideraum', 'Dressing room'), html: HANGER, onclick: () => { haptic(); import('./wardrobe.js').then(m => m.openWardrobe('knopf')); } });
@@ -73,17 +77,17 @@ function placeXm() {
   const lx = r ? r.left : 0;
   const modal = !!document.querySelector('body > .modal-bg');
   const xmOn = !!xmB && !xmB.classList.contains('xm-gone');
-  if (xmB) { xmB.hidden = !r || modal; xmB.classList.toggle('xm-off', talk); }
-  if (wdB) { wdB.hidden = !r || modal; wdB.classList.toggle('xm-off', talk); }
+  if (xmB) { setHid(xmB, !r || modal); tgc(xmB, 'xm-off', talk); }
+  if (wdB) { setHid(wdB, !r || modal); tgc(wdB, 'xm-off', talk); }
   if (!r) return;
   // Beide Knöpfe übereinander, zusammen mittig auf Max' Kopfhöhe (Mütze oben, Bügel unten); ohne Mütze sitzt der Bügel allein mittig
   const sz = (xmB && xmB.offsetWidth) || (wdB && wdB.offsetWidth) || 44, gap = 8, mid = innerHeight - r.bottom + r.height / 2;
   const right = Math.round(innerWidth - lx + 12) + 'px';
   if (xmOn && wdB) {
-    xmB.style.right = right; xmB.style.bottom = Math.round(mid + gap / 2) + 'px';
-    wdB.style.right = right; wdB.style.bottom = Math.round(mid - gap / 2 - sz) + 'px';
+    setSt(xmB, 'right', right); setSt(xmB, 'bottom', Math.round(mid + gap / 2) + 'px');
+    setSt(wdB, 'right', right); setSt(wdB, 'bottom', Math.round(mid - gap / 2 - sz) + 'px');
   } else {
-    const b = xmOn ? xmB : wdB; if (b) { b.style.right = right; b.style.bottom = Math.round(mid - sz / 2) + 'px'; }
+    const b = xmOn ? xmB : wdB; if (b) { setSt(b, 'right', right); setSt(b, 'bottom', Math.round(mid - sz / 2) + 'px'); }
   }
 }
 function place() {
@@ -93,40 +97,40 @@ function place() {
     const isl = document.querySelector('.asst.open .ai-isl');
     const rr = isl && isl.getBoundingClientRect();
     const on = !!(rr && rr.width > 100 && rr.top > 80 && getComputedStyle(isl).display !== 'none') || !!panel;
-    dock.classList.add('row'); dock.classList.toggle('hide', !on);
+    tgc(dock, 'row', true); tgc(dock, 'hide', !on);
     if (rr && rr.width > 100) {
       // „Verlauf ansehen“ sitzt auch über dem Chatfeld – dann kommen Rechner/Lexikon eine Reihe darüber
       const mh = document.querySelector('.asst.open .m-hist:not([hidden])'), hr = mh && getComputedStyle(mh).display !== 'none' && mh.getBoundingClientRect();
       if (hr && hr.height) {   // gleiche Reihe wie „Verlauf“: links Verlauf, rechts Rechner/Lexikon
-        dock.style.right = Math.round(Math.max(8, innerWidth - rr.right + 6)) + 'px'; dock.style.bottom = Math.round((parseFloat(getComputedStyle(isl).bottom) || 0) + isl.offsetHeight + Math.max(0, rr.top - hr.bottom)) + 'px'; return;
+        setSt(dock, 'right', Math.round(Math.max(8, innerWidth - rr.right + 6)) + 'px'); setSt(dock, 'bottom', Math.round((parseFloat(getComputedStyle(isl).bottom) || 0) + isl.offsetHeight + Math.max(0, rr.top - hr.bottom)) + 'px'); return;
       }
       // Fest über dem Chatfeld verankert (aus Layout-Werten, nicht aus der Bildschirmlage): springt nicht beim Ziehen/Scrollen
       // und nicht, wenn Safari seine Leisten ein- oder ausblendet
       const ib = parseFloat(getComputedStyle(isl).bottom) || 0;
-      dock.style.right = Math.round(Math.max(8, innerWidth - rr.right + 6)) + 'px'; dock.style.bottom = Math.round(ib + isl.offsetHeight + 8) + 'px';
+      setSt(dock, 'right', Math.round(Math.max(8, innerWidth - rr.right + 6)) + 'px'); setSt(dock, 'bottom', Math.round(ib + isl.offsetHeight + 8) + 'px');
     }
     return;
   }
-  dock.classList.remove('row', 'hide');
+  tgc(dock, 'row', false); tgc(dock, 'hide', false);
   if (document.documentElement.classList.contains('mx-dress')) return;   // Max zieht sich gerade um – Dock bleibt stehen
   // Laptop mit Tafel im Tutor: Eingabe sitzt links, die Tafel geht bis ganz unten – Rechner/Lexikon über die Eingabe (rechte Kante)
   const side = document.querySelector('.room.dock-side .rm-comp');
-  dock.classList.toggle('dk-side', !!side);   // Max' Chatverlauf liegt dort drüber – Knöpfe müssen klickbar bleiben
+  tgc(dock, 'dk-side', !!side);   // Max' Chatverlauf liegt dort drüber – Knöpfe müssen klickbar bleiben
   if (side) { const cr = side.getBoundingClientRect(); if (cr.width > 100) { const fo = side.parentElement && side.parentElement.querySelector(':scope > .rm-focus'), fr = fo && fo.getBoundingClientRect(); const top = fr && fr.height > 4 && fr.bottom <= cr.top + 4 && fr.right > cr.right - 120 ? Math.min(cr.top, fr.top) : cr.top;   // über der „Verbunden mit …“-Zeile, nicht darauf
-    const rr = Math.round(innerWidth - cr.right), bb = Math.round(innerHeight - top + 10); dock.style.right = rr + 'px'; dock.style.bottom = bb + 'px'; if (panel) { panel.style.setProperty('--dr', rr + 'px'); panel.style.setProperty('--db', bb + 'px'); } return; } }
+    const rr = Math.round(innerWidth - cr.right), bb = Math.round(innerHeight - top + 10); setSt(dock, 'right', rr + 'px'); setSt(dock, 'bottom', bb + 'px'); if (panel) { panel.style.setProperty('--dr', rr + 'px'); panel.style.setProperty('--db', bb + 'px'); } return; } }
   // Laptop, Chat mit Max offen: Rechner/Lexikon links neben die Chat-Leiste (nicht dahinter); Verlauf offen → kurz weg
   const isl = document.querySelector('.asst.open:not(.stage) .ai-isl'), ir = isl && getComputedStyle(isl).display !== 'none' ? isl.getBoundingClientRect() : null;
   if (ir && ir.width > 100) {
-    dock.classList.toggle('dk-weg', !!isl.closest('.asst.feed-open'));
+    tgc(dock, 'dk-weg', !!isl.closest('.asst.feed-open'));
     const dw0 = dock.offsetWidth || 96, dh0 = dock.offsetHeight || 44;
     let rt, bt;
     if (ir.left - dw0 - 12 > 8) { rt = innerWidth - ir.left + 10; bt = innerHeight - ir.bottom + Math.max(0, (ir.height - dh0) / 2); }
     else { rt = Math.max(8, innerWidth - ir.right + 6); bt = innerHeight - ir.top + 10; }   // zu wenig Platz links: oben rechts über die Leiste
-    dock.style.right = Math.round(rt) + 'px'; dock.style.bottom = Math.round(bt) + 'px';
+    setSt(dock, 'right', Math.round(rt) + 'px'); setSt(dock, 'bottom', Math.round(bt) + 'px');
     if (panel) { panel.style.setProperty('--dr', Math.round(rt) + 'px'); panel.style.setProperty('--db', Math.round(bt) + 'px'); }
     return;
   }
-  dock.classList.remove('dk-weg');
+  tgc(dock, 'dk-weg', false);
   const bub = document.querySelector('.asst-bub');
   let r = null;
   if (bub) { const cs = getComputedStyle(bub); const rr = bub.getBoundingClientRect(); if (rr.width > 20 && cs.opacity !== '0' && cs.visibility !== 'hidden' && cs.display !== 'none' && !bub.closest('.off')) r = rr; }
@@ -138,7 +142,7 @@ function place() {
     bottom = innerHeight - r.top + 10;
     if (r.top - dh - 10 < 70) bottom = innerHeight - r.bottom - dh - 10 < 0 ? 16 : innerHeight - r.bottom - dh - 10;   // Max ganz oben: Dock darunter
   } else { right = 16; bottom = 18; }
-  dock.style.right = Math.round(right) + 'px'; dock.style.bottom = Math.round(bottom) + 'px';
+  setSt(dock, 'right', Math.round(right) + 'px'); setSt(dock, 'bottom', Math.round(bottom) + 'px');
   if (panel) { panel.style.setProperty('--dr', Math.round(right) + 'px'); panel.style.setProperty('--db', Math.round(bottom) + 'px'); }
 }
 

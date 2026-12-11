@@ -519,12 +519,12 @@ export function mountAssistant() {
     // erst messen, dann Klassen setzen (sonst muss der Browser bei jedem Bereichswechsel zweimal das Layout rechnen)
     const sb = document.querySelector('#app:not(.hidden) .side');
     const sr = sb ? sb.getBoundingClientRect() : null;
-    root.classList.toggle('land', land);
-    root.classList.toggle('landtop', land && scrollY < 140);
-    root.classList.toggle('covered', covered);
-    root.classList.toggle('nobub', !!side);
+    // nur bei Änderung schreiben: coverCheck läuft bei jedem Scrollen – jedes Setzen der Klasse weckte sonst Beobachter (Dock) und ließ neu messen
+    const tg = (c, v) => { if (root.classList.contains(c) !== !!v) root.classList.toggle(c, !!v); };
+    tg('land', land); tg('landtop', land && scrollY < 140); tg('covered', covered); tg('nobub', !!side);
     // Insel & Untertitel mittig über dem Inhalt (ohne Seitenleiste)
-    root.style.setProperty('--sl', sr && sr.left >= 0 && sr.width > 0 && innerWidth > 760 ? Math.round(sr.right) + 'px' : '0px');
+    const slv = sr && sr.left >= 0 && sr.width > 0 && innerWidth > 760 ? Math.round(sr.right) + 'px' : '0px';
+    if (root.style.getPropertyValue('--sl') !== slv) root.style.setProperty('--sl', slv);
   };
   let ccRaf = 0;
   const coverSoon = () => { if (!ccRaf) ccRaf = requestAnimationFrame(() => { ccRaf = 0; coverCheck(); }); };
@@ -643,12 +643,13 @@ export function mountAssistant() {
         if (now - tipVisSince < 900) return;
         tipKey = k; seen[k] = 1; ls.set('tutor.tour.seen', seen);
       }
-      root.classList.add('tip-tour');
-      tipTx.textContent = L('Klick mich – ich führ dich durch', 'Tap me – I’ll walk you through');
+      if (!root.classList.contains('tip-tour')) root.classList.add('tip-tour');   // läuft alle 0,4 s: nur bei Änderung schreiben
+      { const t = L('Klick mich – ich führ dich durch', 'Tap me – I’ll walk you through'); if (tipTx.textContent !== t) tipTx.textContent = t; }
       if (!root.classList.contains('tip-on') && now - tipVisSince >= 900) { root.classList.add('tip-on'); clearTimeout(tipHideT); tipHideT = setTimeout(() => { hideTip(); tipOff = true; }, 8000); }   // nach 8 s weg – deckt sonst Inhalt zu
       return;
     }
-    root.classList.remove('tip-tour'); tipTx.textContent = L('Klick mich – ich helf dir', 'Tap me – I’ll help you');
+    if (root.classList.contains('tip-tour')) root.classList.remove('tip-tour');
+    { const t = L('Klick mich – ich helf dir', 'Tap me – I’ll help you'); if (tipTx.textContent !== t) tipTx.textContent = t; }
     if (!root.classList.contains('tip-on') && now - tipVisSince >= 1500 && now >= tipNext) {
       root.classList.add('tip-on'); tipN++; tipNext = tipN >= 3 ? Infinity : now + 9000 + 45000;   // höchstens 3× pro Besuch
       clearTimeout(tipHideT); tipHideT = setTimeout(hideTip, 9000);

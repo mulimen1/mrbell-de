@@ -72,7 +72,7 @@ export function mount() {
   };
   const place = () => {
     if (geschlossen) return;
-    if (!onTutor()) { if (el) el.hidden = true; document.body.classList.remove('fpl-on'); return; }
+    if (!onTutor()) { if (el && !el.hidden) el.hidden = true; document.body.classList.remove('fpl-on'); return; }
     const col = document.querySelector('.room .rm-col');
     if (!col) return;
     // Handy mit offener Tafel: die Gesprächsspalte ist verdeckt – dann schwebt die Leiste oben über der Tafel
@@ -80,7 +80,7 @@ export function mount() {
     if (el && el.isConnected && el.classList.contains('fix') !== fix) { el.remove(); el = null; }
     if (!el || !el.isConnected) { el = build(); if (!el) return; const top = col.querySelector('.rm-topic'); if (top) top.style.display = 'none'; if (fix) { el.classList.add('fix'); document.body.appendChild(el); } else col.prepend(el); }
     document.body.classList.toggle('fpl-on', !!(el && fix));
-    el.hidden = false;
+    if (el.hidden) el.hidden = false;
   };
   const redraw = () => { if (el) el.remove(); el = null; place(); };
   FP.ladeThemen().then(() => {

@@ -157,7 +157,7 @@ function studio(root, kind, { popup = false } = {}) {
   const MAXSRC = 6;
   const docs = S.list.filter(d => !d.sample); const list = (docs.length ? docs : S.list).slice(0, 40);
   // ---- Bausteine ----
-  const seg = (opts, k, multi) => { const w = h('div', { class: 'ks-seg' + (multi ? ' ks-multi' : ''), style: SC[k] ? { '--s1': SC[k][0], '--s2': SC[k][1] } : null }); const on = v => multi ? st[k].includes(v) : String(st[k]) === String(v);
+  const seg = (opts, k, multi) => { const w = h('div', { class: 'ks-seg' + (multi ? ' ks-multi' : '') + (SC[k] ? ' ks-col' : ''), style: SC[k] ? { '--s1': SC[k][0], '--s2': SC[k][1] } : null }); const on = v => multi ? st[k].includes(v) : String(st[k]) === String(v);
     const paint = () => w.querySelectorAll('button').forEach(b => b.classList.toggle('on', on(JSON.parse(b.dataset.v))));
     opts.forEach(([v, t]) => w.append(h('button', { type: 'button', 'data-v': JSON.stringify(v), onclick: () => { if (multi) st[k] = st[k].includes(v) ? (st[k].length > 1 ? st[k].filter(x => x !== v) : st[k]) : [...st[k], v].sort(); else st[k] = v; if (k === 'lang') st.langPicked = true; paint(); check(); } }, t)));
     paint(); return w; };

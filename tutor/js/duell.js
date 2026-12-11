@@ -42,22 +42,21 @@ function stage(fig, name, o = {}) {
 // ---------- Stil ----------
 const CSS = `
 .dx{max-width:920px;margin:0 auto;display:grid;gap:16px;padding-bottom:40px}
-.dx-arena{position:relative;overflow:hidden;border-radius:30px;padding:26px 22px 22px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#7c5cf0 0%,#4c2fc4 45%,#22135e 100%);box-shadow:0 30px 60px -36px rgba(40,20,120,.7)}
-.dx-arena::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
+.dx-arena{position:relative;overflow:hidden;contain:layout paint style;border-radius:30px;padding:26px 22px 22px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#7c5cf0 0%,#4c2fc4 45%,#22135e 100%);box-shadow:0 30px 60px -36px rgba(40,20,120,.7)}
 .dx-arena::after{content:"";position:absolute;left:50%;top:-40%;width:140%;height:140%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
 .dx-row{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
 .dx-stage{position:relative;display:grid;justify-items:center;gap:8px}
 .dx-spot{position:absolute;bottom:34px;width:78%;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);filter:blur(2px)}
-.dx-face{position:relative;width:clamp(124px,24vw,200px);aspect-ratio:1;filter:drop-shadow(0 14px 18px rgba(10,0,40,.45))}
+.dx-face{position:relative;width:clamp(124px,24vw,200px);aspect-ratio:1}
 .dx-face.fz-marie{margin-bottom:12px}
-.dx-stage.dim .dx-face{opacity:.55;filter:grayscale(.6) drop-shadow(0 14px 18px rgba(10,0,40,.35))}
+.dx-stage.dim .dx-face{opacity:.5}
 .dx-stage.win .dx-face{animation:dxwin 1.6s cubic-bezier(.16,1,.3,1) infinite alternate}
 @keyframes dxwin{to{transform:translateY(-8px) scale(1.04)}}
 .dx-ghost{display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);border:3px dashed rgba(255,255,255,.45);animation:dxpulse 2s ease-in-out infinite}
 .dx-ghost span{font:900 64px/1 var(--sans);color:rgba(255,255,255,.85)}
-@keyframes dxpulse{50%{transform:scale(1.05);border-color:rgba(255,255,255,.8)}}
+@keyframes dxpulse{50%{transform:scale(1.05)}}
 .dx-name{display:grid;justify-items:center;gap:2px;text-align:center}
-.dx-name b{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);font:800 15px/1.1 var(--sans)}
+.dx-name b{max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);font:800 15px/1.1 var(--sans)}
 .dx-stage.me .dx-name b{background:#fff;color:#3b22a8}
 .dx-name small{font:600 12px/1.2 var(--sans);opacity:.8}
 .dx-mid{display:grid;justify-items:center;gap:6px;padding-bottom:56px}
@@ -216,7 +215,7 @@ const CSS = `
 .dx-burst{position:absolute;left:50%;top:40%;pointer-events:none;z-index:3}
 .dx-burst i{position:absolute;width:10px;height:14px;border-radius:3px;background:hsl(calc(var(--h) * 120 + 40) 95% 58%);animation:dxb 1.6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d)}
 @keyframes dxb{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-.dx-turn{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 28px;padding:28px 32px;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 24px 50px -38px rgba(40,20,120,.55)}
+.dx-turn{position:relative;overflow:hidden;contain:layout paint style;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 28px;padding:28px 32px;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 24px 50px -38px rgba(40,20,120,.55)}
 .dx-turn::before{content:"";position:absolute;right:-90px;bottom:-110px;width:330px;height:330px;border-radius:50%;background:var(--tc,#8b6cff);opacity:.13;pointer-events:none}
 .dx-turn::after{content:"";position:absolute;right:120px;top:-60px;width:140px;height:140px;border-radius:50%;background:var(--tc,#8b6cff);opacity:.06;pointer-events:none}
 .dx-tl{position:relative;z-index:1;display:grid;gap:12px;justify-items:start;min-width:0}
@@ -225,7 +224,7 @@ const CSS = `
 .dx-turn h2 em{font-style:normal;color:var(--tc,#5b3fc4)}
 .dx-quip{margin:0;max-width:46ch;font:550 15.5px/1.5 var(--sans);color:var(--ink2)}
 .dx-quip::before{content:"Max: ";font-weight:800;color:var(--ink)}
-.dx-tf{position:relative;z-index:1;width:clamp(120px,15vw,170px);aspect-ratio:1;filter:drop-shadow(0 16px 18px rgba(40,20,120,.22))}
+.dx-tf{position:relative;z-index:1;width:clamp(120px,15vw,170px);aspect-ratio:1;}
 .dx-hero{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:62px;padding:0 30px 0 10px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 18px/1 var(--sans);letter-spacing:-.01em;box-shadow:0 18px 30px -16px rgba(245,158,11,.85),inset 0 -3px 0 rgba(0,0,0,.1);transition:transform .15s,filter .15s;text-decoration:none}
 .dx-hero:hover{transform:translateY(-2px) scale(1.01);filter:brightness(1.04)}
 .dx-hero:disabled{opacity:.6;cursor:wait;transform:none}
@@ -246,7 +245,7 @@ const CSS = `
 .dx-sban .dx-dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.85)}
 .dx-sban .dx-quip{color:rgba(255,255,255,.92);margin-top:12px}
 .dx-sban .dx-quip::before{color:#fff}
-.dx-sban .dx-tf{width:clamp(110px,14vw,150px);filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
+.dx-sban .dx-tf{width:clamp(110px,14vw,150px)}
 .dx-sbody{display:grid;gap:18px;padding:24px 30px 30px}
 .dx-vsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dx-vsbox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;background:var(--panel2,#f6f5fa);border:1px solid var(--line)}

@@ -222,7 +222,7 @@ function buildShell() {
     let n = 0;
     try { for (const d of S.list) { n += (d.decks || []).filter(x => (x.cards || []).length).length + (d.quizzes || []).length + (d.summary ? 1 : 0) + (d.podcasts || []).length + (d.boards || []).filter(b => b && b.html).length; } n += looseBoards().filter(b => b && b.html).length; } catch (e) {}
     const was = +(el.dataset.n || 0); el.dataset.n = String(n);
-    el.hidden = !n; el.textContent = String(n); el.title = L(`${n} erstellt`, `${n} created`);
+    if (el.hidden !== !n) el.hidden = !n; if (el.textContent !== String(n)) { el.textContent = String(n); el.title = L(`${n} erstellt`, `${n} created`); }   // nur bei Änderung schreiben (läuft alle 4 s)
     if (n > was && was) el.animate([{ transform: 'scale(1.35)', color: 'var(--inv)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.3,1.6,.5,1)' });
   };
   onChange(() => setTimeout(libCount, 50)); setTimeout(libCount, 300); addEventListener('storage', libCount); setInterval(libCount, 4000);
@@ -776,20 +776,15 @@ function phoneShell(topnav, app) {
   findAsst();
   document.addEventListener('pointerdown', e => { if (!root.classList.contains('m-pill')) return; if (e.target.closest && e.target.closest('.asst-bub')) setTimeout(pillOff, 500); else pillOff(); }, true);
   // Max-Knopf: beim Runterscrollen weg, beim Hochscrollen wieder da; weg, solange ein Eingabefeld aktiv ist
-  const last = new WeakMap();
   document.addEventListener('scroll', e => {
     const el = e.target === document ? document.scrollingElement : e.target;
     if (!el || el.nodeType !== 1 || el.closest?.('.asst, .side, .topnav, .tabs')) return;
-    const y = el.scrollTop, p = last.get(el); last.set(el, y);
     if (root.classList.contains('m-pill')) pillOff();
-    if (p == null) return;
-    if (y < 24 || y - p < -6) root.classList.remove('m-bubhide');
-    else if (y - p > 6) root.classList.add('m-bubhide');
+    // (früher: Klasse m-bubhide auf <html> je Scrollrichtung – ohne CSS dazu, erzwang aber jedes Mal ein Neuberechnen der ganzen Seite)
   }, { capture: true, passive: true });
   const field = el => el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea, select, [contenteditable="true"]') && !el.closest('.asst');
   document.addEventListener('focusin', e => { if (field(e.target)) root.classList.add('m-bubfocus'); });
   document.addEventListener('focusout', () => setTimeout(() => { if (!field(document.activeElement)) root.classList.remove('m-bubfocus'); }, 60));
-  addEventListener('hashchange', () => root.classList.remove('m-bubhide'));
   // Obere Leiste: Verlauf rechts/links, solange es dort weitergeht
   const edge = () => { const max = topnav.scrollWidth - topnav.clientWidth; topnav.classList.toggle('m-fl', topnav.scrollLeft > 4); topnav.classList.toggle('m-fr', max > 4 && topnav.scrollLeft < max - 4); };
   topnav.addEventListener('scroll', edge, { passive: true }); addEventListener('resize', edge); setTimeout(edge, 300);

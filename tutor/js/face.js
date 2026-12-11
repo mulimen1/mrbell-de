@@ -5,6 +5,8 @@
 import { ACCENTS, accentChoices } from './theme.js';
 const NS = 'http://www.w3.org/2000/svg';
 const faces = new Set();
+// Köpfe außerhalb des Bildschirms rechnen nicht mit (spart beim Scrollen Arbeit, v. a. mit mehreren Figuren auf einer Seite)
+const VIS = (() => { try { return new IntersectionObserver(es => es.forEach(e => { const f = e.target.__face; if (f) f.vis = e.isIntersecting; }), { rootMargin: '80px' }); } catch (e) { return null; } })();
 // Haare einmal vorladen und dekodieren, damit jeder Kopf sofort mit Frisur erscheint
 const HAIR_SRC = '/tutor/img/max-hair.webp?v=2';
 const HAIR_IMG = new Image(); HAIR_IMG.src = HAIR_SRC;
@@ -343,6 +345,7 @@ class Face {
     requestAnimationFrame(sz);
     this.scheduleFlick();
     this.loop = this.loop.bind(this);
+    this.vis = true; if (VIS) VIS.observe(el);
     requestAnimationFrame(this.loop);
   }
   // Augenbraue kurz hochziehen (nur beim großen Max sichtbar – der kleine hat sie immer oben)
@@ -412,6 +415,8 @@ class Face {
     // noch nicht (oder kurz nicht) im Dokument, z. B. der Tutor-Knopf beim Aufbau: 15 s lang weiter nachsehen, erst dann aufgeben
     if (!this.el.isConnected) { this._dc = this._dc || Date.now(); if (Date.now() - this._dc < 15000) { setTimeout(() => requestAnimationFrame(this.loop), 400); return; } faces.delete(this); clearTimeout(this._bt); return; }
     this._dc = 0;
+    // nicht sichtbar oder Tab im Hintergrund: nur selten nachsehen, nichts zeichnen
+    if (!this.vis || document.hidden) { setTimeout(() => requestAnimationFrame(this.loop), 400); return; }
     let r = null;
     if (this.state === 'sleep') { this.tx = 0; this.ty = 14; }
     else if (this.forced && t < this.forced.until) { this.tx = this.forced.x; this.ty = this.forced.y; }
@@ -428,9 +433,11 @@ class Face {
       this.tx = this.idleLook.x; this.ty = this.idleLook.y;
     }
     this.lx += (this.tx - this.lx) * .12; this.ly += (this.ty - this.ly) * .12;
-    const a1 = `translate(${this.lx.toFixed(1)} ${this.ly.toFixed(1)})`, a2 = `translate(${(this.lx * .25).toFixed(1)} ${(this.ly * .15).toFixed(1)})`;
+    const a1 = `translate(${this.lx.toFixed(1)} ${this.ly.toFixed(1)})`, a2 = `translate(${Math.round(this.lx * .5) / 2} ${Math.round(this.ly * .3) / 2})`;   // Haare/Hüte (große Bilder): halbe Pixel reichen – weniger Neuzeichnen
     if (a1 !== this._a1) { this._a1 = a1; this.look.setAttribute('transform', a1); }   // nur schreiben, wenn sich was ändert
     if (a2 !== this._a2) { this._a2 = a2; this.moves.forEach(m => m.setAttribute('transform', a2)); }
+    // angekommen und nichts zu tun: kurz ausruhen statt jedes Bild neu zu rechnen
+    if (Math.abs(this.tx - this.lx) < .05 && Math.abs(this.ty - this.ly) < .05) { setTimeout(() => requestAnimationFrame(this.loop), 90); return; }
     requestAnimationFrame(this.loop);
   }
 }
