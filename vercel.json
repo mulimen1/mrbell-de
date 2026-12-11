@@ -404,6 +404,16 @@
       "destination": "/tutor/img/bm-fav.ico"
     },
     {
+      "source": "/sw.js",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?bwlmax\\.de"
+        }
+      ],
+      "destination": "/tutor/sw.js"
+    },
+    {
       "source": "/start",
       "has": [
         {
@@ -625,6 +635,28 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/tutor/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
         }
       ]
     }

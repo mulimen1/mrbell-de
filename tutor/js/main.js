@@ -68,6 +68,9 @@ function initLanding() {
 
   // Gesichter
   $$('#landing [data-face]').forEach(el => face(el));
+  // BWL-Duell auf der Startseite: deine Figur gegen eine aus Max' Crew (erst laden, wenn der Abschnitt in Sicht kommt)
+  { const lpd = $('#landing .lpd'); if (lpd) { const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    Promise.all([import('./duellkern.js'), import('./duellcrew.js')]).then(async ([K, C]) => { const me = await K.myFigNow(); lpd.querySelectorAll('[data-dfig]').forEach(el => { const id = el.dataset.dfig; K.figFace(el, id === 'me' ? me : (C.CREW[id] || {}).f, { follow: id === 'me' }).set(id === 'me' ? 'smug' : 'idle'); }); }).catch(() => {}); }, { rootMargin: '300px' }); io.observe(lpd); } }
   // Max-Assistent ein-/ausblenden (Fußzeile)
   const foot = $('#landing footer.foot div:last-child');
   if (foot) {

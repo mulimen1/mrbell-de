@@ -6,7 +6,7 @@ import { face, fillAcc, dressFace, colorFx } from './face.js';
 import { getAccount } from './api.js';
 
 const URL_ = window.TUTOR_DUELL || 'https://hub.mrbell.de/n8n/webhook/tutor-duell-3f9a1c';
-export const KEY = 'tutor.duelle', EIGEN = 'tutor.duellEigen';
+export const KEY = 'tutor.duelle', EIGEN = 'tutor.duellEigen', PUSH = 'tutor.duellPush';
 export const dkey = () => new Date().toLocaleDateString('sv-SE');
 export const pro = () => !!(getAccount() && getAccount().pro);
 // Mein-Stoff-Duell: ohne Ticket eins pro Tag
@@ -16,7 +16,8 @@ export const eigenFrei = () => pro() || ls.get(EIGEN, '') !== dkey();
 export async function call(op, b = {}) {
   let r, j = null;
   let fig = null; try { const W = await import('./wardrobe.js'); fig = W.myFig(); } catch (e) {}
-  try { r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, fig, ...b }) }); }
+  const pu = op === 'offen' || String(op).startsWith('pool') ? null : ls.get(PUSH, null);   // Push-Abo (duellpush.js) – im Duell gespeichert
+  try { r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, fig, ...(pu ? { pu } : {}), ...b }) }); }
   catch (e) { throw new Error(L('Keine Verbindung. Prüfe dein Internet und versuche es nochmal.', 'No connection. Check your internet and try again.')); }
   try { j = await r.json(); } catch (e) {}
   if (!j) throw new Error(L('Das Duell ist gerade nicht erreichbar. Versuche es gleich nochmal.', 'The duel is unavailable right now. Try again shortly.'));
@@ -46,3 +47,5 @@ export function figFace(el, fig, o = {}) {
   return fc;
 }
 export async function myFigNow() { try { const W = await import('./wardrobe.js'); return W.myFig(); } catch (e) { return { p: 'max' }; } }
+// Klick auf eine Benachrichtigung bei offener App: der Service Worker (sw.js) schickt die Adresse des Duells
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { const u = e.data && e.data.bmNav; if (u && typeof u === 'string') { try { const x = new URL(u); if (x.origin === location.origin && x.hash) location.hash = x.hash; } catch (er) {} } }); } catch (e) {}

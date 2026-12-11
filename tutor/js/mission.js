@@ -108,7 +108,7 @@ export function heuteSeite() {
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
     setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk');
         let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
-        const tgt = sc && sc !== document.body ? sc : window; const pruef = () => c.classList.toggle('tk-weg', (tgt === window ? scrollY : tgt.scrollTop) > 40);
+        const tgt = sc && sc !== document.body ? sc : window; const pruef = () => { const v = (tgt === window ? scrollY : tgt.scrollTop) > 40; if (c.classList.contains('tk-weg') !== v) c.classList.toggle('tk-weg', v); };   // nur bei Änderung schreiben (läuft bei jedem Scroll-Ereignis)
         tgt.addEventListener('scroll', pruef, { passive: true }); pruef(); } }, 0);
     // Hero: weitermachen – in der Farbe des Fachs
     const [c1, c2] = np ? (PAL[np.f.farbe] || PAL.blau) : e ? (PAL[e.farbe] || PAL.blau) : ['#4f8ff7', '#1a5fc4'];

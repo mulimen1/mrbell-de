@@ -8,13 +8,14 @@ import { getNick } from './nick.js';
 import { wdSrc } from './face.js';
 import { call, store, remember, mergeFromAccount, figFace, myFigNow, dkey, pro, EIGEN } from './duellkern.js';
 import { getAccount } from './api.js';
+import { CREW, heute, annehmen, laufendOffen, MAX_PARALLEL, poolAdd, poolDel } from './duellcrew.js';
 import { BANK as B1, FACH } from './challenge-bank.js';
 import { BANK2 } from './challenge-bank2.js';
 
 const BANK = [...B1, ...BANK2];
-const NAME = 'tutor.duellName', PREIS = 'tutor.duellPreis';
-// Zeit pro Frage – knapp, damit niemand die Frage nebenbei in eine KI kopiert; nach Länge von Frage + Antworten (12–30 s)
-const sekFuer = q => Math.max(12, Math.min(30, Math.round(8 + (T(q.q).length + q.o.map(T).join('').length) / 30)));
+const NAME = 'tutor.duellName', PREIS = 'tutor.duellPreis', WARN = 'tutor.duellWarn';
+// Zeit pro Frage – genug zum Nachdenken, zu knapp, um die Frage nebenbei in eine KI zu kopieren; nach Länge von Frage + Antworten (15–35 s)
+const sekFuer = q => Math.max(15, Math.min(35, Math.round(10 + (T(q.q).length + q.o.map(T).join('').length) / 25)));
 const T = p => (Array.isArray(p) ? (EN ? p[1] : p[0]) : String(p == null ? '' : p));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const track = (e, d) => { try { window.BM && window.BM.track(e, d || ''); } catch (x) {} };
@@ -27,6 +28,8 @@ const PRIZES = [['head', 'krone'], ['head', 'heiligenschein'], ['head', 'wikinge
 const PRIZE_NAME = { krone: L('Krone', 'Crown'), heiligenschein: L('Heiligenschein', 'Halo'), wikinger: L('Wikingerhelm', 'Viking helmet'), stern: L('Sternbrille', 'Star glasses'), kette: L('Goldkette', 'Gold chain'), medaille: L('Goldmedaille', 'Gold medal') };
 
 const myName = () => getNick() || ls.get(NAME, '') || '';
+// Ergebnis aus meiner Sicht: s = Sieg, n = Niederlage, u = unentschieden (Disqualifikation entscheidet vor Punkten)
+const ergebnis = v => { if (!v.fertig) return ''; if (v.dq != null) return v.dq === v.ich ? 'n' : 's'; const a = v.stand[v.ich], b = v.stand[1 - v.ich]; return a > b ? 's' : a < b ? 'n' : 'u'; };
 const link = code => location.origin + '/#/app/duell/' + code;
 const getQ = (v, id) => (v.m === 'eigen' ? (v.cq || [])[id] : BANK[id]) || { q: '?', o: ['', '', '', ''], a: 0, e: '' };
 const fachName = (f, v) => (f === 'eigen' ? (v && v.titel) || L('Dein Stoff', 'Your material') : FACH[f] ? T(FACH[f]) : f);
@@ -281,6 +284,55 @@ const CSS = `
 .dx-acts{display:grid;gap:16px}
 .dx-fine{color:var(--mute);font-size:13px;text-align:center}
 .dx-arena .dx-fine{color:rgba(255,255,255,.75)}
+.dx-of{display:grid;gap:12px;scroll-margin-top:80px}
+.dx-oh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.dx-oh p{margin:4px 2px 0;max-width:60ch;color:var(--mute);font-size:14px;line-height:1.45}
+.dx-oz{flex:none;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font:750 12.5px/1 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
+.dx-oz.voll{background:#fff1e6;border-color:#fdba74;color:#c2410c}
+.dx-ofull{margin:0;padding:12px 16px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font:600 14px/1.45 var(--sans)}
+.dx-ocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dx-oc{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:12px 12px 16px;border-radius:26px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 22px 40px -36px rgba(40,20,120,.6);transition:transform .18s,box-shadow .18s,border-color .18s}
+.dx-oc:not(.an):hover{transform:translateY(-3px);border-color:#b7a6ff;box-shadow:0 26px 44px -30px rgba(91,63,196,.55)}
+.dx-oc.an{opacity:.78}
+.dx-och{position:relative;display:grid;place-items:center;padding:16px 0 4px;border-radius:20px;background:radial-gradient(110% 100% at 50% 0%,#8b6cff 0%,#5636d6 55%,#2b1878 100%);overflow:hidden}
+.dx-ocf{width:116px;aspect-ratio:1}
+.dx-ocf.fz-marie{margin-bottom:8px}
+.dx-live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.95);color:#15803d;font:800 12px/1 var(--sans);letter-spacing:.02em}
+.dx-live i{position:relative;width:9px;height:9px;border-radius:50%;background:#22c55e}
+.dx-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22c55e;animation:dxlive 1.8s ease-out infinite}
+@keyframes dxlive{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.dx-live.an{color:#475569}.dx-live.an i{background:#94a3b8}.dx-live.an i::after{display:none}
+.dx-oct{display:grid;gap:3px;padding:0 6px;min-width:0}
+.dx-oct b{font:850 17px/1.2 var(--sans);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx-oct small{font:600 13px/1.35 var(--sans);color:var(--mute)}
+.dx-ocm{margin-top:6px;justify-self:start;padding:4px 9px;border-radius:999px;background:var(--panel2,#f4f2fa);font:700 11.5px/1.2 var(--sans);color:var(--ink2)}
+.dx-ob{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;margin:0 4px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 16px/1 var(--sans);box-shadow:0 14px 24px -14px rgba(245,158,11,.85),inset 0 -3px 0 rgba(0,0,0,.1);transition:transform .15s,filter .15s;text-decoration:none}
+.dx-ob:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
+.dx-ob .ico{width:18px;height:18px}
+.dx-ob:disabled{cursor:not-allowed;filter:grayscale(.8);opacity:.55}
+.dx-ob.busy{opacity:.7}
+.dx-ob.done{background:var(--panel2,#f4f2fa);color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:14.5px}
+.dx-warn{display:grid;justify-items:center;gap:12px;padding:10px 6px 4px;text-align:center}
+.dx-warn .dx-wi{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#fb923c,#dc2626);box-shadow:0 16px 28px -14px rgba(220,38,38,.8)}
+.dx-warn .dx-wi .ico{width:30px;height:30px}
+.dx-warn .dx-wn{display:flex;gap:6px}
+.dx-warn .dx-wn i{width:30px;height:8px;border-radius:999px;background:var(--line)}
+.dx-warn .dx-wn i.on{background:#dc2626}
+.dx-warn small{font:800 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#dc2626}
+.dx-q .dx-warn h3{margin:0;padding:0;background:none;color:var(--ink);font:850 24px/1.15 var(--sans);letter-spacing:-.02em}
+:root[data-theme="dark"] .dx-q .dx-warn h3{background:none}
+.dx-warn p{margin:0;max-width:46ch;color:var(--ink2);line-height:1.5}
+.dx-gate{display:grid;gap:10px;justify-items:start;padding:16px 18px;border-radius:20px;background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:1px solid #ddd6fe;color:#2e1f7a}
+.dx-gate b{font:800 16px/1.3 var(--sans)}
+.dx-gate p{margin:0;font-size:14px;line-height:1.45;color:#4c3d99}
+.dx-push:empty{display:none}
+.dx-pbtn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1.5px solid #c4b5fd;background:#f5f3ff;color:#4c2fc4;font:750 14.5px/1 var(--sans);cursor:pointer;transition:background .15s,border-color .15s}
+.dx-pbtn:hover:not(:disabled){background:#ede9fe;border-color:#8b6cff}
+.dx-pbtn .ico,.dx-pon .ico{width:18px;height:18px}
+.dx-pon{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#dcfce7;color:#15803d;font:700 13.5px/1.3 var(--sans)}
+.dx-pt2{display:flex;align-items:flex-start;gap:10px;font:600 13.5px/1.4 var(--sans);color:var(--ink2);cursor:pointer;text-align:left}
+.dx-pt2 input{width:20px;height:20px;margin:0;flex:none;accent-color:#16a34a}
+@media (max-width:860px){.dx-ocs{grid-template-columns:1fr}.dx-oc{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:10px 14px;padding:10px}.dx-och{grid-row:span 2;width:96px;padding:12px 0 0;border-radius:18px}.dx-ocf{width:84px}.dx-live{left:50%;top:auto;bottom:6px;transform:translateX(-50%);padding:4px 8px 4px 7px;font-size:10.5px}.dx-live i{width:7px;height:7px}.dx-oct{padding:0}.dx-ocm{display:none}.dx-ob{margin:0;height:44px;font-size:15px}}
 @media (max-width:720px){
   .dx-turn{grid-template-columns:1fr;padding:22px 20px;gap:14px}
   .dx-turn .dx-tf{position:absolute;right:12px;top:14px;width:78px}
@@ -402,7 +454,8 @@ async function lobby(ctx) {
   const eigenUsed = () => !pro() && (ls.get(EIGEN, '') === dkey());
   async function start(mode, btn) {
     err.textContent = '';
-    if (!await needAccount(L('BWL-Duell starten – kostenlos', 'Start a business duel – free'), L('Mit Google in zwei Klicks. Dann forderst du deine Kommilitonen heraus.', 'Two clicks with Google. Then challenge your classmates.'))) return;
+    // Klassik geht ohne Konto (Runde 1 vorlegen, danach anmelden); Mein Stoff braucht die KI → Konto
+    if (mode === 'eigen' && !await needAccount(L('Mein-Stoff-Duell starten – kostenlos', 'Start a my-material duel – free'), L('Mit Google in zwei Klicks. Dann baut Max das Quiz aus deinem Skript.', 'Two clicks with Google. Then Max builds the quiz from your slides.'))) return;
     const name = (inp && inp.value.trim()) || myName();
     if (!name) { err.textContent = L('Erst einen Namen – dein Gegner will wissen, wen er gleich schlägt.', 'Name first – your opponent wants to know who they’re about to beat.'); inp && inp.focus(); return; }
     ls.set(NAME, name);
@@ -415,6 +468,7 @@ async function lobby(ctx) {
   const opp = stage(null, L('Dein Gegner', 'Your opponent'), {});
   const sb = (k, c, c2, icon, title, text, chips, cta) => { const b = h('button', { class: 'dx-start', type: 'button', style: { '--c': c, '--c2': c2 }, onclick: () => start(k, b) }, h('span', { class: 'dx-mi', html: ico(icon) }), h('b', {}, title), h('p', {}, text), h('span', { class: 'dx-chips' }, chips.map(([t, hot]) => h('span', { class: hot ? 'hot' : '' }, t))), h('span', { class: 'dx-cta' }, cta, h('span', { html: ico('right') }))); return b; };
   const list = h('div', { class: 'dx-list' });
+  const offen = h('section', { class: 'dx-of', id: 'offen' });
   wrap.replaceChildren(
     arena({ left: me.el, right: opp.el,
       head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), L('BWL-Duell · 1 gegen 1', 'Business duel · 1 vs 1')), h('h1', {}, L('Fordere deine Kommilitonen heraus', 'Challenge your classmates')),
@@ -424,6 +478,7 @@ async function lobby(ctx) {
           sb('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides. Perfect for your study group before the exam.'), [[L('4 Runden', '4 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
         err),
       prize: prizeTeaser(), cls: 'lobby' }),
+    offen,
     h('div', { class: 'dx-steps' }, [
       [L('Vorlegen', 'Go first'), L('Thema wählen, drei Fragen spielen.', 'Pick a topic, play three questions.')],
       [L('Link schicken', 'Send the link'), L('Per WhatsApp, AirDrop oder kopiert.', 'Via WhatsApp, AirDrop or copied.')],
@@ -434,6 +489,9 @@ async function lobby(ctx) {
   // Von der Werbekarte (Heute / Lernen) direkt gestartet
   { let st = ''; try { st = sessionStorage.getItem('tutor.duellStart') || ''; sessionStorage.removeItem('tutor.duellStart'); } catch (e) {} if (st) { const b = wrap.querySelectorAll('.dx-start')[st === 'eigen' ? 1 : 0]; if (b) setTimeout(() => b.click(), 60); } }
   await mergeFromAccount();
+  if (!ctx.alive) return;
+  offeneKarten(ctx, offen, () => { const n = (inp && inp.value.trim()) || myName(); if (!n) { err.textContent = L('Erst einen Namen – dein Gegner will wissen, gegen wen er spielt.', 'Name first – your opponent wants to know who they’re playing.'); inp && inp.focus(); inp && inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); return ''; } ls.set(NAME, n); return n; });
+  if (location.hash.endsWith('#offen') || (() => { try { const o = sessionStorage.getItem('tutor.duellOffenZiel'); sessionStorage.removeItem('tutor.duellOffenZiel'); return o; } catch (e) { return ''; } })()) setTimeout(() => offen.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   const mine = Object.entries(store()).filter(([, x]) => x.tok).slice(0, 12);
   if (!mine.length || !ctx.alive) return;
   list.append(h('h2', { class: 'dx-h2' }, L('Deine Duelle', 'Your duels')));
@@ -444,12 +502,50 @@ async function lobby(ctx) {
     call('sehen', { code: c, tok: x.tok }).then(v => {
       const o = v.spieler[1 - v.ich]; if (o) { remember(c, { gegen: o.n }); nm.textContent = L('gegen ', 'vs ') + o.n; figFace(mini.appendChild(h('div')), o.f || { p: 'max' }); }
       const w = v.dran.was, my = v.stand[v.ich], his = v.stand[1 - v.ich];
-      remember(c, { dran: !v.fertig && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: v.fertig ? 1 : 0, erg: v.fertig ? (my > his ? 's' : my < his ? 'n' : 'u') : '', st: [my, his], of: (o && o.f) || null });
-      if (v.fertig) { st.textContent = my > his ? L('Gewonnen', 'Won') : my < his ? L('Verloren', 'Lost') : L('Unentschieden', 'Draw'); st.className = 'dx-pill ' + (my > his ? 'win' : my < his ? 'lost' : ''); }
+      const erg = ergebnis(v);
+      remember(c, { dran: !v.fertig && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: v.fertig ? 1 : 0, erg, st: [my, his], of: (o && o.f) || null });
+      if (v.fertig) { st.textContent = erg === 's' ? L('Gewonnen', 'Won') : erg === 'n' ? (v.dq === v.ich ? L('Disqualifiziert', 'Disqualified') : L('Verloren', 'Lost')) : L('Unentschieden', 'Draw'); st.className = 'dx-pill ' + (erg === 's' ? 'win' : erg === 'n' ? 'lost' : ''); }
       else { st.textContent = w === 'spielen' || w === 'waehlen' ? L('Du bist dran', 'Your turn') : L('Gegner ist dran', 'Their turn'); st.classList.toggle('hot', w === 'spielen' || w === 'waehlen'); }
       if (my != null) sc.textContent = `${my} : ${his}`;
     }).catch(() => { st.textContent = L('Nicht verfügbar', 'Unavailable'); });
   });
+}
+
+// ---------- Offene Herausforderungen: jeden Tag drei zur Auswahl (echte Spieler zuerst, dann Max' Crew) ----------
+async function offeneKarten(ctx, box, nameHolen) {
+  const zeichnen = t => {
+    if (!ctx.alive) return;
+    const lauf = laufendOffen(), voll = lauf >= MAX_PARALLEL;
+    const karten = t.list.map((x, k) => {
+      const crew = x.t === 'c' ? CREW[x.id] : null;
+      const fEl = h('div', { class: 'dx-ocf' });
+      const sub = crew ? crew.r : L('Klassik-Duell · Runde 1 vorgelegt', 'Classic duel · round 1 played');
+      const btn = x.an
+        ? h('a', { class: 'dx-ob done', href: '#/app/duell/' + x.an }, h('span', { html: ico('check') }), L('Angenommen · zum Duell', 'Accepted · open duel'))
+        : h('button', { class: 'dx-ob', type: 'button', disabled: voll, onclick: async e => {
+            const b = e.currentTarget; const name = nameHolen(); if (!name) return;
+            b.disabled = true; b.classList.add('busy');
+            try { const r = await annehmen(k, name); track('Duell', 'Offen angenommen ' + (crew ? 'Crew' : 'Spieler')); history.replaceState(null, '', '#/app/duell/' + r.code); play(ctx, r.v, r.v.dran.r != null ? r.v.dran.r : 0); }
+            catch (er) { toast(er.message); if (er.code === 'ersetzt') zeichnen(await heute()); else { b.disabled = false; b.classList.remove('busy'); } }
+          } }, L('Annehmen', 'Accept'), h('span', { html: ico('right') }));
+      const el = h('article', { class: 'dx-oc' + (x.an ? ' an' : '') },
+        h('div', { class: 'dx-och' }, fEl, h('span', { class: 'dx-live' + (x.an ? ' an' : '') }, h('i'), x.an ? L('Angenommen', 'Accepted') : L('Offen', 'Open'))),
+        h('div', { class: 'dx-oct' }, h('b', {}, x.n), h('small', {}, sub),
+          h('span', { class: 'dx-ocm' }, L('6 Runden · fordert dich heraus', '6 rounds · challenges you'))),
+        btn);
+      figFace(fEl, x.f || { p: 'max' }, {}).set(x.an ? 'happy' : 'smug');
+      return el;
+    });
+    box.replaceChildren(
+      h('div', { class: 'dx-oh' },
+        h('div', {}, h('h2', { class: 'dx-h2' }, L('Offene Herausforderungen', 'Open challenges')),
+          h('p', {}, L(`Jeden Tag drei zur Auswahl. Höchstens ${MAX_PARALLEL} gleichzeitig – oben startest du dein eigenes Duell für Freunde.`, `Three to pick from every day. Up to ${MAX_PARALLEL} at once – start your own duel for friends above.`))),
+        h('span', { class: 'dx-oz' + (voll ? ' voll' : '') }, L(`${lauf} / ${MAX_PARALLEL} laufend`, `${lauf} / ${MAX_PARALLEL} running`))),
+      voll ? h('p', { class: 'dx-ofull' }, L(`Du spielst schon ${MAX_PARALLEL} Duelle aus offenen Herausforderungen. Beende eins, dann geht die nächste.`, `You’re already playing ${MAX_PARALLEL} duels from open challenges. Finish one to take the next.`)) : null,
+      h('div', { class: 'dx-ocs' }, karten));
+  };
+  box.replaceChildren(h('div', { class: 'dx-load' }, h('span', { class: 'dx-spin' }), L('Herausforderungen werden geladen …', 'Loading challenges …')));
+  zeichnen(await heute());
 }
 
 // ---------- Mein Stoff: Skript wählen, Max baut 12 Fragen ----------
@@ -478,7 +574,7 @@ async function stoff(ctx, name) {
     wrap.replaceChildren(h('section', { class: 'dx-card' }, ld));
     try {
       const [{ ask }, { forWhole }, { normalize }] = await Promise.all([import('./api.js'), import('./retrieve.js'), import('./quiz.js')]);
-      const r = await ask('quiz', { material: forWhole(doc), docName: doc.name, opts: { count: 12, difficulty: 'mittel', types: ['mc'], focus: '' } });
+      const r = await ask('quiz', { material: forWhole(doc), docName: doc.name, opts: { count: 15, difficulty: 'mittel', types: ['mc'], focus: '' } });
       const cq = (r.data?.questions || []).map(normalize).filter(q => q && q.type === 'mc' && q.options.length >= 4 && q.correct.length === 1 && q.correct[0] < 4)
         .map(q => ({ q: String(q.q || q.question || ''), o: q.options.slice(0, 4), a: q.correct[0], e: String(q.explain || (q.why && q.why[q.correct[0]]) || '') })).filter(q => q.q);
       if (cq.length < 6) throw new Error(L('Aus diesem Skript sind zu wenige Fragen entstanden. Versuche es nochmal oder nimm ein anderes.', 'Too few questions came out of these slides. Try again or pick another.'));
@@ -537,6 +633,20 @@ async function invite(ctx, v) {
   left.fc && left.fc.set('smug');
 }
 
+// Eigenes Klassik-Duell (Runde 1 vorgelegt, noch kein Gegner) auch als offene Herausforderung zeigen – Standard: an
+function poolToggle(v) {
+  const x = store()[v.code] || {}, name = myName() || x.me || '';
+  const cb = h('input', { type: 'checkbox' }); cb.checked = x.pool == null ? true : !!x.pool;
+  if (x.pool == null && name) poolAdd(v.code, name, v.m).catch(() => {});
+  cb.onchange = () => { if (cb.checked) poolAdd(v.code, name, v.m).catch(() => { cb.checked = false; }); else poolDel(v.code); track('Duell', cb.checked ? 'Offen an' : 'Offen aus'); };
+  return h('label', { class: 'dx-pt2' }, cb, h('span', {}, L('Auch als offene Herausforderung zeigen – dann kann jemand anderes auf BWL Max annehmen. Sichtbar sind nur dein Name und deine Figur.', 'Also show as an open challenge – then someone else on BWL Max can accept. Only your name and character are visible.')));
+}
+// Benachrichtigung, wenn der Gegner gespielt hat (Web-Push, duellpush.js)
+function pushBtn(v, wer) {
+  const slot = h('div', { class: 'dx-push' });
+  import('./duellpush.js').then(P => P.pushKnopf(slot, v.code, wer)).catch(() => {});
+  return slot;
+}
 // Aktions-Karte im Stil der Lern-App: Augenbraue, große Zeile mit Farbe, Max-Spruch, Hero-Knopf, eigene Figur
 function turnCard({ eye, title, accent, quip, fig, state, color = '#5b3fc4', body = [] }) {
   const fEl = h('div', { class: 'dx-tf' });
@@ -557,7 +667,9 @@ async function board(ctx, v) {
   if (opp) remember(v.code, { gegen: opp.n, m: v.m });
   const myFig = (P[me] && P[me].f) || await myFigNow();
   const sMe = v.stand[me] || 0, sOp = v.stand[op] || 0, done = v.fertig;
-  const win = done && sMe > sOp, lost = done && sMe < sOp;
+  const erg = ergebnis(v), win = erg === 's', lost = erg === 'n', dq = v.dq != null;
+  const crew = opp && opp.crew ? CREW[opp.crew] : null;
+  if (opp && store()[v.code]?.pool) poolDel(v.code);   // Gegner gefunden: aus den offenen Herausforderungen nehmen
   const L1 = stage(myFig, L('Du', 'You'), { me: true, follow: true, win, dim: lost });
   const R1 = stage(opp ? (opp.f || { p: 'max' }) : null, opp ? opp.n : L('Noch offen', 'Open'), { win: lost, dim: win });
   const scA = h('b', {}, '0'), scB = h('b', {}, '0');
@@ -567,7 +679,7 @@ async function board(ctx, v) {
     const x = v.runden[k]; const d = x && x[side];
     return h('span', { class: 'dx-dots' + (side === 'er' ? ' r' : '') }, [0, 1, 2].map(i => {
       let c = 'dx-dot';
-      if (d && d.a) { const q = getQ(v, x.q[i]); c += d.a[i] === q.a ? ' ok' : ' bad'; }
+      if (d && d.a) { const q = getQ(v, ((side === 'er' && d.q) || x.q)[i]); c += d.a[i] === q.a ? ' ok' : ' bad'; }
       else if (d && d.gespielt) c += ' hid';
       return h('i', { class: c, style: { '--d': (k * 3 + i) * 50 + 'ms' } });
     }));
@@ -578,20 +690,25 @@ async function board(ctx, v) {
       h('span', { class: 'dx-rl', style: F ? { '--c': F[1], '--c2': F[2] } : null }, F ? h('i', { html: ico(F[0]) }) : null, h('span', { class: 'dx-rt' }, x ? fachName(x.f, v) : L(`Runde ${k + 1}`, `Round ${k + 1}`))), dots('er', k));
   });
   const act = h('div', { class: 'dx-acts' });
-  const head = done ? h('div', { class: 'dx-res' }, win ? L('Gewonnen!', 'You won!') : lost ? L('Verloren', 'You lost') : L('Unentschieden', 'Draw')) : null;
+  const head = done ? h('div', { class: 'dx-res' }, win ? L('Gewonnen!', 'You won!') : lost ? (dq ? L('Disqualifiziert', 'Disqualified') : L('Verloren', 'You lost')) : L('Unentschieden', 'Draw')) : null;
   wrap.replaceChildren(arena({ left: L1.el, right: R1.el, mid, head }), act,
     h('section', { class: 'dx-card' }, h('div', { class: 'dx-rounds' }, rows)),
     h('a', { class: 'dx-back', href: '#/app/duell' }, h('span', { html: ico('left') }), L('Alle Duelle', 'All duels')));
   countUp(scA, sMe); countUp(scB, sOp);
   const w = v.dran.was, R = v.R, rn = (v.dran.r != null ? v.dran.r : v.runden.length) + 1;
-  remember(v.code, { m: v.m, dran: !done && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: done ? 1 : 0, erg: done ? (win ? 's' : lost ? 'n' : 'u') : '', st: [sMe, sOp], of: (opp && opp.f) || null, ...(opp ? { gegen: opp.n } : {}) });
+  remember(v.code, { m: v.m, dran: !done && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: done ? 1 : 0, erg, st: [sMe, sOp], of: (opp && opp.f) || null, ...(opp ? { gegen: opp.n } : {}) });
   const put = o => act.append(turnCard({ fig: myFig, ...o }));
   if (done) {
     L1.fc && L1.fc.set(win ? 'happy' : lost ? 'sad' : 'smug'); R1.fc && R1.fc.set(lost ? 'happy' : win ? 'sad' : 'smug');
     const quip = win ? pick(L(['Sieg. War klar. Ich hab ja auch mitgespielt.', `${opp.n} hat gerade gelernt, wer hier BWL kann.`, 'Gewonnen. Ich würde sagen: verdient.'], ['Win. Obviously. I was playing, after all.', `${opp.n} just learned who knows business here.`, 'Won. I’d say deserved.']))
       : lost ? pick(L([`Verloren gegen ${opp.n}. Ich tu so, als hätte ich das nicht gesehen.`, 'Niederlage. Passiert. Revanche?', 'Autsch. Ab in den Trainer, dann Revanche.'], [`Lost to ${opp.n}. I’ll pretend I didn’t see that.`, 'A loss. Happens. Rematch?', 'Ouch. Hit the trainer, then rematch.']))
         : pick(L(['Unentschieden. Langweilig. Revanche.', 'Gleichstand. Ich hasse Gleichstand.'], ['A draw. Boring. Rematch.', 'Tied. I hate ties.']));
-    put({ eye: L(`Endstand ${sMe} : ${sOp} gegen ${opp.n}`, `Final ${sMe} : ${sOp} vs ${opp.n}`), title: win ? L('Wer traut sich ', 'Who dares the ') : lost ? L('Das schreit nach ', 'That calls for a ') : L('Gleichstand. ', 'Tied. '), accent: win ? L('an die Revanche?', 'rematch?') : lost ? L('Revanche.', 'rematch.') : L('Nochmal?', 'Again?'), quip, state: win ? 'happy' : lost ? 'sad' : 'smug', color: win ? '#16a34a' : lost ? '#dc2626' : '#5b3fc4',
+    if (dq) put(v.dq === me
+      ? { eye: L('Disqualifiziert · Verwarnung 3 von 3', 'Disqualified · warning 3 of 3'), title: L('Duell verloren – ', 'Duel lost – '), accent: L('dreimal die Seite verlassen.', 'left the page three times.'), quip: L('Regeln sind Regeln. Beim nächsten Duell bleibst du einfach dran.', 'Rules are rules. Next duel, just stay on the page.'), state: 'sad', color: '#dc2626',
+        body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Neues Duell', 'New duel'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }))] }
+      : { eye: L(`${opp.n} wurde disqualifiziert`, `${opp.n} was disqualified`), title: L('Gewonnen – ', 'You won – '), accent: L('kampflos.', 'by default.'), quip: L(`${opp.n} hat dreimal die Seite verlassen. Sieg ist Sieg.`, `${opp.n} left the page three times. A win is a win.`), state: 'happy', color: '#16a34a',
+        body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Neues Duell', 'New duel'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }))] });
+    else put({ eye: L(`Endstand ${sMe} : ${sOp} gegen ${opp.n}`, `Final ${sMe} : ${sOp} vs ${opp.n}`), title: win ? L('Wer traut sich ', 'Who dares the ') : lost ? L('Das schreit nach ', 'That calls for a ') : L('Gleichstand. ', 'Tied. '), accent: win ? L('an die Revanche?', 'rematch?') : lost ? L('Revanche.', 'rematch.') : L('Nochmal?', 'Again?'), quip, state: win ? 'happy' : lost ? 'sad' : 'smug', color: win ? '#16a34a' : lost ? '#dc2626' : '#5b3fc4',
       body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Revanche starten', 'Start rematch'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }), h('a', { class: 'dx-go ghost', href: '#/app/trainer' }, L('Weiter üben', 'Practise')))] });
     if (win) { const loot = claimPrize(v.code); if (loot) act.prepend(loot); burst(wrap.querySelector('.dx-arena')); try { (await import('./util.js')).confetti({ n: 90 }); } catch (e) {} }
     track('Duell', win ? 'Gewonnen' : lost ? 'Verloren' : 'Unentschieden');
@@ -613,12 +730,22 @@ async function board(ctx, v) {
       body: [heroBtn(L(`Runde ${rn} spielen`, `Play round ${rn}`), F[0], () => play(ctx, v, v.dran.r))] });
   } else {
     L1.fc && L1.fc.set('sleep');
+    const gast = !getAccount();
+    // Gast: Runde 1 ist gespielt – mit Konto kann der Gegner nachspielen und das Duell bleibt gespeichert
+    const gate = (titel, text) => h('div', { class: 'dx-gate' }, h('b', {}, titel), h('p', {}, text),
+      heroBtn(L('Kostenlos anmelden', 'Sign up free'), 'right', async e => { const b = e.currentTarget; b.disabled = true; if (await needAccount(L('Runde gespielt – jetzt kostenlos anmelden', 'Round played – sign up free now'), L('Mit Google in zwei Klicks. Dein Duell und dein Spielstand bleiben gespeichert.', 'Two clicks with Google. Your duel and score stay saved.'))) { remember(v.code, {}); board(ctx, v); } else b.disabled = false; }, 'purple'));
     if (!opp) {
-      put({ eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Jetzt fehlt dein ', 'Now you need an '), accent: L('Gegner.', 'opponent.'), quip: L('Schick den Link – wer ihn öffnet, spielt deine Runde nach und ist dann dran.', 'Send the link – whoever opens it replays your round and goes next.'), state: 'smug', color: '#16a34a',
-        body: [shareBox(v.code, v), h('small', { class: 'dx-fine' }, L('Du siehst es hier, sobald gespielt wurde.', 'You’ll see it here once they’ve played.'))] });
+      put(gast
+        ? { eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Runde gespielt – ', 'Round played – '), accent: L('jetzt anmelden.', 'now sign up.'), quip: L('Starke Vorlage. Jetzt fehlt nur noch ein Gegner.', 'Strong start. Now all you need is an opponent.'), state: 'smug', color: '#16a34a',
+          body: [gate(L('Kostenlos anmelden, damit dein Gegner nachspielen kann', 'Sign up free so your opponent can replay'), L('Mit Google in zwei Klicks. Danach bekommst du deinen Link für WhatsApp, AirDrop & Co.', 'Two clicks with Google. Then you get your link for WhatsApp, AirDrop & more.'))] }
+        : { eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Jetzt fehlt dein ', 'Now you need an '), accent: L('Gegner.', 'opponent.'), quip: L('Schick den Link – wer ihn öffnet, spielt deine Runde nach und ist dann dran.', 'Send the link – whoever opens it replays your round and goes next.'), state: 'smug', color: '#16a34a',
+          body: [shareBox(v.code, v), v.m !== 'eigen' ? poolToggle(v) : null, pushBtn(v, null), h('small', { class: 'dx-fine' }, L('Du siehst es hier, sobald gespielt wurde.', 'You’ll see it here once they’ve played.'))] });
+    } else if (crew) {
+      put({ eye: L(`${opp.n} ist dran`, `${opp.n}’s turn`), title: L('Warten auf ', 'Waiting for '), accent: opp.n + '.', quip: L(`${opp.n} spielt mal nach Minuten, mal nach ein paar Stunden. Schau einfach später wieder rein.`, `${opp.n} sometimes plays within minutes, sometimes after a few hours. Just check back later.`), state: 'sleep',
+        body: [pushBtn(v, opp.n), gast ? gate(L('Runde gespielt – jetzt kostenlos anmelden', 'Round played – sign up free now'), L('Damit dein Duell auf all deinen Geräten gespeichert bleibt.', 'So your duel stays saved on all your devices.')) : null] });
     } else {
       put({ eye: L(`${opp.n} ist dran`, `${opp.n}’s turn`), title: L('Warten auf ', 'Waiting for '), accent: opp.n + '.', quip: pick(L(['Angst ist auch eine Strategie.', 'Ich nutze die Zeit zum Gutaussehen.', 'Überlegt noch. Gut so.'], ['Fear is a strategy too.', 'I’ll use the time to look good.', 'Still thinking. Good.'])), state: 'sleep',
-        body: [h('small', { class: 'dx-fine' }, L('Erinnere deinen Gegner mit dem Link:', 'Nudge your opponent with the link:')), shareBox(v.code, v)] });
+        body: [pushBtn(v, opp.n), gast ? gate(L('Runde gespielt – jetzt kostenlos anmelden', 'Round played – sign up free now'), L('Damit dein Duell auf all deinen Geräten gespeichert bleibt.', 'So your duel stays saved on all your devices.')) : h('small', { class: 'dx-fine' }, L('Erinnere deinen Gegner mit dem Link:', 'Nudge your opponent with the link:')), gast ? null : shareBox(v.code, v)] });
     }
     const t = setInterval(async () => {
       if (!ctx.alive || !wrap.isConnected) { clearInterval(t); return; }
@@ -679,12 +806,27 @@ async function choose(ctx, v) {
     h('div', { class: 'dx-topics' }, cards));
 }
 
-// ---------- Eine Runde: 3 Fragen, jede mit Zeitlimit (12–30 s je nach Länge) ----------
+// ---------- Eine Runde: 3 Fragen, jede mit Zeitlimit (15–35 s je nach Länge) ----------
+// Wer während einer offenen Frage die Seite verlässt (Tab wechseln, App wechseln, neu laden), bekommt eine Verwarnung
+// und eine Ersatzfrage mit frischer Zeit. Bei 3 von 3 ist das ganze Duell verloren (disqualifiziert).
+const warnOf = c => (ls.get(WARN, {}) || {})[c] || 0;
+function setWarn(c, n) { const w = ls.get(WARN, {}) || {}; w[c] = n; const ks = Object.keys(w); if (ks.length > 40) delete w[ks[0]]; ls.set(WARN, w); }
+function ersatzId(v, x, ers) {
+  const used = new Set(v.runden.flatMap(y => [...(y.q || []), ...((y.er && y.er.q) || [])]));
+  Object.values(ers).forEach(id => used.add(id));
+  if (v.m === 'eigen') { for (let id = v.R * 3; id < (v.cq || []).length; id++) if (!used.has(id)) return id; return null; }
+  const c = BANK.map((q, id) => (q.f === x.f && !used.has(id) ? id : -1)).filter(id => id >= 0);
+  return c.length ? pick(c) : null;
+}
 async function play(ctx, v, r) {
   const { wrap } = ctx;
   const x = v.runden[r], PK = 'tutor.duellLauf';
   const saved = ls.get(PK, null);
-  const ans = saved && saved.c === v.code && saved.r === r ? saved.a.slice(0, 3) : [];
+  const mine = saved && saved.c === v.code && saved.r === r;
+  const ans = mine ? saved.a.slice(0, 3) : [];
+  const ers = (mine && saved.e) || {};
+  const qid = qi => (ers[qi] != null ? ers[qi] : x.q[qi]);
+  const save = o => ls.set(PK, Object.assign({ c: v.code, r, a: ans, e: ers }, o));
   const myFig = (v.spieler[v.ich] && v.spieler[v.ich].f) || await myFigNow();
   const fEl = h('div', { class: 'dx-sf' });
   const prog = h('div', { class: 'dx-prog' }, [0, 1, 2].map(() => h('i')));
@@ -699,38 +841,84 @@ async function play(ctx, v, r) {
     h('div', { class: 'dx-ph' }, fEl, h('div', { class: 'dx-pt' }, h('span', { class: 'dx-rl', style: { '--c': F[1], '--c2': F[2] } }, h('i', { html: ico(F[0]) }), L(`Runde ${r + 1} · `, `Round ${r + 1} · `) + fachName(x.f, v)), prog), ring),
     box));
   const fc = figFace(fEl, myFig, {});
-  const paint = () => [...prog.children].forEach((d, i) => { d.className = i < ans.length ? (ans[i] === getQ(v, x.q[i]).a ? 'ok' : 'bad') : i === ans.length ? 'cur' : ''; });
-  let tm = null;
+  const paint = () => [...prog.children].forEach((d, i) => { d.className = i < ans.length ? (ans[i] === getQ(v, qid(i)).a ? 'ok' : 'bad') : i === ans.length ? 'cur' : ''; });
+  let tm = null, offen = false, ende = false;
+  // Seite verlassen, während eine Frage offen ist → Verwarnung
+  const onVis = () => {
+    if (ende || !wrap.isConnected) { document.removeEventListener('visibilitychange', onVis); return; }
+    if (document.visibilityState === 'hidden') {
+      if (!offen) return;
+      offen = false; clearInterval(tm);
+      const n = warnOf(v.code) + 1; setWarn(v.code, n); save({ qi: ans.length, pend: 1 });
+      track('Duell', 'Verwarnung ' + n);
+    } else { const sv = ls.get(PK, null); if (sv && sv.c === v.code && sv.r === r && sv.pend) warnScreen(sv.qi); }
+  };
+  document.addEventListener('visibilitychange', onVis);
+  function warnScreen(qi) {
+    clearInterval(tm); offen = false;
+    const n = warnOf(v.code);
+    ring.classList.remove('hot'); secs.textContent = ''; ringFg.style.strokeDashoffset = '0'; fc.set('sad');
+    if (n >= 3) return disq();
+    const btn = heroBtn(L('Ersatzfrage starten', 'Start replacement question'), 'right', () => {
+      const id = ersatzId(v, x, ers);
+      if (id == null) { ans.push(-1); save({}); return next(); }   // keine Ersatzfrage mehr übrig: diese zählt als falsch
+      ers[qi] = id; save({ qi, t: Date.now() }); haptic('tap'); next();
+    }, 'purple');
+    box.replaceChildren(h('div', { class: 'dx-warn', role: 'alert' },
+      h('span', { class: 'dx-wi', html: ico('alert') }),
+      h('small', {}, L(`Verwarnung ${n} von 3`, `Warning ${n} of 3`)),
+      h('span', { class: 'dx-wn' }, [1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' }))),
+      h('h3', {}, L('Mögliches Schummeln erkannt', 'Possible cheating detected')),
+      h('p', {}, n >= 2
+        ? L('Du hast BWL Max schon zum zweiten Mal während einer Frage verlassen. Die Frage wird ersetzt. Beim dritten Mal ist das ganze Duell verloren.', 'You left BWL Max during a question for the second time. The question gets replaced. The third time, you lose the whole duel.')
+        : L('Du hast BWL Max während einer Frage verlassen. Diese Frage wird ersetzt – du bekommst eine neue mit voller Zeit. Beim dritten Mal ist das ganze Duell verloren.', 'You left BWL Max during a question. This question gets replaced – you get a new one with full time. The third time, you lose the whole duel.')),
+      btn));
+  }
+  async function disq() {
+    ende = true; document.removeEventListener('visibilitychange', onVis);
+    box.replaceChildren(h('div', { class: 'dx-warn', role: 'alert' }, h('span', { class: 'dx-wi', html: ico('alert') }), h('small', {}, L('Verwarnung 3 von 3', 'Warning 3 of 3')), h('span', { class: 'dx-wn' }, [1, 2, 3].map(() => h('i', { class: 'on' }))),
+      h('h3', {}, L('Disqualifiziert', 'Disqualified')), h('p', {}, L('Du hast die Seite dreimal während einer Frage verlassen. Dieses Duell ist verloren.', 'You left the page three times during a question. This duel is lost.')), h('span', { class: 'dx-spin' })));
+    track('Duell', 'Disqualifiziert');
+    try { const nv = await call('aufgeben', { code: v.code, tok: store()[v.code]?.tok }); ls.set(PK, null); setTimeout(() => board(ctx, nv), 1600); }
+    catch (e) { box.append(h('p', { class: 'dx-err' }, e.message), h('button', { class: 'dx-go', type: 'button', onclick: disq }, L('Nochmal', 'Try again'))); }
+  }
   const next = () => {
     paint();
     if (ans.length >= 3) return submit();
-    const qi = ans.length, id = x.q[qi], q = getQ(v, id), ord = ordOf(v.code, id);
+    const qi = ans.length, id = qid(qi), q = getQ(v, id), ord = ordOf(v.code, id);
+    // Neu geladen oder zurückgekommen, nachdem die Seite während der Frage verlassen wurde
+    const sv = ls.get(PK, null), same = sv && sv.c === v.code && sv.r === r && sv.qi === qi;
+    if (same && sv.pend) return warnScreen(qi);
     SECS = sekFuer(q);
     let done = false;
     const opts = ord.map((orig, k) => h('button', { class: 'dx-opt', type: 'button', style: { '--i': k }, onclick: () => answer(orig, k) }, h('span', { class: 'k' }, 'ABCD'[k]), h('span', {}, T(q.o[orig]))));
     box.replaceChildren(h('h3', {}, T(q.q)), h('div', { class: 'dx-opts' }, opts));
     fc.set('idle');
     // Startzeit der Frage merken: Neu laden bringt keine neue Zeit
-    const sv = ls.get(PK, null); let st0 = sv && sv.c === v.code && sv.r === r && sv.qi === qi && sv.t ? sv.t : Date.now();
-    if (!(sv && sv.qi === qi && sv.c === v.code && sv.r === r)) ls.set(PK, { c: v.code, r, a: ans, qi, t: st0 });
+    const st0 = same && sv.t ? sv.t : Date.now();
+    if (!(same && sv.t)) save({ qi, t: st0 });
     const t0 = performance.now() - Math.min(SECS * 1000, Date.now() - st0); ring.classList.remove('hot');
-    clearInterval(tm);
+    clearInterval(tm); offen = true;
     const tick = () => { if (!wrap.isConnected) { clearInterval(tm); return; } const left = Math.max(0, SECS - (performance.now() - t0) / 1000); ringFg.style.strokeDashoffset = String(176 * (1 - left / SECS)); secs.textContent = String(Math.ceil(left)); if (left <= 5) ring.classList.add('hot'); if (left <= 0) answer(-1, -1); };
     tick(); tm = setInterval(tick, 100); ctx.timers.add(tm);
     function answer(orig, k) {
-      if (done) return; done = true; clearInterval(tm);
+      if (done) return; done = true; offen = false; clearInterval(tm);
       const ok = orig === q.a;
       opts.forEach((b, j) => { b.disabled = true; if (ord[j] === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); else b.classList.add('dim'); });
       if (k < 0) box.prepend(h('div', { class: 'dx-up' }, L('Zeit um!', 'Time’s up!')));
       haptic(ok ? 'ok' : 'bad'); fc.pulse(ok ? 'happy' : 'sad', 1100);
-      ans.push(orig); ls.set(PK, { c: v.code, r, a: ans });   // nächste Frage setzt ihre eigene Startzeit
+      ans.push(orig); save({});   // nächste Frage setzt ihre eigene Startzeit
       paint(); [...prog.children].forEach(d => d.classList.remove('cur'));
       setTimeout(next, ok ? 1100 : 1800);
     }
   };
   async function submit() {
+    ende = true; document.removeEventListener('visibilitychange', onVis);
     box.replaceChildren(h('div', { class: 'dx-load' }, h('span', { class: 'dx-spin' }), L('Wird gewertet …', 'Scoring …')));
-    try { const nv = await call('antwort', { code: v.code, tok: store()[v.code]?.tok, r, a: ans }); ls.set(PK, null); remember(v.code, {}); track('Duell', 'Runde gespielt'); summary(ctx, nv, r); }
+    try {
+      const nv = await call('antwort', { code: v.code, tok: store()[v.code]?.tok, r, a: ans, ers: Object.keys(ers).length ? ers : undefined, v: warnOf(v.code) });
+      ls.set(PK, null); remember(v.code, {}); track('Duell', 'Runde gespielt'); summary(ctx, nv, r);
+    }
     catch (e) { box.replaceChildren(h('p', { class: 'dx-err' }, e.message), h('button', { class: 'dx-go', type: 'button', onclick: submit }, L('Nochmal senden', 'Send again'))); }
   }
   next();
@@ -742,12 +930,12 @@ async function summary(ctx, v, r) {
   const mine = x.ich ? x.ich.p : 0, his = x.er && x.er.a ? x.er.p : null;
   const myFig = (v.spieler[me] && v.spieler[me].f) || await myFigNow();
   const F = fx(x.f);
-  const dotsOf = (a, big) => h('span', { class: 'dx-dots' }, [0, 1, 2].map(i => h('i', { class: 'dx-dot ' + (a ? (a[i] === getQ(v, x.q[i]).a ? 'ok' : 'bad') : 'hid'), style: { '--d': i * 160 + 'ms' } })));
+  const dotsOf = (a, ids) => h('span', { class: 'dx-dots' }, [0, 1, 2].map(i => h('i', { class: 'dx-dot ' + (a ? (a[i] === getQ(v, (ids || x.q)[i]).a ? 'ok' : 'bad') : 'hid'), style: { '--d': i * 160 + 'ms' } })));
   const msg = mine === 3 ? pick(L(['Drei von drei. Ich bin fast ein bisschen stolz.', 'Perfekte Runde. So sieht das bei mir jeden Tag aus.'], ['Three out of three. I’m almost a little proud.', 'Perfect round. That’s my every day.']))
     : mine === 0 ? pick(L(['Null. Mutig, das so durchzuziehen.', 'Keine richtig. Wir reden später darüber.'], ['Zero. Bold to commit to that.', 'None right. We’ll talk later.']))
       : pick(L(['Geht so. Da ist noch Luft nach oben – viel Luft.', 'Solide. Nicht beeindruckend, aber solide.'], ['Okay-ish. Room to improve – lots of room.', 'Solid. Not impressive, but solid.']));
   const fEl = h('div', { class: 'dx-tf' });
-  const vsBox = (who, sub, a) => h('div', { class: 'dx-vsbox' }, h('span', {}, h('b', {}, who), h('small', {}, sub)), dotsOf(a));
+  const vsBox = (who, sub, a, ids) => h('div', { class: 'dx-vsbox' }, h('span', {}, h('b', {}, who), h('small', {}, sub)), dotsOf(a, ids));
   const qs = x.q.map((id, i) => {
     const q = getQ(v, id), a = x.ich.a[i], ok = a === q.a;
     return h('div', { class: 'dx-rv' + (ok ? '' : ' bad') }, h('i', { html: ico(ok ? 'check' : 'x') }), h('b', {}, T(q.q)),
@@ -763,7 +951,7 @@ async function summary(ctx, v, r) {
       fEl),
     h('div', { class: 'dx-sbody' },
       h('div', { class: 'dx-vsrow' }, vsBox(L('Du', 'You'), L(`${mine} von 3`, `${mine} of 3`), x.ich.a),
-        vsBox(opp ? opp.n : L('Dein Gegner', 'Your opponent'), his == null ? (opp ? L('spielt diese Runde noch', 'still has to play this') : L('spielt nach, sobald er den Link hat', 'replays once they get the link')) : L(`${his} von 3`, `${his} of 3`), x.er && x.er.a ? x.er.a : null)),
+        vsBox(opp ? opp.n : L('Dein Gegner', 'Your opponent'), his == null ? (opp ? L('spielt diese Runde noch', 'still has to play this') : L('spielt nach, sobald er den Link hat', 'replays once they get the link')) : L(`${his} von 3`, `${his} of 3`), x.er && x.er.a ? x.er.a : null, x.er && x.er.q)),
       h('p', { class: 'dx-rvh' }, L('Die Fragen dieser Runde', 'This round’s questions')),
       h('div', { class: 'dx-rvs' }, qs),
       h('div', { class: 'dx-sfoot' }, go))));

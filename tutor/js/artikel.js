@@ -175,7 +175,7 @@ export function mountArtikel(lp) {
     </nav><button class="lp-fs" type="button" aria-label="Vollbild" title="Vollbild">${ico('expand')}</button>`;
   document.body.prepend(top);
   // Beim Lesen verschwindet die Kopfleiste, ganz oben ist sie wieder da
-  const onSc = () => { top.classList.toggle('sc', scrollY > 8); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
+  const onSc = () => { const v = scrollY > 8; if (top.classList.contains('sc') !== v) top.classList.toggle('sc', v); }; const D0 = document.documentElement; addEventListener('scroll', onSc, { passive: true }); onSc();
 
   // ---------- Links: Max/Marie, Karten, Frag Max ----------
   const hi = ak === 'exam' ? `${esc(name)}-Klausur? Ich drück dir die Daumen.` : ak ? 'Klausur-Training wie an der Uni.' : gpt ? `Von ChatGPT hier? Gute Wahl.` : `„${esc(name)}“? Kriegen wir hin.`;

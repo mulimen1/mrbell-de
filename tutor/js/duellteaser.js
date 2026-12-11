@@ -1,10 +1,10 @@
 // BWL-Duell-Karte für „Heute“ und Lernen: groß beworben wie das Tagesquiz – eigene Figur gegen den Gegner,
 // zwei Arten (fertige BWL-Fragen / Quiz aus dem eigenen Skript, 1× pro Tag gratis), dein Stand (Siege, laufend, du bist dran)
 // und ein Knopf, der direkt ins nächste Duell führt.
-import { h, ico } from './util.js';
+import { h, ico, ls } from './util.js';
 import { L } from './i18n.js';
 import { wdSrc } from './face.js';
-import { call, store, remember, mergeFromAccount, figFace, myFigNow, eigenFrei, pro } from './duellkern.js';
+import { call, store, remember, mergeFromAccount, figFace, myFigNow, eigenFrei, pro, dkey } from './duellkern.js';
 
 const CSS = `
 .dt{position:relative;overflow:hidden;contain:layout paint style;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;padding:30px 32px;border-radius:30px;color:#fff;background:radial-gradient(120% 120% at 80% 0%,#8b6cff 0%,#5636d6 42%,#24146a 100%);box-shadow:0 30px 60px -38px rgba(40,20,120,.75);isolation:isolate}
@@ -37,6 +37,12 @@ const CSS = `
 .dt-go{position:relative}
 .dt-go.turn::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:3px solid rgba(255,210,63,.55);animation:dtpulse 2.2s ease-in-out infinite;pointer-events:none}
 @keyframes dtpulse{0%,100%{opacity:0;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+.dt-of{justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:9px 14px 9px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:750 13.5px/1.2 var(--sans);text-decoration:none;transition:background .15s}
+.dt-of:hover{background:rgba(255,255,255,.2)}
+.dt-of i{position:relative;flex:none;width:9px;height:9px;border-radius:50%;background:#4ade80}
+.dt-of i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #4ade80;animation:dtlive 1.8s ease-out infinite}
+@keyframes dtlive{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.dt-of .ico{width:15px;height:15px}
 .dt-all{display:inline-flex;align-items:center;gap:6px;color:#fff;font:750 14.5px/1 var(--sans);text-decoration:none;opacity:.9}
 .dt-all:hover{opacity:1;text-decoration:underline}
 .dt-all .ico{width:15px;height:15px}
@@ -61,7 +67,7 @@ const CSS = `
 @media (max-width:860px){
   .dt{grid-template-columns:1fr;padding:22px 18px;gap:14px;border-radius:26px}
   .dt-l,.dt-r{display:contents}
-  .dt-eye{order:1}.dt-h{order:2;margin-top:-8px}.dt-p{order:3}.dt-ar{order:4}.dt-k{order:5}.dt-modes{order:6}.dt-cta{order:7}
+  .dt-eye{order:1}.dt-h{order:2;margin-top:-8px}.dt-p{order:3}.dt-ar{order:4}.dt-k{order:5}.dt-modes{order:6}.dt-cta{order:7}.dt-of{order:8;justify-self:center}
   .dt-h{font-size:42px}
   .dt-modes{grid-template-columns:1fr 1fr;gap:10px}
   .dt-m{grid-template-columns:1fr;justify-items:start;padding:14px;gap:6px}
@@ -74,7 +80,7 @@ const CSS = `
   .dt-k strong{font-size:22px}
   .dt-pz{display:none}
 }
-@media (prefers-reduced-motion:reduce){.dt-go.turn::after{animation:none}.dt-m,.dt-go{transition:none}}
+@media (prefers-reduced-motion:reduce){.dt-of i::after{animation:none}.dt-go.turn::after{animation:none}.dt-m,.dt-go{transition:none}}
 `;
 let cssOn = false;
 const css = () => { if (cssOn) return; cssOn = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); };
@@ -89,9 +95,20 @@ async function auffrischen() {
   const offen = Object.entries(store()).filter(([, x]) => x.tok && !x.fertig).sort((a, b) => (b[1].u || 0) - (a[1].u || 0)).slice(0, 4);
   await Promise.all(offen.map(([c, x]) => call('sehen', { code: c, tok: x.tok }).then(v => {
     const o = v.spieler[1 - v.ich], w = v.dran.was, my = v.stand[v.ich], his = v.stand[1 - v.ich];
-    remember(c, { dran: !v.fertig && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: v.fertig ? 1 : 0, erg: v.fertig ? (my > his ? 's' : my < his ? 'n' : 'u') : '', st: [my, his], of: (o && o.f) || null, ...(o ? { gegen: o.n } : {}) });
+    const erg = !v.fertig ? '' : v.dq != null ? (v.dq === v.ich ? 'n' : 's') : my > his ? 's' : my < his ? 'n' : 'u';
+    remember(c, { dran: !v.fertig && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: v.fertig ? 1 : 0, erg, st: [my, his], of: (o && o.f) || null, ...(o ? { gegen: o.n } : {}) });
   }).catch(() => {})));
   return true;
+}
+
+// Offene Herausforderungen des Tages (duellcrew.js): wie viele noch zu haben sind – ohne Serveraufruf
+function offenPill() {
+  const t = ls.get('tutor.duellOffen', null);
+  const frei = t && t.d === dkey() ? t.list.filter(x => !x.an).length : 3;
+  const lauf = Object.values(store()).filter(x => x.tok && x.offen && !x.fertig && Date.now() - (x.u || 0) < 14 * 864e5).length;
+  if (!frei || lauf >= 3) return null;
+  return h('a', { class: 'dt-of', href: '#/app/duell', onclick: () => { track('Duell-Karte', 'offene Herausforderungen'); try { sessionStorage.setItem('tutor.duellOffenZiel', '1'); } catch (e) {} } },
+    h('i'), frei === 1 ? L('1 offene Herausforderung wartet auf dich', '1 open challenge is waiting for you') : L(`${frei} offene Herausforderungen warten auf dich`, `${frei} open challenges are waiting for you`), h('span', { html: ico('right') }));
 }
 
 export function duellTeaser({ wo = 'heute' } = {}) {
@@ -119,7 +136,8 @@ export function duellTeaser({ wo = 'heute' } = {}) {
           mode('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('BWL-Quiz', 'Business quiz'), L('6 Runden · 8 Fächer · unbegrenzt', '6 rounds · 8 subjects · unlimited')),
           mode('eigen', '#e8772e', '#ffb37a', 'file', L('Aus deinem Skript', 'From your slides'), L('1 eigenes Quiz pro Tag', '1 own quiz per day'),
             h('span', { class: 'dt-tag' + (tk ? ' pro' : frei ? '' : ' used') }, tk ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : frei ? L('Heute noch frei', 'Free today') : L('Heute genutzt – morgen wieder', 'Used today – again tomorrow')))),
-        h('div', { class: 'dt-cta' }, go, all.length ? h('a', { class: 'dt-all', href: '#/app/duell' }, L(`Meine Duelle · ${all.length}`, `My duels · ${all.length}`), h('span', { html: ico('right') })) : null)),
+        h('div', { class: 'dt-cta' }, go, all.length ? h('a', { class: 'dt-all', href: '#/app/duell' }, L(`Meine Duelle · ${all.length}`, `My duels · ${all.length}`), h('span', { html: ico('right') })) : null),
+        offenPill()),
       h('div', { class: 'dt-r' },
         h('div', { class: 'dt-ar' },
           h('div', { class: 'dt-st me' }, meF, h('b', {}, L('Du', 'You'))),
