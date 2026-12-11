@@ -96,7 +96,7 @@ const CSS = `
 .dx-stage.me .dx-name b{background:#fff;color:#3b22a8}
 .dx-name small{font:600 12px/1.2 var(--sans);opacity:.8}
 .dx-mid{display:grid;justify-items:center;gap:6px;padding-bottom:56px}
-.dx-vs{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;transform:rotate(-8deg);background:linear-gradient(135deg,#ffd23f,#ff8a00);color:#3b1600;font:900 26px/1 var(--sans);letter-spacing:-.04em;box-shadow:0 12px 24px -10px rgba(255,140,0,.8),inset 0 -4px 0 rgba(0,0,0,.15)}
+.dx-vs{display:flex;align-items:center;justify-content:center;width:62px;height:62px;border-radius:50%;background:linear-gradient(160deg,#ffe066,#ff9a1f);color:#3b1600;font:900 24px/1 var(--sans);letter-spacing:0;text-indent:.02em;border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 22px -10px rgba(255,140,0,.9)}
 .dx-score{display:flex;align-items:center;gap:10px;font:900 clamp(36px,7vw,54px)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-shadow:0 6px 18px rgba(0,0,0,.25)}
 .dx-score span{opacity:.6;font-size:.6em}
 .dx-rd{padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font:700 12.5px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
@@ -144,6 +144,25 @@ const CSS = `
 .dx-pill.win{background:#dcfce7;color:#15803d}.dx-pill.lost{background:#fee2e2;color:#b91c1c}
 .dx-sc{font:850 17px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
 .dx-name-in{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dx-starts{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin:8px 0 0}
+.dx-start{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px;padding:16px 18px;border:0;border-radius:22px;cursor:pointer;font:inherit;text-align:left;background:#fff;color:#1d1442;box-shadow:0 18px 30px -20px rgba(10,0,40,.7);transition:transform .15s,box-shadow .15s}
+.dx-start:hover{transform:translateY(-3px);box-shadow:0 22px 34px -18px rgba(10,0,40,.75)}
+.dx-start:disabled{opacity:.6;cursor:wait;transform:none}
+.dx-start::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--c);opacity:.1}
+.dx-start .dx-mi{grid-row:span 2;width:48px;height:48px;border-radius:15px}
+.dx-start .dx-mi .ico{width:24px;height:24px}
+.dx-start > b{font:800 18px/1.15 var(--sans);letter-spacing:-.02em}
+.dx-start > p{margin:0;font:550 13.5px/1.4 var(--sans);color:#4a4466}
+.dx-start .dx-chips{grid-column:1 / -1;margin-top:4px}
+.dx-start .dx-chips span{background:#f4f2fa;border-color:#e6e1f3;color:#4a4466}
+.dx-start .dx-chips span.hot{background:color-mix(in srgb,var(--c) 12%,#fff);border-color:color-mix(in srgb,var(--c) 40%,transparent);color:var(--c)}
+.dx-start .dx-cta{grid-column:1 / -1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;margin-top:6px;border-radius:999px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c));font:800 15.5px/1 var(--sans)}
+.dx-start .dx-cta .ico{width:18px;height:18px}
+.dx-arena.lobby .dx-face{width:clamp(96px,14vw,140px)}
+.dx-arena.lobby .dx-head{margin-top:8px}
+.dx-arena.lobby .dx-head h1{max-width:none;font-size:clamp(24px,3.6vw,34px)}
+.dx-arena.lobby .dx-mid{padding-bottom:40px}
+.dx-arena .dx-name-in input{border-color:rgba(255,255,255,.4)}
 .dx-name-in input{height:52px;width:min(260px,100%);padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px var(--sans)}
 .dx-err{color:#dc2626;font-weight:650;min-height:1.2em;margin:4px 0 0;text-align:center}
 .dx-rounds{display:grid;gap:8px}
@@ -232,10 +251,97 @@ const CSS = `
 .dx-burst{position:absolute;left:50%;top:40%;pointer-events:none;z-index:3}
 .dx-burst i{position:absolute;width:10px;height:14px;border-radius:3px;background:hsl(calc(var(--h) * 120 + 40) 95% 58%);animation:dxb 1.6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:var(--d)}
 @keyframes dxb{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.dx-turn{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px 28px;padding:28px 32px;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 24px 50px -38px rgba(40,20,120,.55)}
+.dx-turn::before{content:"";position:absolute;right:-90px;bottom:-110px;width:330px;height:330px;border-radius:50%;background:var(--tc,#8b6cff);opacity:.13;pointer-events:none}
+.dx-turn::after{content:"";position:absolute;right:120px;top:-60px;width:140px;height:140px;border-radius:50%;background:var(--tc,#8b6cff);opacity:.06;pointer-events:none}
+.dx-tl{position:relative;z-index:1;display:grid;gap:12px;justify-items:start;min-width:0}
+.dx-eye{font:600 11.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--tc,#5b3fc4)}
+.dx-turn h2{margin:0;font:850 clamp(28px,3.6vw,42px)/1.02 var(--sans);letter-spacing:-.045em;text-wrap:balance;color:var(--ink)}
+.dx-turn h2 em{font-style:normal;color:var(--tc,#5b3fc4)}
+.dx-quip{margin:0;max-width:46ch;font:550 15.5px/1.5 var(--sans);color:var(--ink2)}
+.dx-quip::before{content:"Max: ";font-weight:800;color:var(--ink)}
+.dx-tf{position:relative;z-index:1;width:clamp(120px,15vw,170px);aspect-ratio:1;filter:drop-shadow(0 16px 18px rgba(40,20,120,.22))}
+.dx-hero{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:62px;padding:0 30px 0 10px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 18px/1 var(--sans);letter-spacing:-.01em;box-shadow:0 18px 30px -16px rgba(245,158,11,.85),inset 0 -3px 0 rgba(0,0,0,.1);transition:transform .15s,filter .15s;text-decoration:none}
+.dx-hero:hover{transform:translateY(-2px) scale(1.01);filter:brightness(1.04)}
+.dx-hero:disabled{opacity:.6;cursor:wait;transform:none}
+.dx-hero i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dx-hero i .ico{width:22px;height:22px}
+.dx-hero > .ico{width:20px;height:20px}
+.dx-hero.purple{color:#fff;background:linear-gradient(110deg,#8b6cff,#5b3fc4);box-shadow:0 18px 30px -16px rgba(91,63,196,.85),inset 0 -3px 0 rgba(0,0,0,.12)}
+.dx-hero.purple i{background:rgba(255,255,255,.2)}
+.dx-tbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dx-turn .dx-fine{text-align:left}
+.dx-sc2{position:relative;overflow:hidden;border-radius:30px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 24px 50px -38px rgba(40,20,120,.55)}
+.dx-sban{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:26px 30px;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 62%,#140a3a))}
+.dx-sban::after{content:"";position:absolute;right:-70px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.14)}
+.dx-sban .dx-eye{color:rgba(255,255,255,.85)}
+.dx-sbig{display:flex;align-items:baseline;gap:6px;margin-top:6px;font:900 clamp(56px,8vw,84px)/.9 var(--sans);letter-spacing:-.05em}
+.dx-sbig span{font-size:.45em;opacity:.7;letter-spacing:-.02em}
+.dx-sban .dx-dots{margin-top:12px;gap:8px}
+.dx-sban .dx-dot{width:28px;height:28px;border:3px solid rgba(255,255,255,.85)}
+.dx-sban .dx-quip{color:rgba(255,255,255,.92);margin-top:12px}
+.dx-sban .dx-quip::before{color:#fff}
+.dx-sban .dx-tf{width:clamp(110px,14vw,150px);filter:drop-shadow(0 14px 16px rgba(0,0,0,.25))}
+.dx-sbody{display:grid;gap:18px;padding:24px 30px 30px}
+.dx-vsrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dx-vsbox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-radius:18px;background:var(--panel2,#f6f5fa);border:1px solid var(--line)}
+.dx-vsbox b{font:800 15px/1.2 var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dx-vsbox small{display:block;color:var(--mute);font:600 12px/1.3 var(--sans)}
+.dx-rvs{display:grid;gap:10px}
+.dx-rvh{margin:4px 0 0;font:600 11.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.dx-rv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 18px;border-radius:20px;background:var(--panel);border:1.5px solid var(--line)}
+.dx-rv > i{grid-row:span 3;display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(135deg,#4ade80,#16a34a)}
+.dx-rv.bad > i{background:linear-gradient(135deg,#fb7185,#dc2626)}
+.dx-rv > i .ico{width:20px;height:20px}
+.dx-rv > b{font:750 15.5px/1.4 var(--sans)}
+.dx-rv .ok{font:650 14px/1.45 var(--sans);color:#15803d}
+.dx-rv .no{font:600 14px/1.45 var(--sans);color:#b91c1c}
+.dx-rv .no s{opacity:.85}
+.dx-rv p{margin:2px 0 0;font:500 13.5px/1.5 var(--sans);color:var(--ink2)}
+.dx-sfoot{display:flex;justify-content:center;padding-top:4px}
+.dx-sh{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
+.dx-st{position:relative;overflow:hidden;display:grid;justify-items:start;align-content:start;gap:12px;padding:16px 16px 18px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--c) 20%,var(--line));background:var(--panel);color:var(--ink);text-align:left;font:inherit;cursor:pointer;text-decoration:none;box-shadow:0 14px 26px -24px var(--c);transition:transform .16s,border-color .16s,box-shadow .16s}
+.dx-st::after{content:"";position:absolute;right:-46px;bottom:-56px;width:128px;height:128px;border-radius:50%;background:var(--c);opacity:.13;transition:transform .3s}
+.dx-st:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 20px 32px -20px var(--c)}
+.dx-st:hover::after{transform:scale(1.15)}
+.dx-st > i{position:relative;z-index:1;display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c));box-shadow:0 10px 18px -10px var(--c)}
+.dx-st > i .ico{width:22px;height:22px}
+.dx-stt{position:relative;z-index:1;display:grid;gap:3px}
+.dx-stt b{font:800 16px/1.15 var(--sans);letter-spacing:-.01em}
+.dx-stt small{font:550 12.5px/1.35 var(--sans);color:var(--mute)}
+.dx-st.done{border-color:#22c55e;--c:#16a34a;--c2:#4ade80}
+.dx-url{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 14px;border-radius:999px;background:var(--panel2,#f4f2fa);border:1px dashed var(--line);font:550 12.5px/1.2 var(--mono,ui-monospace,monospace);color:var(--mute)}
+.dx-turn .dx-share{width:min(600px,100%);justify-items:start}
+.dx-acts{display:grid;gap:16px}
 .dx-fine{color:var(--mute);font-size:13px;text-align:center}
 .dx-arena .dx-fine{color:rgba(255,255,255,.75)}
 @media (max-width:720px){
+  .dx-turn{grid-template-columns:1fr;padding:22px 20px;gap:14px}
+  .dx-turn .dx-tf{position:absolute;right:12px;top:14px;width:78px}
+  .dx-turn .dx-tl{padding-right:0}
+  .dx-turn .dx-eye{padding-right:84px;line-height:1.4;letter-spacing:.1em}
+  .dx-rd{white-space:nowrap;font-size:10.5px;padding:5px 9px}
+  .dx-turn h2{font-size:27px;padding-right:84px}
+  .dx-hero{width:100%;height:58px;font-size:17px}
+  .dx-tbtns{width:100%}
+  .dx-sban{padding:20px;grid-template-columns:1fr auto}
+  .dx-sban .dx-tf{width:84px}
+  .dx-sbody{padding:18px 16px 22px}
+  .dx-vsrow{grid-template-columns:1fr}
   .dx-modes{grid-template-columns:1fr}
+  .dx-starts{grid-template-columns:1fr 1fr;gap:10px}
+  .dx-start{grid-template-columns:1fr;justify-items:start;align-content:start;padding:14px;gap:8px}
+  .dx-start .dx-mi{grid-row:auto;width:40px;height:40px;border-radius:13px}
+  .dx-start .dx-mi .ico{width:20px;height:20px}
+  .dx-start > b{font-size:16px}
+  .dx-start > p{display:none}
+  .dx-start .dx-chips{margin-top:0}
+  .dx-start .dx-chips span:not(:first-child){display:none}
+  .dx-start .dx-cta{width:100%;height:42px;margin-top:2px;font-size:14px}
+  .dx-arena.lobby .dx-face{width:92px}
+  .dx-arena.lobby .dx-mid{padding-bottom:34px}
+  .dx-arena.lobby .dx-head{gap:6px}
+  .dx-arena.lobby .dx-head h1{font-size:23px}
   .dx-steps{grid-template-columns:1fr 1fr;gap:8px}
   .dx-step{padding:12px;font-size:12.5px}
   .dx-r{grid-template-columns:auto minmax(0,1fr) auto;gap:6px;padding:8px}
@@ -248,7 +354,7 @@ const CSS = `
   .dx-opts{grid-template-columns:1fr}
   .dx-arena{padding:20px 12px 18px;border-radius:24px}
   .dx-mid{padding-bottom:48px}
-  .dx-vs{width:48px;height:48px;font-size:20px;border-radius:15px}
+  .dx-vs{width:48px;height:48px;font-size:18px}
   .dx-li{grid-template-columns:auto 1fr auto}
   .dx-li .dx-sc{display:none}
 }
@@ -270,24 +376,26 @@ function shareBox(code, v) {
   const text = v && v.m === 'eigen'
     ? L(`${myN} fordert dich zum BWL-Duell heraus – Fragen aus „${v.titel || 'unserem Stoff'}“. Wer weiß mehr?`, `${myN} challenges you to a business duel – questions from “${v.titel || 'our material'}”. Who knows more?`)
     : L(`${myN} fordert dich zum BWL-Duell heraus. 6 Runden, wer weiß mehr?`, `${myN} challenges you to a business duel. 6 rounds – who knows more?`);
-  const urlEl = h('span', {}, url.replace(/^https?:\/\/(www\.)?/, ''));
-  const cb = h('button', { type: 'button' }, L('Kopieren', 'Copy'));
-  const box = h('div', { class: 'dx-link', onclick: () => copy() }, urlEl, cb);
+  const urlEl = h('span', { class: 'dx-url' }, url.replace(/^https?:\/\/(www\.)?/, ''));
+  const COPY = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const tile = (tag, c, c2, icon, title, sub, attrs) => { const b = h('b', {}, title); const el = h(tag, { class: 'dx-st', style: { '--c': c, '--c2': c2 }, ...attrs }, h('i', { html: icon }), h('span', { class: 'dx-stt' }, b, h('small', {}, sub))); el._b = b; return el; };
+  const cpy = tile('button', '#334155', '#64748b', COPY, L('Link kopieren', 'Copy link'), L('für Gruppenchat & Co.', 'for group chats & more'), { type: 'button', onclick: () => copy() });
   let rt = 0;
   async function copy() {
     let ok = true; try { await navigator.clipboard.writeText(text + ' ' + url); } catch (e) { ok = false; }
     if (!ok) { try { const r = document.createRange(); r.selectNodeContents(urlEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); ok = document.execCommand('copy'); } catch (e) {} }
     if (!ok) { prompt(L('Link kopieren:', 'Copy link:'), url); return; }
-    haptic('ok'); track('Duell', 'Link kopiert'); box.classList.add('done'); cb.textContent = L('Kopiert', 'Copied');
+    haptic('ok'); track('Duell', 'Link kopiert'); cpy.classList.add('done'); cpy._b.textContent = L('Kopiert', 'Copied');
     toast(L('Link kopiert – ab in die Lerngruppe damit.', 'Link copied – drop it in your study group.'));
-    clearTimeout(rt); rt = setTimeout(() => { box.classList.remove('done'); cb.textContent = L('Kopieren', 'Copy'); }, 2200);
+    clearTimeout(rt); rt = setTimeout(() => { cpy.classList.remove('done'); cpy._b.textContent = L('Link kopieren', 'Copy link'); }, 2200);
   }
   const sys = async () => { try { await navigator.share({ title: 'BWL-Duell', text, url }); track('Duell', 'Geteilt'); } catch (e) {} };
   return h('div', { class: 'dx-share' },
-    h('div', { class: 'row' },
-      navigator.share ? h('button', { class: 'dx-go', type: 'button', onclick: sys }, h('span', { html: ico('send') }), L('Senden / AirDrop', 'Send / AirDrop')) : null,
-      h('a', { class: 'dx-go dx-wa', href: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), target: '_blank', rel: 'noopener', onclick: () => track('Duell', 'WhatsApp'), style: navigator.share ? null : { gridColumn: '1 / -1' } }, 'WhatsApp')),
-    box);
+    h('div', { class: 'dx-sh' },
+      tile('a', '#16a34a', '#4ade80', ico('chat'), 'WhatsApp', L('an Freunde oder die Gruppe', 'to friends or the group'), { href: 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), target: '_blank', rel: 'noopener', onclick: () => track('Duell', 'WhatsApp') }),
+      navigator.share ? tile('button', '#5b3fc4', '#8b6cff', ico('send'), L('Senden', 'Send'), L('AirDrop, iMessage, Mail …', 'AirDrop, iMessage, mail …'), { type: 'button', onclick: sys }) : null,
+      cpy),
+    urlEl);
 }
 function sayRow(fig, text) {
   const el = h('div', { class: 'dx-sf' });
@@ -295,8 +403,8 @@ function sayRow(fig, text) {
   const fc = figFace(el, fig, {});
   return { el: row, fc };
 }
-function arena({ left, right, mid, head, prize }) {
-  return h('section', { class: 'dx-arena' }, h('div', { class: 'dx-row' }, left, mid || h('div', { class: 'dx-mid' }, h('div', { class: 'dx-vs' }, 'VS')), right), head || null, prize || null);
+function arena({ left, right, mid, head, prize, cls = '' }) {
+  return h('section', { class: 'dx-arena' + (cls ? ' ' + cls : '') }, h('div', { class: 'dx-row' }, left, mid || h('div', { class: 'dx-mid' }, h('div', { class: 'dx-vs' }, 'VS')), right), head || null, prize || null);
 }
 function prizeTeaser() {
   return h('div', { class: 'dx-prize' }, h('i', {}, ...['krone', 'heiligenschein', 'wikinger'].map(id => h('img', { src: wdSrc(id, 'head'), alt: '', decoding: 'async' }))), h('span', {}, L('Wer gewinnt, bekommt ein legendäres Accessoire für seine Figur', 'The winner gets a legendary item for their character')));
@@ -339,19 +447,17 @@ async function lobby(ctx) {
   }
   const me = stage(fig, myName() || L('Du', 'You'), { me: true, follow: true });
   const opp = stage(null, L('Dein Gegner', 'Your opponent'), {});
-  const mode = (k, c, c2, icon, title, text, chips, label) => {
-    const b = h('button', { class: 'dx-go wide', type: 'button', style: { '--c': c, '--c2': c2 }, onclick: e => { e.stopPropagation(); start(k, b); } }, label, h('span', { html: ico('right') }));
-    return h('div', { class: 'dx-mode', style: { '--c': c, '--c2': c2 }, role: 'group' }, h('span', { class: 'dx-mi', html: ico(icon) }), h('b', {}, title), h('p', {}, text), h('div', { class: 'dx-chips' }, chips.map(([t, hot]) => h('span', { class: hot ? 'hot' : '' }, t))), b);
-  };
+  const sb = (k, c, c2, icon, title, text, chips, cta) => { const b = h('button', { class: 'dx-start', type: 'button', style: { '--c': c, '--c2': c2 }, onclick: () => start(k, b) }, h('span', { class: 'dx-mi', html: ico(icon) }), h('b', {}, title), h('p', {}, text), h('span', { class: 'dx-chips' }, chips.map(([t, hot]) => h('span', { class: hot ? 'hot' : '' }, t))), h('span', { class: 'dx-cta' }, cta, h('span', { html: ico('right') }))); return b; };
   const list = h('div', { class: 'dx-list' });
   wrap.replaceChildren(
     arena({ left: me.el, right: opp.el,
-      head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), L('BWL-Duell · 1 gegen 1', 'Business duel · 1 vs 1')), h('h1', {}, L('Fordere deine Kommilitonen heraus', 'Challenge your classmates')), h('p', {}, L('Runde für Runde, je drei Fragen, 20 Sekunden pro Frage. Du legst vor, schickst den Link – dein Gegner spielt, wann er will. Mit deinem Max oder deiner Marie, so wie du sie angezogen hast.', 'Round by round, three questions each, 20 seconds per question. You go first, send the link – your opponent plays whenever. With your Max or Marie, dressed the way you like.'))),
-      prize: prizeTeaser() }),
-    inp ? h('div', { class: 'dx-name-in' }, inp) : null, err,
-    h('div', { class: 'dx-modes' },
-      mode('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('Klassik-Duell', 'Classic duel'), L('Fertige Klausurfragen aus 8 BWL-Fächern. Abwechselnd wählt ihr das Thema.', 'Ready-made exam questions from 8 business subjects. You take turns picking the topic.'), [[L('6 Runden', '6 rounds'), true], [L('18 Fragen', '18 questions')], [L('8 Fächer', '8 subjects')]], L('Duell starten', 'Start duel')),
-      mode('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript oder deiner Vorlesung. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides or lecture. Perfect for your study group before the exam.'), [[L('4 Runden', '4 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
+      head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), L('BWL-Duell · 1 gegen 1', 'Business duel · 1 vs 1')), h('h1', {}, L('Fordere deine Kommilitonen heraus', 'Challenge your classmates')),
+        inp ? h('div', { class: 'dx-name-in' }, inp) : null,
+        h('div', { class: 'dx-starts' },
+          sb('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('Klassik-Duell', 'Classic duel'), L('Fertige Klausurfragen aus 8 BWL-Fächern. Abwechselnd wählt ihr das Thema.', 'Ready-made exam questions from 8 business subjects. You take turns picking the topic.'), [[L('6 Runden', '6 rounds'), true], [L('18 Fragen', '18 questions')], [L('8 Fächer', '8 subjects')]], L('Duell starten', 'Start duel')),
+          sb('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides. Perfect for your study group before the exam.'), [[L('4 Runden', '4 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
+        err),
+      prize: prizeTeaser(), cls: 'lobby' }),
     h('div', { class: 'dx-steps' }, [
       [L('Vorlegen', 'Go first'), L('Thema wählen, drei Fragen spielen.', 'Pick a topic, play three questions.')],
       [L('Link schicken', 'Send the link'), L('Per WhatsApp, AirDrop oder kopiert.', 'Via WhatsApp, AirDrop or copied.')],
@@ -462,6 +568,18 @@ async function invite(ctx, v) {
   left.fc && left.fc.set('smug');
 }
 
+// Aktions-Karte im Stil der Lern-App: Augenbraue, große Zeile mit Farbe, Max-Spruch, Hero-Knopf, eigene Figur
+function turnCard({ eye, title, accent, quip, fig, state, color = '#5b3fc4', body = [] }) {
+  const fEl = h('div', { class: 'dx-tf' });
+  const el = h('section', { class: 'dx-turn', style: { '--tc': color } },
+    h('div', { class: 'dx-tl' }, h('span', { class: 'dx-eye' }, eye), h('h2', {}, title, accent ? h('em', {}, accent) : null), quip ? h('p', { class: 'dx-quip' }, quip) : null, ...body), fEl);
+  const fc = figFace(fEl, fig, {}); if (state) fc.set(state);
+  return el;
+}
+function heroBtn(label, icon, onclick, cls = '') {
+  return h('button', { class: 'dx-hero' + (cls ? ' ' + cls : ''), type: 'button', onclick }, h('i', { html: ico(icon) }), label, icon === 'right' ? null : h('span', { html: ico('right') }));
+}
+
 // ---------- Spielbrett ----------
 async function board(ctx, v) {
   const { wrap } = ctx;
@@ -490,47 +608,47 @@ async function board(ctx, v) {
     return h('div', { class: 'dx-r' + (x ? '' : ' empty') + (!done && k === curR ? ' now' : '') }, dots('ich', k),
       h('span', { class: 'dx-rl', style: F ? { '--c': F[1], '--c2': F[2] } : null }, F ? h('i', { html: ico(F[0]) }) : null, h('span', { class: 'dx-rt' }, x ? fachName(x.f, v) : L(`Runde ${k + 1}`, `Round ${k + 1}`))), dots('er', k));
   });
-  const act = h('div', { class: 'dx-act' });
+  const act = h('div', { class: 'dx-acts' });
   const head = done ? h('div', { class: 'dx-res' }, win ? L('Gewonnen!', 'You won!') : lost ? L('Verloren', 'You lost') : L('Unentschieden', 'Draw')) : null;
   wrap.replaceChildren(arena({ left: L1.el, right: R1.el, mid, head }), act,
     h('section', { class: 'dx-card' }, h('div', { class: 'dx-rounds' }, rows)),
     h('a', { class: 'dx-back', href: '#/app/duell' }, h('span', { html: ico('left') }), L('Alle Duelle', 'All duels')));
   countUp(scA, sMe); countUp(scB, sOp);
-  const say = (t, state) => { const s = sayRow(myFig, t); act.prepend(s.el); if (state) s.fc.set(state); return s; };
-  const w = v.dran.was;
+  const w = v.dran.was, R = v.R, rn = (v.dran.r != null ? v.dran.r : v.runden.length) + 1;
+  const put = o => act.append(turnCard({ fig: myFig, ...o }));
   if (done) {
     L1.fc && L1.fc.set(win ? 'happy' : lost ? 'sad' : 'smug'); R1.fc && R1.fc.set(lost ? 'happy' : win ? 'sad' : 'smug');
-    say(win ? pick(L(['Sieg. War klar. Ich hab ja auch mitgespielt.', `${opp.n} hat gerade gelernt, wer hier BWL kann.`, 'Gewonnen. Ich würde sagen: verdient.'], ['Win. Obviously. I was playing, after all.', `${opp.n} just learned who knows business here.`, 'Won. I’d say deserved.']))
+    const quip = win ? pick(L(['Sieg. War klar. Ich hab ja auch mitgespielt.', `${opp.n} hat gerade gelernt, wer hier BWL kann.`, 'Gewonnen. Ich würde sagen: verdient.'], ['Win. Obviously. I was playing, after all.', `${opp.n} just learned who knows business here.`, 'Won. I’d say deserved.']))
       : lost ? pick(L([`Verloren gegen ${opp.n}. Ich tu so, als hätte ich das nicht gesehen.`, 'Niederlage. Passiert. Revanche?', 'Autsch. Ab in den Trainer, dann Revanche.'], [`Lost to ${opp.n}. I’ll pretend I didn’t see that.`, 'A loss. Happens. Rematch?', 'Ouch. Hit the trainer, then rematch.']))
-        : pick(L(['Unentschieden. Langweilig. Revanche.', 'Gleichstand. Ich hasse Gleichstand.'], ['A draw. Boring. Rematch.', 'Tied. I hate ties.'])));
-    if (win) { const loot = claimPrize(v.code); if (loot) act.append(loot); burst(wrap.querySelector('.dx-arena')); try { (await import('./util.js')).confetti({ n: 90 }); } catch (e) {} }
-    act.append(h('div', { class: 'dx-share' }, h('div', { class: 'row' },
-      h('button', { class: 'dx-go', type: 'button', onclick: () => rematch(v, opp && opp.n) }, h('span', { html: ico('refresh') }), L('Revanche', 'Rematch')),
-      h('a', { class: 'dx-go ghost', href: '#/app/trainer' }, L('Weiter üben', 'Practise')))));
+        : pick(L(['Unentschieden. Langweilig. Revanche.', 'Gleichstand. Ich hasse Gleichstand.'], ['A draw. Boring. Rematch.', 'Tied. I hate ties.']));
+    put({ eye: L(`Endstand ${sMe} : ${sOp} gegen ${opp.n}`, `Final ${sMe} : ${sOp} vs ${opp.n}`), title: win ? L('Wer traut sich ', 'Who dares the ') : lost ? L('Das schreit nach ', 'That calls for a ') : L('Gleichstand. ', 'Tied. '), accent: win ? L('an die Revanche?', 'rematch?') : lost ? L('Revanche.', 'rematch.') : L('Nochmal?', 'Again?'), quip, state: win ? 'happy' : lost ? 'sad' : 'smug', color: win ? '#16a34a' : lost ? '#dc2626' : '#5b3fc4',
+      body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Revanche starten', 'Start rematch'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }), h('a', { class: 'dx-go ghost', href: '#/app/trainer' }, L('Weiter üben', 'Practise')))] });
+    if (win) { const loot = claimPrize(v.code); if (loot) act.prepend(loot); burst(wrap.querySelector('.dx-arena')); try { (await import('./util.js')).confetti({ n: 90 }); } catch (e) {} }
     track('Duell', win ? 'Gewonnen' : lost ? 'Verloren' : 'Unentschieden');
     return;
   }
+  const eyeTurn = L(`Du bist dran · Runde ${rn} von ${R}`, `Your turn · round ${rn} of ${R}`);
   if (w === 'waehlen') {
     L1.fc && L1.fc.set('smug');
     if (v.m === 'eigen') {
-      say(L('Nächste Runde aus deinem Stoff. Drei Fragen, los.', 'Next round from your material. Three questions, go.'));
-      act.append(h('button', { class: 'dx-go', type: 'button', onclick: async e => { btnBusy(e.currentTarget, true); try { const nv = await call('waehlen', { code: v.code, tok: store()[v.code]?.tok, fach: 'eigen' }); play(ctx, nv, nv.dran.r); } catch (er) { toast(er.message); btnBusy(e.currentTarget, false); } } }, L(`Runde ${v.dran.r + 1} spielen`, `Play round ${v.dran.r + 1}`), h('span', { html: ico('right') })));
+      put({ eye: eyeTurn, title: L('Nächste Runde aus ', 'Next round from '), accent: v.titel || L('deinem Stoff', 'your material'), quip: L('Drei Fragen, 20 Sekunden pro Frage. Los.', 'Three questions, 20 seconds each. Go.'), state: 'smug', color: '#e8772e',
+        body: [heroBtn(L(`Runde ${rn} starten`, `Start round ${rn}`), 'file', async e => { const b = e.currentTarget; b.disabled = true; try { const nv = await call('waehlen', { code: v.code, tok: store()[v.code]?.tok, fach: 'eigen' }); play(ctx, nv, nv.dran.r); } catch (er) { toast(er.message); b.disabled = false; } })] });
     } else {
-      say(v.runden.length ? pick(L(['Deine Wahl. Nimm was, wo du nicht blank bist.', 'Thema wählen. Ich hätte eine Meinung – aber du machst das schon.'], ['Your pick. Choose something you’re not clueless at.', 'Pick a topic. I have opinions – but you’ve got this.'])) : L('Runde 1. Such dir ein Thema aus, in dem du glänzt.', 'Round 1. Pick a topic you shine at.'));
-      act.append(h('button', { class: 'dx-go', type: 'button', onclick: () => choose(ctx, v) }, L(`Runde ${v.dran.r + 1}: Thema wählen`, `Round ${v.dran.r + 1}: pick a topic`), h('span', { html: ico('right') })));
+      put({ eye: eyeTurn, title: L('Wähle dein ', 'Pick your '), accent: L('Thema.', 'topic.'), quip: v.runden.length ? pick(L(['Deine Wahl. Nimm was, wo du nicht blank bist.', 'Ich hätte eine Meinung – aber du machst das schon.'], ['Your pick. Choose something you’re not clueless at.', 'I have opinions – but you’ve got this.'])) : L('Runde 1. Such dir ein Thema aus, in dem du glänzt. Dein Gegner muss es auch spielen.', 'Round 1. Pick a topic you shine at. Your opponent has to play it too.'), state: 'smug',
+        body: [heroBtn(L('Thema wählen', 'Pick a topic'), 'spark', () => choose(ctx, v))] });
     }
   } else if (w === 'spielen') {
-    const x = v.runden[v.dran.r]; L1.fc && L1.fc.set('idle');
-    say(x.ch === me ? L('Du hast gewählt, jetzt liefern.', 'You picked it, now deliver.') : L(`${opp ? opp.n : 'Dein Gegner'} hat ${fachName(x.f, v)} gewählt. Mal sehen, ob das Absicht war.`, `${opp ? opp.n : 'Your opponent'} picked ${fachName(x.f, v)}. Let’s see if that was on purpose.`));
-    act.append(h('button', { class: 'dx-go', type: 'button', onclick: () => play(ctx, v, v.dran.r) }, L(`Runde ${v.dran.r + 1} spielen`, `Play round ${v.dran.r + 1}`), h('span', { html: ico('right') })));
+    const x = v.runden[v.dran.r], F = fx(x.f); L1.fc && L1.fc.set('idle');
+    put({ eye: eyeTurn, title: L('Jetzt kommt ', 'Up next: '), accent: fachName(x.f, v) + '.', quip: x.ch === me ? L('Du hast gewählt, jetzt liefern.', 'You picked it, now deliver.') : L(`${opp ? opp.n : 'Dein Gegner'} hat das gewählt. Mal sehen, ob das Absicht war.`, `${opp ? opp.n : 'Your opponent'} picked this. Let’s see if that was on purpose.`), state: 'idle', color: F[1],
+      body: [heroBtn(L(`Runde ${rn} spielen`, `Play round ${rn}`), F[0], () => play(ctx, v, v.dran.r))] });
   } else {
     L1.fc && L1.fc.set('sleep');
     if (!opp) {
-      say(L('Vorgelegt. Jetzt brauchst du einen Gegner – schick den Link.', 'Done. Now you need an opponent – send the link.'));
-      act.append(shareBox(v.code, v), h('small', { class: 'dx-fine' }, L('Dein Gegner spielt deine Runde nach und ist dann dran. Du siehst es hier, sobald gespielt wurde.', 'Your opponent replays your round and goes next. You’ll see it here once they’ve played.')));
+      put({ eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Jetzt fehlt dein ', 'Now you need an '), accent: L('Gegner.', 'opponent.'), quip: L('Schick den Link – wer ihn öffnet, spielt deine Runde nach und ist dann dran.', 'Send the link – whoever opens it replays your round and goes next.'), state: 'smug', color: '#16a34a',
+        body: [shareBox(v.code, v), h('small', { class: 'dx-fine' }, L('Du siehst es hier, sobald gespielt wurde.', 'You’ll see it here once they’ve played.'))] });
     } else {
-      say(pick(L([`${opp.n} ist dran. Angst ist auch eine Strategie.`, `Warten auf ${opp.n}. Ich nutze die Zeit zum Gutaussehen.`, `${opp.n} überlegt noch. Gut so.`], [`${opp.n}’s turn. Fear is a strategy too.`, `Waiting for ${opp.n}. I’ll use the time to look good.`, `${opp.n} is still thinking. Good.`])));
-      act.append(h('small', { class: 'dx-fine' }, L(`${opp.n} ist dran. Erinnere ihn mit dem Link:`, `It’s ${opp.n}’s turn. Nudge them with the link:`)), shareBox(v.code, v));
+      put({ eye: L(`${opp.n} ist dran`, `${opp.n}’s turn`), title: L('Warten auf ', 'Waiting for '), accent: opp.n + '.', quip: pick(L(['Angst ist auch eine Strategie.', 'Ich nutze die Zeit zum Gutaussehen.', 'Überlegt noch. Gut so.'], ['Fear is a strategy too.', 'I’ll use the time to look good.', 'Still thinking. Good.'])), state: 'sleep',
+        body: [h('small', { class: 'dx-fine' }, L('Erinnere deinen Gegner mit dem Link:', 'Nudge your opponent with the link:')), shareBox(v.code, v)] });
     }
     const t = setInterval(async () => {
       if (!ctx.alive || !wrap.isConnected) { clearInterval(t); return; }
@@ -587,9 +705,8 @@ async function choose(ctx, v) {
     try { const nv = await call('waehlen', { code: v.code, tok: store()[v.code]?.tok, fach: f }); track('Duell', 'Thema ' + f); setTimeout(() => nv.dran.was === 'spielen' ? play(ctx, nv, nv.dran.r) : board(ctx, nv), 380); }
     catch (e) { toast(e.message); busy = false; el.classList.remove('on'); cards.forEach(c => c.classList.remove('off')); }
   }
-  const s = sayRow(myFig, L('Drei Themen, eins nimmst du. Dein Gegner muss es auch spielen.', 'Three topics, you take one. Your opponent has to play it too.'));
-  wrap.replaceChildren(h('section', { class: 'dx-card' }, h('div', { class: 'dx-act' }, h('span', { class: 'dx-rd', style: { background: '#ece6ff', color: '#5b3fc4' } }, L(`Runde ${v.dran.r + 1} von ${v.R}`, `Round ${v.dran.r + 1} of ${v.R}`)), h('h2', { class: 'dx-h2' }, L('Wähle dein Thema', 'Pick your topic')), s.el), h('div', { class: 'dx-topics', style: { marginTop: '16px' } }, cards)));
-  s.fc.set('smug');
+  wrap.replaceChildren(turnCard({ fig: myFig, state: 'smug', eye: L(`Runde ${v.dran.r + 1} von ${v.R} · du wählst`, `Round ${v.dran.r + 1} of ${v.R} · your pick`), title: L('Welches Thema ', 'Which topic '), accent: L('nimmst du?', 'do you take?'), quip: L('Drei zur Wahl. Dein Gegner muss es auch spielen – nimm, wo du stark bist.', 'Three to choose from. Your opponent has to play it too – pick your strength.') }),
+    h('div', { class: 'dx-topics' }, cards));
 }
 
 // ---------- Eine Runde: 3 Fragen, je 20 Sekunden ----------
@@ -648,19 +765,32 @@ async function summary(ctx, v, r) {
   const { wrap } = ctx; const me = v.ich, op = 1 - me, x = v.runden[r], opp = v.spieler[op];
   const mine = x.ich ? x.ich.p : 0, his = x.er && x.er.a ? x.er.p : null;
   const myFig = (v.spieler[me] && v.spieler[me].f) || await myFigNow();
-  const line = (who, a) => h('div', { class: 'dx-sumrow' }, h('span', {}, who), h('span', { class: 'dx-dots' }, [0, 1, 2].map(i => h('i', { class: 'dx-dot ' + (a ? (a[i] === getQ(v, x.q[i]).a ? 'ok' : 'bad') : 'hid'), style: { '--d': i * 160 + 'ms' } }))));
-  const qs = x.q.map((id, i) => { const q = getQ(v, id); const a = x.ich.a[i]; return h('details', { class: 'dx-rev' + (a === q.a ? '' : ' bad') }, h('summary', {}, T(q.q)), h('p', {}, h('b', {}, L('Richtig: ', 'Correct: ') + T(q.o[q.a])), ' ', T(q.e))); });
+  const F = fx(x.f);
+  const dotsOf = (a, big) => h('span', { class: 'dx-dots' }, [0, 1, 2].map(i => h('i', { class: 'dx-dot ' + (a ? (a[i] === getQ(v, x.q[i]).a ? 'ok' : 'bad') : 'hid'), style: { '--d': i * 160 + 'ms' } })));
   const msg = mine === 3 ? pick(L(['Drei von drei. Ich bin fast ein bisschen stolz.', 'Perfekte Runde. So sieht das bei mir jeden Tag aus.'], ['Three out of three. I’m almost a little proud.', 'Perfect round. That’s my every day.']))
     : mine === 0 ? pick(L(['Null. Mutig, das so durchzuziehen.', 'Keine richtig. Wir reden später darüber.'], ['Zero. Bold to commit to that.', 'None right. We’ll talk later.']))
       : pick(L(['Geht so. Da ist noch Luft nach oben – viel Luft.', 'Solide. Nicht beeindruckend, aber solide.'], ['Okay-ish. Room to improve – lots of room.', 'Solid. Not impressive, but solid.']));
-  const s = sayRow(myFig, msg);
-  const nextLbl = v.fertig ? L('Zum Ergebnis', 'See result') : v.dran.was === 'waehlen' ? (v.m === 'eigen' ? L('Weiter: nächste Runde', 'Next: next round') : L('Weiter: nächstes Thema wählen', 'Next: pick the next topic')) : L('Weiter', 'Continue');
-  wrap.replaceChildren(h('section', { class: 'dx-card' }, h('div', { class: 'dx-act' },
-    h('span', { class: 'dx-rd', style: { background: '#ece6ff', color: '#5b3fc4' } }, L(`Runde ${r + 1} · `, `Round ${r + 1} · `) + fachName(x.f, v)),
-    h('div', { class: 'dx-big' }, `${mine}/3`), s.el,
-    h('div', { class: 'dx-sum' }, line(L('Du', 'You'), x.ich.a), line(opp ? opp.n : L('Gegner', 'Opponent'), x.er && x.er.a ? x.er.a : null)),
-    his == null ? h('small', { class: 'dx-fine' }, opp ? L(`${opp.n} spielt diese Runde noch.`, `${opp.n} hasn’t played this round yet.`) : L('Dein Gegner spielt diese Runde nach, sobald er den Link hat.', 'Your opponent replays this round once they have the link.')) : null,
-    h('div', { class: 'dx-revs' }, qs),
-    h('button', { class: 'dx-go', type: 'button', onclick: () => board(ctx, v) }, nextLbl, h('span', { html: ico('right') })))));
-  s.fc.set(mine >= 2 ? 'happy' : mine === 1 ? 'smug' : 'sad');
+  const fEl = h('div', { class: 'dx-tf' });
+  const vsBox = (who, sub, a) => h('div', { class: 'dx-vsbox' }, h('span', {}, h('b', {}, who), h('small', {}, sub)), dotsOf(a));
+  const qs = x.q.map((id, i) => {
+    const q = getQ(v, id), a = x.ich.a[i], ok = a === q.a;
+    return h('div', { class: 'dx-rv' + (ok ? '' : ' bad') }, h('i', { html: ico(ok ? 'check' : 'x') }), h('b', {}, T(q.q)),
+      h('span', { class: 'ok' }, L('Richtig: ', 'Correct: ') + T(q.o[q.a])),
+      ok ? (q.e ? h('p', {}, T(q.e)) : null) : h('span', { class: 'no' }, a < 0 ? L('Keine Antwort – Zeit abgelaufen', 'No answer – time ran out') : [L('Deine Antwort: ', 'Your answer: '), h('s', {}, T(q.o[a]))]),
+      !ok && q.e ? h('p', { style: { gridColumn: '2' } }, T(q.e)) : null);
+  });
+  const nextLbl = v.fertig ? L('Zum Endstand', 'See final score') : v.dran.was === 'waehlen' ? (v.m === 'eigen' ? L('Nächste Runde', 'Next round') : L('Nächstes Thema wählen', 'Pick the next topic')) : v.dran.was === 'spielen' ? L('Weiter zur nächsten Runde', 'On to the next round') : L('Weiter', 'Continue');
+  const go = heroBtn(nextLbl, v.fertig ? 'trophy' : 'right', () => board(ctx, v), 'purple');
+  wrap.replaceChildren(h('section', { class: 'dx-sc2' },
+    h('div', { class: 'dx-sban', style: { '--c': F[1], '--c2': F[2] } },
+      h('div', { style: { position: 'relative', zIndex: 1 } }, h('span', { class: 'dx-eye' }, L(`Runde ${r + 1} · `, `Round ${r + 1} · `) + fachName(x.f, v)), h('div', { class: 'dx-sbig' }, String(mine), h('span', {}, L('/3 richtig', '/3 right'))), dotsOf(x.ich.a), h('p', { class: 'dx-quip' }, msg)),
+      fEl),
+    h('div', { class: 'dx-sbody' },
+      h('div', { class: 'dx-vsrow' }, vsBox(L('Du', 'You'), L(`${mine} von 3`, `${mine} of 3`), x.ich.a),
+        vsBox(opp ? opp.n : L('Dein Gegner', 'Your opponent'), his == null ? (opp ? L('spielt diese Runde noch', 'still has to play this') : L('spielt nach, sobald er den Link hat', 'replays once they get the link')) : L(`${his} von 3`, `${his} of 3`), x.er && x.er.a ? x.er.a : null)),
+      h('p', { class: 'dx-rvh' }, L('Die Fragen dieser Runde', 'This round’s questions')),
+      h('div', { class: 'dx-rvs' }, qs),
+      h('div', { class: 'dx-sfoot' }, go))));
+  const sfc = figFace(fEl, myFig, {});
+  sfc.set(mine >= 2 ? 'happy' : mine === 1 ? 'smug' : 'sad');
 }

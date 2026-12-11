@@ -39,7 +39,7 @@ export function mount() {
   if (!fid || !slug || q.get('ziel') === 'quiz') return;
   try { if (sessionStorage.getItem('bm.fpx') === fid + ':' + slug) return; } catch (e) {}
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-  let el = null;
+  let el = null, geschlossen = false;   // Nutzer hat die Leiste geschlossen – bleibt für dieses Thema weg (sonst baut der Takt sie neu auf)
   const onTutor = () => /^#\/app\/tutor\b/.test(location.hash || '') || !location.hash;
   const build = () => {
     const f = (M.getMe().faecher || []).find(x => x.id === fid); if (!f) return null;
@@ -66,11 +66,12 @@ export function mount() {
           else { toast(L('Abgehakt.', 'Ticked off.')); redraw(); }
         } }, h('span', { html: ico('check') }), next ? L('Sitzt – weiter', 'Got it – next') : imPaket ? L('Sitzt – Tag geschafft', 'Got it – day done') : L('Sitzt', 'Got it'));
     const zu = h('a', { class: 'fpl-l', href: (location.pathname.startsWith('/tutor') ? '/tutor/' : '/') + '#/app/faecher/' + f.id }, L('Fahrplan', 'Plan'));
-    const x = h('button', { class: 'fpl-x', type: 'button', 'aria-label': L('Leiste schließen', 'Close'), html: ico('x'), onclick: () => { try { sessionStorage.setItem('bm.fpx', fid + ':' + slug); } catch (e) {} box.remove(); el = null; document.body.classList.remove('fpl-on'); } });
+    const x = h('button', { class: 'fpl-x', type: 'button', 'aria-label': L('Leiste schließen', 'Close'), html: ico('x'), onclick: () => { try { sessionStorage.setItem('bm.fpx', fid + ':' + slug); } catch (e) {} geschlossen = true; box.remove(); el = null; document.body.classList.remove('fpl-on'); const top = document.querySelector('.room .rm-col .rm-topic'); if (top) top.style.display = ''; } });
     box.append(ring, mid, h('div', { class: 'fpl-a' }, btn, zu, x));
     return box;
   };
   const place = () => {
+    if (geschlossen) return;
     if (!onTutor()) { if (el) el.hidden = true; document.body.classList.remove('fpl-on'); return; }
     const col = document.querySelector('.room .rm-col');
     if (!col) return;
