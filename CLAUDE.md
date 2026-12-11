@@ -26,3 +26,6 @@
 - Server: n8n-Workflow „🎓 Tutor — Duell (Web)“ (Upuqi0rwLDYe9Ncr), Code im Knoten „Anwenden“, Daten in der n8n-Datentabelle WnRaGW1YshDX2SnA. Alte Duelle löscht /opt/duell/aufraeumen.py (cron /etc/cron.d/duell-aufraeumen, 180 Tage nach dem letzten Zug – so steht es in der Datenschutzerklärung).
 - Gemeinsamer Kern (Server-Aufruf, eigene Duelle merken, Figuren) in tutor/js/duellkern.js; große Werbekarte in tutor/js/duellteaser.js – auf „Heute“ (mission.js, unter Hero + Tagesquiz) und in Lernen (Reiter „BWL-Duell & Wettkampf“, views/ueben.js). Die Karte startet über sessionStorage „tutor.duellStart“ direkt ein Duell.
 - Einladungslinks #/app/duell/<CODE> sind ohne Konto sichtbar (Ausnahme im Gast-Riegel in app.js); Annehmen öffnet die Anmeldung.
+
+## BWL Max: Gäste (ohne Konto)
+- „Erst nutzen, Konto später“ (Ben, 11.12.2026): Lernen, Mitschrift, Video, Excel-Helfer/-Trainer, Tools, Rechner, Trainer, Wochen-Challenge und BWL-Duell sind ohne Konto offen (app.js OFFEN_GAST). Angemeldet wird erst beim Erstellen/Speichern (Server antwortet need_account → Anmeldefenster; eigene Ergebnisse über ui.js gastSperre). Bibliothek, Fächer, Stundenplan, Fortschritt bleiben hinter der Anmeldung.

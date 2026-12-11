@@ -28,7 +28,8 @@ const F = {
 const shy = t => EN ? String(t) : String(t).replace('Deckungsbeitragsrechnung', 'Deckungs­beitrags­rechnung').replace('Kapitalwertmethode', 'Kapital­wert­methode');
 const ORDER = ['zettel', 'karten', 'quiz', 'podcast'];
 // Skript-Farben wie die Bereichsfarben der App (gelb = Lernzettel/Notizen, blau = Tafel, orange = Fächer/Bibliothek)
-const FACH = { db: { c: ['#ffe04a', '#ff8a1f'], ink: 'dark', ic: 'calc' }, kw: { c: ['#3cc4ff', '#4b3cf0'], ic: 'chart' }, swot: { c: ['#ff7a8a', '#c42bd6'], ic: 'apps' } };
+// gedeckte, klassische Töne (nicht neon): Bernstein, Blau, Altrosa
+const FACH = { db: { c: ['#f0ad54', '#c2741c'], ic: 'calc' }, kw: { c: ['#6f9ce8', '#2f5fbf'], ic: 'chart' }, swot: { c: ['#de8aa3', '#a9466c'], ic: 'apps' } };
 const fach = k => FACH[k] || FACH.db;
 
 let root = null, data = null, cur = null, fmt = null, made = new Set(), viewClean = null, offAcc = null, busy = 0, offPop = null;

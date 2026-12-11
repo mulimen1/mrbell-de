@@ -333,6 +333,8 @@ export async function mountApp(parts) {
   if (!shell) { buildShell(); await refreshList(); import('./mslink.js').then(m => { m.linkMitschriften(); import('./me.js').then(M => { let t = 0; M.onMe(() => { clearTimeout(t); t = setTimeout(m.linkMitschriften, 300); }); }); }).catch(() => {}); }
   shell.app.classList.remove('sideopen');
   let [a, b, c] = parts;
+  // Erst nutzen, Konto später (Ben, 11.12.2026): diese Bereiche sind ohne Konto offen – angemeldet wird erst beim Erstellen/Speichern (Server meldet need_account → Anmeldefenster)
+  const OFFEN_GAST = new Set(['ueben', 'mitschrift', 'video', 'excel', 'tools', 'rechner', 'trainer', 'challenge', 'duell']);
   // Alte Adressen (Mein Bereich mit Unterseiten) auf die neuen Bereiche umleiten
   const OLD = { faecher: 'faecher', stats: 'fortschritt', favs: 'bibliothek/gemerkt', plan: 'stundenplan' };
   // Gemerkt wohnt jetzt in der Bibliothek
@@ -341,7 +343,7 @@ export async function mountApp(parts) {
   // Eigener Stoff ohne Konto (hochgeladenes Skript, Upload-Seite) ist frei: gesperrt wird erst das fertig Gebaute (ui.js gastSperre)
   // Excel-Tools-Übersicht ist ohne Konto frei – erst Vorlagen (#/app/excel) und Trainer brauchen ein Konto
   // Ohne Konto gibt's nur den Tutor-Raum (Themen-Tafel + Max) und „Meine Klausuren“ zum Ansehen (Beispiel-Klausuren, Anlegen braucht ein Konto). Jeder andere Bereich: erst kostenloses Konto, danach geht's genau dorthin
-  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && a !== 'eigenes' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'duell' && b) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
+  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && a !== 'eigenes' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'duell' && b) && !OFFEN_GAST.has(a) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
     // Sneak Peek: Bereich kurz zeigen (nicht klickbar), dann unscharf + Anmeldefenster passend zum Bereich – man bleibt hier
     const A = authFor(a, b);
     const NM = { tutor: L('zum Tutor', 'to the tutor'), bibliothek: L('zur Bibliothek', 'to the library'), faecher: L('zu den Fächern', 'to subjects'), ueben: L('zu Lernen', 'to Learn'), tools: L('zu den Excel-Tools', 'to Excel tools'), excel: L('zum Excel-Helfer', 'to the Excel helper'), rechner: L('zu den Rechnern', 'to the calculators'), mitschrift: L('zur Mitschrift', 'to notes'), video: L('zum Transkript', 'to transcripts') };
