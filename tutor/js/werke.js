@@ -8,7 +8,7 @@ import { L } from './i18n.js';
 import { docs, kv } from './db.js';
 import { S, emit, refreshList, docWrites, migrate } from './state.js';
 import { ask, getAccount, onAccount } from './api.js';
-import { looseBoards, setLooseBoards } from './lib.js';
+import { looseBoards, setLooseBoards, akResults, setAkResults, akKey } from './lib.js';
 
 const TOMB = 'tutor.werke.tomb', INFO = 'tutor.werke.info', TXT = 'tutor.werke.texte', MAXB = 2800000, MAXT = 7500000;
 // Skripte im Konto speichern: Standard an. Einstellung gilt fürs Konto (neuere Änderung gewinnt, auch geräteübergreifend).
@@ -97,6 +97,13 @@ export async function syncWerke() {
     // 4) Tafeln ohne Skript: neuere Liste gewinnt
     const la = ls.get('tutor.lib.boardsAt', 0) || 0;
     if (Array.isArray(R.loose) && (R.looseAt || 0) > la) { setLooseBoards(R.loose, true); ls.set('tutor.lib.boardsAt', R.looseAt); changed = true; }
+    // 4a) Probeklausuren: beide Listen vereinen (kein Versuch geht verloren, auch nicht die vor dem Anmelden), Gelöschtes über tomb
+    const ra = Array.isArray(R.ak) ? R.ak : [], akm = new Map();
+    for (const x of [...ra, ...akResults()]) { if (!x || !x.slug || tomb[akKey(x)]) continue; const o = akm.get(akKey(x)); if (!o || (x.upd || 0) > (o.upd || 0)) akm.set(akKey(x), x); }
+    const akAll = [...akm.values()].sort((a, b) => (a.at || 0) - (b.at || 0)).slice(-120);
+    const akSig = a => a.map(x => akKey(x) + '@' + (x.upd || 0)).join('|');
+    if (akSig(akAll) !== akSig(akResults())) { setAkResults(akAll, true); changed = true; }
+    const akDirty = akSig(akAll) !== akSig(ra);
     ls.set(TOMB, tomb);
     // 4b) Skripttexte: Einstellung abgleichen, fehlende Texte holen, eigene Texte ablegen
     const lp = txtPref(), rp = R.texte || { on: true, at: 0 };
@@ -144,10 +151,10 @@ export async function syncWerke() {
     const rmap = new Map(rd.map(x => [x.id, x.used || 0]));
     const looseAt = Math.max(la, R.looseAt || 0);
     const dirty = out.some(d => (rmap.get(d.id) ?? -1) < (d.used || 0)) || rd.some(x => !local.has(x.id) && !tomb[x.id])
-      || Object.keys(tomb).some(k => !(k in rt)) || la > (R.looseAt || 0) || tDirty || (pref.at || 0) !== (rp.at || 0);
+      || Object.keys(tomb).some(k => !(k in rt)) || la > (R.looseAt || 0) || tDirty || akDirty || (pref.at || 0) !== (rp.at || 0);
     if (!dirty) { ls.set(INFO, { at: Date.now(), err: '' }); return; }
     const keep = rd.filter(x => !local.has(x.id) && !tomb[x.id]);   // im Konto, hier (noch) nicht – nicht verlieren
-    const body = { v: 1, at: Date.now(), docs: [...out.map(slim), ...keep], tomb, loose: looseBoards(), looseAt, tx, texte: pref };
+    const body = { v: 1, at: Date.now(), docs: [...out.map(slim), ...keep], tomb, loose: looseBoards(), looseAt, ak: akAll, tx, texte: pref };
     const s = await gz(JSON.stringify(body));
     if (s.length > MAXB) { ls.set(INFO, { at: Date.now(), err: 'zu groß' }); return; }
     const w = await ask('konto', { opts: { op: 'put', slot: 'w', daten: s } });
@@ -177,7 +184,8 @@ export async function abmeldenAufraeumen() {
   try { for (const d of await docs.all()) if (d.owner) await docs.del(d.id); } catch (e) {}
   try { localStorage.setItem('tutor.gastSeit', String(Date.now() + 1)); } catch (e) {}   // ältere Skripte ohne owner: verborgen (nicht gelöscht – evtl. nicht im Konto)
   // Persönliches im Browser: Fächer/Klausuren/Stundenplan (im Konto gesichert), Chatverlauf mit Max, Tafeln, Excel-Liste, letzte E-Mail
-  for (const k of ['tutor.me', 'tutor.sync', 'tutor.assistant.chat', 'tutor.lib.boards', 'tutor.lib.boardsAt', 'tutor.xlgen.list', 'tutor.lastEmail', 'tutor.room.focus', 'tutor.room.continue', 'tutor.learn.doc', 'tutor.pendingAsk']) { try { localStorage.removeItem(k); } catch (e) {} }
+  for (const k of ['tutor.me', 'tutor.sync', 'tutor.assistant.chat', 'tutor.lib.boards', 'tutor.lib.boardsAt', 'tutor.lib.ak', 'tutor.lib.akAt', 'tutor.xlgen.list', 'tutor.lastEmail', 'tutor.room.focus', 'tutor.room.continue', 'tutor.learn.doc', 'tutor.pendingAsk']) { try { localStorage.removeItem(k); } catch (e) {} }
+  try { Object.keys(localStorage).filter(k => /^ak\./.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {}   // Antworten der Probeklausuren
   try { await kv.set('last', null); } catch (e) {}
 }
 // Konto gelöscht: Was auf diesem Gerät liegt, bleibt hier – als Skripte ohne Konto (sonst wären sie für Gäste verborgen)

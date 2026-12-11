@@ -17,4 +17,6 @@
 ## BWL Max: Probeklausuren (bwlmax.de/altklausuren)
 - Seiten tutor/altklausuren/*.html werden von `/home/claude/ak/ak_build.py` aus `/home/claude/ak/klausuren/*.json` gebaut (Vorlage: eine aktuelle Lernseite), PDFs mit `ak_pdf.py` nach tutor/altklausuren/pdf/. Nicht von Hand bearbeiten.
 - Interaktivität (Timer, Antworten, Note, Tipps, Sperre der Musterlösung) in tutor/js/altklausur.js, eingehängt über artikel.js (BM_LP.ak = 'exam' | 'index').
+- Gestaltung der Übersicht, Fach-Karten und der Navigation zwischen den Klausuren: tutor/altklausuren/ak.css (?v= über CSSV in ak_build.py). ak_build.py schreibt außerdem tutor/altklausuren/katalog.json – daraus liest „Meine Klausuren“ (tutor/js/views/klausuren.js) die verfügbaren Probeklausuren.
+- Ergebnisse (nicht die Antworten) landen in localStorage „tutor.lib.ak“ (lib.js akResults/saveAkResult), mit Konto über werke.js im Konto (Feld ak, zusammengeführt, Gelöschtes per tomb „ak:<slug>:<start>“). Angezeigt in der Bibliothek (Bereich „Probeklausuren“) und in „Meine Klausuren“.
 - Inhalte sind eigene Aufgaben nach dem Muster echter Klausuren – niemals fremde Klausuren übernehmen. Zahlen zur Auswertung (ak-stats.json) stammen aus akscan.py auf dem VPS (~/ak): nur Struktur, kein Text gespeichert.

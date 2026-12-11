@@ -3,6 +3,7 @@
 // Musterlösung aller Aufgaben und PDF mit kostenlosem Konto (Google mit einem Klick, man bleibt auf der Seite).
 // Tipps von Max sind vorab geschrieben (keine KI) und werden in der Auswertung offen ausgewiesen.
 import { ico } from './util.js';
+import { akResults, saveAkResult } from './lib.js';
 
 const tr = (e, d) => { try { window.BM && window.BM.track(e, d); } catch (x) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -12,6 +13,7 @@ const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
 const BULB = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>';
 const PRINT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>';
 const SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
+const CHART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>';
 const PDF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v5h5M12 11v6M9 14l3 3 3-3"/></svg>';
 // Notenschlüssel wie an den meisten Hochschulen: bestanden ab 50 %
 const NOTEN = [[95, '1,0'], [90, '1,3'], [85, '1,7'], [80, '2,0'], [75, '2,3'], [70, '2,7'], [65, '3,0'], [60, '3,3'], [55, '3,7'], [50, '4,0'], [0, '5,0']];
@@ -27,6 +29,7 @@ const CSS = `
 .ak-clock svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
 .ak-clock.warn{color:#c2410c}.ak-clock.crit{color:#b42318;animation:akPulse 1s ease-in-out infinite}
 @keyframes akPulse{50%{opacity:.55}}
+.ak-prev{display:flex;align-items:center;gap:12px;margin:-8px 0 22px;padding:12px 16px;border-radius:16px;background:#f3efff;border:1px solid #ddd3ff;color:#2e2363;font:500 15px/1.4 Geist,system-ui,sans-serif}.ak-prev>span{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;background:#6a4ee0}.ak-prev svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round}.ak-prev div{flex:1}.ak-prev a{flex:none;color:#5b3fc4;font-weight:750;text-decoration:none}.ak-prev a:hover{text-decoration:underline}
 .ak-prog{flex:1;min-width:120px;height:8px;border-radius:99px;background:#efe9df;overflow:hidden}.ak-prog i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#6a4ee0,#2f7cf6);transition:width .4s}
 .ak-b{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 16px;border-radius:999px;border:1.5px solid #e2dacb;background:#fff;color:#18181b;font:750 14.5px/1 Geist,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 .ak-b svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -164,7 +167,7 @@ export function mountAK(art, { slug, who }) {
   });
   bar.querySelector('[data-k=pdf]').addEventListener('click', () => {
     step('pdf-klick');
-    if (acc()) { const u = sol().pdf; if (u) { step('pdf'); const a = document.createElement('a'); a.href = u; a.download = ''; document.body.append(a); a.click(); a.remove(); } return; }
+    if (acc()) { const u = sol().pdf; if (u) { step('pdf'); const a = document.createElement('a'); a.href = u; a.download = `BWL-Max-${(LP.fach || 'Probeklausur').replace(/[^A-Za-z0-9ÄÖÜäöüß]+/g, '-')}-Probeklausur-${nr}-mit-Loesung.pdf`.replace(/-+/g, '-'); document.body.append(a); a.click(); a.remove(); } return; }
     auth('PDF mit Musterlösung', true);
   });
   const foot = document.createElement('div'); foot.className = 'ak-printfoot'; foot.textContent = `bwlmax.de · ${document.title.replace(/\s*\|.*$/, '')} · weitere Probeklausuren kostenlos auf bwlmax.de/altklausuren`; art.append(foot);
@@ -209,6 +212,17 @@ export function mountAK(art, { slug, who }) {
   const res = document.createElement('section'); res.className = 'ak-res'; res.hidden = true;
   art.querySelector('.ak-noten') ? art.querySelector('.ak-noten').before(res) : art.append(res);
 
+  // Ergebnis in die Bibliothek (mit Konto im Konto gesichert, auch Versuche von vor dem Anmelden)
+  const LP = window.BM_LP || {}, urlSlug = String(slug).replace(/^ak-/, ''), nr = (urlSlug.match(/-(\d+)$/) || [])[1] || '';
+  const kurz = `${LP.fach || ''} · Probeklausur ${nr}`.replace(/^ · /, '');
+  function record(v) {
+    const old = akResults().find(x => x.slug === urlSlug && x.at === S.start);
+    if (old && old.sum === v.sum && old.tips === v.tips && old.note === v.note) return;
+    try { saveAkResult({ slug: urlSlug, title: kurz, fach: LP.fach || '', total, dauer: D.dauer, at: S.start, upd: Date.now(), ...v }); } catch (e) {}
+  }
+  { const prev = akResults().filter(x => x.slug === urlSlug && x.at !== S.start);
+    if (prev.length) { const b = prev.reduce((a, x) => (x.pct > a.pct ? x : a)); const p = document.createElement('div'); p.className = 'ak-prev ak-hide-print';
+      p.innerHTML = `<span>${CHART}</span><div>Dein bester Versuch bisher: <b>Note ${esc(b.note)}</b> · ${b.sum} von ${b.total} Punkten${prev.length > 1 ? ` · ${prev.length} Versuche` : ''}</div><a href="/#/app/bibliothek/probeklausuren">In der Bibliothek</a>`; bar.after(p); } }
   function finish(auto) {
     if (S.done) return; S.done = true; S.end = Math.min(Date.now(), (S.start || Date.now()) + DUR); save();
     clearInterval(tick); paintClock(); setGo(); step(auto ? 'abgabe-zeit' : 'abgabe'); render(true);
@@ -250,6 +264,7 @@ export function mountAK(art, { slug, who }) {
     const pct = Math.round(sc.sum / total * 100), n = note(pct), pass = pct >= 50;
     const zeit = S.start && S.end ? Math.round((S.end - S.start) / 60e3) : null;
     const tips = S.tips.length;
+    if (S.done && S.start) record({ sum: sc.sum, pct, note: n, min: zeit != null ? Math.max(1, zeit) : null, tips });
     res.hidden = false;
     res.innerHTML = `<div class="ak-ring" style="--p:${pct}"><span>${n}</span></div>
       <h3>${sc.sum} von ${total} Punkten · ${pass ? 'bestanden' : 'nicht bestanden'}</h3>
@@ -285,14 +300,31 @@ export function mountAK(art, { slug, who }) {
   step('geoeffnet');
 }
 
-// Übersicht /altklausuren: Suche über alle Fächer und Klausuren
+// Übersicht /altklausuren: Suche, Fach-Filter und deine Noten auf den Karten
 export function mountAKIndex(art) {
   const st0 = document.createElement('style'); st0.textContent = CSS; document.head.appendChild(st0);
+  // Eigene Ergebnisse: Note auf der Karte (letzter Versuch)
+  try {
+    const last = new Map(); akResults().forEach(r => last.set(r.slug, r));
+    art.querySelectorAll('.akx-card[data-slug]').forEach(c => {
+      const r = last.get(c.dataset.slug); if (!r) return;
+      const b = document.createElement('span'); b.className = 'akx-me' + (r.pct >= 50 ? '' : ' no'); b.textContent = `Deine Note ${r.note}`; c.prepend(b);
+      const em = c.querySelector('.akx-cf em'); if (em && em.firstChild) em.firstChild.textContent = 'Nochmal';
+    });
+  } catch (e) {}
   const q = art.querySelector('.ak-search'); if (!q) return;
-  const cards = [...art.querySelectorAll('.ak-card')], groups = [...art.querySelectorAll('.ak-fach')];
-  q.addEventListener('input', () => {
+  const cards = [...art.querySelectorAll('.akx-card')], groups = [...art.querySelectorAll('.ak-fach')], chips = [...art.querySelectorAll('.akx-chip')], none = art.querySelector('.akx-none');
+  let fach = '';
+  const apply = () => {
     const v = q.value.trim().toLowerCase();
-    cards.forEach(c => { c.hidden = !!v && !c.dataset.s.includes(v); });
-    groups.forEach(g => { g.hidden = !!v && ![...g.querySelectorAll('.ak-card')].some(c => !c.hidden); });
-  });
+    cards.forEach(c => { c.hidden = (!!v && !c.dataset.s.includes(v)) || (!!fach && c.dataset.f !== fach); });
+    groups.forEach(g => { g.hidden = ![...g.querySelectorAll('.akx-card')].some(c => !c.hidden); });
+    if (none) none.hidden = groups.some(g => !g.hidden);
+  };
+  let tq = 0;
+  q.addEventListener('input', () => { apply(); clearTimeout(tq); tq = setTimeout(() => q.value.trim() && tr('Lernseite Karte', 'ak:index:suche'), 1500); });
+  chips.forEach(b => b.addEventListener('click', () => {
+    fach = b.dataset.f || ''; chips.forEach(x => x.classList.toggle('on', x === b)); apply();
+    const box = art.querySelector('#ak-liste'); if (box && box.getBoundingClientRect().top < 0) box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 }

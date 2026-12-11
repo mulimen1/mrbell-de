@@ -7,7 +7,7 @@ import { L } from '../i18n.js';
 import { S, removeDoc, mastery, saveNow, refreshList, onChange } from '../state.js';
 import { dueCards } from './cards.js';
 import * as M from '../me.js';
-import { looseBoards, setLooseBoards } from '../lib.js';
+import { looseBoards, setLooseBoards, akResults, delAkResults } from '../lib.js';
 import * as E from '../export.js';
 import { getAccount } from '../api.js';
 
@@ -22,9 +22,10 @@ export const TYPES = [
   ['zettel', L('Lernzettel', 'Study sheets'), 'note'],
   ['podcasts', 'Podcasts', 'pod'],
   ['tafeln', L('Tafeln', 'Boards'), 'board'],
+  ['probeklausuren', L('Probeklausuren', 'Practice exams'), 'exam'],
 ];
 // Test (nur Bens Konto): jede Bereichsart mit eigener Icon-Farbe
-const TONE = { alles: 'orange', gemerkt: 'yellow', unterlagen: 'blue', mitschriften: 'indigo', videos: 'red', karten: 'cyan', quiz: 'purple', zettel: 'yellow', podcasts: 'pink', tafeln: 'green' };
+const TONE = { alles: 'orange', gemerkt: 'yellow', unterlagen: 'blue', mitschriften: 'indigo', videos: 'red', karten: 'cyan', quiz: 'purple', zettel: 'yellow', podcasts: 'pink', tafeln: 'green', probeklausuren: 'indigo' };
 const BEN = () => !!document.documentElement.dataset.nv;
 const PREVIEW = 4; // in „Alles“: so viele je Bereich, Rest über „Alle anzeigen“
 const live = d => (S.doc && S.doc.id === d.id ? S.doc : d);
@@ -52,6 +53,17 @@ export function items(type, docs) {
   }
   // Tafeln aus Gesprächen ohne Skript
   if (type === 'tafeln') looseBoards().forEach(b => b && b.html && out.push({ exp: () => E.pick(E.optsBoards([b])), d: NO_DOC, loose: true, t: b.title || L('Tafel', 'Board'), at: b.at || 0, meta: [b.sum || b.q || null], tip: b.q, first: true, board: b, del: () => setLooseBoards(looseBoards().filter(y => !(y.html === b.html && y.at === b.at))) }));
+  // Probeklausuren von bwlmax.de/altklausuren: je Klausur ein Eintrag (letzter Versuch, dazu beste Note)
+  if (type === 'probeklausuren') {
+    const by = new Map();
+    akResults().forEach(r => { if (!r || !r.slug) return; if (!by.has(r.slug)) by.set(r.slug, []); by.get(r.slug).push(r); });
+    for (const [slug, rs] of by) {
+      const last = rs[rs.length - 1], best = rs.reduce((a, x) => ((x.pct || 0) > (a.pct || 0) ? x : a));
+      out.push({ d: { id: 'ak:' + (last.fach || ''), name: last.fach || L('Probeklausuren', 'Practice exams') }, loose: true, t: last.title || slug, at: last.upd || last.at || 0,
+        meta: [L(`${last.sum} von ${last.total} Punkten`, `${last.sum} of ${last.total} points`), last.min ? L(`${last.min} Min.`, `${last.min} min`) : null, rs.length > 1 ? L(`beste Note ${best.note} · ${rs.length} Versuche`, `best grade ${best.note} · ${rs.length} attempts`) : null],
+        pill: L('Note ', 'Grade ') + last.note, url: '/altklausuren/' + slug, del: () => delAkResults(slug) });
+    }
+  }
   return out.sort((a, b) => (b.at || 0) - (a.at || 0));
 }
 
@@ -116,7 +128,7 @@ export function render(root, { tab: want = '' } = {}) {
   // ---------- Zeilen ----------
   const itemRow = (it, ic, showDoc) => {
     // Tafel: direkt als Tafel ansehen (blättern durch die Tafeln desselben Skripts) – nicht in den Chat springen
-    const open = it.board ? () => { const list = it.loose ? looseBoards() : (it.d.boards || []); const l = list.filter(b => b && b.html); import('../boardview.js').then(m => m.openBoardView(l, Math.max(0, l.findIndex(b => b === it.board || (b.title === it.board.title && b.html === it.board.html))), { docName: it.loose ? '' : it.d.name })); } : () => { fromHere(); location.hash = it.href; };
+    const open = it.url ? () => { location.href = it.url; } : it.board ? () => { const list = it.loose ? looseBoards() : (it.d.boards || []); const l = list.filter(b => b && b.html); import('../boardview.js').then(m => m.openBoardView(l, Math.max(0, l.findIndex(b => b === it.board || (b.title === it.board.title && b.html === it.board.html))), { docName: it.loose ? '' : it.d.name })); } : () => { fromHere(); location.hash = it.href; };
     return h('div', { class: 'sk-r bib-r', role: 'link', tabindex: 0, onclick: open, onkeydown: e => { if (e.key === 'Enter') open(); } },
       h('span', { class: 'sk-i', html: ico(it.ic || ic) }),
       h('span', { class: 'sk-t', title: it.tip ? L('Deine Frage: ', 'Your question: ') + it.tip : null }, h('b', {}, it.t), h('small', {}, (it.first ? [...it.meta, showDoc ? short(it.d.name, 36) : null] : [showDoc ? short(it.d.name, 36) : null, ...it.meta]).filter(Boolean).join(' · ') || ' ')),

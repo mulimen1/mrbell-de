@@ -40,6 +40,14 @@ export function boardMeta(b, question = '', answer = '') {
 }
 
 export function looseBoards() { return ls.get(LOOSE, []) || []; }
+// Probeklausuren (bwlmax.de/altklausuren): jedes abgegebene Ergebnis – mit Konto im Konto gesichert (werke.js)
+// Eintrag: { slug, title, fach, sum, total, note, pct, min, dauer, tips, at }  (at = Start des Versuchs, eindeutig je Klausur)
+const AKR = 'tutor.lib.ak', MAX_AK = 120;
+export const akKey = r => 'ak:' + r.slug + ':' + r.at;
+export function akResults() { return ls.get(AKR, []) || []; }
+export function setAkResults(a, fromSync = false) { ls.set(AKR, a.slice(-MAX_AK)); if (!fromSync) { ls.set('tutor.lib.akAt', Date.now()); docWrites.forEach(f => { try { f({}); } catch (e) {} }); } }
+export function saveAkResult(r) { const a = akResults().filter(x => akKey(x) !== akKey(r)); a.push(r); a.sort((x, y) => (x.at || 0) - (y.at || 0)); setAkResults(a); }
+export function delAkResults(slug) { const gone = akResults().filter(x => x.slug === slug); setAkResults(akResults().filter(x => x.slug !== slug)); gone.forEach(x => docWrites.forEach(f => { try { f({ del: akKey(x) }); } catch (e) {} })); }
 export function setLooseBoards(a, fromSync = false) { ls.set(LOOSE, a.slice(-MAX_LOOSE)); if (!fromSync) { ls.set('tutor.lib.boardsAt', Date.now()); docWrites.forEach(f => { try { f({}); } catch (e) {} }); } }
 
 // Tafeln ablegen. Gibt die angereicherten Tafeln zurück (für Verweise im Chat).

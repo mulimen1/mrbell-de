@@ -160,7 +160,7 @@
       var d = String(detail || '').split(':').pop();
       var LS = { 'probe-start': 'LS Probe gestartet', 'probe-frei': 'LS Auflösung geklickt', 'probe-angemeldet': 'LS Auflösung frei', 'probe-mail': 'LS Auflösung E-Mail', 'links': 'LS Tafel-Knopf', 'handy': 'LS Tafel-Knopf', 'tafel-zeig': 'LS Tafel-Knopf', 'karte-quiz': 'LS Klausurfragen-Karte', 'karte-karten': 'LS Karteikarten-Karte', 'frag': 'LS Frag Max', 'vollansicht': 'LS Vollbild', 'nur-erklaerung': 'LS Nur Erklärung' };
       // Probeklausuren (Altklausuren-Seiten): ak:<slug>:<schritt>
-      var AK = { 'geoeffnet': 'AK geöffnet', 'start': 'AK gestartet', 'tipp': 'AK Tipp', 'abgabe': 'AK abgegeben', 'abgabe-zeit': 'AK abgegeben', 'anmelden': 'AK Anmeldefenster', 'angemeldet': 'AK freigeschaltet', 'loesung': 'AK Lösung gesehen', 'pdf-klick': 'AK PDF-Knopf', 'pdf': 'AK PDF geladen', 'teilen': 'AK geteilt', 'drucken': 'AK gedruckt', 'cta-oben': 'AK Banner-Knopf' };
+      var AK = { 'geoeffnet': 'AK geöffnet', 'start': 'AK gestartet', 'tipp': 'AK Tipp', 'abgabe': 'AK abgegeben', 'abgabe-zeit': 'AK abgegeben', 'anmelden': 'AK Anmeldefenster', 'angemeldet': 'AK freigeschaltet', 'loesung': 'AK Lösung gesehen', 'pdf-klick': 'AK PDF-Knopf', 'pdf': 'AK PDF geladen', 'teilen': 'AK geteilt', 'drucken': 'AK gedruckt', 'cta-oben': 'AK Banner-Knopf', 'suche': 'AK Übersicht gesucht' };
       if (/^ak:/.test(String(detail || ''))) { if (AK[d]) srcEv(AK[d], d !== 'tipp'); return; }
       var n2 = LS[d] || (/^probe-\d\/\d$/.test(d) ? 'LS Probe ausgewertet' : /^nav-/.test(d) ? 'LS Kopfleiste' : '');
       if (n2) srcEv(n2, true); return;

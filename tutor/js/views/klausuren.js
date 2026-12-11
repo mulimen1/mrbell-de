@@ -13,6 +13,7 @@ import { PAL } from './me.js';
 import { getAccount, onAccount } from '../api.js';
 import { klSwitch } from '../msswitch.js';
 import * as FP from '../fahrplan.js';
+import { akResults } from '../lib.js';
 
 const DAY = 864e5;
 const dparse = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
@@ -114,12 +115,38 @@ export function render(root) {
       acc && list.length && !isDemo ? planBanner() : null,
       list.length > 1 ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Danach', 'After that')), h('div', { class: 'kl-grid' }, ...list.slice(1).map(x => card(x, isDemo)), addCard())) : list.length ? h('div', { class: 'kl-grid kl-grid1' }, addCard()) : null,
       noDate.length ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Ohne Termin', 'No date yet')), h('div', { class: 'kl-chips' }, ...noDate.map(f => h('button', { class: 'kl-chip', type: 'button', onclick: () => anlegen({ fach: f }) }, badge(f, 'kl-cbadge'), h('span', {}, f.name), h('em', {}, L('Datum eintragen', 'Add date')))))) : null,
+      probeSec(fs, draw),
       past.length ? h('section', { class: 'kl-sec kl-past' }, h('h2', { class: 'kl-h2' }, L('Geschafft', 'Done')), h('div', { class: 'kl-chips' }, ...past.map(p => h('a', { class: 'kl-chip done', href: '#/app/faecher/' + p.f.id }, h('span', { class: 'kl-ck', html: ico('check') }), h('span', {}, p.f.name), h('em', {}, fmt(p.t.datum, { day: 'numeric', month: 'short' })))))) : null);
   };
   const off1 = M.onMe(() => draw()), off2 = onAccount(() => draw());
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   return () => { off1(); off2(); };
+}
+
+// Probeklausuren (bwlmax.de/altklausuren): eigene Ergebnisse und passende Klausuren zum Üben – mit Timer und Note
+let KAT = null;
+const nrm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function probeSec(fs, again) {
+  if (!KAT) { KAT = []; fetch('/tutor/altklausuren/katalog.json').then(r => r.json()).then(j => { KAT = j.klausuren || []; again(); }).catch(() => {}); }
+  const res = akResults(), last = new Map(), meinF = fs.map(f => nrm(f.name));
+  res.forEach(r => last.set(r.slug, r));
+  const passt = k => meinF.some(f => f && (f.includes(nrm(k.fach).split(' ')[0]) || nrm(k.fach).includes(f.split(' ')[0])));
+  const all = KAT.map(k => ({ k, r: last.get(k.slug) || null, p: passt(k) }));
+  res.forEach(r => { if (!KAT.some(k => k.slug === r.slug) && KAT.length === 0) all.push({ k: { slug: r.slug, fach: r.fach, nr: '', dauer: r.dauer, punkte: r.total, farbe: ['#8b5cf6', '#5b3fc4'] }, r, p: true }); });
+  if (!all.length) return null;
+  all.sort((a, b) => (b.p - a.p) || ((b.r ? 1 : 0) - (a.r ? 1 : 0)) || ((b.r?.upd || 0) - (a.r?.upd || 0)));
+  const done = res.length ? new Set(res.map(r => r.slug)).size : 0;
+  const card = ({ k, r }) => h('a', { class: 'kl-card kl-pk', href: '/altklausuren/' + k.slug, style: { '--c1': (k.farbe || [])[0] || '#8b5cf6', '--c2': (k.farbe || [])[1] || '#5b3fc4' } },
+    h('div', { class: 'kl-ct' }, h('span', { class: 'kl-badge' }, (k.kurz || k.fach || '').slice(0, 3).toUpperCase()), r ? h('span', { class: 'kl-pkn' + (r.pct >= 50 ? '' : ' no') }, L('Note ', 'Grade ') + r.note) : h('span', { class: 'kl-pkd' }, h('span', { html: ico('clock') }), `${k.dauer} Min.`)),
+    h('h3', {}, k.fach),
+    h('p', { class: 'kl-when' }, (k.nr ? L(`Probeklausur ${k.nr}`, `Practice exam ${k.nr}`) + ' · ' : '') + L(`${k.punkte} Punkte`, `${k.punkte} points`) + (k.themen ? ' · ' + k.themen : '')),
+    h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': r ? (r.pct >= 50 ? 'fertig' : 'hinten') : 'plan' }, h('i'), r ? L(`${r.sum} von ${r.total} Punkten`, `${r.sum} of ${r.total} points`) : L('Noch nicht geschrieben', 'Not written yet')),
+      h('span', { class: 'kl-cgo kl-pkgo' }, r ? L('Nochmal', 'Again') : L('Starten', 'Start'), h('span', { html: ico('right') }))));
+  return h('section', { class: 'kl-sec kl-pks' },
+    h('div', { class: 'kl-pkh' }, h('div', {}, h('h2', { class: 'kl-h2' }, done ? L('Meine Probeklausuren', 'My practice exams') : L('Probeklausuren', 'Practice exams')), h('small', {}, done ? L(`${done} geschrieben · Timer, Note und Musterlösung wie in der echten Klausur`, `${done} written · timer, grade and model answers like the real exam`) : L('Mit Timer, Note und Musterlösung – wie in der echten Klausur', 'With timer, grade and model answers – like the real exam'))),
+      h('a', { class: 'kl-pka', href: '/altklausuren' }, L('Alle Probeklausuren', 'All practice exams'), h('span', { html: ico('right') }))),
+    h('div', { class: 'kl-grid' }, ...all.slice(0, 6).map(card)));
 }
 
 // Gäste: unübersehbar sagen, dass das hier nur ein Beispiel ist – und wie es zu den eigenen Klausuren kommt
