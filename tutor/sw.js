@@ -18,7 +18,9 @@ self.addEventListener('push', e => {
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || '/#/app/duell', self.location.origin).href;
+  // Nur den Teil nach # übernehmen und auf der eigenen Adresse öffnen (bwlmax.de leitet auf www weiter)
+  const ziel = new URL((e.notification.data && e.notification.data.url) || '/#/app/duell', self.location.origin);
+  const url = self.location.origin + '/' + (ziel.hash || '#/app/duell');
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
     for (const c of cs) {
       if (new URL(c.url).origin === self.location.origin) { c.postMessage({ bmNav: url }); return c.focus(); }
