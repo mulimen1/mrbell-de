@@ -109,6 +109,7 @@ export function mountAK(art, { slug, who }) {
   const dataEl = document.getElementById('ak-data'); if (!dataEl) return;
   const D = JSON.parse(dataEl.textContent);
   const st0 = document.createElement('style'); st0.textContent = CSS; document.head.appendChild(st0);
+  try { const nv = art.querySelector('.akx-nav'), on = nv && nv.querySelector('a.on'); if (on) nv.scrollLeft = Math.max(0, on.offsetLeft - nv.offsetLeft - 24); } catch (e) {}
   const KEY = 'ak.' + slug;
   let S = {}; try { S = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
   S.ans = S.ans || {}; S.tips = S.tips || []; S.self = S.self || {};

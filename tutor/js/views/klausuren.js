@@ -144,7 +144,7 @@ function probeSec(fs, again) {
     h('div', { class: 'kl-cf' }, h('span', { class: 'kl-pill', 'data-k': r ? (r.pct >= 50 ? 'fertig' : 'hinten') : 'plan' }, h('i'), r ? L(`${r.sum} von ${r.total} Punkten`, `${r.sum} of ${r.total} points`) : L('Noch nicht geschrieben', 'Not written yet')),
       h('span', { class: 'kl-cgo kl-pkgo' }, r ? L('Nochmal', 'Again') : L('Starten', 'Start'), h('span', { html: ico('right') }))));
   return h('section', { class: 'kl-sec kl-pks' },
-    h('div', { class: 'kl-pkh' }, h('div', {}, h('h2', { class: 'kl-h2' }, done ? L('Meine Probeklausuren', 'My practice exams') : L('Probeklausuren', 'Practice exams')), h('small', {}, done ? L(`${done} geschrieben · Timer, Note und Musterlösung wie in der echten Klausur`, `${done} written · timer, grade and model answers like the real exam`) : L('Mit Timer, Note und Musterlösung – wie in der echten Klausur', 'With timer, grade and model answers – like the real exam'))),
+    h('div', { class: 'kl-pkh' }, h('div', {}, h('h2', { class: 'kl-h2' }, L('Probeklausuren', 'Practice exams')), h('small', {}, done ? L(`${done} geschrieben · Timer, Note und Musterlösung wie in der echten Klausur`, `${done} written · timer, grade and model answers like the real exam`) : L('Mit Timer, Note und Musterlösung – wie in der echten Klausur', 'With timer, grade and model answers – like the real exam'))),
       h('a', { class: 'kl-pka', href: '/altklausuren' }, L('Alle Probeklausuren', 'All practice exams'), h('span', { html: ico('right') }))),
     h('div', { class: 'kl-grid' }, ...all.slice(0, 6).map(card)));
 }
