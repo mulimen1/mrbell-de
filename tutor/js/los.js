@@ -27,7 +27,7 @@ const TIER_OF = {
   unicorn: ['head:krone', 'head:heiligenschein'],
   vorstand: ['head:wikinger', 'eyes:stern', 'neck:kette', 'neck:medaille'],
   manager: ['head:kopfhoerer', 'head:cowboy', 'head:doktorhut', 'head:zylinder', 'eyes:sonnenbrille', 'eyes:monokel', 'style:banker', 'style:afro'],
-  junior: ['head:muetze', 'head:fischerhut', 'head:partyhut', 'head:katze', 'eyes:herz', 'eyes:ski', 'neck:perlen', 'style:locken', 'style:buzz', 'style:tolle', 'hair:pink', 'hair:lila', 'hair:blau', 'hair:tuerkis', 'hair:mint', 'hair:gruen', 'hair:kupfer', 'hair:platin'],
+  junior: ['head:muetze', 'head:fischerhut', 'head:partyhut', 'head:katze', 'eyes:herz', 'eyes:ski', 'neck:perlen', 'style:locken', 'style:buzz', 'style:tolle'],
 };
 export const tierOf = (slot, id) => { const k = slot + ':' + id; for (const [t, xs] of Object.entries(TIER_OF)) if (xs.includes(k)) return TIERS.find(x => x.k === t); return TIERS[0]; };
 // Chancen je Stufe (Azubi, Junior, Manager, Vorstand, Unicorn) nach Anzahl richtiger Antworten
@@ -39,7 +39,7 @@ export const owns = (slot, id) => owned().includes(slot + ':' + id);
 export const newOnes = () => ls.get(NEU, []) || [];
 export const isNew = (slot, id) => newOnes().includes(slot + ':' + id);
 export function canWear(slot, id, pro = !!(getAccount() && getAccount().pro)) {
-  if (!id || (FREE[slot] || []).includes(id)) return true;
+  if (!id || slot === 'hair' || (FREE[slot] || []).includes(id)) return true;   // Haarfarben sind kein Accessoire: immer frei
   if (isRare(slot, id)) return owns(slot, id);
   return pro || owns(slot, id);
 }

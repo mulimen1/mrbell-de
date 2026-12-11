@@ -77,11 +77,9 @@ onAccount(a => {
 const sync = lk => import('./me.js').then(M => M.updateMe(m => { m.look = lk; }, { quiet: true })).catch(() => {});
 
 // Alles, was man im Los gewinnen kann (für los.js)
-const HAIRS = ['blond', 'dunkelblond', 'braun', 'schwarz', 'rot', 'kupfer', 'orange', 'grau', 'platin', 'weiss', 'pink', 'lila', 'blau', 'tuerkis', 'mint', 'gruen'];
 export function losItems() {
   const out = [];
   for (const id of OKST_ALL) if (id !== 'std') out.push({ slot: 'style', id, name: L(...NAMES.style[id]) });
-  for (const id of HAIRS) if (id !== 'blond') out.push({ slot: 'hair', id, name: L('Haarfarbe ', 'Hair colour ') + L(...NAMES.hair[id]), c: SWATCH[id] });
   for (const id of MARIE_ST) if (id !== 'std') out.push({ slot: 'style', id, name: L(...NAMES.style[id]) + ' (Marie)' });
   for (const slot of ['head', 'eyes', 'neck', 'face']) for (const id of Object.keys(NAMES[slot])) if (id !== 'none' && id !== 'santa') out.push({ slot, id, name: L(...NAMES[slot][id]), rare: isRare(slot, id) });
   return out;

@@ -24,7 +24,7 @@ if (XMAS()) { const hi = new Image(); hi.src = HAT_SRC; }
 // Max' Kleiderschrank (mit Ticket): Frisuren und Zubehör sind gezeichnete Bilder (ChatGPT, freigestellt) in tutor/img/wd/.
 // Jedes Teil sitzt an festen Koordinaten im Kopf-Raster (viewBox 140 110 750 790; Kopf: Mitte 512/492, Radius 262).
 // Bilder werden erst geladen, wenn ein Teil wirklich zu sehen ist (fillAcc) – sonst lädt keine Seite unnötig Grafiken.
-const WD = '/tutor/img/wd/', WDV = '?v=5';
+const WD = '/tutor/img/wd/', WDV = '?v=6';
 // [Datei, Breite, Höhe des Bildes (px), Mitte x, oben y, Breite im Raster]. Brillen: Glasmitten exakt auf den Augen (415/610, 518), Augen passen ganz ins Glas, Mund bleibt frei
 const GEO = {
   style: { 'mlang': ['mlang', 1000, 1231, 508.9, -6.9, 900.0], 'mwellen': ['mwellen', 1000, 1113, 511.2, -8.1, 997.5], 'mlocken': ['mlocken', 1000, 1096, 511.2, -7.5, 1012.5], 'mzopf': ['mzopf', 1000, 1366, 566.2, -116.2, 887.5], 'mseitenzopf': ['mseitenzopf', 1000, 1474, 508.3, -13.8, 817.5], 'mzoepfe': ['mzoepfe', 1000, 1364, 511.9, -15.0, 825.0], 'mpony': ['mpony', 1000, 1227, 514.1, -16.2, 912.5], 'mdutt': ['mdutt', 1000, 1539, 512.4, -134.4, 802.5], locken: ['locken', 343, 214, 512, 112, 720], buzz: ['buzz', 293, 185, 512, 168, 600], tolle: ['tolle', 317, 216, 512, 96, 690], bun: ['bun', 285, 265, 512, 10, 610], surfer: ['surfer', 362, 238, 512, 120, 760], banker: ['banker', 297, 207, 512, 118, 680], iro: ['iro', 275, 237, 512, 40, 640], afro: ['afro', 376, 263, 512, 60, 820], seitenscheitel: ['x-h-seitenscheitel', 615, 428, 510, 14, 755], undercut: ['x-h-undercut', 594, 399, 515, 66, 696], lockenkurz: ['h-lockenkurz', 132, 107, 512, 115, 700], dreads: ['h-dreads', 129, 131, 512, 55, 760], pony: ['x-h-pony', 613, 420, 513, 28, 712], messy: ['h-messy', 137, 109, 512, 75, 720], fade: ['x-h-fade', 577, 418, 510, 99, 694], lang: ['h-lang', 152, 171, 512, 85, 820], wellen: ['h-wellen', 144, 176, 512, 85, 820], zopf: ['h-zopf', 127, 160, 512, -5, 760], dutt: ['h-dutt', 117, 147, 512, 5, 700], bob: ['h-bob', 138, 127, 512, 105, 760], ponylang: ['h-ponylang', 158, 180, 512, 95, 780], zoepfe: ['h-zoepfe', 108, 164, 512, 115, 760], lockenlang: ['h-lockenlang', 154, 187, 512, 95, 820], spacebuns: ['h-spacebuns', 153, 147, 512, 115, 700], pixie: ['h-pixie', 137, 113, 512, 30, 720], 'lang': ['z-lang', 1100, 1141, 512, -57, 960], 'wellen': ['z-wellen', 1100, 1127, 512, -60, 990], 'lockenlang': ['z-lockenlang', 1100, 1086, 512, -44, 1000], 'dreads': ['z-dreads', 1100, 1030, 512, -41, 950] },
@@ -162,7 +162,7 @@ const NECK_CLIP = (u, marie) => `<defs><clipPath id="${u}-ch"><path d="${CHIN_E}
 // Masken/Tücher sitzen auf dem Gesicht und bewegen sich mit Augen und Mund; Ohrringe hängen am Kopf und bleiben
 const EARS = ['creolen', 'perlenohr'];
 const ACC_SVG = (u, only, not, marie) => '<g class="fz-acc">' +
-  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).filter(([id]) => slot !== 'face' || (EARS.includes(id) === !(only && only.includes('face')))).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${slot === 'style' && marie && MST.includes(id) ? (only ? f(u, marie) + mPart(id, '-e', 'fz-mear') : mPart(id, '-f')) : f(u, marie)}</g>`).join('')).join('') + '</g>';
+  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).filter(([id]) => slot !== 'face' || (EARS.includes(id) === !(only && only.includes('face')))).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${slot === 'style' && marie && MST.includes(id) ? (only ? f(u, marie) : mPart(id, '-f')) : f(u, marie)}</g>`).join('')).join('') + '</g>';
 (function accCss() {
   if (typeof document === 'undefined') return;
   let c = '.face .fz-a { display: none; }\n';
@@ -300,7 +300,7 @@ class Face {
           ${ACC_SVG(u, ['eyes', 'face'], null, marie)}
         </g>
         ${marie ? MARIE_FRONT(u) : `<image class="fz-hair" href="${HAIR_SRC}" x="162" y="131" width="709" height="399" preserveAspectRatio="none"/>`}
-        ${ACC_SVG(u, null, marie ? ['eyes', 'beard', 'shirt', 'neck'] : ['eyes', 'shirt', 'neck'], marie)}
+        ${ACC_SVG(u, null, marie ? ['eyes', 'beard', 'shirt', 'neck'] : ['eyes', 'shirt', 'neck'], marie).replace('class="fz-acc"', 'class="fz-acc fz-acctop"')}
         <g class="fz-dots"><circle cx="812" cy="158" r="22"/><circle cx="858" cy="112" r="16"/><circle cx="894" cy="74" r="11"/></g>
       </g>` + (marie ? '' : '<circle class="fz-ring-t" cx="512" cy="505" r="400"/><circle class="fz-ring" cx="512" cy="505" r="400" pathLength="100"/>');
     el.replaceChildren(svg);
@@ -319,6 +319,8 @@ class Face {
     this.eyes = svg.querySelector('.fz-eyes');
     this.body = svg.querySelector('.fz-body');
     this.hair = svg.querySelector('.fz-hair');
+    // Alles, was auf dem Kopf sitzt (Haare, Frisuren, Hüte, Kränze, Ohren …), bewegt sich gemeinsam mit den Haaren
+    this.moves = [this.hair, svg.querySelector('.fz-acctop'), svg.querySelector('.fz-mhb')].filter(Boolean);
     this.collar = svg.querySelector('.fz-collar');
     // Kopf erst zeigen, wenn die Haare da sind – nie ein kahler Max
     if (!HAIR_READY && HAIR_IMG.complete && HAIR_IMG.naturalWidth) HAIR_READY = true;
@@ -374,7 +376,7 @@ class Face {
       this.collar.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(6px)' }, { transform: 'translateY(0)' }], { duration: 900, easing: 'ease-in-out' });
     }
     if (state === 'smug') {
-      this.hair.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 520, easing: 'ease-in-out' });
+      this.moves.forEach(m => m.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }], { duration: 520, easing: 'ease-in-out' }));
       this.collar.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-7px)' }, { transform: 'translateY(0)' }], { duration: 560, delay: 60, easing: 'ease-in-out' });
     }
   }
@@ -428,7 +430,7 @@ class Face {
     this.lx += (this.tx - this.lx) * .12; this.ly += (this.ty - this.ly) * .12;
     const a1 = `translate(${this.lx.toFixed(1)} ${this.ly.toFixed(1)})`, a2 = `translate(${(this.lx * .25).toFixed(1)} ${(this.ly * .15).toFixed(1)})`;
     if (a1 !== this._a1) { this._a1 = a1; this.look.setAttribute('transform', a1); }   // nur schreiben, wenn sich was ändert
-    if (a2 !== this._a2) { this._a2 = a2; this.hair.setAttribute('transform', a2); }
+    if (a2 !== this._a2) { this._a2 = a2; this.moves.forEach(m => m.setAttribute('transform', a2)); }
     requestAnimationFrame(this.loop);
   }
 }
