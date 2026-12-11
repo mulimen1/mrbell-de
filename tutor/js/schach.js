@@ -114,8 +114,8 @@ const CSS = `
 .sc-farbe button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font:750 13.5px/1 var(--sans);color:var(--ink2)}
 .sc-farbe button.on{background:#5b3fc4;color:#fff}
 .sc-go{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 18px/1 var(--sans);box-shadow:0 16px 28px -14px rgba(245,158,11,.9),inset 0 -3px 0 rgba(0,0,0,.1);text-decoration:none}
-.sc-go::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:scshine 2.8s ease-in-out infinite}
-@keyframes scshine{0%,55%{left:-40%}100%{left:130%}}
+.sc-go::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translate3d(-140%,0,0) skewX(-20deg);will-change:transform;pointer-events:none;animation:scshine 2.8s ease-in-out infinite}
+@keyframes scshine{0%,55%{transform:translate3d(-140%,0,0) skewX(-20deg)}100%{transform:translate3d(440%,0,0) skewX(-20deg)}}
 .sc-go.purple{color:#fff;background:linear-gradient(110deg,#8b6cff,#5b3fc4);box-shadow:0 16px 28px -14px rgba(91,63,196,.85)}
 .sc-go.ghost{color:#4c2fc4;background:var(--panel);border:2px solid #c4b5fd;box-shadow:none}
 .sc-go.ghost::after,.sc-go.purple::after{display:none}

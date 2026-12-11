@@ -160,7 +160,7 @@ async function warteFrage(host, istFertig) {
   const passend = name ? alle.filter(t => String(t.n || '').toLowerCase().split(/[\s\-–&,()]+/).some(w => w.length > 5 && name.includes(w))) : [];
   let pool = passend.length ? passend : alle, bisher = new Set();
   const box = h('section', { class: 'ld-q' });
-  host.appendChild(box);
+  host.appendChild(box); host.classList.add('mit-q');   // statt .loading:has(.ld-q) – :has ließ den Browser bei jeder Animation die ganze Seite neu berechnen
   async function neu() {
     if (istFertig() || !box.isConnected) return;
     const t = pool[Math.floor(Math.random() * pool.length)];
