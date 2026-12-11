@@ -141,9 +141,11 @@ export async function render(root, { sub = '' } = {}) {
       ['vl', 'board', L('Aus der Vorlesung', 'From the lecture'), ['#38bdf8', '#0369a1'], () => [lecRow]],
       ['sim', 'exam', L('Probeklausur', 'Mock exam'), ['#fb7185', '#be123c'], () => [sim]],
       ['check', 'check', L('Prüfen & Nachschlagen', 'Check & look up'), ['#2dd4bf', '#0f766e'], () => [h('div', { class: 'ub-grid2' }, ...checkKarten)]],
-      ['wk', 'trophy', L('Wettkampf', 'Compete'), ['#f7c948', '#b7791f'], () => [h('div', { class: 'ub-simrow' }, wk[1], wk[2])]],
+      ['wk', 'trophy', L('BWL-Duell & Wettkampf', 'Duel & compete'), ['#f7c948', '#b7791f'], () => [duellKarte(), h('div', { class: 'ub-simrow' }, wk[2])]],
       ['tr', 'path', 'Trainer', ['#5aa2f7', '#1f5fd0'], () => [h('div', { class: 'ub-trtop' }, guide), ...trSec.slice(1)]],
     ];
+    // BWL-Duell als große Karte (dieselbe wie auf Heute)
+    function duellKarte() { const w = h('div', { class: 'ub-du' }); import('../duellteaser.js').then(m => w.replaceChildren(m.duellTeaser({ wo: 'lernen' }))).catch(() => {}); return w; }
     let cur = 'stoff';   // Lernen startet bei „Aus deinem Stoff“
     try { const w = sessionStorage.getItem('tutor.ubTab'); if (w && SECS.some(x => x[0] === w)) cur = w; } catch (e) {}
     const body = h('div', { class: 'ub-body' });

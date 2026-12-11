@@ -5,19 +5,17 @@
 import { h, ico, ls, toast, haptic } from './util.js';
 import { L, EN } from './i18n.js';
 import { getNick } from './nick.js';
-import { face, fillAcc, dressFace, colorFx, wdSrc } from './face.js';
+import { wdSrc } from './face.js';
+import { call, store, remember, mergeFromAccount, figFace, myFigNow, dkey, pro, EIGEN } from './duellkern.js';
 import { getAccount } from './api.js';
 import { BANK as B1, FACH } from './challenge-bank.js';
 import { BANK2 } from './challenge-bank2.js';
 
 const BANK = [...B1, ...BANK2];
-const URL_ = window.TUTOR_DUELL || 'https://hub.mrbell.de/n8n/webhook/tutor-duell-3f9a1c';
-const KEY = 'tutor.duelle', NAME = 'tutor.duellName', EIGEN = 'tutor.duellEigen', PREIS = 'tutor.duellPreis', SECS = 20;
+const NAME = 'tutor.duellName', PREIS = 'tutor.duellPreis', SECS = 20;
 const T = p => (Array.isArray(p) ? (EN ? p[1] : p[0]) : String(p == null ? '' : p));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const track = (e, d) => { try { window.BM && window.BM.track(e, d || ''); } catch (x) {} };
-const dkey = () => new Date().toLocaleDateString('sv-SE');
-const pro = () => !!(getAccount() && getAccount().pro);
 
 // Fächer: Farbe + Symbol
 const FX = { rewe: ['books', '#2f6fd6', '#7fb0ff'], kore: ['calc', '#e8772e', '#ffb37a'], mkt: ['spark', '#d63a8a', '#ff8cc6'], fin: ['euro', '#16a34a', '#6fe0a0'], vwl: ['globe', '#7c3aed', '#c0a4ff'], pers: ['people', '#0f9fa8', '#7fe3ea'], recht: ['scale', '#475569', '#a9b6c8'], mgmt: ['briefcase', '#dc2626', '#ff9b9b'], eigen: ['file', '#5b3fc4', '#b7a6ff'] };
@@ -26,46 +24,13 @@ const fx = f => FX[f] || FX.eigen;
 const PRIZES = [['head', 'krone'], ['head', 'heiligenschein'], ['head', 'wikinger'], ['eyes', 'stern'], ['neck', 'kette'], ['neck', 'medaille']];
 const PRIZE_NAME = { krone: L('Krone', 'Crown'), heiligenschein: L('Heiligenschein', 'Halo'), wikinger: L('Wikingerhelm', 'Viking helmet'), stern: L('Sternbrille', 'Star glasses'), kette: L('Goldkette', 'Gold chain'), medaille: L('Goldmedaille', 'Gold medal') };
 
-// ---------- Server ----------
-async function call(op, b = {}) {
-  let r, j = null;
-  let fig = null; try { const W = await import('./wardrobe.js'); fig = W.myFig(); } catch (e) {}
-  try { r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op, fig, ...b }) }); }
-  catch (e) { throw new Error(L('Keine Verbindung. Prüfe dein Internet und versuche es nochmal.', 'No connection. Check your internet and try again.')); }
-  try { j = await r.json(); } catch (e) {}
-  if (!j) throw new Error(L('Das Duell ist gerade nicht erreichbar. Versuche es gleich nochmal.', 'The duel is unavailable right now. Try again shortly.'));
-  if (!j.ok) throw Object.assign(new Error(j.message || L('Das hat nicht geklappt.', 'That didn’t work.')), { code: j.error });
-  return j;
-}
-// ---------- Eigene Duelle (im Browser, mit Konto auch im Konto) ----------
-const store = () => ls.get(KEY, {}) || {};
-function remember(code, patch) {
-  const all = store(); all[code] = Object.assign({ t: Date.now() }, all[code] || {}, patch, { u: Date.now() });
-  const ks = Object.keys(all).sort((a, b) => (all[b].u || 0) - (all[a].u || 0)).slice(0, 30); const o = {}; ks.forEach(k => { o[k] = all[k]; }); ls.set(KEY, o);
-  if (getAccount()) import('./me.js').then(M => M.updateMe(m => { m.duelle = o; }, { quiet: true })).catch(() => {});
-}
-function mergeFromAccount() {
-  return import('./me.js').then(M => { const m = M.getMe && M.getMe(); const r = (m && m.duelle) || {}; const all = store(); let ch = false; for (const [c, x] of Object.entries(r)) if (!all[c] || (x.u || 0) > (all[c].u || 0)) { all[c] = x; ch = true; } if (ch) ls.set(KEY, all); }).catch(() => {});
-}
 const myName = () => getNick() || ls.get(NAME, '') || '';
 const link = code => location.origin + '/#/app/duell/' + code;
 const getQ = (v, id) => (v.m === 'eigen' ? (v.cq || [])[id] : BANK[id]) || { q: '?', o: ['', '', '', ''], a: 0, e: '' };
 const fachName = (f, v) => (f === 'eigen' ? (v && v.titel) || L('Dein Stoff', 'Your material') : FACH[f] ? T(FACH[f]) : f);
 const ordOf = (code, id) => { let s = 0; for (const c of code + ':' + id) s = (s * 31 + c.charCodeAt(0)) >>> 0; const a = [0, 1, 2, 3]; for (let i = 3; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// ---------- Figuren: jeder Spieler mit seinem Max/seiner Marie ----------
-function figFace(el, fig, o = {}) {
-  const f = fig || {};
-  el.classList.add('dx-fig', 'wd-own');
-  for (const k of ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'shirt']) { const val = f[k]; if (val) el.dataset['mx' + k] = val; else delete el.dataset['mx' + k]; }
-  if (!f.head) el.dataset.mxhead = 'none';
-  if (f.hair && /^c-[0-9a-f]{6}$/i.test(f.hair)) colorFx(f.hair.slice(2));
-  if (f.top && /^c-[0-9a-f]{6}$/i.test(f.top)) colorFx(f.top.slice(2));
-  const fc = face(el, { who: f.p === 'marie' ? 'marie' : 'max', follow: !!o.follow });
-  try { fillAcc(el); dressFace(el, f.top || 'std'); } catch (e) {}
-  return fc;
-}
-async function myFigNow() { try { const W = await import('./wardrobe.js'); return W.myFig(); } catch (e) { return { p: 'max' }; } }
+// ---------- Figuren: jeder Spieler mit seinem Max/seiner Marie (figFace in duellkern.js) ----------
 function stage(fig, name, o = {}) {
   const el = h('div', { class: 'dx-face' });
   const wrap = h('div', { class: 'dx-stage' + (o.me ? ' me' : '') + (o.win ? ' win' : '') + (o.dim ? ' dim' : '') }, h('div', { class: 'dx-spot' }), el, h('div', { class: 'dx-name' }, h('b', {}, name), o.sub ? h('small', {}, o.sub) : null));
@@ -465,6 +430,8 @@ async function lobby(ctx) {
       [L('Sieger kassiert', 'Winner takes it'), L('Legendäres Accessoire für die Figur.', 'A legendary item for the character.')]
     ].map(([t, s], i) => h('div', { class: 'dx-step' }, h('b', {}, h('span', {}, String(i + 1)), t), s))),
     list);
+  // Von der Werbekarte (Heute / Lernen) direkt gestartet
+  { let st = ''; try { st = sessionStorage.getItem('tutor.duellStart') || ''; sessionStorage.removeItem('tutor.duellStart'); } catch (e) {} if (st) { const b = wrap.querySelectorAll('.dx-start')[st === 'eigen' ? 1 : 0]; if (b) setTimeout(() => b.click(), 60); } }
   await mergeFromAccount();
   const mine = Object.entries(store()).filter(([, x]) => x.tok).slice(0, 12);
   if (!mine.length || !ctx.alive) return;
@@ -476,6 +443,7 @@ async function lobby(ctx) {
     call('sehen', { code: c, tok: x.tok }).then(v => {
       const o = v.spieler[1 - v.ich]; if (o) { remember(c, { gegen: o.n }); nm.textContent = L('gegen ', 'vs ') + o.n; figFace(mini.appendChild(h('div')), o.f || { p: 'max' }); }
       const w = v.dran.was, my = v.stand[v.ich], his = v.stand[1 - v.ich];
+      remember(c, { dran: !v.fertig && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: v.fertig ? 1 : 0, erg: v.fertig ? (my > his ? 's' : my < his ? 'n' : 'u') : '', st: [my, his], of: (o && o.f) || null });
       if (v.fertig) { st.textContent = my > his ? L('Gewonnen', 'Won') : my < his ? L('Verloren', 'Lost') : L('Unentschieden', 'Draw'); st.className = 'dx-pill ' + (my > his ? 'win' : my < his ? 'lost' : ''); }
       else { st.textContent = w === 'spielen' || w === 'waehlen' ? L('Du bist dran', 'Your turn') : L('Gegner ist dran', 'Their turn'); st.classList.toggle('hot', w === 'spielen' || w === 'waehlen'); }
       if (my != null) sc.textContent = `${my} : ${his}`;
@@ -615,6 +583,7 @@ async function board(ctx, v) {
     h('a', { class: 'dx-back', href: '#/app/duell' }, h('span', { html: ico('left') }), L('Alle Duelle', 'All duels')));
   countUp(scA, sMe); countUp(scB, sOp);
   const w = v.dran.was, R = v.R, rn = (v.dran.r != null ? v.dran.r : v.runden.length) + 1;
+  remember(v.code, { m: v.m, dran: !done && (w === 'spielen' || w === 'waehlen') ? 1 : 0, fertig: done ? 1 : 0, erg: done ? (win ? 's' : lost ? 'n' : 'u') : '', st: [sMe, sOp], of: (opp && opp.f) || null, ...(opp ? { gegen: opp.n } : {}) });
   const put = o => act.append(turnCard({ fig: myFig, ...o }));
   if (done) {
     L1.fc && L1.fc.set(win ? 'happy' : lost ? 'sad' : 'smug'); R1.fc && R1.fc.set(lost ? 'happy' : win ? 'sad' : 'smug');

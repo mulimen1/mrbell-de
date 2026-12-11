@@ -86,7 +86,10 @@ export function heuteSeite() {
   const box = h('div', { class: 'h5' });
   let spruch = ''; try { spruch = thoughtFor(); } catch (e) {}   // oben die frechen Max-Sprüche
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
-  box.append(kopf, oben, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
+  // BWL-Duell groß beworben (wie das Tagesquiz): eigene Figur, beide Arten, dein Stand – immer von Heute aus erreichbar
+  const duell = h('div', { class: 'h5-du' });
+  import('./duellteaser.js').then(m => duell.replaceChildren(m.duellTeaser({ wo: 'heute' }))).catch(() => {});
+  box.append(kopf, oben, duell, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
