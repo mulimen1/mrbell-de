@@ -777,17 +777,18 @@ async function play(ctx, v, r) {
   figFace(bMe.firstChild, myFig, {}); if (opp) figFace(bOp.firstChild, opp.f || { p: 'max' }, {});
   const paint = () => [...prog.children].forEach((d, i) => { d.className = i < ans.length ? (ans[i] === getQ(v, qid(i)).a ? 'ok' : 'bad') : i === ans.length ? 'cur' : ''; });
   let tm = null, offen = false, ende = false;
-  // Seite verlassen, während eine Frage offen ist → Verwarnung
+  // Seite verlassen, in ein anderes Fenster klicken oder Bildschirmfoto-Taste, während eine Frage offen ist → Verwarnung
+  let grund = '';
+  const verwarnen = g => { if (!offen) return false; offen = false; clearInterval(tm); grund = g; const n = warnOf(v.code) + 1; setWarn(v.code, n); save({ qi: ans.length, pend: 1 }); track('Duell', 'Verwarnung ' + n + ' ' + g); return true; };
   const onVis = () => {
-    if (ende || !wrap.isConnected) { document.removeEventListener('visibilitychange', onVis); return; }
-    if (document.visibilityState === 'hidden') {
-      if (!offen) return;
-      offen = false; clearInterval(tm);
-      const n = warnOf(v.code) + 1; setWarn(v.code, n); save({ qi: ans.length, pend: 1 });
-      track('Duell', 'Verwarnung ' + n);
-    } else { const sv = ls.get(PK, null); if (sv && sv.c === v.code && sv.r === r && sv.pend) warnScreen(sv.qi); }
+    if (ende || !wrap.isConnected) { weg(); return; }
+    if (document.visibilityState === 'hidden') verwarnen('tab');
+    else { const sv = ls.get(PK, null); if (sv && sv.c === v.code && sv.r === r && sv.pend) warnScreen(sv.qi); }
   };
-  document.addEventListener('visibilitychange', onVis);
+  const onBlur = () => { if (ende || !wrap.isConnected) { weg(); return; } if (verwarnen('fenster')) warnScreen(ans.length); };
+  const onKey = e => { const k = e.key || ''; if ((k === 'PrintScreen' || (e.metaKey && e.shiftKey && /^[345#$%]$/.test(k))) && verwarnen('foto')) warnScreen(ans.length); };
+  const weg = () => { document.removeEventListener('visibilitychange', onVis); removeEventListener('blur', onBlur); removeEventListener('keydown', onKey, true); removeEventListener('keyup', onKey, true); };
+  document.addEventListener('visibilitychange', onVis); addEventListener('blur', onBlur); addEventListener('keydown', onKey, true); addEventListener('keyup', onKey, true);
   function warnScreen(qi) {
     clearInterval(tm); offen = false;
     const n = warnOf(v.code);
@@ -803,13 +804,12 @@ async function play(ctx, v, r) {
       h('small', {}, L(`Verwarnung ${n} von 3`, `Warning ${n} of 3`)),
       h('span', { class: 'dx-wn' }, [1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' }))),
       h('h3', {}, L('Mögliches Schummeln erkannt', 'Possible cheating detected')),
-      h('p', {}, n >= 2
-        ? L('Du hast BWL Max schon zum zweiten Mal während einer Frage verlassen. Die Frage wird ersetzt. Beim dritten Mal ist das ganze Duell verloren.', 'You left BWL Max during a question for the second time. The question gets replaced. The third time, you lose the whole duel.')
-        : L('Du hast BWL Max während einer Frage verlassen. Diese Frage wird ersetzt – du bekommst eine neue mit voller Zeit. Beim dritten Mal ist das ganze Duell verloren.', 'You left BWL Max during a question. This question gets replaced – you get a new one with full time. The third time, you lose the whole duel.')),
+      h('p', {}, (grund === 'foto' ? L('Du hast während einer Frage ein Bildschirmfoto versucht. ', 'You tried to take a screenshot during a question. ') : grund === 'fenster' ? L('Du hast während einer Frage in ein anderes Fenster geklickt. ', 'You clicked into another window during a question. ') : L('Du hast BWL Max während einer Frage verlassen. ', 'You left BWL Max during a question. '))
+        + L('Die Frage wird ersetzt – du bekommst eine neue mit voller Zeit. Beim dritten Mal ist das ganze Duell verloren.', 'It gets replaced – you get a new one with full time. The third time, you lose the whole duel.')),
       btn));
   }
   async function disq() {
-    ende = true; document.removeEventListener('visibilitychange', onVis);
+    ende = true; weg();
     box.replaceChildren(h('div', { class: 'dx-warn', role: 'alert' }, h('span', { class: 'dx-wi', html: ico('alert') }), h('small', {}, L('Verwarnung 3 von 3', 'Warning 3 of 3')), h('span', { class: 'dx-wn' }, [1, 2, 3].map(() => h('i', { class: 'on' }))),
       h('h3', {}, L('Disqualifiziert', 'Disqualified')), h('p', {}, L('Du hast die Seite dreimal während einer Frage verlassen. Dieses Duell ist verloren.', 'You left the page three times during a question. This duel is lost.')), h('span', { class: 'dx-spin' })));
     track('Duell', 'Disqualifiziert');
@@ -852,7 +852,7 @@ async function play(ctx, v, r) {
     }
   };
   async function submit() {
-    ende = true; document.removeEventListener('visibilitychange', onVis);
+    ende = true; weg();
     box.replaceChildren(h('div', { class: 'dx-load' }, h('span', { class: 'dx-spin' }), L('Wird gewertet …', 'Scoring …')));
     try {
       const nv = await call('antwort', { code: v.code, tok: store()[v.code]?.tok, r, a: ans, ers: Object.keys(ers).length ? ers : undefined, v: warnOf(v.code) });

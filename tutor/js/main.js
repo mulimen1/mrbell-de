@@ -70,7 +70,7 @@ function initLanding() {
   $$('#landing [data-face]').forEach(el => face(el));
   // Tagesduell auf der Startseite: deine Figur gegen den Herausforderer des Tages; Knopf öffnet das Tagesduell direkt (erst laden, wenn der Abschnitt in Sicht kommt)
   { const lpd = $('#landing .lpd'); if (lpd) { const io = new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
-    Promise.all([import('./duellkern.js'), import('./fdt.js')]).then(async ([K, F]) => { const me = await K.myFigNow(), g = F.tagesGegner(); const nm = lpd.querySelector('[data-dname]'); if (nm) nm.textContent = g.n; lpd.querySelectorAll('[data-dfig]').forEach(el => { const id = el.dataset.dfig; K.figFace(el, id === 'me' ? me : g.f, { follow: id === 'me' }).set(id === 'me' ? 'smug' : 'idle'); }); }).catch(() => {}); }, { rootMargin: '300px' }); io.observe(lpd); }
+    Promise.all([import('./duellkern.js'), import('./fdt.js'), import('./crewfig.js')]).then(async ([K, F, C]) => { const me = await K.myFigNow(), g = F.tagesGegner(); const nm = lpd.querySelector('[data-dname]'); if (nm) nm.textContent = g.n; lpd.querySelectorAll('[data-dfig]').forEach(el => { if (el.dataset.dfig === 'me') K.figFace(el, me, { follow: true }).set('smug'); else C.crewFace(el, g.id, { sofort: true }); }); }).catch(() => {}); }, { rootMargin: '300px' }); io.observe(lpd); }
     const tb = $('#landing [data-tdu]'); if (tb) tb.addEventListener('click', e => { e.preventDefault(); try { window.BM && window.BM.track('Startseite: Tagesduell', ''); } catch (x) {} import('./fdt.js').then(F => F.openTagesquiz()); }); }
   // Max-Assistent ein-/ausblenden (Fußzeile)
   const foot = $('#landing footer.foot div:last-child');

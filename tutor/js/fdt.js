@@ -126,9 +126,8 @@ const CSS = `
 .td-ob.dim{opacity:.55}
 .td-ob.has-badge{padding-right:96px}
 .td-bd{position:absolute;top:50%;display:grid;place-items:center;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:#fff;border:2px solid #8b6cff;box-shadow:0 6px 14px -8px rgba(40,20,120,.6);animation:tdpop .35s cubic-bezier(.16,1,.3,1) both}
-.td-bd.me{right:10px;border-color:#5b3fc4}.td-bd.op{right:52px;border-color:#f59e0b}
+.td-bd.me{right:10px;border-color:#5b3fc4}.td-bd.op{right:10px;border-color:#f59e0b}
 .td-bd > div{width:34px;height:34px}
-.td-ob .td-bd.op:only-of-type{right:10px}
 @keyframes tdpop{from{transform:scale(.3);opacity:0}}
 .td-fb{display:grid;gap:10px}
 .td-vd{display:flex;flex-wrap:wrap;gap:8px}
@@ -158,7 +157,115 @@ const CSS = `
 :root[data-theme="dark"] .td-ob.ok{background:#0f2a1a}:root[data-theme="dark"] .td-ob.no{background:#2a1212}
 :root[data-theme="dark"] .td-prize{background:linear-gradient(110deg,#3a2c08,#4a3409);border-color:#7a5a14;color:#ffe7a8}
 :root[data-theme="dark"] .td-bd{background:#1b1a22}
-.h5-mod.td-mod{width:min(640px,100%)}
+.h5-mod.td-mod{width:min(660px,100%)}
+.td-h .td-ton{margin-left:auto}
+.td-ton{all:unset;cursor:pointer;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--panel2,#f1eefb);color:#5b3fc4}
+.td-ton svg{width:18px;height:18px}
+.h5-mod .td-h{padding-right:44px}
+.td-sb{position:relative;overflow:hidden;isolation:isolate}
+.td-sb::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.12) 25%,transparent 30% 70%,rgba(255,255,255,.1) 75%,transparent 80%);animation:tdrot 14s linear infinite}
+@keyframes tdrot{to{transform:rotate(360deg)}}
+.td.gross .td-sb{padding:22px 12px 16px}
+.td.gross .td-f{width:122px}
+.td-f{transition:width .45s cubic-bezier(.16,1,.3,1)}
+.td-vs{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#ffe066,#ff9a1f);color:#3b1600;font:900 17px/1 var(--sans);border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 0 rgba(255,210,63,.6);animation:tdvs 2s ease-in-out infinite}
+@keyframes tdvs{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.55);transform:scale(1)}50%{box-shadow:0 0 0 12px rgba(255,210,63,0);transform:scale(1.07)}}
+.td-blitz{position:absolute;top:50%;width:26px;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,transparent,#ffe066);opacity:0}
+.td-blitz.l{right:100%}.td-blitz.r{left:100%;transform:scaleX(-1)}
+.td.gross .td-blitz{animation:tdblitz 2s ease-in-out infinite}
+@keyframes tdblitz{0%,60%,100%{opacity:0;width:6px}70%{opacity:1;width:34px}85%{opacity:.4}}
+.td:not(.gross) .td-vs{display:none}
+.td.gross .td-sc{display:none}
+.td-sc span{display:inline-block}
+.td-sc span.bump{animation:tdbump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tdbump{40%{transform:scale(1.45);color:#ffe066}}
+.td-bub{position:relative;justify-self:end;max-width:min(420px,92%);margin-top:-2px;padding:11px 15px;border-radius:16px 4px 16px 16px;background:#fff;border:2px solid #1a181c;color:#1a181c;font:650 14.5px/1.4 var(--sans);box-shadow:0 10px 22px -16px rgba(20,10,60,.6);min-height:20px}
+.td-bub::before{content:"";position:absolute;right:28px;top:-10px;width:16px;height:16px;background:#fff;border-left:2px solid #1a181c;border-top:2px solid #1a181c;transform:rotate(45deg)}
+.td-bub b{margin-right:6px;color:#5b3fc4;font-weight:850}
+.td-in{justify-items:stretch}
+.td-in h3{margin-top:4px}
+.td-rds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.td-rk{position:relative;overflow:hidden;display:grid;gap:2px;padding:12px 14px 14px;border-radius:18px;color:#fff;background:linear-gradient(150deg,var(--c),var(--c2));box-shadow:0 12px 22px -16px var(--c2);animation:tdrk .5s cubic-bezier(.16,1,.3,1) calc(var(--i) * 90ms + 150ms) both}
+.td-rk::after{content:"";position:absolute;right:-22px;bottom:-30px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12)}
+.td-rk small{font:750 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.td-rk b{font:900 30px/1 var(--sans)}
+.td-rk span{font:700 13px/1.3 var(--sans)}
+@keyframes tdrk{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.td-prize{display:flex;align-items:center;gap:14px}
+.td-prize > span:last-child{display:grid;gap:2px}
+.td-prize b{font:850 15px/1.25 var(--sans)}
+.td-prize small{font:600 12.5px/1.35 var(--sans);opacity:.85}
+.td-reel{display:flex;gap:4px;padding:5px;border-radius:12px;background:#1d3aa6;flex:none}
+.td-reel i{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:#fff;overflow:hidden}
+.td-reel img{width:32px;height:32px;object-fit:contain}
+.td-reel.roll img{animation:tdroll .4s ease-in-out}
+.td-reel.roll i:nth-child(2) img{animation-delay:.06s}.td-reel.roll i:nth-child(3) img{animation-delay:.12s}
+@keyframes tdroll{0%{transform:none}45%{transform:translateY(-130%);opacity:.2}55%{transform:translateY(130%);opacity:.2}100%{transform:none}}
+.td-go.gross{width:100%;height:60px;font-size:18px;position:relative;overflow:hidden}
+.td-go.gross::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:tdshine 2.6s ease-in-out infinite}
+@keyframes tdshine{0%,55%{left:-40%}100%{left:130%}}
+.td.splash .td-b{opacity:0}
+.td-spl{position:absolute;left:18px;right:18px;bottom:18px;top:auto;min-height:190px;display:grid;place-content:center;justify-items:center;gap:6px;border-radius:22px;color:#fff;background:linear-gradient(140deg,var(--c),var(--c2));box-shadow:0 20px 40px -24px var(--c2);animation:tdspl .5s cubic-bezier(.16,1,.3,1) both;z-index:5;text-align:center}
+.td-spl small{font:800 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.td-spl b{font:900 clamp(26px,5vw,36px)/1.1 var(--sans);letter-spacing:-.03em;padding:0 12px;animation:tdsplb .6s cubic-bezier(.3,1.5,.5,1) .1s both}
+.td-spl span{padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.2);font:800 14px/1 var(--sans)}
+.td-spl.aus{animation:tdsplo .3s ease-in forwards}
+@keyframes tdspl{from{opacity:0;transform:scale(.85) rotate(-2deg)}}
+@keyframes tdsplb{from{opacity:0;transform:translateY(16px) scale(.8)}}
+@keyframes tdsplo{to{opacity:0;transform:scale(1.06)}}
+.td-sek{font-variant-numeric:tabular-nums;font-weight:800}
+.td-sek.hot{color:#dc2626;animation:tdpuls .5s ease-in-out infinite alternate}
+.td-time.hot{animation:tdpuls .5s ease-in-out infinite alternate}
+@keyframes tdpuls{to{transform:scale(1.04)}}
+.td-ob{animation:tdob .4s cubic-bezier(.16,1,.3,1) calc(var(--i) * 70ms) both}
+@keyframes tdob{from{opacity:0;transform:translateY(10px)}}
+.td-ob.no{animation:tdshake .4s}
+@keyframes tdshake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.td-ob.ok{animation:tdokp .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tdokp{40%{transform:scale(1.03)}}
+.td-denkt{display:flex;align-items:center;gap:10px;justify-content:center;font:700 13px/1.2 var(--sans);color:var(--mute);opacity:0;height:0;overflow:hidden;transition:opacity .2s}
+.td-denkt.an{opacity:1;height:22px}
+.td-denkt span{display:flex;gap:4px}
+.td-denkt i{width:7px;height:7px;border-radius:50%;background:#f59e0b;animation:tddot 1s ease-in-out infinite}
+.td-denkt i:nth-child(2){animation-delay:.15s}.td-denkt i:nth-child(3){animation-delay:.3s}
+@keyframes tddot{50%{transform:translateY(-5px);opacity:.5}}
+.td-wn{display:flex;gap:6px}.td-wn i{width:30px;height:8px;border-radius:999px;background:var(--line)}.td-wn i.on{background:#dc2626}
+.td-bd.op.two{right:52px!important}
+.td.ende.sieg .td-sb{background:radial-gradient(120% 120% at 50% 0%,#4ade80 0%,#16a34a 45%,#0f5a2c 100%)}
+.td.ende.nied .td-sb{background:radial-gradient(120% 120% at 50% 0%,#8b6cff 0%,#4c2fc4 48%,#1f1255 100%)}
+.td-end h3{animation:tdsplb .6s cubic-bezier(.3,1.5,.5,1) both}
+/* Karte oben rechts auf Heute */
+.tk{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:var(--h5-r,26px);color:#fff;cursor:pointer;background:radial-gradient(130% 90% at 50% 0%,#8b6cff 0%,#5636d6 45%,#24146a 100%);box-shadow:0 22px 44px -26px rgba(40,20,120,.8);transition:transform .18s;outline:none}
+.tk:hover,.tk:focus-visible{transform:translateY(-3px)}
+.tk::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent 0 20%,rgba(255,255,255,.1) 25%,transparent 30% 70%,rgba(255,255,255,.08) 75%,transparent 80%);animation:tdrot 16s linear infinite}
+.tk::after{content:"";position:absolute;right:-90px;bottom:-110px;width:260px;height:260px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(255,214,90,.3),transparent)}
+.tk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tk-eye{display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.tk-eye i{position:relative;width:8px;height:8px;border-radius:50%;background:#4ade80}
+.tk-eye i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #4ade80;animation:tkpuls 1.8s ease-out infinite}
+@keyframes tkpuls{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.tk-st{display:inline-flex;padding:5px 8px;border-radius:999px;background:rgba(0,0,0,.22)}
+.tk-st span{display:inline-flex;gap:2px}
+.tk-st i{width:12px;height:12px;background:rgba(255,255,255,.3);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.tk-st i.on{background:#ffd23f}
+.tk{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E")}
+.tk-stage{position:relative;display:grid;place-items:center;margin:-4px 0 -6px}
+.tk-f{width:150px}
+.tk-bub{position:absolute;left:-4px;top:6px;max-width:58%;padding:7px 10px;border-radius:12px 12px 12px 3px;background:#fff;color:#1a181c;border:2px solid #1a181c;font:700 11.5px/1.3 var(--sans);transform:rotate(-3deg);box-shadow:0 8px 16px -10px rgba(0,0,0,.6);animation:tkbub 4s ease-in-out infinite}
+@keyframes tkbub{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
+.tk-n{display:grid;gap:3px;text-align:center}
+.tk-n b{font:900 22px/1.1 var(--sans);letter-spacing:-.02em}
+.tk-n small{font:600 12.5px/1.3 var(--sans);color:rgba(255,255,255,.82)}
+.tk-pz{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font:750 12.5px/1.25 var(--sans)}
+.tk-pz svg{width:34px;height:34px;flex:none}
+.tk-go{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 16px/1 var(--sans);box-shadow:0 14px 24px -14px rgba(245,158,11,.9),inset 0 -3px 0 rgba(0,0,0,.1)}
+.tk-go .ico{width:17px;height:17px}
+.tk-go::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:tdshine 3s ease-in-out infinite}
+.tk-go.ghost{color:#fff;background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.3)}
+.tk-go.ghost::after{display:none}
+@media (max-width:760px){.tk{display:grid;grid-template-columns:110px 1fr;grid-template-areas:"top top" "stage n" "stage pz" "go go";align-items:center;gap:8px 12px;padding:16px}.tk-top{grid-area:top}.tk-stage{grid-area:stage;margin:0}.tk-f{width:110px}.tk-n{grid-area:n;text-align:left}.tk-pz{grid-area:pz}.tk-go{grid-area:go}.tk-bub{display:none}}
+@media (max-width:600px){.td.gross .td-f{width:92px}.td-rds{grid-template-columns:1fr;gap:6px}.td-rk{grid-template-columns:auto auto 1fr;align-items:center;gap:10px;padding:10px 14px}.td-rk b{font-size:22px}.td-rk span{font-size:13.5px}.td-bub{font-size:13.5px}.td-reel i{width:34px;height:34px}.td-reel img{width:28px;height:28px}}
+@media (prefers-reduced-motion:reduce){.td-sb::before,.tk::before,.tk-go::after,.td-go.gross::after{animation:none}}
 @media (max-width:600px){.td{padding:14px;gap:12px}.td-f{width:62px}.td-sc{font-size:30px}.td-q{font-size:16px;padding:14px}.td-ob{font-size:14.5px}.td-go{width:100%}.td-dots{gap:5px}.td-dots i{width:7px;height:7px}}
 @media (prefers-reduced-motion:reduce){.td *{animation:none!important;transition:none!important}}
 `;
@@ -179,6 +286,8 @@ export function tagesStatus() {
 function serie() { const d = ls.get('bm.fdtTage', []) || []; let n = 0; const x = new Date(); if (!d.includes(dkey(x))) x.setDate(x.getDate() - 1); while (d.includes(dkey(x))) { n++; x.setDate(x.getDate() - 1); } return n; }
 
 // ---------- Das Spiel ----------
+const REEL = ['krone2', 'kopfhoerer2', 'g-herz', 'cowboy', 'g-pilot', 'zylinder', 'muetze2', 'doktorhut2', 'katze', 'g-stern', 'wikinger', 'partyhut', 'n-kette', 'g-ski'].map(f => '/tutor/img/wd/' + f + '.webp?v=1');
+const RFARBE = [['#7c5cf0', '#4c2fc4'], ['#2f6fd6', '#1d4fa8'], ['#e8772e', '#c2410c']];
 export function frageDesTages() {
   css();
   const slot = h('div', { class: 'fdt-slot' });
@@ -194,141 +303,185 @@ export function frageDesTages() {
     const save = () => { ls.set(ST, s); };
     const opOk = gegnerRichtig(tag, g);
     const meFig = await myFigNow();
+    const [{ crewFace, SPRUCH }, TON] = await Promise.all([import('./crewfig.js'), import('./quizton.js')]);
     const frage = i => { const e = s.e[i]; return e != null && reserve[e] ? reserve[e].q : plan[Math.floor(i / Q)].fr[i % Q]; };
     const reihe = (q, i) => q[1].map((o, k) => ({ o, k: hash(tag + ':' + i + ':' + o + k) })).sort((a, b) => a.k - b.k).map(x => x.o);
-    // Antwort des Gegners: richtig oder eine feste falsche
     const opWahl = (q, i) => { if (opOk[i]) return q[1][0]; const f = q[1].slice(1); return f[hash(tag + g.id + i) % f.length]; };
     const meOk = i => s.a[i] != null && s.a[i] === frage(i)[1][0];
     const punkte = () => { let me = 0, op = 0; for (let i = 0; i < s.a.length; i++) { if (meOk(i)) me++; if (opOk[i]) op++; } return { me, op }; };
 
-    // Anzeigetafel: Du gegen den Herausforderer, Punkte, Runde x/3, Punkte je Frage
-    const meF = h('div', { class: 'td-f' }), opF = h('div', { class: 'td-f' });
+    // ----- Bühne: du gegen den Herausforderer -----
+    const meF = h('div', { class: 'td-f' }), opF = h('div', { class: 'td-f td-cf' });
     const dMe = h('div', { class: 'td-dots' }), dOp = h('div', { class: 'td-dots' });
     const scMe = h('span', {}, '0'), scOp = h('span', {}, '0'), rd = h('span', { class: 'td-rd' });
+    const vs = h('span', { class: 'td-vs' }, h('i', { class: 'td-blitz l' }), 'VS', h('i', { class: 'td-blitz r' }));
     const tafel = h('div', { class: 'td-sb' },
       h('div', { class: 'td-p me' }, meF, h('b', {}, L('Du', 'You')), dMe),
-      h('div', { class: 'td-mid' }, rd, h('div', { class: 'td-sc' }, scMe, h('i', {}, ':'), scOp), sterne(g.st)),
-      h('div', { class: 'td-p' }, opF, h('b', {}, g.n), dOp));
-    const fMe = figFace(meF, meFig, { follow: true }), fOp = figFace(opF, g.f, {});
+      h('div', { class: 'td-mid' }, rd, h('div', { class: 'td-sc' }, scMe, h('i', {}, ':'), scOp), vs, sterne(g.st)),
+      h('div', { class: 'td-p op' }, opF, h('b', {}, g.n), dOp));
+    const fMe = figFace(meF, meFig, { follow: true }), fOp = crewFace(opF, g.id, { sofort: true });
+    let altP = { me: -1, op: -1 };
     const malTafel = (cur = -1) => {
-      const p = punkte(); scMe.textContent = String(p.me); scOp.textContent = String(p.op);
+      const p = punkte();
+      if (p.me !== altP.me) { scMe.textContent = String(p.me); if (altP.me >= 0) { scMe.classList.remove('bump'); void scMe.offsetWidth; scMe.classList.add('bump'); } }
+      if (p.op !== altP.op) { scOp.textContent = String(p.op); if (altP.op >= 0) { scOp.classList.remove('bump'); void scOp.offsetWidth; scOp.classList.add('bump'); } }
+      altP = p;
       const dots = (el, ok) => el.replaceChildren(...[0, 1, 2].map(r => h('span', {}, [0, 1, 2].map(k => { const i = r * Q + k; return h('i', { class: i < s.a.length ? (ok(i) ? 'ok' : 'no') : i === cur ? 'cur' : '' }); }))));
       dots(dMe, meOk); dots(dOp, i => opOk[i]);
       const r = Math.min(R, Math.floor((s.fertig ? N - 1 : cur >= 0 ? cur : Math.max(0, s.a.length - 1)) / Q) + 1);
-      rd.textContent = s.fertig ? L('Endstand', 'Final') : s.a.length || cur >= 0 ? L(`Runde ${r}/${R}`, `Round ${r}/${R}`) : L(`${R} Runden`, `${R} rounds`);
+      rd.textContent = s.fertig ? L('Endstand', 'Final') : s.a.length || cur >= 0 ? L(`Runde ${r}/${R}`, `Round ${r}/${R}`) : L('Heute', 'Today');
     };
     const body = h('div', { class: 'td-b' });
+    const ton = TON.tonKnopf('td-ton');
     const card = h('section', { class: 'td' },
-      h('div', { class: 'td-h' }, h('span', { html: ico('trophy') }), L('Tagesduell', 'Daily duel'), h('button', { class: 'td-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i')),
+      h('div', { class: 'td-h' }, h('span', { html: ico('trophy') }), L('Tagesduell', 'Daily duel'), h('button', { class: 'td-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i'), ton),
       tafel, body);
     ['copy', 'cut', 'contextmenu'].forEach(t => card.addEventListener(t, e => { if (!e.target.closest('details')) e.preventDefault(); }));   // Fragen nicht in eine KI kopieren
-    const zeige = el => { if (body.firstChild && !reduce()) el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.16,1,.3,1)' }); body.replaceChildren(el); };
-
-    // Kleine Figuren, die auf die gewählte Antwort springen (werden pro Frage nur umgehängt)
+    const zeige = (el, art = 'auf') => { if (body.firstChild && !reduce()) el.animate(art === 'seite' ? [{ opacity: 0, transform: 'translateX(28px)' }, { opacity: 1, transform: 'none' }] : [{ opacity: 0, transform: 'translateY(12px) scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.16,1,.3,1)' }); body.replaceChildren(el); };
+    const musikAn = () => { ton.dataset.laeuft = '1'; TON.start(); };
+    const musikAus = () => { ton.dataset.laeuft = ''; TON.stop(); TON.setSpannung(false); };
+    // Kleine Figuren, die auf die gewählten Antworten springen
     const bMe = h('span', { class: 'td-bd me', title: L('Deine Antwort', 'Your answer') }, h('div')), bOp = h('span', { class: 'td-bd op', title: L(`Antwort von ${g.n}`, `${g.n}’s answer`) }, h('div'));
-    figFace(bMe.firstChild, meFig, {}); figFace(bOp.firstChild, g.f, {});
+    figFace(bMe.firstChild, meFig, {}); crewFace(bOp.firstChild, g.id, { klein: true });
 
     // ----- Einstieg -----
     function intro() {
-      malTafel(); fOp.set('smug');
-      const n0 = serie();
+      card.classList.add('gross'); malTafel(); fOp.set('smug'); fMe.set('idle');
+      const sp = (SPRUCH[g.id] || [''])[tagNr(tag) % (SPRUCH[g.id] || ['']).length];
+      const bub = h('div', { class: 'td-bub' }, h('b', {}, g.n + ':'), h('span', {}));
+      const reel = h('span', { class: 'td-reel', 'aria-hidden': 'true' }, ...[0, 1, 2].map(k => h('i', {}, h('img', { src: REEL[(tagNr(tag) + k * 3) % REEL.length], alt: '', decoding: 'async' }))));
+      const go = h('button', { class: 'td-go gross', type: 'button', onclick: () => { tr('Tagesduell', 'Start ' + g.id); merkeThemen(tag, plan.map(x => x.t.t)); save(); card.classList.remove('gross'); musikAn(); TON.sfx('runde'); los(); } }, L('Duell annehmen', 'Accept the duel'), h('span', { html: ico('right') }));
       zeige(h('div', { class: 'td-in' },
-        h('h3', {}, h('em', {}, g.n), L(' fordert dich heraus', ' challenges you')),
-        h('p', {}, g.r + ' · ' + L(`${R} Runden à ${Q} Klausurfragen, jede mit Zeitlimit. Nach jeder Antwort siehst du, was ${g.n} getippt hat.`, `${R} rounds of ${Q} exam questions, each timed. After every answer you see what ${g.n} picked.`)),
-        h('div', { class: 'td-meta' }, h('span', { class: 'td-chip str' }, sterne(g.st), staerkeWort(g.st)), ...plan.map((x, k) => h('span', { class: 'td-chip' }, `${k + 1} · ${x.t.n}`))),
-        h('div', { class: 'td-prize', html: SLOT_SVG + `<span>${L('Gewinnst du, drehst du am Automaten – je mehr richtig, desto seltener das Accessoire.', 'Win and you spin the machine – the more you get right, the rarer the item.')}</span>` }),
-        h('button', { class: 'td-go', type: 'button', onclick: () => { tr('Tagesduell', 'Start ' + g.id); merkeThemen(tag, plan.map(x => x.t.t)); save(); los(); } }, L('Duell annehmen', 'Accept the duel'), h('span', { html: ico('right') })),
-        n0 >= 2 ? h('small', { class: 'td-lk', style: { color: 'var(--mute)' } }, L(`${n0} Tage in Folge gespielt`, `${n0}-day streak`)) : null));
+        bub,
+        h('h3', {}, L('Heute: 3 Runden gegen ', 'Today: 3 rounds vs '), h('em', {}, g.n)),
+        h('p', {}, g.r + ' · ' + L(`${staerkeWort(g.st)}. Je 3 Klausurfragen mit Zeitlimit – nach jeder Antwort siehst du, was ${g.n} getippt hat.`, `${staerkeWort(g.st)}. 3 timed exam questions per round – after each answer you see what ${g.n} picked.`)),
+        h('div', { class: 'td-rds' }, plan.map((x, k) => h('div', { class: 'td-rk', style: { '--c': RFARBE[k][0], '--c2': RFARBE[k][1], '--i': k } }, h('small', {}, L('Runde', 'Round')), h('b', {}, String(k + 1)), h('span', {}, x.t.n)))),
+        h('div', { class: 'td-prize' }, reel, h('span', {}, h('b', {}, L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin on the machine')), h('small', {}, L('Je mehr du richtig hast, desto seltener das Accessoire.', 'The more you get right, the rarer the item.')))),
+        go));
+      // Spruch wird getippt
+      const ziel = bub.lastChild; let k = 0; const tip = () => { if (!bub.isConnected && k) return; ziel.textContent = '„' + sp.slice(0, k) + (k < sp.length ? '' : '“'); if (k++ < sp.length) setTimeout(tip, reduce() ? 0 : 28); };
+      setTimeout(tip, 450);
+      // Walzen laufen
+      let n = 0; const imgs = reel.querySelectorAll('img'); const tR = setInterval(() => { if (!reel.isConnected) return clearInterval(tR); if (document.hidden) return; reel.classList.remove('roll'); void reel.offsetWidth; reel.classList.add('roll'); setTimeout(() => { n++; imgs.forEach((im, j) => { im.src = REEL[(tagNr(tag) + n + j * 3) % REEL.length]; }); }, 200); }, 1800);
     }
 
-    // ----- Fair Play: Seite verlassen während einer offenen Frage -----
+    // ----- Fair Play: Seite verlassen, in ein anderes Fenster klicken oder Bildschirmfoto-Taste, während eine Frage offen ist -----
     let offen = false, tm = 0, ende = false;
+    const verwarnen = grund => { if (!offen) return; offen = false; clearInterval(tm); s.w = (s.w || 0) + 1; s.pend = 1; s.wg = grund; save(); tr('Tagesduell', 'Verwarnung ' + s.w + ' ' + grund); };
     const onVis = () => {
-      if (ende || !slot.isConnected) { document.removeEventListener('visibilitychange', onVis); return; }
-      if (document.visibilityState === 'hidden') { if (!offen) return; offen = false; clearInterval(tm); s.w = (s.w || 0) + 1; s.pend = 1; save(); tr('Tagesduell', 'Verwarnung ' + s.w); }
+      if (ende || !slot.isConnected) { weg(); return; }
+      if (document.visibilityState === 'hidden') verwarnen('tab');
       else if (s.pend) warn();
     };
-    document.addEventListener('visibilitychange', onVis);
+    const onBlur = () => { if (ende || !slot.isConnected) { weg(); return; } if (offen) { verwarnen('fenster'); warn(); } };
+    const onKey = e => { if (!offen) return; const k = e.key || ''; if (k === 'PrintScreen' || (e.metaKey && e.shiftKey && /^[345#$%]$/.test(k))) { verwarnen('foto'); warn(); } };
+    const weg = () => { document.removeEventListener('visibilitychange', onVis); removeEventListener('blur', onBlur); removeEventListener('keydown', onKey, true); removeEventListener('keyup', onKey, true); };
+    document.addEventListener('visibilitychange', onVis); addEventListener('blur', onBlur); addEventListener('keydown', onKey, true); addEventListener('keyup', onKey, true);
     function warn() {
-      clearInterval(tm); offen = false;
+      clearInterval(tm); offen = false; TON.setSpannung(false);
       const n = s.w || 0, i = s.a.length;
       if (n >= 3) { s.dq = 1; s.pend = 0; save(); return ergebnis(); }
+      TON.sfx('falsch');
       const go = h('button', { class: 'td-go purple', type: 'button', onclick: () => {
         const benutzt = new Set(Object.values(s.e)); const k = reserve.findIndex((_, j) => !benutzt.has(j));
         if (k < 0) { s.a.push(null); s.pend = 0; s.q0 = null; save(); return weiter(); }   // keine Ersatzfrage mehr: zählt als falsch
         s.e[i] = k; s.pend = 0; s.q0 = { i, t: Date.now() }; save(); frageZeigen(i);
       } }, L('Ersatzfrage starten', 'Start replacement question'), h('span', { html: ico('right') }));
-      fMe.set('sad');
+      fMe.set('sad'); fOp.set('smug');
+      const was = s.wg === 'foto' ? L('Du hast während einer Frage ein Bildschirmfoto versucht.', 'You tried to take a screenshot during a question.') : s.wg === 'fenster' ? L('Du hast während einer Frage in ein anderes Fenster geklickt.', 'You clicked into another window during a question.') : L('Du hast BWL Max während einer Frage verlassen.', 'You left BWL Max during a question.');
       zeige(h('div', { class: 'td-warn', role: 'alert' }, h('span', { class: 'wi', html: ico('alert') }), h('small', {}, L(`Verwarnung ${n} von 3`, `Warning ${n} of 3`)),
+        h('span', { class: 'td-wn' }, [1, 2, 3].map(k => h('i', { class: k <= n ? 'on' : '' }))),
         h('h3', {}, L('Mögliches Schummeln erkannt', 'Possible cheating detected')),
-        h('p', {}, L('Du hast BWL Max während einer Frage verlassen. Die Frage wird ersetzt – du bekommst eine neue mit voller Zeit. Beim dritten Mal ist das Duell verloren.', 'You left BWL Max during a question. It gets replaced – you get a new one with full time. The third time, you lose the duel.')), go));
+        h('p', {}, was + ' ' + L('Die Frage wird ersetzt – du bekommst eine neue mit voller Zeit. Beim dritten Mal ist das Duell verloren.', 'It gets replaced – you get a new one with full time. The third time, you lose the duel.')), go));
+    }
+
+    // ----- Runden-Einblendung -----
+    function splash(r, weiterFn) {
+      const t = plan[r].t, p = punkte();
+      card.classList.add('splash');
+      const el = h('div', { class: 'td-spl', style: { '--c': RFARBE[r][0], '--c2': RFARBE[r][1] } }, h('small', {}, L(`Runde ${r + 1} von ${R}`, `Round ${r + 1} of ${R}`)), h('b', {}, t.n), r ? h('span', {}, `${p.me} : ${p.op}`) : h('span', {}, L('Los geht’s', 'Let’s go')));
+      card.append(el); TON.sfx('runde');
+      setTimeout(() => { el.classList.add('aus'); card.classList.remove('splash'); setTimeout(() => el.remove(), 300); weiterFn(); }, reduce() ? 300 : 1250);
     }
 
     // ----- Fragen -----
-    function los() { if (s.fertig) return ergebnis(); if (s.pend) return warn(); if (s.a.length >= N) return ergebnis(); frageZeigen(s.a.length); }
+    function los() { if (s.fertig) return ergebnis(); if (s.pend) return warn(); if (s.a.length >= N) return ergebnis(); const i = s.a.length; if (i % Q === 0 && !s.q0) splash(i / Q, () => frageZeigen(i)); else frageZeigen(i); }
     function frageZeigen(i) {
       const q = frage(i), [text, , erkl] = q, opts = reihe(q, i), richtig = q[1][0], sek = sekFuer(text, q[1]);
       if (!(s.q0 && s.q0.i === i)) { s.q0 = { i, t: Date.now() }; save(); }
+      musikAn(); TON.setSpannung(false);
       malTafel(i); fMe.set('idle'); fOp.set('idle');
-      const bar = h('b'), num = h('span', {}, String(sek));
+      const bar = h('b'), num = h('span', { class: 'td-sek' }, String(sek));
       const zeit = h('div', { class: 'td-time', role: 'timer' }, bar);
       const fuss = h('div', { class: 'td-fb' });
+      const denkt = h('div', { class: 'td-denkt' }, h('span', {}, h('i'), h('i'), h('i')), L(`${g.n} hat schon getippt …`, `${g.n} has already answered …`));
       let fertig = false;
-      const knoepfe = opts.map((o, k) => h('button', { class: 'td-ob', type: 'button', 'data-v': o, onclick: e => antwort(o, e.currentTarget) }, h('span', { class: 'k' }, 'ABCD'[k]), h('span', {}, o)));
+      const knoepfe = opts.map((o, k) => h('button', { class: 'td-ob', type: 'button', 'data-v': o, style: { '--i': k }, onclick: e => antwort(o, e.currentTarget) }, h('span', { class: 'k' }, 'ABCD'[k]), h('span', {}, o)));
       const r = Math.floor(i / Q), rt = (s.e[i] != null && reserve[s.e[i]] ? reserve[s.e[i]].t : plan[r].t);
       zeige(h('div', { class: 'td-b' },
-        h('div', { class: 'td-qh' }, h('span', {}, L(`Runde ${r + 1}/${R} · ${rt.n}`, `Round ${r + 1}/${R} · ${rt.n}`) + (s.e[i] != null ? L(' · Ersatzfrage', ' · replacement') : '')), num),
-        h('p', { class: 'td-q' }, text), zeit, h('div', { class: 'td-o' }, knoepfe), fuss));
+        h('div', { class: 'td-qh' }, h('span', {}, L(`Frage ${i % Q + 1}/${Q} · ${rt.n}`, `Question ${i % Q + 1}/${Q} · ${rt.n}`) + (s.e[i] != null ? L(' · Ersatzfrage', ' · replacement') : '')), num),
+        h('p', { class: 'td-q' }, text), zeit, h('div', { class: 'td-o' }, knoepfe), denkt, fuss), i % Q ? 'seite' : 'auf');
       function antwort(o, btn) {
-        if (fertig) return; fertig = true; offen = false; clearInterval(tm); zeit.classList.add('aus');
+        if (fertig) return; fertig = true; offen = false; clearInterval(tm); zeit.classList.add('aus'); TON.setSpannung(false);
         const ok = o === richtig, ow = opWahl(q, i), ook = opOk[i];
-        knoepfe.forEach(b => { b.disabled = true; const v = b.dataset.v; if (v === richtig) b.classList.add('ok'); else if (b === btn) b.classList.add('no'); else if (v !== ow) b.classList.add('dim'); });
-        // Figuren auf die Antworten: deine und die des Gegners
-        const bo = knoepfe.find(b => b.dataset.v === ow);
-        if (btn) { btn.classList.add('has-badge'); btn.appendChild(bMe); }
-        if (bo) { bo.classList.add('has-badge'); bo.appendChild(bOp); bOp.style.right = bo === btn ? '52px' : '10px'; }
+        knoepfe.forEach(b => { b.disabled = true; if (b.dataset.v === richtig) b.classList.add('ok'); else if (b === btn) b.classList.add('no'); else if (b.dataset.v !== ow) b.classList.add('dim'); });
+        if (btn) { btn.classList.add('has-badge'); btn.appendChild(bMe); bMe.classList.remove('flog'); }
+        TON.sfx(o == null ? 'zeit' : ok ? 'richtig' : 'falsch');
+        if (ok && btn && !reduce()) { const r0 = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); const bu = h('div', { class: 'td-burst', style: { left: (r0.left - cr.left + 30) + 'px', top: (r0.top - cr.top + r0.height / 2) + 'px' } }); for (let j = 0; j < 14; j++) bu.appendChild(h('i', { style: { '--x': (Math.cos(j / 14 * 6.28) * 70) + 'px', '--y': (Math.sin(j / 14 * 6.28) * 50) + 'px', '--r': (j * 40) + 'deg', '--h': j % 6 } })); card.appendChild(bu); setTimeout(() => bu.remove(), 1300); }
         s.a.push(o == null ? null : o); s.q0 = null; save();
-        fMe.pulse(ok ? 'happy' : 'sad', 1200); fOp.pulse(ook ? 'happy' : 'sad', 1200);
+        fMe.pulse(ok ? 'happy' : 'sad', 1400);
         try { navigator.vibrate && navigator.vibrate(ok ? 18 : [30, 40, 30]); } catch (e) {}
-        malTafel();
-        const letzte = s.a.length % Q === 0, p = punkte();
-        fuss.replaceChildren(
-          h('div', { class: 'td-vd' }, h('span', { class: ok ? 'ok' : 'no' }, o == null ? L('Du: Zeit um', 'You: time’s up') : ok ? L('Du: richtig', 'You: correct') : L('Du: falsch', 'You: wrong')), h('span', { class: ook ? 'ok' : 'no' }, `${g.n}: ` + (ook ? L('richtig', 'correct') : L('falsch', 'wrong')))),
-          erkl ? h('details', { class: 'td-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null,
-          letzte ? h('div', { class: 'td-rb' }, h('small', {}, L(`Runde ${s.a.length / Q} vorbei`, `Round ${s.a.length / Q} done`)), h('b', {}, `${p.me} : ${p.op}`), h('span', {}, p.me > p.op ? L('Du führst.', 'You’re ahead.') : p.me < p.op ? L(`${g.n} führt.`, `${g.n} is ahead.`) : L('Gleichstand.', 'Tied.'))) : null,
-          h('button', { class: 'td-go purple', type: 'button', onclick: weiter }, s.a.length >= N ? L('Zum Ergebnis', 'See result') : letzte ? L(`Runde ${s.a.length / Q + 1} starten`, `Start round ${s.a.length / Q + 1}`) : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
+        // Gegner-Antwort: seine Figur fliegt von oben auf seine Wahl
+        denkt.classList.add('an');
+        setTimeout(() => {
+          if (!body.contains(denkt)) return;
+          denkt.remove();
+          const bo = knoepfe.find(b => b.dataset.v === ow);
+          if (bo) { bo.classList.add('has-badge'); bo.appendChild(bOp); bOp.classList.toggle('two', bo === btn);
+            if (!reduce()) { const a0 = opF.getBoundingClientRect(), b0 = bOp.getBoundingClientRect(); bOp.animate([{ transform: `translate(${a0.left + a0.width / 2 - b0.left - b0.width / 2}px,${a0.top + a0.height / 2 - b0.top - b0.height / 2}px) scale(2.2)`, opacity: .2 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1.15)' }); } }
+          TON.sfx('gegner'); fOp.pulse(ook ? 'happy' : 'sad', 1400); malTafel();
+          const letzte = s.a.length % Q === 0, p = punkte();
+          fuss.replaceChildren(
+            h('div', { class: 'td-vd' }, h('span', { class: ok ? 'ok' : 'no' }, o == null ? L('Du: Zeit um', 'You: time’s up') : ok ? L('Du: richtig', 'You: correct') : L('Du: falsch', 'You: wrong')), h('span', { class: ook ? 'ok' : 'no' }, `${g.n}: ` + (ook ? L('richtig', 'correct') : L('falsch', 'wrong')))),
+            erkl ? h('details', { class: 'td-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null,
+            letzte ? h('div', { class: 'td-rb' }, h('small', {}, L(`Runde ${s.a.length / Q} vorbei`, `Round ${s.a.length / Q} done`)), h('b', {}, `${p.me} : ${p.op}`), h('span', {}, p.me > p.op ? L('Du führst.', 'You’re ahead.') : p.me < p.op ? L(`${g.n} führt.`, `${g.n} is ahead.`) : L('Gleichstand.', 'Tied.'))) : null,
+            h('button', { class: 'td-go purple', type: 'button', onclick: weiter }, s.a.length >= N ? L('Zum Ergebnis', 'See result') : letzte ? L(`Runde ${s.a.length / Q + 1} starten`, `Start round ${s.a.length / Q + 1}`) : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
+          fuss.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'ease-out' });
+        }, reduce() ? 0 : 650);
       }
       const tick = () => {
-        if (!slot.isConnected) { clearInterval(tm); return; }
+        if (!slot.isConnected) { clearInterval(tm); musikAus(); weg(); return; }
         const left = Math.max(0, sek - (Date.now() - s.q0.t) / 1000);
-        bar.style.transform = `scaleX(${left / sek})`; num.textContent = String(Math.ceil(left)) + ' s'; zeit.classList.toggle('hot', left <= 5);
+        bar.style.transform = `scaleX(${left / sek})`; num.textContent = String(Math.ceil(left)) + ' s';
+        const heiss = left <= 5; if (zeit.classList.contains('hot') !== heiss) { zeit.classList.toggle('hot', heiss); num.classList.toggle('hot', heiss); TON.setSpannung(heiss); }
         if (left <= 0) antwort(null, null);
       };
       offen = true; tick(); if (!fertig) tm = setInterval(tick, 100);
     }
-    function weiter() { if (s.a.length >= N) return ergebnis(); frageZeigen(s.a.length); }
+    function weiter() { if (s.a.length >= N) return ergebnis(); const i = s.a.length; if (i % Q === 0) splash(i / Q, () => frageZeigen(i)); else frageZeigen(i); }
 
     // ----- Ergebnis -----
     function ergebnis() {
-      ende = true; offen = false; clearInterval(tm); document.removeEventListener('visibilitychange', onVis);
-      const p = punkte(); const op = s.dq ? Math.max(p.op, 1) : p.op;
+      ende = true; offen = false; clearInterval(tm); weg(); musikAus();
+      const p = punkte(); const op = p.op;
       const erg = s.dq ? 'n' : p.me > p.op ? 's' : p.me < p.op ? 'n' : 'u';
       const neu = !s.fertig; s.fertig = 1; s.me = p.me; s.op = op; s.erg = erg; save();
+      card.classList.remove('gross'); card.classList.add('ende', erg === 's' ? 'sieg' : erg === 'n' ? 'nied' : 'unent');
       malTafel();
       fMe.set(erg === 's' ? 'happy' : erg === 'n' ? 'sad' : 'smug'); fOp.set(erg === 's' ? 'sad' : erg === 'n' ? 'happy' : 'smug');
-      if (neu) { const d = ls.get('bm.fdtTage', []) || []; if (!d.includes(tag)) { d.push(tag); ls.set('bm.fdtTage', d.slice(-60)); } XP.gib('frage', 1); tr('Tagesduell', erg + ' ' + p.me + ':' + op + ' ' + g.id); if (erg === 's') ls.set('bm.tduSiege', (ls.get('bm.tduSiege', 0) || 0) + 1); }
+      if (neu) { TON.sfx(erg === 's' ? 'sieg' : 'niederlage'); const d = ls.get('bm.fdtTage', []) || []; if (!d.includes(tag)) { d.push(tag); ls.set('bm.fdtTage', d.slice(-60)); } XP.gib('frage', 1); tr('Tagesduell', erg + ' ' + p.me + ':' + op + ' ' + g.id); if (erg === 's') ls.set('bm.tduSiege', (ls.get('bm.tduSiege', 0) || 0) + 1); }
       dispatchEvent(new Event('bm:tdu'));
       const el = h('div', { class: 'td-end ' + (erg === 's' ? 'win' : erg === 'n' ? 'lost' : '') },
         h('h3', {}, s.dq ? L('Disqualifiziert', 'Disqualified') : erg === 's' ? L('Gewonnen!', 'You won!') : erg === 'n' ? L('Verloren', 'Lost') : L('Unentschieden', 'Draw')),
-        h('p', {}, s.dq ? L('Du hast die Seite dreimal während einer Frage verlassen. Morgen wartet ein neuer Herausforderer.', 'You left the page three times during a question. A new challenger is waiting tomorrow.')
+        h('p', {}, s.dq ? L('Du hast dreimal während einer Frage geschummelt. Morgen wartet ein neuer Herausforderer.', 'You cheated three times during a question. A new challenger is waiting tomorrow.')
           : erg === 's' ? L(`${p.me} : ${op} gegen ${g.n}. Dein Preis: ein Dreh am Automaten.`, `${p.me} : ${op} against ${g.n}. Your prize: a spin on the machine.`)
             : erg === 'n' ? L(`${p.me} : ${op} gegen ${g.n}. Morgen wartet ein neuer Herausforderer – und eine neue Chance auf den Automaten.`, `${p.me} : ${op} against ${g.n}. A new challenger is waiting tomorrow – and a new chance to spin.`)
               : L(`${p.me} : ${op}. Knapp – für den Automaten brauchst du einen Sieg. Morgen nochmal.`, `${p.me} : ${op}. Close – you need a win to spin. Try again tomorrow.`)));
       if (erg === 's') import('./los.js').then(LO => {
         LO.earnLos(p.me >= 9 ? 5 : p.me >= 7 ? 4 : p.me >= 5 ? 3 : 2, 'tag');
-        el.insertBefore(LO.losCount() ? h('button', { class: 'td-go', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { html: ico('spark') }), L('Am Automaten drehen', 'Spin the machine'))
+        el.insertBefore(LO.losCount() ? h('button', { class: 'td-go gross', type: 'button', onclick: () => { document.querySelector('.h5-bg')?.click(); LO.openAutomat(); } }, h('span', { html: ico('spark') }), L('Am Automaten drehen', 'Spin the machine'))
           : h('p', {}, L('Deinen Dreh von heute hast du schon genutzt.', 'You’ve already used today’s spin.')), el.children[2] || null);
-        if (!reduce()) { const b = h('div', { class: 'td-burst' }); for (let j = 0; j < 26; j++) b.appendChild(h('i', { style: { '--x': (Math.random() * 2 - 1) * 200 + 'px', '--y': -(Math.random() * 160 + 40) + 'px', '--r': Math.random() * 540 + 'deg', '--h': j % 6 } })); card.appendChild(b); setTimeout(() => b.remove(), 1600); }
+        if (neu && !reduce()) { const b = h('div', { class: 'td-burst', style: { left: '50%', top: '22%' } }); for (let j = 0; j < 34; j++) b.appendChild(h('i', { style: { '--x': (Math.random() * 2 - 1) * 260 + 'px', '--y': -(Math.random() * 180 + 30) + 'px', '--r': Math.random() * 540 + 'deg', '--h': j % 6 } })); card.appendChild(b); setTimeout(() => b.remove(), 1700); }
       }).catch(() => {});
       el.append(h('div', { class: 'td-lnks' },
         h('a', { class: 'td-lk', href: '#/app/duell', onclick: () => document.querySelector('.h5-bg')?.click() }, L('Kommilitonen herausfordern', 'Challenge classmates'), h('span', { html: ico('right') })),
@@ -342,9 +495,39 @@ export function frageDesTages() {
   return slot;
 }
 
+// ---------- Karte oben rechts auf „Heute“: der Herausforderer des Tages ----------
+export function tagesKarte() {
+  css();
+  const g = tagesGegner();
+  const fEl = h('div', { class: 'tk-f' });
+  const card = h('div', { class: 'tk', role: 'button', tabindex: '0', 'aria-label': L(`Tagesduell gegen ${g.n}`, `Daily duel vs ${g.n}`) });
+  let LO = null, fc = null;
+  const malen = () => {
+    const st = tagesStatus(), done = heuteGespielt(), sv = stand(), drehs = LO ? LO.losCount() : 0;
+    const win = sv && sv.erg === 's', lost = sv && sv.erg === 'n';
+    const sp = (window.__crewSpruch && window.__crewSpruch[g.id]) || [];
+    card.classList.toggle('done', done);
+    card.replaceChildren(
+      h('div', { class: 'tk-top' }, h('span', { class: 'tk-eye' }, h('i'), L('Tagesduell', 'Daily duel')), h('span', { class: 'tk-st' }, sterne(g.st))),
+      h('div', { class: 'tk-stage' }, fEl, sp.length && !done ? h('span', { class: 'tk-bub' }, '„' + sp[tagNr(dkey()) % sp.length] + '“') : null),
+      h('div', { class: 'tk-n' }, h('b', {}, g.n), h('small', {}, done ? st : g.r)),
+      h('div', { class: 'tk-pz', html: SLOT_SVG + `<span>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin')}</span>` }),
+      h('span', { class: 'tk-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Duell annehmen', 'Accept'), h('span', { html: ico('right') })));
+    fc && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
+  };
+  const oeffnen = () => { const sv = stand(); if (sv && sv.fertig && sv.erg === 's' && LO && LO.losCount()) return LO.openAutomat(); tr('Heute', 'Tagesduell-Karte'); openTagesquiz(); };
+  card.addEventListener('click', oeffnen); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffnen(); } });
+  import('./crewfig.js').then(m => { window.__crewSpruch = m.SPRUCH; fc = m.crewFace(fEl, g.id, { hoverEl: card }); malen(); }).catch(() => {});
+  import('./los.js').then(m => { LO = m; malen(); }).catch(() => {});
+  const neu = () => { if (card.isConnected) malen(); else { removeEventListener('bm:tdu', neu); removeEventListener('bm:los', neu); } };
+  addEventListener('bm:tdu', neu); addEventListener('bm:los', neu);
+  malen();
+  return card;
+}
+
 // Tagesduell als Fenster – von überall (Heute, Kleiderschrank, Startseite, Duell-Seite), mit und ohne Konto
 export function openTagesquiz() {
-  const zu = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 250); removeEventListener('keydown', esc); };
+  const zu = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 250); removeEventListener('keydown', esc); import('./quizton.js').then(T => T.stop()).catch(() => {}); };
   const esc = e => { if (e.key === 'Escape') zu(); };
   const card = h('div', { class: 'h5-mod hs td-mod', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Tagesduell', 'Daily duel') }, h('button', { class: 'h5-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: zu }), frageDesTages());
   const bg = h('div', { class: 'h5-bg', onclick: e => { if (e.target === bg) zu(); } }, card);

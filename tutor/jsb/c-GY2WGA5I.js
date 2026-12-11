@@ -1,0 +1,86 @@
+import{b as $,c as M,d as O,e as U,h as G}from"./c-F5GGSOTS.js";import{e as L,f as q,g as E,h as z,i as W,j as Y,k as F,l as K}from"./c-HU3BR6UW.js";import"./c-DIBTBCH3.js";import"./c-OTH73RE7.js";import"./c-JAW4YN35.js";import"./c-EAURA3ML.js";import"./c-OBJ5TAWW.js";import"./c-WNO4RGUQ.js";import"./c-NFX6TAXH.js";import"./c-TTRY2YPE.js";import"./c-LSNWYQ5I.js";import"./c-CP2N3NBH.js";import{c as e}from"./c-IC5NGAPJ.js";import{c as t,l as A,o}from"./c-UXDYPEAI.js";import"./c-VHNSBD2M.js";var R=`
+.dt{position:relative;overflow:hidden;contain:layout paint style;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:26px;padding:30px 32px;border-radius:30px;color:#fff;background:radial-gradient(120% 120% at 80% 0%,#8b6cff 0%,#5636d6 42%,#24146a 100%);box-shadow:0 30px 60px -38px rgba(40,20,120,.75);isolation:isolate}
+.dt::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,90,.28),transparent);pointer-events:none;z-index:-1}
+.ub-du{margin-bottom:16px}
+.dt-l{display:grid;gap:14px;align-content:start;min-width:0}
+.dt-eye{display:flex;align-items:center;gap:8px;font:600 11.5px/1 var(--mono,ui-monospace,monospace);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.dt-eye .ico{width:15px;height:15px}
+.dt-new{padding:4px 8px;border-radius:999px;background:#ffd23f;color:#3b1600;font:800 10.5px/1 var(--sans);letter-spacing:.06em}
+.dt-h{margin:0;font:900 clamp(38px,5vw,58px)/.92 var(--sans);letter-spacing:-.055em;color:#fff}
+.dt-h em{font-style:normal;background:linear-gradient(100deg,#ffe066,#ffa62b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dt-who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:600 15px/1.35 var(--sans);color:rgba(255,255,255,.9)}
+.dt-who b{font-weight:850;color:#fff}
+.dt-str{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.22);font:750 12px/1 var(--sans)}
+.dt-str span{display:inline-flex;gap:2px}
+.dt-str i{width:12px;height:12px;background:rgba(255,255,255,.3);-webkit-mask:var(--star) center/contain no-repeat;mask:var(--star) center/contain no-repeat}
+.dt-str i.on{background:#ffd23f}
+.dt{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E")}
+.dt-p{margin:0;max-width:48ch;font:550 15px/1.5 var(--sans);color:rgba(255,255,255,.86)}
+.dt-pz{display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font:700 14px/1.3 var(--sans);justify-self:start}
+.dt-pz svg{width:42px;height:42px;flex:none}
+.dt-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:2px}
+.dt-go{position:relative;display:inline-flex;align-items:center;gap:12px;height:62px;padding:0 28px 0 10px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 18px/1 var(--sans);letter-spacing:-.01em;box-shadow:0 18px 30px -14px rgba(245,158,11,.9),inset 0 -3px 0 rgba(0,0,0,.1);transition:transform .15s,filter .15s;text-decoration:none}
+.dt-go:hover{transform:translateY(-2px) scale(1.01);filter:brightness(1.04)}
+.dt-go > i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dt-go > i .ico{width:22px;height:22px}
+.dt-go > .ico{width:20px;height:20px}
+.dt-go.ghost{color:#fff;background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.3)}
+.dt-go.ghost > i{background:rgba(255,255,255,.18)}
+.dt-go.hot::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:3px solid rgba(255,210,63,.55);animation:dtpulse 2.2s ease-in-out infinite;pointer-events:none}
+@keyframes dtpulse{0%,100%{opacity:0;transform:scale(.96)}50%{opacity:1;transform:scale(1)}}
+.dt-stat{font:650 13.5px/1.35 var(--sans);color:rgba(255,255,255,.85)}
+.dt-fr{display:grid;gap:10px;margin-top:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16)}
+.dt-frh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;font:750 13.5px/1.3 var(--sans);color:rgba(255,255,255,.88)}
+.dt-frb{display:flex;flex-wrap:wrap;gap:8px}
+.dt-m{display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border:0;border-radius:14px;background:#fff;color:#1d1442;font:750 13.5px/1.2 var(--sans);text-align:left;cursor:pointer;text-decoration:none;box-shadow:0 12px 22px -16px rgba(10,0,40,.8);transition:transform .15s}
+.dt-m:hover{transform:translateY(-2px)}
+.dt-m > i{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:10px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.dt-m > i .ico{width:16px;height:16px}
+.dt-m small{font:650 11.5px/1 var(--sans);color:#6b6488}
+.dt-m.turn{background:#ffd23f;color:#3b1600}
+.dt-m.turn small{color:#6a4300}
+.dt-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dt-mb{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;padding:14px 16px;border:0;border-radius:20px;background:#fff;color:#1d1442;text-align:left;font:inherit;cursor:pointer;box-shadow:0 16px 28px -20px rgba(10,0,40,.8);transition:transform .15s}
+.dt-mb:hover{transform:translateY(-3px)}
+.dt-mb > i{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.dt-mb > i .ico{width:22px;height:22px}
+.dt-mb b{font:800 16px/1.15 var(--sans)}
+.dt-mb small{font:600 12.5px/1.3 var(--sans);color:#5b5478}
+.dt-tag{grid-column:1 / -1;justify-self:start;margin-top:6px;padding:5px 10px;border-radius:999px;font:800 11.5px/1 var(--sans);background:#dcfce7;color:#15803d}
+.dt-tag.used{background:#fff1e6;color:#c2410c}.dt-tag.pro{background:#ede9fe;color:#5b3fc4}
+.dt-gh{display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);border:3px dashed rgba(255,255,255,.45);font:900 48px/1 var(--sans);color:rgba(255,255,255,.85)}
+.dt-all{display:inline-flex;align-items:center;gap:6px;color:#fff;font:750 13.5px/1 var(--sans);text-decoration:none;opacity:.9}
+.dt-all:hover{opacity:1;text-decoration:underline}
+.dt-all .ico{width:14px;height:14px}
+.dt-r{display:grid;gap:14px;align-content:start;min-width:0}
+.dt-ar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:6px;padding:16px 10px 10px;border-radius:24px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.dt-sti{display:grid;justify-items:center;gap:6px;min-width:0}
+.dt-f{position:relative;width:clamp(100px,11.5vw,136px);aspect-ratio:1}
+.dt-f.fz-marie{margin-bottom:8px}
+.dt-sti b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.16);font:800 13px/1.1 var(--sans)}
+.dt-sti.me b{background:#fff;color:#3b22a8}
+.dt-vs{align-self:center;display:flex;align-items:center;justify-content:center;width:50px;height:50px;margin-bottom:26px;border-radius:50%;background:linear-gradient(160deg,#ffe066,#ff9a1f);color:#3b1600;font:900 19px/1 var(--sans);border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 22px -10px rgba(255,140,0,.9)}
+.dt-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dt-k > *{display:grid;gap:4px;padding:12px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font:inherit;text-align:left}
+.dt-k strong{font:900 26px/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dt-k small{font:650 12px/1.2 var(--sans);color:rgba(255,255,255,.78)}
+.dt-k .hot{background:#ffd23f;border-color:#ffd23f;color:#3b1600;cursor:pointer}
+.dt-k .hot small{color:#5a3300}
+@media (max-width:860px){
+  .dt{grid-template-columns:1fr;padding:22px 18px;gap:14px;border-radius:26px}
+  .dt-l,.dt-r{display:contents}
+  .dt-eye{order:1}.dt-h{order:2;margin-top:-8px}.dt-who{order:3}.dt-ar{order:4}.dt-p{order:5}.dt-pz{order:6}.dt-modes{order:6}.dt-cta{order:7}.dt-k{order:8}.dt-fr{order:9}
+  .dt-mb{grid-template-columns:1fr;justify-items:start;padding:14px;gap:6px}.dt-mb > i{grid-row:auto;width:40px;height:40px}
+  .dt-h{font-size:42px}
+  .dt-go{width:100%;justify-content:center;height:58px;font-size:17px}
+  .dt-cta{justify-content:center}
+  .dt-f{width:88px}
+  .dt-vs{width:42px;height:42px;font-size:16px;margin-bottom:22px}
+  .dt-k strong{font-size:22px}
+  .dt-pz{justify-self:stretch}
+  .dt-frb{display:grid;grid-template-columns:1fr 1fr}
+  .dt-m.turn{grid-column:1 / -1}
+  .dt-m{padding-right:10px}
+}
+@media (prefers-reduced-motion:reduce){.dt-go.hot::after{animation:none}.dt-m,.dt-go{transition:none}}
+`,H=!1,J=()=>{if(H)return;H=!0;let i=document.createElement("style");i.textContent=R,document.head.appendChild(i)},C=(i,g)=>{try{window.BM&&window.BM.track(i,g||"")}catch{}},B=(i,g)=>{C("Duell-Karte",g+": Freunde "+i);try{sessionStorage.setItem("tutor.duellStart",i)}catch{}location.hash="#/app/duell"},P=i=>t("span",{},[1,2,3].map(g=>t("i",{class:g<=i?"on":""})));async function Z(){let i=0;try{i=+sessionStorage.getItem("tutor.duellCheck")||0}catch{}if(Date.now()-i<9e4)return!1;try{sessionStorage.setItem("tutor.duellCheck",String(Date.now()))}catch{}let g=Object.entries(z()).filter(([,r])=>r.tok&&!r.fertig).sort((r,d)=>(d[1].u||0)-(r[1].u||0)).slice(0,4);return await Promise.all(g.map(([r,d])=>E("sehen",{code:r,tok:d.tok}).then(n=>{let a=n.spieler[1-n.ich],f=n.dran.was,s=n.stand[n.ich],l=n.stand[1-n.ich],m=n.fertig?n.dq!=null?n.dq===n.ich?"n":"s":s>l?"s":s<l?"n":"u":"";W(r,{dran:!n.fertig&&(f==="spielen"||f==="waehlen")?1:0,fertig:n.fertig?1:0,erg:m,st:[s,l],of:a&&a.f||null,...a?{gegen:a.n}:{}})}).catch(()=>{}))),!0}function _(i,g,r){let d=Object.entries(z()).filter(([,p])=>p.tok),n=d.filter(([,p])=>!p.fertig),a=n.filter(([,p])=>p.dran),f=d.filter(([,p])=>p.erg==="s").length,s=a[0]||n.find(([,p])=>p.gegen)||null,l=s&&s[1].gegen?s[1]:null,m=q(),u=L(),b=(p,T,v,k,S,y,D)=>t("button",{class:"dt-mb",type:"button",onclick:()=>B(p,g)},t("i",{style:{"--c":T,"--c2":v},html:o(k)}),t("b",{},S),t("small",{},y),D||null),h=t("div",{class:"dt-f"}),w=t("div",{class:"dt-f"}),j=a[0]?t("a",{class:"dt-go hot",href:"#/app/duell/"+a[0][0],onclick:()=>C("Duell-Karte",g+": weiterspielen")},t("i",{html:o("trophy")}),a[0][1].gegen?e(`Du bist dran gegen ${a[0][1].gegen}`,`Your turn vs ${a[0][1].gegen}`):e("Du bist dran","Your turn"),t("span",{html:o("right")})):t("button",{class:"dt-go",type:"button",onclick:()=>B("bwl",g)},t("i",{html:o("trophy")}),e("Duell starten","Start a duel"),t("span",{html:o("right")}));i.replaceChildren(t("div",{class:"dt-l"},t("span",{class:"dt-eye"},t("span",{html:o("people")}),e("1 gegen 1 \xB7 gegen Kommilitonen","1 vs 1 \xB7 against classmates")),t("h2",{class:"dt-h"},"BWL-",t("em",{},e("Duell","Duel"))),t("p",{class:"dt-p"},e("Fordere deine Kommilitonen heraus \u2013 mit fertigen BWL-Quizzes oder einem Quiz aus deinem Skript. 3 Runden, Link per WhatsApp. Wer gewinnt, dreht am Automaten.","Challenge your classmates \u2013 with ready-made business quizzes or a quiz from your slides. 3 rounds, link via WhatsApp. The winner spins the machine.")),t("div",{class:"dt-modes"},b("bwl","#5b3fc4","#8b6cff","trophy",e("BWL-Quiz","Business quiz"),e("3 Runden \xB7 8 F\xE4cher \xB7 unbegrenzt","3 rounds \xB7 8 subjects \xB7 unlimited")),b("eigen","#e8772e","#ffb37a","file",e("Aus deinem Skript","From your slides"),e("1 eigenes Quiz pro Tag","1 own quiz per day"),t("span",{class:"dt-tag"+(u?" pro":m?"":" used")},u?e("Unbegrenzt mit Ticket","Unlimited with ticket"):m?e("Heute noch frei","Free today"):e("Heute genutzt \u2013 morgen wieder","Used today \u2013 again tomorrow")))),t("div",{class:"dt-cta"},j,d.length?t("a",{class:"dt-all",href:"#/app/duell"},e(`Meine Duelle \xB7 ${d.length}`,`My duels \xB7 ${d.length}`),t("span",{html:o("right")})):null)),t("div",{class:"dt-r"},t("div",{class:"dt-ar"},t("div",{class:"dt-sti me"},h,t("b",{},e("Du","You"))),t("span",{class:"dt-vs"},"VS"),t("div",{class:"dt-sti"},l?w:t("div",{class:"dt-f dt-gh"},"?"),t("b",{},l?l.gegen:e("Dein Gegner","Your opponent")))),t("div",{class:"dt-k"},t("div",{},t("strong",{},String(f)),t("small",{},f===1?e("Sieg","win"):e("Siege","wins"))),t("div",{},t("strong",{},String(n.length)),t("small",{},e("laufend","running"))),t(a.length?"a":"div",{class:a.length?"hot":"",...a.length?{href:"#/app/duell/"+a[0][0]}:{}},t("strong",{},String(a.length)),t("small",{},e("du bist dran","your turn")))))),r&&F(h,r,{}).set(a.length?"smug":"idle"),l&&F(w,l.of||{p:"max"},{})}function nt({wo:i="heute",modus:g="tag"}={}){J();let r=t("section",{class:"dt","data-wo":i,"aria-label":e("Tagesduell","Daily duel")}),d=null,n=null,a=()=>{if(g==="freunde")return _(r,i,d);let s=M(),l=U(),m=O(),u=n?n.losCount():0,b=Object.entries(z()).filter(([,c])=>c.tok),h=b.filter(([,c])=>!c.fertig&&c.dran),w=q(),j=L(),p=()=>{C("Duell-Karte",i+": Tagesduell"),G()},T=m?u?t("button",{class:"dt-go hot",type:"button",onclick:()=>n.openAutomat()},t("i",{html:o("spark")}),e("Am Automaten drehen","Spin the machine"),t("span",{html:o("right")})):t("button",{class:"dt-go ghost",type:"button",onclick:p},t("i",{html:o("trophy")}),e("Ergebnis ansehen","View result"),t("span",{html:o("right")})):t("button",{class:"dt-go hot",type:"button",onclick:p},t("i",{html:o("trophy")}),l?e("Weiterspielen","Continue"):e("Duell annehmen","Accept the duel"),t("span",{html:o("right")})),v=t("div",{class:"dt-f"}),k=t("div",{class:"dt-f"}),S=A.get("bm.tduSiege",0)||0,y=0;{let c=A.get("bm.fdtTage",[])||[],x=new Date;for(c.includes(x.toLocaleDateString("sv-SE"))||x.setDate(x.getDate()-1);c.includes(x.toLocaleDateString("sv-SE"));)y++,x.setDate(x.getDate()-1)}let D=(c,x,N,Q,V,I)=>t("button",{class:"dt-m",type:"button",onclick:()=>B(c,i)},t("i",{style:{"--c":x,"--c2":N},html:o(Q)}),t("span",{},V,t("br"),t("small",{},I)));r.replaceChildren(t("div",{class:"dt-l"},t("span",{class:"dt-eye"},t("span",{html:o("trophy")}),e("Jeden Tag ein Herausforderer","A new challenger every day"),t("span",{class:"dt-new"},e("Neu","New"))),t("h2",{class:"dt-h"},e("Tages","Daily "),t("em",{},e("duell","duel"))),t("div",{class:"dt-who"},t("span",{},e("Heute: ","Today: "),t("b",{},s.n)," \xB7 "+s.r),t("span",{class:"dt-str"},P(s.st),[e("Schlagbar","Beatable"),e("Stark","Strong"),e("Sehr stark","Very strong")][s.st-1])),t("p",{class:"dt-p"},e("3 Runden, je 3 Klausurfragen mit Zeitlimit. Nach jeder Antwort siehst du, was dein Gegner getippt hat. In ein paar Minuten durch.","3 rounds of 3 timed exam questions. After every answer you see what your opponent picked. Done in a few minutes.")),t("div",{class:"dt-pz",html:$+`<span>${e("Sieg = 1 Dreh am Automaten","Win = 1 spin on the machine")}</span>`}),t("div",{class:"dt-cta"},T,l?t("span",{class:"dt-stat"},m?l+(u?"":e(" \xB7 morgen der n\xE4chste"," \xB7 next one tomorrow")):l):null),i==="duell"?null:t("div",{class:"dt-fr"},t("div",{class:"dt-frh"},t("span",{},e("Oder fordere deine Kommilitonen heraus","Or challenge your classmates")),b.length?t("a",{class:"dt-all",href:"#/app/duell"},e(`Meine Duelle \xB7 ${b.length}`,`My duels \xB7 ${b.length}`),t("span",{html:o("right")})):null),t("div",{class:"dt-frb"},h[0]?t("a",{class:"dt-m turn",href:"#/app/duell/"+h[0][0],onclick:()=>C("Duell-Karte",i+": weiterspielen")},t("i",{style:{"--c":"#c2410c","--c2":"#f59e0b"},html:o("trophy")}),t("span",{},h[0][1].gegen?e(`Du bist dran gegen ${h[0][1].gegen}`,`Your turn vs ${h[0][1].gegen}`):e("Du bist dran","Your turn"),t("br"),t("small",{},e("Weiterspielen","Continue")))):null,D("bwl","#5b3fc4","#8b6cff","trophy",e("BWL-Quiz","Business quiz"),e("3 Runden \xB7 8 F\xE4cher","3 rounds \xB7 8 subjects")),D("eigen","#e8772e","#ffb37a","file",e("Aus deinem Skript","From your slides"),j?e("Unbegrenzt mit Ticket","Unlimited with ticket"):w?e("1\xD7 pro Tag \xB7 heute frei","1\xD7 a day \xB7 free today"):e("Heute genutzt","Used today"))))),t("div",{class:"dt-r"},t("div",{class:"dt-ar"},t("div",{class:"dt-sti me"},v,t("b",{},e("Du","You"))),t("span",{class:"dt-vs"},"VS"),t("div",{class:"dt-sti"},k,t("b",{},s.n))),t("div",{class:"dt-k"},t("div",{},t("strong",{},String(y)),t("small",{},y===1?e("Tag in Folge","day streak"):e("Tage in Folge","day streak"))),t("div",{},t("strong",{},String(S)),t("small",{},S===1?e("Sieg","win"):e("Siege","wins"))),t(u?"button":"div",{class:u?"hot":"",...u?{type:"button",onclick:()=>n.openAutomat()}:{}},t("strong",{},String(u)),t("small",{},u===1?e("Dreh offen","spin ready"):e("Drehs offen","spins ready")))))),d&&F(v,d,{}).set(m?"smug":"idle"),import("./c-QCJND3XA.js").then(c=>c.crewFace(k,s.id,{hoverEl:r.querySelector(".dt-ar")}).set("smug")).catch(()=>{})};a(),K().then(s=>{d=s,(r.isConnected||!r.parentNode)&&a()}),import("./c-LKNCOBU7.js").then(s=>{n=s,a()}).catch(()=>{});let f=()=>{r.isConnected&&a()};return addEventListener("bm:tdu",f),addEventListener("bm:los",f),Y().then(()=>Z()).then(s=>{s&&r.isConnected&&a()}).catch(()=>{}),r}export{nt as duellTeaser};

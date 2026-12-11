@@ -48,6 +48,16 @@ const CSS = `
 .dt-m small{font:650 11.5px/1 var(--sans);color:#6b6488}
 .dt-m.turn{background:#ffd23f;color:#3b1600}
 .dt-m.turn small{color:#6a4300}
+.dt-modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dt-mb{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 12px;padding:14px 16px;border:0;border-radius:20px;background:#fff;color:#1d1442;text-align:left;font:inherit;cursor:pointer;box-shadow:0 16px 28px -20px rgba(10,0,40,.8);transition:transform .15s}
+.dt-mb:hover{transform:translateY(-3px)}
+.dt-mb > i{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.dt-mb > i .ico{width:22px;height:22px}
+.dt-mb b{font:800 16px/1.15 var(--sans)}
+.dt-mb small{font:600 12.5px/1.3 var(--sans);color:#5b5478}
+.dt-tag{grid-column:1 / -1;justify-self:start;margin-top:6px;padding:5px 10px;border-radius:999px;font:800 11.5px/1 var(--sans);background:#dcfce7;color:#15803d}
+.dt-tag.used{background:#fff1e6;color:#c2410c}.dt-tag.pro{background:#ede9fe;color:#5b3fc4}
+.dt-gh{display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.1);border:3px dashed rgba(255,255,255,.45);font:900 48px/1 var(--sans);color:rgba(255,255,255,.85)}
 .dt-all{display:inline-flex;align-items:center;gap:6px;color:#fff;font:750 13.5px/1 var(--sans);text-decoration:none;opacity:.9}
 .dt-all:hover{opacity:1;text-decoration:underline}
 .dt-all .ico{width:14px;height:14px}
@@ -68,7 +78,8 @@ const CSS = `
 @media (max-width:860px){
   .dt{grid-template-columns:1fr;padding:22px 18px;gap:14px;border-radius:26px}
   .dt-l,.dt-r{display:contents}
-  .dt-eye{order:1}.dt-h{order:2;margin-top:-8px}.dt-who{order:3}.dt-ar{order:4}.dt-p{order:5}.dt-pz{order:6}.dt-cta{order:7}.dt-k{order:8}.dt-fr{order:9}
+  .dt-eye{order:1}.dt-h{order:2;margin-top:-8px}.dt-who{order:3}.dt-ar{order:4}.dt-p{order:5}.dt-pz{order:6}.dt-modes{order:6}.dt-cta{order:7}.dt-k{order:8}.dt-fr{order:9}
+  .dt-mb{grid-template-columns:1fr;justify-items:start;padding:14px;gap:6px}.dt-mb > i{grid-row:auto;width:40px;height:40px}
   .dt-h{font-size:42px}
   .dt-go{width:100%;justify-content:center;height:58px;font-size:17px}
   .dt-cta{justify-content:center}
@@ -102,11 +113,48 @@ async function auffrischen() {
   return true;
 }
 
-export function duellTeaser({ wo = 'heute' } = {}) {
+// Auf „Heute“ steht das Tagesduell oben rechts (fdt.js tagesKarte) – hier groß: Duelle gegen Kommilitonen
+function freundeKarte(el, wo, figMe) {
+  const all = Object.entries(store()).filter(([, x]) => x.tok);
+  const laufend = all.filter(([, x]) => !x.fertig), dran = laufend.filter(([, x]) => x.dran);
+  const siege = all.filter(([, x]) => x.erg === 's').length;
+  const vorne = dran[0] || laufend.find(([, x]) => x.gegen) || null;
+  const gegner = vorne && vorne[1].gegen ? vorne[1] : null;
+  const frei = eigenFrei(), tk = pro();
+  const mode = (art, c, c2, icon, title, sub, tag) => h('button', { class: 'dt-mb', type: 'button', onclick: () => starten(art, wo) }, h('i', { style: { '--c': c, '--c2': c2 }, html: ico(icon) }), h('b', {}, title), h('small', {}, sub), tag || null);
+  const meF = h('div', { class: 'dt-f' }), opF = h('div', { class: 'dt-f' });
+  const go = dran[0]
+    ? h('a', { class: 'dt-go hot', href: '#/app/duell/' + dran[0][0], onclick: () => track('Duell-Karte', wo + ': weiterspielen') }, h('i', { html: ico('trophy') }), dran[0][1].gegen ? L(`Du bist dran gegen ${dran[0][1].gegen}`, `Your turn vs ${dran[0][1].gegen}`) : L('Du bist dran', 'Your turn'), h('span', { html: ico('right') }))
+    : h('button', { class: 'dt-go', type: 'button', onclick: () => starten('bwl', wo) }, h('i', { html: ico('trophy') }), L('Duell starten', 'Start a duel'), h('span', { html: ico('right') }));
+  el.replaceChildren(
+    h('div', { class: 'dt-l' },
+      h('span', { class: 'dt-eye' }, h('span', { html: ico('people') }), L('1 gegen 1 · gegen Kommilitonen', '1 vs 1 · against classmates')),
+      h('h2', { class: 'dt-h' }, 'BWL-', h('em', {}, L('Duell', 'Duel'))),
+      h('p', { class: 'dt-p' }, L('Fordere deine Kommilitonen heraus – mit fertigen BWL-Quizzes oder einem Quiz aus deinem Skript. 3 Runden, Link per WhatsApp. Wer gewinnt, dreht am Automaten.', 'Challenge your classmates – with ready-made business quizzes or a quiz from your slides. 3 rounds, link via WhatsApp. The winner spins the machine.')),
+      h('div', { class: 'dt-modes' },
+        mode('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('BWL-Quiz', 'Business quiz'), L('3 Runden · 8 Fächer · unbegrenzt', '3 rounds · 8 subjects · unlimited')),
+        mode('eigen', '#e8772e', '#ffb37a', 'file', L('Aus deinem Skript', 'From your slides'), L('1 eigenes Quiz pro Tag', '1 own quiz per day'),
+          h('span', { class: 'dt-tag' + (tk ? ' pro' : frei ? '' : ' used') }, tk ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : frei ? L('Heute noch frei', 'Free today') : L('Heute genutzt – morgen wieder', 'Used today – again tomorrow')))),
+      h('div', { class: 'dt-cta' }, go, all.length ? h('a', { class: 'dt-all', href: '#/app/duell' }, L(`Meine Duelle · ${all.length}`, `My duels · ${all.length}`), h('span', { html: ico('right') })) : null)),
+    h('div', { class: 'dt-r' },
+      h('div', { class: 'dt-ar' },
+        h('div', { class: 'dt-sti me' }, meF, h('b', {}, L('Du', 'You'))),
+        h('span', { class: 'dt-vs' }, 'VS'),
+        h('div', { class: 'dt-sti' }, gegner ? opF : h('div', { class: 'dt-f dt-gh' }, '?'), h('b', {}, gegner ? gegner.gegen : L('Dein Gegner', 'Your opponent')))),
+      h('div', { class: 'dt-k' },
+        h('div', {}, h('strong', {}, String(siege)), h('small', {}, siege === 1 ? L('Sieg', 'win') : L('Siege', 'wins'))),
+        h('div', {}, h('strong', {}, String(laufend.length)), h('small', {}, L('laufend', 'running'))),
+        h(dran.length ? 'a' : 'div', { class: dran.length ? 'hot' : '', ...(dran.length ? { href: '#/app/duell/' + dran[0][0] } : {}) }, h('strong', {}, String(dran.length)), h('small', {}, L('du bist dran', 'your turn'))))));
+  if (figMe) figFace(meF, figMe, {}).set(dran.length ? 'smug' : 'idle');
+  if (gegner) figFace(opF, gegner.of || { p: 'max' }, {});
+}
+
+export function duellTeaser({ wo = 'heute', modus = 'tag' } = {}) {
   css();
   const el = h('section', { class: 'dt', 'data-wo': wo, 'aria-label': L('Tagesduell', 'Daily duel') });
   let figMe = null, LO = null;
   const paint = () => {
+    if (modus === 'freunde') return freundeKarte(el, wo, figMe);
     const g = tagesGegner(), stat = tagesStatus(), done = heuteGespielt(), drehs = LO ? LO.losCount() : 0;
     const all = Object.entries(store()).filter(([, x]) => x.tok), dran = all.filter(([, x]) => !x.fertig && x.dran);
     const frei = eigenFrei(), tk = pro();
@@ -143,7 +191,7 @@ export function duellTeaser({ wo = 'heute' } = {}) {
           h('div', {}, h('strong', {}, String(siege)), h('small', {}, siege === 1 ? L('Sieg', 'win') : L('Siege', 'wins'))),
           h(drehs ? 'button' : 'div', { class: drehs ? 'hot' : '', ...(drehs ? { type: 'button', onclick: () => LO.openAutomat() } : {}) }, h('strong', {}, String(drehs)), h('small', {}, drehs === 1 ? L('Dreh offen', 'spin ready') : L('Drehs offen', 'spins ready'))))));
     if (figMe) figFace(meF, figMe, {}).set(done ? 'smug' : 'idle');
-    figFace(opF, g.f, {}).set('smug');
+    import('./crewfig.js').then(m => m.crewFace(opF, g.id, { hoverEl: el.querySelector('.dt-ar') }).set('smug')).catch(() => {});
   };
   paint();
   myFigNow().then(f => { figMe = f; if (el.isConnected || !el.parentNode) paint(); });

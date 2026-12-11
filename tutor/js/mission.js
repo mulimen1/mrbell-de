@@ -10,8 +10,8 @@ const HL_INFO = () => ({
   cards: L('Wiederholen mit System, bis es sitzt.', 'Systematic review until it sticks.'),
   quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'),
 });
-// Automat-Symbol für die Tageschallenge
-import { SLOT_SVG, tagesStatus } from './fdt.js';
+// Tagesduell-Karte oben rechts
+import { tagesKarte } from './fdt.js';
 // Weihnachts-Max auf Heute: neben dem großen Max oben links (unten rechts steht dort kein Max)
 const xmasBtn = () => {
   if (!XMAS()) return null;
@@ -86,9 +86,9 @@ export function heuteSeite() {
   const box = h('div', { class: 'h5' });
   let spruch = ''; try { spruch = thoughtFor(); } catch (e) {}   // oben die frechen Max-Sprüche
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
-  // Tagesduell groß (Hauptding, ersetzt das Tagesquiz) – darunter kleiner: Kommilitonen herausfordern
+  // Unter Hero + Tagesduell: BWL-Duell gegen Kommilitonen (große Karte)
   const duell = h('div', { class: 'h5-du' });
-  import('./duellteaser.js').then(m => duell.replaceChildren(m.duellTeaser({ wo: 'heute' }))).catch(() => {});
+  import('./duellteaser.js').then(m => duell.replaceChildren(m.duellTeaser({ wo: 'heute', modus: 'freunde' }))).catch(() => {});
   box.append(kopf, oben, duell, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
@@ -132,27 +132,12 @@ export function heuteSeite() {
         h('span', { class: 'h5-fl' + (se.n ? '' : ' aus'), html: FLAMME }), h('b', {}, String(se.n)), h('small', {}, se.n === 1 ? L('Tag Serie', 'day streak') : L('Tage Serie', 'day streak')),
         h('span', { class: 'h5-wk' }, se.woche.map(x => h('i', { class: (x.an ? 'an' : '') + (x.heute ? ' heute' : '') })))));
     if (w && w.doc) import('./views/plan.js').then(m => { const n = m.naechsterSchritt(w.doc); if (!n || !hero.isConnected) return; const e1 = hero.querySelector('.h5-eye'), t1 = hero.querySelector('h2'), p1 = hero.querySelector('.h5-ht > p'); if (e1) e1.textContent = w.sub; if (t1) t1.textContent = n.label; const kl = (M.fachOf && M.fachOf(w.doc.id) || {}).klausur || (w.doc.plan && w.doc.plan.exam) || '', tb = kl ? tageBis(kl) : -1; if (p1) p1.textContent = n.sub + (tb >= 0 ? ' · ' + L(`Klausur in ${tb} ${tb === 1 ? 'Tag' : 'Tagen'}`, `Exam in ${tb} ${tb === 1 ? 'day' : 'days'}`) : ''); }).catch(() => {});
-    // Automat: Gewinn aus dem Tagesduell – Walzen-Fenster mit Teilen, die man gewinnen kann; offener Dreh → direkt drehen
-    const reel = h('span', { class: 'c2-reel', 'aria-hidden': 'true' }, ...[0, 1, 2].map(() => h('i', {}, h('img', { alt: '', decoding: 'async' }))));
-    const chall = h('button', { class: 'h5-ch h5-ch2', type: 'button', onclick: () => import('./los.js').then(LO => LO.losCount() ? LO.openAutomat() : challengeOeffnen()) },
-      h('span', { class: 'c2-top' }, h('span', { class: 'c2-i', role: 'button', tabindex: '0', 'aria-label': L('Spielregeln', 'Rules'), onclick: e => { e.stopPropagation(); import('./los.js').then(m => m.openRules()); }, onkeydown: e => { if (e.key === 'Enter') { e.stopPropagation(); e.preventDefault(); import('./los.js').then(m => m.openRules()); } } }, 'i'), h('span', { class: 'c2-ico', html: SLOT_SVG }),
-        h('span', { class: 'c2-tx' }, h('b', { class: 'c2-title' }, L('Automat', 'Machine')), h('span', { class: 'c2-sub' }, challengeStatus() || L('Sieg im Tagesduell = 1 Dreh', 'Daily duel win = 1 spin')))),
-      h('small', {}, L('Gewinne das Tagesduell und dreh um ein Accessoire. Je mehr du richtig hattest, desto seltener.', 'Win the daily duel and spin for an item. The more you got right, the rarer.')),
-      reel,
-      h('span', { class: 'c2-foot' }, h('span', { class: 'h5-chgo' }, challengeStatus() ? L('Ergebnis', 'Result') : L('Zum Tagesduell', 'To the daily duel'), h('span', { html: ico('right') })), h('span', { class: 'h5-chlos', hidden: true })));
-    { const P = ['krone2', 'kopfhoerer2', 'g-herz', 'cowboy', 'g-pilot', 'zylinder', 'muetze2', 'doktorhut2', 'katze', 'g-stern', 'wikinger', 'partyhut', 'n-kette', 'g-ski'].map(f => '/tutor/img/wd/' + f + '.webp?v=1');
-      let k = 0; const imgs = reel.querySelectorAll('img'); const set = () => imgs.forEach((im, n) => { im.src = P[(k + n) % P.length]; });
-      set(); const t = setInterval(() => { if (!reel.isConnected) return clearInterval(t); if (document.hidden) return; reel.classList.remove('roll'); void reel.offsetWidth; reel.classList.add('roll'); setTimeout(() => { k = (k + 1) % P.length; set(); }, 220); }, 2200); }
-    // Los-Hinweis auf der Karte: „1 Los offen – ziehen“ (öffnet den Automaten)
-    import('./los.js').then(LO => { const p = chall.querySelector('.h5-chlos'); const paint = () => { const n = LO.losCount(); p.hidden = !n && !LO.losToday(); p.classList.toggle('offen', !!n);
-      p.replaceChildren(h('span', { html: ico('spark') }), n ? (n === 1 ? L('1 Dreh offen – drehen', '1 spin – spin now') : L(`${n} Drehs offen – drehen`, `${n} spins – spin now`)) : L('Morgen neuer Herausforderer', 'New challenger tomorrow'));
-      p.onclick = n ? e => { e.stopPropagation(); LO.openAutomat(); } : null; };
-      paint(); addEventListener('bm:los', () => chall.isConnected && paint()); }).catch(() => {});
+    // Oben rechts: das Tagesduell – Herausforderer des Tages (lebendige Figur, Spruch, Sterne, Preis)
+    const chall = tagesKarte();
     oben.replaceChildren(hero, chall);
     void faecher;
   };
   draw();
-  { const t = () => { if (box.isConnected) draw(); else removeEventListener('bm:tdu', t); }; addEventListener('bm:tdu', t); }   // Tagesduell fertig → Automat-Karte neu
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   let sah = false; const off = M.onMe(() => { if (box.isConnected) { sah = true; draw(); } else if (sah) off(); });
   { let s2 = false; const o2 = onChange(() => { if (box.isConnected) { s2 = true; draw(); } else if (s2) o2(); }); }
@@ -164,8 +149,6 @@ function serieZahl() {
   const woche = [...Array(7)].map((_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const k = M.dayKey(d); return { an: !!days[k], heute: k === M.dayKey() }; });
   return { n, woche };
 }
-function challengeStatus() { try { return tagesStatus(); } catch (e) { return ''; } }
-function challengeOeffnen() { import('./fdt.js').then(F => F.openTagesquiz()); }
 function zeichneFaecher5(el) {
   const fs = (M.getMe().faecher || []).slice().sort((a, b) => (a.klausur || '9') < (b.klausur || '9') ? -1 : 1);
   const byId = id => S.list.find(d => d.id === id);
