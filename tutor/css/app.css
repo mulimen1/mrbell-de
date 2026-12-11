@@ -12853,3 +12853,11 @@ html:root :is(.tn-face, .asst-bf, .lp-tf, .side .mini) > .face > svg, html:root 
 html:root .lo-sw { border-radius: 0; box-shadow: none; background: var(--c); -webkit-mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; mask: url(/tutor/img/max-hair.webp?v=2) center / contain no-repeat; width: 84px; height: 48px; }
 html:root .lo-tile.big .lo-sw { width: 120px; height: 68px; }
 .h5-tk[hidden] { display: none !important; }
+/* Tagesquiz: Zeit pro Frage (gegen Abschreiben bei einer KI) */
+.fdt-time { display: flex; align-items: center; gap: 10px; margin: 8px 0 12px; color: #2f6fd6; }
+.fdt-time i { position: relative; flex: 1; height: 7px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, currentColor 22%, transparent); }
+.fdt-time i b { position: absolute; inset: 0; border-radius: inherit; background: currentColor; transform-origin: left center; transition: transform .1s linear; }
+.fdt-time span { min-width: 2ch; text-align: right; font: 800 14px/1 var(--sans, system-ui); font-variant-numeric: tabular-nums; }
+.fdt-time.hot { color: #ff6b6b; }
+.fdt-time.aus { opacity: .35; }
+.fdt-q, .fdt-o { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

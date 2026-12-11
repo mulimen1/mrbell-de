@@ -114,7 +114,7 @@ export function duellTeaser({ wo = 'heute' } = {}) {
       h('div', { class: 'dt-l' },
         h('span', { class: 'dt-eye' }, h('span', { html: ico('spark') }), L('1 gegen 1 · wie Quizduell', '1 vs 1 · quiz battle'), h('span', { class: 'dt-new' }, L('Neu', 'New'))),
         h('h2', { class: 'dt-h' }, 'BWL-', h('em', {}, L('Duell', 'Duel'))),
-        h('p', { class: 'dt-p' }, L('Fordere deine Kommilitonen heraus – mit fertigen BWL-Quizzes oder einem Quiz aus deinem eigenen Skript. Runde für Runde, drei Fragen, 20 Sekunden.', 'Challenge your classmates – with ready-made business quizzes or a quiz from your own slides. Round by round, three questions, 20 seconds.')),
+        h('p', { class: 'dt-p' }, L('Fordere deine Kommilitonen heraus – mit fertigen BWL-Quizzes oder einem Quiz aus deinem eigenen Skript. Runde für Runde, drei Fragen, jede mit Zeitlimit.', 'Challenge your classmates – with ready-made business quizzes or a quiz from your own slides. Round by round, three questions, each one timed.')),
         h('div', { class: 'dt-modes' },
           mode('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('BWL-Quiz', 'Business quiz'), L('6 Runden · 8 Fächer · unbegrenzt', '6 rounds · 8 subjects · unlimited')),
           mode('eigen', '#e8772e', '#ffb37a', 'file', L('Aus deinem Skript', 'From your slides'), L('1 eigenes Quiz pro Tag', '1 own quiz per day'),

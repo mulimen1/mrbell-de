@@ -44,6 +44,8 @@ function waehle() {
 }
 function serie() { const d = ls.get('bm.fdtTage', []) || []; let n = 0; const x = new Date(); if (!d.includes(dkey(x))) x.setDate(x.getDate() - 1); while (d.includes(dkey(x))) { n++; x.setDate(x.getDate() - 1); } return n; }
 
+// Zeit pro Frage im Tagesquiz – knapp, damit niemand die Frage nebenbei in eine KI kopiert; lange Fragen (Rechnungen) bekommen mehr Zeit
+const sekFuer = (q, o) => Math.max(12, Math.min(30, Math.round(8 + (String(q).length + o.join('').length) / 30)));
 export function frageDesTages() {
   const slot = h('div', { class: 'fdt-slot' });
   (async () => {
@@ -66,6 +68,7 @@ export function frageDesTages() {
     const alt = ls.get('bm.fdt', null);
     const st = alt && alt.d === tag && alt.t === w.t.t && Array.isArray(alt.a) ? alt : { d: tag, t: w.t.t, a: [], v: 0 };
     const card = h('section', { class: 'fdt' });
+    ['copy', 'cut', 'contextmenu'].forEach(t => card.addEventListener(t, e => { if (!e.target.closest('details')) e.preventDefault(); }));   // Fragen nicht einfach in eine KI kopieren
     const dots = h('div', { class: 'fdt-dots' }, satz.map(() => h('i')));
     const n0 = serie();
     const kopf = h('div', { class: 'fdt-h' }, h('span', { class: 'fdt-eye' }, h('span', { class: 'fdt-bolt', html: ico('spark') }), L('Tagesquiz', 'Daily quiz'), h('button', { class: 'fdt-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => import('./los.js').then(m => m.openRules()) }, 'i')), dots);
@@ -74,23 +77,36 @@ export function frageDesTages() {
     const malDots = () => dots.querySelectorAll('i').forEach((d, i) => { d.className = st.a[i] == null ? (i === st.a.length ? 'cur' : '') : st.a[i] ? 'ok' : 'no'; });
     const speichern = () => ls.set('bm.fdt', st);
     function frage(i) {
-      const [text, opts, erkl] = satz[i], richtig = opts[0];
+      const [text, opts, erkl] = satz[i], richtig = opts[0], SEK_FRAGE = sekFuer(text, opts);
       const reihe = opts.map((o, k) => ({ o, k: hash(tag + o + k) })).sort((a, b) => a.k - b.k).map(x => x.o);
       const liste = h('div', { class: 'fdt-opts' + (reihe.some(o => o.length > 32) ? ' lang' : '') });   // lange Antworten untereinander statt gequetscht
       const fuss = h('div', { class: 'fdt-f' });
-      const el = h('div', { class: 'fdt-step' }, h('p', { class: 'fdt-q' }, text), liste, fuss);
-      reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => {
-        const ok = o === richtig, btn = e.currentTarget;
+      // Zeit pro Frage (gegen Abschreiben bei einer KI): Startzeit wird gespeichert – Neuladen bringt keine neue Zeit
+      if (!(st.q0 && st.q0.i === i)) { st.q0 = { i, t: Date.now() }; speichern(); }
+      const tBar = h('b'), tNum = h('span', {}, String(SEK_FRAGE));
+      const zeit = h('div', { class: 'fdt-time', role: 'timer', 'aria-label': L('Zeit für diese Frage', 'Time for this question') }, h('i', {}, tBar), tNum);
+      const el = h('div', { class: 'fdt-step' }, h('p', { class: 'fdt-q' }, text), zeit, liste, fuss);
+      let fertig = false, tm = 0;
+      const aufloesen = (ok, btn, um) => {
+        if (fertig) return; fertig = true; clearInterval(tm); zeit.classList.add('aus');
         liste.querySelectorAll('button').forEach(b => { b.disabled = true; b.classList.toggle('ok', b.dataset.v === richtig); b.classList.toggle('no', b === btn && !ok); });
-        st.a[i] = ok; speichern(); malDots();
-        if (ok && !reduce()) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 14 }, (_, j) => h('i', { style: { '--a': (j * 25.7) + 'deg', '--d': (44 + (j % 4) * 14) + 'px' } })))); }
+        st.a[i] = ok; st.q0 = null; speichern(); malDots();
+        if (ok && btn && !reduce()) { const r = btn.getBoundingClientRect(), cr = card.getBoundingClientRect(); card.appendChild(h('div', { class: 'fdt-burst', style: { left: (r.left - cr.left + 28) + 'px', top: (r.top - cr.top + r.height / 2) + 'px' } }, ...Array.from({ length: 14 }, (_, j) => h('i', { style: { '--a': (j * 25.7) + 'deg', '--d': (44 + (j % 4) * 14) + 'px' } })))); }
         const letzte = i === satz.length - 1;
         fuss.replaceChildren(
           // Auflösung kommt von Max selbst: Kopf + Sprechblase
           h('div', { class: 'fdt-res fdt-max' + (ok ? ' ja' : ' nein') }, h('img', { class: 'fdt-mf', src: tutorFace().src, srcset: tutorFace().srcset, alt: '', width: 56, height: 56 }),
-            h('div', { class: 'fdt-sb' }, h('b', {}, ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null)),
+            h('div', { class: 'fdt-sb' }, h('b', {}, um ? L('Zeit um! Die Antwort zählt als falsch.', 'Time’s up! That counts as wrong.') : ok ? SP.richtig() : SP.falsch()), erkl ? h('details', { class: 'fdt-why' }, h('summary', {}, L('Warum?', 'Why?')), h('p', {}, erkl)) : null)),
           h('button', { class: 'fdt-next', type: 'button', onclick: () => zeige(i + 1) }, letzte ? L('Ergebnis', 'Result') : L('Nächste Frage', 'Next question'), h('span', { html: ico('right') })));
-      } }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
+      };
+      reihe.forEach((o, k) => liste.append(h('button', { class: 'fdt-o', type: 'button', 'data-v': o, style: { '--i': String(k) }, onclick: e => aufloesen(o === richtig, e.currentTarget, false) }, h('span', { class: 'fdt-k' }, 'ABCD'[k]), h('span', {}, o))));
+      const tick = () => {
+        if (!el.isConnected && fertig) { clearInterval(tm); return; }
+        const left = Math.max(0, SEK_FRAGE - (Date.now() - st.q0.t) / 1000);
+        tBar.style.transform = `scaleX(${left / SEK_FRAGE})`; tNum.textContent = String(Math.ceil(left)); zeit.classList.toggle('hot', left <= 5);
+        if (left <= 0) aufloesen(false, null, true);
+      };
+      tick(); if (!fertig) tm = setInterval(() => { if (!slot.isConnected) { clearInterval(tm); return; } tick(); }, 100);
       return el;
     }
     function ergebnis() {

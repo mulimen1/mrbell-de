@@ -12,7 +12,9 @@ import { BANK as B1, FACH } from './challenge-bank.js';
 import { BANK2 } from './challenge-bank2.js';
 
 const BANK = [...B1, ...BANK2];
-const NAME = 'tutor.duellName', PREIS = 'tutor.duellPreis', SECS = 20;
+const NAME = 'tutor.duellName', PREIS = 'tutor.duellPreis';
+// Zeit pro Frage – knapp, damit niemand die Frage nebenbei in eine KI kopiert; nach Länge von Frage + Antworten (12–30 s)
+const sekFuer = q => Math.max(12, Math.min(30, Math.round(8 + (T(q.q).length + q.o.map(T).join('').length) / 30)));
 const T = p => (Array.isArray(p) ? (EN ? p[1] : p[0]) : String(p == null ? '' : p));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const track = (e, d) => { try { window.BM && window.BM.track(e, d || ''); } catch (x) {} };
@@ -175,7 +177,7 @@ const CSS = `
 .dx-ring circle{fill:none;stroke-width:7}.dx-ring .bg{stroke:var(--line)}.dx-ring .fg{stroke:#5b3fc4;stroke-linecap:round;stroke-dasharray:176;transition:stroke .3s}
 .dx-ring.hot .fg{stroke:#ef4444}
 .dx-ring b{position:absolute;inset:0;display:grid;place-items:center;font:850 20px/1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
-.dx-q{display:grid;gap:14px}
+.dx-q{display:grid;gap:14px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .dx-q h3{margin:0;padding:22px;border-radius:24px;background:linear-gradient(160deg,#f6f3ff,#ece6ff);color:#1d1442;font:750 clamp(18px,2.6vw,22px)/1.35 var(--sans);letter-spacing:-.01em}
 :root[data-theme="dark"] .dx-q h3{background:linear-gradient(160deg,#241c45,#1a1433);color:#f2eeff}
 .dx-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -529,7 +531,7 @@ async function invite(ctx, v) {
   ctx.wrap.replaceChildren(arena({ left: left.el, right: right.el,
     head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), 'BWL-Duell'),
       h('h1', {}, L(`${host} fordert dich heraus`, `${host} challenges you`)),
-      h('p', {}, (played ? L(`${host} hat Runde 1 schon gespielt. `, `${host} already played round 1. `) : '') + info + L('. 20 Sekunden pro Frage – wer am Ende mehr richtig hat, gewinnt.', '. 20 seconds per question – most right answers wins.')),
+      h('p', {}, (played ? L(`${host} hat Runde 1 schon gespielt. `, `${host} already played round 1. `) : '') + info + L('. Jede Frage hat ein Zeitlimit – wer am Ende mehr richtig hat, gewinnt.', '. Every question is timed – most right answers wins.')),
       btn, err, h('small', { class: 'dx-fine' }, getAccount() ? L('Los geht’s – dein Max spielt mit.', 'Let’s go – your Max is in.') : L('Kostenlos mit Google in zwei Klicks.', 'Free with Google in two clicks.'))),
     prize: prizeTeaser() }));
   left.fc && left.fc.set('smug');
@@ -599,7 +601,7 @@ async function board(ctx, v) {
   if (w === 'waehlen') {
     L1.fc && L1.fc.set('smug');
     if (v.m === 'eigen') {
-      put({ eye: eyeTurn, title: L('Nächste Runde aus ', 'Next round from '), accent: v.titel || L('deinem Stoff', 'your material'), quip: L('Drei Fragen, 20 Sekunden pro Frage. Los.', 'Three questions, 20 seconds each. Go.'), state: 'smug', color: '#e8772e',
+      put({ eye: eyeTurn, title: L('Nächste Runde aus ', 'Next round from '), accent: v.titel || L('deinem Stoff', 'your material'), quip: L('Drei Fragen, jede mit Zeitlimit. Los.', 'Three questions, each one timed. Go.'), state: 'smug', color: '#e8772e',
         body: [heroBtn(L(`Runde ${rn} starten`, `Start round ${rn}`), 'file', async e => { const b = e.currentTarget; b.disabled = true; try { const nv = await call('waehlen', { code: v.code, tok: store()[v.code]?.tok, fach: 'eigen' }); play(ctx, nv, nv.dran.r); } catch (er) { toast(er.message); b.disabled = false; } })] });
     } else {
       put({ eye: eyeTurn, title: L('Wähle dein ', 'Pick your '), accent: L('Thema.', 'topic.'), quip: v.runden.length ? pick(L(['Deine Wahl. Nimm was, wo du nicht blank bist.', 'Ich hätte eine Meinung – aber du machst das schon.'], ['Your pick. Choose something you’re not clueless at.', 'I have opinions – but you’ve got this.'])) : L('Runde 1. Such dir ein Thema aus, in dem du glänzt. Dein Gegner muss es auch spielen.', 'Round 1. Pick a topic you shine at. Your opponent has to play it too.'), state: 'smug',
@@ -677,7 +679,7 @@ async function choose(ctx, v) {
     h('div', { class: 'dx-topics' }, cards));
 }
 
-// ---------- Eine Runde: 3 Fragen, je 20 Sekunden ----------
+// ---------- Eine Runde: 3 Fragen, jede mit Zeitlimit (12–30 s je nach Länge) ----------
 async function play(ctx, v, r) {
   const { wrap } = ctx;
   const x = v.runden[r], PK = 'tutor.duellLauf';
@@ -688,8 +690,10 @@ async function play(ctx, v, r) {
   const prog = h('div', { class: 'dx-prog' }, [0, 1, 2].map(() => h('i')));
   const ringFg = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
   const ring = h('div', { class: 'dx-ring' }); ring.innerHTML = '<svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="28"/></svg>'; ringFg.setAttribute('class', 'fg'); ringFg.setAttribute('cx', '32'); ringFg.setAttribute('cy', '32'); ringFg.setAttribute('r', '28'); ring.firstChild.appendChild(ringFg);
-  const secs = h('b', {}, String(SECS)); ring.append(secs);
+  let SECS = 15;
+  const secs = h('b', {}, ''); ring.append(secs);
   const box = h('div', { class: 'dx-q' });
+  ['copy', 'cut', 'contextmenu'].forEach(t => box.addEventListener(t, e => e.preventDefault()));   // Fragen nicht in eine KI kopieren
   const F = fx(x.f);
   wrap.replaceChildren(h('section', { class: 'dx-card dx-play' },
     h('div', { class: 'dx-ph' }, fEl, h('div', { class: 'dx-pt' }, h('span', { class: 'dx-rl', style: { '--c': F[1], '--c2': F[2] } }, h('i', { html: ico(F[0]) }), L(`Runde ${r + 1} · `, `Round ${r + 1} · `) + fachName(x.f, v)), prog), ring),
@@ -701,11 +705,15 @@ async function play(ctx, v, r) {
     paint();
     if (ans.length >= 3) return submit();
     const qi = ans.length, id = x.q[qi], q = getQ(v, id), ord = ordOf(v.code, id);
+    SECS = sekFuer(q);
     let done = false;
     const opts = ord.map((orig, k) => h('button', { class: 'dx-opt', type: 'button', style: { '--i': k }, onclick: () => answer(orig, k) }, h('span', { class: 'k' }, 'ABCD'[k]), h('span', {}, T(q.o[orig]))));
     box.replaceChildren(h('h3', {}, T(q.q)), h('div', { class: 'dx-opts' }, opts));
     fc.set('idle');
-    const t0 = performance.now(); ring.classList.remove('hot');
+    // Startzeit der Frage merken: Neu laden bringt keine neue Zeit
+    const sv = ls.get(PK, null); let st0 = sv && sv.c === v.code && sv.r === r && sv.qi === qi && sv.t ? sv.t : Date.now();
+    if (!(sv && sv.qi === qi && sv.c === v.code && sv.r === r)) ls.set(PK, { c: v.code, r, a: ans, qi, t: st0 });
+    const t0 = performance.now() - Math.min(SECS * 1000, Date.now() - st0); ring.classList.remove('hot');
     clearInterval(tm);
     const tick = () => { if (!wrap.isConnected) { clearInterval(tm); return; } const left = Math.max(0, SECS - (performance.now() - t0) / 1000); ringFg.style.strokeDashoffset = String(176 * (1 - left / SECS)); secs.textContent = String(Math.ceil(left)); if (left <= 5) ring.classList.add('hot'); if (left <= 0) answer(-1, -1); };
     tick(); tm = setInterval(tick, 100); ctx.timers.add(tm);
@@ -715,7 +723,7 @@ async function play(ctx, v, r) {
       opts.forEach((b, j) => { b.disabled = true; if (ord[j] === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); else b.classList.add('dim'); });
       if (k < 0) box.prepend(h('div', { class: 'dx-up' }, L('Zeit um!', 'Time’s up!')));
       haptic(ok ? 'ok' : 'bad'); fc.pulse(ok ? 'happy' : 'sad', 1100);
-      ans.push(orig); ls.set(PK, { c: v.code, r, a: ans });
+      ans.push(orig); ls.set(PK, { c: v.code, r, a: ans });   // nächste Frage setzt ihre eigene Startzeit
       paint(); [...prog.children].forEach(d => d.classList.remove('cur'));
       setTimeout(next, ok ? 1100 : 1800);
     }
