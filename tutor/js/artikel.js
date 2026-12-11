@@ -137,6 +137,7 @@ html.lp-only .lp-top,html.lp-only .lp-side,html.lp-only .lp-mob{display:none!imp
  .lp-mob .lp-bub b{font-size:17px}.lp-mob .lp-bub span{font-size:14.5px}
  .lp-test{margin:20px -6px;padding:18px 14px}.lp-test h3{font-size:20px!important}
 }
+html.ak-full .lp-side,html.ak-full .lp-mob{display:none!important}html.ak-full .lp-wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1500px}html.ak-full .lp-tafel .seo-art{max-width:none!important;padding:40px clamp(20px,4vw,60px) 44px!important}
 @media (prefers-reduced-motion:reduce){.lp-go::after,.lp-unlock::after{animation:none}.lp-tn,.lp-card,.lp-go{transition:none}}
 `;
 
@@ -147,6 +148,8 @@ export function mountArtikel(lp) {
   const full = String(lp.title || '').split(/[:|–]/)[0].trim() || (art.querySelector('h1') || {}).textContent || 'BWL';
   // Thema ohne Anhängsel („Abschreibung Übungen mit Lösungen“ → „Abschreibung“)
   const ak = lp.ak || '';
+  // Probeklausuren: ganze Seitenbreite für die Klausur – Kopfleiste bleibt, keine linke Max-Spalte
+  if (ak) document.documentElement.classList.add('ak-full');
   const name = ak && lp.fach ? lp.fach : full.replace(/\s+(Übungen|Aufgaben|Klausuraufgaben|Klausur)\b.*$/i, '').replace(/\s+(einfach erklärt|berechnen|erklärt|lernen)\b.*$/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim() || full;
   const marie = PERSONA() === 'marie', who = marie ? 'Marie' : 'Max';
   const q0 = location.search;
