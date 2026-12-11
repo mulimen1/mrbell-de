@@ -1,4 +1,4 @@
-// Tägliches Los: Wer die Tageschallenge durchspielt (alle 5 Fragen, egal ob richtig), bekommt ein Los.
+// Automat: Wer das Tagesduell gewinnt (fdt.js), bekommt einen Dreh – dazu höchstens einer pro Tag für Siege gegen Kommilitonen (duell.js).
 // Im Automaten rattern Teile aus dem Kleiderschrank durch, werden langsamer und bleiben bei einem stehen – das gehört dann dir, für immer.
 // Free: gewonnene Teile darf man ohne Ticket tragen. Ticket: alles außer den seltenen Los-Teilen, die gibt es nur hier.
 // Lose gibt es nur fürs Lernen, nie für Geld.
@@ -46,10 +46,10 @@ export function canWear(slot, id, pro = !!(getAccount() && getAccount().pro)) {
 export function seen(slot, id) { const k = slot + ':' + id, n = newOnes(); if (!n.includes(k)) return; ls.set(NEU, n.filter(x => x !== k)); paintDot(); }
 export const losCount = () => (ls.get(LOS, {}) || {}).n || 0;
 export const losToday = () => (ls.get(LOS, {}) || {}).last === dkey();
-// Nach der Tageschallenge: ein Los pro Tag
-export function earnLos(score = 3) {
-  const st = ls.get(LOS, {}) || {}; if (st.last === dkey()) return false;
-  st.last = dkey(); st.n = (st.n || 0) + 1; st.q = (st.q || []).concat(Math.max(1, Math.min(5, score))); ls.set(LOS, st); tr('Los bekommen'); dispatchEvent(new Event('bm:los')); return true;
+// Ein Dreh am Automaten: pro Tag einer fürs gewonnene Tagesduell (quelle 'tag') und höchstens einer für Siege gegen Kommilitonen ('freund')
+export function earnLos(score = 3, quelle = 'tag') {
+  const st = ls.get(LOS, {}) || {}, k = quelle === 'freund' ? 'lastF' : 'last'; if (st[k] === dkey()) return false;
+  st[k] = dkey(); st.n = (st.n || 0) + 1; st.q = (st.q || []).concat(Math.max(1, Math.min(5, score))); ls.set(LOS, st); tr('Los bekommen'); dispatchEvent(new Event('bm:los')); return true;
 }
 const nextScore = () => { const st = ls.get(LOS, {}) || {}; return (st.q && st.q.length) ? Math.max(...st.q) : 3; };
 function useLos() { const st = ls.get(LOS, {}) || {}; st.n = Math.max(0, (st.n || 0) - 1); const q = st.q || []; if (q.length) q.splice(q.indexOf(Math.max(...q)), 1); st.q = q; ls.set(LOS, st); dispatchEvent(new Event('bm:los')); }
@@ -91,8 +91,8 @@ export async function openAutomat() {
   const btn = h('button', { class: 'lo-go', type: 'button' });
   const note = h('p', { class: 'lo-note' });
   const result = h('div', { class: 'lo-res', hidden: true });
-  const machine = h('div', { class: 'lo-mach' }, bulbs, h('div', { class: 'lo-top' }, h('span', { class: 'lo-eye' }, L('Dein Los', 'Your ticket')), count, h('button', { class: 'lo-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => openRules() }, 'i')), win1, btn, note);
-  const box = h('div', { class: 'lo', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Los ziehen', 'Draw your ticket') },
+  const machine = h('div', { class: 'lo-mach' }, bulbs, h('div', { class: 'lo-top' }, h('span', { class: 'lo-eye' }, L('Dein Automat', 'Your machine')), count, h('button', { class: 'lo-i', type: 'button', 'aria-label': L('Spielregeln', 'Rules'), onclick: () => openRules() }, 'i')), win1, btn, note);
+  const box = h('div', { class: 'lo', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Am Automaten drehen', 'Spin the machine') },
     h('button', { class: 'lo-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: () => { if (!busy) close(); } }),
     machine, result);
   const bg = h('div', { class: 'lo-bg', onclick: e => { if (e.target === bg && !busy) close(); } }, box);
@@ -105,12 +105,12 @@ export async function openAutomat() {
   requestAnimationFrame(() => { reel.style.transform = `translateY(${-TH()}px)`; });
   const paint = () => {
     const n = losCount();
-    count.textContent = n === 1 ? L('1 Los', '1 ticket') : L(`${n} Lose`, `${n} tickets`);
+    count.textContent = n === 1 ? L('1 Dreh', '1 spin') : L(`${n} Drehs`, `${n} spins`);
     btn.disabled = !n || !win.length;
-    btn.replaceChildren(h('span', { html: ico('spark') }), n ? L('Los ziehen', 'Draw') : L('Kein Los offen', 'No ticket left'));
+    btn.replaceChildren(h('span', { html: ico('spark') }), n ? L('Drehen', 'Spin') : L('Kein Dreh offen', 'No spin left'));
     note.textContent = !win.length ? L('Du hast schon alles gewonnen. Neue Accessoires kommen bald.', 'You’ve won everything. New items are coming soon.')
-      : n ? L(`Dein Los: ${nextScore()} von 5 richtig – je mehr richtig, desto seltener das Accessoire.`, `Your ticket: ${nextScore()} of 5 correct – the more right, the rarer the item.`)
-      : losToday() ? L('Morgen gibt’s nach dem Tagesquiz das nächste Los.', 'Next ticket tomorrow after the daily quiz.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily quiz to get a ticket.');
+      : n ? L('Je mehr du im Duell richtig hattest, desto seltener das Accessoire.', 'The more you got right in the duel, the rarer the item.')
+      : losToday() ? L('Morgen wartet ein neuer Herausforderer im Tagesduell.', 'A new challenger awaits in tomorrow’s daily duel.') : L('Gewinne das Tagesduell – dann darfst du drehen.', 'Win the daily duel to spin.');
   };
   paint();
 
@@ -157,7 +157,7 @@ export async function openAutomat() {
       h('p', { class: 'lo-sub' }, ok ? L('Gehört dir. Liegt ganz oben in deinem Kleiderschrank.', 'It’s yours. It’s right at the top of your wardrobe.') : ''),
       h('div', { class: 'lo-acts' },
         h('button', { class: 'lo-wear', type: 'button', onclick: () => { close(); import('./wardrobe.js').then(m => m.openWardrobe('los', { slot: x.slot, id: x.id })); } }, h('span', { html: ico('hanger') }), L('Jetzt anziehen', 'Put it on now')),
-        losCount() ? h('button', { class: 'lo-again', type: 'button', onclick: () => { result.hidden = true; machine.hidden = false; box.classList.remove('hit'); paint(); } }, L('Nächstes Los', 'Next ticket')) : h('button', { class: 'lo-again', type: 'button', onclick: close }, L('Später', 'Later'))));
+        losCount() ? h('button', { class: 'lo-again', type: 'button', onclick: () => { result.hidden = true; machine.hidden = false; box.classList.remove('hit'); paint(); } }, L('Nochmal drehen', 'Spin again')) : h('button', { class: 'lo-again', type: 'button', onclick: close }, L('Später', 'Later'))));
     machine.hidden = true; result.hidden = false;
   }
 }
@@ -191,7 +191,7 @@ export function welcomeCheck(a) {
 }
 import('./api.js').then(A => A.onAccount(a => welcomeCheck(a))).catch(() => {});
 
-// ---------- Spielregeln Tagesquiz + Seltenheit ----------
+// ---------- Spielregeln Tagesduell + Seltenheit ----------
 export function openRules() {
   if (document.querySelector('.lr-bg')) return;
   const close = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 240); removeEventListener('keydown', key); };
@@ -199,17 +199,17 @@ export function openRules() {
   const rule = (n, t) => h('li', {}, h('b', {}, String(n)), h('span', {}, t));
   const box = h('div', { class: 'lr', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Spielregeln', 'Rules') },
     h('button', { class: 'lr-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: close }),
-    h('span', { class: 'lr-eye' }, L('Tagesquiz', 'Daily quiz')), h('h3', {}, L('So funktioniert’s', 'How it works')),
+    h('span', { class: 'lr-eye' }, L('Tagesduell', 'Daily duel')), h('h3', {}, L('So funktioniert’s', 'How it works')),
     h('ol', { class: 'lr-rules' },
-      rule(1, L('Jeden Tag 5 echte Klausurfragen.', '5 real exam questions every day.')),
-      rule(2, L('Mindestens 1 richtig = 1 Los. Alles falsch? Du hast 3 Versuche pro Tag.', 'At least 1 right = 1 ticket. All wrong? You get 3 tries a day.')),
-      rule(3, L('Je mehr richtig, desto besser deine Chance auf seltene Accessoires.', 'The more you get right, the better your odds for rare items.')),
+      rule(1, L('Jeden Tag ein Herausforderer aus Max’ Crew: 3 Runden, je 3 echte Klausurfragen, jede mit Zeitlimit.', 'A challenger from Max’s crew every day: 3 rounds of 3 real exam questions, each timed.')),
+      rule(2, L('Gewinnst du, drehst du am Automaten. Ein Sieg gegen Kommilitonen bringt auch einen Dreh (1× pro Tag).', 'Win and you spin the machine. Beating a classmate also earns a spin (once a day).')),
+      rule(3, L('Je mehr du richtig hast, desto besser deine Chance auf seltene Accessoires. Seite verlassen während einer Frage: Verwarnung, beim dritten Mal verloren.', 'The more you get right, the better your odds for rare items. Leaving the page during a question: warning, third time you lose.')),
       rule(4, L('Gewonnenes gehört dir für immer – auch ohne Ticket. Keine Doppelten.', 'What you win is yours forever – even without a ticket. No duplicates.')),
-      rule(5, L('Vorstand und Unicorn gibt’s nur per Los. Auch mit Ticket.', 'Board and Unicorn only come from tickets. Even with a ticket.'))),
-    h('div', { class: 'lr-th' }, h('span', {}, L('Seltenheit', 'Rarity')), h('span', {}, L('1 richtig', '1 right')), h('span', {}, L('5 richtig', '5 right'))),
+      rule(5, L('Vorstand und Unicorn gibt’s nur am Automaten. Auch mit Ticket.', 'Board and Unicorn only come from the machine. Even with a ticket.'))),
+    h('div', { class: 'lr-th' }, h('span', {}, L('Seltenheit', 'Rarity')), h('span', {}, L('knapp', 'close')), h('span', {}, L('9 von 9', '9 of 9'))),
     h('div', { class: 'lr-tiers' }, ...TIERS.map((t, i) => h('div', { class: 'lr-t', style: { '--tc': t.c } },
       h('span', { class: 'lr-tn' }, h('i'), h('span', {}, h('b', {}, t.n()), h('small', {}, t.d()))), h('span', { class: 'lr-p' }, CHANCE[1][i] + ' %'), h('span', { class: 'lr-p hi' }, CHANCE[5][i] + ' %')))),
-    h('p', { class: 'lr-note' }, L('Lose gibt es nur fürs Lernen – nie für Geld.', 'Tickets only come from studying – never for money.')));
+    h('p', { class: 'lr-note' }, L('Drehs gibt es nur fürs Lernen – nie für Geld.', 'Spins only come from studying – never for money.')));
   const bg = h('div', { class: 'lr-bg', onclick: e => { if (e.target === bg) close(); } }, box);
   document.body.appendChild(bg); addEventListener('keydown', key); requestAnimationFrame(() => bg.classList.add('on'));
 }

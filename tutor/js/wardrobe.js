@@ -172,7 +172,7 @@ export function openWardrobe(from = '', focus = null) {
   const drawGrid = () => grid.replaceChildren(...sorted(tab).map(o => h('button', { type: 'button', 'data-id': o.id, class: 'wd-t' + (isNew(tab, o.id) ? ' wd-new' : '') + (isRare(tab, o.id) ? ' wd-rare' : '') + (cur[K(tab)] === o.id || (o.pick && (cur[K(tab)] || '').startsWith('c-') && !options(tab).some(x => x.id === cur[K(tab)])) ? ' on' : ''), 'aria-pressed': cur[K(tab)] === o.id ? 'true' : 'false', onclick: () => pickIt(tab, o.id) },
     o.pick ? pickTile(tab) : o.auto ? h('i', { class: 'wd-sw wd-auto', style: { '--c': (accentChoices().find(a => (a.id || 'std') === accOutfit()) || {}).c || '#2a7fe8' } }) : icon(tab, tab === 'top' ? o : o.id),
     h('span', {}, o.name),
-    isNew(tab, o.id) ? h('b', { class: 'wd-newb' }, L('NEU', 'NEW')) : isRare(tab, o.id) && !canWear(tab, o.id, pro) ? h('b', { class: 'wd-losb' }, L('Los', 'Draw')) : !canWear(tab, o.id, pro) ? h('b', { class: 'wd-lk', html: ico('lock') }) : null)));
+    isNew(tab, o.id) ? h('b', { class: 'wd-newb' }, L('NEU', 'NEW')) : isRare(tab, o.id) && !canWear(tab, o.id, pro) ? h('b', { class: 'wd-losb' }, L('Automat', 'Spin')) : !canWear(tab, o.id, pro) ? h('b', { class: 'wd-lk', html: ico('lock') }) : null)));
   // Eigene Farbe: Farbwähler des Systems, jede Farbe möglich
   const pickTile = slot => { const cv = (cur[K(slot)] || '').startsWith('c-') ? '#' + cur[K(slot)].slice(2) : (slot === 'hair' ? '#e2b36a' : '#2a7fe8');
     const inp = h('input', { type: 'color', value: cv, class: 'wd-cpick', 'aria-label': L('Eigene Farbe', 'Own colour'), onclick: e => e.stopPropagation(), oninput: e => { const hx = colorFx(e.target.value); cur[K(slot)] = 'c-' + hx; paintFace(); }, onchange: e => { const hx = colorFx(e.target.value); pickIt(slot, 'c-' + hx); } });
@@ -199,7 +199,7 @@ export function openWardrobe(from = '', focus = null) {
   const blocked = () => ['style', 'hair', 'head', 'eyes', 'neck', 'face', 'top'].filter(k => !canWear(k, cur[K(k)], pro));
   const paintCta = () => {
     const b = blocked(); cta.classList.toggle('wd-cta-los', !!b.length && b.every(k => isRare(k, cur[K(k)])));
-    if (b.length && b.every(k => isRare(k, cur[K(k)]))) { cta.replaceChildren(h('span', { html: ico('spark') }), L('Nur per Los zu gewinnen', 'Only from the daily ticket')); ctaSub.textContent = losCount() ? L('Du hast ein Los offen – zieh es jetzt.', 'You have a ticket – draw it now.') : L('Spiel das Tagesquiz durch – dann bekommst du ein Los.', 'Finish the daily quiz to get a ticket.'); return; }
+    if (b.length && b.every(k => isRare(k, cur[K(k)]))) { cta.replaceChildren(h('span', { html: ico('spark') }), L('Nur am Automaten zu gewinnen', 'Only from the machine')); ctaSub.textContent = losCount() ? L('Du hast einen Dreh offen – dreh jetzt.', 'You have a spin – spin now.') : L('Gewinne das Tagesduell – dann darfst du am Automaten drehen.', 'Win the daily duel to spin the machine.'); return; }
     if (pro || !b.length) { cta.replaceChildren(h('span', { html: ico('check') }), L('So anziehen', 'Put it on')); ctaSub.textContent = L('Max trägt das dann überall auf BWL Max.', 'Max then wears it everywhere on BWL Max.'); return; }
     const any = ['shirt', 'style', 'hair', 'head', 'eyes', 'neck', 'face', 'top'].some(k => !isDefault(k, cur[K(k)]));
     cta.replaceChildren(h('span', { html: ico('lock') }), any ? L('Outfit anziehen – mit Ticket', 'Put this on – with ticket') : L('Mit Ticket freischalten', 'Unlock with ticket'));
@@ -223,14 +223,14 @@ export function openWardrobe(from = '', focus = null) {
 
   const onSw = h('button', { type: 'button', class: 'wd-sw2' + (lookOn() ? ' on' : ''), role: 'switch', 'aria-checked': lookOn() ? 'true' : 'false', 'aria-label': L('Outfit tragen', 'Wear outfit') }, h('i'));
   onSw.onclick = () => { const on = !lookOn(); setLookOn(on); onSw.classList.toggle('on', on); onSw.setAttribute('aria-checked', on ? 'true' : 'false'); say(on ? L('Wieder angezogen. Gott sei Dank.', 'Dressed again. Thank god.') : L('Ganz klassisch. Auch schön. Also, ich.', 'Plain classic. Also nice. I mean, me.')); };
-  // Gratis-Weg zu neuen Accessoires: Tagesquiz – groß und klar, mit Knopf direkt hinein (auch ohne Konto)
+  // Gratis-Weg zu neuen Accessoires: Tagesduell – groß und klar, mit Knopf direkt hinein (auch ohne Konto)
   const dailyCard = () => {
     const done = heuteGespielt();
     return h('button', { type: 'button', class: 'wd-daily' + (done ? ' done' : ''), onclick: () => { close(); import('./fdt.js').then(F => F.openTagesquiz()); } },
       h('span', { class: 'wd-dsl', html: SLOT_SVG }),
       h('span', { class: 'wd-dtx' }, h('small', {}, done ? L('Heute schon gespielt', 'Played today') : L('Gratis · jeden Tag · ohne Konto', 'Free · every day · no account')),
-        h('b', {}, done ? L('Morgen wartet das nächste Accessoire', 'Tomorrow brings the next item') : L('Tagesquiz spielen, Accessoire gewinnen', 'Play the daily quiz, win an item')),
-        h('em', {}, done ? L('Nochmal reinschauen: dein Ergebnis von heute', 'Have a look: today’s result') : L('5 Fragen · 1 richtig = 1 Los · jedes Los ein Accessoire', '5 questions · 1 right = 1 ticket · every ticket an item'))),
+        h('b', {}, done ? L('Morgen wartet das nächste Accessoire', 'Tomorrow brings the next item') : L('Tagesduell gewinnen, am Automaten drehen', 'Win the daily duel, spin the machine')),
+        h('em', {}, done ? L('Nochmal reinschauen: dein Ergebnis von heute', 'Have a look: today’s result') : L('3 Runden gegen Max’ Crew · Sieg = 1 Dreh · jeder Dreh ein Accessoire', '3 rounds vs Max’s crew · win = 1 spin · every spin an item'))),
       h('span', { class: 'wd-dgo' }, done ? L('Ansehen', 'View') : L('Spielen', 'Play'), h('span', { html: ico('right') })));
   };
   const box = h('div', { class: 'modal wd', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Max umziehen', 'Dress up Max') },
@@ -239,11 +239,11 @@ export function openWardrobe(from = '', focus = null) {
     h('div', { class: 'wd-side' },
       h('div', { class: 'wd-eyebrow' }, pro ? L('Dein Ticket · Kleiderschrank', 'Your ticket · Wardrobe') : L('Kleiderschrank', 'Wardrobe')),
       h('h3', { class: 'wd-title' }, L('Zieh Max an, ', 'Dress Max '), h('span', {}, L('wie du willst', 'your way'))),
-      h('p', { class: 'wd-lead' }, pro ? L('Frisur, Krone, Brille, Goldkette – such dir was aus. Max trägt es danach überall.', 'Hair, crown, glasses, gold chain – pick anything. Max wears it everywhere after.') : L('Probier alles an. Gewinnen kostet nichts: Jeden Tag ein Tagesquiz, jeden Tag ein neues Accessoire.', 'Try everything on. Winning is free: one daily quiz a day, one new item a day.')),
+      h('p', { class: 'wd-lead' }, pro ? L('Frisur, Krone, Brille, Goldkette – such dir was aus. Max trägt es danach überall.', 'Hair, crown, glasses, gold chain – pick anything. Max wears it everywhere after.') : L('Probier alles an. Gewinnen kostet nichts: Jeden Tag ein Tagesduell – gewinnst du, drehst du am Automaten.', 'Try everything on. Winning is free: a daily duel every day – win it and spin the machine.')),
       h('div', { class: 'wd-pers', role: 'radiogroup', 'aria-label': L('Figur', 'Character') }, ...[['max', 'BWL Max'], ['marie', 'BWL Marie']].map(([k, n]) => h('button', { type: 'button', role: 'radio', 'data-k': k, class: 'wd-pb' + (PERSONA() === k ? ' on' : ''), 'aria-checked': PERSONA() === k ? 'true' : 'false', onclick: () => persona(k) }, n))),
       h('div', { class: 'wd-onrow' }, h('span', {}, h('b', {}, L('Outfit tragen', 'Wear outfit')), h('small', {}, L('Aus: Max ganz klassisch, auch ohne Mütze', 'Off: classic Max, no hat either'))), onSw),
       !losCount() ? dailyCard() : null,
-      losCount() ? h('button', { type: 'button', class: 'wd-los', onclick: () => { close(); openAutomat(); } }, h('span', { class: 'wd-losi', html: ico('spark') }), h('span', {}, h('b', {}, losCount() === 1 ? L('Du hast 1 Los offen', 'You have 1 ticket') : L(`Du hast ${losCount()} Lose offen`, `You have ${losCount()} tickets`)), h('small', {}, L('Jetzt ziehen und ein neues Accessoire gewinnen', 'Draw now and win a new item'))), h('span', { html: ico('right') })) : null,
+      losCount() ? h('button', { type: 'button', class: 'wd-los', onclick: () => { close(); openAutomat(); } }, h('span', { class: 'wd-losi', html: ico('spark') }), h('span', {}, h('b', {}, losCount() === 1 ? L('Du hast 1 Dreh offen', 'You have 1 spin') : L(`Du hast ${losCount()} Drehs offen`, `You have ${losCount()} spins`)), h('small', {}, L('Jetzt am Automaten drehen und ein neues Accessoire gewinnen', 'Spin now and win a new item'))), h('span', { html: ico('right') })) : null,
       tabs, grid,
       h('div', { class: 'wd-foot' }, h('div', { class: 'wd-ctaw' }, cta, ctaSub), reset)));
   const bg = h('div', { class: 'modal-bg wd-bg', onclick: e => { if (e.target === bg) close(); } }, box);

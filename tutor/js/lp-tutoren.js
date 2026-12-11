@@ -1,5 +1,5 @@
 // Startseite: BWL Max und BWL Marie vorstellen – beide ziehen sich live um (Accessoires aus dem Kleiderschrank),
-// darunter alle Teile als Laufband und die zwei Wege: Tutor anziehen / Gratis-Tagesquiz.
+// darunter alle Teile als Laufband und die zwei Wege: Tutor anziehen / Gratis-Tagesduell.
 import { h, ico } from './util.js';
 import { L } from './i18n.js';
 import { face, fillAcc, dressFace, wdSrc, preloadMarie } from './face.js';
@@ -73,15 +73,15 @@ export function mount() {
       h('div', { class: 'lpt-head' },
         h('div', { class: 'lpt-eye' }, h('span', { class: 'lpt-dot' }), L('Neu: BWL Marie', 'New: BWL Marie')),
         h('h2', { id: 'lpt-h' }, L('Zwei Tutoren. ', 'Two tutors. '), h('span', {}, L('Dein Style.', 'Your style.'))),
-        h('p', {}, L('Lern mit BWL Max oder BWL Marie – und zieh deinen Tutor an, wie du willst: Hut, Brille, Kette, Frisur, Oberteil-Farbe. Neue Accessoires gewinnst du jeden Tag gratis im Tagesquiz.',
-          'Learn with BWL Max or BWL Marie – and dress your tutor however you like: hat, glasses, chain, hairstyle, top colour. Win new items every day for free in the daily quiz.'))),
+        h('p', {}, L('Lern mit BWL Max oder BWL Marie – und zieh deinen Tutor an, wie du willst: Hut, Brille, Kette, Frisur, Oberteil-Farbe. Neue Accessoires gewinnst du gratis im Tagesduell: jeden Tag ein Herausforderer – Sieg = ein Dreh am Automaten.',
+          'Learn with BWL Max or BWL Marie – and dress your tutor however you like: hat, glasses, chain, hairstyle, top colour. Win new items for free in the daily duel: a new challenger every day – win = one spin.'))),
       h('div', { class: 'lpt-duo' }, A.el, h('div', { class: 'lpt-vs', 'aria-hidden': 'true' }, h('span', {}, L('oder', 'or'))), B.el),
       strip,
       h('div', { class: 'lpt-facts' },
-        h('span', {}, h('b', {}, '30+'), L('Accessoires', 'items')), h('span', {}, h('b', {}, '16'), L('Haarfarben', 'hair colours')), h('span', {}, h('b', {}, '∞'), L('Oberteil-Farben', 'top colours')), h('span', {}, h('b', {}, '1×'), L('täglich gratis gewinnen', 'free win a day'))),
+        h('span', {}, h('b', {}, '30+'), L('Accessoires', 'items')), h('span', {}, h('b', {}, '16'), L('Haarfarben', 'hair colours')), h('span', {}, h('b', {}, '∞'), L('Oberteil-Farben', 'top colours')), h('span', {}, h('b', {}, '1×'), L('Tagesduell am Tag, gratis', 'free daily duel'))),
       h('div', { class: 'lpt-cta' },
         h('button', { class: 'lpt-b1', type: 'button', onclick: () => { try { window.BM && window.BM.track('Startseite: Tutor anziehen', ''); } catch (e) {} import('./wardrobe.js').then(m => m.openWardrobe('startseite')); } }, h('span', { html: ico('hanger') }), L('Tutor wählen & anziehen', 'Pick & dress your tutor')),
-        h('button', { class: 'lpt-b2', type: 'button', onclick: () => { try { window.BM && window.BM.track('Startseite: Tagesquiz', ''); } catch (e) {} import('./fdt.js').then(m => m.openTagesquiz()); } }, L('Gratis-Tagesquiz spielen', 'Play the free daily quiz'), h('span', { html: ico('right') })))));
+        h('button', { class: 'lpt-b2', type: 'button', onclick: () => { try { window.BM && window.BM.track('Startseite: Tagesduell', ''); } catch (e) {} import('./fdt.js').then(m => m.openTagesquiz()); } }, L('Gratis-Tagesduell spielen', 'Play the free daily duel'), h('span', { html: ico('right') })))));
   before.before(sec);
   // Erst bauen, wenn die Sektion in Sicht kommt (Startseite bleibt schnell); Marie erst zeigen, wenn ihre Bilder geladen sind
   const go = () => { preloadMarie().then(() => { A.start(); B.start(); sec.classList.add('on'); }); };

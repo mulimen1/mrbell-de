@@ -1,14 +1,16 @@
 // BWL-Duell: 1 gegen 1 wie Quizduell – jeder mit seinem eigenen, angezogenen BWL Max oder BWL Marie.
-// Klassik: 6 Runden, je 3 Fragen aus dem festen BWL-Pool (keine KI-Kosten), abwechselnd Thema wählen.
-// Mein Stoff: 4 Runden aus Fragen, die Max aus einem eigenen Skript baut (Free: 1 Duell dieser Art pro Tag).
-// Ablauf: Runde spielen → Link schicken (WhatsApp, AirDrop, Kopieren) → Gegner spielt nach und legt vor → … Sieger bekommt ein legendäres Accessoire.
+// Oben steht das Tagesduell (fdt.js, Hauptding); hier vor allem Duelle gegen Kommilitonen.
+// Klassik: 3 Runden, je 3 Fragen aus dem festen BWL-Pool (keine KI-Kosten), abwechselnd Thema wählen.
+// Mein Stoff: 3 Runden aus Fragen, die Max aus einem eigenen Skript baut (Free: 1 Duell dieser Art pro Tag).
+// Ablauf: Runde spielen → Link schicken (WhatsApp, AirDrop, Kopieren) → Gegner spielt nach und legt vor → … Sieger dreht am Automaten (höchstens 1 Dreh pro Tag aus Freundes-Duellen).
 import { h, ico, ls, toast, haptic } from './util.js';
 import { L, EN } from './i18n.js';
 import { getNick } from './nick.js';
 import { wdSrc } from './face.js';
+import { SLOT_SVG } from './fdt.js';
 import { call, store, remember, mergeFromAccount, figFace, myFigNow, dkey, pro, EIGEN } from './duellkern.js';
 import { getAccount } from './api.js';
-import { CREW, heute, annehmen, laufendOffen, MAX_PARALLEL, poolAdd, poolDel } from './duellcrew.js';
+import { CREW } from './duellcrew.js';
 import { BANK as B1, FACH } from './challenge-bank.js';
 import { BANK2 } from './challenge-bank2.js';
 
@@ -23,9 +25,6 @@ const track = (e, d) => { try { window.BM && window.BM.track(e, d || ''); } catc
 // Fächer: Farbe + Symbol
 const FX = { rewe: ['books', '#2f6fd6', '#7fb0ff'], kore: ['calc', '#e8772e', '#ffb37a'], mkt: ['spark', '#d63a8a', '#ff8cc6'], fin: ['euro', '#16a34a', '#6fe0a0'], vwl: ['globe', '#7c3aed', '#c0a4ff'], pers: ['people', '#0f9fa8', '#7fe3ea'], recht: ['scale', '#475569', '#a9b6c8'], mgmt: ['briefcase', '#dc2626', '#ff9b9b'], eigen: ['file', '#5b3fc4', '#b7a6ff'] };
 const fx = f => FX[f] || FX.eigen;
-// Legendäre Preise für den Sieger (nicht kaufbar, nur per Los oder Duell)
-const PRIZES = [['head', 'krone'], ['head', 'heiligenschein'], ['head', 'wikinger'], ['eyes', 'stern'], ['neck', 'kette'], ['neck', 'medaille']];
-const PRIZE_NAME = { krone: L('Krone', 'Crown'), heiligenschein: L('Heiligenschein', 'Halo'), wikinger: L('Wikingerhelm', 'Viking helmet'), stern: L('Sternbrille', 'Star glasses'), kette: L('Goldkette', 'Gold chain'), medaille: L('Goldmedaille', 'Gold medal') };
 
 const myName = () => getNick() || ls.get(NAME, '') || '';
 // Ergebnis aus meiner Sicht: s = Sieg, n = Niederlage, u = unentschieden (Disqualifikation entscheidet vor Punkten)
@@ -190,6 +189,18 @@ const CSS = `
 .dx-opt.ok{background:#22c55e;border-color:#22c55e;color:#fff}.dx-opt.ok .k{background:rgba(255,255,255,.25)}
 .dx-opt.bad{background:#ef4444;border-color:#ef4444;color:#fff;animation:dxshake .4s}.dx-opt.bad .k{background:rgba(255,255,255,.25)}
 .dx-opt.dim{opacity:.45}
+.dx-opt{position:relative}
+.dx-opt.has-bd{padding-right:60px}
+.dx-bd{position:absolute;right:10px;top:50%;width:40px;height:40px;margin-top:-20px;display:grid;place-items:center;border-radius:50%;background:#fff;border:2px solid #5b3fc4;box-shadow:0 6px 14px -8px rgba(40,20,120,.6);animation:dxbd .35s cubic-bezier(.16,1,.3,1) both}
+.dx-bd.op{border-color:#f59e0b}.dx-bd.op.two{right:54px}
+.dx-opt.has-bd:has(.two){padding-right:104px}
+.dx-bd > div{width:36px;height:36px}
+@keyframes dxbd{from{transform:scale(.3);opacity:0}}
+.dx-ovd{display:flex;justify-content:center}
+.dx-ovd span{padding:6px 12px;border-radius:999px;background:var(--panel2,#f4f2fa);font:750 13px/1.2 var(--sans);color:var(--ink2)}
+.dx-ovd .ok{background:#dcfce7;color:#15803d}.dx-ovd .no{background:#fee2e2;color:#b91c1c}
+.dx-slot svg{width:96px;height:96px;filter:drop-shadow(0 10px 14px rgba(120,60,0,.3))}
+.dx-tdu:empty{display:none}
 @keyframes dxshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .dx-up{justify-self:center;padding:6px 14px;border-radius:999px;background:#ef4444;color:#fff;font:800 14px var(--sans)}
 .dx-big{font:900 64px/1 var(--sans);letter-spacing:-.04em}
@@ -284,34 +295,6 @@ const CSS = `
 .dx-acts{display:grid;gap:16px}
 .dx-fine{color:var(--mute);font-size:13px;text-align:center}
 .dx-arena .dx-fine{color:rgba(255,255,255,.75)}
-.dx-of{display:grid;gap:12px;scroll-margin-top:80px}
-.dx-oh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
-.dx-oh p{margin:4px 2px 0;max-width:60ch;color:var(--mute);font-size:14px;line-height:1.45}
-.dx-oz{flex:none;padding:7px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font:750 12.5px/1 var(--sans);color:var(--ink2);font-variant-numeric:tabular-nums}
-.dx-oz.voll{background:#fff1e6;border-color:#fdba74;color:#c2410c}
-.dx-ofull{margin:0;padding:12px 16px;border-radius:16px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font:600 14px/1.45 var(--sans)}
-.dx-ocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.dx-oc{position:relative;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:12px 12px 16px;border-radius:26px;background:var(--panel);border:1px solid var(--line);color:var(--ink);box-shadow:0 22px 40px -36px rgba(40,20,120,.6);transition:transform .18s,box-shadow .18s,border-color .18s}
-.dx-oc:not(.an):hover{transform:translateY(-3px);border-color:#b7a6ff;box-shadow:0 26px 44px -30px rgba(91,63,196,.55)}
-.dx-oc.an{opacity:.78}
-.dx-och{position:relative;display:grid;place-items:center;padding:16px 0 4px;border-radius:20px;background:radial-gradient(110% 100% at 50% 0%,#8b6cff 0%,#5636d6 55%,#2b1878 100%);overflow:hidden}
-.dx-ocf{width:116px;aspect-ratio:1}
-.dx-ocf.fz-marie{margin-bottom:8px}
-.dx-live{position:absolute;left:10px;top:10px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 9px;border-radius:999px;background:rgba(255,255,255,.95);color:#15803d;font:800 12px/1 var(--sans);letter-spacing:.02em}
-.dx-live i{position:relative;width:9px;height:9px;border-radius:50%;background:#22c55e}
-.dx-live i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #22c55e;animation:dxlive 1.8s ease-out infinite}
-@keyframes dxlive{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.7);opacity:0}}
-.dx-live.an{color:#475569}.dx-live.an i{background:#94a3b8}.dx-live.an i::after{display:none}
-.dx-oct{display:grid;gap:3px;padding:0 6px;min-width:0}
-.dx-oct b{font:850 17px/1.2 var(--sans);letter-spacing:-.015em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dx-oct small{font:600 13px/1.35 var(--sans);color:var(--mute)}
-.dx-ocm{margin-top:6px;justify-self:start;padding:4px 9px;border-radius:999px;background:var(--panel2,#f4f2fa);font:700 11.5px/1.2 var(--sans);color:var(--ink2)}
-.dx-ob{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;margin:0 4px;border:0;border-radius:999px;cursor:pointer;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 16px/1 var(--sans);box-shadow:0 14px 24px -14px rgba(245,158,11,.85),inset 0 -3px 0 rgba(0,0,0,.1);transition:transform .15s,filter .15s;text-decoration:none}
-.dx-ob:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04)}
-.dx-ob .ico{width:18px;height:18px}
-.dx-ob:disabled{cursor:not-allowed;filter:grayscale(.8);opacity:.55}
-.dx-ob.busy{opacity:.7}
-.dx-ob.done{background:var(--panel2,#f4f2fa);color:var(--ink);box-shadow:none;border:1px solid var(--line);font-size:14.5px}
 .dx-warn{display:grid;justify-items:center;gap:12px;padding:10px 6px 4px;text-align:center}
 .dx-warn .dx-wi{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#fb923c,#dc2626);box-shadow:0 16px 28px -14px rgba(220,38,38,.8)}
 .dx-warn .dx-wi .ico{width:30px;height:30px}
@@ -330,9 +313,6 @@ const CSS = `
 .dx-pbtn:hover:not(:disabled){background:#ede9fe;border-color:#8b6cff}
 .dx-pbtn .ico,.dx-pon .ico{width:18px;height:18px}
 .dx-pon{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#dcfce7;color:#15803d;font:700 13.5px/1.3 var(--sans)}
-.dx-pt2{display:flex;align-items:flex-start;gap:10px;font:600 13.5px/1.4 var(--sans);color:var(--ink2);cursor:pointer;text-align:left}
-.dx-pt2 input{width:20px;height:20px;margin:0;flex:none;accent-color:#16a34a}
-@media (max-width:860px){.dx-ocs{grid-template-columns:1fr}.dx-oc{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:10px 14px;padding:10px}.dx-och{grid-row:span 2;width:96px;padding:12px 0 0;border-radius:18px}.dx-ocf{width:84px}.dx-live{left:50%;top:auto;bottom:6px;transform:translateX(-50%);padding:4px 8px 4px 7px;font-size:10.5px}.dx-live i{width:7px;height:7px}.dx-oct{padding:0}.dx-ocm{display:none}.dx-ob{margin:0;height:44px;font-size:15px}}
 @media (max-width:720px){
   .dx-turn{grid-template-columns:1fr;padding:22px 20px;gap:14px}
   .dx-turn .dx-tf{position:absolute;right:12px;top:14px;width:78px}
@@ -393,7 +373,7 @@ function shareBox(code, v) {
   const url = link(code);
   const text = v && v.m === 'eigen'
     ? L(`${myN} fordert dich zum BWL-Duell heraus – Fragen aus „${v.titel || 'unserem Stoff'}“. Wer weiß mehr?`, `${myN} challenges you to a business duel – questions from “${v.titel || 'our material'}”. Who knows more?`)
-    : L(`${myN} fordert dich zum BWL-Duell heraus. 6 Runden, wer weiß mehr?`, `${myN} challenges you to a business duel. 6 rounds – who knows more?`);
+    : L(`${myN} fordert dich zum BWL-Duell heraus. 3 Runden, wer weiß mehr?`, `${myN} challenges you to a business duel. 3 rounds – who knows more?`);
   const urlEl = h('span', { class: 'dx-url' }, url.replace(/^https?:\/\/(www\.)?/, ''));
   const COPY = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6.5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const tile = (tag, c, c2, icon, title, sub, attrs) => { const b = h('b', {}, title); const el = h(tag, { class: 'dx-st', style: { '--c': c, '--c2': c2 }, ...attrs }, h('i', { html: icon }), h('span', { class: 'dx-stt' }, b, h('small', {}, sub))); el._b = b; return el; };
@@ -425,7 +405,7 @@ function arena({ left, right, mid, head, prize, cls = '' }) {
   return h('section', { class: 'dx-arena' + (cls ? ' ' + cls : '') }, h('div', { class: 'dx-row' }, left, mid || h('div', { class: 'dx-mid' }, h('div', { class: 'dx-vs' }, 'VS')), right), head || null, prize || null);
 }
 function prizeTeaser() {
-  return h('div', { class: 'dx-prize' }, h('i', {}, ...['krone', 'heiligenschein', 'wikinger'].map(id => h('img', { src: wdSrc(id, 'head'), alt: '', decoding: 'async' }))), h('span', {}, L('Wer gewinnt, bekommt ein legendäres Accessoire für seine Figur', 'The winner gets a legendary item for their character')));
+  return h('div', { class: 'dx-prize' }, h('i', {}, ...['krone', 'heiligenschein', 'wikinger'].map(id => h('img', { src: wdSrc(id, 'head'), alt: '', decoding: 'async' }))), h('span', {}, L('Wer gewinnt, darf am Automaten drehen', 'The winner gets a spin on the machine')));
 }
 async function needAccount(title, sub) {
   if (getAccount()) return true;
@@ -468,30 +448,29 @@ async function lobby(ctx) {
   const opp = stage(null, L('Dein Gegner', 'Your opponent'), {});
   const sb = (k, c, c2, icon, title, text, chips, cta) => { const b = h('button', { class: 'dx-start', type: 'button', style: { '--c': c, '--c2': c2 }, onclick: () => start(k, b) }, h('span', { class: 'dx-mi', html: ico(icon) }), h('b', {}, title), h('p', {}, text), h('span', { class: 'dx-chips' }, chips.map(([t, hot]) => h('span', { class: hot ? 'hot' : '' }, t))), h('span', { class: 'dx-cta' }, cta, h('span', { html: ico('right') }))); return b; };
   const list = h('div', { class: 'dx-list' });
-  const offen = h('section', { class: 'dx-of', id: 'offen' });
+  const tages = h('div', { class: 'dx-tdu' });
+  import('./duellteaser.js').then(m => tages.replaceChildren(m.duellTeaser({ wo: 'duell' }))).catch(() => {});
   wrap.replaceChildren(
+    tages,
     arena({ left: me.el, right: opp.el,
       head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), L('BWL-Duell · 1 gegen 1', 'Business duel · 1 vs 1')), h('h1', {}, L('Fordere deine Kommilitonen heraus', 'Challenge your classmates')),
         inp ? h('div', { class: 'dx-name-in' }, inp) : null,
         h('div', { class: 'dx-starts' },
-          sb('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('Klassik-Duell', 'Classic duel'), L('Fertige Klausurfragen aus 8 BWL-Fächern. Abwechselnd wählt ihr das Thema.', 'Ready-made exam questions from 8 business subjects. You take turns picking the topic.'), [[L('6 Runden', '6 rounds'), true], [L('18 Fragen', '18 questions')], [L('8 Fächer', '8 subjects')]], L('Duell starten', 'Start duel')),
-          sb('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides. Perfect for your study group before the exam.'), [[L('4 Runden', '4 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
+          sb('bwl', '#5b3fc4', '#8b6cff', 'trophy', L('Klassik-Duell', 'Classic duel'), L('Fertige Klausurfragen aus 8 BWL-Fächern. Abwechselnd wählt ihr das Thema.', 'Ready-made exam questions from 8 business subjects. You take turns picking the topic.'), [[L('3 Runden', '3 rounds'), true], [L('9 Fragen', '9 questions')], [L('8 Fächer', '8 subjects')]], L('Duell starten', 'Start duel')),
+          sb('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides. Perfect for your study group before the exam.'), [[L('3 Runden', '3 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
         err),
       prize: prizeTeaser(), cls: 'lobby' }),
-    offen,
     h('div', { class: 'dx-steps' }, [
       [L('Vorlegen', 'Go first'), L('Thema wählen, drei Fragen spielen.', 'Pick a topic, play three questions.')],
       [L('Link schicken', 'Send the link'), L('Per WhatsApp, AirDrop oder kopiert.', 'Via WhatsApp, AirDrop or copied.')],
       [L('Abwechselnd', 'Take turns'), L('Gegner spielt nach und legt vor.', 'Your opponent replays and goes next.')],
-      [L('Sieger kassiert', 'Winner takes it'), L('Legendäres Accessoire für die Figur.', 'A legendary item for the character.')]
+      [L('Sieger dreht', 'Winner spins'), L('Ein Dreh am Automaten (1× pro Tag).', 'One spin on the machine (once a day).')]
     ].map(([t, s], i) => h('div', { class: 'dx-step' }, h('b', {}, h('span', {}, String(i + 1)), t), s))),
     list);
   // Von der Werbekarte (Heute / Lernen) direkt gestartet
   { let st = ''; try { st = sessionStorage.getItem('tutor.duellStart') || ''; sessionStorage.removeItem('tutor.duellStart'); } catch (e) {} if (st) { const b = wrap.querySelectorAll('.dx-start')[st === 'eigen' ? 1 : 0]; if (b) setTimeout(() => b.click(), 60); } }
   await mergeFromAccount();
   if (!ctx.alive) return;
-  offeneKarten(ctx, offen, () => { const n = (inp && inp.value.trim()) || myName(); if (!n) { err.textContent = L('Erst einen Namen – dein Gegner will wissen, gegen wen er spielt.', 'Name first – your opponent wants to know who they’re playing.'); inp && inp.focus(); inp && inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); return ''; } ls.set(NAME, n); return n; });
-  if (location.hash.endsWith('#offen') || (() => { try { const o = sessionStorage.getItem('tutor.duellOffenZiel'); sessionStorage.removeItem('tutor.duellOffenZiel'); return o; } catch (e) { return ''; } })()) setTimeout(() => offen.scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
   const mine = Object.entries(store()).filter(([, x]) => x.tok).slice(0, 12);
   if (!mine.length || !ctx.alive) return;
   list.append(h('h2', { class: 'dx-h2' }, L('Deine Duelle', 'Your duels')));
@@ -511,43 +490,6 @@ async function lobby(ctx) {
   });
 }
 
-// ---------- Offene Herausforderungen: jeden Tag drei zur Auswahl (echte Spieler zuerst, dann Max' Crew) ----------
-async function offeneKarten(ctx, box, nameHolen) {
-  const zeichnen = t => {
-    if (!ctx.alive) return;
-    const lauf = laufendOffen(), voll = lauf >= MAX_PARALLEL;
-    const karten = t.list.map((x, k) => {
-      const crew = x.t === 'c' ? CREW[x.id] : null;
-      const fEl = h('div', { class: 'dx-ocf' });
-      const sub = crew ? crew.r : L('Klassik-Duell · Runde 1 vorgelegt', 'Classic duel · round 1 played');
-      const btn = x.an
-        ? h('a', { class: 'dx-ob done', href: '#/app/duell/' + x.an }, h('span', { html: ico('check') }), L('Angenommen · zum Duell', 'Accepted · open duel'))
-        : h('button', { class: 'dx-ob', type: 'button', disabled: voll, onclick: async e => {
-            const b = e.currentTarget; const name = nameHolen(); if (!name) return;
-            b.disabled = true; b.classList.add('busy');
-            try { const r = await annehmen(k, name); track('Duell', 'Offen angenommen ' + (crew ? 'Crew' : 'Spieler')); history.replaceState(null, '', '#/app/duell/' + r.code); play(ctx, r.v, r.v.dran.r != null ? r.v.dran.r : 0); }
-            catch (er) { toast(er.message); if (er.code === 'ersetzt') zeichnen(await heute()); else { b.disabled = false; b.classList.remove('busy'); } }
-          } }, L('Annehmen', 'Accept'), h('span', { html: ico('right') }));
-      const el = h('article', { class: 'dx-oc' + (x.an ? ' an' : '') },
-        h('div', { class: 'dx-och' }, fEl, h('span', { class: 'dx-live' + (x.an ? ' an' : '') }, h('i'), x.an ? L('Angenommen', 'Accepted') : L('Offen', 'Open'))),
-        h('div', { class: 'dx-oct' }, h('b', {}, x.n), h('small', {}, sub),
-          h('span', { class: 'dx-ocm' }, L('6 Runden · fordert dich heraus', '6 rounds · challenges you'))),
-        btn);
-      figFace(fEl, x.f || { p: 'max' }, {}).set(x.an ? 'happy' : 'smug');
-      return el;
-    });
-    box.replaceChildren(
-      h('div', { class: 'dx-oh' },
-        h('div', {}, h('h2', { class: 'dx-h2' }, L('Offene Herausforderungen', 'Open challenges')),
-          h('p', {}, L(`Jeden Tag drei zur Auswahl. Höchstens ${MAX_PARALLEL} gleichzeitig – oben startest du dein eigenes Duell für Freunde.`, `Three to pick from every day. Up to ${MAX_PARALLEL} at once – start your own duel for friends above.`))),
-        h('span', { class: 'dx-oz' + (voll ? ' voll' : '') }, L(`${lauf} / ${MAX_PARALLEL} laufend`, `${lauf} / ${MAX_PARALLEL} running`))),
-      voll ? h('p', { class: 'dx-ofull' }, L(`Du spielst schon ${MAX_PARALLEL} Duelle aus offenen Herausforderungen. Beende eins, dann geht die nächste.`, `You’re already playing ${MAX_PARALLEL} duels from open challenges. Finish one to take the next.`)) : null,
-      h('div', { class: 'dx-ocs' }, karten));
-  };
-  box.replaceChildren(h('div', { class: 'dx-load' }, h('span', { class: 'dx-spin' }), L('Herausforderungen werden geladen …', 'Loading challenges …')));
-  zeichnen(await heute());
-}
-
 // ---------- Mein Stoff: Skript wählen, Max baut 12 Fragen ----------
 async function stoff(ctx, name) {
   const { wrap } = ctx;
@@ -565,7 +507,7 @@ async function stoff(ctx, name) {
   wrap.replaceChildren(h('section', { class: 'dx-card' }, h('div', { class: 'dx-act' },
     h('span', { class: 'dx-mi', style: { '--c': '#e8772e', '--c2': '#ffb37a' }, html: ico('file') }),
     h('h2', { class: 'dx-h2' }, L('Aus welchem Stoff soll das Duell sein?', 'Which material should the duel use?')),
-    h('p', {}, L('Max liest das Skript und baut daraus 12 Klausurfragen mit je vier Antworten – für 4 Runden.', 'Max reads the slides and builds 12 exam questions with four answers each – for 4 rounds.'))),
+    h('p', {}, L('Max liest das Skript und baut daraus 9 Klausurfragen mit je vier Antworten – für 3 Runden.', 'Max reads the slides and builds 9 exam questions with four answers each – for 4 rounds.'))),
     docs.length ? h('div', { class: 'dx-docs' }, docs.slice(0, 30).map(d => h('button', { class: 'dx-doc', type: 'button', onclick: () => pickDoc(d) }, h('i', { html: ico('file') }), h('span', {}, d.name)))) : h('p', { class: 'dx-fine' }, L('Noch kein Skript in deiner Bibliothek.', 'No slides in your library yet.')),
     h('div', { class: 'dx-act', style: { marginTop: '14px' } }, h('label', { class: 'dx-go ghost', for: 'fileApp' }, h('span', { html: ico('upload') }), L('Neues Skript hochladen', 'Upload new slides')), h('small', { class: 'dx-fine' }, L('Nach dem Hochladen hier wieder „Mein-Stoff-Duell“ wählen.', 'After uploading, pick “my-material duel” here again.')), err,
       h('a', { class: 'dx-back', href: '#/app/duell', onclick: e => { e.preventDefault(); lobby(ctx); } }, h('span', { html: ico('left') }), L('Zurück', 'Back')))));
@@ -574,7 +516,7 @@ async function stoff(ctx, name) {
     wrap.replaceChildren(h('section', { class: 'dx-card' }, ld));
     try {
       const [{ ask }, { forWhole }, { normalize }] = await Promise.all([import('./api.js'), import('./retrieve.js'), import('./quiz.js')]);
-      const r = await ask('quiz', { material: forWhole(doc), docName: doc.name, opts: { count: 15, difficulty: 'mittel', types: ['mc'], focus: '' } });
+      const r = await ask('quiz', { material: forWhole(doc), docName: doc.name, opts: { count: 12, difficulty: 'mittel', types: ['mc'], focus: '' } });
       const cq = (r.data?.questions || []).map(normalize).filter(q => q && q.type === 'mc' && q.options.length >= 4 && q.correct.length === 1 && q.correct[0] < 4)
         .map(q => ({ q: String(q.q || q.question || ''), o: q.options.slice(0, 4), a: q.correct[0], e: String(q.explain || (q.why && q.why[q.correct[0]]) || '') })).filter(q => q.q);
       if (cq.length < 6) throw new Error(L('Aus diesem Skript sind zu wenige Fragen entstanden. Versuche es nochmal oder nimm ein anderes.', 'Too few questions came out of these slides. Try again or pick another.'));
@@ -633,14 +575,6 @@ async function invite(ctx, v) {
   left.fc && left.fc.set('smug');
 }
 
-// Eigenes Klassik-Duell (Runde 1 vorgelegt, noch kein Gegner) auch als offene Herausforderung zeigen – Standard: an
-function poolToggle(v) {
-  const x = store()[v.code] || {}, name = myName() || x.me || '';
-  const cb = h('input', { type: 'checkbox' }); cb.checked = x.pool == null ? true : !!x.pool;
-  if (x.pool == null && name) poolAdd(v.code, name, v.m).catch(() => {});
-  cb.onchange = () => { if (cb.checked) poolAdd(v.code, name, v.m).catch(() => { cb.checked = false; }); else poolDel(v.code); track('Duell', cb.checked ? 'Offen an' : 'Offen aus'); };
-  return h('label', { class: 'dx-pt2' }, cb, h('span', {}, L('Auch als offene Herausforderung zeigen – dann kann jemand anderes auf BWL Max annehmen. Sichtbar sind nur dein Name und deine Figur.', 'Also show as an open challenge – then someone else on BWL Max can accept. Only your name and character are visible.')));
-}
 // Benachrichtigung, wenn der Gegner gespielt hat (Web-Push, duellpush.js)
 function pushBtn(v, wer) {
   const slot = h('div', { class: 'dx-push' });
@@ -669,7 +603,6 @@ async function board(ctx, v) {
   const sMe = v.stand[me] || 0, sOp = v.stand[op] || 0, done = v.fertig;
   const erg = ergebnis(v), win = erg === 's', lost = erg === 'n', dq = v.dq != null;
   const crew = opp && opp.crew ? CREW[opp.crew] : null;
-  if (opp && store()[v.code]?.pool) poolDel(v.code);   // Gegner gefunden: aus den offenen Herausforderungen nehmen
   const L1 = stage(myFig, L('Du', 'You'), { me: true, follow: true, win, dim: lost });
   const R1 = stage(opp ? (opp.f || { p: 'max' }) : null, opp ? opp.n : L('Noch offen', 'Open'), { win: lost, dim: win });
   const scA = h('b', {}, '0'), scB = h('b', {}, '0');
@@ -739,7 +672,7 @@ async function board(ctx, v) {
         ? { eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Runde gespielt – ', 'Round played – '), accent: L('jetzt anmelden.', 'now sign up.'), quip: L('Starke Vorlage. Jetzt fehlt nur noch ein Gegner.', 'Strong start. Now all you need is an opponent.'), state: 'smug', color: '#16a34a',
           body: [gate(L('Kostenlos anmelden, damit dein Gegner nachspielen kann', 'Sign up free so your opponent can replay'), L('Mit Google in zwei Klicks. Danach bekommst du deinen Link für WhatsApp, AirDrop & Co.', 'Two clicks with Google. Then you get your link for WhatsApp, AirDrop & more.'))] }
         : { eye: L('Runde 1 vorgelegt', 'Round 1 done'), title: L('Jetzt fehlt dein ', 'Now you need an '), accent: L('Gegner.', 'opponent.'), quip: L('Schick den Link – wer ihn öffnet, spielt deine Runde nach und ist dann dran.', 'Send the link – whoever opens it replays your round and goes next.'), state: 'smug', color: '#16a34a',
-          body: [shareBox(v.code, v), v.m !== 'eigen' ? poolToggle(v) : null, pushBtn(v, null), h('small', { class: 'dx-fine' }, L('Du siehst es hier, sobald gespielt wurde.', 'You’ll see it here once they’ve played.'))] });
+          body: [shareBox(v.code, v), pushBtn(v, null), h('small', { class: 'dx-fine' }, L('Du siehst es hier, sobald gespielt wurde.', 'You’ll see it here once they’ve played.'))] });
     } else if (crew) {
       put({ eye: L(`${opp.n} ist dran`, `${opp.n}’s turn`), title: L('Warten auf ', 'Waiting for '), accent: opp.n + '.', quip: L(`${opp.n} spielt mal nach Minuten, mal nach ein paar Stunden. Schau einfach später wieder rein.`, `${opp.n} sometimes plays within minutes, sometimes after a few hours. Just check back later.`), state: 'sleep',
         body: [pushBtn(v, opp.n), gast ? gate(L('Runde gespielt – jetzt kostenlos anmelden', 'Round played – sign up free now'), L('Damit dein Duell auf all deinen Geräten gespeichert bleibt.', 'So your duel stays saved on all your devices.')) : null] });
@@ -755,21 +688,18 @@ async function board(ctx, v) {
     ctx.timers.add(t);
   }
 }
-// Sieger: ein legendäres Accessoire, das man noch nicht hat (einmal pro Duell)
+// Sieger: ein Dreh am Automaten – einmal pro Duell, höchstens einer pro Tag aus Freundes-Duellen (los.js earnLos 'freund')
 function claimPrize(code) {
-  const got = ls.get(PREIS, {}) || {};
-  let item = got[code];
-  if (!item) {
-    let own = []; try { own = JSON.parse(localStorage.getItem('tutor.wd.own') || '[]') || []; } catch (e) {}
-    const free = PRIZES.filter(([s, id]) => !own.includes(s + ':' + id));
-    if (!free.length) return h('div', { class: 'dx-loot' }, h('small', {}, L('Champion', 'Champion')), h('b', {}, L('Du hast schon alle legendären Teile', 'You already own every legendary item')), h('p', {}, L('Mehr gibt es gerade nicht zu holen. Respekt.', 'Nothing left to win right now. Respect.')));
-    item = pick(free); got[code] = item; ls.set(PREIS, got);
-    import('./los.js').then(m => m.grant(item[0], item[1])).catch(() => {});
-    track('Duell', 'Preis ' + item[1]);
-  }
-  const [slot, id] = item;
-  return h('div', { class: 'dx-loot' }, h('small', {}, L('Legendär · Siegerpreis', 'Legendary · Winner’s prize')), h('img', { src: wdSrc(id, slot), alt: '' }), h('b', {}, PRIZE_NAME[id] || id), h('p', {}, L('Gehört jetzt dir – für immer, auch ohne Ticket.', 'It’s yours now – forever, even without a ticket.')),
-    h('button', { class: 'dx-go white', type: 'button', onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('duell', { slot, id })) }, L('Jetzt anziehen', 'Wear it now')));
+  const box = h('div', { class: 'dx-loot' }, h('small', {}, L('Siegerpreis', 'Winner’s prize')), h('span', { class: 'dx-slot', html: SLOT_SVG }));
+  import('./los.js').then(LO => {
+    const got = ls.get(PREIS, {}) || {};
+    let neu = false; if (!got[code]) { neu = LO.earnLos(3, 'freund'); got[code] = neu ? 'dreh' : 'voll'; ls.set(PREIS, got); if (neu) track('Duell', 'Dreh gewonnen'); }
+    const n = LO.losCount();
+    box.append(h('b', {}, got[code] === 'dreh' ? L('Ein Dreh am Automaten', 'A spin on the machine') : L('Heute schon gedreht', 'Already spun today')),
+      h('p', {}, got[code] === 'dreh' ? L('Dreh um ein neues Accessoire für deine Figur.', 'Spin for a new item for your character.') : L('Pro Tag gibt’s einen Dreh aus Duellen gegen Kommilitonen. Morgen wieder – und im Tagesduell wartet jeden Tag ein eigener.', 'You get one spin a day from duels against classmates. Again tomorrow – and the daily duel has its own every day.')),
+      n ? h('button', { class: 'dx-go white', type: 'button', onclick: () => LO.openAutomat() }, h('span', { html: ico('spark') }), L('Jetzt drehen', 'Spin now')) : null);
+  }).catch(() => {});
+  return box;
 }
 async function rematch(v, oppName) {
   const name = myName() || L('Ich', 'Me');
@@ -841,6 +771,10 @@ async function play(ctx, v, r) {
     h('div', { class: 'dx-ph' }, fEl, h('div', { class: 'dx-pt' }, h('span', { class: 'dx-rl', style: { '--c': F[1], '--c2': F[2] } }, h('i', { html: ico(F[0]) }), L(`Runde ${r + 1} · `, `Round ${r + 1} · `) + fachName(x.f, v)), prog), ring),
     box));
   const fc = figFace(fEl, myFig, {});
+  // Kleine Figuren auf den Antworten: deine – und die deines Gegners, falls er diese Runde schon gespielt hat (Server: ea/eq)
+  const opp = v.spieler[1 - v.ich];
+  const bMe = h('span', { class: 'dx-bd me', title: L('Deine Antwort', 'Your answer') }, h('div')), bOp = h('span', { class: 'dx-bd op', title: opp ? L(`Antwort von ${opp.n}`, `${opp.n}’s answer`) : '' }, h('div'));
+  figFace(bMe.firstChild, myFig, {}); if (opp) figFace(bOp.firstChild, opp.f || { p: 'max' }, {});
   const paint = () => [...prog.children].forEach((d, i) => { d.className = i < ans.length ? (ans[i] === getQ(v, qid(i)).a ? 'ok' : 'bad') : i === ans.length ? 'cur' : ''; });
   let tm = null, offen = false, ende = false;
   // Seite verlassen, während eine Frage offen ist → Verwarnung
@@ -904,7 +838,12 @@ async function play(ctx, v, r) {
     function answer(orig, k) {
       if (done) return; done = true; offen = false; clearInterval(tm);
       const ok = orig === q.a;
-      opts.forEach((b, j) => { b.disabled = true; if (ord[j] === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); else b.classList.add('dim'); });
+      const oa = x.ea && x.eq && x.eq[qi] === id ? x.ea[qi] : null;   // was der Gegner bei genau dieser Frage getippt hat
+      opts.forEach((b, j) => { b.disabled = true; if (ord[j] === q.a) b.classList.add('ok'); else if (j === k) b.classList.add('bad'); else if (ord[j] !== oa) b.classList.add('dim'); });
+      if (k >= 0) { opts[k].classList.add('has-bd'); opts[k].appendChild(bMe); }
+      if (oa != null && oa >= 0) { const j = ord.indexOf(oa); if (j >= 0) { opts[j].classList.add('has-bd'); opts[j].appendChild(bOp); bOp.classList.toggle('two', j === k); } }
+      if (opp) box.append(h('div', { class: 'dx-ovd' }, oa == null ? h('span', {}, L(`${opp.n} spielt diese Runde nach dir`, `${opp.n} plays this round after you`))
+        : h('span', { class: oa === q.a ? 'ok' : 'no' }, `${opp.n}: ` + (oa === q.a ? L('richtig', 'correct') : oa < 0 ? L('Zeit um', 'time’s up') : L('falsch', 'wrong')))));
       if (k < 0) box.prepend(h('div', { class: 'dx-up' }, L('Zeit um!', 'Time’s up!')));
       haptic(ok ? 'ok' : 'bad'); fc.pulse(ok ? 'happy' : 'sad', 1100);
       ans.push(orig); save({});   // nächste Frage setzt ihre eigene Startzeit
