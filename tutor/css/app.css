@@ -13224,3 +13224,6 @@ html:root body #view .lx-st .lx-h h2.lx-big { font: 850 clamp(26px, 2.5vw, 34px)
 html:root body #view .lx-st .lx-h h2.lx-big em { font-style: normal; color: #5b3fc4; }
 html:root body #view .lx-st .lx-h p { font-size: 15px !important; }
 html:root body #view .xl-top .xl-head h1 { width: fit-content; max-width: 100%; }
+html:root:root:root body .lo-wege .lo-weg > span { background: rgba(255,255,255,.2) !important; background-image: none !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) !important; color: #fff !important; }
+html:root body .lo-wege .lo-weg > span.lo-wsp svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
+html:root body .lo-wege .lo-weg b { white-space: nowrap; }

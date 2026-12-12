@@ -110,7 +110,8 @@ export async function openAutomat() {
   // Ohne Dreh (Ben 12.12.): statt grauem Knopf direkt die Wege zum nächsten Dreh
   const wege = h('div', { class: 'lo-wege' },
     h('button', { class: 'lo-weg gold', type: 'button', onclick: () => { close(); import('./fdt.js').then(m => m.openTagesquiz()); } }, h('span', { html: ico('trophy') }), h('b', {}, L('Tagesduell spielen', 'Play the daily duel')), h('small', {}, L('Sieg = 1 Dreh', 'Win = 1 spin'))),
-    h('button', { class: 'lo-weg gruen', type: 'button', onclick: () => { close(); location.hash = '#/app/schach'; } }, h('span', { html: ico('flag') }), h('b', {}, L('BWL-Schach', 'Business chess')), h('small', {}, L('Sieg = 1 Dreh', 'Win = 1 spin'))));
+    h('button', { class: 'lo-weg gruen', type: 'button', onclick: () => { close(); location.hash = '#/app/schach'; } }, h('span', { class: 'lo-wsp' }), h('b', {}, L('BWL-Schach', 'Business chess')), h('small', {}, L('Sieg = 1 Dreh', 'Win = 1 spin'))));
+  import('./schachfig.js').then(F => { F.figurenBereit(); const sp = wege.querySelector('.lo-wsp'); if (sp) sp.innerHTML = F.figSvg(2); }).catch(() => {});   // Springer wie auf der Schach-Karte (Ben 12.12.: nicht die Fahne)
   btn.after && setTimeout(() => { if (!wege.isConnected && btn.parentNode) btn.parentNode.insertBefore(wege, btn.nextSibling); }, 0);
   const paint = () => {
     const n = losCount();
