@@ -13443,3 +13443,48 @@ html:root:root:root:root body .side .bottom :is(.side-acc, .side-fb) { backgroun
 html:root:root:root:root body .side .bottom .side-acc::after, html:root:root:root:root body .side .bottom .side-acc::before { content: none !important; }
 html:root[data-nv] body .side .side-new { box-shadow: none !important; }
 html:root:root:root:root:root:root:root body .side .bottom .side-acc { background: #f6f7fa !important; background-image: none !important; border: 0 !important; box-shadow: none !important; }
+/* ===== Ben 12.12.: Level-Leiste als eigene Karte; To-do-Liste hochwertig und ruhig ===== */
+html:root:root:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl { background: #fff !important; border: 1px solid rgba(0,0,0,.06) !important; border-radius: 28px !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 24px 50px -36px rgba(20,30,70,.45) !important; padding: 14px 16px 14px 14px !important; }
+html:root body .room .h5 > .h5-plan .hp-hello.hp-hello-lv { margin: 0 0 18px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5[data-ber="todo"] .hp.klein { background: #fff !important; padding: 22px 24px 20px !important; }
+html:root:root:root:root:root:root body .room .h5[data-ber="todo"] .hp.klein::after { opacity: .5; }
+/* Kopfzeile der Tabelle weg, Liste ohne Kasten */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-th { display: none !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-ms { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-lst { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; gap: 0 !important; margin-top: 10px; }
+/* Zeilen: weiß, feine Linie, keine farbigen Ränder/Flächen */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td { position: relative; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 16px !important; min-height: 70px !important; padding: 10px 14px !important; grid-template-columns: 58px 30px minmax(0, 1fr) auto auto !important; column-gap: 14px !important; transition: background .15s; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td::before { content: "" !important; position: absolute !important; left: 14px !important; right: 14px !important; top: 0 !important; height: 1px !important; width: auto !important; background: rgba(0,0,0,.06) !important; border: 0 !important; display: block !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-lst > .hp-td:first-child::before, html:root:root:root:root:root:root body .room .h5 .hp .hp-tdt + .hp-td::before { display: none !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td::after { display: none !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td:hover { background: #f6f8fc !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td:is(.jetzt, .laeuft) { background: color-mix(in srgb, var(--c) 6%, #fff) !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td:is(.jetzt, .laeuft)::before, html:root:root:root:root:root:root body .room .h5 .hp .hp-td:is(.jetzt, .laeuft) + .hp-td::before { display: none !important; }
+/* Uhrzeit: ruhige Ziffern statt Schreibmaschine; „jetzt“ in der Farbe der Aufgabe */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-tdz { font: 750 15px/1 var(--sans) !important; font-variant-numeric: tabular-nums; letter-spacing: 0 !important; color: var(--ink) !important; text-align: left !important; background: none !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-tdz.leer { color: #9aa0a8 !important; font-weight: 650 !important; font-size: 13px !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td:is(.jetzt, .laeuft) .hp-tdz { color: var(--c) !important; }
+/* Haken: runder Kreis */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-ok { width: 26px !important; height: 26px !important; border-radius: 50% !important; border: 2px solid color-mix(in srgb, var(--c) 55%, #cfd4dc) !important; background: #fff !important; box-shadow: none !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-ok.an { background: var(--c) !important; border-color: var(--c) !important; color: #fff !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-tdi { width: 30px !important; height: 30px !important; border-radius: 10px !important; background: color-mix(in srgb, var(--c) 12%, #fff) !important; color: var(--c) !important; box-shadow: none !important; }
+/* Titel + Zeile darunter */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td .hp-et b { font: 700 16px/1.3 var(--sans) !important; color: var(--ink) !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td .hp-et small { font: 550 13px/1.35 var(--sans) !important; color: var(--mute) !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-td.ok .hp-et b { color: #a3a8b0 !important; text-decoration: line-through; text-decoration-color: #c9cdd3; }
+/* Dauer: schlichter Text statt Chip */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-tdd { background: none !important; border: 0 !important; padding: 0 !important; font: 650 13.5px/1 var(--sans) !important; color: #8a8f98 !important; font-variant-numeric: tabular-nums; }
+/* Abschnitt „Noch ohne Uhrzeit“ */
+html:root:root:root:root:root:root body .room .h5 .hp .hp-tdt { background: none !important; border: 0 !important; padding: 20px 14px 6px !important; font: 800 11.5px/1 var(--sans) !important; letter-spacing: .1em !important; text-transform: uppercase; color: #9aa0a8 !important; }
+/* Eingabe: ruhig, Blau erst beim Tippen */
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-af { background: #f6f8fc !important; border: 1.5px solid transparent !important; box-shadow: none !important; border-radius: 18px !important; margin: 12px 0 6px !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-af:focus-within { background: #fff !important; border-color: #3b82f6 !important; box-shadow: 0 0 0 4px rgba(59,130,246,.12) !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-af input { color: var(--ink) !important; font-weight: 600 !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-af input::placeholder { color: #8a93a3 !important; }
+/* Hinweis-Icon (Pokal) mittig und kräftig */
+html:root:root:root:root:root:root body .room .h5 .h5-chi { display: flex !important; align-items: center !important; justify-content: center !important; }
+html:root:root:root:root:root:root body .room .h5 .h5-chi svg { width: 24px !important; height: 24px !important; margin: 0 !important; stroke-width: 2.2 !important; }
+html:root:root:root:root:root:root:root:root body .room .h5[data-ber="todo"] .hp.klein { padding: 10px 6px 4px !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-td { grid-template-columns: 58px 30px minmax(0, 1fr) auto minmax(118px, auto) !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-td > :last-child { justify-self: end; }
+html:root:root:root:root:root:root:root body .room .h5 .hp .hp-td.ok { background: none !important; }

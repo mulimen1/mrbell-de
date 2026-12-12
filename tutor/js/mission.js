@@ -117,8 +117,8 @@ export function heuteSeite() {
   }).catch(() => {});
   const setBer = k => { ber = k; try { sessionStorage.setItem('bm.heuteBer', k); localStorage.setItem('bm.heuteBes.' + k, '1'); } catch (e) {} box.dataset.ber = k; malSw(); if (k === 'todo') malHint(); };
   setBer(ber);
-  const inner = h('div', { class: 'h5-in' }, planSlot, chHint, oben);
-  box.append(kopf, h('div', { class: 'h5-swrow' }, swNav), inner);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  const inner = h('div', { class: 'h5-in' }, chHint, oben);   // Ben 12.12.: Level-Leiste als eigene Karte darüber (in beiden Bereichen)
+  box.append(kopf, h('div', { class: 'h5-swrow ms-swrow' }, swNav), planSlot, inner);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   let istGast = true;
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { if (istGast) { try { window.BM && window.BM.track('Heute: Konto erstellen'); } catch (x) {} return import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenloses Konto erstellen', 'Create a free account'), registerSub: L('Mit Google in zwei Klicks. Level, Drehs, To-dos und Fortschritt bleiben gespeichert – auf jedem Gerät.', 'Two clicks with Google. Level, spins, to-dos and progress stay saved – on every device.'), why: 'Heute-Ecke' })); } try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
