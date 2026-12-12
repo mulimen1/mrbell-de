@@ -87,10 +87,12 @@ const colors = f => PAL[f.farbe] || PAL.blau;
 const badge = (f, cls = 'kl-badge') => h('span', { class: cls, style: { '--c1': colors(f)[0], '--c2': colors(f)[1] }, html: f.icon ? ico(f.icon) : '' }, f.icon ? null : (f.kurz || f.name).slice(0, 3).toUpperCase());
 const when = x => fmt(x.t.datum, { weekday: 'long', day: 'numeric', month: 'long' }) + (x.t.zeit ? L(` · ${x.t.zeit} Uhr`, ` · ${x.t.zeit}`) : '');
 
-export function render(root) {
+export function render(root, { tab = '' } = {}) {
   const wrap = h('div', { class: 'view-in kl' });
   root.appendChild(wrap);
-  { const sw = klSwitch('klausuren'); if (sw) root.insertBefore(sw, wrap); }
+  { const sw = klSwitch(tab === 'probe' ? 'probe' : 'klausuren'); if (sw) root.insertBefore(sw, wrap); }
+  // Ben 12.12.: Probeklausuren sind ein eigener Reiter (wie Lernen | Bibliothek), „Meine Klausuren“ zeigt nur deine Klausuren
+  if (tab === 'probe') { const draw = () => { if (!wrap.isConnected) return; wrap.replaceChildren(probeSec(M.getMe().faecher || [], draw) || h('p', { class: 'kx-meta' }, L('Probeklausuren werden geladen …', 'Loading practice exams …'))); }; const off1 = M.onMe(draw); draw(); return () => off1(); }
   const draw = () => {
     if (!wrap.isConnected) return;
     const today = dkey(), acc = getAccount();
@@ -114,11 +116,11 @@ export function render(root) {
       list.length > 1 || (list.length && list[0].days > 0) ? line(list, today) : null,
       list.length > 1 ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kx-h2' }, L('Danach', 'After that')), h('div', { class: 'kx-grid' }, ...list.slice(1).map(x => card(x, isDemo)), addCard())) : list.length ? h('div', { class: 'kx-grid' }, addCard()) : null,
       noDate.length ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Ohne Termin', 'No date yet')), h('div', { class: 'kl-chips' }, ...noDate.map(f => h('button', { class: 'kl-chip', type: 'button', onclick: () => anlegen({ fach: f }) }, badge(f, 'kl-cbadge'), h('span', {}, f.name), h('em', {}, L('Datum eintragen', 'Add date')))))) : null,
-      probeSec(fs, draw),
-      acc && list.length && !isDemo ? planBanner() : null,
+      isDemo ? null : probeHinweis(),
       past.length ? h('section', { class: 'kl-sec kl-past' }, h('h2', { class: 'kl-h2' }, L('Geschafft', 'Done')), h('div', { class: 'kl-chips' }, ...past.map(p => h('a', { class: 'kl-chip done', href: '#/app/faecher/' + p.f.id }, h('span', { class: 'kl-ck', html: ico('check') }), h('span', {}, p.f.name), h('em', {}, fmt(p.t.datum, { day: 'numeric', month: 'short' })))))) : null);
   };
   const off1 = M.onMe(() => draw()), off2 = onAccount(() => draw());
+  if (!KAT) { KAT = []; fetch('/tutor/altklausuren/katalog.json').then(r => r.json()).then(j => { KAT = j.klausuren || []; draw(); }).catch(() => {}); }   // für „Probeklausur schreiben“ in den Karten
   draw();
   if (!FP.themenGeladen()) FP.ladeThemen().then(draw);
   return () => { off1(); off2(); };
@@ -127,6 +129,13 @@ export function render(root) {
 // Probeklausuren (bwlmax.de/altklausuren): eigene Ergebnisse und passende Klausuren zum Üben – mit Timer und Note
 let KAT = null;
 const nrm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+// Kleiner Verweis auf den Reiter „Probeklausuren“ (statt der ganzen Liste auf „Meine Klausuren“)
+function probeHinweis() {
+  return h('a', { class: 'kx-planb', href: '#/app/klausuren/probe', style: { '--c1': '#f39b52', '--c2': '#c2410c' } },
+    h('span', { class: 'kx-pbi', html: ico('exam') }),
+    h('span', { class: 'kx-pbt' }, h('b', {}, L('Probeklausuren schreiben', 'Write practice exams')), h('small', {}, L('Komplette Klausuren mit Timer, Punkten und Note – passend zu deinen Fächern.', 'Full exams with timer, points and grade – matching your subjects.'))),
+    h('span', { class: 'kx-pbg' }, L('Zu den Probeklausuren', 'To practice exams'), h('span', { html: ico('right') })));
+}
 function probeSec(fs, again) {
   kxCss();
   if (!KAT) { KAT = []; fetch('/tutor/altklausuren/katalog.json').then(r => r.json()).then(j => { KAT = j.klausuren || []; again(); }).catch(() => {}); }
@@ -227,7 +236,7 @@ function hero(x, isDemo) {
       h('div', { class: 'kx-btns' },
         h('button', { class: 'kx-go', type: 'button', onclick: lernen }, x.st.go, h('span', { html: ico('right') })),
         pk ? h('a', { class: 'kx-pkb', href: '/altklausuren/' + pk.slug }, h('span', { html: ico('clock') }), L(`Probeklausur schreiben · ${pk.dauer} Min.`, `Write a practice exam · ${pk.dauer} min`)) : null)),
-    ring(x.rf, true, x.fp)));
+    ring(x.rf, true, x.fp), h('span', { class: 'kx-pf', 'aria-hidden': 'true', html: ico('right') })));
 }
 
 // Neues Karten-Design (Ben 12.12.2026): große weiße Karten im BWL-Max-Stil, Farbe nur als Akzent (Streifen, Zahlen, Icons, Schatten)
@@ -235,9 +244,11 @@ let kxOn = false;
 function kxCss() {
   if (kxOn) return; kxOn = true;
   const st = document.createElement('style'); st.textContent = `
-.kx-hero{position:relative;overflow:hidden;overflow:clip;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:30px 32px;border-radius:30px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--c2) 24%,var(--line));box-shadow:0 34px 70px -40px color-mix(in srgb,var(--c2) 80%,transparent);cursor:pointer;margin-bottom:18px}
-.kx-hero::before,.kx-card::before,.kx-pk::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--c1),var(--c2))}
-.kx-hero::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 20%,transparent),transparent)}
+.kx-hero{padding-bottom:34px!important;position:relative;overflow:hidden;overflow:clip;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center;padding:30px 32px;border-radius:30px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--c2) 24%,var(--line));box-shadow:0 34px 70px -40px color-mix(in srgb,var(--c2) 80%,transparent);cursor:pointer;margin-bottom:18px}
+/* BWL-Max-Karte: kein Farbstreifen, unten rechts heller Halbkreis (wie die Lernen-Karten) */
+.kx-hero,.kx-card,.kx-pk{background:radial-gradient(96px at calc(100% - 30px) calc(100% + 4px),color-mix(in srgb,var(--c1) 26%,var(--panel)) 98.5%,transparent 100%) no-repeat,var(--panel)!important;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)!important;box-shadow:0 1px 2px rgba(20,30,70,.05),0 16px 34px -26px rgba(20,40,110,.4)!important}
+.kx-pf{position:absolute;right:18px;bottom:18px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--c2);color:#fff;box-shadow:0 8px 16px -8px var(--c2)}.kx-pf .ico{width:18px;height:18px}
+
 .kx-cd{display:grid;justify-items:center;align-content:center;width:150px;height:160px;border-radius:26px;background:linear-gradient(170deg,color-mix(in srgb,var(--c1) 14%,var(--panel)),var(--panel));border:1.5px solid color-mix(in srgb,var(--c1) 30%,var(--line));box-shadow:0 18px 30px -22px var(--c2)}
 .kx-cdk{font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--c2)}
 .kx-cd b{font:900 78px/.95 var(--sans);letter-spacing:-.05em;background:linear-gradient(160deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}
@@ -260,9 +271,9 @@ html:root body .kx-when{margin:0;font:650 15px/1.3 var(--sans);color:var(--mute)
 .kx-go{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:15px;color:#fff;background:linear-gradient(110deg,var(--c1),var(--c2));font:850 15px/1 var(--sans);box-shadow:0 14px 26px -14px var(--c2);transition:transform .15s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
 .kx-go:hover{transform:translateY(-1px)}.kx-go .ico{width:16px;height:16px;flex:none}
 .kx-go.sm{height:42px;padding:0 16px;font-size:14px;border-radius:13px}
-.kx-pkb{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:15px;border:1.5px solid color-mix(in srgb,#7c3aed 35%,var(--line));background:color-mix(in srgb,#7c3aed 7%,var(--panel));color:#6d28d9;font:800 14.5px/1 var(--sans);text-decoration:none;box-sizing:border-box}
-.kx-pkb:hover{border-color:#7c3aed;background:color-mix(in srgb,#7c3aed 12%,var(--panel))}.kx-pkb .ico{width:16px;height:16px}
-:root[data-theme="dark"] .kx-pkb{color:#c4b5fd}
+.kx-pkb{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:15px;border:1.5px solid color-mix(in srgb,#d9601c 35%,var(--line));background:color-mix(in srgb,#d9601c 7%,var(--panel));color:#c2410c;font:800 14.5px/1 var(--sans);text-decoration:none;box-sizing:border-box}
+.kx-pkb:hover{border-color:#d9601c;background:color-mix(in srgb,#d9601c 12%,var(--panel))}.kx-pkb .ico{width:16px;height:16px}
+:root[data-theme="dark"] .kx-pkb{color:#fdba74}
 .kx-hero .kl-ring.big{--c:var(--c2)}
 .kx-h2{margin:8px 0 14px;font:900 24px/1.1 var(--sans);letter-spacing:-.03em;color:var(--ink)}
 .kx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
@@ -277,17 +288,17 @@ html:root body .kx-when{margin:0;font:650 15px/1.3 var(--sans);color:var(--mute)
 html:root body .kx-card .kx-when{font-size:13.5px}
 .kx-rf{display:grid;gap:6px}.kx-rft{display:flex;justify-content:space-between;font:700 12.5px/1 var(--sans);color:var(--mute)}.kx-rft b{color:var(--ink)}
 .kx-card .kx-pill{justify-self:start}
-.kx-cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}
-.kx-pkl{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:13px;border:1.5px solid color-mix(in srgb,#7c3aed 30%,var(--line));color:#6d28d9;font:800 13.5px/1 var(--sans);text-decoration:none;box-sizing:border-box}
-.kx-pkl:hover{border-color:#7c3aed}.kx-pkl .ico{width:15px;height:15px}
-:root[data-theme="dark"] .kx-pkl{color:#c4b5fd}
+.kx-cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px;padding-right:56px}
+.kx-pkl{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 14px;border-radius:13px;border:1.5px solid color-mix(in srgb,#d9601c 30%,var(--line));color:#c2410c;font:800 13.5px/1 var(--sans);text-decoration:none;box-sizing:border-box}
+.kx-pkl:hover{border-color:#d9601c}.kx-pkl .ico{width:15px;height:15px}
+:root[data-theme="dark"] .kx-pkl{color:#fdba74}
 .kx-add{all:unset;box-sizing:border-box;cursor:pointer;display:grid;place-items:center;align-content:center;gap:8px;min-height:240px;padding:24px;border-radius:26px;border:2px dashed color-mix(in srgb,#d9601c 35%,var(--line));background:color-mix(in srgb,#f39b52 5%,var(--panel));text-align:center;transition:border-color .15s,transform .15s}
 .kx-add::before{display:none}
 .kx-add:hover{border-color:#d9601c;transform:translateY(-2px)}
 .kx-addi{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;color:#fff;background:linear-gradient(140deg,#f39b52,#d9601c);box-shadow:0 14px 24px -14px #d9601c}.kx-addi .ico{width:26px;height:26px}
 .kx-add b{font:900 19px/1.2 var(--sans);color:var(--ink)}.kx-add small{font:600 13px/1.4 var(--sans);color:var(--mute);max-width:26ch}
-.kx-pk{--c1:#a78bfa;--c2:#6d28d9;position:relative;overflow:hidden;overflow:clip;isolation:isolate;display:grid;gap:24px;margin:30px 0 22px;padding:32px;border-radius:30px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--c2) 22%,var(--line));box-shadow:0 34px 70px -42px color-mix(in srgb,var(--c2) 80%,transparent)}
-.kx-pk::after{content:"";position:absolute;left:-160px;bottom:-200px;width:460px;height:460px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--c1) 16%,transparent),transparent)}
+.kx-pk{--c1:#f39b52;--c2:#c2410c;position:relative;overflow:hidden;overflow:clip;isolation:isolate;display:grid;gap:24px;margin:30px 0 22px;padding:32px;border-radius:30px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--c2) 22%,var(--line));box-shadow:0 34px 70px -42px color-mix(in srgb,var(--c2) 80%,transparent)}
+
 .kx-pkh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.9fr);gap:30px;align-items:center}
 .kx-pkt{display:grid;gap:12px;justify-items:start}
 .kx-pkt h2{margin:0;font:900 clamp(28px,3.2vw,40px)/1.05 var(--sans);letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
@@ -297,13 +308,13 @@ html:root body .kx-card .kx-when{font-size:13.5px}
 .kx-pks b{font:900 24px/1 var(--sans);color:var(--c2)}
 .kx-pka{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 22px;border-radius:15px;color:#fff;background:linear-gradient(110deg,var(--c1),var(--c2));font:850 15px/1 var(--sans);text-decoration:none;box-shadow:0 14px 26px -14px var(--c2)}
 .kx-pka:hover{transform:translateY(-1px)}.kx-pka .ico{width:16px;height:16px}
-.kx-blatt{position:relative;justify-self:center;width:min(300px,100%);padding:20px 20px 24px;border-radius:18px;background:#fff;border:1px solid #e5e7eb;box-shadow:0 30px 50px -26px rgba(60,30,120,.45),0 2px 0 #eee;transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.kx-blatt{position:relative;justify-self:center;width:min(300px,100%);padding:20px 20px 24px;border-radius:18px;background:#fff;border:1px solid #e5e7eb;box-shadow:0 30px 50px -26px rgba(120,50,10,.35),0 2px 0 #eee;transform:rotate(2.5deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .kx-pk:hover .kx-blatt{transform:rotate(-1deg) translateY(-4px)}
 .kx-bk{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:2px solid #f1f1f4}
 .kx-bk b{font:900 15px/1 var(--sans);color:#111}
-.kx-bt{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:9px;background:#f5f3ff;color:#6d28d9;font:800 13px/1 ui-monospace,Menlo,monospace}.kx-bt .ico{width:13px;height:13px}
+.kx-bt{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:9px;background:#fff4ec;color:#c2410c;font:800 13px/1 ui-monospace,Menlo,monospace}.kx-bt .ico{width:13px;height:13px}
 .kx-bz{display:grid;gap:9px;padding:14px 0}
-.kx-bz i{display:block;height:8px;border-radius:8px;background:#eef0f4;width:92%}.kx-bz i.k{width:64%}.kx-bz i.m{width:78%;background:#e9e3ff}
+.kx-bz i{display:block;height:8px;border-radius:8px;background:#eef0f4;width:92%}.kx-bz i.k{width:64%}.kx-bz i.m{width:78%;background:#fde3cf}
 .kx-bp{display:flex;justify-content:space-between;font:700 12.5px/1 var(--sans);color:#6b7280}.kx-bp b{color:#16a34a}
 .kx-stempel{position:absolute;right:-18px;bottom:-22px;display:grid;place-items:center;align-content:center;width:84px;height:84px;border-radius:50%;border:3px solid #16a34a;color:#16a34a;background:#fff;font:900 26px/1 var(--sans);transform:rotate(-14deg);box-shadow:0 10px 20px -12px rgba(22,163,74,.6)}
 .kx-stempel small{font:800 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
@@ -368,7 +379,8 @@ function card(x, isDemo) {
     h('div', { class: 'kx-rf' }, h('div', { class: 'kx-rft' }, h('span', {}, fpv ? L('Fahrplan', 'Plan') : L('Prüfungsreife', 'Readiness')), h('b', {}, x.rf.hasData || fpv ? v + ' %' : '–')), h('div', { class: 'kx-bar' }, h('i', { style: { width: Math.max(2, v) + '%' } }))),
     h('span', { class: 'kx-pill', 'data-k': x.st.k }, h('i'), x.st.t),
     h('div', { class: 'kx-cf' }, h('button', { class: 'kx-go sm', type: 'button', onclick: lernen }, x.st.go, h('span', { html: ico('right') })),
-      pk ? h('a', { class: 'kx-pkl', href: '/altklausuren/' + pk.slug, title: L('Probeklausur schreiben', 'Write a practice exam') }, h('span', { html: ico('clock') }), L('Probeklausur', 'Practice exam')) : null)));
+      pk ? h('a', { class: 'kx-pkl', href: '/altklausuren/' + pk.slug, title: L('Probeklausur schreiben', 'Write a practice exam') }, h('span', { html: ico('clock') }), L('Probeklausur', 'Practice exam')) : null),
+    h('span', { class: 'kx-pf', 'aria-hidden': 'true', html: ico('right') })));
 }
 
 // Klausurplan aus dem eigenen Skript (vorher unter „Tools“): Skript wählen, Termin setzen – Max plant jeden Tag

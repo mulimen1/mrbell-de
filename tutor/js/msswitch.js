@@ -25,7 +25,8 @@ export function klSwitch(active) {
   // am Handy kurze Namen (drei Knöpfe nebeneinander)
   const it = (key, href, icon, label, kurz) => h('a', { class: 'ms-sw-i' + (key === active ? ' on' : ''), href, 'aria-current': key === active ? 'page' : 'false', 'aria-label': label }, h('span', { html: ico(icon) }), h('span', {}, h('span', { class: 'sw-lang' }, label), h('span', { class: 'sw-kurz' }, kurz || label)));
   return h('div', { class: 'view-in ms-swrow' }, h('nav', { class: 'ms-sw', 'data-area': 'orange', 'aria-label': L('Meine Klausuren', 'My exams') },
-    it('klausuren', '#/app/klausuren', 'klausur', L('Klausuren', 'Exams')),
+    it('klausuren', '#/app/klausuren', 'klausur', L('Meine Klausuren', 'My exams'), L('Klausuren', 'Exams')),
+    it('probe', '#/app/klausuren/probe', 'exam', L('Probeklausuren', 'Practice exams'), L('Probe', 'Practice')),
     it('faecher', '#/app/faecher', 'grad', L('Fächer & Noten', 'Subjects & grades'), L('Fächer', 'Subjects')),
     it('plan', '#/app/stundenplan', 'calendar', L('Stundenplan', 'Timetable'))));
 }
