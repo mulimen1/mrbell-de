@@ -13793,3 +13793,36 @@ html:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.room .
 html:root:root:root:root:root body .room .h5 > .h5-plan .cfg-btn .cfg-bars i { background: #fff !important; }
 html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button:not(.on) { opacity: 1 !important; }
 html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button:not(.on) img { filter: none !important; opacity: .9; }
+/* Umschalter-Reihe auf Heute als Raster: Hinweis überlappt den Umschalter nie */
+html:root:root:root:root body .room .h5 > .h5-swrow { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 14px; }
+html:root:root:root:root body .room .h5 > .h5-swrow > .ms-sw { grid-column: 2; grid-row: 1; }
+html:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chh { position: static !important; transform: none !important; grid-column: 3; grid-row: 1; justify-self: end; max-width: 100% !important; min-width: 0; margin: 0 !important; }
+html:root:root:root:root:root body .room .h5.mit-tk > .h5-swrow > .h5-chh { grid-column: 1; justify-self: start; }
+html:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chh .h5-chtx { min-width: 0; }
+@media (max-width: 1100px) { html:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chtx, html:root:root:root:root:root body .room .h5 > .h5-swrow .h5-chtx small { display: none; } }
+@media (max-width: 860px) { html:root:root:root:root body .room .h5 > .h5-swrow { grid-template-columns: 1fr; justify-items: center; } html:root:root:root:root body .room .h5 > .h5-swrow > .ms-sw, html:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chh { grid-column: 1 !important; grid-row: auto; justify-self: center !important; } }
+/* Ben 12.12.: Heute schwarz-weiß – ausgewählter Bereich schwarz, schwarz umrahmt; Heute-Reiter oben schwarz-weiß */
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv] body .h5-swrow .ms-sw[data-area="blau"] .ms-sw-i.on { background: #111318 !important; color: #fff !important; box-shadow: 0 3px 0 #000 !important; }
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv] body .h5-swrow .ms-sw[data-area="blau"] .ms-sw-i:not(.on):hover { background: #f1f2f4 !important; }
+html:root[data-nv][data-nv][data-nv][data-nv][data-nv][data-theme="dark"] body .h5-swrow .ms-sw[data-area="blau"] .ms-sw-i.on { background: #fff !important; color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-swrow .h5-chgo { background: #111318 !important; }
+html:root[data-nv] body .topnav .tn.tn-tutor, html:root[data-nv] body .topnav .tn.tn-tutor:hover { background: #fff !important; background-image: none !important; color: #111318 !important; border: 2px solid #111318 !important; box-shadow: 0 5px 0 #111318 !important; filter: none !important; }
+html:root[data-nv] body .topnav .tn.tn-tutor :is(.ico, svg, .tn-kal) { color: #111318 !important; }
+html:root[data-nv] body .topnav .tn.tn-tutor.on, html:root[data-nv] body .topnav .tn.tn-tutor.on:hover { background: #111318 !important; background-image: none !important; color: #fff !important; border-color: #111318 !important; outline: none !important; box-shadow: 0 5px 0 #000 !important; }
+html:root[data-nv] body .topnav .tn.tn-tutor.on :is(.ico, svg, .tn-kal) { color: #fff !important; }
+html:root[data-nv] body .topnav .tn.tn-tutor.on::before, html:root[data-nv] body .topnav .tn.tn-tutor.on::after { display: none !important; }
+html:root[data-nv][data-theme="dark"] body .topnav .tn.tn-tutor:not(.on) { background: #17181d !important; color: #fff !important; border-color: #3a3d46 !important; box-shadow: 0 5px 0 #000 !important; }
+html:root[data-nv][data-theme="dark"] body .topnav .tn.tn-tutor:not(.on) :is(.ico, svg) { color: #fff !important; }
+/* Belohnungs-Chip: ausgegraute Überraschungs-Accessoires mit Fragezeichen */
+html:root:root:root body .lvl-rwi.lvl-myst { display: flex !important; align-items: center; width: auto !important; height: auto !important; padding-left: 8px; background: none !important; box-shadow: none !important; }
+html:root:root:root body .lvl-myst i { position: relative; display: grid; place-items: center; width: 34px; height: 34px; margin-left: -8px; border-radius: 11px; background: #eef1f6; border: 1.5px solid #1b1d22; transform: rotate(-6deg); }
+html:root:root:root body .lvl-myst i:nth-child(2) { transform: rotate(4deg) translateY(-3px); z-index: 1; } html:root:root:root body .lvl-myst i:nth-child(3) { transform: rotate(9deg); }
+html:root:root:root body .lvl-myst img { width: 26px; height: 26px; object-fit: contain; filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .55; }
+html:root:root:root body .lvl-myst b { position: absolute; inset: 0; display: grid; place-items: center; font: 900 16px/1 var(--sans); color: #1b1d22; text-shadow: 0 0 4px #fff, 0 0 2px #fff; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-myst i { background: #2a2d35; border-color: #000; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-myst b { color: #fff; text-shadow: 0 0 4px #000, 0 0 2px #000; }
+/* Heute-Reiter aktiv: kein blauer Ring */
+html:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: 0 5px 0 #000 !important; outline: none !important; border: 2px solid #111318 !important; background: #111318 !important; background-image: none !important; }
+html:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:not(.on) { box-shadow: 0 5px 0 #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst i { background: #3a3e48 !important; border-color: #000 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst img { opacity: .8 !important; filter: grayscale(1) brightness(1.6) contrast(.8) !important; }

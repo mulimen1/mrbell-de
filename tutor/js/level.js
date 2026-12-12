@@ -159,7 +159,7 @@ export function levelLeiste() {
         h('span', { class: 'lvl-bar' }, h('i', { style: { width: pct(s) + '%' } })),
         h('small', {}, L(`${s.inLv} / ${s.need} XP · noch ${s.need - s.inLv} XP bis Level ${s.lv + 1}`, `${s.inLv} / ${s.need} XP · ${s.need - s.inLv} XP to level ${s.lv + 1}`))),
       // Was der nächste Level bringt – groß und eindeutig (Ben 12.12.)
-      h('button', { class: 'lvl-rw', type: 'button', onclick: openPfad, title: L('Alle Belohnungen ansehen', 'See all rewards') }, h('span', { class: 'lvl-rwi', html: SLOT }), h('span', { class: 'lvl-rwt' }, h('small', {}, L(`Level ${s.lv + 1} bringt`, `Level ${s.lv + 1} gives`)), h('b', {}, belohnTxt(s.lv + 1)))),
+      h('button', { class: 'lvl-rw', type: 'button', onclick: openPfad, title: L('Alle Belohnungen ansehen', 'See all rewards') }, h('span', { class: 'lvl-rwi lvl-myst', 'aria-hidden': 'true' }, ['cap', 'krone', 'g-sonne'].map(n => h('i', {}, h('img', { src: `/tutor/img/wd/${n}.webp`, alt: '', loading: 'lazy', decoding: 'async' }), h('b', {}, '?')))), h('span', { class: 'lvl-rwt' }, h('small', {}, L(`Level ${s.lv + 1} bringt`, `Level ${s.lv + 1} gives`)), h('b', {}, belohnTxt(s.lv + 1)))),
       h('span', { class: 'lvl-sep' }),
       h('button', { class: 'lvl-b auto', type: 'button', title: n ? L('Am Automaten drehen', 'Spin the machine') : L('Drehs gibt’s für gewonnene Tagesduelle, Schachpartien und jeden Level-Aufstieg', 'Win duels, chess games or level up to get spins'), onclick: () => import('./los.js').then(m => m.openAutomat()) },
         h('span', { html: SLOT }), h('span', { class: 'lvl-t' }, L('Automat', 'Slot machine')), h('span', { class: 'lvl-n' + (n ? ' an' : '') }, String(n))),
