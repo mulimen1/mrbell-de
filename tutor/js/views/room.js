@@ -340,7 +340,7 @@ export function render(root, ctx = {}) {
   let missionFuer = null;
   function drawTeaser() {
     // „Heute“/Willkommen aktualisieren sich selbst – nur neu bauen, wenn sich Konto-Status ändert (sonst starten Animationen bei jeder Änderung neu)
-    if (mission()) { const k = getAccount() ? 'konto' : 'gast'; if (missionFuer === k && skills.querySelector('.hs')) { askSlot.replaceChildren(); return; } missionFuer = k; } else missionFuer = null;
+    if (mission()) { const k = getAccount() ? 'konto' : 'gast'; if (missionFuer === k && skills.querySelector('.hs, .h5')) { askSlot.replaceChildren(); return; } missionFuer = k; } else missionFuer = null;
     const ds = focusDocs();
     const SK = [
       ['board', L('An der Tafel erklären', 'Explain on the board'), L('Schritt für Schritt – ich zeig dir mit dem Cursor, warum', 'Step by step – I point out the why with my cursor'),
@@ -437,7 +437,7 @@ export function render(root, ctx = {}) {
         h('span', { class: 'rm-tkc', html: ico('down') }));
       const setTk = v => { tkOpen = v; tkb.setAttribute('aria-expanded', String(v)); tk.classList.toggle('open', v); tkb.classList.toggle('open', v); try { sessionStorage.setItem('tutor.tkOpen', v ? '1' : '0'); } catch (e) {} };
       tkb.addEventListener('click', () => { setTk(!tkOpen); if (tkOpen) setTimeout(() => tk.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 320); }); setTk(tkOpen);
-      skills.replaceChildren(h('div', { class: 'rm-tools2' }, ...(mission() ? [getAccount() ? heuteSeite() : gastSeite({ tour: goMode() ? () => goTour() : null })] : [getAccount() ? heuteKarte() : null, getAccount() ? frageDesTages() : null]), mission() ? null : h('div', { class: 'vt-row' }, vertrauenBtn('max')), mission() ? null : tkb, mission() ? null : tk));
+      skills.replaceChildren(h('div', { class: 'rm-tools2' }, ...(mission() ? [heuteSeite()] : [getAccount() ? heuteKarte() : null, getAccount() ? frageDesTages() : null]), mission() ? null : h('div', { class: 'vt-row' }, vertrauenBtn('max')), mission() ? null : tkb, mission() ? null : tk));
       drawPickers();
       if (getAccount()) import('../startwiz.js').then(m => m.vielleichtStarten()).catch(() => {});
       // Aus „Lernen“ gekommen (Tafel, Lernzettel, Karteikarten, Podcast, Lernpfad): Werkzeug direkt starten

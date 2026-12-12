@@ -88,6 +88,7 @@ const badge = (f, cls = 'kl-badge') => h('span', { class: cls, style: { '--c1': 
 const when = x => fmt(x.t.datum, { weekday: 'long', day: 'numeric', month: 'long' }) + (x.t.zeit ? L(` · ${x.t.zeit} Uhr`, ` · ${x.t.zeit}`) : '');
 
 export function render(root, { tab = '' } = {}) {
+  kxCss();
   const wrap = h('div', { class: 'view-in kl' });
   root.appendChild(wrap);
   { const sw = klSwitch(tab === 'probe' ? 'probe' : 'klausuren'); if (sw) root.insertBefore(sw, wrap); }
@@ -397,7 +398,7 @@ function addCard() {
 // Noch keine Klausur: links in drei Schritten zum Lernplan (Fach antippen öffnet Datum + Zeit pro Tag), rechts eine Vorschau, wie es danach aussieht
 function empty() {
   const acc = !!getAccount();
-  const wiz = fach => acc ? import('../startwiz.js').then(m => m.oeffnen(fach ? { fach } : undefined)) : anlegen();
+  const wiz = fach => acc || document.documentElement.dataset.nv ? import('../startwiz.js').then(m => m.oeffnen(fach ? { fach } : undefined)) : anlegen();
   const step = (n, t) => h('li', {}, h('b', {}, String(n)), h('span', {}, t));
   const tile = ([n, , ic, fb], k) => h('button', { class: 'e2-t', type: 'button', style: { '--i': String(k), '--t1': (PAL[fb] || PAL.blau)[0], '--t2': (PAL[fb] || PAL.blau)[1] }, onclick: () => wiz(n) }, h('span', { class: 'e2-ti', html: ico(ic) }), h('span', { class: 'e2-tn' }, n), h('span', { class: 'e2-tg', html: ico('right') }));
   // Vorschau: Beispiel, klar als solches beschriftet
@@ -417,7 +418,7 @@ function empty() {
       h('h2', {}, acc ? L('Welche Klausur schreibst du als Nächstes?', 'Which exam is next?') : L('Wann ist deine erste Klausur?', 'When is your first exam?')),
       h('p', {}, L('Fach antippen, Datum wählen – Max rechnet rückwärts, was du jeden Tag lernen musst. Ohne Upload.', 'Tap your subject, pick the date – Max works out backwards what to study each day. No upload.')),
       h('ol', { class: 'e2-steps' }, step(1, L('Fach', 'Subject')), step(2, L('Datum', 'Date')), step(3, L('Plan steht', 'Plan ready'))),
-      h('div', { class: 'e2-grid' }, ...FP.FACH_CHIPS.map(tile), h('button', { class: 'e2-t more', type: 'button', onclick: () => wiz() }, h('span', { class: 'e2-ti', html: ico('plus') }), h('span', { class: 'e2-tn' }, L('Anderes Fach', 'Other subject')), h('span', { class: 'e2-tg', html: ico('right') }))),
+      h('div', { class: 'e2-grid' }, ...FP.FACH_CHIPS.map(tile), h('button', { class: 'e2-t more', type: 'button', onclick: () => anlegen() }, h('span', { class: 'e2-ti', html: ico('plus') }), h('span', { class: 'e2-tn' }, L('Eigenes Fach anlegen', 'Add your own subject')), h('span', { class: 'e2-tg', html: ico('right') }))),
       h('p', { class: 'e2-hint' }, h('span', { html: ico('clock') }), L('Je früher du sie einträgst, desto weniger musst du pro Tag lernen.', 'The earlier you add it, the less you need to study per day.')),
       h('button', { class: 'e2-more', type: 'button', onclick: () => anlegen() }, L('Mit Uhrzeit und Wunschnote anlegen', 'Add with time and target grade'), h('span', { html: ico('right') }))),
     prev);
@@ -425,7 +426,7 @@ function empty() {
 
 // ---------- Klausur anlegen ----------
 export async function anlegen({ fach = null } = {}) {
-  if (!getAccount()) {
+  if (!getAccount() && !document.documentElement.dataset.nv) {   // Ben 12.12.2026: Klausuren anlegen geht auch ohne Konto (keine KI) – liegt erst im Browser, beim Anmelden im Konto
     const { openAuth } = await import('../account.js');
     const ok = await openAuth({ title: L('Deine Klausuren anlegen – kostenlos', 'Add your exams – free'), registerTitle: L('Deine Klausuren anlegen – kostenlos', 'Add your exams – free'), sub: L('Countdown, Prüfungsreife und Lernplan bis zum Termin. Mit Google in zwei Klicks.', 'Countdown, readiness and a study plan to the date. Two clicks with Google.'), why: 'Klausuren', strong: true });
     if (!ok || !getAccount()) return;

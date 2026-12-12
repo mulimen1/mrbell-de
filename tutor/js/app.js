@@ -355,7 +355,7 @@ export async function mountApp(parts) {
   // Eigener Stoff ohne Konto (hochgeladenes Skript, Upload-Seite) ist frei: gesperrt wird erst das fertig Gebaute (ui.js gastSperre)
   // Excel-Tools-Übersicht ist ohne Konto frei – erst Vorlagen (#/app/excel) und Trainer brauchen ein Konto
   // Ohne Konto gibt's nur den Tutor-Raum (Themen-Tafel + Max) und „Meine Klausuren“ zum Ansehen (Beispiel-Klausuren, Anlegen braucht ein Konto). Jeder andere Bereich: erst kostenloses Konto, danach geht's genau dorthin
-  if (!getAccount() && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && a !== 'eigenes' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'duell' && b) && !OFFEN_GAST.has(a) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
+  if (!getAccount() && !document.documentElement.dataset.nv && a && a !== 'tutor' && a !== 'klausuren' && a !== 'neu' && a !== 'eigenes' && !S.list.some(d => d.id === a) && !(a === 'me' && !b) && !(a === 'tools' && !b) && !(a === 'duell' && b) && !OFFEN_GAST.has(a) && !(a === 'rechner' && window.BM_RS) && !document.documentElement.classList.contains('bm-gotour')) {   // öffentliche Rechner-Seiten (bwlmax.de/rechner/…): Rechner ohne Konto
     // Sneak Peek: Bereich kurz zeigen (nicht klickbar), dann unscharf + Anmeldefenster passend zum Bereich – man bleibt hier
     const A = authFor(a, b);
     const NM = { tutor: L('zum Tutor', 'to the tutor'), bibliothek: L('zur Bibliothek', 'to the library'), faecher: L('zu den Fächern', 'to subjects'), ueben: L('zu Lernen', 'to Learn'), tools: L('zu den Excel-Tools', 'to Excel tools'), excel: L('zum Excel-Helfer', 'to the Excel helper'), rechner: L('zu den Rechnern', 'to the calculators'), mitschrift: L('zur Mitschrift', 'to notes'), video: L('zum Transkript', 'to transcripts') };
@@ -411,8 +411,9 @@ export async function mountApp(parts) {
     }
     if (current.key !== 'room') shell.app.classList.add('side-closed');   // im Raum ist links Platz für die Fächer
     // Handy ohne Konto: der große Tutor-Raum ist der Konto-Moment (Themenseiten und Max unten rechts bleiben frei)
-    if (!ls.get('tutor.pendingAsk', null) && !/(^|\s)(m-boardpage|m-eboot)(\s|$)/.test(document.documentElement.className)) import('./roomlock.js').then(m => m.lockRoom()).catch(() => {});
-    import('./gotour.js').then(m => { if (m.goMode()) m.goSplash(); }).catch(() => {});
+    // Ben 12.12.2026: Gäste landen ohne Sperre und ohne Intro direkt auf „Heute“ (wie mit Konto) – gesperrt ist nur, was KI braucht (Server: need_account → Anmeldung)
+    if (!document.documentElement.dataset.nv) { if (!ls.get('tutor.pendingAsk', null) && !/(^|\s)(m-boardpage|m-eboot)(\s|$)/.test(document.documentElement.className)) import('./roomlock.js').then(m => m.lockRoom()).catch(() => {});
+    import('./gotour.js').then(m => { if (m.goMode()) m.goSplash(); }).catch(() => {}); }
     return page('room', 'Tutor', async root => { const { render } = await import('./views/room.js'); return render(root, { arrive }); });
   }
   // Mein Bereich (nur Heute) und die festen Bereiche oben
@@ -599,9 +600,21 @@ function dropAnywhere(el) {
 }
 
 // ---------- Upload: alles läuft über die Einordnung (intake.js) ----------
+// Ben 12.12.2026: ohne Konto ist alles gesperrt, was KI braucht (eigene Skripte, Themen, Fragen an Max) – Spiele, Trainer, fertige Inhalte bleiben frei.
+// Nach der Anmeldung geht es genau mit dem weiter, was man wollte.
+let kiWartet = null;
+export function kiSperre(weiter) {
+  if (getAccount() || !document.documentElement.dataset.nv) return false;
+  kiWartet = weiter || null;
+  try { window.BM && window.BM.track('KI-Sperre Gast', location.hash); } catch (e) {}
+  openAuth({ registerTitle: L('Kostenlos anmelden – dann legt Max los', 'Sign up free – then Max gets going'), sub: L('Alles, was Max für dich baut oder beantwortet, braucht ein kostenloses Konto. Spiele, Trainer und Probeklausuren gehen ohne.', 'Everything Max builds or answers needs a free account. Games, trainers and practice exams work without.') });
+  return true;
+}
+onAccount(a => { if (a && kiWartet) { const f = kiWartet; kiWartet = null; setTimeout(f, 400); } });
 export async function startUpload(files) {
   files = files instanceof File ? [files] : [...(files || [])];
   if (!files.length) return;
+  if (kiSperre(() => startUpload(files))) return;
   // Ohne Konto: erst hochladen und bauen lassen – die Anmeldung kommt, wenn etwas fertig ist (ui.js gastSperre / lockedPreview).
   // Was ohne Konto gebaut wurde, liegt lokal und wandert beim Anmelden ins Konto (werke.js).
   if (!getAccount()) { try { window.BM && window.BM.track('Upload ohne Konto', String(files.length)); } catch (x) {} }
@@ -697,6 +710,7 @@ export async function topicPrompt() {
 }
 
 export async function startTopic(topic) {
+  if (kiSperre(() => startTopic(topic))) return;
   if (!shell) { buildShell(); await refreshList(); }
   if (location.hash !== '#/app/neu') location.hash = '#/app/neu';
   shell.title.textContent = L('Ich schreibe …', 'Writing …');

@@ -37,6 +37,7 @@
 - Startseite (tutor/index.html, Abschnitt #duell „Tagesduell“, CSS .lpd in app.css; main.js setzt den Gegner des Tages ein und öffnet das Tagesduell per Knopf [data-tdu]).
 
 ## BWL Max: Gäste (ohne Konto)
+- **Neu (Ben 12.12.2026, gilt im neuen Design):** Gäste landen ohne Sperre und ohne Intro direkt auf demselben „Heute“ wie mit Konto (room.js heuteSeite für alle, roomlock.lockRoom tut nichts, Bereichs-Sperre in app.js aus). Alles ohne KI ist frei (Spiele, Trainer, Probeklausuren, Klausuren anlegen, Bibliothek, Stundenplan …, Daten erst im Browser, beim Anmelden ins Konto). Gesperrt ist nur, was KI braucht: app.js kiSperre() vor startUpload/startTopic und vor jeder Max-Frage (assistant.js submit; Sofort-Tafeln und Probeklausur-Tipps bleiben frei) – Anmeldefenster, danach geht es automatisch weiter.
 - „Erst nutzen, Konto später“ (Ben, 11.12.2026): Lernen, Mitschrift, Video, Excel-Helfer/-Trainer, Tools, Rechner, Trainer, Wochen-Challenge, BWL-Duell und BWL-Schach sind ohne Konto offen (app.js OFFEN_GAST). Angemeldet wird erst beim Erstellen/Speichern (Server antwortet need_account → Anmeldefenster; eigene Ergebnisse über ui.js gastSperre). Bibliothek, Fächer, Stundenplan, Fortschritt bleiben hinter der Anmeldung.
 
 ## BWL Max: BWL-Schach (#/app/schach, Einladung #/app/schach/<CODE>)

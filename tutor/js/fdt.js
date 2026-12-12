@@ -773,7 +773,7 @@ export function tagesArena() {
 // Kompakte Tagesduell-Karte für Heute (Ben 12.12.2026: rechts oben halbe Höhe, darunter Schach): BWL-Max-Kartenstil
 // (weiß, Gold-Icon, Halbkreis mit Pfeil), du VS Herausforderer, Countdown, Preis, ein Knopf.
 const TDK_CSS = `
-.tdk{position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;padding:20px 22px 20px;border-radius:26px;cursor:pointer;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35);background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),#fde7b0 98.5%,transparent 100%) no-repeat,var(--panel);transition:transform .2s,box-shadow .2s}
+.tdk{position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:20px 22px 20px;border-radius:26px;cursor:pointer;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35);background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),#fde7b0 98.5%,transparent 100%) no-repeat,var(--panel);transition:transform .2s,box-shadow .2s}
 :root[data-theme="dark"] .tdk{background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),rgba(245,158,11,.22) 98.5%,transparent 100%) no-repeat,var(--panel)}
 .tdk:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(40,30,90,.5)}
 .tdk-top{display:flex;align-items:center;gap:12px}
@@ -782,14 +782,17 @@ const TDK_CSS = `
 .tdk-t small{display:flex;align-items:center;gap:7px;margin-top:3px;font:600 12.5px/1.2 var(--sans);color:var(--mute)}
 .tdk-t small i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:tdalive 1.8s infinite}
 .tdk-cd{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums}.tdk-cd .ico{width:14px;height:14px;color:var(--mute)}
-.tdk-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding-right:46px}
+.tdk-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .tdk-vs{display:flex;align-items:flex-end;gap:2px}
-.tdk-f{position:relative;width:84px;height:84px}.tdk-f.op{width:108px;height:108px}
+.tdk-f{position:relative;width:100px;height:100px}.tdk-f.op{width:100px;height:100px}
 .tdk-f > div{width:100%;height:100%}
 .tdk-v{display:grid;place-items:center;width:38px;height:38px;margin:0 -4px 20px;border-radius:50%;background:var(--ink);color:var(--panel);font:900 13px/1 var(--sans);z-index:2;box-shadow:0 0 0 4px var(--panel)}
 .tdk-tx{display:grid;gap:8px;justify-items:start;min-width:0}
 .tdk-h{margin:0;font:850 19px/1.15 var(--sans);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
-.tdk-pz{display:flex;align-items:center;gap:7px;font:600 12.5px/1.25 var(--sans);color:var(--mute)}.tdk-pz svg{width:22px;height:22px;flex:none}
+.tdk-pz{display:flex;align-items:center;gap:10px;margin-right:52px;padding:8px 10px 8px 8px;border-radius:14px;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.tdk-pz > svg{width:34px;height:34px;flex:none}
+.tdk-pzt{display:grid;gap:1px;min-width:0}.tdk-pzt b{font:800 13px/1.2 var(--sans);color:var(--ink)}.tdk-pzt small{font:600 11.5px/1.25 var(--sans);color:var(--mute)}
+.tdk-acc{display:flex;margin-left:auto;padding-left:6px}.tdk-acc i{display:grid;place-items:center;width:30px;height:30px;margin-left:-8px;border-radius:50%;background:var(--panel);border:1.5px solid color-mix(in srgb,#d18e06 35%,var(--line));box-shadow:0 4px 10px -6px rgba(0,0,0,.3)}.tdk-acc img{width:22px;height:22px;object-fit:contain}
 .tdk-go{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 18px;border-radius:13px;background:var(--ink);color:var(--panel);font:750 14px/1 var(--sans);box-shadow:0 10px 20px -12px rgba(15,23,42,.7)}.tdk-go .ico{width:15px;height:15px}
 .tdk-go.ghost{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);box-shadow:none}
 .tdk-pf{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#d18e06;color:#fff;box-shadow:0 8px 16px -8px #d18e06}.tdk-pf .ico{width:17px;height:17px}
@@ -812,8 +815,8 @@ export function tagesKompakt() {
         h('div', { class: 'tdk-vs' }, h('div', { class: 'tdk-f' }, meF), h('span', { class: 'tdk-v' }, 'VS'), h('div', { class: 'tdk-f op' }, opF)),
         h('div', { class: 'tdk-tx' },
           h('h3', { class: 'tdk-h' }, done ? (win ? L(`${g.n} geschlagen!`, `You beat ${g.n}!`) : lost ? L(`Knapp verloren gegen ${g.n}`, `Lost to ${g.n}`) : g.n) : L(`${g.n} fordert dich heraus!`, `${g.n} challenges you!`)),
-          h('span', { class: 'tdk-pz', html: SLOT_SVG + `<span>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin')}</span>` }),
           h('span', { class: 'tdk-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Duell annehmen', 'Accept duel'), h('span', { html: ico('right') })))),
+      h('span', { class: 'tdk-pz', html: SLOT_SVG + `<span class="tdk-pzt"><b>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin on the slot machine')}</b><small>${L('Gewinn Accessoires für deinen Max', 'Win accessories for your Max')}</small></span><span class="tdk-acc" aria-hidden="true">${['krone', 'g-sonne', 'cap'].map(n => `<i><img src="/tutor/img/wd/${n}.webp" alt="" loading="lazy" decoding="async"></i>`).join('')}</span>` }),
       h('span', { class: 'tdk-pf', 'aria-hidden': 'true', html: ico('right') }));
     fc && fc.set && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
   };

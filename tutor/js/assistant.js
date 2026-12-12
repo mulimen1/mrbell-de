@@ -1371,6 +1371,8 @@ export function mountAssistant() {
     if (o.entry && curEx) { curEx.q.classList.add('auto'); curEx.a.classList.add('auto-a'); drawHist(); }
     ovNext = o.slug === 'bwl' || /Überblick|overview/i.test(String(o.board || ''));   // BWL-Überblick: Themen-Knöpfe am Ende
     const inst = !!(o.entry && hasInstant(o.slug));   // Sofort-Tafel (boards.js): kein Platzhalter, die Tafel ist gleich da
+    // Ben 12.12.2026: ohne Konto ist alles mit KI gesperrt – fertige Tafeln (Sofort-Tafel, Probeklausur) bleiben frei
+    if (!getAccount() && document.documentElement.dataset.nv && !inst && !o.examSlug) { try { const A = await import('./app.js'); if (A.kiSperre(() => submit(text, o))) return; } catch (e) {} }
     if (o.board && !inst && !o.examSlug) showBuilding(String(o.board));
     const pasted = attachTx; if (pasted) { capQ.prepend(h('span', { class: 'ai-refq' }, L('Eingefügter Text · ', 'Pasted text · ') + pasted.length.toLocaleString('de-DE') + L(' Zeichen', ' chars'))); clearAttach(); }
     if (askRef) capQ.prepend(h('span', { class: 'ai-refq' }, L(`Zu ${askRef.i}/${askRef.n} · `, `Re ${askRef.i}/${askRef.n} · `) + (askRef.spot.length > 60 ? askRef.spot.slice(0, 59) + '…' : askRef.spot)));
