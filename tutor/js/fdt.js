@@ -775,16 +775,10 @@ export function tagesArena() {
 // (weiß, Gold-Icon, Halbkreis mit Pfeil), du VS Herausforderer, Countdown, Preis, ein Knopf.
 // Quiz-Bild wie beim Schachbrett (Ben 12.12.: „Visualisierung mit nem Quiz“): Fragekarte, du und der Herausforderer sitzen auf euren Antworten
 function tdkVis(g, meF, opF, erg) {
-  const A = [L('Umlaufvermögen', 'Current assets'), L('Eigenkapital', 'Equity'), L('Anlagevermögen', 'Fixed assets')];
-  const opImg = () => h('img', { src: `/tutor/img/crew/${g.id}.webp`, alt: '', loading: 'lazy', decoding: 'async' });
+  // Minimal wie die Schach-Karte (Ben 12.12.): nur der Gegner groß, „VS“ darunter, daneben eine Fragen-Sprechblase
   return h('div', { class: 'tdk-vis', 'aria-hidden': 'true' },
-    h('div', { class: 'tdk-q' },
-      h('div', { class: 'tdk-qk' }, h('span', {}, L('Frage 4/9', 'Q 4/9')), h('i', {}, h('b'))),
-      h('b', { class: 'tdk-qf' }, L('Forderungen – wohin?', 'Receivables – where?')),
-      ...A.map((t, i) => h('span', { class: 'tdk-qa' + (i === 0 ? ' ok' : i === 2 ? ' nein' : '') }, h('em', {}, 'ABC'[i]), h('span', {}, t),
-        i === 0 ? h('span', { class: 'tdk-qd du' }, L('Du', 'You')) : i === 2 ? h('span', { class: 'tdk-qd' }, opImg()) : null))),
     h('div', { class: 'tdk-vs' }, h('div', { class: 'tdk-f op' }, opF), h('span', { class: 'tdk-v' }, 'VS')),
-    erg ? h('span', { class: 'tdk-erg ' + erg }, erg === 's' ? L('Sieg', 'Win') : L('Knapp', 'Close')) : null);
+    h('span', { class: 'tdk-qb' }, h('span', {}, h('i', {}, '?'), L('BWL-Frage', 'Question')), h('b', {}, L('Forderungen – wohin in der Bilanz?', 'Receivables – where on the balance sheet?'))));
 }
 const TDK_CSS = `
 .tdk{position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:20px 22px 20px;border-radius:26px;cursor:pointer;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35);background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),#fde7b0 98.5%,transparent 100%) no-repeat,var(--panel);transition:transform .2s,box-shadow .2s}
@@ -797,9 +791,13 @@ const TDK_CSS = `
 .tdk-t small i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:tdalive 1.8s infinite}
 .tdk-cd{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);font:800 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums}.tdk-cd .ico{width:14px;height:14px;color:var(--mute)}
 .tdk-b{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.tdk .tdk-b{grid-template-columns:minmax(0,1fr) 270px;gap:12px}
+.tdk .tdk-b{grid-template-columns:minmax(0,1fr) 230px;gap:12px;padding-bottom:30px}
 .tdk .tdk-tx{order:-1}
-.tdk-vis{position:relative;width:270px;height:164px}
+.tdk-vis{position:relative;width:230px;height:176px}
+.tdk-qb{position:absolute;right:0;bottom:4px;z-index:3;display:grid;gap:3px;max-width:128px;padding:7px 9px;border-radius:13px;background:var(--panel);border:1.5px solid #3b2a00;box-shadow:0 10px 18px -12px rgba(80,55,0,.6);transform:rotate(2deg)}
+.tdk-qb span{display:inline-flex;align-items:center;gap:5px;font:800 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#a86f05}
+.tdk-qb span i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ffd23f;color:#3b1600;font:900 10px/1 var(--sans);font-style:normal}
+.tdk-qb b{font:800 11.5px/1.25 var(--sans);color:var(--ink)}
 .tdk-q{position:absolute;right:0;top:12px;width:152px;padding:10px 10px 9px;border-radius:14px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 18px 30px -20px rgba(120,80,10,.55),0 2px 0 color-mix(in srgb,var(--ink) 5%,transparent);transform:rotate(3deg);display:grid;gap:5px;box-sizing:border-box}
 .tdk-qk{display:flex;align-items:center;gap:7px;font:800 8.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#b7791f}
 .tdk-qk i{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,#f7c948 25%,transparent);overflow:hidden}.tdk-qk i b{display:block;width:62%;height:100%;border-radius:4px;background:linear-gradient(90deg,#f7c948,#d18e06)}
@@ -811,8 +809,8 @@ const TDK_CSS = `
 .tdk-qd{position:absolute;right:-7px;top:50%;display:grid;place-items:center;width:22px;height:22px;margin-top:-11px;border-radius:50%;overflow:hidden;background:var(--panel);border:2px solid #dc2626;box-shadow:0 4px 8px -4px rgba(0,0,0,.4)}
 .tdk-qd img{width:120%;height:120%;object-fit:cover;object-position:50% 20%}
 .tdk-qd.du{width:auto;padding:0 6px;border-radius:999px;border-color:#16a34a;background:#16a34a;color:#fff;font:800 8.5px/1 var(--sans)}
-.tdk .tdk-vs{position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-.tdk .tdk-f,.tdk .tdk-f.op{width:112px;height:112px}
+.tdk .tdk-vs{position:absolute;left:0;top:0;bottom:12px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.tdk .tdk-f,.tdk .tdk-f.op{width:140px;height:140px}
 .tdk .tdk-v{width:auto;height:auto;padding:5px 12px;border-radius:999px;margin:-8px 0 0;letter-spacing:.06em;font-size:12px;z-index:2;font-size:9.5px;box-shadow:0 0 0 3px var(--panel)}
 .tdk-erg{position:absolute;right:0;bottom:0;z-index:3;padding:5px 9px;border-radius:999px;font:800 10.5px/1 var(--sans);color:#fff;background:#16a34a;transform:rotate(-6deg);box-shadow:0 6px 12px -6px rgba(0,0,0,.4)}.tdk-erg.n{background:#64748b}
 .tdk-vs{display:flex;align-items:flex-end;gap:2px}
@@ -846,7 +844,7 @@ export function tagesKompakt() {
     const st = tagesStatus(), done = heuteGespielt(), sv = stand(), drehs = LO ? LO.losCount() : 0, win = sv && sv.erg === 's', lost = sv && sv.erg === 'n';
     cdB.textContent = bis();
     card.replaceChildren(
-      h('div', { class: 'tdk-top' }, h('span', { class: 'tdk-sq', html: TROPHY }), h('span', { class: 'tdk-t' }, h('b', {}, L('Tagesduell', 'Daily duel')), h('small', {}, h('i'), L('3 Runden · Sieg = 1 Dreh', '3 rounds · win = 1 spin'))), h('span', { class: 'tdk-cd', title: L('Neuer Gegner in', 'New opponent in') }, h('span', { html: ico('clock') }), cdB)),
+      h('div', { class: 'tdk-top' }, h('span', { class: 'tdk-sq', html: TROPHY }), h('span', { class: 'tdk-t' }, h('b', {}, L('Tagesduell', 'Daily duel')), h('small', {}, h('i'), L('3 Runden · Sieg = 1 Dreh', '3 rounds · win = 1 spin'))), null),
       h('div', { class: 'tdk-b' },
         tdkVis(g, meF, opF, done ? (win ? 's' : lost ? 'n' : '') : ''),
         h('div', { class: 'tdk-tx' },
@@ -859,7 +857,7 @@ export function tagesKompakt() {
             : h('div', { class: 'tdk-bt' },
               h('span', { class: 'tdk-go' }, done ? L('Am Automaten drehen', 'Spin the machine') : st ? L('Weiterspielen', 'Continue') : L('Duell annehmen', 'Accept duel'), h('span', { html: ico('right') })),
               h('a', { class: 'tdk-fr', href: '#/app/duell/freund', onclick: e => { e.stopPropagation(); tr('Heute', 'Tagesduell kompakt: Kommilitonen'); }, onkeydown: e => e.stopPropagation() }, L('Kommilitonen', 'Classmates'))))),
-      h('span', { class: 'tdk-pz', html: SLOT_SVG + `<span class="tdk-pzt"><b>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin on the slot machine')}</b><small>${L('Gewinn Accessoires für deinen Max', 'Win accessories for your Max')}</small></span><span class="tdk-acc" aria-hidden="true">${['krone', 'g-sonne', 'cap'].map(n => `<i><img src="/tutor/img/wd/${n}.webp" alt="" loading="lazy" decoding="async"></i>`).join('')}</span>` }),
+      // Preis-Zeile raus (Ben 12.12.: Overload) – „Sieg = 1 Dreh“ steht im Untertitel, der Automat in der Level-Leiste
       h('span', { class: 'tdk-pf', 'aria-hidden': 'true', html: ico('right') }));
     fc && fc.set && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
   };

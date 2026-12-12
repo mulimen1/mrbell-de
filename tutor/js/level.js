@@ -83,6 +83,11 @@ const CSS = `
 .lvl-tx b{font:800 14px/1.1 var(--sans);color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvl-tx small{font:600 11.5px/1.2 var(--sans);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lvl-bar{height:6px;border-radius:6px;background:color-mix(in srgb,#2563eb 13%,var(--panel));overflow:hidden}.lvl-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#60a5fa,#1d4ed8);transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.lvl-acc{display:flex;padding-left:4px}.lvl-acc i{display:grid;place-items:center;width:30px;height:30px;margin-left:-9px;border-radius:50%;background:var(--panel);border:1.5px solid color-mix(in srgb,#3b82f6 30%,var(--line,#e5e7eb));box-shadow:0 3px 8px -5px rgba(0,0,0,.35)}.lvl-acc i:first-child{margin-left:0}.lvl-acc img{width:21px;height:21px;object-fit:contain}
+.lvl-rw{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 16px 0 8px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#3b82f6 12%,var(--panel)),color-mix(in srgb,#3b82f6 5%,var(--panel)));border:1.5px dashed color-mix(in srgb,#3b82f6 45%,transparent);transition:transform .15s}
+.lvl-rw:hover{transform:translateY(-1px)}
+.lvl-rwi{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--panel);box-shadow:0 4px 10px -6px rgba(29,78,216,.5)}.lvl-rwi svg{width:32px;height:32px}
+.lvl-rwt{display:grid;gap:3px}.lvl-rwt small{font:750 10.5px/1 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:#1d4ed8}.lvl-rwt b{font:850 15px/1.1 var(--sans);color:var(--ink);white-space:nowrap}
 .lvl-sep{width:1px;align-self:stretch;margin:2px 2px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .lvl-b{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 13px 0 6px;border-radius:13px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);font:750 13.5px/1 var(--sans);color:var(--ink);white-space:nowrap;box-sizing:border-box;transition:transform .15s,box-shadow .15s}
 .lvl-b:hover{transform:translateY(-1px);box-shadow:0 8px 16px -12px rgba(15,23,42,.5)}
@@ -152,11 +157,13 @@ export function levelLeiste() {
       h('button', { class: 'lvl-tx', type: 'button', onclick: openPfad, title: L('Level-Pfad: was es pro Level gibt', 'Level path: rewards per level') },
         h('b', {}, L(`Level ${s.lv} · ${s.titel}`, `Level ${s.lv} · ${s.titel}`)),
         h('span', { class: 'lvl-bar' }, h('i', { style: { width: pct(s) + '%' } })),
-        h('small', {}, L(`${s.inLv} / ${s.need} XP · Level ${s.lv + 1}: ${belohnTxt(s.lv + 1)}`, `${s.inLv} / ${s.need} XP · Level ${s.lv + 1}: ${belohnTxt(s.lv + 1)}`))),
+        h('small', {}, L(`${s.inLv} / ${s.need} XP · noch ${s.need - s.inLv} XP bis Level ${s.lv + 1}`, `${s.inLv} / ${s.need} XP · ${s.need - s.inLv} XP to level ${s.lv + 1}`))),
+      // Was der nächste Level bringt – groß und eindeutig (Ben 12.12.)
+      h('button', { class: 'lvl-rw', type: 'button', onclick: openPfad, title: L('Alle Belohnungen ansehen', 'See all rewards') }, h('span', { class: 'lvl-rwi', html: SLOT }), h('span', { class: 'lvl-rwt' }, h('small', {}, L(`Level ${s.lv + 1} bringt`, `Level ${s.lv + 1} gives`)), h('b', {}, belohnTxt(s.lv + 1)))),
       h('span', { class: 'lvl-sep' }),
       h('button', { class: 'lvl-b', type: 'button', title: n ? L('Am Automaten drehen', 'Spin the machine') : L('Drehs gibt’s für gewonnene Tagesduelle, Schachpartien und jeden Level-Aufstieg', 'Win duels, chess games or level up to get spins'), onclick: () => import('./los.js').then(m => m.openAutomat()) },
         h('span', { html: SLOT }), h('span', { class: 'lvl-t' }, L('Automat', 'Slot machine')), h('span', { class: 'lvl-n' + (n ? ' an' : '') }, String(n))),
-      h('button', { class: 'lvl-b', type: 'button', onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) }, h('span', { class: 'lvl-hg', html: HANGER }), h('span', { class: 'lvl-t' }, L('Umkleide', 'Wardrobe'))),
+      h('button', { class: 'lvl-b', type: 'button', onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) }, h('span', { class: 'lvl-hg', html: HANGER }), h('span', { class: 'lvl-t' }, L('Umkleide', 'Wardrobe')), h('span', { class: 'lvl-acc', 'aria-hidden': 'true' }, ['krone', 'g-sonne', 'cap'].map(n => h('i', {}, h('img', { src: `/tutor/img/wd/${n}.webp`, alt: '', loading: 'lazy', decoding: 'async' }))))),
       h('span', { class: 'lvl-sw' + (marie ? ' marie' : ''), role: 'group', 'aria-label': L('Wer lernt mit dir?', 'Who studies with you?') }, h('i', { class: 'lvl-th', 'aria-hidden': 'true' }),
         h('button', { type: 'button', class: marie ? '' : 'on', 'aria-pressed': String(!marie), onclick: () => wechsel('max') }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '' }), h('span', {}, 'Max')),
         h('button', { type: 'button', class: marie ? 'on' : '', 'aria-pressed': String(marie), onclick: () => wechsel('marie') }, h('img', { src: '/tutor/img/marie-face2-164.png', alt: '' }), h('span', {}, 'Marie'))));

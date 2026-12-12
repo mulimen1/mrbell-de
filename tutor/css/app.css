@@ -13085,15 +13085,16 @@ html:root body .h5-rechts .tdk-top, html:root body .h5-rechts .skk-top { gap: 13
 }
 /* Level-Leiste größer und mit Luft zur Überschrift (Ben 12.12.) */
 html:root body .h5 .hp-hello .hp-tx0 { gap: 20px; }
-html:root body .h5 .hp-hello { margin-bottom: 26px !important; }
+html:root body .h5 .hp-hello { margin-bottom: 6px !important; }
 html:root body .h5 .lvl { gap: 16px; padding: 12px 14px 12px 12px; border-radius: 24px; }
-html:root body .h5 .lvl-ring { width: 64px; height: 64px; }
+html:root body .h5 .lvl-ring { width: 72px; height: 72px; }
 html:root body .h5 .lvl-ring::before { inset: 6px; }
-html:root body .h5 .lvl-ring b { font-size: 26px; }
-html:root body .h5 .lvl-tx { width: 280px; gap: 7px; }
-html:root body .h5 .lvl-tx b { font-size: 17px; }
+html:root body .h5 .lvl-ring b { font-size: 29px; }
+html:root body .h5 .lvl { display: flex; width: 100%; box-sizing: border-box; }
+html:root body .h5 .lvl-tx { width: auto; flex: 1 1 200px; min-width: 150px; gap: 8px; }
+html:root body .h5 .lvl-tx b { font-size: 18px; }
 html:root body .h5 .lvl-tx small { font-size: 13px; }
-html:root body .h5 .lvl-bar { height: 9px; border-radius: 9px; }
+html:root body .h5 .lvl-bar { height: 13px; border-radius: 13px; }
 html:root body .h5 .lvl-b { height: 52px; padding: 0 16px 0 8px; gap: 10px; border-radius: 16px; font-size: 15px; }
 html:root body .h5 .lvl-b svg { width: 36px; height: 36px; }
 html:root body .h5 .lvl-hg { width: 36px; height: 36px; border-radius: 12px; }
@@ -13102,5 +13103,26 @@ html:root body .h5 .lvl-n { min-width: 24px; height: 24px; border-radius: 12px; 
 html:root body .h5 .lvl-sw { padding: 4px; border-radius: 16px; }
 html:root body .h5 .lvl-sw button { height: 44px; padding: 0 13px 0 4px; font-size: 14px; border-radius: 12px; }
 html:root body .h5 .lvl-sw img { width: 36px; height: 36px; }
-@media (max-width: 1250px) { html:root body .h5 .lvl-tx { width: 210px; } html:root body .h5 .lvl-sw button span { display: none; } html:root body .h5 .lvl-sw button { padding: 0 4px; } }
+@media (max-width: 1500px) { html:root body .h5 .lvl-sw button span { display: none; } html:root body .h5 .lvl-sw button { padding: 0 4px; } }
+@media (max-width: 1380px) { html:root body .h5 .lvl-b .lvl-t { display: none; } html:root body .h5 .lvl-b { padding-right: 10px; } }
+@media (max-width: 1250px) { html:root body .h5 .lvl-tx { min-width: 130px; } html:root body .h5 .lvl-sw button span { display: none; } html:root body .h5 .lvl-sw button { padding: 0 4px; } }
 html:root body .h5 .lvl .cfg-btn { position: static; margin: 0; flex: none; }
+/* Level-Leiste über die volle Breite unter Max + Begrüßung (Ben 12.12.: alles muss Platz haben) */
+html:root body .h5 .hp-hello { row-gap: 18px !important; }
+html:root body .h5 .hp-hello > .hp-lvl { grid-column: 1 / -1; min-width: 0; }
+html:root body .h5 .hp-hello .hp-tx0 { align-self: center; }
+@media (min-width: 761px) { html:root body .h5 .hp-hello { padding-right: 0 !important; } html:root body .h5 .hp-hello .hp-tx0 { padding-right: min(380px, 34%); } }
+/* Automat + Umkleide umrahmt, damit sie herausstechen (Ben 12.12.) */
+html:root body .h5 .lvl-b { border: 2px solid color-mix(in srgb, #3b82f6 38%, transparent); background: linear-gradient(180deg, color-mix(in srgb, #3b82f6 9%, var(--panel)), var(--panel)); box-shadow: 0 8px 18px -14px rgba(29, 78, 216, .7); }
+html:root body .h5 .lvl-b:hover { border-color: #3b82f6; }
+@media (max-width: 1380px) { html:root body .h5 .lvl-acc { display: none; } }
+/* Einstellungen: Farbe eingeklappt (Ben 12.12.) */
+.cfg-col.zu .cfg-acc { display: none !important; }
+.cfg-colt { all: unset; cursor: pointer; margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 8px 5px 6px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.cfg-colt:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.cfg-colc { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255,255,255,.6); }
+.cfg-colt .ico { width: 14px; height: 14px; transition: transform .2s; }
+.cfg-col:not(.zu) .cfg-colt .ico { transform: rotate(180deg); }
+/* Max/Marie unten rechts weiter rausgezoomt – Hals und Schultern sichtbar (Ben 12.12.) */
+html:root body .asst .asst-bub .asst-bf { width: 100% !important; height: 100% !important; margin-top: 0 !important; }
+html:root body .asst .asst-bub .face.asst-bf > svg { transform: scale(.8) !important; transform-origin: 50% 40% !important; }

@@ -263,10 +263,10 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 .hp-afg{display:none!important}
 /* To-dos als Tabelle (Ben 12.12.: „wie eine richtige Tabelle, professionell“) */
 .hp-lst:not(:empty){gap:0;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:16px;overflow:hidden;overflow:clip;background:var(--panel);box-shadow:0 1px 2px rgba(15,23,42,.04)}
-.hp-lst .hp-th,.hp-lst .hp-td{grid-template-columns:58px 26px minmax(0,1fr) 66px auto;gap:10px}
-.hp-lst .hp-th{display:grid;align-items:center;padding:9px 14px 8px;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);font:750 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hp-lst .hp-th,.hp-lst .hp-td{grid-template-columns:64px 28px minmax(0,1fr) 76px auto;gap:14px}
+.hp-lst .hp-th{display:grid;align-items:center;padding:12px 18px 11px;font-size:11.5px!important;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);font:750 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .hp-lst .hp-th > span:first-child{text-align:right}
-.hp-lst .hp-td{padding:11px 14px;border-radius:0;min-height:58px;box-sizing:border-box}
+.hp-lst .hp-td{padding:15px 18px;border-radius:0;min-height:76px;box-sizing:border-box}
 .hp-lst .hp-td + .hp-td,.hp-lst .hp-tdt + .hp-td{border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
 .hp-lst .hp-td::before{content:none!important}
 .hp-lst .hp-td:hover{background:color-mix(in srgb,var(--a1) 5%,var(--panel))}
@@ -276,7 +276,9 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 .hp-lst .hp-tdz,.hp-lst .hp-tdzb{justify-self:end;text-align:right}
 .hp-tdd{justify-self:start;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);font:700 11.5px/1 var(--sans);color:var(--ink2,var(--ink));font-variant-numeric:tabular-nums;white-space:nowrap}
 .hp-lst .hp-td.ok .hp-tdd{opacity:.5}
-.hp-lst .hp-et{gap:3px}.hp-lst .hp-et b{font-size:14.5px}.hp-lst .hp-et small{font-size:12px}
+.hp-lst .hp-et{gap:4px}.hp-lst .hp-et b{font-size:16.5px;font-weight:700;letter-spacing:-.01em}.hp-lst .hp-et small{font-size:13px}
+.hp-lst .hp-tdz,.hp-lst .hp-tdzb{font-size:14px!important}.hp-lst .hp-td .hp-ok,.hp-lst .hp-tdi,.hp-lst .hp-tdv{width:26px;height:26px;border-radius:8px}.hp-lst .hp-tdi .ico,.hp-lst .hp-tdv .ico{width:15px;height:15px}
+.hp-lst .hp-tdd{font-size:12.5px;padding:6px 10px}.hp-lst .hp-tdt{padding:10px 18px;font-size:11px}
 .hp-lst .hp-ea{justify-self:end}
 @media (max-width:760px){.hp-lst .hp-th,.hp-lst .hp-td{grid-template-columns:46px 22px minmax(0,1fr) auto;gap:8px;padding-left:10px;padding-right:10px}.hp-lst .hp-th > span:nth-child(4),.hp-tdd{display:none}}
 .hp-xp{position:fixed;z-index:9990;pointer-events:none;transform:translate(-50%,-120%);padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font:850 12.5px/1 var(--sans);box-shadow:0 10px 20px -10px #1d4ed8;animation:hpXp 1.2s ease forwards}
@@ -474,7 +476,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const d = h('select', { class: 'hp-pill', 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
     const erk = () => { const r = parseTodo(t.value); [[z, r.z], [d, r.d]].forEach(([sel0, v]) => { if (v == null) return; const vs = String(v); if (![...sel0.options].some(o => o.value === vs)) sel0.append(h('option', { value: vs }, sel0 === z ? vs + L(' Uhr', '') : dauerTxt(+vs))); if (sel0.value !== vs) { sel0.value = vs; const pw = sel0.closest('.hp-pw'); if (pw) { pw.classList.remove('erk'); void pw.offsetWidth; pw.classList.add('erk'); } } }); return r; };
     t.addEventListener('input', erk);
-    const los = () => { const r = erk(); if (r.t !== t.value.trim() && r.t) t.value = r.t; const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
+    const los = () => { const r = erk(); if (r.t !== t.value.trim() && r.t) t.value = r.t; const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; d.value = '30'; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
     t.addEventListener('keydown', e => { if (e.key === 'Enter') los(); });
     { let bi = 0; const dreh = setInterval(() => { if (!t.isConnected) { if (card.isConnected) return; clearInterval(dreh); return; } if (t.value || document.activeElement === t || document.hidden) return; bi = (bi + 1) % BEISPIELE.length; t.placeholder = BEISPIELE[bi]; }, 3800); }
     const anh = h('button', { class: 'hp-afd', type: 'button', 'aria-label': L('Skript oder Notizen anhängen', 'Attach slides or notes'), title: L('Skript oder Notizen anhängen – oder einfach hier reinziehen', 'Attach slides or notes – or just drop them here'), html: ico('upload'), onclick: () => datei.click() });
@@ -507,7 +509,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
   const lvSlot = h('div', { class: 'hp-lvl' });   // Level, Automat, Umkleide, Max/Marie (level.js, Ben 12.12.: Variante A)
   import('./level.js').then(m => lvSlot.replaceChildren(m.levelLeiste())).catch(() => {});
-  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel, lvSlot));
+  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel), lvSlot);   // Leiste über die ganze Breite (wie die Karten darunter)
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
   const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
@@ -625,7 +627,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   const miniF = addFeld(L('Neues To-do …', 'New to-do …'));
   // Lerntools als Vorschläge, solange kaum eigene To-dos drinstehen (Ben 12.12.): Klick = To-do mit „Los“
   const mIdeen = h('div', { class: 'hp-ideen' });
-  mBox.append(mLst, miniF.el, mIdeen);
+  mBox.append(mLst, miniF.el);   // Lerntool-Ideen wieder raus (Ben 12.12.)
   const IDEEN = [
     { t: L('Karteikarten wiederholen', 'Review flashcards'), k: L('Karteikarten', 'Flashcards'), d: 20, i: 'cards', c1: '#2dd4bf', c2: '#0f766e', href: '#/app/ueben/karten' },
     { t: L('Quiz: 10 Klausurfragen', 'Quiz: 10 exam questions'), k: L('Quiz', 'Quiz'), d: 15, i: 'quiz', c1: '#fb7185', c2: '#be123c', href: '#/app/ueben/quiz' },
@@ -742,7 +744,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     inbox.replaceChildren(h('small', {}, L('To-dos ohne Uhrzeit · ins Raster ziehen oder „Planen“', 'To-dos without time · drag into the grid or “Plan”')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const el = h('div', { class: 'hp-it' + (x.ok ? ' ok' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } }, x.eigen ? haken(x) : h('span', { class: 'hp-dot' }), h('span', { class: 'hp-et' }, h('b', {}, x.t), x.sub ? h('small', {}, x.sub) : null), h('span', { class: 'hp-dur' }, dauerTxt(x.k === 'lernen' ? c.block : (x.d || 30))), aktionen(x, laeuft));
       ziehbar(el, x); return el; }));
-    if (!gross) { miniMalen(liste, c); listeMalen(liste, mLst); ideenMalen(liste); if (fokus) fokusTick(); return; }
+    if (!gross) { miniMalen(liste, c); listeMalen(liste, mLst); if (fokus) fokusTick(); return; }
     inbox.hidden = true; listeMalen(liste, vLst);
     rasterMalen(liste, c);
     // Kennzahlen

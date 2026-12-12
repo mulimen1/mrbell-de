@@ -39,12 +39,18 @@ async function open(btn) {
     h('div', { class: 'cfg-accsep' }, h('span', {}, L('Oder deine Farbe', 'Or your colour')), nameEl),
     h('div', { class: 'cfg-dots' }, rest.map(a => h('button', { type: 'button', class: 'cfg-dot', 'data-acc': a.id, title: L(a.de, a.en), 'aria-label': L(a.de, a.en), style: { '--c': a.c }, onclick: e => pick(a.id, e.currentTarget) }, h('span', { html: ico('check') })))));
   paintAcc();
+  // Farbe eingeklappt (Ben 12.12.: Menü übersichtlicher) – Klick klappt die Auswahl auf
+  const colDot = h('i', { class: 'cfg-colc' });
+  const paintDot = () => { const a = all.find(x => x.id === getAccent()) || std; colDot.style.background = a.c; };
+  const colRow = h('div', { class: 'cfg-row cfg-col zu' }, h('span', { class: 'cfg-ri', 'data-c': 'spark', html: ico('spark') }), h('span', { class: 'cfg-rl' }, L('Farbe', 'Colour')),
+    h('button', { type: 'button', class: 'cfg-colt', 'aria-expanded': 'false', onclick: e => { e.stopPropagation(); const zu = colRow.classList.toggle('zu'); e.currentTarget.setAttribute('aria-expanded', String(!zu)); } }, colDot, h('span', { html: ico('down') })), accs);
+  paintDot(); accs.addEventListener('click', () => setTimeout(paintDot, 40));
   const menu = h('div', { class: 'uv-menu cfg-menu', role: 'menu' },
     h('div', { class: 'cfg-h' }, L('Einstellungen', 'Settings')),
     row('globe', L('Sprache der Seite', 'Site language'), A.langSwitch()),
     row('chat', L('Max antwortet auf', 'Max answers in'), (() => { const o = A.outLangSwitch(); return o.querySelector('.seg') || o; })()),
     themeRow,
-    h('div', { class: 'cfg-row cfg-col' }, h('span', { class: 'cfg-ri', 'data-c': 'spark', html: ico('spark') }), h('span', { class: 'cfg-rl' }, L('Farbe', 'Colour')), accs),
+    colRow,
     (() => { const s = h('span', { class: 'cfg-sw' }, h('i')); const paint = on => s.classList.toggle('on', on); import('./wardrobe.js').then(m => paint(m.lookOn())); return row('hanger', L('Max-Outfit', 'Max outfit'), s, () => import('./wardrobe.js').then(m => { const on = !m.lookOn(); m.setLookOn(on); paint(on); })); })(),
     AS && AS.isAssistantEnabled && !AS.isAssistantEnabled() ? row('star', L('Max einblenden', 'Show Max'), null, () => { close(); AS.setAssistantEnabled(true); }) : null,
     row('hanger', L('Max umziehen', 'Dress up Max'), h('span', { class: 'cfg-tkpill' + (getAccount()?.pro ? ' pro' : '') }, getAccount()?.pro ? L('Neu', 'New') : 'Ticket'), () => { close(); import('./wardrobe.js').then(m => m.openWardrobe('menü')); }),
@@ -53,12 +59,12 @@ async function open(btn) {
     row('chat', L('Feedback geben', 'Give feedback'), null, () => { close(); import('./feedback.js').then(m => m.openFeedback()); }),
     admin ? row('chart', L('Zahlen', 'Numbers'), null, () => { close(); location.hash = '#/app/zahlen'; }) : null);
   menu._btn = btn;
-  const close = () => { menu.remove(); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on'); document.removeEventListener('click', out); document.removeEventListener('keydown', esc); removeEventListener('resize', place); removeEventListener('hashchange', close); };
+  const close = () => { menu.remove(); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on'); document.removeEventListener('click', out); document.removeEventListener('keydown', esc); removeEventListener('resize', place); removeEventListener('hashchange', close); document.removeEventListener('scroll', place, true); };
   menu._close = close;
   const out = e => { if (!menu.contains(e.target) && !document.querySelector('.acc-pop')?.contains(e.target)) close(); };
   const esc = e => { if (e.key === 'Escape') close(); };
   const place = () => { const r = btn.closest('.rm-corner, .rm-bar')?.getBoundingClientRect() || btn.getBoundingClientRect(), phone = innerWidth <= 760; Object.assign(menu.style, phone ? { left: '12px', right: '12px', top: (r.bottom + 8) + 'px' } : { right: Math.max(12, innerWidth - r.right) + 'px', top: (r.bottom + 10) + 'px' }); };
   document.body.appendChild(menu); place();
   btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
-  setTimeout(() => { document.addEventListener('click', out); document.addEventListener('keydown', esc); addEventListener('resize', place); addEventListener('hashchange', close); }, 0);
+  setTimeout(() => { document.addEventListener('click', out); document.addEventListener('keydown', esc); addEventListener('resize', place); addEventListener('hashchange', close); document.addEventListener('scroll', place, true); }, 0);   // Ben 12.12.: Menü wandert beim Scrollen mit dem Knopf mit
 }
