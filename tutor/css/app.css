@@ -13931,3 +13931,11 @@ html[data-theme="dark"] body .room .h5 .hp .hp-tdt { background: #26282f !import
 /* Heute-Reiter aktiv: exakt derselbe weiße Rahmen wie bei den anderen Bereichen */
 html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor { border: 1px solid transparent !important; background-clip: padding-box !important; }
 html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2.5px #fff, 0 0 0 4.5px #111318 !important; transform: none; filter: none !important; }
+/* Ben 12.12.: Knöpfe in den Spiel-Karten (Tagesduell + Schach) größer */
+html:root:root:root:root body .h5 :is(.tdk-go, .tdk-fr, .skk-go) { height: 58px !important; min-height: 58px !important; padding: 0 28px !important; border-radius: 18px !important; font: 800 17.5px/1 var(--sans) !important; gap: 10px !important; display: inline-flex !important; align-items: center !important; }
+html:root:root:root:root body .h5 :is(.tdk-go, .tdk-fr, .skk-go) .ico { width: 18px !important; height: 18px !important; }
+html:root:root:root:root body .h5 :is(.tdk-btns, .skk-btns, .tdk-tx > div) { gap: 12px !important; }
+/* Spiel-Karten: große Knöpfe untereinander, gleich breit; Prof. Bilanz am Brett statt über dem Text */
+html:root:root:root:root body .h5 :is(.tdk-bt, .skk-btns) { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: min(100%, 260px) !important; flex-wrap: nowrap !important; }
+html:root:root:root:root body .h5 :is(.tdk-bt, .skk-btns) > * { justify-content: center !important; width: 100% !important; box-sizing: border-box; }
+html:root:root:root:root body .h5 .skk-vis .scv-prof { width: 84px !important; left: -44px !important; top: 92px !important; }
