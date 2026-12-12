@@ -508,8 +508,9 @@ export function heutePlan({ name = '', info = {} } = {}) {
 
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
   const lvSlot = h('div', { class: 'hp-lvl' });   // Level, Automat, Umkleide, Max/Marie (level.js, Ben 12.12.: Variante A)
-  import('./level.js').then(m => lvSlot.replaceChildren(m.levelLeiste())).catch(() => {});
-  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel), lvSlot);   // Leiste über die ganze Breite (wie die Karten darunter)
+  // Ben 12.12.: die Frage „Was steht heute an?“ ist weg, Max sitzt ganz links in der Level-Leiste
+  import('./level.js').then(m => { const lv = m.levelLeiste(); lv._vorne = maxBtn; lvSlot.replaceChildren(lv); dispatchEvent(new Event('bm:los')); }).catch(() => {});
+  const hello = h('header', { class: 'hp-hello hp-hello-lv' }, lvSlot);   // Leiste über die ganze Breite (wie die Karten darunter)
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
   const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));

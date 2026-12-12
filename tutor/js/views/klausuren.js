@@ -110,15 +110,15 @@ export function render(root, { tab = '' } = {}) {
     const isDemo = !up.length && !fs.length && !acc;
     const list = isDemo ? demo(today) : up;
     wrap.classList.toggle('kl-demo', isDemo);
-    wrap.replaceChildren(
-      head(list, isDemo),
+    // Ben 12.12.: alles in EINER großen Karte (.kl-one), Bereiche darin nur durch Linien getrennt
+    wrap.replaceChildren(head(list, isDemo), h('div', { class: 'kl-one' },
       isDemo ? demoBand() : null,
       list.length ? hero(list[0], isDemo) : empty(),
       list.length > 1 || (list.length && list[0].days > 0) ? line(list, today) : null,
       list.length > 1 ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kx-h2' }, L('Danach', 'After that')), h('div', { class: 'kx-grid' }, ...list.slice(1).map(x => card(x, isDemo)), addCard())) : list.length ? h('div', { class: 'kx-grid' }, addCard()) : null,
       noDate.length ? h('section', { class: 'kl-sec' }, h('h2', { class: 'kl-h2' }, L('Ohne Termin', 'No date yet')), h('div', { class: 'kl-chips' }, ...noDate.map(f => h('button', { class: 'kl-chip', type: 'button', onclick: () => anlegen({ fach: f }) }, badge(f, 'kl-cbadge'), h('span', {}, f.name), h('em', {}, L('Datum eintragen', 'Add date')))))) : null,
       isDemo ? null : probeHinweis(),
-      past.length ? h('section', { class: 'kl-sec kl-past' }, h('h2', { class: 'kl-h2' }, L('Geschafft', 'Done')), h('div', { class: 'kl-chips' }, ...past.map(p => h('a', { class: 'kl-chip done', href: '#/app/faecher/' + p.f.id }, h('span', { class: 'kl-ck', html: ico('check') }), h('span', {}, p.f.name), h('em', {}, fmt(p.t.datum, { day: 'numeric', month: 'short' })))))) : null);
+      past.length ? h('section', { class: 'kl-sec kl-past' }, h('h2', { class: 'kl-h2' }, L('Geschafft', 'Done')), h('div', { class: 'kl-chips' }, ...past.map(p => h('a', { class: 'kl-chip done', href: '#/app/faecher/' + p.f.id }, h('span', { class: 'kl-ck', html: ico('check') }), h('span', {}, p.f.name), h('em', {}, fmt(p.t.datum, { day: 'numeric', month: 'short' })))))) : null));
   };
   const off1 = M.onMe(() => draw()), off2 = onAccount(() => draw());
   if (!KAT) { KAT = []; fetch('/tutor/altklausuren/katalog.json').then(r => r.json()).then(j => { KAT = j.klausuren || []; draw(); }).catch(() => {}); }   // für „Probeklausur schreiben“ in den Karten
@@ -198,6 +198,8 @@ function head(list, isDemo) {
   const sub = isDemo ? L('So sieht dein Semester aus, sobald deine Klausuren drin sind.', 'This is how your term looks once your exams are in.')
     : n ? L(`${n} ${n === 1 ? 'Klausur' : 'Klausuren'} · die nächste ${list[0].days === 0 ? 'heute' : list[0].days === 1 ? 'morgen' : 'in ' + list[0].days + ' Tagen'}`, `${n} ${n === 1 ? 'exam' : 'exams'} · next one ${list[0].days === 0 ? 'today' : list[0].days === 1 ? 'tomorrow' : 'in ' + list[0].days + ' days'}`)
     : L('Leg deine Klausuren an – Max plant rückwärts bis zum Termin.', 'Add your exams – Max plans backwards to the date.');
+  // Ben 12.12.: keine Überschrift mehr auf dem Hintergrund – nur noch der Knopf „Klausur anlegen“
+  if (isDemo || document.documentElement.dataset.nv) return isDemo ? null : h('header', { class: 'kl-head kl-head-k' }, h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
   return h('header', { class: 'kl-head' },
     h('div', { class: 'kl-ht' }, h('div', { class: 'kl-eyebrow' }, semester()), h('h1', {}, isDemo ? L('Beispiel-Semester', 'Example term') : L('Meine Klausuren', 'My exams')), h('p', {}, sub)),
     isDemo ? null : h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));

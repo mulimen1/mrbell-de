@@ -87,7 +87,13 @@ export function render(root, { tab: want = '' } = {}) {
     h('div', { class: 'nvp-bhr' }, h('p', { class: 'nvp-lead' }, L('Deine Unterlagen und alles, was Max daraus für dich gebaut hat – sauber nach Fach und Skript sortiert.', 'Your materials and everything Max built from them – neatly sorted by subject and slides.')),
       h('label', { class: 'kt-go nvp-go', for: 'fileApp' }, h('span', { html: ico('plus') }), L('Neuer Stoff', 'Add material'))));
   if (BEN()) wrap.classList.add('nvp-bib');
-  wrap.append(BEN() ? benHead() : head, chipsEl, tools, body);
+  // Ben 12.12.: wie Lernen – Kopf, Suche und Filter in EINER Karte, nichts auf dem Hintergrund
+  const benTop = () => h('section', { class: 'bib-top' },
+    h('div', { class: 'bib-toph' }, h('span', { class: 'bib-topi', html: ico('library') }),
+      h('div', { class: 'bib-topt' }, h('h2', {}, L('Deine Bibliothek', 'Your library')), h('p', {}, L('Alles, was Max für dich gebaut hat.', 'Everything Max built for you.'))),
+      h('label', { class: 'kt-go nvp-go bib-new', for: 'fileApp' }, h('span', { html: ico('plus') }), L('Neuer Stoff', 'Add material'))),
+    tools, chipsEl);
+  if (BEN()) { const top = benTop(); top.append(body); wrap.append(top); }   // Liste in derselben Karte else wrap.append(head, chipsEl, tools, body);
 
   let data = {};
   function collect() {

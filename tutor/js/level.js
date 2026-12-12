@@ -153,7 +153,7 @@ export function levelLeiste() {
   const malen = () => {
     const s = stand(), n = LO ? LO.losCount() : 0, marie = F ? F.PERSONA() === 'marie' : document.documentElement.dataset.persona === 'marie';
     const ring = h('button', { class: 'lvl-ring', type: 'button', style: { '--p': String(pct(s)) }, 'aria-label': L(`Level ${s.lv} – Level-Pfad öffnen`, `Level ${s.lv} – open level path`), onclick: openPfad }, h('b', {}, String(s.lv)));
-    el.replaceChildren(ring,
+    el.replaceChildren(...(el._vorne ? [el._vorne] : []), ring,   // _vorne: großer Max ganz links (heuteplan.js, Ben 12.12.)
       h('button', { class: 'lvl-tx', type: 'button', onclick: openPfad, title: L('Level-Pfad: was es pro Level gibt', 'Level path: rewards per level') },
         h('b', {}, L(`Level ${s.lv} · ${s.titel}`, `Level ${s.lv} · ${s.titel}`)),
         h('span', { class: 'lvl-bar' }, h('i', { style: { width: pct(s) + '%' } })),

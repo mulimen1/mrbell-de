@@ -13227,3 +13227,66 @@ html:root body #view .xl-top .xl-head h1 { width: fit-content; max-width: 100%; 
 html:root:root:root body .lo-wege .lo-weg > span { background: rgba(255,255,255,.2) !important; background-image: none !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3) !important; color: #fff !important; }
 html:root body .lo-wege .lo-weg > span.lo-wsp svg { width: 28px; height: 28px; filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); }
 html:root body .lo-wege .lo-weg b { white-space: nowrap; }
+/* Ben 12.12.: keine Überschriften mehr auf dem Hintergrund (Fächer, Stundenplan, Fortschritt, Bibliothek) – nur der Knopf bleibt, rechts */
+html:root[data-nv] body #view .nvp-bh > .kt-head, html:root[data-nv] body #view .nvp-bh .nvp-lead { display: none !important; }
+html:root[data-nv] body #view .nvp-bh { display: flex !important; justify-content: flex-end !important; align-items: center; min-height: 0 !important; margin: 0 0 14px !important; padding: 0 !important; }
+html:root[data-nv] body #view .nvp-bh > .nvp-bhr { display: flex !important; justify-content: flex-end; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html:root[data-nv] body #view .nvp-bh > .nvp-bhr:not(:has(> :not(.nvp-lead))) { display: none !important; }
+html:root[data-nv] body #view .kl-head.kl-head-k { display: flex; justify-content: flex-end; margin: 0 0 14px; padding: 0; }
+/* Ben 12.12.: Bibliothek – Kopf, Suche, Filter in einer Karte; jeder Bereich eine Karte (Überschrift drin) */
+html:root[data-nv] body #view .nvp-bib > .bib-top { display: grid; gap: 18px; margin: 0 0 22px; padding: 26px 28px 24px; border-radius: 28px; background: radial-gradient(circle 120px at calc(100% - 6px) calc(100% + 16px), rgba(91,63,196,.12), transparent 100%), #fff; border: 2px solid color-mix(in srgb, #5b3fc4 22%, transparent); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 24px 46px -30px rgba(40,20,90,.45); }
+html:root[data-nv] body #view .bib-toph { display: flex; align-items: flex-start; gap: 18px; }
+html:root[data-nv] body #view .bib-topi { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 19px; color: #fff; background: linear-gradient(145deg, #9b7cf0, #5b3fc4); box-shadow: 0 12px 24px -12px #5b3fc4; }
+html:root[data-nv] body #view .bib-topi .ico { width: 32px; height: 32px; }
+html:root[data-nv] body #view .bib-topt { flex: 1 1 auto; min-width: 0; padding-top: 4px; }
+html:root[data-nv] body #view .bib-topt h2 { margin: 0; font: 850 clamp(26px, 2.5vw, 34px)/1.1 var(--sans); letter-spacing: -.035em; color: var(--ink); }
+html:root[data-nv] body #view .bib-topt p { margin: 6px 0 0; font: 550 15px/1.4 var(--sans); color: var(--mute); }
+html:root[data-nv] body #view .bib-top .bib-new { flex: none; align-self: center; margin: 0 !important; }
+html:root[data-nv] body #view .bib-top > .bib-tools, html:root[data-nv] body #view .bib-top > .bib-tabs { margin: 0 !important; }
+html:root[data-nv] body #view .nvp-bib .bib-list > .bib-sec { padding: 22px 24px; border-radius: 24px; background: #fff; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(20,30,70,.04), 0 20px 40px -30px rgba(20,30,70,.4); }
+html:root[data-nv] body #view .nvp-bib .bib-list > .bib-sec .sk-g { box-shadow: none !important; border: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+@media (max-width: 640px) { html:root[data-nv] body #view .bib-toph { flex-wrap: wrap; } html:root[data-nv] body #view .bib-topi { width: 52px; height: 52px; } }
+/* Lernen-Studio: Icon größer, oben links */
+html:root body #view .lx-st .lx-h { align-items: flex-start !important; gap: 18px !important; }
+html:root body #view .lx-st .lx-h > .lx-sq { width: 64px !important; height: 64px !important; border-radius: 19px !important; flex: none; }
+html:root body #view .lx-st .lx-h > .lx-sq .ico, html:root body #view .lx-st .lx-h > .lx-sq svg { width: 32px !important; height: 32px !important; }
+/* Ben 12.12.: keine Frage mehr über der Leiste – Max ganz links IN der Level-Leiste */
+html:root body .h5 .hp-hello.hp-hello-lv { display: block !important; padding: 0 !important; margin: 4px 0 22px !important; }
+html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb { all: unset; cursor: pointer; flex: none; display: grid; place-items: center; width: 84px; height: 84px; margin: -14px 2px -14px -6px; border-radius: 50%; transition: transform .2s; }
+html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb:hover { transform: rotate(-4deg) scale(1.05); }
+html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { width: 84px !important; height: 84px !important; display: block; filter: drop-shadow(0 8px 14px rgba(20,40,90,.18)); }
+@media (max-width: 760px) { html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb, html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { width: 60px !important; height: 60px !important; margin: -6px 0 -6px -4px; } }
+/* Bibliothek-Icon lila (nicht orange) */
+html:root:root:root:root:root:root body #view .bib-top .bib-topi { background: linear-gradient(145deg, #9b7cf0, #5b3fc4) !important; background-image: linear-gradient(145deg, #9b7cf0, #5b3fc4) !important; color: #fff !important; }
+/* ================= Ben 12.12.: EINE große Karte statt vieler kleiner – verbunden, innen nur durch Linien/Tönung getrennt ================= */
+html:root[data-nv] body #view :is(.view-in.me > .me-body, .view-in.kl > .kl-one, .nvp-bib > .bib-list) { display: block !important; background: #fff !important; border-radius: 30px !important; border: 1px solid rgba(0,0,0,.06) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 30px 60px -42px rgba(20,30,70,.5) !important; padding: 6px 34px !important; margin: 0 0 24px !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view :is(.view-in.me > .me-body, .view-in.kl > .kl-one, .nvp-bib > .bib-list) > * { background-color: transparent !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; padding: 28px 0 !important; animation: none !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view :is(.view-in.me > .me-body, .view-in.kl > .kl-one, .nvp-bib > .bib-list) > * + * { border-top: 1px solid rgba(0,0,0,.08) !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view :is(.view-in.me > .me-body, .view-in.kl > .kl-one) > :is(.nvp-empty, .me-card, .tt-hero, .me-conn, .kl-e2, .kx-planb)::after { content: none !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .view-in.kl > .kl-one > .kl-e2 { background-image: none !important; }
+/* kleine Info-Kacheln in der leeren Fächer-Karte: schlichte Zeilen statt Mini-Karten */
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-facts > * { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 12px 0 !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-facts > * + * { border-top: 1px solid rgba(0,0,0,.07) !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-facts > *::after, html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-facts > *::before { content: none !important; display: none !important; }
+/* Heute: Level-Leiste, To-dos, Tagesduell, Schach in EINER großen Karte; Bereiche leicht getönt */
+html:root:root:root:root:root:root body .room .h5 { background: #fff; border-radius: 34px; padding: 20px; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 34px 70px -44px rgba(20,30,70,.5); box-sizing: border-box; }
+html:root:root:root:root:root:root body .room .h5 .hp-hello.hp-hello-lv { margin: 0 0 16px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .lvl { background: #f5f7fb !important; border: 0 !important; box-shadow: none !important; border-radius: 24px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein { background-color: color-mix(in srgb, #2563eb 4%, #fff) !important; border: 0 !important; box-shadow: none !important; border-radius: 26px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .tdk { background-color: color-mix(in srgb, #e0a321 7%, #fff) !important; border: 0 !important; box-shadow: none !important; border-radius: 26px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .skk { background-color: color-mix(in srgb, #2f6b4f 6%, #fff) !important; border: 0 !important; box-shadow: none !important; border-radius: 26px !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein .hp-tbl, html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein .hp-ms > * { box-shadow: none !important; }
+@media (max-width: 760px) { html:root:root:root:root:root:root body .room .h5 { padding: 12px; border-radius: 26px; } }
+/* Seitenleiste: eine Karte, Einträge als Zeilen */
+html:root body .side .side-now { display: grid; gap: 2px; padding: 12px; border-radius: 22px; background: #fff; border: 1px solid rgba(0,0,0,.06); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 22px 44px -32px rgba(20,30,70,.45); }
+html:root:root:root:root body .side .side-now .sn-h { all: unset; display: block; padding: 4px 8px 8px; font: 800 11.5px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #8a8f98 !important; background: none !important; }
+html:root:root:root:root body .side .side-now :is(.sn-row, .sn-ex, .sn-empty) { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 14px !important; margin: 0 !important; }
+html:root:root:root:root body .side .side-now :is(.sn-row, .sn-ex, .sn-empty):hover { background: #f4f5f9 !important; }
+html:root:root:root:root body .side .side-now :is(.sn-row, .sn-ex) + :is(.sn-row, .sn-ex) { border-top: 1px solid rgba(0,0,0,.06) !important; border-radius: 0 !important; }
+html:root:root:root:root body .side .side-now .sn-row::before { content: none !important; }
+html[data-theme="dark"] body .side .side-now { background: #16171b; border-color: #2a2c33; }
+html:root[data-nv][data-theme="dark"] body #view :is(.view-in.me > .me-body, .view-in.kl > .kl-one, .nvp-bib > .bib-list), html:root:root:root:root:root:root[data-theme="dark"] body .room .h5 { background: #16171b !important; border-color: #2a2c33 !important; }
+html:root[data-nv] body #view .nvp-bib .bib-top > .bib-list { display: block !important; margin: 4px 0 0 !important; padding: 0 !important; border-top: 1px solid rgba(0,0,0,.08); }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-bib .bib-top > .bib-list > * { background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; margin: 0 !important; padding: 22px 0 !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-bib .bib-top > .bib-list > * + * { border-top: 1px solid rgba(0,0,0,.08) !important; }
+html:root:root:root:root:root:root:root:root[data-nv] body #view .nvp-bib .bib-top > .bib-list .sk-g { box-shadow: none !important; border: 0 !important; background: transparent !important; padding-left: 0 !important; padding-right: 0 !important; }
