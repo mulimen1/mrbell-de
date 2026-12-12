@@ -13878,3 +13878,12 @@ html:root:root:root:root:root body .room .h5 .hp .hp-td .hp-tdi { color: #111318
 html[data-theme="dark"] body .room .h5 .hp { --a1: #e9ebef !important; --a2: #ffffff !important; }
 html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp .hp-mk1 .hp-pb i { background: #fff !important; }
 html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp a { color: #fff !important; }
+/* Challenge-Hinweis: im Bereich Challenges und solange leer wirklich weg */
+html:root:root:root:root:root:root:root body .room .h5[data-ber="ch"] > .h5-swrow > .h5-chh, html:root:root:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chh:empty { display: none !important; }
+/* Excel-Trainer-Fortschritt grün statt blau */
+html:root:root:root body #view .x3 .x3-prog .kx-ring { --p: 0; position: relative; display: grid; place-items: center; width: 62px !important; height: 62px !important; border-radius: 50%; background: conic-gradient(var(--x2) calc(var(--p) * 1%), color-mix(in srgb, var(--x1) 20%, #fff) 0) !important; box-shadow: none !important; }
+html:root:root:root body #view .x3 .x3-prog .kx-ring::before { content: "" !important; position: absolute; inset: 6px; border-radius: 50%; background: #fff !important; }
+html:root:root:root body #view .x3 .x3-prog .kx-ring b { position: relative; z-index: 1; color: var(--x2) !important; font: 900 15px/1 var(--sans) !important; }
+html[data-theme="dark"] body #view .x3 .x3-prog .kx-ring::before { background: #1f2128 !important; }
+html:root:root:root:root body #view .x3 .x3-prog .kx-ring b { background: none !important; width: auto !important; height: auto !important; }
+html:root:root:root:root body #view .x3 .x3-prog .kx-ring { position: relative !important; }

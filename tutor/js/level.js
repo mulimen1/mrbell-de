@@ -51,7 +51,8 @@ export function xp(menge, { key = '', art = '' } = {}) {
 export const todo = () => xp(0, { art: 'todo' });
 export const aktMin = () => xp(0, { art: 'akt' });
 export const erstellt = () => xp(REGEL.erstellt.n, { art: 'erstellt' });
-export const spiel = (key, sieg) => xp(REGEL.spiel.n + (sieg ? REGEL.sieg.n : 0), { key, art: 'spiel' });
+// siegXp: eigene Summe bei Sieg (Ben 12.12.: Schach-Sieg = 150 XP)
+export const spiel = (key, sieg, siegXp) => xp(sieg ? (siegXp || REGEL.spiel.n + REGEL.sieg.n) : REGEL.spiel.n, { key, art: 'spiel' });
 export const probe = key => xp(REGEL.probe.n, { key, art: 'probe' });
 
 // Neue Level auszahlen (einmal je Level, auch auf anderen Geräten nicht doppelt: l steht im Konto)
@@ -205,7 +206,7 @@ export async function openPfad() {
   css(); await slot();
   const s = stand(), a = Math.max(1, Math.min(s.lv - 3, s.lv)), lv = Array.from({ length: 8 }, (_, i) => a + i);
   const fill = Math.round(Math.max(0, Math.min(1, (s.lv - a + pct(s) / 100) / 7)) * 88 + 6) + '%';
-  const XPQ = [[L('To-do erledigt', 'To-do done'), '+10', L('die ersten 3 überhaupt +25', 'your first 3 ever +25')], [L('Etwas erstellen', 'Create something'), '+40', L('Lernzettel, Quiz, Karten …', 'Notes, quiz, cards …')], [L('Aktive Lernzeit', 'Active study time'), L('+2 / Min.', '+2 / min'), L('nur wenn du wirklich dran bist', 'only while you’re really at it')], [L('Tagesduell, Schach, Duell', 'Duel, chess'), '+30', L('auch wenn du verlierst · Sieg +20', 'even if you lose · win +20')], [L('Probeklausur', 'Practice exam'), '+60', L('fertig geschrieben', 'finished')]];
+  const XPQ = [[L('To-do erledigt', 'To-do done'), '+10', L('die ersten 3 überhaupt +25', 'your first 3 ever +25')], [L('Etwas erstellen', 'Create something'), '+40', L('Lernzettel, Quiz, Karten …', 'Notes, quiz, cards …')], [L('Aktive Lernzeit', 'Active study time'), L('+2 / Min.', '+2 / min'), L('nur wenn du wirklich dran bist', 'only while you’re really at it')], [L('Tagesduell, Schach, Duell', 'Duel, chess'), '+30', L('auch wenn du verlierst · Sieg 50, Schach-Sieg 150', 'even if you lose · win 50, chess win 150')], [L('Probeklausur', 'Practice exam'), '+60', L('fertig geschrieben', 'finished')]];
   let zu = () => {};
   const box = h('div', { class: 'lvp', role: 'dialog', 'aria-modal': 'true', 'aria-label': L('Level-Pfad', 'Level path') },
     h('div', { class: 'lvp-h' }, h('span', { class: 'lvl-ring', style: { '--p': String(pct(s)) } }, h('b', {}, String(s.lv))),

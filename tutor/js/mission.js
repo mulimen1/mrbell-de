@@ -120,7 +120,7 @@ export function heuteSeite() {
       regel('quiz', L('Schlagen kostet eine BWL-Frage', 'Capturing costs a question'), L('Richtig = Figur fällt, falsch = Zug verfällt', 'Correct = piece falls, wrong = move is lost')),
       regel('people', L('Gegen Prof. Bilanz oder Kommilitonen', 'vs Prof. Bilanz or classmates'), L('Zug um Zug oder Blitz 3+2 / 5+3', 'Turn by turn or blitz 3+2 / 5+3'))),
     h('div', { class: 'h5-ih' }, L('Belohnung', 'Rewards')),
-    h('div', { class: 'h5-lohns' }, lohn(L('1 Dreh', '1 spin'), L('am Automaten bei Sieg', 'on the machine if you win')), lohn('+30 XP', L('fürs Spielen', 'for playing')), lohn('+50 XP', L('bei Sieg', 'if you win'))),
+    h('div', { class: 'h5-lohns' }, lohn(L('1 Dreh', '1 spin'), L('am Automaten bei Sieg', 'on the machine if you win')), lohn('+30 XP', L('fürs Spielen', 'for playing')), lohn('+150 XP', L('bei Sieg', 'if you win'))),
     h('div', { class: 'h5-ih' }, L('Prof. Bilanz besiegen – Abzeichen sammeln', 'Beat Prof. Bilanz – collect badges')),
     h('div', { class: 'h5-abz' }, ...[['b', L('Assistent', 'Assistant'), 'Bronze'], ['s', L('Professor', 'Professor'), L('Silber', 'Silver')], ['g', L('Dekan', 'Dean'), 'Gold']].map(([k, t, m]) => h('span', { class: 'h5-ab ' + k }, h('i', { html: ico('trophy') }), h('b', {}, t), h('small', {}, m)))),
     h('a', { class: 'h5-kom', href: '#/app/schach/freund' }, h('span', { html: ico('people') }), h('span', {}, h('b', {}, L('Kommilitonen herausfordern', 'Challenge classmates')), h('small', {}, L('Link per WhatsApp oder AirDrop – ohne Konto spielbar', 'Link via WhatsApp or AirDrop – playable without an account'))), h('span', { class: 'h5-komg', html: ico('right') })));
