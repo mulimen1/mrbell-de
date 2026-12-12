@@ -420,7 +420,7 @@ export function renderSchach(root, { code = '' } = {}) {
   const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   // #/app/schach = Übersicht; /weiter = laufende Partie gegen den Prof; /freund = Übersicht mit „Gegen Kommilitonen“; sonst Einladungscode
   if (c === 'WEITER') { const s = sp.get(KEY, null); if (s && !s.ende && s.zuege) profSpiel(ctx, s); else lobby(ctx); }
-  else if (c === 'FREUND' || c === 'PROF') { ls.set(WAHL, Object.assign({}, ls.get(WAHL, {}) || {}, { modus: c === 'FREUND' ? 'freund' : 'prof' })); lobby(ctx); }
+  else if (c === 'FREUND' || c === 'PROF') { ls.set(WAHL, Object.assign({}, ls.get(WAHL, {}) || {}, { modus: c === 'FREUND' ? 'freund' : 'prof' })); Promise.resolve(lobby(ctx)).then(() => setTimeout(() => { const z = ctx.wrap.querySelector('#sc-gegen'); if (z && ctx.alive) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 350)); }   // Ben 12.12.: direkt im Start-Bereich landen
   else if (c) freundSpiel(ctx, c);
   else lobby(ctx);
   return () => { ctx.alive = false; aufraeumen(ctx); document.documentElement.classList.remove('sc-page'); };
@@ -495,7 +495,7 @@ async function lobby(ctx) {
       h('div', { class: 'sc-zeile' }, h('div', {}, h('div', { class: 'sc-ol' }, L('Dein Name', 'Your name')), nameIn), h('div', {}, h('div', { class: 'sc-ol' }, L('Du spielst', 'You play')), farbWahl())));
   }
   malOpt();
-  const setup = h('section', { class: 'sc-k' }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Gegen wen spielst du?', 'Who are you playing?')))), modi, opt);
+  const setup = h('section', { class: 'sc-k', id: 'sc-gegen', style: { scrollMarginTop: '90px' } }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Gegen wen spielst du?', 'Who are you playing?')))), modi, opt);
 
   // Themen
   const quelle = h('div', { class: 'sc-quelle' }), berBox = h('div', { class: 'sc-bereiche' }), themenBox = h('div', { class: 'sc-themen' }, h('p', { class: 'sc-sub' }, L('Themen werden geladen …', 'Loading topics …')));
@@ -544,7 +544,7 @@ async function lobby(ctx) {
     const g = gruppen.find(x => x.id === thema);
     const was = thema === 'eigen' ? (eigenDoc ? eigenDoc.name : '') : g ? g.n : '';
     startBox.replaceChildren(knopf(modus === 'prof' ? '' : 'gruen', modus === 'prof' ? L('Partie starten', 'Start game') : L('Herausforderung erstellen', 'Create challenge'), modus === 'prof' ? 'right' : 'share', los),
-      h('span', { class: 'sc-sub', style: { margin: 0 } }, was ? L('Fragen aus: ', 'Questions from: ') + was : L('Wähle oben ein Thema.', 'Pick a topic above.')));
+      h('span', { class: 'sc-sub', style: { margin: 0 } }, (was ? L('Fragen aus: ', 'Questions from: ') + was : L('Wähle oben ein Thema.', 'Pick a topic above.')) + (modus === 'prof' ? '' : L(' · Danach schickst du deinen Kommilitonen den Link – per WhatsApp, AirDrop oder kopiert.', ' · Then you send your classmates the link – WhatsApp, AirDrop or copied.'))));
   }
   const themaK = h('section', { class: 'sc-k' }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Woraus kommen die Fragen?', 'Where do the questions come from?')), h('p', { class: 'sc-sub' }, L('Jedes Schlagen bringt eine Frage aus diesem Thema – für dich und deinen Gegner.', 'Every capture brings a question from this topic – for you and your opponent.')))), quelle, berBox, themenBox,
     h('div', { style: { marginTop: '20px', display: 'grid', gap: '10px' } }, startBox, err));

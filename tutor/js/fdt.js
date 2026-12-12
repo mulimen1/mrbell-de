@@ -609,7 +609,7 @@ export function frageDesTages() {
       }).catch(() => {});
       const zu = () => document.querySelector('.h5-bg')?.click();
       el.append(h('div', { class: 'td-btns' },
-        h('a', { class: 'td-go purple', href: '#/app/duell', onclick: () => { tr('Tagesduell', 'Ende: Kommilitonen'); zu(); } }, h('span', { html: ico('people') }), L('Kommilitonen herausfordern', 'Challenge classmates')),
+        h('a', { class: 'td-go purple', href: '#/app/duell/freund', onclick: () => { tr('Tagesduell', 'Ende: Kommilitonen'); zu(); } }, h('span', { html: ico('people') }), L('Kommilitonen herausfordern', 'Challenge classmates')),
         h('a', { class: 'td-go ghost', href: '#/app/tutor', onclick: () => { tr('Tagesduell', 'Ende: Heute'); zu(); } }, h('span', { html: ico('home') }), L('Zurück zu „Heute“', 'Back to “Today”'))));
       zeige(el);
     }
@@ -854,11 +854,11 @@ export function tagesKompakt() {
           // Ben 12.12.: der Hauptknopf ist immer gefüllt (Gold) – ist das Tagesduell gespielt, heißt er „Partie starten“ (gegen Kommilitonen), „Ergebnis“ wird zweitrangig
           done && !(win && drehs)
             ? h('div', { class: 'tdk-bt' },
-              h('a', { class: 'tdk-go', href: '#/app/duell', onclick: e => { e.stopPropagation(); tr('Heute', 'Tagesduell kompakt: Partie starten'); }, onkeydown: e => e.stopPropagation() }, L('Partie starten', 'Start a game'), h('span', { html: ico('right') })),
+              h('a', { class: 'tdk-go', href: '#/app/duell/freund', onclick: e => { e.stopPropagation(); tr('Heute', 'Tagesduell kompakt: Partie starten'); }, onkeydown: e => e.stopPropagation() }, L('Partie starten', 'Start a game'), h('span', { html: ico('right') })),
               h('span', { class: 'tdk-fr' }, L('Ergebnis', 'Result')))
             : h('div', { class: 'tdk-bt' },
               h('span', { class: 'tdk-go' }, done ? L('Am Automaten drehen', 'Spin the machine') : st ? L('Weiterspielen', 'Continue') : L('Duell annehmen', 'Accept duel'), h('span', { html: ico('right') })),
-              h('a', { class: 'tdk-fr', href: '#/app/duell', onclick: e => { e.stopPropagation(); tr('Heute', 'Tagesduell kompakt: Kommilitonen'); }, onkeydown: e => e.stopPropagation() }, L('Kommilitonen', 'Classmates'))))),
+              h('a', { class: 'tdk-fr', href: '#/app/duell/freund', onclick: e => { e.stopPropagation(); tr('Heute', 'Tagesduell kompakt: Kommilitonen'); }, onkeydown: e => e.stopPropagation() }, L('Kommilitonen', 'Classmates'))))),
       h('span', { class: 'tdk-pz', html: SLOT_SVG + `<span class="tdk-pzt"><b>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin on the slot machine')}</b><small>${L('Gewinn Accessoires für deinen Max', 'Win accessories for your Max')}</small></span><span class="tdk-acc" aria-hidden="true">${['krone', 'g-sonne', 'cap'].map(n => `<i><img src="/tutor/img/wd/${n}.webp" alt="" loading="lazy" decoding="async"></i>`).join('')}</span>` }),
       h('span', { class: 'tdk-pf', 'aria-hidden': 'true', html: ico('right') }));
     fc && fc.set && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');

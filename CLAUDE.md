@@ -71,3 +71,4 @@
 - Gäste: oben rechts „Kostenloses Konto erstellen“ statt Semesterticket (mission.js tkBtn), Begrüßung „Was steht heute an, Fremder?“.
 - To-dos: Tabelle (Kopf Zeit | Aufgabe | Dauer), Freitext erkennt „14 Uhr“, „14:30“, „45 min“, „1,5 Std.“, Klick auf die Zeit = Uhrzeit wählen, Kalender-Knopf = auf morgen, Taste N = neues To-do, „Ideen für heute“ (Lerntools als To-do mit „Los“) solange < 2 eigene To-dos.
 - Tagesduell-Fenster ist gold statt lila (fdt.js). Meine Klausuren/Probeklausuren haben getrennte Seiten-Schlüssel (app.js), sonst bleibt beim Reiterwechsel der alte Inhalt stehen.
+- Kommilitonen-Knöpfe (Tagesduell-Karte, Tagesduell-Ergebnis) führen nach #/app/duell/freund: Lobby ohne Tagesduell/Schach-Teaser, scrollt direkt zur Arena, Hinweis „erst spielen, dann Link schicken“. Schach „Kommilitonen“ → #/app/schach/freund scrollt direkt zu „Gegen wen spielst du?“ (#sc-gegen). Duell-Seite ist blau/gold statt lila.
