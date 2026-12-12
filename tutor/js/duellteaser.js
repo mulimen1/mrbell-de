@@ -106,6 +106,12 @@ const CSS = `
 .sck-chips .ico{width:15px;height:15px}
 .sck-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:18px}
 .sck-go{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 24px;border-radius:999px;color:#2b1a00;background:linear-gradient(110deg,#f7c948,#f59e0b);font:850 16px/1 var(--sans);text-decoration:none;box-shadow:0 14px 26px -14px rgba(245,158,11,.9),inset 0 -3px 0 rgba(0,0,0,.1);white-space:nowrap}
+.sck-go{transition:transform .15s,box-shadow .15s,background .15s}
+.sck-go:hover{transform:translateY(-2px);box-shadow:0 18px 30px -14px rgba(245,158,11,.95),inset 0 -3px 0 rgba(0,0,0,.1)}
+.sck-go.gr:hover{border-color:#2f6b4f;background:#f0f7f2;box-shadow:0 12px 24px -16px rgba(47,107,79,.8)}
+.sck-ln{display:inline-flex;align-items:center;gap:4px;font:800 14px/1 var(--sans);color:#2f6b4f;text-decoration:none;padding:6px 4px}
+.sck-ln:hover{text-decoration:underline}.sck-ln .ico{width:15px;height:15px}
+.sck{cursor:pointer}
 .sck-go.gr{color:#2f6b4f;background:var(--panel);border:2px solid rgba(47,107,79,.4);box-shadow:none}
 .sck-go .ico{width:17px;height:17px}
 .sck-med{display:flex;align-items:center;gap:6px;margin-top:16px;font:700 12.5px/1 var(--sans);color:var(--mute)}
@@ -240,16 +246,18 @@ export function schachTeaser() {
   const offen = lauf.zuege && !lauf.ende, offenF = Object.values(fr).filter(x => x && !x.ende).length;
   const vis = h('span', { class: 'sck-vis', 'aria-hidden': 'true' });
   import('./schachfig.js').then(F => { vis.innerHTML = F.schachBild(document.documentElement.lang === 'en'); return import('./crewfig.js'); }).then(m => m.crewFace(vis.querySelector('.scv-prof'), 'bilanz', { klein: true })).catch(() => {});
-  const freund = e => { e.preventDefault(); e.stopPropagation(); try { const w = JSON.parse(localStorage.getItem('bm.schachWahl') || '{}') || {}; w.modus = 'freund'; localStorage.setItem('bm.schachWahl', JSON.stringify(w)); } catch (x) {} location.hash = '#/app/schach'; };
-  return h('a', { class: 'sck', href: '#/app/schach' },
+  // Karte selbst führt zur Schach-Übersicht; die Knöpfe gezielt: Partie fortsetzen / gegen den Prof / Kommilitonen
+  const el = h('div', { class: 'sck', role: 'link', tabindex: '0', onclick: e => { if (!e.target.closest('a')) location.hash = '#/app/schach'; }, onkeydown: e => { if (e.key === 'Enter' && !e.target.closest('a')) location.hash = '#/app/schach'; } },
     offen || offenF ? h('span', { class: 'sck-lauf' }, h('i'), offen ? L('Deine Partie läuft', 'Your game is on') : L(`${offenF} Partie${offenF > 1 ? 'n' : ''} gegen Kommilitonen`, `${offenF} game${offenF > 1 ? 's' : ''} vs classmates`)) : null,
     h('span', {},
       h('span', { class: 'sck-e' }, h('span', { html: ico('trophy') }), L('BWL-Schach', 'Business chess'), h('span', { class: 'sck-neu' }, L('Neu', 'New'))),
       h('h2', {}, L('Schlagen darfst du nur, ', 'You may only capture '), h('em', {}, L('wenn du’s weißt.', 'if you know it.'))),
       h('p', {}, L('Echtes Schach mit BWL-Fragen: Wer eine Figur schlagen will, muss eine Klausurfrage richtig beantworten. Falsch – der Zug verfällt.', 'Real chess with business questions: to capture a piece, answer an exam question correctly. Wrong – the move is lost.')),
       h('span', { class: 'sck-chips' }, h('span', {}, L('Gegen Prof. Bilanz · 3 Stufen', 'vs Prof. Bilanz · 3 levels')), h('span', {}, L('Gegen Kommilitonen · ohne Konto', 'vs classmates · no account')), h('span', {}, L('Blitz 3+2 und 5+3', 'Blitz 3+2 and 5+3'))),
-      h('span', { class: 'sck-cta' }, h('span', { class: 'sck-go' }, offen ? L('Partie fortsetzen', 'Resume game') : L('Gegen Prof. Bilanz spielen', 'Play Prof. Bilanz'), h('span', { html: ico('right') })),
-        h('span', { class: 'sck-go gr', role: 'button', onclick: freund }, L('Kommilitonen herausfordern', 'Challenge classmates'))),
+      h('span', { class: 'sck-cta' }, h('a', { class: 'sck-go', href: offen ? '#/app/schach/weiter' : '#/app/schach/prof' }, offen ? L('Partie fortsetzen', 'Resume game') : L('Gegen Prof. Bilanz spielen', 'Play Prof. Bilanz'), h('span', { html: ico('right') })),
+        h('a', { class: 'sck-go gr', href: '#/app/schach/freund' }, L('Kommilitonen herausfordern', 'Challenge classmates')),
+        h('a', { class: 'sck-ln', href: '#/app/schach' }, L('Zur Schach-Übersicht', 'Chess overview'), h('span', { html: ico('right') }))),
       h('span', { class: 'sck-med', title: L('Abzeichen: Assistent, Professor, Dekan', 'Badges: assistant, professor, dean') }, h('span', { html: med('bronze', a.assistent) + med('silber', a.professor) + med('gold', a.dekan) }), L('Bronze · Silber · Gold', 'Bronze · Silver · Gold'))),
     vis);
+  return el;
 }

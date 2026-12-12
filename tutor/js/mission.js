@@ -88,8 +88,12 @@ export function heuteSeite() {
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
   // Unter Hero + Tagesduell: BWL-Duell gegen Kommilitonen (große Karte)
   const duell = h('div', { class: 'h5-du' });
+  // Ganz oben: große Tageskarte „Was steht heute an, …?“ mit Max (heuteplan.js) – einmal gebaut, Lernthema/Klausur kommen per Referenz
+  const planInfo = { lernen: null, klausur: null };
+  const planSlot = h('div', { class: 'h5-plan' });
+  import('./heuteplan.js').then(m => { const nick = (() => { try { return getNick() || ''; } catch (e) { return ''; } })(); planSlot.replaceChildren(m.heutePlan({ name: nick, info: planInfo })); }).catch(e => console.warn(e));
   import('./duellteaser.js').then(m => duell.replaceChildren(m.schachTeaser())).catch(() => {});   // Ben 12.12.: Schach-Karte ersetzt die BWL-Duell-Karte auf Heute
-  box.append(kopf, oben, duell); // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  box.append(kopf, planSlot, oben, duell); // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
@@ -101,10 +105,13 @@ export function heuteSeite() {
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
-    kopf.replaceChildren(
-      h('div', { class: 'h5-kt' }, h('h1', {}, gruss())), tkBtn);   // Ben 12.12.: Max oben auf Heute raus – er spricht unten rechts
+    kopf.replaceChildren(tkBtn);   // Ben 12.12.: Begrüßung + Max sitzen jetzt in der großen Tageskarte (heuteplan.js)
+    planInfo.lernen = w ? { t: np ? L(`Lernen: ${w.sub}`, `Study: ${w.sub}`) : w.sub, sub: np ? np.f.name + L(' · Thema aus deinem Lernplan', ' · topic from your study plan') : L('Da weitermachen, wo du aufgehört hast', 'Pick up where you left off'), go: w.go, ok: false, thema: np ? np.f.name : '' }
+      : np && np.P.heute.length && !np.P.heuteOffen.length ? { t: L(`Lernplan ${np.f.name}: heute geschafft`, `Study plan ${np.f.name}: done today`), ok: true, thema: np.f.name } : null;
+    planInfo.klausur = e && e.klausur ? { name: e.name, tage: tageBis(e.klausur), iso: e.klausur } : null;
+    try { planSlot.firstChild && planSlot.firstChild.neu && planSlot.firstChild.neu(); } catch (x) {}
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
-    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk');
+    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.querySelectorAll('.h5-tk').forEach(x => { if (x !== tkBtn) x.remove(); }); c.appendChild(tkBtn); c.classList.add('has-tk');
         let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
         const tgt = sc && sc !== document.body ? sc : window; const pruef = () => { const v = (tgt === window ? scrollY : tgt.scrollTop) > 40; if (c.classList.contains('tk-weg') !== v) c.classList.toggle('tk-weg', v); };   // nur bei Änderung schreiben (läuft bei jedem Scroll-Ereignis)
         tgt.addEventListener('scroll', pruef, { passive: true }); pruef(); } }, 0);
@@ -118,9 +125,13 @@ export function heuteSeite() {
     const pct = np ? Math.round(100 * (np.P.heute.length - np.P.heuteOffen.length) / Math.max(1, np.P.heute.length)) : null;
     const hero = h('section', { class: 'h5-hero', style: { '--c1': c1, '--c2': c2 } },
       h('div', { class: 'h5-ht' },
-        h('span', { class: 'h5-eye' }, eye),
-        h('h2', {}, titel), h('p', {}, info),
+        h('div', { class: 'h5-hk' }, h('span', { class: 'h5-hico', html: ico(w ? 'brain' : 'upload') }), h('div', {}, h('span', { class: 'h5-eye' }, eye), h('h2', {}, titel))),
+        h('p', {}, info),
         pct != null ? h('div', { class: 'h5-bar' }, h('i', { style: { width: Math.max(4, pct) + '%' } })) : null,
+        w ? h('div', { class: 'h5-kz' },
+          e ? h('span', {}, h('b', {}, String(tageBis(e.klausur))), L('Tage bis zur Klausur', 'days to the exam')) : null,
+          np ? h('span', {}, h('b', {}, `${np.P.heute.length - np.P.heuteOffen.length}/${np.P.heute.length}`), L('Themen heute erledigt', 'topics done today')) : null,
+          pct != null ? h('span', {}, h('b', {}, pct + ' %'), L('vom Tagesziel', 'of today’s goal')) : null) : null,
         w ? null : dropFeld(),
         h('div', { class: 'h5-btns' + (w ? '' : ' h5-btns-drop') },
           w ? h('button', { class: 'h5-go', type: 'button', onclick: w.go }, h('span', { class: 'h5-gp', html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor"/></svg>' }), np ? L('Weiter lernen', 'Keep studying') : L('Fortsetzen', 'Continue'))

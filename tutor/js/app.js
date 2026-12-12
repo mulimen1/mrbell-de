@@ -118,7 +118,7 @@ function buildShell() {
   // Oben: die festen Bereiche – immer da, auch mit eingeklappter Seitenleiste
   const navA = (key, href, ic, label) => h('a', { class: 'tn', href, 'data-tn': key }, h('span', { html: ico(ic) }), h('span', { class: 'tn-l' }, label));
   // Erster Bereich: mit Konto „Mission“ (Tagesmission, Level, Fahrplan), ohne Konto weiter „Tutor“
-  function tutorLabel() { const el = h('span', { class: 'tn-l' }); const set = () => { el.textContent = getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : 'Tutor'; }; set(); onAccount(set); return el; }
+  function tutorLabel() { const el = h('span', { class: 'tn-l' }); const set = () => { el.textContent = document.documentElement.dataset.nv ? L('Heute', 'Today') : 'Tutor'; }; set(); onAccount(set); return el; }
   // „Meine Klausuren“: eigenes Klausur-Symbol und der Countdown bis zur nächsten Klausur direkt im Knopf
   const klNav = () => {
     const cd = h('small', { class: 'tn-cd', hidden: true });
@@ -144,7 +144,8 @@ function buildShell() {
   const tnKal = h('span', { class: 'tn-kal', 'aria-hidden': 'true', html: `<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><text x="12" y="18.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${new Date().getDate()}</text></svg>` });   // Strich-Icon wie die anderen Reiter
   const tnPunkt = h('span', { class: 'tn-punkt', 'aria-hidden': 'true' });
   const tnIcon = h('span', { class: 'tn-ic' }, tnFace, tnKal, tnPunkt);
-  const tnSet = () => { const heute = !!(getAccount() && document.documentElement.dataset.nv); tnFace.hidden = heute; tnKal.hidden = !heute; tnPunkt.hidden = !!getAccount() || !!ls.get('bm.heuteKlick', 0); };
+  const tnSet = () => { const heute = !!document.documentElement.dataset.nv;   // auch Gäste: „Heute“ mit Kalenderblatt statt Max-Logo (Ben 12.12.)
+  tnFace.hidden = heute; tnKal.hidden = !heute; tnPunkt.hidden = !!getAccount() || !!ls.get('bm.heuteKlick', 0); };
   tnSet(); onAccount(tnSet);
   const topnav = h('nav', { class: 'topnav', 'aria-label': L('Bereiche', 'Sections') },
     h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: e => { ls.set('bm.heuteKlick', 1); tnPunkt.hidden = true; tutorFromAd(e); } }, tnIcon, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),
@@ -300,7 +301,7 @@ const LERN_TOOLS = ['karten', 'quiz', 'zettel', 'podcast', 'pfad', 'plan', 'exam
 export function lernLast() {
   try { const h = sessionStorage.getItem('tutor.lernLast'); if (!h || h === '#/app/lernen') return null; const id = h.split('/')[2]; return S.list.some(d => d.id === id) ? h : null; } catch (e) { return null; }
 }
-const BACK = { tutor: ['#/app/tutor', L('Tutor', 'Tutor')], tools: ['#/app/tools', L('Excel-Tools', 'Excel tools')], klausuren: ['#/app/klausuren', L('Meine Klausuren', 'My exams')], lernen: ['#/app/lernen', L('Lernen', 'Learn')], video: ['#/app/video', L('Transkript', 'Transcribe')], bibliothek: ['#/app/bibliothek', L('Bibliothek', 'Library')], ueben: ['#/app/ueben', L('Lernen', 'Learn')] };
+const BACK = { tutor: ['#/app/tutor', document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor')], tools: ['#/app/tools', L('Excel-Tools', 'Excel tools')], klausuren: ['#/app/klausuren', L('Meine Klausuren', 'My exams')], lernen: ['#/app/lernen', L('Lernen', 'Learn')], video: ['#/app/video', L('Transkript', 'Transcribe')], bibliothek: ['#/app/bibliothek', L('Bibliothek', 'Library')], ueben: ['#/app/ueben', L('Lernen', 'Learn')] };
 function backTarget() { try { const k = sessionStorage.getItem('tutor.backTo'); return BACK[k] ? { key: k, href: k === 'bibliothek' ? '#/app/bibliothek/' + (ls.get('tutor.bib.tab', 'alles') || 'alles') : BACK[k][0], label: BACK[k][1] } : null; } catch (e) { return null; } }
 function backToLearn() { return backTarget()?.key === 'lernen'; }
 function renderList() {
@@ -475,7 +476,7 @@ export function forceRerender() { current.force = true; }
 const AREA_OF = hs => {
   const m = String(hs).match(/^#\/app\/([^/?]+)(?:\/([^/?]+))?/); if (!m) return null;
   const [, a, b] = m;
-  if (a === 'tutor') return { l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
+  if (a === 'tutor') return { l: document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   if (a === 'ueben' && b === 'pfad') return null;
   if (a === 'ueben') return { l: L('Lernen', 'Learn'), c: '#5b3fc4', own: !!b };
   if (a === 'tools') return b === 'plan' ? { l: L('Meine Klausuren', 'My exams'), c: '#d9601c', own: true } : b === 'lexikon' || b === 'simulator' ? { l: L('Lernen', 'Learn'), c: '#5b3fc4', own: true } : { l: L('Excel-Tools', 'Excel tools'), c: '#1a8a4a', own: !!b };
@@ -544,7 +545,7 @@ function backPill(root) {
     const LERN = { h: '#/app/ueben', l: L('Lernen', 'Learn'), c: '#5b3fc4' }, KT = { h: '#/app/tools', l: L('Excel-Tools', 'Excel tools'), c: '#1a8a4a' };
     const P = { mitschrift: LERN, video: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
     if (P) { from = P; fixed = true; } }
-  if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
+  if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   root.querySelectorAll(':scope > .ub-libback, :scope .view-back').forEach(e => e.remove());
   // genau EIN Zurück-Block: alte Knöpfe und alte Wächter weg, bevor ein neuer kommt
   if (pillObs) { pillObs.disconnect(); pillObs = null; }
@@ -1027,7 +1028,7 @@ function legalHref(name) { return /(^|\.)bwlmax\.de$/.test(location.hostname) ? 
 function bottomBar(getApp) {
   const item = (key, ic, label, act) => h(typeof act === 'string' ? 'a' : 'button', Object.assign({ class: 'bb-i', 'data-bb': key }, typeof act === 'string' ? { href: act } : { type: 'button', onclick: act }), h('span', { class: 'bb-ic', html: ico(ic) }), h('span', { class: 'bb-t' }, label));
   const bar = h('nav', { class: 'bbar', 'aria-label': L('Hauptnavigation', 'Main navigation') },
-    (() => { const f = h('span', { class: 'bb-ic bb-face' }); const el = h('a', { class: 'bb-i bb-tutor', 'data-bb': 'tutor', href: '#/app/tutor' }, f, h('span', { class: 'bb-t' }, getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : 'Tutor')); face(f, { follow: false }); return el; })(),
+    (() => { const nv = !!document.documentElement.dataset.nv; const f = nv ? h('span', { class: 'bb-ic bb-kal', html: `<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><text x="12" y="18.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${new Date().getDate()}</text></svg>` }) : h('span', { class: 'bb-ic bb-face' }); const el = h('a', { class: 'bb-i bb-tutor', 'data-bb': 'tutor', href: '#/app/tutor' }, f, h('span', { class: 'bb-t' }, nv ? L('Heute', 'Today') : 'Tutor')); if (!nv) face(f, { follow: false }); return el; })(),
     item('bibliothek', 'library', L('Bibliothek', 'Library'), '#/app/bibliothek'),
     Object.assign(item('side', 'sidebar', 'Tools', () => getApp().classList.toggle('sideopen')), { className: 'bb-i bb-side' }),
     item('search', 'search', L('Suche', 'Search'), () => import('./palette.js').then(m => m.openPalette())),

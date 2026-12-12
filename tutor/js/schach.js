@@ -317,6 +317,12 @@ html.sc-page .main{background-image:linear-gradient(rgba(36,74,54,.055) 1px,tran
 .sc-mini button .ico,.sc-mini button svg{width:16px;height:16px}
 .sc-mini button.rot{color:#b91c1c}
 .sc-tipp{padding:12px 14px;border-radius:16px;background:#fff8e1;border:1px solid #f3d27a;color:#5a3300;font:650 13px/1.45 var(--sans)}
+.sc-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:-4px}
+.sc-tb1,.sc-tb2{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px 0 11px;border-radius:999px;background:var(--panel);border:1.5px solid var(--srand);color:var(--sg);font:800 14px/1 var(--sans);box-shadow:0 8px 18px -14px rgba(25,75,50,.6);transition:transform .15s,box-shadow .15s}
+.sc-tb1:hover,.sc-tb2:hover{transform:translateY(-1px);box-shadow:0 12px 22px -14px rgba(25,75,50,.8)}
+.sc-tb1 .ico,.sc-tb2 .ico{width:17px;height:17px}
+.sc-tbh{margin-left:auto;font:650 12.5px/1 var(--sans);color:var(--mute)}
+@media (max-width:600px){.sc-tbh{display:none}}
 .sc-zur{justify-self:start;display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-weight:700;text-decoration:none}
 /* Einladung + Warten */
 .sc-ein{display:grid;gap:14px;justify-items:center;text-align:center}
@@ -412,11 +418,19 @@ export function renderSchach(root, { code = '' } = {}) {
   const wrap = h('div', { class: 'sc view-in' }); root.replaceChildren(wrap);
   const ctx = { wrap, alive: true, stopp: [] };
   const c = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (c) freundSpiel(ctx, c);
-  else { const s = sp.get(KEY, null); if (s && !s.ende && s.zuege) profSpiel(ctx, s); else lobby(ctx); }
+  // #/app/schach = Übersicht; /weiter = laufende Partie gegen den Prof; /freund = Übersicht mit „Gegen Kommilitonen“; sonst Einladungscode
+  if (c === 'WEITER') { const s = sp.get(KEY, null); if (s && !s.ende && s.zuege) profSpiel(ctx, s); else lobby(ctx); }
+  else if (c === 'FREUND' || c === 'PROF') { ls.set(WAHL, Object.assign({}, ls.get(WAHL, {}) || {}, { modus: c === 'FREUND' ? 'freund' : 'prof' })); lobby(ctx); }
+  else if (c) freundSpiel(ctx, c);
+  else lobby(ctx);
   return () => { ctx.alive = false; aufraeumen(ctx); document.documentElement.classList.remove('sc-page'); };
 }
 const zurLobby = ctx => { if (location.hash !== '#/app/schach') { ctx.alive = false; aufraeumen(ctx); location.hash = '#/app/schach'; } else lobby(ctx); };
+// Leiste über jeder Partie: zur Schach-Übersicht oder zu Heute
+const partieLeiste = ctx => h('div', { class: 'sc-top' },
+  h('button', { class: 'sc-tb1', type: 'button', onclick: () => zurLobby(ctx) }, h('span', { html: ico('left') }), L('Schach-Übersicht', 'Chess overview')),
+  h('a', { class: 'sc-tb2', href: '#/app/tutor' }, h('span', { html: ico('home') }), L('Heute', 'Today')),
+  h('span', { class: 'sc-tbh' }, L('Deine Partie wird automatisch gespeichert', 'Your game is saved automatically')));
 const stern = n => h('span', { class: 'sc-stars' }, [1, 2, 3].map(i => h('i', { class: i <= n ? 'on' : '' })));
 const knopf = (cls, txt, icon, onclick, extra = {}) => h('button', Object.assign({ class: 'sc-go ' + cls, type: 'button', onclick }, extra), icon ? h('span', { html: ico(icon) }) : null, txt);
 
@@ -611,8 +625,7 @@ async function spielAnsicht(ctx, cfg) {
     zl, h('div', { class: 'sc-mini' }, aufgebenK, h('button', { type: 'button', onclick: () => { flip = !flip; malen(); } }, h('span', { html: ico('refresh') }), L('Brett drehen', 'Flip board')), ton), extra);
   const links = h('div', { class: 'sc-seite sc-links' }, spOp, geschOp);
   const rechts = h('div', { class: 'sc-seite sc-rechts' }, spMe, geschMe, info);
-  wrap.replaceChildren(h('div', { class: 'sc-spiel' }, links, brettW, rechts),
-    h('a', { class: 'sc-zur', href: '#/app/schach', onclick: e => { e.preventDefault(); zurLobby(ctx); } }, h('span', { html: ico('left') }), L('Zur Übersicht (Partie bleibt gespeichert)', 'Back to overview (game is saved)')));
+  wrap.replaceChildren(partieLeiste(ctx), h('div', { class: 'sc-spiel' }, links, brettW, rechts));
   cfg.gegner.face(avOp);
   const fMe = figFace(avMe, await myFigNow(), {});
   const fOp = avOp._face || { pulse() {}, set() {} };

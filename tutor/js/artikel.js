@@ -27,11 +27,11 @@ html.bm-artikel .ba-top,html.bm-artikel .ba-card,html.bm-artikel .ba-bar{display
 .lp-tn .ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lp-tn .lp-ib,html.bm-artikel:root .lp-top .lp-tn .lp-ib{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.22)!important;background-image:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 .lp-tn .lp-ib.lp-ibx,html.bm-artikel:root .lp-top .lp-tn .lp-ib.lp-ibx{background:#fff!important;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}.lp-ib.lp-ibx .lp-xls{width:28px;height:28px;padding:0;background:none}
-.lp-tutor{background:linear-gradient(110deg,#1a5fc4,#1f6fe0 38%,#2a7fe8 72%,#7bb0f1);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 2.5px #fff,0 0 0 4.5px #1a5fc4,0 14px 26px -14px #1a5fc4}
+.lp-tutor{background:linear-gradient(110deg,#1a5fc4,#1f6fe0 38%,#2a7fe8 72%,#7bb0f1)}
 .lp-tf{width:44px;height:44px;border-radius:50%;background:#fff;flex:none;overflow:hidden;margin-left:-8px}
 .lp-tf{display:grid;place-items:center}.lp-tf .face{width:100%;height:100%;margin:0}.lp-tf .face>svg{transform:scale(.82);transform-origin:50% 58%}
 .lp-or{background:linear-gradient(110deg,#c2500f,#e0681f 40%,#f39b52)}
-.lp-li{background:linear-gradient(110deg,#4a30b0,#6a4ee0 42%,#9b7cf0)}
+.lp-li{background:linear-gradient(110deg,#4a30b0,#6a4ee0 42%,#9b7cf0);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),0 0 0 2.5px #fff,0 0 0 4.5px #6a4ee0,0 14px 26px -14px #6a4ee0}
 .lp-gr{background:linear-gradient(110deg,#0d6b38,#179a52 45%,#4cc38a)}
 .lp-xls{width:26px;height:26px;background:#fff;border-radius:7px;padding:2px}
 .lp-new{font:800 11px/1 Geist,sans-serif;letter-spacing:.06em;background:#fff;color:#0d6b38;padding:5px 8px;border-radius:999px}
@@ -167,8 +167,9 @@ export function mountArtikel(lp) {
   // ---------- Kopfleiste wie in der App ----------
   const top = document.createElement('header'); top.className = 'lp-top';
   const ib = n => `<span class="lp-ib">${ico(n)}</span>`;
+  const KAL = `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><text x="12" y="18.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${new Date().getDate()}</text></svg>`;   // „Heute“ wie in der App (Ben 12.12.): Kalenderblatt statt Max-Logo
   top.innerHTML = `    <nav class="lp-nav" aria-label="Bereiche">
-      <a rel="nofollow" class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-tf"></span>Tutor</a>
+      <a rel="nofollow" class="lp-tn lp-tutor" href="${base('nav')}" data-lp="nav-tutor"><span class="lp-ib">${KAL}</span>Heute</a>
       <a rel="nofollow" class="lp-tn lp-or" href="${app('klausuren', 'nav')}" data-lp="nav-klausuren">${ib('exam')}Meine Klausuren</a>
       <a rel="nofollow" class="lp-tn lp-li" href="${app('ueben', 'nav')}" data-lp="nav-lernen">${ib('brain')}Lernen &amp; Bibliothek</a>
       <a rel="nofollow" class="lp-tn lp-gr" href="${app('tools', 'nav')}" data-lp="nav-excel"><span class="lp-ib lp-ibx">${XLS}</span>Excel-Tools<span class="lp-new">NEU</span></a>

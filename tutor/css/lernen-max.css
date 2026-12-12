@@ -395,3 +395,6 @@ html:root[data-nv][data-nv][data-nv][data-nv][data-nv] body header.lm-top4 .lm-n
 .lms-in { height: 40px !important; }
 .lms-go { height: 42px !important; font-size: 14.5px !important; }
 @media (min-width: 761px) { .lms-in { font-size: 13.5px !important; } }
+/* „Heute“ mit Kalenderblatt statt Max-Logo (Ben 12.12.2026) */
+.lm-tutor .lm-kal { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #fff; }
+.lm-tutor .lm-kal .ico { width: 18px; height: 18px; padding: 0; background: none; color: var(--inv); stroke-width: 2; }

@@ -180,8 +180,8 @@
   // Wichtige Knöpfe: wer hat was geklickt (pro Besuch einmal)
   var CLICK = [['.rm-tc.rm-tcq', 'Klausurfragen-Karte'], ['.rm-tc.rm-tck', 'Karteikarten-Karte'], ['.rm-tc.rm-tcx', 'Excel-Karte'], ['.rm-tc.rm-tcy', 'Video-Karte'], ['.m-mc-tz', 'Mini-Check-Knopf'], ['.m-mc-go', 'Prüfen'],
     ['.m-mc-lock', 'Auflösung ansehen'], ['.m-mc-tease', 'Klausuraufgaben gesperrt'], ['.m-mc-herob', 'Klausuraufgaben starten'], ['.m-mc-tour', 'BWL Max erkunden'], ['.m-ladcta', 'Klausurpfad-Knopf'],
-    ['.topnav [data-tn="tutor"]', 'Oben: Tutor'], ['.topnav [data-tn="faecher"], .topnav [data-tn="bibliothek"]', 'Oben: Fächer'], ['.topnav [data-tn="ueben"]', 'Oben: Lernen'], ['.topnav [data-tn="excel"]', 'Oben: Tools'],
-    ['.lm-nav .lm-tutor', 'Oben: Tutor'], ['.lm-nav .lm-orange', 'Oben: Fächer'], ['.lm-nav .lm-lila', 'Oben: Lernen'], ['.lm-nav .lm-pink', 'Oben: Tools'],
+    ['.topnav [data-tn="tutor"]', 'Oben: Heute'], ['.topnav [data-tn="faecher"], .topnav [data-tn="bibliothek"]', 'Oben: Fächer'], ['.topnav [data-tn="ueben"]', 'Oben: Lernen'], ['.topnav [data-tn="excel"]', 'Oben: Tools'],
+    ['.lm-nav .lm-tutor', 'Oben: Heute'], ['.lm-nav .lm-orange', 'Oben: Fächer'], ['.lm-nav .lm-lila', 'Oben: Lernen'], ['.lm-nav .lm-pink', 'Oben: Tools'],
     ['.ai-talk', 'Sprich mit Max'], ['.rm-tkb', 'Lerntools'], ['.rm-tlt', 'Lerntool-Kachel'], ['.lm-cta, .navreg, .m-ladcta2', 'Kostenlos starten'], ['.lmx-go', 'Verlassen-Angebot'], ['.lmx-no', 'Verlassen: nein danke'],
     ['.dk .dk-b', 'Lexikon/Rechner'], ['.lalt .llink', 'Schon ein Konto'], ['.lclose, .m-rl-x, .lmx-x', 'Fenster geschlossen'], ['.m-rl-mail', 'Mit E-Mail registrieren'], ['.lbtn', 'Konto erstellen (E-Mail)'],
     ['.rm-mask, .ai-in, .ai-isl textarea, .ai-isl input', 'Eingabefeld'], ['.tc-btn', 'Tafel-Knopf'], ['#landing .hero a, #landing .hero button', 'Start: Hero-Knopf'], ['#landing a, #landing button', 'Start: Knopf']];
