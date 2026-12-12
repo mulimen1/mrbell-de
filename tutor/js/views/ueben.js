@@ -258,10 +258,10 @@ function lernStudio() {
   drop.addEventListener('dragleave', () => drop.classList.remove('drag'));
   drop.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); nehmen(e.dataTransfer && e.dataTransfer.files); });
   const card = h('section', { class: 'lx-st' },
-    h('div', { class: 'lx-l' },
+    h('div', { class: 'lxs-l' },
       h('div', { class: 'lx-h' }, h('span', { class: 'lx-sq', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' }, html: ico('brain') }), h('div', {}, h('h2', {}, L('Aus deinem Stoff lernen', 'Learn from your material')), h('p', {}, L('Skript rein, aussuchen, fertig – Max baut es in Sekunden.', 'Add your slides, pick, done – Max builds it in seconds.')))),
       drop, wahl, bib),
-    h('div', { class: 'lx-r' }, h('div', { class: 'lx-rh' }, h('b', {}, L('Was soll Max daraus machen?', 'What should Max make?')), h('small', {}, L('Ohne Stoff fragt Max nach Thema oder Datei.', 'Without material, Max asks for a topic or file.'))), tools));
+    h('div', { class: 'lxs-r' }, h('div', { class: 'lx-rh' }, h('b', {}, L('Was soll Max daraus machen?', 'What should Max make?')), h('small', {}, L('Ohne Stoff fragt Max nach Thema oder Datei.', 'Without material, Max asks for a topic or file.'))), tools));
   // Datei irgendwo auf die Karte ziehen
   card.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
   card.addEventListener('drop', e => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); nehmen(e.dataTransfer.files); });
@@ -273,7 +273,7 @@ function lxCss() {
   if (lxOn) return; lxOn = true;
   const st = document.createElement('style'); st.textContent = `
 .lx-st{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;padding:26px;border-radius:28px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 18px 40px -28px rgba(20,40,110,.45);margin-bottom:18px}
-.lx-l{display:grid;gap:14px;align-content:start;min-width:0}
+.lxs-l{display:grid;gap:14px;align-content:start;min-width:0}
 .lx-h{display:flex;align-items:center;gap:14px}
 .lx-sq{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;flex:none;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 18px -10px var(--c2)}.lx-sq .ico{width:24px;height:24px}
 .lx-h h2{margin:0;font:850 24px/1.15 var(--sans);letter-spacing:-.03em;color:var(--ink)}.lx-h p{margin:4px 0 0;font:550 14px/1.45 var(--sans);color:var(--mute)}
@@ -290,7 +290,7 @@ function lxCss() {
 .lx-doc{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:8px 12px;border-radius:11px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);font:650 13px/1.2 var(--sans);color:var(--ink);box-sizing:border-box}
 .lx-doc .ico{width:14px;height:14px;color:#5b3fc4;flex:none}.lx-doc:hover{border-color:#5b3fc4}.lx-doc.on{border-color:#22c55e;background:color-mix(in srgb,#22c55e 8%,var(--panel))}
 .lx-alle{display:inline-flex;align-items:center;gap:4px;font:700 13px/1 var(--sans);color:#5b3fc4;text-decoration:none;padding:8px 4px}.lx-alle .ico{width:13px;height:13px}
-.lx-r{display:grid;gap:12px;align-content:start;min-width:0}
+.lxs-r{display:grid;gap:12px;align-content:start;min-width:0}
 .lx-rh b{display:block;font:800 17px/1.2 var(--sans);color:var(--ink)}.lx-rh small{display:block;margin-top:3px;font:550 12.5px/1.3 var(--sans);color:var(--mute)}
 .lx-tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .lx-t{all:unset;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:radial-gradient(44px at calc(100% - 14px) calc(100% + 2px),color-mix(in srgb,var(--c1) 26%,var(--panel)) 98%,transparent 100%) no-repeat,var(--panel);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 10px 22px -20px rgba(20,40,110,.5);transition:transform .15s,box-shadow .15s,border-color .15s;box-sizing:border-box;min-width:0}

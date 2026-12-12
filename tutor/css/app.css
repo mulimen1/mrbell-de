@@ -12213,14 +12213,16 @@ html:root:root:root:root body [data-lt="path"] { --t1: #7a8cf7 !important; --t2:
 html:root:root:root:root body [data-lt="pen"] { --t1: #38bdf8 !important; --t2: #0369a1 !important; }
 html:root:root:root:root body [data-lt="exam"] { --t1: #fb7185 !important; --t2: #be123c !important; }
 html:root:root:root:root body [data-lt="calendar"] { --t1: #f39b52 !important; --t2: #d9601c !important; }
+html:root:root:root:root body [data-lt="check"] { --t1: #4fc78a !important; --t2: #1D6F42 !important; }
+html:root:root:root:root body [data-lt="brain"] { --t1: #7a8cf7 !important; --t2: #3f4fd6 !important; }
 /* ===== Karten-Design A: weiße Karte, farbige Symbol-Kachel, Halbkreis unten rechts in der eigenen Farbe ===== */
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t) {
   position: relative; overflow: hidden; isolation: isolate; background: var(--panel) !important; background-image: none !important; color: var(--ink) !important;
   border: 1px solid color-mix(in srgb, var(--ink) 7%, var(--panel)) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 14px 30px -24px rgba(20,40,110,.35) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s; }
-html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t)::after { content: ""; position: absolute; z-index: -1; right: -62px; bottom: -74px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 30%, var(--panel)), color-mix(in srgb, var(--t2) 22%, var(--panel))); transition: transform .45s cubic-bezier(.34,1.56,.64,1); display: block !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t)::after { content: ""; position: absolute; z-index: -1; right: -62px; bottom: -74px; width: 180px; height: 180px; border-radius: 50%; background: linear-gradient(150deg, color-mix(in srgb, var(--t1, #5aa2f7) 30%, var(--panel)), color-mix(in srgb, var(--t2, #1f5fd0) 22%, var(--panel))); transition: transform .45s cubic-bezier(.34,1.56,.64,1); display: block !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t):hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 22px 40px -24px color-mix(in srgb, var(--t2) 60%, transparent) !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind, .e2-t):hover::after { transform: scale(1.12); }
-html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-i, .ub-ltc .ub-lti, .nvp-kind .nvp-ki, .e2-t .e2-ti) { color: #fff !important; background: linear-gradient(145deg, var(--t1), var(--t2)) !important; background-image: linear-gradient(145deg, var(--t1), var(--t2)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 20px -12px var(--t2) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-i, .ub-ltc .ub-lti, .nvp-kind .nvp-ki, .e2-t .e2-ti) { color: #fff !important; background: linear-gradient(145deg, var(--t1, #5aa2f7), var(--t2, #1f5fd0)) !important; background-image: linear-gradient(145deg, var(--t1, #5aa2f7), var(--t2, #1f5fd0)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 20px -12px var(--t2, #1f5fd0) !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-go) { color: var(--t2) !important; }
 html:root:root:root:root:root body #view .ub-ltc :is(b, small, .ub-ltgo, svg:not(.ub-lti svg)) { position: relative; }
 html:root:root:root:root:root body #view .ub-ltc > :not(.ub-lti) { color: inherit; }
@@ -12236,7 +12238,7 @@ html:root:root:root:root:root body #view .e2-t.more { --t1: #94a3b8; --t2: #4755
 html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { width: 70px; height: 70px; right: -28px; bottom: -34px; }
 html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t:hover::after { transform: scale(1.15); }
 /* ===== Karten-Design 5: vollerer Halbkreis, Stand als Chip in der Toolfarbe, Pfeil als runder Knopf ===== */
-html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind)::after { width: 170px !important; height: 170px !important; right: -58px !important; bottom: -88px !important; background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 45%, var(--panel)), color-mix(in srgb, var(--t2) 35%, var(--panel))) !important; }
+html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind)::after { width: 170px !important; height: 170px !important; right: -58px !important; bottom: -88px !important; background: linear-gradient(150deg, color-mix(in srgb, var(--t1, #5aa2f7) 45%, var(--panel)), color-mix(in srgb, var(--t2, #1f5fd0) 35%, var(--panel))) !important; }
 html:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { background: linear-gradient(150deg, color-mix(in srgb, var(--t1) 45%, var(--panel)), color-mix(in srgb, var(--t2) 35%, var(--panel))) !important; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc) { padding-bottom: 66px !important; min-height: 0; }
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc) small { max-width: 88%; }
@@ -12258,7 +12260,7 @@ html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-
 html:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-st, .ub-lt .ub-ltc .ub-ltn).ok { color: #15803d !important; background: color-mix(in srgb, #22c55e 14%, var(--panel)) !important; }
 /* Halbkreis als Hintergrund statt eigenem Element: bleibt beim Scrollen sicher in der Karte (Safari) */
 html:root:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind)::after, html:root:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t::after { content: none !important; display: none !important; }
-html:root:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind) { background: radial-gradient(circle 85px at calc(100% - 27px) calc(100% + 3px), color-mix(in srgb, var(--t1) 42%, var(--panel)) 98.5%, transparent 100%) no-repeat, var(--panel) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s !important; }
+html:root:root:root:root:root:root body #view :is(.hl .hl-g4.hl-w .hl-t, .ub-ltc, .nvp-kind) { background: radial-gradient(circle 85px at calc(100% - 27px) calc(100% + 3px), color-mix(in srgb, var(--t1, #5aa2f7) 42%, var(--panel)) 98.5%, transparent 100%) no-repeat, var(--panel) !important; transition: transform .3s cubic-bezier(.34,1.56,.64,1), box-shadow .25s !important; }
 html:root:root:root:root:root:root body #view .kl-e2 .e2-grid .e2-t.e2-t.e2-t { background: radial-gradient(circle 35px at calc(100% - 7px) calc(100% + 1px), color-mix(in srgb, var(--t1) 42%, var(--panel)) 97%, transparent 100%) no-repeat, var(--panel) !important; }
 /* ===== Lernen: alle Karten im selben Design (Design 5) und gleich groß ===== */
 html:root:root:root:root body [data-lt="exam"] { --t1: #fb7185; --t2: #be123c; }
@@ -12914,6 +12916,8 @@ html:root .lo-tile.big .lo-sw { width: 120px; height: 68px; }
 html.is-scr .view *, html.is-scr .view *::before, html.is-scr .view *::after { animation-play-state: paused !important; }
 /* Weihnachts- und Kleiderbügel-Knopf nur beim Darüberfahren über Max (Laptop) */
 @media (hover: hover) { .xm-fab, .wd-fab { transition: opacity .2s, transform .2s cubic-bezier(.3,1.4,.5,1) !important; } html:not(.fab-zeig) .xm-fab, html:not(.fab-zeig) .wd-fab { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; } }
+/* Beim Darüberfahren über Max bleiben beide Knöpfe stehen, auch wenn Max gerade spricht (Ben 12.12.) */
+@media (hover: hover) { html.fab-zeig .xm-fab.xm-off, html.fab-zeig .wd-fab.xm-off { opacity: 1; transform: none; pointer-events: auto; } }
 /* Heute-Tab: Kalenderblatt + grüner Punkt für Gäste (bis zum ersten Klick) */
 .tn-ic { position: relative; display: inline-grid; place-items: center; flex: none; }
 .tn-kal { display: inline-grid; place-items: center; }

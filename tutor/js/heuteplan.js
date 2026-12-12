@@ -22,7 +22,7 @@ const dauerTxt = m => m >= 60 ? String(Math.round(m / 6) / 10).replace('.', ',')
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const ACC = { blau: ['#3b82f6', '#1a5fc4'], lila: ['#8b5cf6', '#6d28d9'], gruen: ['#10b981', '#047857'], orange: ['#f97316', '#c2410c'], pink: ['#ec4899', '#be185d'] };
 const CFG0 = { vl: 1, duell: 1, lern: 1, luecken: 1, von: '08:00', bis: '20:00', block: 45, pause: 10, farbe: 'blau' };
-const ART = { lernen: { c: '#2563eb', i: 'brain' }, duell: { c: '#7c3aed', i: 'trophy' }, vl: { c: '#64748b', i: 'school' }, aufgabe: { c: '#059669', i: 'check' }, datei: { c: '#ea580c', i: 'file' } };
+const ART = { lernen: { c: '#2563eb', i: 'brain' }, duell: { c: '#c98a06', i: 'trophy' }, vl: { c: '#64748b', i: 'school' }, aufgabe: { c: '#059669', i: 'check' }, datei: { c: '#ea580c', i: 'file' } };
 const H = 52;   // Pixel pro Stunde im Raster
 const FLAMME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f59e0b" d="M12 2c1 3.2 4.6 5.4 4.6 10.1A4.6 4.6 0 0 1 12 16.8a4.6 4.6 0 0 1-4.6-4.7c0-2 1-3.5 2.2-4.6.2 1.5 1 2.6 2.1 3 0-3 .3-5.6.3-8.5z"/><path fill="#fbbf24" d="M12 22a5.5 5.5 0 0 1-5.5-5.5c0-1 .3-2 .8-2.8A5.3 5.3 0 0 0 12 18.5a5.3 5.3 0 0 0 4.7-4.8c.5.8.8 1.8.8 2.8A5.5 5.5 0 0 1 12 22z"/></svg>';
 const me = () => M.getMe();
@@ -261,6 +261,31 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 @media (min-width:1001px){.hp.klein{grid-template-rows:minmax(0,1fr)}.hp.klein .hp-ms{height:auto!important;min-height:0}.hp.klein .hp-mini{height:100%;min-height:0}}
 .hp-md[hidden]{display:none!important}
 .hp-afg{display:none!important}
+@media (min-width:1001px){.room.mit-plan .hp.gross .hp-vk{padding-right:200px}}
+.hp-lst{display:flex;flex-direction:column;gap:2px}
+.hp-ms > .hp-af{flex:none;margin:8px 0 6px}
+.hp-pb{display:block;width:min(240px,100%);height:5px;margin-top:5px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.hp-pb i{display:block;height:100%;min-width:5px;border-radius:5px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .5s cubic-bezier(.3,1.2,.5,1)}
+.hp-ok.pop{animation:hpPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hpPop{0%{transform:scale(.6)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hp-td.pop .hp-et b{animation:hpStrich .5s ease}
+@keyframes hpStrich{from{text-decoration-color:transparent;opacity:1}to{opacity:.7}}
+.hp-td .hp-edit{cursor:text;border-radius:5px;transition:background .15s}
+.hp-td .hp-edit:hover{background:color-mix(in srgb,var(--a1) 9%,transparent)}
+.hp-ren{all:unset;box-sizing:border-box;width:100%;padding:2px 6px;border-radius:7px;background:var(--panel);border:1.5px solid var(--a2);font:650 14px/1.3 var(--sans);color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 14%,transparent)}
+@media (prefers-reduced-motion:reduce){.hp-ok.pop,.hp-td.pop .hp-et b{animation:none}}
+/* Eingabe sticht heraus (Ben 12.12.: „geht unter, andere Farbe“): blaue Fläche + Rand, Datei reinziehen */
+.hp .hp-af{position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--a1) 10%,var(--panel)),color-mix(in srgb,var(--a1) 5%,var(--panel)));border:2px solid color-mix(in srgb,var(--a1) 42%,transparent);box-shadow:0 14px 28px -18px color-mix(in srgb,var(--a2) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.7)}
+.hp .hp-af:hover{border-color:color-mix(in srgb,var(--a1) 62%,transparent)}
+.hp .hp-af:focus-within{border-color:var(--a2);background:var(--panel);box-shadow:0 0 0 5px color-mix(in srgb,var(--a1) 16%,transparent),0 14px 28px -18px color-mix(in srgb,var(--a2) 70%,transparent)}
+.hp .hp-af input::placeholder{color:color-mix(in srgb,var(--a2) 62%,var(--mute))}
+.hp .hp-af .hp-pw{background:var(--panel);box-shadow:0 1px 2px rgba(20,40,90,.08);color:var(--a2)}
+.hp-afd{all:unset;cursor:pointer;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;flex:none;background:var(--panel);color:var(--a2);box-shadow:0 1px 2px rgba(20,40,90,.08)}
+.hp-afd:hover{background:color-mix(in srgb,var(--a1) 14%,var(--panel))}.hp-afd:focus-visible{outline:2px solid var(--a2);outline-offset:2px}.hp-afd .ico{width:16px;height:16px}
+.hp .hp-af.drag{border-style:dashed;border-color:var(--a2);background:color-mix(in srgb,var(--a1) 16%,var(--panel))}
+.hp .hp-af.drag > *{visibility:hidden}
+.hp .hp-af.drag::after{content:attr(data-drop);position:absolute;inset:0;display:grid;place-items:center;font:750 15px/1.2 var(--sans);color:var(--a2);pointer-events:none}
+@media (max-width:760px){.hp-afd{display:none}}
 .hp-side,.hp-cal{min-width:0}
 .hp-af{min-width:0}.hp-af input{min-width:0}
 .hp-mini .hp-mk1{gap:14px}
@@ -309,7 +334,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   css();
   const LN = () => info.lernen || null, KL = () => info.klausur || null;
   const heute = dk();
-  let sel = heute, wo = 0, neuId = null, cfgOffen = false, gesagt = 0, ziehId = null;
+  let sel = heute, wo = 0, neuId = null, cfgOffen = false, gesagt = 0, ziehId = null, popId = null;
   const card = h('section', { class: 'hp', 'aria-label': L('Dein Tag', 'Your day') });
   const maxF = h('span', { class: 'h5-maxf' }); face(maxF, { follow: true });
   const pulse = (m, ms = 1300) => { try { maxF.__face.pulse(m, ms); } catch (e) {} };
@@ -403,10 +428,16 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const d = h('select', { class: 'hp-pill', 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
     const los = () => { const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
     t.addEventListener('keydown', e => { if (e.key === 'Enter') los(); });
-    const el = h('div', { class: 'hp-af', onclick: e => { if (e.target === el) t.focus(); } }, h('button', { class: 'hp-afp', type: 'button', 'aria-label': L('Hinzufügen', 'Add'), html: ico('plus'), onclick: los }), t, h('span', { class: 'hp-afo' }, h('span', { class: 'hp-pw' }, h('span', { html: ico('clock') }), z), h('span', { class: 'hp-pw kurz' }, d)), h('button', { class: 'hp-afg', type: 'button', onclick: los }, L('Hinzufügen', 'Add')));
+    const anh = h('button', { class: 'hp-afd', type: 'button', 'aria-label': L('Skript oder Notizen anhängen', 'Attach slides or notes'), title: L('Skript oder Notizen anhängen – oder einfach hier reinziehen', 'Attach slides or notes – or just drop them here'), html: ico('upload'), onclick: () => datei.click() });
+    const el = h('div', { class: 'hp-af', 'data-drop': L('Loslassen – Max macht daraus eine Aufgabe', 'Drop it – Max turns it into a task'), onclick: e => { if (e.target === el) t.focus(); } }, h('button', { class: 'hp-afp', type: 'button', 'aria-label': L('Hinzufügen', 'Add'), html: ico('plus'), onclick: los }), t, h('span', { class: 'hp-afo' }, anh, h('span', { class: 'hp-pw' }, h('span', { html: ico('clock') }), z), h('span', { class: 'hp-pw kurz' }, d)), h('button', { class: 'hp-afg', type: 'button', onclick: los }, L('Hinzufügen', 'Add')));
+    // Dateien direkt ins Eingabefeld ziehen (Ben 12.12.: „per Drag and Drop anbieten“) – Aufgabe + Upload wie unten im großen Tagesplan
+    const hatDatei = e => !ziehId && e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+    ['dragenter', 'dragover'].forEach(ty => el.addEventListener(ty, e => { if (!hatDatei(e)) return; e.preventDefault(); el.classList.add('drag'); }));
+    el.addEventListener('dragleave', e => { if (!el.contains(e.relatedTarget)) el.classList.remove('drag'); });
+    el.addEventListener('drop', e => { el.classList.remove('drag'); if (!hatDatei(e)) return; e.preventDefault(); e.stopPropagation(); dateien(e.dataTransfer.files); });
     return { el, zeit: v => { z.value = ZEITEN.some(([q]) => q === v) ? v : ''; t.focus(); } };
   }
-  const sideF = addFeld(L('Was willst du heute schaffen?', 'What do you want to get done today?'));
+  const sideF = addFeld(L('Neues To-do …', 'New to-do …'));
   const datei = h('input', { type: 'file', multiple: true, hidden: true, accept: '.pdf,.ppt,.pptx,.doc,.docx,.txt,.md,image/*' });
   datei.onchange = () => { dateien(datei.files); datei.value = ''; };
   const drop = h('div', { class: 'hp-drop', role: 'button', tabindex: '0', onclick: () => datei.click(), onkeydown: e => { if (e.key === 'Enter') datei.click(); } }, h('span', { html: ico('upload') }), h('span', {}, h('b', {}, L('Notizen oder Skripte reinziehen', 'Drop notes or slides')), h('small', {}, L('Landet in deiner Bibliothek und als Aufgabe im Plan', 'Goes to your library and onto your plan'))), datei);
@@ -415,22 +446,23 @@ export function heutePlan({ name = '', info = {} } = {}) {
   drop.addEventListener('drop', e => { if (ziehId) return; e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); dateien(e.dataTransfer && e.dataTransfer.files); });
   const lk = (ic, t, fn, sub) => h('button', { class: 'hp-lk', type: 'button', onclick: fn }, h('span', { html: ico(ic) }), t, sub ? h('small', {}, sub) : null);
   const spLink = h('a', { class: 'hp-lk', href: '#/app/stundenplan' });
-  const vList = h('div', { class: 'hp-ms hp-vl' });
+  const vList = h('div', { class: 'hp-ms hp-vl' }), vLst = h('div', { class: 'hp-lst' });
+  vList.append(vLst, sideF.el);   // Eingabe steht UNTER der Liste (Ben 12.12.: „unter dem letzten To-do das Plus“)
   const side = h('aside', { class: 'hp-side' },
     h('div', { class: 'hp-sh' }, h('span', { class: 'hp-sq', html: ico('check') }), h('div', {}, h('h3', {}, L('Deine To-dos', 'Your to-dos')), h('small', {}, L('Sammle alles – Max macht daraus deinen Plan.', 'Collect everything – Max turns it into your plan.')))),
-    sideF.el, vList,
+    vList,
     h('button', { class: 'hp-plan', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), L('Max, mach daraus meinen Plan', 'Max, turn this into my plan')),
     drop,
     h('div', { class: 'hp-row' }, lk('right', L('Offenes auf morgen schieben', 'Move open tasks to tomorrow'), aufMorgen), lk('download', L('Tag in meinen Kalender', 'Add day to my calendar'), () => icsTag(sel, alleVon(sel)), '.ics'), h('div', { class: 'hp-sep' }), spLink));
 
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
-  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, datum, titel));
+  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel));
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
   const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
   const mini = h('div', { class: 'hp-mini' });
   const calEl = h('div', { class: 'hp-cal' }, h('div', { class: 'hp-calh' }, h('b', {}, L('Tagesplan', 'Day plan')), h('small', {}, L('To-dos hierher ziehen · Klick in eine Uhrzeit = neues To-do', 'Drag to-dos here · click a time = new to-do'))), raster);
-  const mBox = h('div', { class: 'hp-ms' });   // kleine Ansicht: dasselbe Raster senkrecht in einer Scrollbox (Ben 12.12.: Kalender immer Hochformat)
+  const mBox = h('div', { class: 'hp-ms' }), mLst = h('div', { class: 'hp-lst' });   // kleine Ansicht: dasselbe Raster senkrecht in einer Scrollbox (Ben 12.12.: Kalender immer Hochformat)
   const voll = h('div', { class: 'hp-voll' }, h('div', { class: 'hp-vk' }, wk, zu), meta, cfgEl, h('div', { class: 'hp-body' }, side, calEl));
   card.append(konf, mini, voll);
 
@@ -443,7 +475,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   function abhaken(x) {
     const l = eintraege(sel), y = l.find(q => q.id === x.id); if (!y) return;
     y.ok = y.ok ? 0 : 1; if (fokus && fokus.id === y.id) { fokus = null; fokusSpeichern(); }
-    setze(sel, l); neuId = null; malen();
+    setze(sel, l); neuId = null; popId = y.ok ? y.id : null; malen(); popId = null;
     if (!y.ok) return;
     try { import('./quizton.js').then(T => T.sfx('richtig')); } catch (e) {}
     const offen = alleVon(sel).filter(q => !q.ok && q.k !== 'vl').length;
@@ -456,7 +488,18 @@ export function heutePlan({ name = '', info = {} } = {}) {
     x.go && !x.ok ? h('button', { class: 'hp-go', type: 'button', onclick: e => { e.stopPropagation(); x.go(); } }, x.los || L('Los', 'Go'), h('span', { html: ico('right') })) : null,
     x.eigen && !x.ok ? h('button', { class: 'hp-ib' + (laeuft ? ' an' : ''), type: 'button', title: laeuft ? L('Fokus beenden', 'Stop focus') : L(`Fokus-Timer (${dauerTxt(x.d || 25)})`, 'Focus timer'), 'aria-label': laeuft ? L('Fokus beenden', 'Stop focus') : L('Fokus-Timer starten', 'Start focus timer'), onclick: e => { e.stopPropagation(); if (laeuft) { fokus = null; fokusSpeichern(); malen(); } else fokusStart(x); } }, h('span', { html: ico(laeuft ? 'x' : 'play') }), h('span', {}, laeuft ? uhr(fokus.end - Date.now()) : '')) : null,
     x.eigen ? h('button', { class: 'hp-ib', type: 'button', 'aria-label': L('Löschen', 'Delete'), title: L('Löschen', 'Delete'), html: ico('x'), onclick: e => { e.stopPropagation(); setze(sel, eintraege(sel).filter(q => q.id !== x.id)); malen(); } }) : null);
-  const haken = x => x.eigen ? h('button', { class: 'hp-ok' + (x.ok ? ' an' : ''), type: 'button', 'aria-label': x.ok ? L('Wieder öffnen', 'Reopen') : L('Erledigt', 'Done'), html: ico('check'), onclick: e => { e.stopPropagation(); abhaken(x); } }) : x.ok && x.k !== 'vl' ? h('span', { class: 'hp-ok an', html: ico('check') }) : null;
+  const haken = x => x.eigen ? h('button', { class: 'hp-ok' + (x.ok ? ' an' : '') + (x.id === popId ? ' pop' : ''), type: 'button', 'aria-label': x.ok ? L('Wieder öffnen', 'Reopen') : L('Erledigt', 'Done'), html: ico('check'), onclick: e => { e.stopPropagation(); abhaken(x); } }) : x.ok && x.k !== 'vl' ? h('span', { class: 'hp-ok an', html: ico('check') }) : null;
+  // Doppelklick auf ein eigenes To-do = umbenennen (Enter speichert, Esc bricht ab)
+  const umbenennen = (b, x) => {
+    const row = b.closest('.hp-td'); if (row) row.draggable = false;
+    const inp = h('input', { class: 'hp-ren', type: 'text', value: x.t, maxlength: '140', 'aria-label': L('To-do umbenennen', 'Rename to-do') });
+    let fertig = false;
+    const ende = speichern => { if (fertig) return; fertig = true; const v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 140); if (speichern && v && v !== x.t) { const l = eintraege(sel), y = l.find(q => q.id === x.id); if (y) { y.t = v; setze(sel, l); } } malen(); };
+    inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') ende(true); else if (e.key === 'Escape') ende(false); });
+    inp.addEventListener('blur', () => ende(true));
+    ['click', 'mousedown', 'dragstart'].forEach(t => inp.addEventListener(t, e => e.stopPropagation()));
+    b.replaceWith(inp); inp.focus(); inp.select();
+  };
   const ziehbar = (el, x) => { if (x.k === 'vl') return; el.draggable = true; el.addEventListener('dragstart', e => { ziehId = x.id; el.classList.add('zieh'); try { e.dataTransfer.setData('text/plain', x.id); e.dataTransfer.effectAllowed = 'move'; } catch (q) {} }); el.addEventListener('dragend', () => { ziehId = null; el.classList.remove('zieh'); ghost.remove(); }); };
 
   // Zeitraster: Start/Ende aus Einstellungen und Terminen
@@ -518,7 +561,8 @@ export function heutePlan({ name = '', info = {} } = {}) {
   }
 
   // Kleine Ansicht: ein Tag quer als Zeitleiste (Stunden, Blöcke, Jetzt), darunter Schnell-Eingabe
-  const miniF = addFeld(L('Was willst du heute schaffen?', 'What do you want to get done today?'));
+  const miniF = addFeld(L('Neues To-do …', 'New to-do …'));
+  mBox.append(mLst, miniF.el);
   // „Als Nächstes“ in der kleinen Ansicht: nächster Termin/Block mit Uhrzeit, sonst die erste offene Aufgabe
   function naechst(liste) {
     const n = sel === heute ? jetztMin() : -1;
@@ -541,14 +585,14 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const zeile = x => { const a = ART[x.k] || ART.aufgabe, st = x.z ? minVon(x.z) : null, d = x.k === 'lernen' ? c.block : (x.d || 30), laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const jetztDran = st != null && sel === heute && st <= n && n < st + d && !x.ok;
       if (x.k === 'vl') return h('div', { class: 'hp-td vl' + (x.vorbeiVl ? ' vorbei' : ''), style: { '--c': a.c } }, h('span', { class: 'hp-tdz' }, x.z), h('span', { class: 'hp-tdv', html: ico('school') }), h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, x.sub)));
-      const el = h('div', { class: 'hp-td' + (x.ok ? ' ok' : '') + (jetztDran ? ' jetzt' : '') + (laeuft ? ' laeuft' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } },
+      const el = h('div', { class: 'hp-td' + (x.ok ? ' ok' : '') + (jetztDran ? ' jetzt' : '') + (laeuft ? ' laeuft' : '') + (x.id === neuId ? ' neu' : '') + (x.id === popId ? ' pop' : ''), style: { '--c': a.c } },
         h('span', { class: 'hp-tdz' + (st == null ? ' leer' : '') }, st == null ? '—' : x.z),
         x.eigen ? haken(x) : x.ok ? h('span', { class: 'hp-ok an', html: ico('check') }) : h('span', { class: 'hp-tdi', html: ico(a.i) }),
-        h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, [st == null ? L('noch ohne Uhrzeit', 'no time yet') : `${x.z}–${hm(st + d)}`, dauerTxt(d), x.k === 'lernen' ? L('Lernplan', 'study plan') : x.k === 'duell' ? L('Tagesduell', 'daily duel') : x.k === 'datei' ? L('Skript', 'slides') : null].filter(Boolean).join(' · '))),
+        h('span', { class: 'hp-et' }, x.eigen && !x.ok ? h('b', { class: 'hp-edit', title: L('Doppelklick zum Umbenennen', 'Double-click to rename'), ondblclick: e => { e.stopPropagation(); umbenennen(e.currentTarget, x); } }, x.t) : h('b', {}, x.t), h('small', {}, [st == null ? L('noch ohne Uhrzeit', 'no time yet') : `${x.z}–${hm(st + d)}`, dauerTxt(d), x.k === 'lernen' ? L('Lernplan', 'study plan') : x.k === 'duell' ? L('Tagesduell', 'daily duel') : x.k === 'datei' ? L('Skript', 'slides') : null].filter(Boolean).join(' · '))),
         aktionen(x, laeuft));
       ziehbar(el, x); return el; };
     box.replaceChildren(...(liste.length ? [...mitZ.map(zeile), ohne.length && mitZ.length ? h('div', { class: 'hp-tdt' }, L('Noch ohne Uhrzeit', 'Not scheduled yet')) : null, ...ohne.map(zeile)].filter(Boolean)
-      : [h('div', { class: 'hp-tdleer' }, h('b', {}, L('Was steht heute an?', 'What’s on today?')), L('Schreib oben alles rein, was du heute erledigen willst – Übungsblatt, Kapitel, Mail an den Prof. Max macht daraus deinen Plan mit Uhrzeiten und Pausen.', 'Add everything you want to get done today. Max turns it into a plan with times and breaks.'))]));
+      : [h('div', { class: 'hp-tdleer' }, h('b', {}, L('Was steht heute an?', 'What’s on today?')), L('Schreib unten alles rein, was du heute erledigen willst – Übungsblatt, Kapitel, Mail an den Prof. Max macht daraus deinen Plan mit Uhrzeiten und Pausen.', 'Add everything you want to get done today. Max turns it into a plan with times and breaks.'))]));
   }
   function miniMalen(liste, c) {
     const mitZ = liste.filter(x => x.z), starts = mitZ.map(x => minVon(x.z)), ends = mitZ.map(x => minVon(x.z) + (x.d || 30));
@@ -571,10 +615,10 @@ export function heutePlan({ name = '', info = {} } = {}) {
         h('button', { class: 'hp-md', hidden: true, type: 'button', onclick: () => umschalten(true), title: L('Kalender öffnen', 'Open calendar') }, h('small', {}, d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')), h('b', {}, String(d.getDate())), h('small', {}, d.toLocaleDateString(LOCALE, { month: 'short' }).replace('.', ''))),
         h('div', { class: 'hp-mi' },
           h('b', {}, sel === heute ? L('Deine To-dos heute', 'Your to-dos today') : L(`To-dos am ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`, `To-dos on ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`)),
-          h('span', {}, [vlN ? L(`${vlN} ${vlN === 1 ? 'Vorlesung' : 'Vorlesungen'}`, `${vlN} lecture${vlN === 1 ? '' : 's'}`) : null, zaehl.length ? L(`${ok}/${zaehl.length} erledigt`, `${ok}/${zaehl.length} done`) : L('noch nichts geplant', 'nothing planned'), frei >= 30 ? L(`${dauerTxt(frei)} frei`, `${dauerTxt(frei)} free`) : null].filter(Boolean).join(' · '))),
+          h('span', {}, [sel === heute ? d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }) : null, vlN ? L(`${vlN} ${vlN === 1 ? 'Vorlesung' : 'Vorlesungen'}`, `${vlN} lecture${vlN === 1 ? '' : 's'}`) : null, zaehl.length ? L(`${ok}/${zaehl.length} erledigt`, `${ok}/${zaehl.length} done`) : L('noch nichts geplant', 'nothing planned'), frei >= 30 ? L(`${dauerTxt(frei)} frei`, `${dauerTxt(frei)} free`) : null].filter(Boolean).join(' · ')),
+          zaehl.length ? h('span', { class: 'hp-pb', title: L(`${ok} von ${zaehl.length} erledigt`, `${ok} of ${zaehl.length} done`) }, h('i', { style: { width: Math.round(ok / zaehl.length * 100) + '%' } })) : null),
         klausur && klausur.tage != null && klausur.tage >= 0 ? h('span', { class: 'hp-mkl' }, h('i'), klausur.tage === 0 ? L(`${klausur.name} heute`, `${klausur.name} today`) : L(`${klausur.name} in ${klausur.tage} T.`, `${klausur.name} in ${klausur.tage} d`)) : null,
         null),
-      miniF.el,
       mBox,
       h('div', { class: 'hp-mf' },
         h('button', { class: 'hp-mp', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), offenOhne ? L(`Max, mach daraus meinen Plan (${offenOhne})`, `Max, turn this into my plan (${offenOhne})`) : L('Max, plane meinen Tag', 'Max, plan my day')),
@@ -619,8 +663,8 @@ export function heutePlan({ name = '', info = {} } = {}) {
     inbox.replaceChildren(h('small', {}, L('To-dos ohne Uhrzeit · ins Raster ziehen oder „Planen“', 'To-dos without time · drag into the grid or “Plan”')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const el = h('div', { class: 'hp-it' + (x.ok ? ' ok' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } }, x.eigen ? haken(x) : h('span', { class: 'hp-dot' }), h('span', { class: 'hp-et' }, h('b', {}, x.t), x.sub ? h('small', {}, x.sub) : null), h('span', { class: 'hp-dur' }, dauerTxt(x.k === 'lernen' ? c.block : (x.d || 30))), aktionen(x, laeuft));
       ziehbar(el, x); return el; }));
-    if (!gross) { miniMalen(liste, c); listeMalen(liste, mBox); if (fokus) fokusTick(); return; }
-    inbox.hidden = true; listeMalen(liste, vList);
+    if (!gross) { miniMalen(liste, c); listeMalen(liste, mLst); if (fokus) fokusTick(); return; }
+    inbox.hidden = true; listeMalen(liste, vLst);
     rasterMalen(liste, c);
     // Kennzahlen
     const zaehl = liste.filter(x => x.k !== 'vl'), ok = zaehl.filter(x => x.ok).length, gesamt = zaehl.length, vlN = liste.filter(x => x.k === 'vl').length;

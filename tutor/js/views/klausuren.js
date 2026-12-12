@@ -316,7 +316,8 @@ html:root body .kx-card .kx-when{font-size:13.5px}
 .kx-bt{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:9px;background:#fff4ec;color:#c2410c;font:800 13px/1 ui-monospace,Menlo,monospace}.kx-bt .ico{width:13px;height:13px}
 .kx-bz{display:grid;gap:9px;padding:14px 0}
 .kx-bz i{display:block;height:8px;border-radius:8px;background:#eef0f4;width:92%}.kx-bz i.k{width:64%}.kx-bz i.m{width:78%;background:#fde3cf}
-.kx-bp{display:flex;justify-content:space-between;font:700 12.5px/1 var(--sans);color:#6b7280}.kx-bp b{color:#16a34a}
+.kx-bp{display:flex;align-items:center;gap:10px;padding-right:70px;font:700 12.5px/1 var(--sans);color:#6b7280}
+.kx-bp b{padding:6px 9px;border-radius:9px;background:#ecfdf3;color:#15803d;font:800 12.5px/1 var(--sans);white-space:nowrap}
 .kx-stempel{position:absolute;right:-18px;bottom:-22px;display:grid;place-items:center;align-content:center;width:84px;height:84px;border-radius:50%;border:3px solid #16a34a;color:#16a34a;background:#fff;font:900 26px/1 var(--sans);transform:rotate(-14deg);box-shadow:0 10px 20px -12px rgba(22,163,74,.6)}
 .kx-stempel small{font:800 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .kx-prs{display:grid;gap:12px}

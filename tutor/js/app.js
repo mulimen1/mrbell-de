@@ -1115,4 +1115,11 @@ document.addEventListener('click', e => {
 { let t = 0; const H = document.documentElement; addEventListener('scroll', () => { if (!H.classList.contains('is-scr')) H.classList.add('is-scr'); clearTimeout(t); t = setTimeout(() => H.classList.remove('is-scr'), 180); }, { passive: true, capture: true }); }
 
 // Weihnachts- und Kleiderbügel-Knopf neben Max nur beim Darüberfahren (Laptop, Ben 12.12.) – Klasse fab-zeig
-if (matchMedia('(hover: hover)').matches) { let t = 0; const H = document.documentElement; document.addEventListener('mouseover', e => { const an = !!(e.target.closest && e.target.closest('.asst-bub, .asst-bf, .xm-fab, .wd-fab, .xm-panel')); if (an) { clearTimeout(t); t = 0; if (!H.classList.contains('fab-zeig')) H.classList.add('fab-zeig'); } else if (H.classList.contains('fab-zeig') && !t) t = setTimeout(() => { t = 0; H.classList.remove('fab-zeig'); }, 600); }, { passive: true }); }
+if (matchMedia('(hover: hover)').matches) {
+  // Zone = alle Knöpfe + Max zusammen (+ Rand), per Mausposition statt mouseover: Max' Gesicht baut beim Blinzeln Teile neu, dann ging die Klasse sonst weg (Ben 12.12.: beim Darüberfahren müssen beide Knöpfe konstant da sein)
+  const H = document.documentElement; let t = 0, raf = 0, mx = -1, my = -1;
+  const drin = () => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, n = 0; document.querySelectorAll('.asst-bub, .asst-bf, .xm-fab, .wd-fab, .xm-panel').forEach(el => { const r = el.getBoundingClientRect(); if (!r.width || !r.height) return; n++; x0 = Math.min(x0, r.left); y0 = Math.min(y0, r.top); x1 = Math.max(x1, r.right); y1 = Math.max(y1, r.bottom); }); return n && mx >= x0 - 28 && mx <= x1 + 28 && my >= y0 - 28 && my <= y1 + 28; };
+  const pruef = () => { raf = 0; if (drin()) { clearTimeout(t); t = 0; H.classList.add('fab-zeig'); } else if (H.classList.contains('fab-zeig') && !t) t = setTimeout(() => { t = 0; if (!drin()) H.classList.remove('fab-zeig'); }, 700); };
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(pruef); }, { passive: true });
+  H.addEventListener('mouseleave', () => { mx = my = -1; pruef(); });
+}
