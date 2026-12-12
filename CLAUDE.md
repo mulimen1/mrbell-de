@@ -57,3 +57,4 @@
 
 ## BWL Max: Karten-Design (Ben 12.12.2026)
 - Vorbild sind die Lernen-Karten (.ub-ltc): weiß, 1px Rand, weicher Schatten, Icon-Quadrat mit Verlauf oben links, unten rechts ein heller Halbkreis (radial-gradient im Hintergrund) mit rundem Pfeil-Knopf. Keine Lila-Verläufe, keine cremefarbenen/beigen Hinweis-Kästen – Akzente nur über Icon, Halbkreis, Schatten.
+- Lernen (#/app/ueben, views/ueben.js, Ben 12.12.2026): oben das Lernen-Studio (lernStudio): Skript reinziehen oder aus der Bibliothek wählen → „Was soll Max daraus machen?“ (Tafel, Lernzettel, Quiz, Karteikarten, Podcast, Lernpfad). Mit Datei: create.js setCreate + tutor.target + startUpload; mit Bibliotheks-Skript: direkt #/app/<id>/<tab>/auto (Tafel: #/app/<id>/tutor); ohne Stoff: Werkzeug-Studio #/app/ueben/<werkzeug>. Darunter fünf große Karten (Vorlesung, Probeklausur, Prüfen & Nachschlagen, Duell & Wettkampf, Trainer) – Klick öffnet den Bereich darunter. Alles bleibt in der App, nie Lern-/Anzeigenseiten.
