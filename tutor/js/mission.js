@@ -99,7 +99,26 @@ export function heuteSeite() {
   oben.replaceChildren(calSlot, h('div', { class: 'h5-rechts' }, arena, duell));   // rechts: oben Tagesduell, unten Schach – darunter kommt nichts mehr
   oben.addEventListener('hp:groesse', e => oben.classList.toggle('cal-gross', !!e.detail));
   try { oben.classList.toggle('cal-gross', sessionStorage.getItem('bm.hpGross') === '1'); } catch (e) {}
-  box.append(kopf, planSlot, oben);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  // Ben 12.12.: Heute in zwei Bereiche – Umschalter mittig über der Level-Leiste (wie überall): To-dos | Challenges.
+  // Level-Leiste bleibt in beiden. Neue Bereiche haben bis zum ersten Besuch einen pulsierenden Punkt.
+  let ber = 'todo'; try { if (sessionStorage.getItem('bm.heuteBer') === 'ch') ber = 'ch'; } catch (e) {}
+  const besucht = k => { try { return !!localStorage.getItem('bm.heuteBes.' + k); } catch (e) { return true; } };
+  const swNav = h('nav', { class: 'ms-sw', 'data-area': 'blau', 'aria-label': L('Bereiche auf Heute', 'Sections on Today') });
+  const malSw = () => swNav.replaceChildren(...[['todo', 'calendar', L('To-dos', 'To-dos')], ['ch', 'trophy', L('Challenges', 'Challenges')]].map(([k, ic, t]) =>
+    h('a', { href: '#/app/tutor', class: 'ms-sw-i' + (ber === k ? ' on' : ''), 'aria-current': ber === k ? 'page' : 'false', onclick: e => { e.preventDefault(); setBer(k); } },
+      h('span', { html: ico(ic) }), h('span', {}, t), ber !== k && !besucht(k) ? h('i', { class: 'h5-dot', 'aria-label': L('Neu', 'New') }) : null)));
+  // Hinweis über der To-do-Liste: was bei den Challenges offen ist
+  const chHint = h('div', { class: 'h5-chh' });
+  const malHint = () => import('./fdt.js').then(F => {
+    let du = ''; try { const st = F.tagesStatus(); du = !st ? L('1 Tagesduell offen', '1 daily duel open') : /^Läuft|^In progress/.test(st) ? L('Tagesduell läuft', 'Daily duel in progress') : L('Tagesduell gespielt', 'Daily duel played'); } catch (e) { du = L('1 Tagesduell offen', '1 daily duel open'); }
+    let sch = L('BWL-Schach wartet auf dich', 'Business chess is waiting'); try { const l = JSON.parse(localStorage.getItem('bm.schach') || 'null'); if (l && l.zuege && !l.ende) sch = L('Deine Schachpartie läuft', 'Your chess game is on'); } catch (e) {}
+    chHint.replaceChildren(h('span', { class: 'h5-chi', html: ico('trophy') }), h('span', { class: 'h5-cht' }, h('b', {}, du), h('small', {}, sch)),
+      h('button', { class: 'h5-chgo', type: 'button', onclick: () => { setBer('ch'); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, L('Jetzt loslegen', 'Let’s go'), h('span', { html: ico('right') })));
+  }).catch(() => {});
+  const setBer = k => { ber = k; try { sessionStorage.setItem('bm.heuteBer', k); localStorage.setItem('bm.heuteBes.' + k, '1'); } catch (e) {} box.dataset.ber = k; malSw(); if (k === 'todo') malHint(); };
+  setBer(ber);
+  const inner = h('div', { class: 'h5-in' }, planSlot, chHint, oben);
+  box.append(kopf, h('div', { class: 'h5-swrow' }, swNav), inner);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   let istGast = true;
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { if (istGast) { try { window.BM && window.BM.track('Heute: Konto erstellen'); } catch (x) {} return import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenloses Konto erstellen', 'Create a free account'), registerSub: L('Mit Google in zwei Klicks. Level, Drehs, To-dos und Fortschritt bleiben gespeichert – auf jedem Gerät.', 'Two clicks with Google. Level, spins, to-dos and progress stay saved – on every device.'), why: 'Heute-Ecke' })); } try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },

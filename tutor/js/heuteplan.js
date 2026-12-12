@@ -500,7 +500,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   const vList = h('div', { class: 'hp-ms hp-vl' }), vLst = h('div', { class: 'hp-lst' });
   vList.append(vLst, sideF.el);   // Eingabe steht UNTER der Liste (Ben 12.12.: „unter dem letzten To-do das Plus“)
   const side = h('aside', { class: 'hp-side' },
-    h('div', { class: 'hp-sh' }, h('span', { class: 'hp-sq', html: ico('check') }), h('div', {}, h('h3', {}, L('Deine To-dos', 'Your to-dos')), h('small', {}, L('Sammle alles – Max macht daraus deinen Plan.', 'Collect everything – Max turns it into your plan.')))),
+    h('div', { class: 'hp-sh' }, h('span', { class: 'hp-sq', html: ico('calendar') }), h('div', {}, h('h3', {}, L('Deine To-dos', 'Your to-dos')), h('small', {}, L('Sammle alles – Max macht daraus deinen Plan.', 'Collect everything – Max turns it into your plan.')))),
     vList,
     h('button', { class: 'hp-plan', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), L('Max, mach daraus meinen Plan', 'Max, turn this into my plan')),
     drop,
@@ -693,7 +693,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const offenOhne = liste.filter(x => !x.z && !x.ok && x.k !== 'vl').length;
     mini.replaceChildren(
       h('div', { class: 'hp-mk1' },
-        h('span', { class: 'hp-sq', html: ico('check') }),
+        h('span', { class: 'hp-sq', html: ico('calendar') }),
         h('button', { class: 'hp-md', hidden: true, type: 'button', onclick: () => umschalten(true), title: L('Kalender öffnen', 'Open calendar') }, h('small', {}, d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')), h('b', {}, String(d.getDate())), h('small', {}, d.toLocaleDateString(LOCALE, { month: 'short' }).replace('.', ''))),
         h('div', { class: 'hp-mi' },
           h('b', {}, sel === heute ? L('Deine To-dos heute', 'Your to-dos today') : L(`To-dos am ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`, `To-dos on ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`)),
