@@ -14041,3 +14041,17 @@ html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { scale: 1.16;
 html:root[data-persona="marie"] body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { scale: 1; translate: 0 -9px; }
 /* Lernen-Studio: rechte Seite etwas breiter, damit die Kachel-Texte nicht umbrechen */
 @media (min-width: 861px) { html:root:root body #view .lx-st { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important; } html:root:root body #view .lx-st .lx-tg2 { width: 36px; height: 36px; } }
+/* Ben 12.12.: „Alle Lerntools“ unten im Lernen-Studio, volle Breite, gleicher Kachel-Stil */
+html:root:root body #view .lx-st .lx-mehr { grid-column: 1 / -1; display: grid; gap: 16px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); }
+html:root:root body #view .lx-st .lx-mg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+html:root:root body #view .lx-st .lx-m { min-height: 96px; text-decoration: none; color: var(--ink); }
+html:root:root body #view .lx-st .lx-m .lx-ti { width: 52px; height: 52px; border-radius: 16px; }
+html:root:root body #view .lx-st .lx-m .lx-ti .ico { width: 24px; height: 24px; }
+html:root:root body #view .lx-st .lx-m .lx-ti .scf { width: 34px; height: 34px; filter: drop-shadow(0 1px 0 rgba(0,0,0,.15)); }
+html:root:root body #view .lx-st .lx-m .lx-tt b { font-size: 16.5px; }
+html:root:root body #view .lx-st .lx-m .lx-tt small { font-size: 13px; }
+html:root:root body #view .lx-st .lx-m .lx-tg2 { width: 32px; height: 32px; }
+html:root:root body #view .lx-st .lx-m:hover { transform: translateY(-2px); }
+@media (max-width: 1200px) { html:root:root body #view .lx-st .lx-mg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { html:root:root body #view .lx-st .lx-mg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { html:root:root body #view .lx-st .lx-mg { grid-template-columns: 1fr; } }
