@@ -698,7 +698,35 @@ const TDA_CSS = `
 .tda-erg.s{background:#dcfce7;color:#166534}.tda-erg.n{background:#fee2e2;color:#991b1b}
 @media (max-width:860px){.tda-foot{grid-template-columns:1fr}.tda-stats{justify-content:center}.tda-go{width:100%;box-sizing:border-box}}
 @media (max-width:760px){.tda{padding:20px 14px 20px;border-radius:24px}.tda-fig{width:96px;height:96px}.tda-op .tda-fig{width:120px;height:120px}.tda-vs b{width:60px;height:60px;font-size:22px}.tda-vs small{display:none}.tda-p b{font-size:15px}.tda-bub{display:none}.tda-h{font-size:24px}}
-@container (max-width:640px){.tda{padding:20px 20px 22px;gap:14px;align-content:space-between}.tda-h{font-size:clamp(21px,5.4cqi,27px)}.tda-fig{width:100px;height:100px}.tda-op .tda-fig{width:126px;height:126px}.tda-vs b{width:60px;height:60px;font-size:21px}.tda-vs b::after{inset:-7px}.tda-vs small{display:none}.tda-bub{display:none}.tda-p b{font-size:15.5px}.tda-p small{font-size:12px}.tda-stats{display:none}.tda-foot{grid-template-columns:1fr;gap:10px}.tda-pz{justify-self:stretch;justify-content:center;padding:9px 12px}.tda-go{width:100%;box-sizing:border-box;height:52px}.tda-cd{padding:6px 10px}}
+.tda.tda{border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:26px;box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35);background:radial-gradient(86px at calc(100% - 28px) calc(100% + 4px),#fde7b0 98.5%,transparent 100%) no-repeat,var(--panel)}
+:root[data-theme="dark"] .tda.tda{background:radial-gradient(86px at calc(100% - 28px) calc(100% + 4px),rgba(245,158,11,.22) 98.5%,transparent 100%) no-repeat,var(--panel)}
+.tda.tda::before,.tda.tda::after{display:none}
+.tda.tda:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(40,30,90,.5)}
+.tda-sq{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;flex:none;color:#fff;background:linear-gradient(135deg,#f7c948,#d18e06);box-shadow:0 8px 18px -10px #d18e06}
+.tda-sq svg{width:24px;height:24px}
+.tda-tl{display:flex;align-items:center;gap:12px;min-width:0}
+.tda-tl b{display:block;font:800 19px/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.tda-tl small{display:flex;align-items:center;gap:7px;margin-top:3px;font:600 12.5px/1.2 var(--sans);color:var(--mute)}
+.tda-tl small i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:tdalive 1.8s infinite}
+.tda.tda .tda-cd{background:color-mix(in srgb,var(--ink) 5%,transparent)}.tda.tda .tda-cd .ico{color:var(--mute)}
+.tda.tda .tda-h{text-align:left;font-size:clamp(22px,2.2vw,28px)}
+.tda.tda .tda-h em{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+.tda.tda .tda-fig::before{background:radial-gradient(circle at 50% 62%,color-mix(in srgb,var(--ink) 6%,var(--panel)),transparent 70%)}
+.tda.tda .tda-vs b{background:var(--ink);color:var(--panel);box-shadow:0 14px 26px -14px rgba(15,23,42,.7)}
+.tda.tda .tda-vs b::after{border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.tda.tda .tda-pz{justify-self:start;padding:0;background:none;border:0;color:var(--mute);font:650 13.5px/1.3 var(--sans);gap:9px}
+.tda.tda .tda-pz svg{width:26px;height:26px}
+.tda.tda .tda-pz span b{color:var(--ink)}
+.tda.tda .tda-go{background:var(--ink);color:var(--panel);box-shadow:0 12px 24px -14px rgba(15,23,42,.7);height:50px;border-radius:15px;font-size:15.5px}
+.tda.tda .tda-go::after{display:none}
+.tda.tda .tda-go.ghost{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.tda.tda .tda-stats span{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.tda-pf{position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#d18e06;color:#fff;box-shadow:0 8px 16px -8px #d18e06}
+.tda-pf .ico{width:18px;height:18px}
+.tda.tda .tda-foot{padding-right:58px}
+.tda.tda .tda-top{flex-wrap:nowrap}
+@container (max-width:640px){.tda.tda .tda-cd{font-size:0;gap:6px;padding:7px 10px}.tda.tda .tda-cd b{font-size:13.5px}.tda.tda .tda-cd .ico{width:14px;height:14px}}
+@container (max-width:640px){.tda{padding:20px 20px 22px;gap:14px;align-content:space-between}.tda-h{font-size:clamp(21px,5.4cqi,27px)}.tda-fig{width:100px;height:100px}.tda-op .tda-fig{width:126px;height:126px}.tda-vs b{width:60px;height:60px;font-size:21px}.tda-vs b::after{inset:-7px}.tda-vs small{display:none}.tda-bub{display:none}.tda-p b{font-size:15.5px}.tda-p small{font-size:12px}.tda-stats{display:none}.tda-foot{grid-template-columns:1fr;gap:10px}.tda.tda .tda-pz{justify-self:start;justify-content:flex-start}.tda.tda .tda-go{width:100%;box-sizing:border-box}.tda-cd{padding:6px 10px}}
 @media (prefers-reduced-motion:reduce){.tda *{animation:none!important}}
 `;
 let tdaCss = false;
@@ -717,7 +745,7 @@ export function tagesArena() {
     const sp = (window.__crewSpruch && window.__crewSpruch[g.id]) || [];
     cdB.textContent = bis();
     card.replaceChildren(
-      h('div', { class: 'tda-top' }, h('span', { class: 'tda-eye' }, h('i'), L('Tagesduell · heute', 'Daily duel · today')), h('span', { class: 'tda-cd' }, h('span', { html: ico('clock') }), L('Neuer Gegner in', 'New opponent in'), cdB)),
+      h('div', { class: 'tda-top' }, h('span', { class: 'tda-tl' }, h('span', { class: 'tda-sq', html: TROPHY }), h('span', {}, h('b', {}, L('Tagesduell', 'Daily duel')), h('small', {}, h('i'), L('Heute · 3 Runden à 3 Fragen', 'Today · 3 rounds of 3 questions')))), h('span', { class: 'tda-cd' }, h('span', { html: ico('clock') }), L('Neuer Gegner in', 'New opponent in'), cdB)),
       h('h2', { class: 'tda-h' }, ...(done ? [win ? L('Du hast ', 'You beat ') : lost ? L('Knapp verloren gegen ', 'You lost to ') : '', h('em', {}, g.n), win ? L(' geschlagen!', '!') : lost ? '' : ''] : [h('em', {}, g.n), L(' fordert dich heraus!', ' challenges you!')])),
       h('div', { class: 'tda-stage' },
         h('div', { class: 'tda-p tda-me' }, h('div', { class: 'tda-fig' }, meF), h('b', {}, nick || L('Du', 'You')), h('small', {}, L(`Serie: ${serie()} ${serie() === 1 ? 'Tag' : 'Tage'}`, `Streak: ${serie()} day${serie() === 1 ? '' : 's'}`))),
@@ -727,7 +755,7 @@ export function tagesArena() {
       h('div', { class: 'tda-foot' },
         h('div', { class: 'tda-stats' }, h('span', {}, h('b', {}, String(ls.get('bm.tduSiege', 0) || 0)), L('Siege', 'wins')), h('span', {}, h('b', {}, String((ls.get('bm.fdtTage', []) || []).length)), L('Duelle', 'duels'))),
         h('div', { class: 'tda-pz', html: SLOT_SVG + `<span>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin')}</span>` }),
-        h('span', { class: 'tda-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Herausforderung annehmen', 'Accept challenge'), h('span', { html: ico('right') }))));
+        h('span', { class: 'tda-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Herausforderung annehmen', 'Accept challenge'), h('span', { html: ico('right') }))), h('span', { class: 'tda-pf', 'aria-hidden': 'true', html: ico('right') }));
     fc && fc.set && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
   };
   const oeffnen = () => { const sv = stand(); if (sv && sv.fertig && sv.erg === 's' && LO && LO.losCount()) return LO.openAutomat(); tr('Heute', 'Tagesduell-Arena'); openTagesquiz(); };

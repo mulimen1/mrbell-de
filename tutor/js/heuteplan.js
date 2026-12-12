@@ -50,6 +50,32 @@ html:root body .h5 .hp-hello .h5-sp .q-r{display:flex;flex-wrap:wrap;gap:6px;mar
 .hp.klein{height:100%;box-sizing:border-box}
 .hp-mini[hidden],.hp-voll[hidden],.hp-inbox[hidden]{display:none!important}
 .hp-mini{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:16px;padding:20px 22px 18px;height:100%;box-sizing:border-box}
+.hp-ms{position:relative;height:280px;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:4px 14px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
+.hp-td{--c:#059669;position:relative;display:grid;grid-template-columns:46px 24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;border-radius:12px;transition:background .15s}
+.hp-td:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.hp-td + .hp-td::before{content:"";position:absolute;left:88px;right:8px;top:0;border-top:1px solid var(--hl)}
+.hp-td:hover::before,.hp-td:hover + .hp-td::before{opacity:0}
+.hp-tdz{font:650 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.hp-tdz.leer{color:color-mix(in srgb,var(--ink) 25%,transparent)}
+.hp-td .hp-ok{width:22px;height:22px;border-radius:7px;justify-self:center}
+.hp-tdi,.hp-tdv{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:color-mix(in srgb,var(--c) 14%,var(--panel));color:var(--c);justify-self:center}.hp-tdi .ico,.hp-tdv .ico{width:13px;height:13px}
+.hp-td .hp-et b{color:var(--ink);font-weight:650;font-size:14.5px}
+.hp-td .hp-et small{color:var(--mute)}
+.hp-td.ok .hp-et b{text-decoration:line-through;color:var(--mute)}
+.hp-td.vl .hp-et b{font-weight:600;color:color-mix(in srgb,var(--ink) 70%,var(--mute))}.hp-td.vl{background:color-mix(in srgb,var(--ink) 2.5%,transparent)}
+.hp-td.vorbei{opacity:.55}
+.hp-td.jetzt{background:color-mix(in srgb,var(--c) 9%,transparent)}.hp-td.jetzt .hp-tdz{color:#ef4444}
+.hp-td.laeuft{box-shadow:inset 0 0 0 1.5px var(--c)}
+.hp-td .hp-ib{opacity:0}.hp-td:hover .hp-ib,.hp-td .hp-ib.an{opacity:1}
+.hp-tdt{margin:10px 8px 2px;font:750 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hp-tdleer{display:grid;gap:6px;align-content:center;height:100%;padding:0 18px;text-align:center;font:550 13.5px/1.5 var(--sans);color:var(--mute)}.hp-tdleer b{font:750 16px/1.2 var(--sans);color:var(--ink)}
+.hp-ms .hp-raster{cursor:copy}
+
+.hp-madd{all:unset;cursor:pointer;flex:none;padding:6px 11px;border-radius:8px;background:var(--ink);color:var(--panel);font:700 12.5px/1 var(--sans)}.hp-madd:hover{opacity:.88}
+.hp-min{padding-right:5px!important}
+.hp-mini{grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:12px!important}
+.hp-mini .hp-mf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.hp-mini .hp-mp{justify-content:center;height:44px;font-size:14.5px}.hp-mini .hp-mo{height:44px;box-sizing:border-box}.hp-mini .hp-min{height:44px}
 .hp-mtw{display:flex;align-items:center;padding-top:18px}.hp-mtw > .hp-mtr{flex:1;margin-top:0}
 .hp-mk1{display:flex;align-items:center;gap:14px;min-width:0}
 .hp-md{all:unset;cursor:pointer;display:grid;justify-items:center;width:58px;padding:6px 0 7px;border-radius:14px;background:var(--panel);border:1px solid var(--hl);box-shadow:0 1px 2px rgba(15,23,42,.06);flex:none}
@@ -214,11 +240,52 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 .hp-konf{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip;z-index:8}
 .hp-konf i{position:absolute;width:8px;height:12px;border-radius:2px}
 @media (max-width:1000px){.hp-body{grid-template-columns:1fr}.hp-cal{border-right:0;border-bottom:1px solid var(--hl)}}
-@media (max-width:760px){.hp-mtw{display:none!important}.hp-mini{grid-template-rows:auto auto auto}.hp-hello{padding-right:0;gap:12px}.hp-hello .hp-maxb,.hp-hello .hp-maxb .h5-maxf{width:60px;height:60px}.hp-hello .hp-h{font-size:24px}.hp-mkl,.hp-mo{display:none}.hp-mf{flex-wrap:wrap}.hp-min{flex:1 1 100%;order:-1}.hp-mp{flex:1;justify-content:center}.hp-vk{flex-wrap:wrap;padding:12px 14px}.hp-vk .hp-wk{grid-auto-flow:row;width:100%}
+@media (max-width:760px){.hp-ms{height:auto;max-height:420px;margin:0 -14px;padding:4px 6px}.hp-td{grid-template-columns:40px 22px minmax(0,1fr) auto;gap:8px}.hp-td + .hp-td::before{left:76px}.hp-td .hp-ib{opacity:1}.hp-hello{padding-right:0;gap:12px}.hp-hello .hp-maxb,.hp-hello .hp-maxb .h5-maxf{width:60px;height:60px}.hp-hello .hp-h{font-size:24px}.hp-mkl,.hp-mo{display:none}.hp-mf{flex-wrap:wrap}.hp-min{flex:1 1 100%;order:-1}.hp-mp{flex:1;justify-content:center}.hp-vk{flex-wrap:wrap;padding:12px 14px}.hp-vk .hp-wk{grid-auto-flow:row;width:100%}
   .hp{border-radius:20px}.hp-kopf{grid-template-columns:auto minmax(0,1fr);padding:16px 14px 14px;gap:12px}.hp .hp-maxb{width:58px;height:58px;border-radius:17px}.hp .hp-maxb .h5-maxf{width:52px;height:52px}.hp-h{font-size:23px}
   .hp-wk{grid-column:1/-1;justify-items:stretch}.hp-wkn{justify-content:space-between}.hp-woche{justify-content:space-between;width:100%}.hp-tag{width:auto;flex:1}
   .hp-meta{padding:10px 14px}.hp-prog{justify-content:flex-start;min-width:100%}.hp-cal{padding:12px 12px 16px 6px}.hp-inbox{margin-left:46px}.hp-raster{margin-left:46px}.hp-std{left:-46px}.hp-std span{width:38px}.hp-jetzt span{left:-46px}
   .hp-side{padding:16px 14px}.hp-ib{opacity:1}.hp-cfg{padding:16px 14px}}
+/* --- BWL-Max-Karte (wie die Lernen-Karten): weiß, Icon-Quadrat oben links, Halbkreis unten rechts mit Pfeil --- */
+.hp.klein{background:radial-gradient(86px at calc(100% - 28px) calc(100% + 4px),color-mix(in srgb,var(--a1) 22%,var(--panel)) 98.5%,transparent 100%) no-repeat,var(--panel);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:26px;box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35)}
+.hp-hk{all:unset;cursor:pointer;position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--a2);color:#fff;box-shadow:0 8px 16px -8px var(--a2);transition:transform .15s;z-index:2}
+.hp-hk:hover{transform:translateX(2px)}.hp-hk .ico{width:18px;height:18px}
+.hp-sq{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;flex:none;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 18px -10px var(--a2)}
+.hp-sq .ico{width:22px;height:22px;stroke-width:2.4}
+.hp-mini .hp-mi b{font:800 19px/1.2 var(--sans);letter-spacing:-.02em}
+.hp-mini{padding:22px 24px 20px!important}
+.hp-mini .hp-mf{grid-template-columns:auto auto!important;justify-content:start;padding-right:60px}
+.hp-mini .hp-mo{border:0;color:var(--a2);font-weight:700;padding:0 8px}.hp-mini .hp-mo:hover{background:transparent;text-decoration:underline}
+.hp-ms{height:330px!important}
+.hp-md[hidden]{display:none!important}
+.hp-afg{display:none!important}
+.hp-side,.hp-cal{min-width:0}
+.hp-af{min-width:0}.hp-af input{min-width:0}
+.hp-mini .hp-mk1{gap:14px}
+/* große To-do-Eingabe */
+.hp-af{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 8px 7px 9px;border-radius:17px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--ink) 11%,transparent);box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 26px -20px rgba(15,23,42,.4);box-sizing:border-box;cursor:text;transition:border-color .15s,box-shadow .15s}
+.hp-af:focus-within{border-color:var(--a2);box-shadow:0 0 0 4px color-mix(in srgb,var(--a2) 13%,transparent),0 12px 26px -20px rgba(15,23,42,.4)}
+.hp-afp{all:unset;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;flex:none;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.hp-afp .ico{width:19px;height:19px;stroke-width:2.6}
+.hp-af input{all:unset;flex:1;min-width:60px;font:600 16px/1.3 var(--sans);color:var(--ink)}
+.hp-af input::placeholder{color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.hp-afo{display:flex;gap:6px;flex:none}
+.hp-pw{position:relative;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 4px 0 9px;border-radius:10px;background:color-mix(in srgb,var(--ink) 5%,transparent);color:var(--mute)}
+.hp-pw .ico{width:14px;height:14px}
+.hp-pw.kurz{padding-left:4px}
+.hp-pill{all:unset;cursor:pointer;height:32px;padding:0 6px;font:650 13px/32px var(--sans);color:var(--ink)}
+.hp-afg{all:unset;cursor:pointer;flex:none;height:38px;padding:0 15px;border-radius:12px;background:var(--ink);color:var(--panel);font:750 13.5px/38px var(--sans)}
+.hp-afg:hover{opacity:.88}
+/* große Ansicht: To-dos links, Tagesplan rechts */
+.hp-body{grid-template-columns:minmax(380px,.95fr) minmax(0,1.05fr)!important}
+.hp-side{border-right:1px solid var(--hl);background:var(--panel)!important;padding:22px!important;gap:14px!important}
+.hp-cal{border-right:0!important;padding:18px 22px 22px 12px!important}
+.hp-sh{display:flex;align-items:center;gap:12px}.hp-sh h3{font:800 19px/1.2 var(--sans)!important;letter-spacing:-.02em}.hp-sh small{display:block;margin-top:3px;font:550 13px/1.35 var(--sans);color:var(--mute)}
+.hp-vl{height:auto!important;max-height:460px;margin:0 -10px!important;padding:0 2px!important}
+.hp-calh{display:flex;align-items:baseline;gap:10px;margin:0 0 14px 56px}.hp-calh b{font:800 15px/1.2 var(--sans);color:var(--ink)}.hp-calh small{font:550 12.5px/1.3 var(--sans);color:var(--mute)}
+.hp-td[draggable="true"]{cursor:grab}
+.hp-zu{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;background:var(--ink);color:var(--panel);font:750 14px/1 var(--sans);box-shadow:0 8px 18px -12px rgba(15,23,42,.6);flex:none}
+.hp-zu:hover{opacity:.9}.hp-zu .ico{width:16px;height:16px}
+@media (max-width:760px){.hp-af{flex-wrap:wrap}.hp-af input{flex:1 1 calc(100% - 60px)}.hp-afo{order:3}.hp-afg{order:4;margin-left:auto}.hp-body{grid-template-columns:1fr!important}.hp-side{border-right:0;border-bottom:1px solid var(--hl)}.hp-mini .hp-mf{padding-right:56px}.hp-ms{height:auto!important}}
 @media (prefers-reduced-motion:reduce){.hp *{animation:none!important;transition:none!important}}
 `;
 let cssOn = false;
@@ -324,11 +391,18 @@ export function heutePlan({ name = '', info = {} } = {}) {
   };
 
   // Rechte Spalte
-  const inT = h('input', { type: 'text', placeholder: L('Neue Aufgabe, z. B. Übungsblatt 3', 'New task, e.g. problem set 3'), maxlength: '140', 'aria-label': L('Neue Aufgabe', 'New task') });
-  const inZ = h('input', { type: 'time', 'aria-label': L('Uhrzeit (optional)', 'Time (optional)'), title: L('Uhrzeit – leer lassen, dann plant Max', 'Time – leave empty and Max plans it') });
-  const inD = h('select', { 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
-  const add = () => { const x = hinzu(inT.value, inZ.value, inD.value); if (!x) { inT.focus(); return; } inT.value = ''; inZ.value = ''; inT.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann tipp auf mich und ich verteil es auf den Tag.', 'Noted. Add everything – then tap me and I’ll plan it.'), 'happy'); };
-  inT.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
+  // Große To-do-Eingabe (Ben 12.12.: „sieht zu billig aus“ → wie Things/Todoist): Plus, Text, „Wann?“ und Dauer als Pillen, Enter = rein
+  const ZEITEN = [['', L('Max plant', 'Max plans')], ...Array.from({ length: 61 }, (_, k) => 7 * 60 + k * 15).map(m => [hm(m), hm(m) + L(' Uhr', '')])];
+  function addFeld(ph) {
+    const t = h('input', { type: 'text', placeholder: ph, maxlength: '140', 'aria-label': L('Neues To-do', 'New to-do') });
+    const z = h('select', { class: 'hp-pill', 'aria-label': L('Uhrzeit', 'Time'), title: L('Uhrzeit – „Max plant“ heißt: Max sucht eine Lücke', 'Time – “Max plans” means Max finds a slot') }, ZEITEN.map(([v, n]) => h('option', { value: v }, n)));
+    const d = h('select', { class: 'hp-pill', 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
+    const los = () => { const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy'); };
+    t.addEventListener('keydown', e => { if (e.key === 'Enter') los(); });
+    const el = h('div', { class: 'hp-af', onclick: e => { if (e.target === el) t.focus(); } }, h('button', { class: 'hp-afp', type: 'button', 'aria-label': L('Hinzufügen', 'Add'), html: ico('plus'), onclick: los }), t, h('span', { class: 'hp-afo' }, h('span', { class: 'hp-pw' }, h('span', { html: ico('clock') }), z), h('span', { class: 'hp-pw kurz' }, d)), h('button', { class: 'hp-afg', type: 'button', onclick: los }, L('Hinzufügen', 'Add')));
+    return { el, zeit: v => { z.value = ZEITEN.some(([q]) => q === v) ? v : ''; t.focus(); } };
+  }
+  const sideF = addFeld(L('Was willst du heute schaffen?', 'What do you want to get done today?'));
   const datei = h('input', { type: 'file', multiple: true, hidden: true, accept: '.pdf,.ppt,.pptx,.doc,.docx,.txt,.md,image/*' });
   datei.onchange = () => { dateien(datei.files); datei.value = ''; };
   const drop = h('div', { class: 'hp-drop', role: 'button', tabindex: '0', onclick: () => datei.click(), onkeydown: e => { if (e.key === 'Enter') datei.click(); } }, h('span', { html: ico('upload') }), h('span', {}, h('b', {}, L('Notizen oder Skripte reinziehen', 'Drop notes or slides')), h('small', {}, L('Landet in deiner Bibliothek und als Aufgabe im Plan', 'Goes to your library and onto your plan'))), datei);
@@ -337,20 +411,23 @@ export function heutePlan({ name = '', info = {} } = {}) {
   drop.addEventListener('drop', e => { if (ziehId) return; e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); dateien(e.dataTransfer && e.dataTransfer.files); });
   const lk = (ic, t, fn, sub) => h('button', { class: 'hp-lk', type: 'button', onclick: fn }, h('span', { html: ico(ic) }), t, sub ? h('small', {}, sub) : null);
   const spLink = h('a', { class: 'hp-lk', href: '#/app/stundenplan' });
+  const vList = h('div', { class: 'hp-ms hp-vl' });
   const side = h('aside', { class: 'hp-side' },
-    h('h3', {}, L('Was musst du erledigen?', 'What do you need to do?'), h('small', {}, L('Ohne Uhrzeit verteilt Max es in deine freien Lücken.', 'Without a time, Max fits it into your free gaps.'))),
-    h('div', { class: 'hp-form' }, inT, inZ, inD, h('button', { class: 'hp-add', type: 'button', onclick: add }, h('span', { html: ico('plus') }), L('Hinzufügen', 'Add'))),
+    h('div', { class: 'hp-sh' }, h('span', { class: 'hp-sq', html: ico('check') }), h('div', {}, h('h3', {}, L('Deine To-dos', 'Your to-dos')), h('small', {}, L('Sammle alles – Max macht daraus deinen Plan.', 'Collect everything – Max turns it into your plan.')))),
+    sideF.el, vList,
+    h('button', { class: 'hp-plan', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), L('Max, mach daraus meinen Plan', 'Max, turn this into my plan')),
     drop,
-    h('button', { class: 'hp-plan', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), L('Max, plane meinen Tag', 'Max, plan my day')),
     h('div', { class: 'hp-row' }, lk('right', L('Offenes auf morgen schieben', 'Move open tasks to tomorrow'), aufMorgen), lk('download', L('Tag in meinen Kalender', 'Add day to my calendar'), () => icsTag(sel, alleVon(sel)), '.ics'), h('div', { class: 'hp-sep' }), spLink));
 
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
   const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, datum, titel, blase));
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
-  const zu = h('button', { class: 'hp-gear', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
+  const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
   const mini = h('div', { class: 'hp-mini' });
-  const voll = h('div', { class: 'hp-voll' }, h('div', { class: 'hp-vk' }, wk, zu), meta, cfgEl, h('div', { class: 'hp-body' }, h('div', { class: 'hp-cal' }, inbox, raster), side));
+  const calEl = h('div', { class: 'hp-cal' }, h('div', { class: 'hp-calh' }, h('b', {}, L('Tagesplan', 'Day plan')), h('small', {}, L('To-dos hierher ziehen · Klick in eine Uhrzeit = neues To-do', 'Drag to-dos here · click a time = new to-do'))), raster);
+  const mBox = h('div', { class: 'hp-ms' });   // kleine Ansicht: dasselbe Raster senkrecht in einer Scrollbox (Ben 12.12.: Kalender immer Hochformat)
+  const voll = h('div', { class: 'hp-voll' }, h('div', { class: 'hp-vk' }, wk, zu), meta, cfgEl, h('div', { class: 'hp-body' }, side, calEl));
   card.append(konf, mini, voll);
 
   function konfetti() {
@@ -388,7 +465,8 @@ export function heutePlan({ name = '', info = {} } = {}) {
   raster.addEventListener('drop', e => { if (!ziehId) return; e.preventDefault(); ghost.remove(); const r = raster.getBoundingClientRect(), m = mVon(e.clientY - r.top); const x = alleVon(sel).find(q => q.id === ziehId); ziehId = null; if (x) { zeitSetzen(x, hm(m)); if (Date.now() - gesagt > 3000) sag(L(`„${x.t}“ um ${hm(m)} Uhr.`, `“${x.t}” at ${hm(m)}.`), 'happy'); } });
   inbox.addEventListener('dragover', e => { if (ziehId) e.preventDefault(); });
   inbox.addEventListener('drop', e => { if (!ziehId) return; e.preventDefault(); const x = alleVon(sel).find(q => q.id === ziehId); ziehId = null; if (x && x.z) zeitSetzen(x, ''); });
-  raster.addEventListener('click', e => { if (e.target !== raster && !e.target.classList.contains('hp-std')) return; const r = raster.getBoundingClientRect(), m = mVon(e.clientY - r.top); inZ.value = hm(m); inT.focus(); sag(L(`Was soll um ${hm(m)} Uhr rein? Schreib’s rechts rein.`, `What goes in at ${hm(m)}? Type it on the right.`), 'smug'); });
+  raster.addEventListener('click', e => { if (e.target !== raster && !e.target.classList.contains('hp-std')) return; const r = raster.getBoundingClientRect(), m = mVon(e.clientY - r.top);
+    sideF.zeit(hm(m)); sag(L(`Was soll um ${hm(m)} Uhr rein? Schreib’s links in deine To-dos.`, `What goes in at ${hm(m)}? Type it into your to-dos.`), 'smug'); });
 
   function rasterMalen(liste, c) {
     const mitZ = liste.filter(x => x.z);
@@ -436,8 +514,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   }
 
   // Kleine Ansicht: ein Tag quer als Zeitleiste (Stunden, Blöcke, Jetzt), darunter Schnell-Eingabe
-  const mIn = h('input', { type: 'text', placeholder: L('Aufgabe hinzufügen …', 'Add a task …'), maxlength: '140', 'aria-label': L('Neue Aufgabe', 'New task') });
-  mIn.addEventListener('keydown', e => { if (e.key === 'Enter') { const x = hinzu(mIn.value, '', 30); if (x) { mIn.value = ''; sag(L('Notiert. Tipp auf „Planen“, dann verteil ich es auf den Tag.', 'Noted. Tap “Plan” and I’ll schedule it.'), 'happy'); } } });
+  const miniF = addFeld(L('Was willst du heute schaffen?', 'What do you want to get done today?'));
   // „Als Nächstes“ in der kleinen Ansicht: nächster Termin/Block mit Uhrzeit, sonst die erste offene Aufgabe
   function naechst(liste) {
     const n = sel === heute ? jetztMin() : -1;
@@ -450,6 +527,24 @@ export function heutePlan({ name = '', info = {} } = {}) {
       h('span', { class: 'hp-mnt' }, h('span', { class: 'hp-mnl' }, L('Als Nächstes', 'Up next')), h('b', {}, x.t), h('small', {}, wann + (x.k === 'vl' && x.sub ? ' · ' + x.sub.split(' · ').slice(1).join(' · ') : ''))),
       x.go ? h('button', { class: 'hp-go', type: 'button', onclick: e => { e.stopPropagation(); x.go(); } }, x.los || L('Los', 'Go'), h('span', { html: ico('right') }))
         : x.eigen ? h('button', { class: 'hp-go', type: 'button', onclick: e => { e.stopPropagation(); fokusStart(x); } }, h('span', { html: ico('play') }), L('Fokus', 'Focus')) : null);
+  }
+  let mGescrollt = '';
+  const mScroll = () => { const k = sel + (gross ? 'g' : 'k'); if (mGescrollt === k) return; mGescrollt = k; requestAnimationFrame(() => { const t = alleVon(sel).filter(x => x.z && !x.ok).map(x => minVon(x.z)).sort((a, b) => a - b)[0]; const ziel = sel === heute ? Math.max(r0, Math.min(jetztMin() - 45, t ?? 1440)) : (t ?? minVon(cfg().von) ?? 480); mBox.scrollTop = Math.max(0, yVon(ziel) - 8); }); };
+  // To-do-Liste der kleinen Ansicht (Ben 12.12.: erst To-dos sammeln, daraus macht Max den Plan): geplante nach Uhrzeit, dann ohne Uhrzeit, Vorlesungen grau dazwischen
+  function listeMalen(liste, box) {
+    const c = cfg(), n = sel === heute ? jetztMin() : -1;
+    const mitZ = liste.filter(x => x.z).sort((a, b) => minVon(a.z) - minVon(b.z)), ohne = liste.filter(x => !x.z);
+    const zeile = x => { const a = ART[x.k] || ART.aufgabe, st = x.z ? minVon(x.z) : null, d = x.k === 'lernen' ? c.block : (x.d || 30), laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
+      const jetztDran = st != null && sel === heute && st <= n && n < st + d && !x.ok;
+      if (x.k === 'vl') return h('div', { class: 'hp-td vl' + (x.vorbeiVl ? ' vorbei' : ''), style: { '--c': a.c } }, h('span', { class: 'hp-tdz' }, x.z), h('span', { class: 'hp-tdv', html: ico('school') }), h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, x.sub)));
+      const el = h('div', { class: 'hp-td' + (x.ok ? ' ok' : '') + (jetztDran ? ' jetzt' : '') + (laeuft ? ' laeuft' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } },
+        h('span', { class: 'hp-tdz' + (st == null ? ' leer' : '') }, st == null ? '—' : x.z),
+        x.eigen ? haken(x) : x.ok ? h('span', { class: 'hp-ok an', html: ico('check') }) : h('span', { class: 'hp-tdi', html: ico(a.i) }),
+        h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, [st == null ? L('noch ohne Uhrzeit', 'no time yet') : `${x.z}–${hm(st + d)}`, dauerTxt(d), x.k === 'lernen' ? L('Lernplan', 'study plan') : x.k === 'duell' ? L('Tagesduell', 'daily duel') : x.k === 'datei' ? L('Skript', 'slides') : null].filter(Boolean).join(' · '))),
+        aktionen(x, laeuft));
+      ziehbar(el, x); return el; };
+    box.replaceChildren(...(liste.length ? [...mitZ.map(zeile), ohne.length && mitZ.length ? h('div', { class: 'hp-tdt' }, L('Noch ohne Uhrzeit', 'Not scheduled yet')) : null, ...ohne.map(zeile)].filter(Boolean)
+      : [h('div', { class: 'hp-tdleer' }, h('b', {}, L('Was steht heute an?', 'What’s on today?')), L('Schreib oben alles rein, was du heute erledigen willst – Übungsblatt, Kapitel, Mail an den Prof. Max macht daraus deinen Plan mit Uhrzeiten und Pausen.', 'Add everything you want to get done today. Max turns it into a plan with times and breaks.'))]));
   }
   function miniMalen(liste, c) {
     const mitZ = liste.filter(x => x.z), starts = mitZ.map(x => minVon(x.z)), ends = mitZ.map(x => minVon(x.z) + (x.d || 30));
@@ -465,21 +560,22 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const ohne = liste.filter(x => !x.z && !x.ok), zaehl = liste.filter(x => x.k !== 'vl'), ok = zaehl.filter(x => x.ok).length, vlN = liste.filter(x => x.k === 'vl').length;
     const frei = sel >= heute ? luecken(sel, liste).reduce((q, [a, b]) => q + b - a, 0) : 0, klausur = KL();
     const d = new Date(sel + 'T12:00');
+    const offenOhne = liste.filter(x => !x.z && !x.ok && x.k !== 'vl').length;
     mini.replaceChildren(
       h('div', { class: 'hp-mk1' },
-        h('button', { class: 'hp-md', type: 'button', onclick: () => umschalten(true), title: L('Kalender öffnen', 'Open calendar') }, h('small', {}, d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')), h('b', {}, String(d.getDate())), h('small', {}, d.toLocaleDateString(LOCALE, { month: 'short' }).replace('.', ''))),
+        h('span', { class: 'hp-sq', html: ico('check') }),
+        h('button', { class: 'hp-md', hidden: true, type: 'button', onclick: () => umschalten(true), title: L('Kalender öffnen', 'Open calendar') }, h('small', {}, d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '')), h('b', {}, String(d.getDate())), h('small', {}, d.toLocaleDateString(LOCALE, { month: 'short' }).replace('.', ''))),
         h('div', { class: 'hp-mi' },
-          h('b', {}, sel === heute ? L('Dein Tag', 'Your day') : d.toLocaleDateString(LOCALE, { weekday: 'long' })),
+          h('b', {}, sel === heute ? L('Deine To-dos heute', 'Your to-dos today') : L(`To-dos am ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`, `To-dos on ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}`)),
           h('span', {}, [vlN ? L(`${vlN} ${vlN === 1 ? 'Vorlesung' : 'Vorlesungen'}`, `${vlN} lecture${vlN === 1 ? '' : 's'}`) : null, zaehl.length ? L(`${ok}/${zaehl.length} erledigt`, `${ok}/${zaehl.length} done`) : L('noch nichts geplant', 'nothing planned'), frei >= 30 ? L(`${dauerTxt(frei)} frei`, `${dauerTxt(frei)} free`) : null].filter(Boolean).join(' · '))),
         klausur && klausur.tage != null && klausur.tage >= 0 ? h('span', { class: 'hp-mkl' }, h('i'), klausur.tage === 0 ? L(`${klausur.name} heute`, `${klausur.name} today`) : L(`${klausur.name} in ${klausur.tage} T.`, `${klausur.name} in ${klausur.tage} d`)) : null,
-        h('button', { class: 'hp-mo', type: 'button', onclick: () => umschalten(true) }, L('Kalender öffnen', 'Open calendar'), h('span', { html: ico('expand') }))),
-      naechst(liste),
-      h('div', { class: 'hp-mtw' }, h('div', { class: 'hp-mtr', style: { height: (Math.max(2, nL) * 38 + 2) + 'px' }, onclick: () => umschalten(true), title: L('Kalender öffnen', 'Open calendar') }, ...ticks, ...bl, jetzt,
-        !bl.length ? h('span', { class: 'hp-mleer' }, L('Noch nichts mit Uhrzeit – Max plant dir den Tag.', 'Nothing scheduled yet – Max plans your day.')) : null)),
+        null),
+      miniF.el,
+      mBox,
       h('div', { class: 'hp-mf' },
-        ohne.length ? h('button', { class: 'hp-mo2', type: 'button', onclick: () => umschalten(true) }, h('b', {}, String(ohne.length)), L('ohne Uhrzeit', 'unscheduled')) : null,
-        h('label', { class: 'hp-min' }, h('span', { html: ico('plus') }), mIn),
-        h('button', { class: 'hp-mp', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), L('Planen', 'Plan'))));
+        h('button', { class: 'hp-mp', type: 'button', onclick: maxPlant }, h('span', { html: ico('spark') }), offenOhne ? L(`Max, mach daraus meinen Plan (${offenOhne})`, `Max, turn this into my plan (${offenOhne})`) : L('Max, plane meinen Tag', 'Max, plan my day')),
+        h('button', { class: 'hp-mo', type: 'button', onclick: () => umschalten(true) }, L('Tagesplan ansehen', 'View day plan'))),
+      h('button', { class: 'hp-hk', type: 'button', 'aria-label': L('Tagesplan öffnen', 'Open day plan'), title: L('Tagesplan öffnen', 'Open day plan'), html: ico('right'), onclick: () => umschalten(true) }));
   }
 
   function maxSatz(liste) {
@@ -511,16 +607,17 @@ export function heutePlan({ name = '', info = {} } = {}) {
       return h('button', { class: 'hp-tag' + (t === heute ? ' heute' : '') + (t === sel ? ' on' : '') + (t === kl ? ' kl' : ''), type: 'button', 'aria-pressed': String(t === sel), title: t === kl ? L('Klausur', 'Exam') : '', onclick: () => { sel = t; neuId = null; malen(); sag(maxSatz(alleVon(sel)), 'smug'); } },
         h('small', {}, new Date(t + 'T12:00').toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '').slice(0, 2)), h('b', {}, String(new Date(t + 'T12:00').getDate())),
         h('i', {}, ...Array.from({ length: Math.min(3, e.filter(x => !x.ok).length) }, () => h('span', { class: 'a' })), ...Array.from({ length: Math.min(2, vl) }, () => h('span')))); }));
-    // Raster + ohne Uhrzeit (große Ansicht) bzw. Zeitleiste quer (kleine Ansicht)
+    // To-dos ohne Uhrzeit + Raster – klein: in der Scrollbox, groß: links neben der Eingabe
     const liste = alleVon(sel);
     card.classList.toggle('gross', gross); card.classList.toggle('klein', !gross); mini.hidden = gross; voll.hidden = !gross;
-    if (!gross) { miniMalen(liste, c); if (Date.now() - gesagt > 15000 && !blase.classList.contains('h5-quip')) blase.replaceChildren(h('span', {}, maxSatz(liste))); if (fokus) fokusTick(); return; }
-    rasterMalen(liste, c);
     const ohne = liste.filter(x => !x.z);
     inbox.hidden = !ohne.length;
-    inbox.replaceChildren(h('small', {}, L('Ohne Uhrzeit · ins Raster ziehen oder Max planen lassen', 'No time · drag into the grid or let Max plan')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
+    inbox.replaceChildren(h('small', {}, L('To-dos ohne Uhrzeit · ins Raster ziehen oder „Planen“', 'To-dos without time · drag into the grid or “Plan”')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const el = h('div', { class: 'hp-it' + (x.ok ? ' ok' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } }, x.eigen ? haken(x) : h('span', { class: 'hp-dot' }), h('span', { class: 'hp-et' }, h('b', {}, x.t), x.sub ? h('small', {}, x.sub) : null), h('span', { class: 'hp-dur' }, dauerTxt(x.k === 'lernen' ? c.block : (x.d || 30))), aktionen(x, laeuft));
       ziehbar(el, x); return el; }));
+    if (!gross) { miniMalen(liste, c); listeMalen(liste, mBox); if (Date.now() - gesagt > 15000 && !blase.classList.contains('h5-quip')) blase.replaceChildren(h('span', {}, maxSatz(liste))); if (fokus) fokusTick(); return; }
+    inbox.hidden = true; listeMalen(liste, vList);
+    rasterMalen(liste, c);
     // Kennzahlen
     const zaehl = liste.filter(x => x.k !== 'vl'), ok = zaehl.filter(x => x.ok).length, gesamt = zaehl.length, vlN = liste.filter(x => x.k === 'vl').length;
     const frei = sel >= heute ? luecken(sel, liste).reduce((s, [a, b]) => s + b - a, 0) : 0;

@@ -122,8 +122,8 @@ const CSS = `
 .sck-q{position:absolute;left:58%;top:30%;display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;background:#ffd23f;color:#3b1600;border:3px solid #1e2b24;font:900 20px/1 var(--sans);animation:sckq 2.4s ease-in-out infinite}
 @keyframes sckq{50%{transform:translateY(-6px) rotate(8deg)}}
 .sck-prof{position:absolute;left:-14%;bottom:-12%;width:40%}
-.sck-lauf{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#fef3c7;color:#92400e;font:800 12px/1 var(--sans)}
-.sck-lauf i{width:8px;height:8px;border-radius:50%;background:#f59e0b;animation:sckp 1.2s ease-in-out infinite alternate}
+.sck-lauf{position:absolute;right:16px;top:16px;display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);font:700 12.5px/1 var(--sans);box-shadow:0 4px 12px -8px rgba(15,23,42,.35)}
+.sck-lauf i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:sckp 1.2s ease-in-out infinite alternate}
 @keyframes sckp{to{opacity:.3}}
 @media (max-width:820px){.sck{grid-template-columns:1fr;padding:22px 18px;gap:18px}.sck-vis{order:-1;width:min(70%,240px)}.sck-go{width:100%;justify-content:center}.sck-lauf{position:static;justify-self:start}}
 `;
