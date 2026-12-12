@@ -49,6 +49,7 @@ html:root body .h5 .hp-hello .h5-sp .q-r{display:flex;flex-wrap:wrap;gap:6px;mar
 .hp-vk{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px 12px;border-bottom:1px solid var(--hl)}
 .hp-vk .hp-wk{justify-items:start;grid-auto-flow:column;align-items:center;gap:14px}
 .hp.klein{height:100%;box-sizing:border-box}
+.hp,.hp-mini{grid-template-columns:minmax(0,1fr)}.hp-mini,.hp-voll{min-width:0}
 .hp-mini[hidden],.hp-voll[hidden],.hp-inbox[hidden]{display:none!important}
 .hp-mini{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:16px;padding:20px 22px 18px;height:100%;box-sizing:border-box}
 .hp-ms{position:relative;height:280px;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:4px 14px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
