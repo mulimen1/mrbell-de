@@ -400,7 +400,7 @@ export async function mountApp(parts) {
   if (a === 'tools') return page('tools:' + (b || ''), L('Excel-Tools', 'Excel tools'), async root => { const { render } = await import('./views/tools.js'); return render(root, { sub: b || '' }); });
   if (a === 'excel') return page('excel:' + (b || ''), L('Excel-Vorlagen & Trainer', 'Excel templates & trainer'), async root => { const { render } = await import('./views/excel.js'); return render(root, { arg: b || '' }); });
   if (a === 'eigenes') return page('eigenes', L('Dein Skript', 'Your slides'), async root => { const G = await import('./gastflow.js'); return G.renderEigenes(root); });
-  if (a === 'klausuren') return page('klausuren', b === 'probe' ? L('Probeklausuren', 'Practice exams') : L('Meine Klausuren', 'My exams'), async root => { const { render } = await import('./views/klausuren.js'); return render(root, { tab: b === 'probe' ? 'probe' : '' }); });
+  if (a === 'klausuren') return page(b === 'probe' ? 'klausuren-probe' : 'klausuren', b === 'probe' ? L('Probeklausuren', 'Practice exams') : L('Meine Klausuren', 'My exams'), async root => { const { render } = await import('./views/klausuren.js'); return render(root, { tab: b === 'probe' ? 'probe' : '' }); });
   if (a === 'bibliothek') return page('bibliothek', L('Bibliothek', 'Library'), async root => { const { render } = await import('./views/bibliothek.js'); return render(root, { tab: b || '' }); });
   // Tutor-Raum: die Startseite. Wer von woanders kommt, dem fliegt Max von unten rechts entgegen.
   if (!a || (a === 'me' && !b)) { location.replace('#/app/tutor'); return; }

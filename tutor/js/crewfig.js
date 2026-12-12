@@ -38,7 +38,7 @@ export const SPRUCH = {
   sam: ['Disrupt mich doch.', 'Mein Pitch: ich gewinne.', 'Fail fast – du zuerst.'],
   mia: ['Ich vermarkte meinen Sieg schon mal.', 'Zielgruppe: Verlierer. Also du.', 'Brand Awareness: Mia gewinnt.'],
   fiona: ['Mein Return on Duell: 100 %.', 'Kapitalwert deiner Chancen: negativ.', 'Ich diversifiziere. Du verlierst.'],
-  stefan: ['Paragraf 1: Ich gewinne.', 'Das ist steuerlich nicht absetzbar.', 'Fristgerecht verloren. Du.'],
+  stefan: ['Betriebsprüfung läuft. Du fällst durch.', 'Deine Chancen schreib ich ab – linear auf null.', 'Ich find jede Lücke. Deine sind riesig.', 'Paragraf 1: Ich gewinne. Paragraf 2: siehe Paragraf 1.', 'Ich hab Finanzbeamte weinen sehen. Du bist als Nächstes dran.'],
   vince: ['Angebot und Nachfrage: ich biete Niederlagen.', 'Ceteris paribus gewinne ich.', 'Grenznutzen deines Versuchs: null.']
 };
 

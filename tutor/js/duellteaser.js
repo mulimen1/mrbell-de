@@ -310,5 +310,6 @@ export function schachKompakt() {
         h('a', { class: 'skk-go gr', href: '#/app/schach/freund' }, L('Kommilitonen', 'Classmates')))),
     vis,
     h('span', { class: 'skk-pf', 'aria-hidden': 'true', html: ico('right') }));
+  try { new ResizeObserver(([e]) => { const W = e.contentRect.width, H = e.contentRect.height; if (!W || !H || !el.closest('.h5-rechts')) return; const hoch = H > 240, z = Math.max(.76, Math.min(1.45, (H - 30) / 176, (W - 58 - 12 - (hoch ? 260 : 280)) / 160)); el.style.setProperty('--z', z.toFixed(3)); el.classList.toggle('hoch', hoch); }).observe(el); } catch (e) {}
   return el;
 }

@@ -51,6 +51,10 @@ export function earnLos(score = 3, quelle = 'tag') {
   const st = ls.get(LOS, {}) || {}, k = quelle === 'freund' ? 'lastF' : quelle === 'schach' ? 'lastS' : 'last'; if (st[k] === dkey()) return false;
   st[k] = dkey(); st.n = (st.n || 0) + 1; st.q = (st.q || []).concat(Math.max(1, Math.min(5, score))); ls.set(LOS, st); tr('Los bekommen'); dispatchEvent(new Event('bm:los')); return true;
 }
+// Level-Aufstieg (level.js): Drehs ohne Tagesgrenze
+export function giveLos(n = 1, score = 3) {
+  const st = ls.get(LOS, {}) || {}; st.n = (st.n || 0) + n; st.q = (st.q || []).concat(Array.from({ length: n }, () => Math.max(1, Math.min(5, score)))); ls.set(LOS, st); tr('Los bekommen', 'Level'); dispatchEvent(new Event('bm:los'));
+}
 const nextScore = () => { const st = ls.get(LOS, {}) || {}; return (st.q && st.q.length) ? Math.max(...st.q) : 3; };
 function useLos() { const st = ls.get(LOS, {}) || {}; st.n = Math.max(0, (st.n || 0) - 1); const q = st.q || []; if (q.length) q.splice(q.indexOf(Math.max(...q)), 1); st.q = q; ls.set(LOS, st); dispatchEvent(new Event('bm:los')); }
 export function grant(slot, id) {
@@ -110,7 +114,7 @@ export async function openAutomat() {
     btn.replaceChildren(h('span', { html: ico('spark') }), n ? L('Drehen', 'Spin') : L('Kein Dreh offen', 'No spin left'));
     note.textContent = !win.length ? L('Du hast schon alles gewonnen. Neue Accessoires kommen bald.', 'You’ve won everything. New items are coming soon.')
       : n ? L('Je mehr du im Duell richtig hattest, desto seltener das Accessoire.', 'The more you got right in the duel, the rarer the item.')
-      : losToday() ? L('Morgen wartet ein neuer Herausforderer im Tagesduell.', 'A new challenger awaits in tomorrow’s daily duel.') : L('Gewinne das Tagesduell – dann darfst du drehen.', 'Win the daily duel to spin.');
+      : L('Drehs bekommst du für gewonnene Tagesduelle und Schachpartien – und bei jedem Level-Aufstieg.', 'You get spins for winning daily duels and chess games – and every time you level up.');
   };
   paint();
 

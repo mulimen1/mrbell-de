@@ -51,7 +51,7 @@ html:root body .h5 .hp-hello .h5-sp .q-r{display:flex;flex-wrap:wrap;gap:6px;mar
 .hp.klein{height:100%;box-sizing:border-box}
 .hp,.hp-mini{grid-template-columns:minmax(0,1fr)}.hp-mini,.hp-voll{min-width:0}
 .hp-mini[hidden],.hp-voll[hidden],.hp-inbox[hidden]{display:none!important}
-.hp-mini{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:16px;padding:20px 22px 18px;height:100%;box-sizing:border-box}
+.hp-mini{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;padding:20px 22px 18px;height:100%;box-sizing:border-box}
 .hp-ms{position:relative;height:280px;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:4px 14px;display:flex;flex-direction:column;gap:2px;scrollbar-width:thin}
 .hp-td{--c:#059669;position:relative;display:grid;grid-template-columns:46px 24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;border-radius:12px;transition:background .15s}
 .hp-td:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
@@ -75,7 +75,7 @@ html:root body .h5 .hp-hello .h5-sp .q-r{display:flex;flex-wrap:wrap;gap:6px;mar
 
 .hp-madd{all:unset;cursor:pointer;flex:none;padding:6px 11px;border-radius:8px;background:var(--ink);color:var(--panel);font:700 12.5px/1 var(--sans)}.hp-madd:hover{opacity:.88}
 .hp-min{padding-right:5px!important}
-.hp-mini{grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:12px!important}
+.hp-mini{grid-template-rows:auto minmax(0,1fr) auto!important;gap:12px!important}
 .hp-mini .hp-mf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .hp-mini .hp-mp{justify-content:center;height:44px;font-size:14.5px}.hp-mini .hp-mo{height:44px;box-sizing:border-box}.hp-mini .hp-min{height:44px}
 .hp-mtw{display:flex;align-items:center;padding-top:18px}.hp-mtw > .hp-mtr{flex:1;margin-top:0}
@@ -261,6 +261,43 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 @media (min-width:1001px){.hp.klein{grid-template-rows:minmax(0,1fr)}.hp.klein .hp-ms{height:auto!important;min-height:0}.hp.klein .hp-mini{height:100%;min-height:0}}
 .hp-md[hidden]{display:none!important}
 .hp-afg{display:none!important}
+/* To-dos als Tabelle (Ben 12.12.: „wie eine richtige Tabelle, professionell“) */
+.hp-lst:not(:empty){gap:0;border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:16px;overflow:hidden;overflow:clip;background:var(--panel);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.hp-lst .hp-th,.hp-lst .hp-td{grid-template-columns:58px 26px minmax(0,1fr) 66px auto;gap:10px}
+.hp-lst .hp-th{display:grid;align-items:center;padding:9px 14px 8px;background:color-mix(in srgb,var(--ink) 3.5%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent);font:750 10.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.hp-lst .hp-th > span:first-child{text-align:right}
+.hp-lst .hp-td{padding:11px 14px;border-radius:0;min-height:58px;box-sizing:border-box}
+.hp-lst .hp-td + .hp-td,.hp-lst .hp-tdt + .hp-td{border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.hp-lst .hp-td::before{content:none!important}
+.hp-lst .hp-td:hover{background:color-mix(in srgb,var(--a1) 5%,var(--panel))}
+.hp-lst .hp-td::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.85}
+.hp-lst .hp-td.vl::after,.hp-lst .hp-td.ok::after{opacity:.25}
+.hp-lst .hp-tdt{margin:0;padding:8px 14px;background:color-mix(in srgb,var(--ink) 2.5%,var(--panel));border-top:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-bottom:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.hp-lst .hp-tdz,.hp-lst .hp-tdzb{justify-self:end;text-align:right}
+.hp-tdd{justify-self:start;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--ink) 5%,transparent);font:700 11.5px/1 var(--sans);color:var(--ink2,var(--ink));font-variant-numeric:tabular-nums;white-space:nowrap}
+.hp-lst .hp-td.ok .hp-tdd{opacity:.5}
+.hp-lst .hp-et{gap:3px}.hp-lst .hp-et b{font-size:14.5px}.hp-lst .hp-et small{font-size:12px}
+.hp-lst .hp-ea{justify-self:end}
+@media (max-width:760px){.hp-lst .hp-th,.hp-lst .hp-td{grid-template-columns:46px 22px minmax(0,1fr) auto;gap:8px;padding-left:10px;padding-right:10px}.hp-lst .hp-th > span:nth-child(4),.hp-tdd{display:none}}
+.hp-xp{position:fixed;z-index:9990;pointer-events:none;transform:translate(-50%,-120%);padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font:850 12.5px/1 var(--sans);box-shadow:0 10px 20px -10px #1d4ed8;animation:hpXp 1.2s ease forwards}
+@keyframes hpXp{0%{opacity:0;margin-top:6px}15%{opacity:1;margin-top:0}75%{opacity:1}100%{opacity:0;margin-top:-26px}}
+.hp-tdzb{all:unset;cursor:pointer;box-sizing:border-box;justify-self:end;padding:4px 6px;border-radius:7px;font:650 12.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);transition:background .15s}
+.hp-tdzb.leer{font:700 11px/1 var(--sans);color:var(--a2);opacity:0;transition:opacity .15s,background .15s}
+.hp-td:hover .hp-tdzb.leer,.hp-tdzb:focus-visible{opacity:1}
+.hp-tdzb:hover{background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.hp-tdzs{width:64px;font:650 12px/1 var(--sans);padding:3px;border-radius:7px;border:1.5px solid var(--a2);background:var(--panel);color:var(--ink)}
+.hp-pw.erk{animation:hpErk .7s ease}
+@keyframes hpErk{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 25%,var(--panel))}100%{box-shadow:0 0 0 8px transparent}}
+.hp-ideen{display:grid;gap:8px;margin:4px 0 8px}.hp-ideen[hidden]{display:none}
+.hp-idt{font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-left:4px}
+.hp-idg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.hp-id{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-width:0;padding:9px 10px;border-radius:14px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);transition:transform .15s,box-shadow .15s,border-color .15s}
+.hp-id:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c2) 40%,transparent);box-shadow:0 12px 22px -16px var(--c2)}
+.hp-idi{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:11px;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}.hp-idi .ico{width:17px;height:17px;color:#fff}
+.hp-idx{display:grid;gap:2px;min-width:0;flex:1}.hp-idx b{font:750 13px/1.2 var(--sans);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hp-idx small{font:600 11.5px/1 var(--sans);color:var(--mute)}
+.hp-idp{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:8px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}.hp-idp .ico{width:13px;height:13px}
+.hp-id:hover .hp-idp{background:var(--c2);color:#fff}
+@media (max-width:520px){.hp-idg{grid-template-columns:1fr}}
 @media (min-width:1001px){.room.mit-plan .hp.gross .hp-vk{padding-right:200px}}
 .hp-lst{display:flex;flex-direction:column;gap:2px}
 .hp-ms > .hp-af{flex:none;margin:8px 0 6px}
@@ -334,7 +371,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   css();
   const LN = () => info.lernen || null, KL = () => info.klausur || null;
   const heute = dk();
-  let sel = heute, wo = 0, neuId = null, cfgOffen = false, gesagt = 0, ziehId = null, popId = null;
+  let sel = heute, wo = 0, neuId = null, cfgOffen = false, gesagt = 0, ziehId = null, popId = null, klickXY = null;
   const card = h('section', { class: 'hp', 'aria-label': L('Dein Tag', 'Your day') });
   const maxF = h('span', { class: 'h5-maxf' }); face(maxF, { follow: true });
   const pulse = (m, ms = 1300) => { try { maxF.__face.pulse(m, ms); } catch (e) {} };
@@ -361,11 +398,11 @@ export function heutePlan({ name = '', info = {} } = {}) {
     if (d === heute && c.duell && F) { let g = null; try { g = F.tagesGegner(); } catch (e) {} if (g) out.push({ id: '@duell', k: 'duell', t: L(`Tagesduell gegen ${g.n}`, `Daily duel vs ${g.n}`), sub: L('3 Runden · Sieg = 1 Dreh', '3 rounds · win = 1 spin'), ok: !!F.heuteGespielt(), go: () => F.openTagesquiz(), los: L('Annehmen', 'Accept'), z: az.duell, d: 15 }); }
     return out;
   };
-  const alleVon = d => [...autos(d), ...eintraege(d).map(x => Object.assign(x, { eigen: 1 }))];
+  const alleVon = d => [...autos(d), ...eintraege(d).map(x => Object.assign(x, { eigen: 1 }, x.href ? { go: () => { location.hash = x.href; }, los: L('Los', 'Go') } : {}))];
 
-  function hinzu(t, z, d, k = 'aufgabe') {
+  function hinzu(t, z, d, k = 'aufgabe', href = '') {
     t = String(t || '').trim().slice(0, 140); if (!t) return null;
-    const l = eintraege(sel); const x = { id: uid(), t, k, ok: 0, d: +d || (k === 'datei' ? 60 : 30) }; if (z && minVon(z) != null) x.z = z;
+    const l = eintraege(sel); const x = { id: uid(), t, k, ok: 0, d: +d || (k === 'datei' ? 60 : 30) }; if (z && minVon(z) != null) x.z = z; if (href) x.href = href;
     l.push(x); setze(sel, l); neuId = x.id; malen(); spur('Heute-Plan', 'Eintrag ' + k); return x;
   }
   const zeitSetzen = (x, z) => { if (x.eigen) { const l = eintraege(sel), y = l.find(q => q.id === x.id); if (!y) return; if (z) y.z = z; else delete y.z; setze(sel, l); } else if (x.k !== 'vl') setAutoZ(sel, x.k, z); neuId = x.id; malen(); };
@@ -422,12 +459,24 @@ export function heutePlan({ name = '', info = {} } = {}) {
   // Rechte Spalte
   // Große To-do-Eingabe (Ben 12.12.: „sieht zu billig aus“ → wie Things/Todoist): Plus, Text, „Wann?“ und Dauer als Pillen, Enter = rein
   const ZEITEN = [['', L('Max plant', 'Max plans')], ...Array.from({ length: 61 }, (_, k) => 7 * 60 + k * 15).map(m => [hm(m), hm(m) + L(' Uhr', '')])];
+  function parseTodo(txt) {
+    let t = ' ' + String(txt || '') + ' ', zz = null, dd = null;
+    const mz = t.match(/\s(?:um|ab|gegen)?\s*([01]?\d|2[0-3])(?:[:.]([0-5]\d))?\s*uhr\b/i) || t.match(/\s(?:um|ab|gegen)?\s*([01]?\d|2[0-3])[:.]([0-5]\d)(?=\s)/);
+    if (mz) { zz = String(mz[1]).padStart(2, '0') + ':' + (mz[2] || '00'); t = t.replace(mz[0], ' '); }
+    const md = t.match(/\s(\d{1,3})\s*(?:min(?:uten|\.)?|m)(?=[\s.,!]|$)/i), mh = t.match(/\s(\d(?:[.,]\d)?)\s*(?:std\.?|stunden?|h)(?=[\s.,!]|$)/i);
+    if (md) { dd = Math.max(5, Math.min(480, +md[1])); t = t.replace(md[0], ' '); } else if (mh) { dd = Math.round(parseFloat(mh[1].replace(',', '.')) * 60); t = t.replace(mh[0], ' '); }
+    return { t: t.replace(/\s+/g, ' ').replace(/\s(um|ab|für|fuer)\s*$/i, '').trim(), z: zz, d: dd };
+  }
+  const BEISPIELE = [L('Neues To-do …', 'New to-do …'), L('z. B. Übungsblatt 3 um 14 Uhr', 'e.g. Problem set 3 at 2 pm'), L('z. B. Mail an Prof 15 min', 'e.g. Email the prof 15 min'), L('z. B. Kapitel 4 lesen 1,5 Std.', 'e.g. Read chapter 4 1.5 h')];
   function addFeld(ph) {
     const t = h('input', { type: 'text', placeholder: ph, maxlength: '140', 'aria-label': L('Neues To-do', 'New to-do') });
     const z = h('select', { class: 'hp-pill', 'aria-label': L('Uhrzeit', 'Time'), title: L('Uhrzeit – „Max plant“ heißt: Max sucht eine Lücke', 'Time – “Max plans” means Max finds a slot') }, ZEITEN.map(([v, n]) => h('option', { value: v }, n)));
     const d = h('select', { class: 'hp-pill', 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
-    const los = () => { const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
+    const erk = () => { const r = parseTodo(t.value); [[z, r.z], [d, r.d]].forEach(([sel0, v]) => { if (v == null) return; const vs = String(v); if (![...sel0.options].some(o => o.value === vs)) sel0.append(h('option', { value: vs }, sel0 === z ? vs + L(' Uhr', '') : dauerTxt(+vs))); if (sel0.value !== vs) { sel0.value = vs; const pw = sel0.closest('.hp-pw'); if (pw) { pw.classList.remove('erk'); void pw.offsetWidth; pw.classList.add('erk'); } } }); return r; };
+    t.addEventListener('input', erk);
+    const los = () => { const r = erk(); if (r.t !== t.value.trim() && r.t) t.value = r.t; const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
     t.addEventListener('keydown', e => { if (e.key === 'Enter') los(); });
+    { let bi = 0; const dreh = setInterval(() => { if (!t.isConnected) { if (card.isConnected) return; clearInterval(dreh); return; } if (t.value || document.activeElement === t || document.hidden) return; bi = (bi + 1) % BEISPIELE.length; t.placeholder = BEISPIELE[bi]; }, 3800); }
     const anh = h('button', { class: 'hp-afd', type: 'button', 'aria-label': L('Skript oder Notizen anhängen', 'Attach slides or notes'), title: L('Skript oder Notizen anhängen – oder einfach hier reinziehen', 'Attach slides or notes – or just drop them here'), html: ico('upload'), onclick: () => datei.click() });
     const el = h('div', { class: 'hp-af', 'data-drop': L('Loslassen – Max macht daraus eine Aufgabe', 'Drop it – Max turns it into a task'), onclick: e => { if (e.target === el) t.focus(); } }, h('button', { class: 'hp-afp', type: 'button', 'aria-label': L('Hinzufügen', 'Add'), html: ico('plus'), onclick: los }), t, h('span', { class: 'hp-afo' }, anh, h('span', { class: 'hp-pw' }, h('span', { html: ico('clock') }), z), h('span', { class: 'hp-pw kurz' }, d)), h('button', { class: 'hp-afg', type: 'button', onclick: los }, L('Hinzufügen', 'Add')));
     // Dateien direkt ins Eingabefeld ziehen (Ben 12.12.: „per Drag and Drop anbieten“) – Aufgabe + Upload wie unten im großen Tagesplan
@@ -456,13 +505,16 @@ export function heutePlan({ name = '', info = {} } = {}) {
     h('div', { class: 'hp-row' }, lk('right', L('Offenes auf morgen schieben', 'Move open tasks to tomorrow'), aufMorgen), lk('download', L('Tag in meinen Kalender', 'Add day to my calendar'), () => icsTag(sel, alleVon(sel)), '.ics'), h('div', { class: 'hp-sep' }), spLink));
 
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
-  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel));
+  const lvSlot = h('div', { class: 'hp-lvl' });   // Level, Automat, Umkleide, Max/Marie (level.js, Ben 12.12.: Variante A)
+  import('./level.js').then(m => lvSlot.replaceChildren(m.levelLeiste())).catch(() => {});
+  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, titel, lvSlot));
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
   const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
   const mini = h('div', { class: 'hp-mini' });
   const calEl = h('div', { class: 'hp-cal' }, h('div', { class: 'hp-calh' }, h('b', {}, L('Tagesplan', 'Day plan')), h('small', {}, L('To-dos hierher ziehen · Klick in eine Uhrzeit = neues To-do', 'Drag to-dos here · click a time = new to-do'))), raster);
-  const mBox = h('div', { class: 'hp-ms' }), mLst = h('div', { class: 'hp-lst' });   // kleine Ansicht: dasselbe Raster senkrecht in einer Scrollbox (Ben 12.12.: Kalender immer Hochformat)
+  const mBox = h('div', { class: 'hp-ms' }), mLst = h('div', { class: 'hp-lst' });
+  { const taste = e => { if (!card.isConnected) return removeEventListener('keydown', taste); if (e.key !== 'n' && e.key !== 'N' || e.metaKey || e.ctrlKey || e.altKey) return; const a = document.activeElement; if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable) || document.querySelector('.modal-bg,.lvp-bg,.lo-bg')) return; const inp = card.querySelector((gross ? '.hp-voll' : '.hp-mini') + ' .hp-af input'); if (inp) { e.preventDefault(); inp.focus(); inp.scrollIntoView({ block: 'nearest' }); } }; addEventListener('keydown', taste); }   // kleine Ansicht: dasselbe Raster senkrecht in einer Scrollbox (Ben 12.12.: Kalender immer Hochformat)
   const voll = h('div', { class: 'hp-voll' }, h('div', { class: 'hp-vk' }, wk, zu), meta, cfgEl, h('div', { class: 'hp-body' }, side, calEl));
   card.append(konf, mini, voll);
 
@@ -477,6 +529,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     y.ok = y.ok ? 0 : 1; if (fokus && fokus.id === y.id) { fokus = null; fokusSpeichern(); }
     setze(sel, l); neuId = null; popId = y.ok ? y.id : null; malen(); popId = null;
     if (!y.ok) return;
+    { const xy = klickXY; import('./level.js').then(m => { const n = m.todo(); if (n && xy) { const b = h('span', { class: 'hp-xp', style: { left: xy[0] + 'px', top: xy[1] + 'px' } }, `+${n} XP`); document.body.appendChild(b); setTimeout(() => b.remove(), 1300); } }).catch(() => {}); }
     try { import('./quizton.js').then(T => T.sfx('richtig')); } catch (e) {}
     const offen = alleVon(sel).filter(q => !q.ok && q.k !== 'vl').length;
     if (!offen) { konfetti(); sag(L(`Alles erledigt${name ? ', ' + name : ''}. Feierabend – morgen geht’s weiter.`, `All done${name ? ', ' + name : ''}. Time off.`), 'happy'); spur('Heute-Plan', 'Alles erledigt'); }
@@ -487,8 +540,16 @@ export function heutePlan({ name = '', info = {} } = {}) {
   const aktionen = (x, laeuft) => h('span', { class: 'hp-ea' },
     x.go && !x.ok ? h('button', { class: 'hp-go', type: 'button', onclick: e => { e.stopPropagation(); x.go(); } }, x.los || L('Los', 'Go'), h('span', { html: ico('right') })) : null,
     x.eigen && !x.ok ? h('button', { class: 'hp-ib' + (laeuft ? ' an' : ''), type: 'button', title: laeuft ? L('Fokus beenden', 'Stop focus') : L(`Fokus-Timer (${dauerTxt(x.d || 25)})`, 'Focus timer'), 'aria-label': laeuft ? L('Fokus beenden', 'Stop focus') : L('Fokus-Timer starten', 'Start focus timer'), onclick: e => { e.stopPropagation(); if (laeuft) { fokus = null; fokusSpeichern(); malen(); } else fokusStart(x); } }, h('span', { html: ico(laeuft ? 'x' : 'play') }), h('span', {}, laeuft ? uhr(fokus.end - Date.now()) : '')) : null,
+    x.eigen && !x.ok ? h('button', { class: 'hp-ib', type: 'button', title: L('Auf morgen schieben', 'Move to tomorrow'), 'aria-label': L('Auf morgen schieben', 'Move to tomorrow'), html: ico('calendar'), onclick: e => { e.stopPropagation(); aufMorgenEins(x); } }) : null,
     x.eigen ? h('button', { class: 'hp-ib', type: 'button', 'aria-label': L('Löschen', 'Delete'), title: L('Löschen', 'Delete'), html: ico('x'), onclick: e => { e.stopPropagation(); setze(sel, eintraege(sel).filter(q => q.id !== x.id)); malen(); } }) : null);
-  const haken = x => x.eigen ? h('button', { class: 'hp-ok' + (x.ok ? ' an' : '') + (x.id === popId ? ' pop' : ''), type: 'button', 'aria-label': x.ok ? L('Wieder öffnen', 'Reopen') : L('Erledigt', 'Done'), html: ico('check'), onclick: e => { e.stopPropagation(); abhaken(x); } }) : x.ok && x.k !== 'vl' ? h('span', { class: 'hp-ok an', html: ico('check') }) : null;
+  const aufMorgenEins = x => { const l = eintraege(sel), i = l.findIndex(q => q.id === x.id); if (i < 0) return; const [y] = l.splice(i, 1); delete y.z; y.ok = 0; setze(sel, l); const t2 = tag(sel, 1); setze(t2, [...eintraege(t2), y]); malen(); sag(L(`„${y.t}“ steht jetzt morgen drin.`, `“${y.t}” moved to tomorrow.`), 'smug', true); };
+  // Uhrzeit direkt in der Liste ändern: Klick auf die Zeit
+  const zeitWahl = (zel, x) => { const s0 = h('select', { class: 'hp-tdzs', 'aria-label': L('Uhrzeit', 'Time') }, ZEITEN.map(([v, n]) => h('option', { value: v, selected: (x.z || '') === v }, v ? v : L('ohne', 'none')))); if (x.z && !ZEITEN.some(([v]) => v === x.z)) s0.prepend(h('option', { value: x.z, selected: true }, x.z));
+    let fertig = false; const ende = v => { if (fertig) return; fertig = true; if (v !== undefined && v !== (x.z || '')) zeitSetzen(x, v); else malen(); };
+    s0.addEventListener('change', () => ende(s0.value)); s0.addEventListener('blur', () => ende()); s0.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') ende(); });
+    ['click', 'mousedown'].forEach(t => s0.addEventListener(t, e => e.stopPropagation()));
+    zel.replaceChildren(s0); s0.focus(); try { s0.showPicker && s0.showPicker(); } catch (e) {} };
+  const haken = x => x.eigen ? h('button', { class: 'hp-ok' + (x.ok ? ' an' : '') + (x.id === popId ? ' pop' : ''), type: 'button', 'aria-label': x.ok ? L('Wieder öffnen', 'Reopen') : L('Erledigt', 'Done'), html: ico('check'), onclick: e => { e.stopPropagation(); klickXY = [e.clientX, e.clientY]; abhaken(x); } }) : x.ok && x.k !== 'vl' ? h('span', { class: 'hp-ok an', html: ico('check') }) : null;
   // Doppelklick auf ein eigenes To-do = umbenennen (Enter speichert, Esc bricht ab)
   const umbenennen = (b, x) => {
     const row = b.closest('.hp-td'); if (row) row.draggable = false;
@@ -562,7 +623,23 @@ export function heutePlan({ name = '', info = {} } = {}) {
 
   // Kleine Ansicht: ein Tag quer als Zeitleiste (Stunden, Blöcke, Jetzt), darunter Schnell-Eingabe
   const miniF = addFeld(L('Neues To-do …', 'New to-do …'));
-  mBox.append(mLst, miniF.el);
+  // Lerntools als Vorschläge, solange kaum eigene To-dos drinstehen (Ben 12.12.): Klick = To-do mit „Los“
+  const mIdeen = h('div', { class: 'hp-ideen' });
+  mBox.append(mLst, miniF.el, mIdeen);
+  const IDEEN = [
+    { t: L('Karteikarten wiederholen', 'Review flashcards'), k: L('Karteikarten', 'Flashcards'), d: 20, i: 'cards', c1: '#2dd4bf', c2: '#0f766e', href: '#/app/ueben/karten' },
+    { t: L('Quiz: 10 Klausurfragen', 'Quiz: 10 exam questions'), k: L('Quiz', 'Quiz'), d: 15, i: 'quiz', c1: '#fb7185', c2: '#be123c', href: '#/app/ueben/quiz' },
+    { t: L('Probeklausur schreiben', 'Write a practice exam'), k: L('Probeklausur', 'Practice exam'), d: 90, i: 'exam', c1: '#f39b52', c2: '#d9601c', href: '#/app/klausuren/probe' },
+    { t: L('Lernzettel bauen', 'Build a cheat sheet'), k: L('Lernzettel', 'Cheat sheet'), d: 30, i: 'note', c1: '#f7c948', c2: '#b7791f', href: '#/app/ueben/zettel' }];
+  function ideenMalen(liste) {
+    const eigene = liste.filter(x => x.eigen && !x.ok), schon = new Set(liste.map(x => x.t));
+    const frei = IDEEN.filter(x => !schon.has(x.t));
+    if (sel < heute || eigene.length >= 2 || !frei.length) { mIdeen.replaceChildren(); mIdeen.hidden = true; return; }
+    mIdeen.hidden = false;
+    mIdeen.replaceChildren(h('small', { class: 'hp-idt' }, L('Ideen für heute – ein Klick, steht drin', 'Ideas for today – one click to add')),
+      h('div', { class: 'hp-idg' }, frei.slice(0, 4).map(x => h('button', { class: 'hp-id', type: 'button', style: { '--c1': x.c1, '--c2': x.c2 }, onclick: () => { const n = hinzu(x.t, '', x.d, 'aufgabe', x.href); if (n) sag(L(`„${x.t}“ steht drin – mit „Los“ geht’s direkt hin.`, `“${x.t}” added.`), 'happy', true); } },
+        h('span', { class: 'hp-idi', html: ico(x.i) }), h('span', { class: 'hp-idx' }, h('b', {}, x.k), h('small', {}, dauerTxt(x.d))), h('span', { class: 'hp-idp', html: ico('plus') })))));
+  }
   // „Als Nächstes“ in der kleinen Ansicht: nächster Termin/Block mit Uhrzeit, sonst die erste offene Aufgabe
   function naechst(liste) {
     const n = sel === heute ? jetztMin() : -1;
@@ -584,14 +661,16 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const mitZ = liste.filter(x => x.z).sort((a, b) => minVon(a.z) - minVon(b.z)), ohne = liste.filter(x => !x.z);
     const zeile = x => { const a = ART[x.k] || ART.aufgabe, st = x.z ? minVon(x.z) : null, d = x.k === 'lernen' ? c.block : (x.d || 30), laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const jetztDran = st != null && sel === heute && st <= n && n < st + d && !x.ok;
-      if (x.k === 'vl') return h('div', { class: 'hp-td vl' + (x.vorbeiVl ? ' vorbei' : ''), style: { '--c': a.c } }, h('span', { class: 'hp-tdz' }, x.z), h('span', { class: 'hp-tdv', html: ico('school') }), h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, x.sub)));
+      if (x.k === 'vl') return h('div', { class: 'hp-td vl' + (x.vorbeiVl ? ' vorbei' : ''), style: { '--c': a.c } }, h('span', { class: 'hp-tdz' }, x.z), h('span', { class: 'hp-tdv', html: ico('school') }), h('span', { class: 'hp-et' }, h('b', {}, x.t), h('small', {}, x.sub)), h('span', { class: 'hp-tdd' }, dauerTxt(d)), h('span'));
       const el = h('div', { class: 'hp-td' + (x.ok ? ' ok' : '') + (jetztDran ? ' jetzt' : '') + (laeuft ? ' laeuft' : '') + (x.id === neuId ? ' neu' : '') + (x.id === popId ? ' pop' : ''), style: { '--c': a.c } },
-        h('span', { class: 'hp-tdz' + (st == null ? ' leer' : '') }, st == null ? '—' : x.z),
+        x.eigen && !x.ok ? h('button', { class: 'hp-tdz hp-tdzb' + (st == null ? ' leer' : ''), type: 'button', title: L('Uhrzeit ändern', 'Change time'), onclick: e => { e.stopPropagation(); zeitWahl(e.currentTarget, x); } }, st == null ? L('+ Zeit', '+ time') : x.z) : h('span', { class: 'hp-tdz' + (st == null ? ' leer' : '') }, st == null ? '—' : x.z),
         x.eigen ? haken(x) : x.ok ? h('span', { class: 'hp-ok an', html: ico('check') }) : h('span', { class: 'hp-tdi', html: ico(a.i) }),
-        h('span', { class: 'hp-et' }, x.eigen && !x.ok ? h('b', { class: 'hp-edit', title: L('Doppelklick zum Umbenennen', 'Double-click to rename'), ondblclick: e => { e.stopPropagation(); umbenennen(e.currentTarget, x); } }, x.t) : h('b', {}, x.t), h('small', {}, [st == null ? L('noch ohne Uhrzeit', 'no time yet') : `${x.z}–${hm(st + d)}`, dauerTxt(d), x.k === 'lernen' ? L('Lernplan', 'study plan') : x.k === 'duell' ? L('Tagesduell', 'daily duel') : x.k === 'datei' ? L('Skript', 'slides') : null].filter(Boolean).join(' · '))),
+        h('span', { class: 'hp-et' }, x.eigen && !x.ok ? h('b', { class: 'hp-edit', title: L('Doppelklick zum Umbenennen', 'Double-click to rename'), ondblclick: e => { e.stopPropagation(); umbenennen(e.currentTarget, x); } }, x.t) : h('b', {}, x.t), h('small', {}, [st == null ? null : `${x.z}–${hm(st + d)}`, x.k === 'lernen' ? L('Lernplan', 'study plan') : x.k === 'duell' ? L('Tagesduell', 'daily duel') : x.k === 'datei' ? L('Skript', 'slides') : x.href ? L('Lerntool', 'study tool') : L('Aufgabe', 'task')].filter(Boolean).join(' · '))),
+        h('span', { class: 'hp-tdd' }, dauerTxt(d)),
         aktionen(x, laeuft));
       ziehbar(el, x); return el; };
-    box.replaceChildren(...(liste.length ? [...mitZ.map(zeile), ohne.length && mitZ.length ? h('div', { class: 'hp-tdt' }, L('Noch ohne Uhrzeit', 'Not scheduled yet')) : null, ...ohne.map(zeile)].filter(Boolean)
+    const kopf = h('div', { class: 'hp-th', 'aria-hidden': 'true' }, h('span', {}, L('Zeit', 'Time')), h('span'), h('span', {}, L('Aufgabe', 'Task')), h('span', {}, L('Dauer', 'Length')), h('span'));
+    box.replaceChildren(...(liste.length ? [kopf, ...mitZ.map(zeile), ohne.length && mitZ.length ? h('div', { class: 'hp-tdt' }, L('Noch ohne Uhrzeit', 'Not scheduled yet')) : null, ...ohne.map(zeile)].filter(Boolean)
       : [h('div', { class: 'hp-tdleer' }, h('b', {}, L('Was steht heute an?', 'What’s on today?')), L('Schreib unten alles rein, was du heute erledigen willst – Übungsblatt, Kapitel, Mail an den Prof. Max macht daraus deinen Plan mit Uhrzeiten und Pausen.', 'Add everything you want to get done today. Max turns it into a plan with times and breaks.'))]));
   }
   function miniMalen(liste, c) {
@@ -643,7 +722,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const c = cfg(), [a1, a2] = ACC[c.farbe] || ACC.blau, klausur = KL(); card.style.setProperty('--a1', a1); card.style.setProperty('--a2', a2);
     const d = new Date(sel + 'T12:00');
     datum.replaceChildren(...(sel === heute ? [h('b', {}, L('Heute', 'Today')), ' · '] : []), d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long' }));
-    const nm = name ? ', ' + name : '';
+    const nm = name ? ', ' + name : document.documentElement.classList.contains('bm-guest') ? L(', Fremder', ', stranger') : '';   // Gast ohne Namen (Ben 12.12.)
     titel.textContent = sel === heute ? L(`Was steht heute an${nm}?`, `What’s on today${nm}?`) : sel === tag(heute, 1) ? L(`Was steht morgen an${nm}?`, `What’s on tomorrow${nm}?`) : L(`Was steht am ${d.toLocaleDateString(LOCALE, { weekday: 'long' })} an?`, `What’s on ${d.toLocaleDateString(LOCALE, { weekday: 'long' })}?`);
     gear.setAttribute('aria-expanded', String(cfgOffen)); cfgEl.hidden = !cfgOffen; if (cfgOffen) cfgMalen(); else cfgEl.replaceChildren();
     // Woche
@@ -663,7 +742,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     inbox.replaceChildren(h('small', {}, L('To-dos ohne Uhrzeit · ins Raster ziehen oder „Planen“', 'To-dos without time · drag into the grid or “Plan”')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const el = h('div', { class: 'hp-it' + (x.ok ? ' ok' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } }, x.eigen ? haken(x) : h('span', { class: 'hp-dot' }), h('span', { class: 'hp-et' }, h('b', {}, x.t), x.sub ? h('small', {}, x.sub) : null), h('span', { class: 'hp-dur' }, dauerTxt(x.k === 'lernen' ? c.block : (x.d || 30))), aktionen(x, laeuft));
       ziehbar(el, x); return el; }));
-    if (!gross) { miniMalen(liste, c); listeMalen(liste, mLst); if (fokus) fokusTick(); return; }
+    if (!gross) { miniMalen(liste, c); listeMalen(liste, mLst); ideenMalen(liste); if (fokus) fokusTick(); return; }
     inbox.hidden = true; listeMalen(liste, vLst);
     rasterMalen(liste, c);
     // Kennzahlen

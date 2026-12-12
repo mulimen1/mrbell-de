@@ -643,6 +643,7 @@ async function board(ctx, v) {
         body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Neues Duell', 'New duel'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }))] });
     else put({ eye: L(`Endstand ${sMe} : ${sOp} gegen ${opp.n}`, `Final ${sMe} : ${sOp} vs ${opp.n}`), title: win ? L('Wer traut sich ', 'Who dares the ') : lost ? L('Das schreit nach ', 'That calls for a ') : L('Gleichstand. ', 'Tied. '), accent: win ? L('an die Revanche?', 'rematch?') : lost ? L('Revanche.', 'rematch.') : L('Nochmal?', 'Again?'), quip, state: win ? 'happy' : lost ? 'sad' : 'smug', color: win ? '#16a34a' : lost ? '#dc2626' : '#5b3fc4',
       body: [h('div', { class: 'dx-tbtns' }, heroBtn(L('Revanche starten', 'Start rematch'), 'refresh', e => { e.currentTarget.disabled = true; rematch(v, opp && opp.n); }), h('a', { class: 'dx-go ghost', href: '#/app/trainer' }, L('Weiter üben', 'Practise')))] });
+    import('./level.js').then(m => m.spiel('du:' + v.code, win)).catch(() => {});
     if (win) { const loot = claimPrize(v.code); if (loot) act.prepend(loot); burst(wrap.querySelector('.dx-arena')); try { (await import('./util.js')).confetti({ n: 90 }); } catch (e) {} }
     track('Duell', win ? 'Gewonnen' : lost ? 'Verloren' : 'Unentschieden');
     return;

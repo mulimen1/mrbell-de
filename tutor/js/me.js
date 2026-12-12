@@ -77,6 +77,7 @@ setInterval(() => {
   if (document.visibilityState !== 'visible' || Date.now() - lastAct > 120e3 || !location.hash.startsWith('#/app')) return;
   const k = dayKey();
   updateMe(m => { m.akt[k] = (m.akt[k] || 0) + 1; const keys = Object.keys(m.akt).sort(); while (keys.length > 400) delete m.akt[keys.shift()]; }, { quiet: true });
+  import('./level.js').then(m => m.aktMin()).catch(() => {});
 }, 60e3);
 
 // ---------- Fächer ----------

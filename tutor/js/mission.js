@@ -101,13 +101,16 @@ export function heuteSeite() {
   try { oben.classList.toggle('cal-gross', sessionStorage.getItem('bm.hpGross') === '1'); } catch (e) {}
   box.append(kopf, planSlot, oben);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
-  const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
+  let istGast = true;
+  const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { if (istGast) { try { window.BM && window.BM.track('Heute: Konto erstellen'); } catch (x) {} return import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenloses Konto erstellen', 'Create a free account'), registerSub: L('Mit Google in zwei Klicks. Level, Drehs, To-dos und Fortschritt bleiben gespeichert – auf jedem Gerät.', 'Two clicks with Google. Level, spins, to-dos and progress stay saved – on every device.'), why: 'Heute-Ecke' })); } try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
   // Ohne Ticket: „Semesterticket jetzt sichern“ – mit Ticket: dieselbe glänzende Karte als „Deine Ticket-Vorteile“
-  onAccount(a => { const pro = !!(a && a.pro); tkBtn.classList.toggle('pro', pro); tkBtn.hidden = pro;   // mit Ticket nicht nochmal bewerben – oben rechts sonst zu voll
-    tkBtn.querySelector('.h5-tkt b').textContent = pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
-    tkBtn.querySelector('.h5-tkt small').textContent = pro ? L('Semesterticket aktiv · alles freigeschaltet', 'Semester ticket active · everything unlocked') : L('Alle Vorteile · nur 39 €', 'All perks · just €39'); });
-  import('./api.js').then(A => A.onCreations(c => { if (c.pro) return; const sm = tkBtn.querySelector('.h5-tkt small'); if (sm) sm.textContent = c.left ? L(`Heute ${c.left} von ${c.max} Erstellungen frei · Ticket 39 €`, `${c.left} of ${c.max} creations left today · ticket €39`) : L('Heute aufgebraucht · mit Ticket sofort weiter', 'Used up today · continue now with the ticket'); }));
+  onAccount(a => { const pro = !!(a && a.pro); istGast = !a; tkBtn.classList.toggle('pro', pro); tkBtn.classList.toggle('gast', istGast); tkBtn.hidden = pro;   // mit Ticket nicht nochmal bewerben – oben rechts sonst zu voll
+    tkBtn.querySelector('.h5-tki').innerHTML = ico(istGast ? 'user' : 'star');
+    // Gäste (Ben 12.12.): kein Ticket-Angebot, sondern „Kostenloses Konto erstellen“
+    tkBtn.querySelector('.h5-tkt b').textContent = istGast ? L('Kostenloses Konto erstellen', 'Create a free account') : pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
+    tkBtn.querySelector('.h5-tkt small').textContent = istGast ? L('Level, Drehs & To-dos sichern', 'Keep level, spins & to-dos') : pro ? L('Semesterticket aktiv · alles freigeschaltet', 'Semester ticket active · everything unlocked') : L('Alle Vorteile · nur 39 €', 'All perks · just €39'); });
+  import('./api.js').then(A => A.onCreations(c => { if (c.pro || istGast) return; const sm = tkBtn.querySelector('.h5-tkt small'); if (sm) sm.textContent = c.left ? L(`Heute ${c.left} von ${c.max} Erstellungen frei · Ticket 39 €`, `${c.left} of ${c.max} creations left today · ticket €39`) : L('Heute aufgebraucht · mit Ticket sofort weiter', 'Used up today · continue now with the ticket'); }));
   const los = () => import('./startwiz.js').then(m => m.oeffnen({ los: true }));
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();

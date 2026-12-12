@@ -62,3 +62,12 @@
 
 - Klassen-Kollision beachten: dock.css (Lexikon) nutzt .lx-l/.lx-r – das Lernen-Studio heißt deshalb .lxs-l/.lxs-r.
 - Max-Knöpfe (Weihnachten, Kleiderbügel) unten rechts: app.js prüft per Mausposition die Zone um Max + Knöpfe (html.fab-zeig); solange man darüber ist, bleiben sie sichtbar, auch wenn Max spricht (xm-off wird überstimmt).
+
+## BWL Max: Level & XP (Ben 12.12.2026, tutor/js/level.js)
+- XP in me.xp (mit Konto im Konto). Regeln an einer Stelle (REGEL): To-do abgehakt +10 (die ersten 3 überhaupt +25, max. 10/Tag), aktive Lernminute +2 (me.js Lernzeit-Takt, max. 120/Tag), etwas erstellt +40 (api.js bei Erfolg einer CREATE-Aktion), Tagesduell/Schach/Duell gespielt +30 (+20 Sieg; einmal je Spiel per key), Probeklausur fertig +60 (lib.js saveAkResult). Aufruf überall per import('./level.js').then(m => m.xp/todo/spiel/…).
+- Kurve: Level n → n+1 braucht 100 + 50·(n−1) XP. Belohnung je Level (nur was es wirklich gibt): Drehs am Automaten (los.js giveLos, ohne Tagesgrenze), alle 5 Level ein seltenes Accessoire (los.js RARE). Extra-Erstellungen oder Excel-Vorlagen als Belohnung gehen erst, wenn der Server (n8n) sie freigibt – vorher NICHT anzeigen.
+- Titel bewusst frech (Ahnungslos, Hörsaal-Tourist, …, BWL-Gott). Leiste auf Heute unter der Begrüßung (levelLeiste: Level-Ring + Balken → Level-Pfad, Automat mit Dreh-Zahl in Blau – kein Gelb, Umkleide, Umschalter Max/Marie = face.js setPersona). Aufstieg: Fenster mit Konfetti + „Jetzt drehen“.
+- Heute passt am Laptop auf einen Bildschirm (app.css Block „Heute auf einen Blick“): Reihe = clamp(400px, 100vh − 246px, 620px), rechts Tagesduell/Schach je halbe Höhe; die Bilder wachsen per ResizeObserver (--z) mit der Kartengröße.
+- Gäste: oben rechts „Kostenloses Konto erstellen“ statt Semesterticket (mission.js tkBtn), Begrüßung „Was steht heute an, Fremder?“.
+- To-dos: Tabelle (Kopf Zeit | Aufgabe | Dauer), Freitext erkennt „14 Uhr“, „14:30“, „45 min“, „1,5 Std.“, Klick auf die Zeit = Uhrzeit wählen, Kalender-Knopf = auf morgen, Taste N = neues To-do, „Ideen für heute“ (Lerntools als To-do mit „Los“) solange < 2 eigene To-dos.
+- Tagesduell-Fenster ist gold statt lila (fdt.js). Meine Klausuren/Probeklausuren haben getrennte Seiten-Schlüssel (app.js), sonst bleibt beim Reiterwechsel der alte Inhalt stehen.

@@ -120,6 +120,7 @@ async function askRaw(action, payload = {}, { signal, images, intern } = {}) {
   if (action === 'verify' && j.ok && j.fresh) { try { if (window.BM && window.BM.ok()) window.BM.track('Konto erstellt'); else fetch('/bm', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify({ ereignis: 'Konto erstellt', detail: '', seite: '/' }), keepalive: true, credentials: 'omit' }).catch(() => {}); } catch (x) {} }
   if (!j.ok && j.cap && j.cap.create) crBump(j.cap.max || 2);
   if (j.ok && CREATE.includes(action) && !(account && account.pro)) crBump();
+  if (j.ok && CREATE.includes(action)) import('./level.js').then(m => m.erstellt()).catch(() => {});
   if (!j.ok) throw Object.assign(new ApiError(j.error || 'error', j.message || L('Das hat nicht geklappt.', 'That didn’t work.')), { suggest: j.suggest || '' });
   // Inhaltsfilter: Max hat die Anfrage, das Bild oder das Material abgelehnt
   if (JSON.stringify(j).includes('[[GESPERRT]]')) throw new ApiError('blocked', L('Dabei helfe ich nicht. BWL Max ist zum Lernen da – sexuelle, beleidigende oder extremistische Inhalte verarbeite ich nicht.', 'I can’t help with that. BWL Max is for studying – I don’t process sexual, insulting or extremist content.'));

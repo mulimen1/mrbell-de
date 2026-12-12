@@ -777,6 +777,7 @@ async function spielAnsicht(ctx, cfg) {
 function verlaufEintrag(e) {
   const hst = sp.get(HIST, []) || [];
   if (hst.some(x => x.id === e.id)) return;
+  import('./level.js').then(m => m.spiel('sch:' + e.id, e.erg === 's')).catch(() => {});
   sp.set(HIST, [e, ...hst].slice(0, 60)); kontoSync();
 }
 const GRUND = {

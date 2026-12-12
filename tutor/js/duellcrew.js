@@ -9,6 +9,6 @@ export const CREW = {
   sam: { n: 'Startup-Sam', r: L('Gründer, drei Start-ups, ein Hoodie', 'Founder, three start-ups, one hoodie'), f: { p: 'max', style: 'undercut', hair: 'blond', head: 'cap', shirt: 'hoodie' } },
   mia: { n: 'Marketing-Mia', r: L('Marketing-Managerin', 'Marketing manager'), f: { p: 'marie', style: 'mlocken', hair: 'c-f08bc4', eyes: 'herz', face: 'creolen' } },
   fiona: { n: 'Finanz-Fiona', r: L('Investment-Analystin', 'Investment analyst'), f: { p: 'marie', style: 'mlang', hair: 'c-e2b36a', eyes: 'cateye', neck: 'kette', top: 'kobalt' } },
-  stefan: { n: 'Steuer-Stefan', r: L('Steuerberater', 'Tax advisor'), f: { p: 'max', style: 'seitenscheitel', hair: 'dunkelblond', eyes: 'brille', neck: 'krawatte-streifen', shirt: 'anzug' } },
+  stefan: { n: 'Steuer-Stefan', r: L('Steuerhai – findet jede Lücke, auch deine', 'Tax shark – finds every loophole, including yours'), f: { p: 'max', style: 'seitenscheitel', hair: 'dunkelblond', eyes: 'brille', neck: 'krawatte-streifen', shirt: 'anzug' } },
   vince: { n: 'VWL-Vince', r: L('Volkswirt mit Meinung', 'Economist with opinions'), f: { p: 'max', style: 'locken', hair: 'braun', head: 'muetze', eyes: 'klar', shirt: 'rolli' } }
 };
