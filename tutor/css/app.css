@@ -13011,3 +13011,6 @@ html:root .tk .tk-go.ghost { color: #5b3fc4; background: rgba(91,63,196,.08); bo
 @media (max-width: 480px) { .xa-areas { grid-template-columns: 1fr; } }
 /* Heute ohne Max oben: Platz für den Ticket-Knopf oben rechts (Laptop) */
 @media (min-width: 761px) { html:root .h5 .h5-kopf { min-height: 112px; align-items: end; } }
+/* Kalender im Heute-Reiter: gleiche Größe und Strichstärke wie die Icons der anderen Reiter */
+html:root body .topnav .tn.tn-tutor .tn-kal svg.ico { display: block !important; width: 24px !important; height: 24px !important; stroke-width: 2 !important; }
+@media (max-width: 760px) { html:root body .topnav .tn.tn-tutor .tn-kal svg.ico { width: 22px !important; height: 22px !important; } }
