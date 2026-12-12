@@ -261,3 +261,46 @@ export function schachTeaser() {
     vis);
   return el;
 }
+
+// Kompakte Schach-Karte für Heute (Ben 12.12.2026: rechts unten halbe Höhe): BWL-Max-Kartenstil mit grünem Halbkreis,
+// links Text + zwei Knöpfe, rechts das Mini-Brett mit Prof. Bilanz und BWL-Frage.
+const SKK_CSS = `
+.skk{position:relative;overflow:hidden;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) 164px;gap:14px;align-items:center;padding:20px 22px;border-radius:26px;cursor:pointer;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35);background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),#cfe8d9 98.5%,transparent 100%) no-repeat,var(--panel);transition:transform .2s,box-shadow .2s}
+:root[data-theme="dark"] .skk{background:radial-gradient(84px at calc(100% - 28px) calc(100% + 4px),rgba(47,107,79,.35) 98.5%,transparent 100%) no-repeat,var(--panel)}
+.skk:hover{transform:translateY(-3px);box-shadow:0 20px 40px -24px rgba(20,60,40,.5)}
+.skk-l{display:grid;gap:10px;justify-items:start;min-width:0}
+.skk-top{display:flex;align-items:center;gap:12px}
+.skk-sq{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;flex:none;color:#fff;background:linear-gradient(135deg,#4fa37a,#2f6b4f);box-shadow:0 8px 18px -10px #2f6b4f}.skk-sq svg{width:26px;height:26px}
+.skk-top b{display:block;font:800 18px/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.skk-top small{display:block;margin-top:3px;font:600 12.5px/1.25 var(--sans);color:var(--mute)}
+.skk-h{margin:2px 0 0;font:850 19px/1.15 var(--sans);letter-spacing:-.025em;color:var(--ink)}.skk-h em{font-style:normal;color:#2f6b4f}
+:root[data-theme="dark"] .skk-h em{color:#7fd0a6}
+.skk-btns{display:flex;flex-wrap:wrap;gap:8px}
+.skk-go{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:12px;font:750 13.5px/1 var(--sans);text-decoration:none;color:#fff;background:#2f6b4f;box-shadow:0 10px 18px -12px #2f6b4f}
+.skk-go.gr{color:#2f6b4f;background:var(--panel);border:1.5px solid rgba(47,107,79,.35);box-shadow:none}
+.skk-go:hover{filter:brightness(1.06)}.skk-go .ico{width:14px;height:14px}
+.skk-lauf{display:inline-flex;align-items:center;gap:7px;font:650 12.5px/1 var(--sans);color:var(--ink)}.skk-lauf i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:sckp 1.2s ease-in-out infinite alternate}
+.skk-vis{position:relative;align-self:center;width:200px;transform:scale(.74);transform-origin:center;margin:-14px -26px -50px -10px;transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.skk:hover .skk-vis{transform:scale(.78) rotate(-1deg)}
+.skk-pf{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2f6b4f;color:#fff;box-shadow:0 8px 16px -8px #2f6b4f;z-index:2}.skk-pf .ico{width:17px;height:17px}
+@media (max-width:520px){.skk{grid-template-columns:1fr}.skk-vis{display:none}.skk-btns{padding-right:46px}}
+`;
+const SPRINGER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 21h11v-1.6c0-1-.3-1.9-.9-2.7l-.9-1.3c1.9-1.5 2.9-3.6 2.7-6.1-.2-3.8-3.4-6.6-7.2-6.3l-.2-1.5-1.8 1.4L8.3 1.7l-.3 2.1C5.4 5.4 4 8 4.2 11l3.3-1.6 1.3.8-1.5 2.3c-.6.9-.4 2.1.4 2.8l.4.3-.6.8c-.6.8-.9 1.7-.9 2.7z"/></svg>';
+let skkCss = false;
+export function schachKompakt() {
+  css(); if (!skkCss) { skkCss = true; const st = document.createElement('style'); st.textContent = SKK_CSS; document.head.appendChild(st); }
+  const lauf = lies('bm.schach') || {}, fr = lies('bm.schachFr') || {};
+  const offen = lauf.zuege && !lauf.ende, offenF = Object.values(fr).filter(x => x && !x.ende).length;
+  const vis = h('span', { class: 'skk-vis', 'aria-hidden': 'true' });
+  import('./schachfig.js').then(F => { vis.innerHTML = F.schachBild(document.documentElement.lang === 'en'); return import('./crewfig.js'); }).then(m => m.crewFace(vis.querySelector('.scv-prof'), 'bilanz', { klein: true })).catch(() => {});
+  return h('section', { class: 'skk', role: 'link', tabindex: '0', onclick: e => { if (!e.target.closest('a')) location.hash = '#/app/schach'; }, onkeydown: e => { if (e.key === 'Enter' && !e.target.closest('a')) location.hash = '#/app/schach'; } },
+    h('div', { class: 'skk-l' },
+      h('div', { class: 'skk-top' }, h('span', { class: 'skk-sq', html: SPRINGER }), h('span', {}, h('b', {}, L('BWL-Schach', 'Business chess')), h('small', {}, L('Gegen Prof. Bilanz oder Kommilitonen', 'vs Prof. Bilanz or classmates')))),
+      h('h3', { class: 'skk-h' }, L('Schlagen darfst du nur, ', 'Capture only '), h('em', {}, L('wenn du’s weißt.', 'if you know it.'))),
+      offen || offenF ? h('span', { class: 'skk-lauf' }, h('i'), offen ? L('Deine Partie läuft', 'Your game is on') : L(`${offenF} Partie${offenF > 1 ? 'n' : ''} gegen Kommilitonen`, `${offenF} game${offenF > 1 ? 's' : ''} vs classmates`)) : null,
+      h('div', { class: 'skk-btns' },
+        h('a', { class: 'skk-go', href: offen ? '#/app/schach/weiter' : '#/app/schach/prof' }, offen ? L('Partie fortsetzen', 'Resume game') : L('Gegen den Prof', 'vs the Prof'), h('span', { html: ico('right') })),
+        h('a', { class: 'skk-go gr', href: '#/app/schach/freund' }, L('Kommilitonen', 'Classmates')))),
+    vis,
+    h('span', { class: 'skk-pf', 'aria-hidden': 'true', html: ico('right') }));
+}

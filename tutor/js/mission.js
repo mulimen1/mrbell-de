@@ -92,14 +92,14 @@ export function heuteSeite() {
   const planInfo = { lernen: null, klausur: null };
   const planSlot = h('div', { class: 'h5-plan' }), calSlot = h('div', { class: 'h5-cal' });
   import('./heuteplan.js').then(m => { const nick = (() => { try { return getNick() || ''; } catch (e) { return ''; } })(); const k = m.heutePlan({ name: nick, info: planInfo }); planSlot.replaceChildren(k.hello); calSlot.replaceChildren(k); }).catch(e => console.warn(e));
-  import('./duellteaser.js').then(m => duell.replaceChildren(m.schachTeaser())).catch(() => {});   // Ben 12.12.: Schach-Karte ersetzt die BWL-Duell-Karte auf Heute
+  import('./duellteaser.js').then(m => duell.replaceChildren(m.schachKompakt())).catch(() => {});   // Ben 12.12.: Schach kompakt rechts unten
   const arena = h('div', { class: 'h5-arena' });
-  import('./fdt.js').then(m => arena.replaceChildren(m.tagesArena())).catch(() => {});
+  import('./fdt.js').then(m => arena.replaceChildren(m.tagesKompakt())).catch(() => {});
   // Ben 12.12.: oben Max + Frage, darunter links der kleine Tageskalender (Klick = groß), rechts das Tagesduell, darunter Schach – alles beim Landen sichtbar
-  oben.replaceChildren(calSlot, arena);
+  oben.replaceChildren(calSlot, h('div', { class: 'h5-rechts' }, arena, duell));   // rechts: oben Tagesduell, unten Schach – darunter kommt nichts mehr
   oben.addEventListener('hp:groesse', e => oben.classList.toggle('cal-gross', !!e.detail));
   try { oben.classList.toggle('cal-gross', sessionStorage.getItem('bm.hpGross') === '1'); } catch (e) {}
-  box.append(kopf, planSlot, oben, duell);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  box.append(kopf, planSlot, oben);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));

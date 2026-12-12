@@ -2024,6 +2024,7 @@ export function mountAssistant() {
   function showQuip() {
     if (cfg.quips !== false && root.classList.contains('landtop')) { clearTimeout(quipT); quipT = setTimeout(showQuip, 3000); return; }
     if (document.documentElement.classList.contains('xm-on') || cfg.quips === false || (learningNow() && !document.querySelector('.h5, .hb')) || open || tourActive() || !isAssistantEnabled() || document.hidden || root.classList.contains('covered') || root.classList.contains('nobub') || document.querySelector('body > .modal-bg, body > .voice')) return planQuip();
+    if (document.querySelector('#view .h5')) return planQuip();   // Ben 12.12.: auf „Heute“ keine Sprüche – weder oben noch unten rechts
     // Auf „Heute“ spricht Max oben in seiner großen Sprechblase – unten rechts bleibt es ruhig
     const top = (() => { const t = document.querySelector('#view .h5 .h5-sp'); return t && t.getClientRects().length ? t : null; })();
     const putTop = (kids, mood = 'smug') => { top.classList.add('h5-quip'); top.replaceChildren(...kids); try { top.animate([{ opacity: 0, transform: 'translateY(6px) scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 340, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } catch (e) {} try { document.querySelector('#view .h5-maxf')?.__face?.pulse(mood, 1400); } catch (e) {} };

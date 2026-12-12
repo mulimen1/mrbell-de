@@ -38,10 +38,11 @@ const spur = (a, b) => { try { window.BM && window.BM.track(a, b); } catch (e) {
 const CSS = `
 .hp{--a1:#3b82f6;--a2:#1a5fc4;--hl:color-mix(in srgb,var(--ink) 8%,transparent);position:relative;overflow:hidden;overflow:clip;display:grid;gap:0;border-radius:24px;background:var(--panel);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 1px 2px rgba(15,23,42,.04),0 24px 48px -28px rgba(15,23,42,.28)}
 .hp-hello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 18px;padding-right:min(440px,38%)}
-.hp-hello .hp-maxb{all:unset;cursor:pointer;width:74px;height:74px;display:grid;place-items:center;border-radius:50%;transition:transform .2s}
+.hp-hello .hp-maxb{all:unset;cursor:pointer;width:108px;height:108px;display:grid;place-items:center;border-radius:50%;transition:transform .2s}
 .hp-hello .hp-maxb:hover{transform:rotate(-4deg) scale(1.05)}
-.hp-hello .hp-maxb .h5-maxf{width:74px;height:74px;display:block;filter:drop-shadow(0 8px 14px rgba(20,40,90,.18))}
-.hp-hello .hp-h{font-size:clamp(26px,2.6vw,34px)}
+.hp-hello .hp-maxb .h5-maxf{width:108px;height:108px;display:block;filter:drop-shadow(0 8px 14px rgba(20,40,90,.18))}
+.hp-hello .hp-h{font-size:clamp(30px,3vw,40px)}
+.hp-hello{gap:20px!important}
 html:root body .h5 .hp-hello .h5-sp{all:unset;display:block;margin-top:4px;max-width:64ch;font:550 14.5px/1.45 var(--sans);color:var(--ink2,var(--mute))}
 html:root body .h5 .hp-hello .h5-sp::before{content:none}
 html:root body .h5 .hp-hello .h5-sp .q-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -240,7 +241,7 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 .hp-konf{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip;z-index:8}
 .hp-konf i{position:absolute;width:8px;height:12px;border-radius:2px}
 @media (max-width:1000px){.hp-body{grid-template-columns:1fr}.hp-cal{border-right:0;border-bottom:1px solid var(--hl)}}
-@media (max-width:760px){.hp-ms{height:auto;max-height:420px;margin:0 -14px;padding:4px 6px}.hp-td{grid-template-columns:40px 22px minmax(0,1fr) auto;gap:8px}.hp-td + .hp-td::before{left:76px}.hp-td .hp-ib{opacity:1}.hp-hello{padding-right:0;gap:12px}.hp-hello .hp-maxb,.hp-hello .hp-maxb .h5-maxf{width:60px;height:60px}.hp-hello .hp-h{font-size:24px}.hp-mkl,.hp-mo{display:none}.hp-mf{flex-wrap:wrap}.hp-min{flex:1 1 100%;order:-1}.hp-mp{flex:1;justify-content:center}.hp-vk{flex-wrap:wrap;padding:12px 14px}.hp-vk .hp-wk{grid-auto-flow:row;width:100%}
+@media (max-width:760px){.hp-ms{height:auto;max-height:420px;margin:0 -14px;padding:4px 6px}.hp-td{grid-template-columns:40px 22px minmax(0,1fr) auto;gap:8px}.hp-td + .hp-td::before{left:76px}.hp-td .hp-ib{opacity:1}.hp-hello{padding-right:0;gap:12px}.hp-hello .hp-maxb,.hp-hello .hp-maxb .h5-maxf{width:78px;height:78px}.hp-hello .hp-h{font-size:24px}.hp-mkl,.hp-mo{display:none}.hp-mf{flex-wrap:wrap}.hp-min{flex:1 1 100%;order:-1}.hp-mp{flex:1;justify-content:center}.hp-vk{flex-wrap:wrap;padding:12px 14px}.hp-vk .hp-wk{grid-auto-flow:row;width:100%}
   .hp{border-radius:20px}.hp-kopf{grid-template-columns:auto minmax(0,1fr);padding:16px 14px 14px;gap:12px}.hp .hp-maxb{width:58px;height:58px;border-radius:17px}.hp .hp-maxb .h5-maxf{width:52px;height:52px}.hp-h{font-size:23px}
   .hp-wk{grid-column:1/-1;justify-items:stretch}.hp-wkn{justify-content:space-between}.hp-woche{justify-content:space-between;width:100%}.hp-tag{width:auto;flex:1}
   .hp-meta{padding:10px 14px}.hp-prog{justify-content:flex-start;min-width:100%}.hp-cal{padding:12px 12px 16px 6px}.hp-inbox{margin-left:46px}.hp-raster{margin-left:46px}.hp-std{left:-46px}.hp-std span{width:38px}.hp-jetzt span{left:-46px}
@@ -256,6 +257,7 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
 .hp-mini .hp-mf{grid-template-columns:auto auto!important;justify-content:start;padding-right:60px}
 .hp-mini .hp-mo{border:0;color:var(--a2);font-weight:700;padding:0 8px}.hp-mini .hp-mo:hover{background:transparent;text-decoration:underline}
 .hp-ms{height:330px!important}
+@media (min-width:1001px){.hp.klein{grid-template-rows:minmax(0,1fr)}.hp.klein .hp-ms{height:auto!important;min-height:0}.hp.klein .hp-mini{height:100%;min-height:0}}
 .hp-md[hidden]{display:none!important}
 .hp-afg{display:none!important}
 .hp-side,.hp-cal{min-width:0}
@@ -312,7 +314,8 @@ export function heutePlan({ name = '', info = {} } = {}) {
   const pulse = (m, ms = 1300) => { try { maxF.__face.pulse(m, ms); } catch (e) {} };
   const maxBtn = h('button', { class: 'hp-maxb', type: 'button', title: L('Max, plane meinen Tag', 'Max, plan my day'), 'aria-label': L('Max, plane meinen Tag', 'Max, plan my day'), onclick: () => maxPlant() }, maxF);
   const blase = h('p', { class: 'h5-sp' });
-  const sag = (txt, mood = 'happy') => { gesagt = Date.now(); blase.classList.remove('h5-quip'); blase.replaceChildren(h('span', {}, txt)); blase.classList.remove('hp-sp-neu'); void blase.offsetWidth; blase.classList.add('hp-sp-neu'); pulse(mood); };
+  // Ben 12.12.: keine Sprüche-Zeile mehr unter der Überschrift – Max reagiert mit dem Gesicht, Wichtiges (Plan steht, Feierabend …) kommt als kurze Meldung
+  const sag = (txt, mood = 'happy', leise = false) => { gesagt = Date.now(); pulse(mood); if (!leise) toast(txt); };
   const datum = h('span', { class: 'hp-dat' }), titel = h('h2', { class: 'hp-h' });
   const woche = h('div', { class: 'hp-woche', role: 'group', 'aria-label': L('Woche', 'Week') });
   const wkLab = h('small');
@@ -397,7 +400,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     const t = h('input', { type: 'text', placeholder: ph, maxlength: '140', 'aria-label': L('Neues To-do', 'New to-do') });
     const z = h('select', { class: 'hp-pill', 'aria-label': L('Uhrzeit', 'Time'), title: L('Uhrzeit – „Max plant“ heißt: Max sucht eine Lücke', 'Time – “Max plans” means Max finds a slot') }, ZEITEN.map(([v, n]) => h('option', { value: v }, n)));
     const d = h('select', { class: 'hp-pill', 'aria-label': L('Dauer', 'Duration') }, [15, 30, 45, 60, 90, 120].map(m => h('option', { value: m, selected: m === 30 }, dauerTxt(m))));
-    const los = () => { const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy'); };
+    const los = () => { const x = hinzu(t.value, z.value, d.value); if (!x) { t.focus(); return; } t.value = ''; z.value = ''; t.focus(); if (Date.now() - gesagt > 4000) sag(x.z ? L(`Steht drin: ${x.z} Uhr „${x.t}“.`, `Added: ${x.z} “${x.t}”.`) : L('Notiert. Sammel ruhig alles – dann mach ich dir daraus den Plan.', 'Noted. Add everything – then I’ll turn it into a plan.'), 'happy', true); };
     t.addEventListener('keydown', e => { if (e.key === 'Enter') los(); });
     const el = h('div', { class: 'hp-af', onclick: e => { if (e.target === el) t.focus(); } }, h('button', { class: 'hp-afp', type: 'button', 'aria-label': L('Hinzufügen', 'Add'), html: ico('plus'), onclick: los }), t, h('span', { class: 'hp-afo' }, h('span', { class: 'hp-pw' }, h('span', { html: ico('clock') }), z), h('span', { class: 'hp-pw kurz' }, d)), h('button', { class: 'hp-afg', type: 'button', onclick: los }, L('Hinzufügen', 'Add')));
     return { el, zeit: v => { z.value = ZEITEN.some(([q]) => q === v) ? v : ''; t.focus(); } };
@@ -420,7 +423,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     h('div', { class: 'hp-row' }, lk('right', L('Offenes auf morgen schieben', 'Move open tasks to tomorrow'), aufMorgen), lk('download', L('Tag in meinen Kalender', 'Add day to my calendar'), () => icsTag(sel, alleVon(sel)), '.ics'), h('div', { class: 'hp-sep' }), spLink));
 
   // Max mit Frage steht ÜBER der Karte (Ben 12.12.); die Karte ist klein (ein Tag quer), Klick = groß
-  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, datum, titel, blase));
+  const hello = h('header', { class: 'hp-hello' }, maxBtn, h('div', { class: 'hp-tx0' }, datum, titel));
   let gross = false; try { gross = sessionStorage.getItem('bm.hpGross') === '1'; } catch (e) {}
   const umschalten = v => { gross = v; try { sessionStorage.setItem('bm.hpGross', v ? '1' : '0'); } catch (e) {} malen(); card.dispatchEvent(new CustomEvent('hp:groesse', { bubbles: true, detail: v })); if (v) spur('Heute-Plan', 'Kalender groß'); };
   const zu = h('button', { class: 'hp-zu', type: 'button', onclick: () => umschalten(false) }, h('span', { html: ico('shrink') }), L('Verkleinern', 'Collapse'));
@@ -444,7 +447,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     try { import('./quizton.js').then(T => T.sfx('richtig')); } catch (e) {}
     const offen = alleVon(sel).filter(q => !q.ok && q.k !== 'vl').length;
     if (!offen) { konfetti(); sag(L(`Alles erledigt${name ? ', ' + name : ''}. Feierabend – morgen geht’s weiter.`, `All done${name ? ', ' + name : ''}. Time off.`), 'happy'); spur('Heute-Plan', 'Alles erledigt'); }
-    else if (Date.now() - gesagt > 3000) sag(pick([L('Weg damit. Nächstes.', 'Gone. Next.'), L(`Stark. Noch ${offen} offen.`, `Nice. ${offen} left.`), L('Abgehakt. Fühlt sich gut an, oder?', 'Checked. Feels good, right?')]), 'happy');
+    else if (Date.now() - gesagt > 3000) sag(pick([L('Weg damit. Nächstes.', 'Gone. Next.'), L(`Stark. Noch ${offen} offen.`, `Nice. ${offen} left.`), L('Abgehakt. Fühlt sich gut an, oder?', 'Checked. Feels good, right?')]), 'happy', true);
   }
 
   // Aktionen eines Eintrags (Raster und „Ohne Uhrzeit“)
@@ -466,7 +469,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   inbox.addEventListener('dragover', e => { if (ziehId) e.preventDefault(); });
   inbox.addEventListener('drop', e => { if (!ziehId) return; e.preventDefault(); const x = alleVon(sel).find(q => q.id === ziehId); ziehId = null; if (x && x.z) zeitSetzen(x, ''); });
   raster.addEventListener('click', e => { if (e.target !== raster && !e.target.classList.contains('hp-std')) return; const r = raster.getBoundingClientRect(), m = mVon(e.clientY - r.top);
-    sideF.zeit(hm(m)); sag(L(`Was soll um ${hm(m)} Uhr rein? Schreib’s links in deine To-dos.`, `What goes in at ${hm(m)}? Type it into your to-dos.`), 'smug'); });
+    sideF.zeit(hm(m)); sag(L(`Was soll um ${hm(m)} Uhr rein? Schreib’s links in deine To-dos.`, `What goes in at ${hm(m)}? Type it into your to-dos.`), 'smug', true); });
 
   function rasterMalen(liste, c) {
     const mitZ = liste.filter(x => x.z);
@@ -604,7 +607,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     wkLab.textContent = new Date(tage[3] + 'T12:00').toLocaleDateString(LOCALE, { month: 'long', year: 'numeric' });
     const kl = klausur && klausur.iso;
     woche.replaceChildren(...tage.map(t => { const e = eintraege(t); let vl = 0; if (c.vl) { try { vl = M.sessionsOn(new Date(t + 'T12:00')).length; } catch (q) {} }
-      return h('button', { class: 'hp-tag' + (t === heute ? ' heute' : '') + (t === sel ? ' on' : '') + (t === kl ? ' kl' : ''), type: 'button', 'aria-pressed': String(t === sel), title: t === kl ? L('Klausur', 'Exam') : '', onclick: () => { sel = t; neuId = null; malen(); sag(maxSatz(alleVon(sel)), 'smug'); } },
+      return h('button', { class: 'hp-tag' + (t === heute ? ' heute' : '') + (t === sel ? ' on' : '') + (t === kl ? ' kl' : ''), type: 'button', 'aria-pressed': String(t === sel), title: t === kl ? L('Klausur', 'Exam') : '', onclick: () => { sel = t; neuId = null; malen(); pulse('smug'); } },
         h('small', {}, new Date(t + 'T12:00').toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '').slice(0, 2)), h('b', {}, String(new Date(t + 'T12:00').getDate())),
         h('i', {}, ...Array.from({ length: Math.min(3, e.filter(x => !x.ok).length) }, () => h('span', { class: 'a' })), ...Array.from({ length: Math.min(2, vl) }, () => h('span')))); }));
     // To-dos ohne Uhrzeit + Raster – klein: in der Scrollbox, groß: links neben der Eingabe
@@ -615,7 +618,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
     inbox.replaceChildren(h('small', {}, L('To-dos ohne Uhrzeit · ins Raster ziehen oder „Planen“', 'To-dos without time · drag into the grid or “Plan”')), ...ohne.map(x => { const a = ART[x.k] || ART.aufgabe, laeuft = !!(fokus && fokus.id === x.id && fokus.tag === sel);
       const el = h('div', { class: 'hp-it' + (x.ok ? ' ok' : '') + (x.id === neuId ? ' neu' : ''), style: { '--c': a.c } }, x.eigen ? haken(x) : h('span', { class: 'hp-dot' }), h('span', { class: 'hp-et' }, h('b', {}, x.t), x.sub ? h('small', {}, x.sub) : null), h('span', { class: 'hp-dur' }, dauerTxt(x.k === 'lernen' ? c.block : (x.d || 30))), aktionen(x, laeuft));
       ziehbar(el, x); return el; }));
-    if (!gross) { miniMalen(liste, c); listeMalen(liste, mBox); if (Date.now() - gesagt > 15000 && !blase.classList.contains('h5-quip')) blase.replaceChildren(h('span', {}, maxSatz(liste))); if (fokus) fokusTick(); return; }
+    if (!gross) { miniMalen(liste, c); listeMalen(liste, mBox); if (fokus) fokusTick(); return; }
     inbox.hidden = true; listeMalen(liste, vList);
     rasterMalen(liste, c);
     // Kennzahlen
@@ -631,7 +634,6 @@ export function heutePlan({ name = '', info = {} } = {}) {
     // Stundenplan-Link
     const m0 = me(), hat = (m0.kurse || []).length || (m0.ics && (m0.ics.events || []).length);
     spLink.replaceChildren(h('span', { html: ico('school') }), hat ? L('Stundenplan bearbeiten', 'Edit timetable') : L('Stundenplan verbinden', 'Connect timetable'), h('small', {}, hat ? L('verbunden', 'connected') : L('Vorlesungen automatisch', 'lectures automatically')));
-    if (Date.now() - gesagt > 15000 && !blase.classList.contains('h5-quip')) blase.replaceChildren(h('span', {}, maxSatz(liste)));
     if (fokus) fokusTick();
   }
   malen();

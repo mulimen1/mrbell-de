@@ -13054,3 +13054,14 @@ html:root body .h5 > .h5-oben.cal-gross { grid-template-columns: minmax(0, 1fr);
 .h5 .h5-arena > .tda { height: 100%; box-sizing: border-box; }
 .h5 .h5-cal:empty { min-height: 300px; }
 @media (max-width: 1000px) { html:root body .h5 > .h5-oben { grid-template-columns: minmax(0, 1fr); } }
+/* Heute (Ben 12.12.2026): rechts zwei halbe Karten untereinander (Tagesduell, Schach); die To-do-Karte links übernimmt deren Höhe */
+.h5 .h5-rechts { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; min-width: 0; }
+.h5 .h5-rechts > .h5-arena, .h5 .h5-rechts > .h5-du { margin: 0; min-height: 0; }
+.h5 .h5-rechts > * > * { height: 100%; }
+.h5 .h5-rechts > .h5-du:empty, .h5 .h5-rechts > .h5-arena:empty { min-height: 230px; }
+@media (min-width: 1001px) {
+  html:root body .h5 > .h5-oben:not(.cal-gross) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .h5 > .h5-oben:not(.cal-gross) > .h5-cal { position: relative; min-height: 520px; }
+  .h5 > .h5-oben:not(.cal-gross) > .h5-cal > .hp.klein { position: absolute; inset: 0; }
+}
+@media (max-width: 1000px) { .h5 .h5-rechts { grid-template-rows: auto auto; } }
