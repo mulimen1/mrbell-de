@@ -247,14 +247,14 @@ html:root .hp-sw input:checked{background:var(--a2)}.hp-sw input:checked::after{
   .hp-meta{padding:10px 14px}.hp-prog{justify-content:flex-start;min-width:100%}.hp-cal{padding:12px 12px 16px 6px}.hp-inbox{margin-left:46px}.hp-raster{margin-left:46px}.hp-std{left:-46px}.hp-std span{width:38px}.hp-jetzt span{left:-46px}
   .hp-side{padding:16px 14px}.hp-ib{opacity:1}.hp-cfg{padding:16px 14px}}
 /* --- BWL-Max-Karte (wie die Lernen-Karten): weiß, Icon-Quadrat oben links, Halbkreis unten rechts mit Pfeil --- */
-.hp.klein{background:radial-gradient(86px at calc(100% - 28px) calc(100% + 4px),color-mix(in srgb,var(--a1) 22%,var(--panel)) 98.5%,transparent 100%) no-repeat,var(--panel);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:26px;box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35)}
-.hp-hk{all:unset;cursor:pointer;position:absolute;right:16px;bottom:16px;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--a2);color:#fff;box-shadow:0 8px 16px -8px var(--a2);transition:transform .15s;z-index:2}
-.hp-hk:hover{transform:translateX(2px)}.hp-hk .ico{width:18px;height:18px}
+.hp.klein{background:radial-gradient(132px at calc(100% - 34px) calc(100% + 6px),color-mix(in srgb,var(--a1) 22%,var(--panel)) 98.5%,transparent 100%) no-repeat,var(--panel);border:1px solid color-mix(in srgb,var(--ink) 7%,transparent);border-radius:26px;box-shadow:0 1px 2px rgba(20,30,70,.05),0 14px 30px -24px rgba(20,40,110,.35)}
+.hp-hk{all:unset;cursor:pointer;position:absolute;right:26px;bottom:24px;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--a2);color:#fff;box-shadow:0 8px 16px -8px var(--a2);transition:transform .15s;z-index:2}
+.hp-hk:hover{transform:translateX(2px)}.hp-hk .ico{width:23px;height:23px}
 .hp-sq{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;flex:none;color:#fff;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 8px 18px -10px var(--a2)}
 .hp-sq .ico{width:22px;height:22px;stroke-width:2.4}
 .hp-mini .hp-mi b{font:800 19px/1.2 var(--sans);letter-spacing:-.02em}
 .hp-mini{padding:22px 24px 20px!important}
-.hp-mini .hp-mf{grid-template-columns:auto auto!important;justify-content:start;padding-right:60px}
+.hp-mini .hp-mf{grid-template-columns:auto auto!important;justify-content:start;padding-right:120px}
 .hp-mini .hp-mo{border:0;color:var(--a2);font-weight:700;padding:0 8px}.hp-mini .hp-mo:hover{background:transparent;text-decoration:underline}
 .hp-ms{height:330px!important}
 @media (min-width:1001px){.hp.klein{grid-template-rows:minmax(0,1fr)}.hp.klein .hp-ms{height:auto!important;min-height:0}.hp.klein .hp-mini{height:100%;min-height:0}}
