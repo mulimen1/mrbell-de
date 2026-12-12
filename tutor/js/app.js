@@ -141,7 +141,7 @@ function buildShell() {
   { let t = 0; tnFi.addEventListener('pointerenter', () => { if (Date.now() - t < 900) return; t = Date.now(); try { tnFi.__face.pulse('happy', 1300); } catch (x) {} }); }
   const tnFace = h('span', { class: 'tn-face tn-face-anim' }, tnFi);
   // „Heute“ (angemeldet, neues Design): Kalenderblatt mit heutigem Datum statt Max-Gesicht (Ben 12.12.)
-  const tnKal = h('span', { class: 'tn-kal', 'aria-hidden': 'true' }, h('i'), h('b', {}, String(new Date().getDate())));
+  const tnKal = h('span', { class: 'tn-kal', 'aria-hidden': 'true', html: `<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/><text x="12" y="18.2" text-anchor="middle" font-size="7.6" font-weight="800" font-family="system-ui,sans-serif" fill="currentColor" stroke="none">${new Date().getDate()}</text></svg>` });   // Strich-Icon wie die anderen Reiter
   const tnPunkt = h('span', { class: 'tn-punkt', 'aria-hidden': 'true' });
   const tnIcon = h('span', { class: 'tn-ic' }, tnFace, tnKal, tnPunkt);
   const tnSet = () => { const heute = !!(getAccount() && document.documentElement.dataset.nv); tnFace.hidden = heute; tnKal.hidden = !heute; tnPunkt.hidden = !!getAccount() || !!ls.get('bm.heuteKlick', 0); };

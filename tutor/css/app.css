@@ -12916,10 +12916,8 @@ html.is-scr .view *, html.is-scr .view *::before, html.is-scr .view *::after { a
 @media (hover: hover) { .xm-fab, .wd-fab { transition: opacity .2s, transform .2s cubic-bezier(.3,1.4,.5,1) !important; } html:not(.fab-zeig) .xm-fab, html:not(.fab-zeig) .wd-fab { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; } }
 /* Heute-Tab: Kalenderblatt + grüner Punkt für Gäste (bis zum ersten Klick) */
 .tn-ic { position: relative; display: inline-grid; place-items: center; flex: none; }
-.tn-kal { display: grid; grid-template-rows: 7px 1fr; width: 26px; height: 27px; border-radius: 7px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.18); }
+.tn-kal { display: inline-grid; place-items: center; }
 .tn-kal[hidden], .tn-punkt[hidden], .tn-face[hidden] { display: none !important; }
-.tn-kal i { background: #ef4444; }
-.tn-kal b { display: grid; place-items: center; font: 900 13px/1 var(--sans); color: #1a181c; font-variant-numeric: tabular-nums; }
 .tn-punkt { position: absolute; right: -3px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px #fff; }
 .tn-punkt::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #22c55e; animation: tnpuls 1.8s ease-out infinite; }
 @keyframes tnpuls { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
