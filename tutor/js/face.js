@@ -39,6 +39,8 @@ const GEO = {
 };
 // optional 7. Wert: eigene Höhe (z. B. Kopfhörer: Bügel liegt auf den Haaren, Muscheln auf den Ohren)
 const img = ([f, w, hh, cx, y, W, H]) => `<image data-h="${WD}${f}.webp${WDV}" x="${cx - W / 2}" y="${y}" width="${W}" height="${H || Math.round(W * hh / w)}" preserveAspectRatio="none"/>`;
+// Ben 12.12.: Marie-Frisuren saßen zu hoch (Haaransatz über dem Kopf, Kopf-Umriss oben sichtbar) – 18 Einheiten tiefer, vorn deckt das Haar den Oberkopf ab (siehe mFront)
+for (const id of ['mlang', 'mwellen', 'mlocken', 'mzopf', 'mseitenzopf', 'mzoepfe', 'mpony', 'mdutt']) if (GEO.style[id]) GEO.style[id][4] += 18;
 export const ACC = {};
 // BWL Marie hat mehr Haarvolumen und eine andere Kinnlinie: eigene Koordinaten, wo nötig (sonst die von Max)
 const GEO_M = {
@@ -159,12 +161,14 @@ const CHIN_E = 'M298 655 A271 266 0 0 0 726 655 Z', CHIN_M = 'M296 654 339 699 3
 // Ausschnitt: über dem Gesicht (Ellipse wie das Gesicht, nach unten versetzt), unterhalb von y=640 liegt alles hinten (Blazer sichtbar)
 // Marie-Frisuren (ChatGPT, Marie komplett gezeichnet): Haare hinten (hinter Oberteil und Gesicht) + Ohren ungefärbt, vorn nur der Teil, der über dem Gesicht liegt (Haaransatz, Pony)
 const MST = ['mlang', 'mwellen', 'mlocken', 'mzopf', 'mseitenzopf', 'mzoepfe', 'mpony', 'mdutt'];
+// Vorn: das ganze Haarbild, aber nur dort, wo es auf dem Kopf liegt (Oberkopf bis knapp über die Augen) – deckt den Kopf-Umriss oben sauber ab
+const mFront = (u, id) => `<defs><clipPath id="${u}-mh"><path d="M240 492 A272 272 0 0 1 784 492 L784 540 L240 540 Z"/></clipPath></defs><g clip-path="url(#${u}-mh)">${img(GEO.style[id])}</g>`;
 const mPart = (id, suf, cls) => { const g = GEO.style[id]; return img([g[0] + suf, ...g.slice(1)]).replace('<image', cls ? `<image class="${cls}"` : '<image'); };
 const NECK_CLIP = (u, marie) => `<defs><clipPath id="${u}-ch"><path d="${CHIN_E}"/>${marie ? `<path d="${CHIN_M}"/>` : ''}</clipPath><clipPath id="${u}-nk">${marie ? '<rect x="-300" y="-300" width="1700" height="1700"/>' : `<path d="${NECK_PATH}"/><rect x="330" y="560" width="364" height="200"/>`}</clipPath></defs>`;
 // Masken/Tücher sitzen auf dem Gesicht und bewegen sich mit Augen und Mund; Ohrringe hängen am Kopf und bleiben
 const EARS = ['creolen', 'perlenohr'];
 const ACC_SVG = (u, only, not, marie) => '<g class="fz-acc">' +
-  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).filter(([id]) => slot !== 'face' || (EARS.includes(id) === !(only && only.includes('face')))).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${slot === 'style' && marie && MST.includes(id) ? (only ? f(u, marie) : mPart(id, '-f')) : f(u, marie)}</g>`).join('')).join('') + '</g>';
+  Object.entries(ACC).filter(([slot]) => (!only || only.includes(slot)) && (!not || !not.includes(slot))).map(([slot, o]) => Object.entries(o).filter(([id]) => slot !== 'face' || (EARS.includes(id) === !(only && only.includes('face')))).map(([id, f]) => `<g class="fz-a fz-a-${slot} fz-a-${slot}-${id}"${slot === 'neck' ? ` clip-path="url(#${u}-nk)"` : ''}>${slot === 'style' && marie && MST.includes(id) ? (only ? f(u, marie) : mFront(u, id)) : f(u, marie)}</g>`).join('')).join('') + '</g>';
 (function accCss() {
   if (typeof document === 'undefined') return;
   let c = '.face .fz-a { display: none; }\n';
