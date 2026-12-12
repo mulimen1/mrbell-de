@@ -13939,3 +13939,15 @@ html:root:root:root:root body .h5 :is(.tdk-btns, .skk-btns, .tdk-tx > div) { gap
 html:root:root:root:root body .h5 :is(.tdk-bt, .skk-btns) { display: flex !important; flex-direction: column !important; align-items: stretch !important; width: min(100%, 260px) !important; flex-wrap: nowrap !important; }
 html:root:root:root:root body .h5 :is(.tdk-bt, .skk-btns) > * { justify-content: center !important; width: 100% !important; box-sizing: border-box; }
 html:root:root:root:root body .h5 .skk-vis .scv-prof { width: 84px !important; left: -44px !important; top: 92px !important; }
+/* Heute-Reiter: exakt wie die anderen Reiter (gleiche Kante, gleiche Schatten), nur schwarz */
+html:root:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor, html:root:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:hover { background-clip: border-box !important; border: 1px solid transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 0 rgba(0,0,0,.12) !important; transform: none !important; }
+html:root:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:hover { filter: brightness(1.12) !important; }
+html:root:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2.5px #fff, 0 0 0 4.5px #111318 !important; filter: none !important; }
+/* Ben 12.12.: in Karten kein beiger Schleier hinter Texten (.on-dots gilt nur auf dem Punkte-Hintergrund) */
+html:root:root:root:root:root:root body #view :is(.xl-top, .x3, .kl-one, .me-body, .bib-top, .lx-st, .kx-pk, .xa-hero) :is(.on-dots, .eyebrow) { text-shadow: none !important; box-shadow: none !important; filter: none !important; -webkit-mask-image: none !important; mask-image: none !important; backdrop-filter: none !important; }
+html:root:root:root:root:root:root body #view :is(.xl-top, .x3, .kl-one, .me-body, .bib-top, .lx-st, .kx-pk) .eyebrow { background: none !important; border: 0 !important; padding: 0 !important; color: #1d6f42 !important; }
+html:root:root:root:root:root:root body #view :is(.kl-one, .me-body, .bib-top, .lx-st, .kx-pk) .eyebrow { color: var(--mute) !important; }
+html:root:root:root:root:root:root body #view :is(.xl-top, .x3, .kl-one, .me-body, .bib-top, .lx-st, .kx-pk) .on-dots:not(.eyebrow) { background: none !important; }
+/* Ben 12.12.: Seitenleiste – kleines Max-Logo vor „BWL Max“ weg */
+html:root:root:root:root body .side > .top .brand .mini, html:root:root:root:root body .side > .top .brand .face { display: none !important; }
+html:root:root:root:root:root body .h5 .skk-vis .scv-prof { width: 124px !important; left: -84px !important; top: 66px !important; }
