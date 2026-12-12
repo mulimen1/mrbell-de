@@ -95,6 +95,20 @@ const CSS = `
 .dx-go.white{background:#fff;color:#1d4ed8;box-shadow:0 14px 26px -14px rgba(0,0,0,.5)}
 .dx-go.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .dx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+/* Lobby im klassischen BWL-Max-Kartenstil: weiß, ruhig, Akzente nur über Icons, VS und Halbkreis (Ben 12.12.) */
+.dx-arena.lobby{color:var(--ink);background:radial-gradient(120px at calc(100% - 40px) calc(100% + 10px),color-mix(in srgb,#3b82f6 16%,var(--panel)) 98.5%,transparent 100%) no-repeat,var(--panel);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 1px 2px rgba(20,30,70,.05),0 18px 40px -28px rgba(20,40,110,.35)}
+.dx-arena.lobby::after{content:none}
+.dx-arena.lobby .dx-spot{background:radial-gradient(closest-side,rgba(15,23,42,.12),transparent)}
+.dx-arena.lobby .dx-ghost{background:color-mix(in srgb,var(--ink) 3%,transparent);border-color:color-mix(in srgb,var(--ink) 18%,transparent)}
+.dx-arena.lobby .dx-ghost span{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.dx-arena.lobby .dx-name b{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.dx-arena.lobby .dx-stage.me .dx-name b{background:#1d4ed8;color:#fff}
+.dx-arena.lobby .dx-eb{background:color-mix(in srgb,#3b82f6 10%,var(--panel));color:#1d4ed8}
+.dx-arena.lobby .dx-head h1{color:var(--ink)}
+.dx-arena.lobby .dx-fsub{color:var(--mute)}
+.dx-arena.lobby .dx-start{border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 24px -20px rgba(15,23,42,.45)}
+.dx-arena.lobby .dx-prize{background:color-mix(in srgb,var(--ink) 4%,var(--panel));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+.dx-arena.lobby .dx-name-in input{border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
 .dx-fsub{margin:-4px auto 14px;max-width:46ch;text-align:center;font:650 15px/1.45 var(--sans);color:rgba(255,255,255,.88)}
 .dx-steps.oben .dx-step:nth-child(2){border-color:#f2b733;box-shadow:0 12px 24px -18px #c98a06}.dx-steps.oben .dx-step:nth-child(2) b span{background:#c98a06}
 .dx-step{display:grid;gap:6px;padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line);font-size:13.5px;line-height:1.4;color:var(--ink2)}
