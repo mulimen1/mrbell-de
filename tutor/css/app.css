@@ -13033,9 +13033,24 @@ html:root .h5 .h5-ht > .h5-btns { margin-top: auto; padding-top: 6px; }
 }
 /* Heute mit großer Tageskarte (heuteplan.js, Ben 12.12.2026): Ticket-Knopf in einer Reihe mit Fortschritt/Menü, Kopf nur noch als schmaler Abstand */
 @media (min-width: 761px) {
-  html:root body .room.rm-mission .rm-corner.has-tk { flex-wrap: nowrap; align-items: center; }
+  /* Ben 12.12.: Knöpfe oben rechts in einer Reihe neben „Was steht heute an?“ (Max-Kopf hat rechts Platz frei) */
+  html:root body .room.rm-mission.mit-plan .rm-corner.has-tk { flex-wrap: nowrap; align-items: center; }
   html:root body .room.rm-mission .rm-corner.has-tk .h5-tk { position: static; order: -1; min-width: 0; width: auto; }
-  html:root body .h5 > .h5-kopf { min-height: 64px; }
+  html:root body .h5 > .h5-kopf { min-height: 0; }
+  html:root body .h5 > .h5-kopf:empty { display: none; }
 }
-.h5 > .h5-plan { margin-bottom: 22px; }
+.h5 > .h5-plan { margin: 6px 0 4px; }
 .h5 > .h5-plan:empty { min-height: 520px; }
+/* Heute (Ben 12.12.2026): Weiter-lernen-Karte über die ganze Breite, darunter die große Tagesduell-Arena (fdt.js tagesArena) */
+html:root body .h5 > .h5-oben { grid-template-columns: minmax(0, 1fr); }
+.h5 > .h5-arena { margin: 22px 0; }
+.h5 > .h5-arena:empty { min-height: 380px; }
+@media (min-width: 761px) { html:root body .room.rm-mission.mit-plan .rm-scroll { padding-top: 0; } html:root body .room.rm-mission.mit-plan .rm-skills { margin-top: 0; }  }
+
+/* Heute-Reihe: kleiner Tageskalender links, Tagesduell rechts; Kalender groß = volle Breite, Duell rutscht darunter */
+html:root body .h5 > .h5-oben { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); gap: 18px; align-items: stretch; margin-bottom: 18px; }
+html:root body .h5 > .h5-oben.cal-gross { grid-template-columns: minmax(0, 1fr); }
+.h5 .h5-arena { container-type: inline-size; margin: 0; }
+.h5 .h5-arena > .tda { height: 100%; box-sizing: border-box; }
+.h5 .h5-cal:empty { min-height: 300px; }
+@media (max-width: 1000px) { html:root body .h5 > .h5-oben { grid-template-columns: minmax(0, 1fr); } }

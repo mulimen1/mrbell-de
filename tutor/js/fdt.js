@@ -651,6 +651,97 @@ export function tagesKarte() {
   return card;
 }
 
+// Große Tagesduell-Arena auf Heute (Ben 12.12.2026: „zu langweilig“ → große Karte): du gegen den Herausforderer des Tages,
+// VS in der Mitte, Countdown bis zum nächsten Gegner, Preis, Serie. Weiße BWL-Max-Karte, Farbe nur als Akzent.
+const TDA_CSS = `
+.tda{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E");--a:#7c3aed;--b:#1a5fc4;position:relative;overflow:hidden;overflow:clip;isolation:isolate;display:grid;gap:18px;padding:24px 28px 26px;border-radius:30px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--a) 24%,var(--line));box-shadow:0 34px 70px -40px color-mix(in srgb,var(--a) 80%,transparent);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tda:hover{transform:translateY(-2px);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--a) 90%,transparent)}
+.tda::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--b),#a78bfa 50%,var(--a))}
+.tda::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 12% 70%,color-mix(in srgb,var(--b) 10%,transparent),transparent 70%),radial-gradient(60% 90% at 88% 60%,color-mix(in srgb,var(--a) 13%,transparent),transparent 70%)}
+.tda-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tda-eye{display:inline-flex;align-items:center;gap:9px;font:850 12.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.tda-eye i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:tdalive 1.8s infinite}
+@keyframes tdalive{70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.tda-cd{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:color-mix(in srgb,var(--a) 8%,var(--panel));font:700 12.5px/1 var(--sans);color:var(--mute)}
+.tda-cd b{font:850 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
+.tda-cd .ico{width:15px;height:15px;color:var(--a)}
+.tda-stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px}
+.tda-p{display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}
+.tda-fig{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.tda-fig::before{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c) 22%,var(--panel)),transparent 70%)}
+.tda-me .tda-fig{--c:var(--b)}.tda-op .tda-fig{--c:var(--a);width:190px;height:190px}
+.tda-fig > div{position:relative;width:100%;height:100%}
+.tda-p b{font:900 19px/1.15 var(--sans);color:var(--ink);letter-spacing:-.02em}
+.tda-p small{font:650 12.5px/1.3 var(--sans);color:var(--mute)}
+.tda-p .td-st i{background:color-mix(in srgb,var(--mute) 30%,transparent)}.tda-p .td-st i.on{background:#f5b301}
+.tda-bub{position:absolute;top:-6px;left:50%;transform:translateX(-115%) rotate(-3deg);z-index:2;min-width:160px;max-width:220px;padding:9px 13px;border-radius:14px 14px 4px 14px;background:var(--panel);border:1.5px solid color-mix(in srgb,var(--a) 30%,var(--line));font:750 13px/1.35 var(--sans);color:var(--ink);box-shadow:0 12px 22px -14px var(--a);text-align:left}
+.tda-vs{position:relative;display:grid;justify-items:center;gap:8px}
+.tda-vs b{position:relative;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;font:900 34px/1 var(--sans);letter-spacing:-.04em;color:#fff;background:linear-gradient(140deg,var(--b),var(--a));box-shadow:0 18px 34px -14px var(--a),inset 0 2px 0 rgba(255,255,255,.35)}
+.tda-vs b::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid color-mix(in srgb,var(--a) 30%,transparent);animation:tdaring 2.4s ease-out infinite}
+@keyframes tdaring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.tda-vs small{font:800 12px/1.3 var(--sans);color:var(--mute);text-align:center;max-width:14ch}
+.tda-h{margin:0;text-align:center;font:900 clamp(24px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.tda-h em{font-style:normal;background:linear-gradient(100deg,#a78bfa,var(--a));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tda-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.tda-stats{display:flex;gap:8px}
+.tda-stats span{display:grid;justify-items:center;gap:2px;min-width:66px;padding:9px 10px;border-radius:14px;background:color-mix(in srgb,var(--b) 7%,var(--panel));font:700 11px/1.2 var(--sans);color:var(--mute)}
+.tda-stats b{font:900 20px/1 var(--sans);color:var(--ink)}
+.tda-pz{display:flex;align-items:center;gap:10px;justify-self:center;padding:10px 16px;border-radius:16px;background:linear-gradient(100deg,#fff7e6,#ffefd6);border:1px solid #fcd9a3;font:800 14px/1.25 var(--sans);color:#7a4a00}
+.tda-pz svg{width:30px;height:30px;flex:none}
+:root[data-theme="dark"] .tda-pz{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.3);color:#fcd34d}
+.tda-go{all:unset;cursor:pointer;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:56px;padding:0 26px;border-radius:17px;color:#fff;background:linear-gradient(110deg,var(--b),var(--a));font:900 16.5px/1 var(--sans);box-shadow:0 18px 30px -16px var(--a);white-space:nowrap;transition:transform .15s}
+.tda-go::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translate3d(-140%,0,0) skewX(-20deg);animation:tdaglanz 3.2s ease-in-out infinite}
+@keyframes tdaglanz{0%,60%{transform:translate3d(-140%,0,0) skewX(-20deg)}100%{transform:translate3d(440%,0,0) skewX(-20deg)}}
+.tda-go .ico{width:18px;height:18px}
+.tda-go.ghost{color:var(--a);background:color-mix(in srgb,var(--a) 9%,var(--panel));box-shadow:none}.tda-go.ghost::after{display:none}
+.tda-erg{justify-self:center;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font:850 14px/1 var(--sans)}
+.tda-erg.s{background:#dcfce7;color:#166534}.tda-erg.n{background:#fee2e2;color:#991b1b}
+@media (max-width:860px){.tda-foot{grid-template-columns:1fr}.tda-stats{justify-content:center}.tda-go{width:100%;box-sizing:border-box}}
+@media (max-width:760px){.tda{padding:20px 14px 20px;border-radius:24px}.tda-fig{width:96px;height:96px}.tda-op .tda-fig{width:120px;height:120px}.tda-vs b{width:60px;height:60px;font-size:22px}.tda-vs small{display:none}.tda-p b{font-size:15px}.tda-bub{display:none}.tda-h{font-size:24px}}
+@container (max-width:640px){.tda{padding:20px 20px 22px;gap:14px;align-content:space-between}.tda-h{font-size:clamp(21px,5.4cqi,27px)}.tda-fig{width:100px;height:100px}.tda-op .tda-fig{width:126px;height:126px}.tda-vs b{width:60px;height:60px;font-size:21px}.tda-vs b::after{inset:-7px}.tda-vs small{display:none}.tda-bub{display:none}.tda-p b{font-size:15.5px}.tda-p small{font-size:12px}.tda-stats{display:none}.tda-foot{grid-template-columns:1fr;gap:10px}.tda-pz{justify-self:stretch;justify-content:center;padding:9px 12px}.tda-go{width:100%;box-sizing:border-box;height:52px}.tda-cd{padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.tda *{animation:none!important}}
+`;
+let tdaCss = false;
+export function tagesArena() {
+  css(); if (!tdaCss) { tdaCss = true; const st = document.createElement('style'); st.textContent = TDA_CSS; document.head.appendChild(st); }
+  const g = tagesGegner();
+  const meF = h('div'), opF = h('div');
+  const card = h('section', { class: 'tda', role: 'button', tabindex: '0', 'aria-label': L(`Tagesduell gegen ${g.n}`, `Daily duel vs ${g.n}`) });
+  const cdB = h('b');
+  let LO = null, fc = null, nick = '';
+  try { nick = (JSON.parse(localStorage.getItem('tutor.account') || 'null') || {}).nick || ''; } catch (e) {}
+  const bis = () => { const n = new Date(), m = new Date(n); m.setHours(24, 0, 0, 0); const s = Math.max(0, Math.floor((m - n) / 1000)); return [s / 3600 | 0, (s / 60 | 0) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':'); };
+  const malen = () => {
+    const st = tagesStatus(), done = heuteGespielt(), sv = stand(), drehs = LO ? LO.losCount() : 0;
+    const win = sv && sv.erg === 's', lost = sv && sv.erg === 'n';
+    const sp = (window.__crewSpruch && window.__crewSpruch[g.id]) || [];
+    cdB.textContent = bis();
+    card.replaceChildren(
+      h('div', { class: 'tda-top' }, h('span', { class: 'tda-eye' }, h('i'), L('Tagesduell · heute', 'Daily duel · today')), h('span', { class: 'tda-cd' }, h('span', { html: ico('clock') }), L('Neuer Gegner in', 'New opponent in'), cdB)),
+      h('h2', { class: 'tda-h' }, ...(done ? [win ? L('Du hast ', 'You beat ') : lost ? L('Knapp verloren gegen ', 'You lost to ') : '', h('em', {}, g.n), win ? L(' geschlagen!', '!') : lost ? '' : ''] : [h('em', {}, g.n), L(' fordert dich heraus!', ' challenges you!')])),
+      h('div', { class: 'tda-stage' },
+        h('div', { class: 'tda-p tda-me' }, h('div', { class: 'tda-fig' }, meF), h('b', {}, nick || L('Du', 'You')), h('small', {}, L(`Serie: ${serie()} ${serie() === 1 ? 'Tag' : 'Tage'}`, `Streak: ${serie()} day${serie() === 1 ? '' : 's'}`))),
+        h('div', { class: 'tda-vs' }, h('b', {}, 'VS'), h('small', {}, L('3 Runden · 9 Klausurfragen', '3 rounds · 9 exam questions'))),
+        h('div', { class: 'tda-p tda-op' }, h('div', { class: 'tda-fig' }, opF, sp.length && !done ? h('span', { class: 'tda-bub' }, '„' + sp[tagNr(dkey()) % sp.length] + '“') : null), h('b', {}, g.n), h('small', {}, g.r), sterne(g.st))),
+      done && sv && sv.erg ? h('span', { class: 'tda-erg ' + (win ? 's' : 'n') }, win ? L('Gewonnen', 'Won') : L('Verloren – morgen wartet ein neuer Gegner', 'Lost – new opponent tomorrow')) : null,
+      h('div', { class: 'tda-foot' },
+        h('div', { class: 'tda-stats' }, h('span', {}, h('b', {}, String(ls.get('bm.tduSiege', 0) || 0)), L('Siege', 'wins')), h('span', {}, h('b', {}, String((ls.get('bm.fdtTage', []) || []).length)), L('Duelle', 'duels'))),
+        h('div', { class: 'tda-pz', html: SLOT_SVG + `<span>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin')}</span>` }),
+        h('span', { class: 'tda-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Herausforderung annehmen', 'Accept challenge'), h('span', { html: ico('right') }))));
+    fc && fc.set && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
+  };
+  const oeffnen = () => { const sv = stand(); if (sv && sv.fertig && sv.erg === 's' && LO && LO.losCount()) return LO.openAutomat(); tr('Heute', 'Tagesduell-Arena'); openTagesquiz(); };
+  card.addEventListener('click', oeffnen); card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); oeffnen(); } });
+  import('./crewfig.js').then(m => { window.__crewSpruch = m.SPRUCH; fc = m.crewFace(opF, g.id, { hoverEl: card }); malen(); }).catch(() => {});
+  myFigNow().then(f => { try { figFace(meF, f, { follow: true }); } catch (e) {} }).catch(() => {});
+  import('./los.js').then(m => { LO = m; malen(); }).catch(() => {});
+  const neu = () => { if (card.isConnected) malen(); else { removeEventListener('bm:tdu', neu); removeEventListener('bm:los', neu); } };
+  addEventListener('bm:tdu', neu); addEventListener('bm:los', neu);
+  const tick = setInterval(() => { if (!card.isConnected) { if (card.dataset.da) clearInterval(tick); return; } card.dataset.da = '1'; if (!document.hidden && !document.documentElement.classList.contains('is-scr')) cdB.textContent = bis(); }, 1000);
+  malen();
+  return card;
+}
+
 // Tagesduell als Fenster – von überall (Heute, Kleiderschrank, Startseite, Duell-Seite), mit und ohne Konto
 export function openTagesquiz() {
   const zu = () => { bg.classList.remove('on'); setTimeout(() => bg.remove(), 250); removeEventListener('keydown', esc); import('./quizton.js').then(T => T.stop()).catch(() => {}); };

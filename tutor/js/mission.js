@@ -11,7 +11,7 @@ const HL_INFO = () => ({
   quiz: L('Sechs Fragetypen, jede Antwort erklärt – wie in der Klausur.', 'Six question types, every answer explained – like the exam.'),
 });
 // Tagesduell-Karte oben rechts
-import { tagesKarte } from './fdt.js';
+import { tagesKarte } from './fdt.js'; void tagesKarte;
 // Weihnachts-Max auf Heute: neben dem großen Max oben links (unten rechts steht dort kein Max)
 const xmasBtn = () => {
   if (!XMAS()) return null;
@@ -90,10 +90,16 @@ export function heuteSeite() {
   const duell = h('div', { class: 'h5-du' });
   // Ganz oben: große Tageskarte „Was steht heute an, …?“ mit Max (heuteplan.js) – einmal gebaut, Lernthema/Klausur kommen per Referenz
   const planInfo = { lernen: null, klausur: null };
-  const planSlot = h('div', { class: 'h5-plan' });
-  import('./heuteplan.js').then(m => { const nick = (() => { try { return getNick() || ''; } catch (e) { return ''; } })(); planSlot.replaceChildren(m.heutePlan({ name: nick, info: planInfo })); }).catch(e => console.warn(e));
+  const planSlot = h('div', { class: 'h5-plan' }), calSlot = h('div', { class: 'h5-cal' });
+  import('./heuteplan.js').then(m => { const nick = (() => { try { return getNick() || ''; } catch (e) { return ''; } })(); const k = m.heutePlan({ name: nick, info: planInfo }); planSlot.replaceChildren(k.hello); calSlot.replaceChildren(k); }).catch(e => console.warn(e));
   import('./duellteaser.js').then(m => duell.replaceChildren(m.schachTeaser())).catch(() => {});   // Ben 12.12.: Schach-Karte ersetzt die BWL-Duell-Karte auf Heute
-  box.append(kopf, planSlot, oben, duell); // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  const arena = h('div', { class: 'h5-arena' });
+  import('./fdt.js').then(m => arena.replaceChildren(m.tagesArena())).catch(() => {});
+  // Ben 12.12.: oben Max + Frage, darunter links der kleine Tageskalender (Klick = groß), rechts das Tagesduell, darunter Schach – alles beim Landen sichtbar
+  oben.replaceChildren(calSlot, arena);
+  oben.addEventListener('hp:groesse', e => oben.classList.toggle('cal-gross', !!e.detail));
+  try { oben.classList.toggle('cal-gross', sessionStorage.getItem('bm.hpGross') === '1'); } catch (e) {}
+  box.append(kopf, planSlot, oben, duell);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
@@ -108,10 +114,11 @@ export function heuteSeite() {
     kopf.replaceChildren(tkBtn);   // Ben 12.12.: Begrüßung + Max sitzen jetzt in der großen Tageskarte (heuteplan.js)
     planInfo.lernen = w ? { t: np ? L(`Lernen: ${w.sub}`, `Study: ${w.sub}`) : w.sub, sub: np ? np.f.name + L(' · Thema aus deinem Lernplan', ' · topic from your study plan') : L('Da weitermachen, wo du aufgehört hast', 'Pick up where you left off'), go: w.go, ok: false, thema: np ? np.f.name : '' }
       : np && np.P.heute.length && !np.P.heuteOffen.length ? { t: L(`Lernplan ${np.f.name}: heute geschafft`, `Study plan ${np.f.name}: done today`), ok: true, thema: np.f.name } : null;
+    planInfo.serie = se.n;
     planInfo.klausur = e && e.klausur ? { name: e.name, tage: tageBis(e.klausur), iso: e.klausur } : null;
     try { planSlot.firstChild && planSlot.firstChild.neu && planSlot.firstChild.neu(); } catch (x) {}
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
-    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.querySelectorAll('.h5-tk').forEach(x => { if (x !== tkBtn) x.remove(); }); c.appendChild(tkBtn); c.classList.add('has-tk');
+    setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.querySelectorAll('.h5-tk').forEach(x => { if (x !== tkBtn) x.remove(); }); c.appendChild(tkBtn); c.closest('.room') && c.closest('.room').classList.add('mit-plan'); c.classList.add('has-tk');
         let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
         const tgt = sc && sc !== document.body ? sc : window; const pruef = () => { const v = (tgt === window ? scrollY : tgt.scrollTop) > 40; if (c.classList.contains('tk-weg') !== v) c.classList.toggle('tk-weg', v); };   // nur bei Änderung schreiben (läuft bei jedem Scroll-Ereignis)
         tgt.addEventListener('scroll', pruef, { passive: true }); pruef(); } }, 0);
@@ -142,8 +149,7 @@ export function heuteSeite() {
         h('span', { class: 'h5-wk' }, se.woche.map(x => h('i', { class: (x.an ? 'an' : '') + (x.heute ? ' heute' : '') })))));
     if (w && w.doc) import('./views/plan.js').then(m => { const n = m.naechsterSchritt(w.doc); if (!n || !hero.isConnected) return; const e1 = hero.querySelector('.h5-eye'), t1 = hero.querySelector('h2'), p1 = hero.querySelector('.h5-ht > p'); if (e1) e1.textContent = w.sub; if (t1) t1.textContent = n.label; const kl = (M.fachOf && M.fachOf(w.doc.id) || {}).klausur || (w.doc.plan && w.doc.plan.exam) || '', tb = kl ? tageBis(kl) : -1; if (p1) p1.textContent = n.sub + (tb >= 0 ? ' · ' + L(`Klausur in ${tb} ${tb === 1 ? 'Tag' : 'Tagen'}`, `Exam in ${tb} ${tb === 1 ? 'day' : 'days'}`) : ''); }).catch(() => {});
     // Oben rechts: das Tagesduell – Herausforderer des Tages (lebendige Figur, Spruch, Sterne, Preis)
-    const chall = tagesKarte();
-    oben.replaceChildren(hero, chall);
+    void hero;   // „Weiter lernen“-Karte nicht mehr auf Heute (Ben 12.12.) – Lernthema steht im Tageskalender
     void faecher;
   };
   draw();
