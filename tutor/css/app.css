@@ -13760,3 +13760,36 @@ html:root:root:root:root:root:root:root:root[data-theme="dark"] body .room .h5 .
 html:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-swrow > .h5-chh { background: #17181d !important; border-color: #3a3d46 !important; box-shadow: 0 4px 0 #000 !important; }
 html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp :is(.hp-lst, .hp-af) { border-color: #3a3d46 !important; box-shadow: 0 5px 0 #000 !important; }
 html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp .hp-mk1 .hp-pb { border-color: #3a3d46 !important; }
+/* To-do-Liste: Ecken sauber – Zeilen-Hintergrund nicht über den Rand */
+html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein .hp-lst { overflow: hidden !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein .hp-lst > .hp-td:first-child { border-radius: 18px 18px 0 0 !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp.klein .hp-lst > .hp-td:last-child { border-radius: 0 0 18px 18px !important; }
+
+/* ===== Ben 12.12.: Heute oben schwarz (Level-Karte), überall schwarze Umrandungen + harte Schatten ===== */
+html:root:root:root:root:root:root:root body .room .h5 > .h5-plan { background: radial-gradient(circle 220px at calc(100% - 40px) -60px, rgba(59,130,246,.22), transparent 70%), linear-gradient(160deg, #1a1c22, #0f1014) !important; border: 2px solid #0b0c0f !important; box-shadow: 0 6px 0 #0b0c0f, 0 30px 50px -30px rgba(0,0,0,.6) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-tx b { color: #fff !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-tx small { color: rgba(255,255,255,.65) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-bar { background: rgba(255,255,255,.12) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-bar i { background: linear-gradient(90deg, #60a5fa, #3b82f6) !important; box-shadow: 0 0 12px rgba(96,165,250,.6); }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-ring { background: conic-gradient(#60a5fa calc(var(--p) * 1%), rgba(255,255,255,.12) 0) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-ring::before { background: #15171c !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-ring b { color: #fff !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-rw { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.22) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-rwt small { color: #93c5fd !important; } html:root:root:root:root body .room .h5 > .h5-plan .lvl-rwt b { color: #fff !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-sep { background: rgba(255,255,255,.14) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-sw { background: rgba(255,255,255,.08) !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button:not(.on) { opacity: .75; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-th { background: #2a2d35 !important; box-shadow: none !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button span { color: #fff !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .lvl-b { box-shadow: 0 4px 0 #000 !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .cfg-btn { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.18) !important; color: #fff !important; }
+html:root:root:root:root body .room .h5 > .h5-plan .cfg-btn :is(svg, .ico, span) { color: #fff !important; stroke: #fff !important; }
+/* große Karten überall: schwarzer Rand + harter Schatten (Farben bleiben) */
+html:root:root:root:root:root:root:root:root body :is(.room .h5 > .h5-in, #view .view-in.kl > .kl-one, #view .view-in.me > .me-body, #view .nvp-bib > .bib-top, #view .lx-st, #view .x3, #view .xl > .xl-top, #view .kx-pk, #view .xt-lv) { border: 2px solid #1b1d22 !important; box-shadow: 0 6px 0 #1b1d22, 0 30px 50px -36px rgba(20,30,70,.45) !important; }
+html:root:root:root:root:root body .ms-swrow .ms-sw { border: 2px solid #1b1d22 !important; box-shadow: 0 4px 0 #1b1d22 !important; }
+html:root:root:root:root:root body .ms-swrow .ms-sw .ms-sw-i.on { box-shadow: inset 0 0 0 2px #1b1d22 !important; }
+html:root:root:root:root:root[data-nv] body .app:not(.side-closed) .side::before { border: 2px solid #1b1d22 !important; box-shadow: 0 6px 0 #1b1d22 !important; }
+html:root:root:root:root:root:root:root:root[data-theme="dark"] body :is(.room .h5 > .h5-in, #view .view-in.kl > .kl-one, #view .view-in.me > .me-body, #view .nvp-bib > .bib-top, #view .lx-st, #view .x3, #view .xl > .xl-top, #view .kx-pk, #view .xt-lv), html:root:root:root:root:root[data-theme="dark"] body .ms-swrow .ms-sw { border-color: #3a3d46 !important; box-shadow: 0 6px 0 #000 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .cfg-btn .cfg-bars i { background: #fff !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button:not(.on) { opacity: 1 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button:not(.on) img { filter: none !important; opacity: .9; }
