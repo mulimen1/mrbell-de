@@ -250,7 +250,9 @@ function lernStudio() {
     drop.hidden = !!q;
     bib && bib.querySelectorAll('.lx-doc').forEach(b => b.classList.toggle('on', !!doc && b.dataset.id === doc.id));
     tools.classList.toggle('bereit', !!q);
-    tools.replaceChildren(...LX_TOOLS().map(t => h('button', { class: 'lx-t', type: 'button', style: { '--c1': t[4][0], '--c2': t[4][1] }, onclick: () => bauen(t) }, h('span', { class: 'lx-ti', html: ico(t[1]) }), h('span', { class: 'lx-tt' }, h('b', {}, t[2]), h('small', {}, t[3])), h('span', { class: 'lx-tg2', html: ico('right') }))));
+    tools.replaceChildren(...LX_TOOLS().map(t => h('button', { class: 'lx-t', type: 'button', style: { '--c1': t[4][0], '--c2': t[4][1] }, onclick: () => bauen(t) }, h('span', { class: 'lx-ti', html: ico(t[1]) }), h('span', { class: 'lx-tt' }, h('b', {}, t[2]), h('small', {}, t[3])), h('span', { class: 'lx-tg2', html: ico('right') }))))
+    // Ben 12.12.: die besten Lerntools auch hier (Lösung prüfen nimmt den gewählten Stoff direkt)
+    tools.append(...MEHR.filter(m => ['check', 'exam', 'pen', 'video'].includes(m[0])).map(m => { const el = mTile(m[0] === 'check' && dateien ? [...m.slice(0, 4), () => { ls.set('tutor.target', 'check'); import('../app.js').then(A => A.startUpload(dateien)); }] : m); el.classList.remove('lx-m'); el.classList.add('lx-tx'); return el; }));
   };
   const nehmen = fs => { fs = [...(fs || [])]; if (!fs.length) return; dateien = fs; doc = null; malen(); };
   fin.addEventListener('change', () => { nehmen(fin.files); fin.value = ''; });
@@ -281,7 +283,9 @@ function lernStudio() {
   ];
   const mehr = h('div', { class: 'lx-mehr' },
     h('div', { class: 'lx-rh' }, h('b', {}, L('Alle Lerntools', 'All study tools')), h('small', {}, L('Mitschreiben, prüfen, trainieren, gegeneinander spielen.', 'Take notes, check, train, play against each other.'))),
-    h('div', { class: 'lx-mg' }, MEHR.map(([ic, t, sub, c, ziel]) => {
+    h('div', { class: 'lx-mg' }, MEHR.map(m => mTile(m))), chk);
+  card.append(mehr);
+  function mTile([ic, t, sub, c, ziel]) {
       const sq = h('span', { class: 'lx-ti', html: ic === 'schach' ? '' : ico(ic) });
       if (ic === 'schach') import('../schachfig.js').then(F => { F.figurenBereit(); sq.innerHTML = F.figSvg(2); }).catch(() => { sq.innerHTML = ico('flag'); });
       const inner = [sq, h('span', { class: 'lx-tt' }, h('b', {}, t), h('small', {}, sub)), h('span', { class: 'lx-tg2', html: ico('right') })];
@@ -289,8 +293,7 @@ function lernStudio() {
       return typeof ziel === 'function'
         ? h('button', { class: 'lx-t lx-m', type: 'button', style: { '--c1': c[0], '--c2': c[1] }, onclick: () => { mark(); ziel(); } }, ...inner)
         : h('a', { class: 'lx-t lx-m', href: ziel, style: { '--c1': c[0], '--c2': c[1] }, onclick: mark }, ...inner);
-    })), chk);
-  card.append(mehr);
+  }
   // Datei irgendwo auf die Karte ziehen
   card.addEventListener('dragover', e => { if (e.dataTransfer?.types?.includes('Files')) e.preventDefault(); });
   card.addEventListener('drop', e => { if (!e.dataTransfer?.files?.length) return; e.preventDefault(); nehmen(e.dataTransfer.files); });
