@@ -13867,3 +13867,14 @@ html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor, 
 html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor :is(.ico, svg, .tn-kal) { color: #fff !important; }
 html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:hover { filter: brightness(1.12) !important; transform: translateY(-1px); }
 html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2.5px #fff, 0 0 0 4.5px #111318, 0 12px 26px -12px rgba(0,0,0,.7) !important; }
+/* Ben 12.12.: To-do-Liste schwarz statt blau */
+html:root:root:root:root body .room .h5 .hp { --a1: #3a3f4a !important; --a2: #0b0c10 !important; }
+html:root:root:root:root:root body .room .h5 .hp .hp-mk1 .hp-sq { background: linear-gradient(145deg, #2c313b, #08090c) !important; }
+html:root:root:root:root:root body .room .h5 .hp .hp-mk1 .hp-pb i { background: #111318 !important; }
+html:root:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-af:focus-within { border-color: #111318 !important; box-shadow: 0 5px 0 #111318 !important; }
+html:root:root:root:root:root body .room .h5 .hp :is(.hp-plan, .hp-go, .hp-ab, .hp-afgo, .hp-afp) { background: linear-gradient(110deg, #08090c, #1a1d24 45%, #3a3f4a) !important; color: #fff !important; }
+html:root:root:root:root:root body .room .h5 .hp a, html:root:root:root:root:root body .room .h5 .hp .hp-lk { color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 .hp .hp-td .hp-tdi { color: #111318 !important; background: #f1f2f4 !important; }
+html[data-theme="dark"] body .room .h5 .hp { --a1: #e9ebef !important; --a2: #ffffff !important; }
+html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp .hp-mk1 .hp-pb i { background: #fff !important; }
+html:root:root:root:root:root[data-theme="dark"] body .room .h5 .hp a { color: #fff !important; }
