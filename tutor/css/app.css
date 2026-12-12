@@ -13887,3 +13887,47 @@ html:root:root:root body #view .x3 .x3-prog .kx-ring b { position: relative; z-i
 html[data-theme="dark"] body #view .x3 .x3-prog .kx-ring::before { background: #1f2128 !important; }
 html:root:root:root:root body #view .x3 .x3-prog .kx-ring b { background: none !important; width: auto !important; height: auto !important; }
 html:root:root:root:root body #view .x3 .x3-prog .kx-ring { position: relative !important; }
+/* ===== Ben 12.12. spät: schwarze Umrandungen + harte Schatten überall wieder weg (weiche Schatten wie vorher) ===== */
+html:root:root:root:root:root:root:root:root:root body :is(.room .h5 > .h5-in, .room .h5 > .h5-plan, #view .view-in.kl > .kl-one, #view .view-in.me > .me-body, #view .nvp-bib > .bib-top, #view .lx-st, #view .x3, #view .xl > .xl-top, #view .kx-pk, #view .xt-lv) { border: 1px solid rgba(0,0,0,.06) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 30px 60px -42px rgba(20,30,70,.5) !important; }
+html:root:root:root:root:root:root:root:root:root body #view .xt-lv > header { border-bottom: 0 !important; }
+html:root:root:root:root:root:root body .ms-swrow .ms-sw { border: 1.5px solid rgba(0,0,0,.06) !important; box-shadow: 0 14px 30px -18px rgba(0,0,0,.45) !important; }
+html:root:root:root:root:root:root body .ms-swrow .ms-sw .ms-sw-i.on { box-shadow: 0 8px 18px -10px rgba(0,0,0,.5) !important; }
+html:root:root:root:root:root:root[data-nv] body .app:not(.side-closed) .side::before { border: 1px solid rgba(0,0,0,.06) !important; box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 30px 60px -36px rgba(20,30,70,.45) !important; }
+/* Level-Karte */
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-b { border: 0 !important; box-shadow: 0 12px 22px -14px rgba(15,23,42,.6), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+html:root:root:root:root:root:root:root body .room .h5 > .h5-plan .cfg-btn { border: 1px solid rgba(0,0,0,.08) !important; box-shadow: 0 6px 14px -10px rgba(0,0,0,.35) !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-bar { box-shadow: none !important; background: #eceef1 !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-rw { border: 1.5px dashed rgba(17,19,24,.25) !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw { box-shadow: none !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-th { box-shadow: 0 4px 10px -6px rgba(0,0,0,.35) !important; }
+html:root:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst i { border: 1px solid rgba(0,0,0,.12) !important; }
+html:root:root:root:root body .lvl-myst i { border: 1px solid rgba(0,0,0,.12) !important; }
+/* To-do-Liste */
+html:root:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-lst { border: 1px solid rgba(0,0,0,.08) !important; box-shadow: 0 16px 34px -28px rgba(20,30,70,.45) !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-tdt { border-top: 1px solid rgba(0,0,0,.07) !important; border-bottom: 1px solid rgba(0,0,0,.07) !important; background: #f7f7f8 !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-td::before { background: rgba(0,0,0,.06) !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-ok { border: 2px solid #c9ced6 !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-ok.an { border-color: #22c55e !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-tdi { border: 0 !important; }
+html:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-tdd { border: 1px solid rgba(0,0,0,.1) !important; }
+html:root:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-af { border: 1.5px solid rgba(0,0,0,.1) !important; box-shadow: none !important; }
+html:root:root:root:root:root:root:root:root:root:root body .room .h5 .hp .hp-af:focus-within { border-color: #111318 !important; box-shadow: 0 0 0 4px rgba(17,19,24,.08) !important; }
+html:root:root:root:root:root:root:root body .room .h5 .hp :is(.hp-plan, .hp-go) { border: 0 !important; box-shadow: 0 10px 20px -12px rgba(0,0,0,.55) !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-mk1 .hp-sq { border: 0 !important; box-shadow: 0 10px 20px -12px rgba(0,0,0,.55) !important; }
+html:root:root:root:root:root:root body .room .h5 .hp .hp-mk1 .hp-pb { border: 0 !important; background: #eceef1 !important; }
+/* Challenge-Hinweis oben + Infoblöcke */
+html:root:root:root:root:root:root body .room .h5 > .h5-swrow > .h5-chh { border: 1px solid rgba(0,0,0,.06) !important; box-shadow: 0 14px 30px -18px rgba(0,0,0,.45) !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-swrow .h5-chgo, html:root:root:root:root body .room .h5 .h5-chgo { border: 0 !important; box-shadow: 0 8px 16px -10px rgba(0,0,0,.55) !important; }
+html:root:root:root body .room .h5 .h5-chav img { border: 2px solid #fff !important; box-shadow: 0 4px 10px -6px rgba(0,0,0,.4); }
+html:root:root:root body .room .h5 .h5-reg li > span:first-child { border: 1px solid rgba(0,0,0,.08) !important; box-shadow: none !important; }
+html:root:root:root body .room .h5 .h5-lohn { border: 1px solid rgba(0,0,0,.08) !important; box-shadow: none !important; }
+html:root:root:root body .room .h5 .h5-kom { border: 1px solid rgba(0,0,0,.08) !important; box-shadow: 0 14px 28px -22px rgba(20,30,70,.5) !important; }
+html:root:root:root body .room .h5 .h5-kom:hover { box-shadow: 0 18px 32px -20px rgba(20,30,70,.55) !important; }
+html:root:root:root body .room .h5 .h5-ab i { border: 0 !important; box-shadow: 0 6px 12px -8px rgba(0,0,0,.45) !important; }
+html:root:root:root body .room .h5 :is(.h5-cm, .h5-ab) { border: 1px solid rgba(0,0,0,.07) !important; }
+/* Excel-Trainer-Stufen / Seitenleisten-Ticket bleiben ohne schwarzen Rand */
+html:root:root:root:root:root:root body #view .xt-lv .xt-ls.next { border: 1.5px solid var(--lc) !important; }
+html[data-theme="dark"] body .room .h5 .hp .hp-tdt { background: #26282f !important; }
+/* Heute-Reiter aktiv: exakt derselbe weiße Rahmen wie bei den anderen Bereichen */
+html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor { border: 1px solid transparent !important; background-clip: padding-box !important; }
+html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2.5px #fff, 0 0 0 4.5px #111318 !important; transform: none; filter: none !important; }
