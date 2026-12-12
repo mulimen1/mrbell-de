@@ -107,11 +107,17 @@ export async function openAutomat() {
   fill(null, 5);
   const TH = () => reel.firstElementChild?.offsetHeight || 112;   // Höhe einer Kachel (Handy kleiner)
   requestAnimationFrame(() => { reel.style.transform = `translateY(${-TH()}px)`; });
+  // Ohne Dreh (Ben 12.12.): statt grauem Knopf direkt die Wege zum nächsten Dreh
+  const wege = h('div', { class: 'lo-wege' },
+    h('button', { class: 'lo-weg gold', type: 'button', onclick: () => { close(); import('./fdt.js').then(m => m.openTagesquiz()); } }, h('span', { html: ico('trophy') }), h('b', {}, L('Tagesduell spielen', 'Play the daily duel')), h('small', {}, L('Sieg = 1 Dreh', 'Win = 1 spin'))),
+    h('button', { class: 'lo-weg gruen', type: 'button', onclick: () => { close(); location.hash = '#/app/schach'; } }, h('span', { html: ico('flag') }), h('b', {}, L('BWL-Schach', 'Business chess')), h('small', {}, L('Sieg = 1 Dreh', 'Win = 1 spin'))));
+  btn.after && setTimeout(() => { if (!wege.isConnected && btn.parentNode) btn.parentNode.insertBefore(wege, btn.nextSibling); }, 0);
   const paint = () => {
     const n = losCount();
     count.textContent = n === 1 ? L('1 Dreh', '1 spin') : L(`${n} Drehs`, `${n} spins`);
     btn.disabled = !n || !win.length;
     btn.replaceChildren(h('span', { html: ico('spark') }), n ? L('Drehen', 'Spin') : L('Kein Dreh offen', 'No spin left'));
+    wege.hidden = !!n || !win.length; btn.hidden = !n && !!win.length;
     note.textContent = !win.length ? L('Du hast schon alles gewonnen. Neue Accessoires kommen bald.', 'You’ve won everything. New items are coming soon.')
       : n ? L('Je mehr du im Duell richtig hattest, desto seltener das Accessoire.', 'The more you got right in the duel, the rarer the item.')
       : L('Drehs bekommst du für gewonnene Tagesduelle und Schachpartien – und bei jedem Level-Aufstieg.', 'You get spins for winning daily duels and chess games – and every time you level up.');

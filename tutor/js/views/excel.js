@@ -48,19 +48,32 @@ export function render(root, { arg = '' } = {}) {
     h('div', { class: 'eyebrow' }, L('Excel-Helfer · Vorlagen & Trainer', 'Excel helper · templates & trainer')),
     h('h1', {}, icoXL('big'), L('Fertige Excel-Dateien. Echte Formeln.', 'Ready-made Excel files. Real formulas.'), tmInfo(TM)),
     h('p', { class: 'xl-sub' }, L(`Nimm eine der ${TEMPLATES.length} geprüften Vorlagen und trag nur die blauen Felder ein – Excel rechnet den Rest. Und im Trainer lernst du Excel selbst, Schritt für Schritt mit Max.`, `Pick one of ${TEMPLATES.length} checked templates and fill in the blue cells – Excel does the rest. Or describe your task and Max builds the file. Every formula is checked first.`)));
-  head.append(h('div', { class: 'vt-row left' }, vertrauenBtn('excel')));
+
   const tabs = h('div', { class: 'xl-tabs', role: 'tablist' },
     h('a', { class: 'xl-tab' + (tab === 'tpl' ? ' on' : ''), href: '#/app/excel', role: 'tab' }, h('span', { html: ico('library') }), L('Vorlagen', 'Templates'), h('b', {}, String(TEMPLATES.length))),
     h('a', { class: 'xl-tab xl-tr' + (tab === 'train' ? ' on' : ''), href: '#/app/excel/trainer', role: 'tab' }, h('span', { html: ico('play') }), L('Trainer', 'Trainer'), h('b', { class: 'xl-new' }, L('NEU', 'NEW'))));
   const body = h('div', { class: 'xl-body' });
-  wrap.append(head, tabs, body, h('p', { class: 'foot-tm' }, TM));
+  // Ben 12.12.: Kopf, Umschalter und (in der Galerie) Suche in EINER Karte
+  head.append(h('div', { class: 'vt-row left' }, vertrauenBtn('excel')));
+  const topR = h('div', { class: 'xl-topr' }, tpl ? null : xlVis());
+  const top = h('section', { class: 'xl-top' }, h('div', { class: 'xl-topl' }, head), topR, h('div', { class: 'xl-topf' }, tabs));
+  wrap.append(top, body, h('p', { class: 'foot-tm' }, TM));
   if (tpl) openTemplate(body, tpl);
   else if (tab === 'train') { body.append(h('p', { class: 'xl-sub' }, L('Excel wird geladen …', 'Loading Excel …'))); Promise.all([import('../xl/trainer.js'), import('../face.js'), import('../xl/lang.js'), UI_EN ? import('../xl/lessons-en.js') : null]).then(([m, F, XG, LE]) => { XG.setXlEn(UI_EN); return m.trainer(body, { app: true, key: 'tutor.xltrain', lessons: LE || undefined, face: F.face, toast, track: (a, b) => { if (window.BM) window.BM.track(a, b); }, tplHref: id => '#/app/excel/' + id, full: (el, on) => { const w = el.closest('.xl'); if (w) w.classList.toggle('xt-full', on); if (on) scrollTo({ top: 0, behavior: 'smooth' }); } }); }).catch(() => body.replaceChildren(h('p', {}, L('Der Trainer konnte nicht geladen werden – bitte neu laden.', 'Could not load the trainer – please reload.')))); }
-  else gallery(body);
+  else gallery(body, topR);
+}
+
+// kleine Tabelle als Bild: blaue Felder = Eingabe, grün = Formel rechnet
+function xlVis() {
+  const Z = [['', 'A', 'B', 'C'], ['1', 'Menge', 'Preis', 'Umsatz'], ['2', 'i:1.200', 'i:4,50 €', 'f:5.400 €'], ['3', 'i:950', 'i:6,20 €', 'f:5.890 €'], ['4', 'Summe', '', 'f:11.290 €']];
+  return h('div', { class: 'xl-vis', 'aria-hidden': 'true' },
+    h('div', { class: 'xl-vfx' }, h('b', {}, 'fx'), h('span', {}, '=B2*C2')),
+    h('div', { class: 'xl-vg' }, ...Z.flatMap((r, i) => r.map((c, j) => { const t = c.startsWith('i:') ? 'in' : c.startsWith('f:') ? 'fo' : (i === 0 || j === 0) ? 'hd' : i === 1 ? 'th' : ''; return h('span', { class: 'xl-vc ' + t }, c.replace(/^[if]:/, '')); }))),
+    h('div', { class: 'xl-vlg' }, h('span', {}, h('i', { class: 'in' }), L('Deine Eingabe', 'Your input')), h('span', {}, h('i', { class: 'fo' }), L('Excel rechnet', 'Excel calculates'))));
 }
 
 // ---------- Galerie ----------
-function gallery(body) {
+function gallery(body, slot) {
   // Immer genau ein Bereich (Start: Investition) – weniger Karten auf einmal, ruhigeres Scrollen. Die Suche geht über alle 60.
   const n = k => TEMPLATES.filter(t => !k || t.cat === k).length;
   const cats = CATS.filter(([k]) => n(k));
@@ -108,7 +121,8 @@ function gallery(body) {
     if (io) slots.forEach(([ph]) => io.observe(ph)); else slots.forEach(([ph, t]) => ph.replaceWith(thumb(t)));
   };
   draw();
-  body.append(hero, getAccount() && !isPro() ? xlSlots() : null, areas, kopf, grid, empty);
+  if (slot) { hero.querySelector('.xa-hl')?.remove(); slot.after(hero); hero.classList.add('xa-intop'); }
+  body.append(slot ? null : hero, getAccount() && !isPro() ? xlSlots() : null, areas, kopf, grid, empty);
 }
 // Mini-Tabellenbild für die Karte (aus der echten Vorlage)
 const THUMBS = new Map();

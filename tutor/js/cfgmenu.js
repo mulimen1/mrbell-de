@@ -59,12 +59,13 @@ async function open(btn) {
     row('chat', L('Feedback geben', 'Give feedback'), null, () => { close(); import('./feedback.js').then(m => m.openFeedback()); }),
     admin ? row('chart', L('Zahlen', 'Numbers'), null, () => { close(); location.hash = '#/app/zahlen'; }) : null);
   menu._btn = btn;
-  const close = () => { menu.remove(); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on'); document.removeEventListener('click', out); document.removeEventListener('keydown', esc); removeEventListener('resize', place); removeEventListener('hashchange', close); document.removeEventListener('scroll', place, true); };
+  const close = () => { menu.remove(); btn.setAttribute('aria-expanded', 'false'); btn.classList.remove('on'); document.removeEventListener('click', out); document.removeEventListener('keydown', esc); removeEventListener('resize', place); removeEventListener('hashchange', close); document.removeEventListener('scroll', zuBeimScroll, true); };
   menu._close = close;
   const out = e => { if (!menu.contains(e.target) && !document.querySelector('.acc-pop')?.contains(e.target)) close(); };
   const esc = e => { if (e.key === 'Escape') close(); };
+  const zuBeimScroll = e => { if (e.target && e.target.nodeType === 1 && menu.contains(e.target)) return; close(); };
   const place = () => { const r = btn.closest('.rm-corner, .rm-bar')?.getBoundingClientRect() || btn.getBoundingClientRect(), phone = innerWidth <= 760; Object.assign(menu.style, phone ? { left: '12px', right: '12px', top: (r.bottom + 8) + 'px' } : { right: Math.max(12, innerWidth - r.right) + 'px', top: (r.bottom + 10) + 'px' }); };
   document.body.appendChild(menu); place();
   btn.setAttribute('aria-expanded', 'true'); btn.classList.add('on');
-  setTimeout(() => { document.addEventListener('click', out); document.addEventListener('keydown', esc); addEventListener('resize', place); addEventListener('hashchange', close); document.addEventListener('scroll', place, true); }, 0);   // Ben 12.12.: Menü wandert beim Scrollen mit dem Knopf mit
+  setTimeout(() => { document.addEventListener('click', out); document.addEventListener('keydown', esc); addEventListener('resize', place); addEventListener('hashchange', close); document.addEventListener('scroll', zuBeimScroll, true); }, 0);   // Ben 12.12.: beim Scrollen klappt das Menü einfach zu
 }

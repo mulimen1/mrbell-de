@@ -6432,7 +6432,7 @@ html[data-nv] .topnav { display: flex !important; justify-content: stretch !impo
 html[data-nv] .topnav .tn-sep { display: none !important; }
 html[data-nv] .topnav .tn:not([hidden]) { flex: 1 1 0; justify-content: center; min-width: 0; }
 html[data-nv] .topnav .tn[data-tn="tutor"] { order: 0; flex-grow: 1; }
-html[data-nv] .topnav .tn[data-tn="faecher"] { order: 2; } html[data-nv] .topnav .tn[data-tn="ueben"] { order: 3; }
+html[data-nv] .topnav .tn[data-tn="ueben"] { order: 2; } html[data-nv] .topnav .tn[data-tn="faecher"] { order: 3; }   /* Ben 12.12.: Lernen & Bibliothek direkt neben Heute */
 html[data-nv] .topnav .tn[data-tn="excel"] { order: 5; }
 /* Test Ben: Bereiche – Tutor mit cleanem Zwei-Farben-Verlauf, die anderen als ruhige weiße Karten mit Verlaufs-Icon */
 html:root[data-nv] body .topnav .tn.tn-tutor, html:root[data-nv] body .topnav .tn.tn-tutor.on, html:root[data-nv] body .topnav .tn.tn-tutor:hover { font-size: 17px !important; font-weight: 800 !important; background: linear-gradient(110deg, var(--nbd) 0%, var(--nb2) 38%, var(--nb) 72%, color-mix(in srgb, var(--nb) 62%, #fff) 100%) !important; color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -2px 0 rgba(0,0,0,.14), 0 12px 26px -12px color-mix(in srgb, var(--nb2) 90%, transparent) !important; transition: transform .2s, box-shadow .2s, filter .2s !important; }
@@ -13126,3 +13126,101 @@ html:root body .h5 .lvl-b:hover { border-color: #3b82f6; }
 /* Max/Marie unten rechts weiter rausgezoomt – Hals und Schultern sichtbar (Ben 12.12.) */
 html:root body .asst .asst-bub .asst-bf { width: 100% !important; height: 100% !important; margin-top: 0 !important; }
 html:root body .asst .asst-bub .face.asst-bf > svg { transform: scale(.8) !important; transform-origin: 50% 40% !important; }
+/* Chat auf Heute: Zurück-Knopf (nur im Gespräch sichtbar) */
+.rm-zurueck { display: none; }
+html[data-nv] .room.rm-mission.talk .rm-zurueck { all: unset; cursor: pointer; position: absolute; z-index: 30; top: 14px; left: 18px; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px 10px 12px; border-radius: 14px; background: var(--panel); border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent); box-shadow: 0 8px 20px -14px rgba(15,23,42,.45); font: 750 14px/1 var(--sans); color: #1d4ed8; }
+html[data-nv] .room.rm-mission.talk .rm-zurueck .ico { width: 16px; height: 16px; }
+html[data-nv] .room.rm-mission.talk .rm-zurueck:hover { background: color-mix(in srgb, #3b82f6 8%, var(--panel)); }
+/* Automat ohne Dreh: zwei Wege zum Dreh (Ben 12.12.) */
+.lo-wege { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lo-wege[hidden] { display: none; }
+.lo-weg { all: unset; cursor: pointer; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; row-gap: 2px; align-items: center; padding: 12px 14px; border-radius: 16px; color: #fff; box-shadow: 0 12px 22px -14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); transition: transform .15s; }
+.lo-weg:hover { transform: translateY(-2px); }
+.lo-weg > span { grid-row: 1 / 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.2); }
+.lo-weg > span .ico { width: 20px; height: 20px; color: #fff; }
+.lo-weg b { font: 800 15px/1.15 var(--sans); } .lo-weg small { font: 650 12px/1.2 var(--sans); opacity: .85; }
+.lo-weg.gold { background: linear-gradient(135deg, #f2b733, #c98a06); }
+.lo-weg.gruen { background: linear-gradient(135deg, #4fa37a, #2f6b4f); }
+@media (max-width: 480px) { .lo-wege { grid-template-columns: 1fr; } }
+/* Heute: farbige Umrandung je Karte, damit sie sich klar abgrenzen (Ben 12.12.) */
+html:root body .h5 .hp.klein { border: 2px solid color-mix(in srgb, #3b82f6 32%, transparent) !important; }
+html:root body .h5-rechts .tdk { border: 2px solid color-mix(in srgb, #e0a321 45%, transparent) !important; }
+html:root body .h5-rechts .skk { border: 2px solid color-mix(in srgb, #2f6b4f 35%, transparent) !important; }
+/* Level-Leiste: Automat + Umkleide gefüllt, Belohnung einzeilig */
+html:root body .h5 .lvl-b { border: 0 !important; color: #fff; box-shadow: 0 12px 22px -14px rgba(15,23,42,.6), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+html:root body .h5 .lvl-b.auto { background: linear-gradient(135deg, #3b82f6, #1d4ed8) !important; }
+html:root body .h5 .lvl-b.umk { background: linear-gradient(135deg, #14b8a6, #0f766e) !important; }
+html:root body .h5 .lvl-b > span:first-child:not(.lvl-hg), html:root body .h5 .lvl-b .lvl-hg { background: rgba(255,255,255,.95); border-radius: 11px; display: grid; place-items: center; width: 38px; height: 38px; color: #0f766e; }
+html:root body .h5 .lvl-b > span:first-child svg { width: 30px; height: 30px; }
+html:root body .h5 .lvl-b .lvl-n { background: rgba(255,255,255,.95) !important; color: #1d4ed8 !important; }
+html:root body .h5 .lvl-b .lvl-acc i { border-color: rgba(255,255,255,.7); }
+html:root body .h5 .lvl-rwt small, html:root body .h5 .lvl-rwt b { white-space: nowrap; }
+html:root body .h5 .lvl-rw { flex: none; }
+
+/* Ben 12.12.: Heute breiter – Karten und Level-Leiste nutzen mehr Platz */
+html:root .room .h5 { max-width: min(1400px, 100%) !important; }
+/* Ben 12.12.: „Eigenes Fach anlegen“ groß und hervorgehoben (volle Breite, orange gefüllt) */
+html:root body .e2-grid > .e2-t.more { grid-column: 1 / -1 !important; min-height: 84px; padding: 16px 22px 16px 16px !important; gap: 16px !important; border: 0 !important; border-radius: 20px !important; background: linear-gradient(120deg, #f08a3e 0%, #d9601c 55%, #b84a10 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 30px -16px rgba(217,96,28,.85) !important; color: #fff !important; }
+html:root body .e2-grid > .e2-t.more::before, html:root body .e2-grid > .e2-t.more::after { display: none !important; }
+html:root body .e2-grid > .e2-t.more .e2-ti { width: 52px !important; height: 52px !important; border-radius: 15px !important; background: rgba(255,255,255,.2) !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35) !important; }
+html:root body .e2-grid > .e2-t.more .e2-ti .ico { width: 26px; height: 26px; }
+html:root body .e2-grid > .e2-t.more .e2-tn { font-size: 20px !important; font-weight: 850 !important; color: #fff !important; letter-spacing: -.02em; }
+html:root body .e2-grid > .e2-t.more .e2-tg { display: grid !important; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff !important; color: #c2530f !important; opacity: 1 !important; }
+html:root body .e2-grid > .e2-t.more:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+/* Ben 12.12.: alles breiter */
+html:root[data-nv] body #view :is(.view-in.kl, .view-in.me, .view-in.ub, .view-in.kt-headrow, .view-in.bib, .view-in.kx, .view-in.xl:not(.xt-full), .view-in.ms-swrow) { max-width: 1400px !important; }
+/* Umschalter (Meine Klausuren | Probeklausuren …, Lernen | Bibliothek) mittig */
+html:root[data-nv] body #view .view-in.ms-swrow { display: flex !important; justify-content: center !important; }
+html:root[data-nv] body #view .view-in.ms-swrow > .ms-sw { margin-left: auto !important; margin-right: auto !important; }
+/* „Eigenes Fach anlegen“ groß, orange gefüllt (schlägt die #view-Kartenregeln) */
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more { grid-column: 1 / -1 !important; display: grid !important; grid-template-columns: auto 1fr auto !important; align-items: center !important; min-height: 80px; padding: 14px 18px 14px 14px !important; gap: 16px !important; border: 0 !important; border-radius: 20px !important; background: linear-gradient(120deg, #f39b52 0%, #d9601c 60%, #b84a10 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 16px 30px -16px rgba(217,96,28,.85) !important; color: #fff !important; }
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more::after, html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more::before { content: none !important; display: none !important; }
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more .e2-ti { width: 52px !important; height: 52px !important; border-radius: 15px !important; background: rgba(255,255,255,.2) !important; background-image: none !important; color: #fff !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4) !important; }
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more .e2-tn { display: block !important; font-size: 19px !important; font-weight: 850 !important; color: #fff !important; letter-spacing: -.02em; }
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more .e2-tg { display: grid !important; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #fff !important; color: #c2530f !important; opacity: 1 !important; }
+html:root:root:root:root:root:root:root body #view .kl-e2 .e2-grid > .e2-t.more.more.more:hover { transform: translateY(-2px); filter: brightness(1.05); }
+/* Excel: Kopf + Umschalter + Suche in einer Karte */
+html:root body #view .xl > .xl-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-areas: "l r" "s s" "f f"; gap: 18px 32px; align-items: center; margin: 4px 0 22px; padding: 30px 32px 24px; border-radius: 28px; background: radial-gradient(circle 150px at calc(100% - 10px) calc(100% + 20px), rgba(43,138,87,.12), transparent 100%), #fff; border: 2px solid color-mix(in srgb, #2b8a57 30%, transparent); box-shadow: 0 1px 2px rgba(20,30,70,.05), 0 24px 46px -30px rgba(20,60,40,.45); }
+html:root body #view .xl-top > .xl-topl { grid-area: l; min-width: 0; } html:root body #view .xl-top > .xl-topr { grid-area: r; min-width: 0; display: flex; justify-content: flex-end; }
+html:root body #view .xl-top .xl-head { margin: 0 !important; padding: 0 !important; }
+html:root body #view .xl-top .xl-head h1 { font-size: clamp(28px, 3vw, 40px) !important; margin: 10px 0 8px !important; }
+html:root body #view .xl-top .xl-head .xl-sub { margin: 0 !important; max-width: 620px; font-size: 16px; line-height: 1.5; }
+html:root body #view .xl-top > .xa-hero.xa-intop { grid-area: s; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; grid-template-columns: minmax(0, 1.3fr) auto !important; grid-template-areas: "such st" !important; overflow: visible; }
+html:root body #view .xl-top > .xa-hero.xa-intop::after { content: none !important; }
+html:root body #view .xl-top > .xl-topf { grid-area: f; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(0,0,0,.07); }
+html:root body #view .xl-top .xl-topf > .xl-tabs { margin: 0 !important; }
+html:root body #view .xl-top .xl-topf > .vt-row { margin: 0 !important; }
+.xl-vis { width: min(100%, 400px); padding: 14px; border-radius: 20px; background: #f6faf7; border: 1px solid rgba(43,138,87,.16); box-shadow: 0 18px 34px -24px rgba(20,60,40,.5); transform: rotate(1.2deg); }
+.xl-vfx { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 12px; margin-bottom: 10px; border-radius: 10px; background: #fff; border: 1px solid rgba(0,0,0,.07); font: 600 13px/1 var(--mono, ui-monospace, monospace); color: #1d6f42; }
+.xl-vfx b { font-style: italic; color: #8a8f98; font-weight: 700; }
+.xl-vg { display: grid; grid-template-columns: 26px repeat(3, minmax(0, 1fr)); border-radius: 10px; overflow: hidden; border: 1px solid rgba(0,0,0,.08); background: rgba(0,0,0,.08); gap: 1px; }
+.xl-vc { display: flex; align-items: center; justify-content: flex-end; height: 30px; padding: 0 8px; background: #fff; font: 650 12.5px/1 var(--sans); color: #1b1d22; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.xl-vc.hd { justify-content: center; background: #eef2ef; color: #7b8280; font-size: 11px; font-weight: 700; }
+.xl-vc.th { justify-content: flex-start; font-weight: 800; color: #3c4147; }
+.xl-vc.in { background: #e8f0ff; color: #1f4fd0; box-shadow: inset 0 0 0 1.5px rgba(47,111,235,.35); }
+.xl-vc.fo { background: #e7f6ed; color: #1d6f42; font-weight: 800; }
+.xl-vlg { display: flex; gap: 14px; margin-top: 10px; font: 650 12px/1 var(--sans); color: #5b6168; }
+.xl-vlg span { display: inline-flex; align-items: center; gap: 6px; } .xl-vlg i { width: 12px; height: 12px; border-radius: 4px; } .xl-vlg i.in { background: #cfe0ff; box-shadow: inset 0 0 0 1.5px rgba(47,111,235,.45); } .xl-vlg i.fo { background: #c9ecd6; }
+@media (max-width: 900px) { html:root body #view .xl > .xl-top { grid-template-columns: 1fr; grid-template-areas: "l" "s" "f"; padding: 22px 18px 18px; } html:root body #view .xl-top > .xl-topr { display: none; } html:root body #view .xl-top > .xa-hero.xa-intop { grid-template-columns: 1fr !important; grid-template-areas: "such" "st" !important; } }
+/* Ben 12.12.: Ticket-Plakette in der Umschalter-Reihe rechts außen; mit Ticket nur der Stern, beim Darüberfahren/Fokus groß */
+@media (min-width: 1101px) {
+  html:root[data-nv] body #view .view-in.ms-swrow { position: relative; }
+  html:root[data-nv] body #view .view-in.ms-swrow > .fb { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); margin: 0 !important; }
+  html:root[data-nv] body #view .view-in.ms-swrow > .fb.fb-pro:hover { transform: translateY(calc(-50% - 2px)); }
+}
+html:root:root:root:root:root:root body .fb.fb-pro { gap: 0 !important; padding: 6px !important; border-radius: 15px; }
+html:root:root:root:root:root:root body .fb.fb-pro .fb-pi { width: 34px; height: 34px; border-radius: 11px; }
+html:root:root:root:root:root:root body .fb.fb-pro > span:nth-child(2), html:root:root:root:root:root:root body .fb.fb-pro .fb-pok { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; margin: 0 !important; transition: max-width .35s cubic-bezier(.2,.9,.3,1), opacity .25s, margin .35s; }
+html:root:root:root:root:root:root body .fb.fb-pro:is(:hover, :focus-visible) { gap: 0 !important; padding: 8px 12px 8px 8px !important; }
+html:root:root:root:root:root:root body .fb.fb-pro:is(:hover, :focus-visible) > span:nth-child(2) { max-width: 240px; opacity: 1; margin-left: 12px !important; }
+html:root:root:root:root:root:root body .fb.fb-pro:is(:hover, :focus-visible) .fb-pok { max-width: 30px; opacity: 1; margin-left: 10px !important; }
+html:root body #view .xl-top > .xl-topf { justify-content: center !important; }
+html:root body #view .xl-top .xl-head .vt-row { margin: 14px 0 0 !important; }
+html:root body #view .xl-top .xl-head h1 { display: flex !important; align-items: center; gap: 14px; line-height: 1.08 !important; font-size: clamp(28px, 2.7vw, 40px) !important; text-wrap: balance; }
+html:root body #view .xl-top .xl-head h1 .xl-ic { flex: none; }
+html:root body #view .xl-top .xl-head h1 .tm-i, html:root body #view .xl-top .xl-head h1 > :last-child { flex: none; }
+html:root body #view .lx-st .lx-h h2.lx-big { font: 850 clamp(26px, 2.5vw, 34px)/1.1 var(--sans) !important; letter-spacing: -.035em; text-wrap: balance; }
+html:root body #view .lx-st .lx-h h2.lx-big em { font-style: normal; color: #5b3fc4; }
+html:root body #view .lx-st .lx-h p { font-size: 15px !important; }
+html:root body #view .xl-top .xl-head h1 { width: fit-content; max-width: 100%; }

@@ -165,6 +165,11 @@ export function render(root, ctx = {}) {
   const stage = h('section', { class: 'rm-stage' }, corner, bar, scroll, talk, dock, drop);
   const right = h('aside', { class: 'rm-right', 'aria-label': L('Skripte', 'Slides') });
   const room = h('div', { class: 'room home' + (toolsMode ? ' rm-tools-mode' : '') }, stage, right);
+  // Aus dem Chat zurück nach Heute (Ben 12.12.: „ich komme nicht mehr raus“): Knopf oben links + Klick auf den Heute-Tab
+  const zurueckHeute = h('button', { class: 'rm-zurueck', type: 'button', onclick: () => goHome() }, h('span', { html: ico('left') }), L('Zurück zu Heute', 'Back to Today'));
+  stage.prepend(zurueckHeute);
+  const heuteKlick = e => { const a = e.target.closest && e.target.closest('a[href="#/app/tutor"]'); if (!a || mode === 'home' || !room.isConnected || !location.hash.startsWith('#/app/tutor')) return; e.preventDefault(); goHome(); };
+  document.addEventListener('click', heuteKlick, true);
   // Mit Konto ist die Startseite die „Mission“: kein großes Chatfeld mehr (frei chatten kostet am meisten und lädt zum ChatGPT-Vergleich ein),
   // stattdessen Level, Tagesmission, Fahrplan und Tagesfrage. Nachfragen bleibt beim Lernen möglich (Tafel, Quiz, Max-Knopf).
   function mission() { return !toolsMode && !topicHead && !!document.documentElement.dataset.nv && !adsLanding() && !/[?&]q=/.test(location.search); }
@@ -721,7 +726,7 @@ export function render(root, ctx = {}) {
   MOB.addEventListener?.('change', onMq);
 
   return () => {
-    stopped = true; document.body.classList.remove('bm-tools-mode'); if (window.__bmStage) window.__bmStage = null; clearInterval(iv); clearInterval(thIv); clearInterval(workT); clearTimeout(thT); removeEventListener('hashchange', onHash);
+    stopped = true; document.removeEventListener('click', heuteKlick, true); document.body.classList.remove('bm-tools-mode'); if (window.__bmStage) window.__bmStage = null; clearInterval(iv); clearInterval(thIv); clearInterval(workT); clearTimeout(thT); removeEventListener('hashchange', onHash);
     off1(); off2(); off3(); offStk(); clearInterval(stkIv); offSr(); offSr2 && offSr2(); clearInterval(srIv); removeEventListener('maxcfg:change', onCfg); MOB.removeEventListener?.('change', onMq);
     document.removeEventListener('dragover', onOver); document.removeEventListener('dragleave', onLeave); document.removeEventListener('drop', onDrop);
     document.querySelector('.rm-sheet')?.remove();

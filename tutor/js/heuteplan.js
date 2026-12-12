@@ -374,7 +374,7 @@ export function heutePlan({ name = '', info = {} } = {}) {
   const LN = () => info.lernen || null, KL = () => info.klausur || null;
   const heute = dk();
   let sel = heute, wo = 0, neuId = null, cfgOffen = false, gesagt = 0, ziehId = null, popId = null, klickXY = null;
-  const card = h('section', { class: 'hp', 'aria-label': L('Dein Tag', 'Your day') });
+  const card = h('section', { class: 'hp nomath', 'aria-label': L('Dein Tag', 'Your day') });   // nomath: Dateinamen mit _ oder {} nicht als Formel setzen
   const maxF = h('span', { class: 'h5-maxf' }); face(maxF, { follow: true });
   const pulse = (m, ms = 1300) => { try { maxF.__face.pulse(m, ms); } catch (e) {} };
   const maxBtn = h('button', { class: 'hp-maxb', type: 'button', title: L('Max, plane meinen Tag', 'Max, plan my day'), 'aria-label': L('Max, plane meinen Tag', 'Max, plan my day'), onclick: () => maxPlant() }, maxF);

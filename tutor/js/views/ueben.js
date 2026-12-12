@@ -25,7 +25,7 @@ export async function render(root, { sub = '' } = {}) {
   if (['tafel', 'zettel', 'karten', 'podcast', 'lernpfad', 'quiz', 'simulator'].includes(sub)) { const m = await import('./tools.js'); return m.learnPick(root, sub); }
   const wrap = h('div', { class: 'view-in ub' }); root.appendChild(wrap);
   { const sw = libSwitch('lernen'); if (sw) root.insertBefore(sw, wrap); }
-  if (document.documentElement.dataset.nv) root.insertBefore(h('div', { class: 'view-in kt-headrow' }, h('div', { class: 'kt-head' }, h('div', { class: 'eyebrow' }, L('Lernen', 'Learn')), h('h1', {}, L('Üben, prüfen, gewinnen. ', 'Practise, check, win. '), h('span', {}, L('Bis es sitzt.', 'Until it sticks.'))))), wrap);   // Test: klare Überschrift
+  // Ben 12.12.: keine Überschrift mehr auf dem Hintergrund – sie steht in der Studio-Karte (lernStudio)
   const T = await trainers(); if (!wrap.isConnected) return;
   const BEN = !!document.documentElement.dataset.nv;
   if (BEN) wrap.classList.add('nvp-ub');
@@ -163,7 +163,7 @@ export async function render(root, { sub = '' } = {}) {
     ].map(([k, ic, t, sub, c]) => h('button', { class: 'lx-kc', type: 'button', 'data-k': k, style: { '--c1': c[0], '--c2': c[1] }, onclick: () => { const on = cur !== k || !body.childElementCount; if (on) { show(k); karten.querySelectorAll('.lx-kc').forEach(b => b.classList.toggle('on', b.dataset.k === k)); requestAnimationFrame(() => body.scrollIntoView({ behavior: 'smooth', block: 'start' })); } else { body.replaceChildren(); cur = ''; karten.querySelectorAll('.lx-kc').forEach(b => b.classList.remove('on')); } } },
       h('span', { class: 'lx-sq', html: ico(ic) }), h('b', {}, t), h('small', {}, sub), h('span', { class: 'lx-pf', html: ico('right') }))));
     cur = '';
-    wrap.replaceChildren(lernStudio(), karten, body);
+    wrap.replaceChildren(lernStudio());   // Ben 12.12.: die fünf Bereichs-Karten darunter raus (Overload)
   } else wrap.replaceChildren(h('div', { class: 'ub-cols' }, left, right));
   face(fEl, {});
 }
@@ -259,7 +259,7 @@ function lernStudio() {
   drop.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); drop.classList.remove('drag'); nehmen(e.dataTransfer && e.dataTransfer.files); });
   const card = h('section', { class: 'lx-st' },
     h('div', { class: 'lxs-l' },
-      h('div', { class: 'lx-h' }, h('span', { class: 'lx-sq', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' }, html: ico('brain') }), h('div', {}, h('h2', {}, L('Aus deinem Stoff lernen', 'Learn from your material')), h('p', {}, L('Skript rein, aussuchen, fertig – Max baut es in Sekunden.', 'Add your slides, pick, done – Max builds it in seconds.')))),
+      h('div', { class: 'lx-h' }, h('span', { class: 'lx-sq', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' }, html: ico('brain') }), h('div', {}, h('h2', { class: 'lx-big' }, L('Lade deinen Stoff hoch ', 'Upload your material '), h('em', {}, L('und lege los.', 'and get going.'))), h('p', {}, L('Skript rein, aussuchen, fertig – Max baut es in Sekunden.', 'Add your slides, pick, done – Max builds it in seconds.')))),
       drop, wahl, bib),
     h('div', { class: 'lxs-r' }, h('div', { class: 'lx-rh' }, h('b', {}, L('Was soll Max daraus machen?', 'What should Max make?')), h('small', {}, L('Ohne Stoff fragt Max nach Thema oder Datei.', 'Without material, Max asks for a topic or file.'))), tools));
   // Datei irgendwo auf die Karte ziehen

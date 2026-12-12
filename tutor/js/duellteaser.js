@@ -286,7 +286,7 @@ const SKK_CSS = `
 .skk-vis .scv{width:148px!important;min-width:0!important;height:141px!important;aspect-ratio:auto!important}
 .skk-vis{height:auto!important}
 .skk-vis .scv-b,.skk-vis .scv-pf{width:80%!important;left:12%!important}
-.skk-fr{position:absolute;right:-12px;bottom:-34px;z-index:3;display:grid;gap:3px;max-width:124px;padding:7px 9px;border-radius:13px;background:var(--panel);border:1.5px solid #1e2b24;box-shadow:0 10px 18px -12px rgba(15,40,28,.6);transform:rotate(2deg)}
+.skk-fr{position:absolute;right:-38px;top:56%;bottom:auto;z-index:3;display:grid;gap:3px;max-width:108px;padding:7px 9px;border-radius:13px;background:var(--panel);border:1.5px solid #1e2b24;box-shadow:0 10px 18px -12px rgba(15,40,28,.6);transform:rotate(2deg)}
 .skk-fr span{display:inline-flex;align-items:center;gap:5px;font:800 10.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#2f6b4f}.skk-fr span i{display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#ffd23f;color:#3b1600;font:900 10px/1 var(--sans);font-style:normal}
 .skk-fr b{font:800 11.5px/1.25 var(--sans);color:var(--ink)}
 .skk-pf{position:absolute;right:15px;bottom:15px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#2f6b4f;color:#fff;box-shadow:0 8px 16px -8px #2f6b4f;z-index:2}.skk-pf .ico{width:17px;height:17px}

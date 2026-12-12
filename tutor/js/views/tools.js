@@ -26,7 +26,7 @@ export function render(root, { sub = '' } = {}) {
     h('p', {}, L('Was brauchst du gerade? Wähl einfach einen Weg.', 'What do you need right now? Just pick a path.')));
   const wege = h('div', { class: 'x2-ways' });
   const bereiche = h('section', { class: 'x2-sec' });
-  wrap.append(head, wege, bereiche);
+  wrap.append(head, wege);   // Ben 12.12.: „Alle Vorlagen nach Bereich“ raus (Overload)
   const way = (href, cls, ic, eye, t, sub, cta, extra) => h('a', { class: 'x2-way ' + cls, href },
     h('span', { class: 'x2-wi', html: ic }), h('span', { class: 'x2-we' }, eye), h('b', {}, t), h('small', {}, sub), extra || null,
     h('span', { class: 'x2-cta' }, cta, h('span', { html: ico('right') })));
