@@ -43,7 +43,7 @@ export const ACC = {};
 // BWL Marie hat mehr Haarvolumen und eine andere Kinnlinie: eigene Koordinaten, wo nötig (sonst die von Max)
 const GEO_M = {
   head: { 'kopfhoerer': ['y-kopfhoerer2', 1100, 689, 512, 7, 758, 640], 'partyhut': ['x-partyhut', 422, 533, 538, -310, 440], 'stirnband': ['y-stirnband', 1100, 495, 512, 190, 600], 'heiligenschein': ['x-heiligenschein', 580, 264, 513, -120, 526], 'katze': ['y-katze', 1100, 688, 512, 10, 640], 'lorbeer': ['z-lorbeer', 1100, 612, 512, 54, 640], 'blumenkranz': ['z-blumenkranz', 1100, 630, 512, 43, 640], 'schleife': ['z-schleife', 1100, 890, 512, -108, 640], 'hase': ['z-hase', 1100, 869, 512, -96, 640], 'rentier': ['z-rentier', 1100, 818, 512, -66, 640], 'hibiskus': ['z-hibiskus', 1100, 755, 512, -29, 640], 'tiara': ['z-tiara', 1100, 804, 512, -58, 640], 'ohrenschuetzer': ['z-ohrenschuetzer2', 1100, 534, 512, 82, 986, 554] },
-  face: { 'creolen': ['z-creolen', 1941, 261, 512, 592, 558], 'perlenohr': ['z-perlenohr', 1941, 304, 512, 588, 558] },
+  face: { 'creolen': ['z-creolen', 1941, 261, 512, 556, 558], 'perlenohr': ['z-perlenohr', 1941, 304, 512, 552, 558] },   // Ben 12.12.: hängen direkt am Ohrstecker, nicht darunter
   shirt: { 'hemd': ['x-t-hemd', 619, 345, 512, 629, 608], 'hemdkrawatte': ['x-t-hemdkrawatte', 619, 347, 512, 629, 609], 'rolli': ['x-t-rolli', 616, 393, 512, 627, 605], 'hoodie': ['x-t-hoodie', 616, 413, 512, 628, 611], 'strick': ['x-t-strick', 620, 350, 512, 628, 606], 'anzug': ['x-t-anzug', 619, 350, 511, 627, 609], 'polo': ['x-t-polo', 619, 350, 512, 627, 606], 'trikot': ['x-t-trikot', 622, 352, 514, 629, 610] },
   neck: { 'schal': ['z-schal', 1100, 647, 512, 700, 360], 'halstuch': ['z-halstuch', 1100, 688, 512, 715, 300] }
 };

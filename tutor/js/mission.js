@@ -122,6 +122,9 @@ export function heuteSeite() {
     try { planSlot.firstChild && planSlot.firstChild.neu && planSlot.firstChild.neu(); } catch (x) {}
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
     setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.querySelectorAll('.h5-tk').forEach(x => { if (x !== tkBtn) x.remove(); }); c.appendChild(tkBtn); c.closest('.room') && c.closest('.room').classList.add('mit-plan'); c.classList.add('has-tk');
+        // Ben 12.12.: „Bereits erstellt“ und „Fortschritt“ raus aus Heute; das Menü sitzt außen an der Level-Leiste
+        c.querySelectorAll('.rm-pickers').forEach(x => { x.style.display = 'none'; });
+        { const mb = c.querySelector('.cfg-btn'); let n = 0; const rein = () => { const lv = box.querySelector('.lvl'); if (!lv) { if (n++ < 40) setTimeout(rein, 150); return; } if (mb && box.isConnected) { lv._extra = mb; dispatchEvent(new Event('bm:los')); } }; if (mb) rein(); }
         let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
         const tgt = sc && sc !== document.body ? sc : window; const pruef = () => { const v = (tgt === window ? scrollY : tgt.scrollTop) > 40; if (c.classList.contains('tk-weg') !== v) c.classList.toggle('tk-weg', v); };   // nur bei Änderung schreiben (läuft bei jedem Scroll-Ereignis)
         tgt.addEventListener('scroll', pruef, { passive: true }); pruef(); } }, 0);

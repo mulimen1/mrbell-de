@@ -13070,45 +13070,6 @@ html:root body .h5 > .h5-oben.cal-gross { grid-template-columns: minmax(0, 1fr);
 }
 @media (max-width: 1000px) { .h5 .h5-rechts { grid-template-rows: auto auto; } }
 
-/* Heute auf einen Blick (Ben 12.12.2026): Kopf mit Level-Leiste kompakt, alle Karten ohne Scrollen sichtbar (Laptop) */
-@media (min-width: 1001px) {
-  html:root body .room.mit-plan .h5 { row-gap: 14px; }
-  html:root body .room.mit-plan .h5 > .h5-plan { margin: 0; }
-  html:root body .room.mit-plan .hp-hello { margin: 0 !important; gap: 18px !important; align-items: start; padding-right: 0; }
-  html:root body .room.mit-plan .hp-hello .hp-maxb, html:root body .room.mit-plan .hp-hello .hp-maxb .h5-maxf { width: 92px; height: 92px; }
-  html:root body .room.mit-plan .hp-hello .hp-tx0 { gap: 14px; padding-top: 2px; }
-  html:root body .room.mit-plan .hp-hello .hp-h { font-size: 34px; margin: 0; line-height: 1.12; }
-  html:root body .room.mit-plan .hp-hello .lvl { padding: 5px 7px 5px 5px; gap: 10px; }
-  html:root body .room.mit-plan .hp-hello .lvl-ring { width: 44px; height: 44px; }
-  html:root body .room.mit-plan .hp-hello .lvl-b { height: 38px; }
-  html:root body .room.mit-plan .hp-hello .lvl-sw button { height: 32px; }
-  html:root body .room.mit-plan .hp-hello .lvl-sw img { width: 28px; height: 28px; }
-  /* Reihe füllt den Rest des Bildschirms */
-  html:root body .room.mit-plan .h5 > .h5-oben:not(.cal-gross) { height: clamp(400px, calc(100vh - 246px), 620px); margin-bottom: 14px; gap: 16px; }
-  html:root body .room.mit-plan .h5 > .h5-oben:not(.cal-gross) > .h5-cal { min-height: 0; }
-  html:root body .room.mit-plan .h5 .h5-rechts { gap: 14px; min-height: 0; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
-  html:root body .room.mit-plan .h5 .h5-rechts > * { min-height: 0; }
-  /* Tagesduell kompakt: Text links, Quiz-Bild rechts, Pfeil unten rechts frei */
-  html:root body .h5-rechts .tdk { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); column-gap: 12px; row-gap: 8px; padding: 16px 18px; align-content: center; }
-  html:root body .h5-rechts .tdk-top { grid-column: 1 / -1; grid-row: 1; padding-right: 110px; }
-  html:root body .h5-rechts .tdk-sq, html:root body .h5-rechts .skk-sq { width: 40px; height: 40px; border-radius: 12px; }
-  html:root body .h5-rechts .tdk-b { display: contents; }
-  html:root body .h5-rechts .tdk .tdk-tx { grid-column: 1; grid-row: 2; align-self: center; gap: 10px; }
-  html:root body .h5-rechts .tdk-h, html:root body .h5-rechts .skk-h { font-size: 17.5px; }
-  html:root body .h5-rechts .tdk-go, html:root body .h5-rechts .tdk-fr { height: 38px; padding: 0 14px; font-size: 13.5px; }
-  html:root body .h5-rechts .tdk:not(.hoch) .tdk-bt { flex-wrap: nowrap; }
-  html:root body .h5-rechts .tdk-vis { grid-column: 2; grid-row: 2; align-self: center; zoom: var(--z, .8); margin: -6px 56px 0 0; }
-  html:root body .h5-rechts .tdk-cd { position: absolute; top: 14px; right: 16px; }
-  html:root body .h5-rechts .tdk-pz { display: none; }
-  /* Schach kompakt */
-  html:root body .h5-rechts .skk { grid-template-columns: minmax(0, 1fr) auto; padding: 16px 18px; gap: 12px; }
-  html:root body .h5-rechts .skk-l { gap: 8px; }
-  html:root body .h5-rechts .skk-go { height: 38px; }
-  html:root body .h5-rechts .skk:not(.hoch) .skk-btns { padding-right: 0; flex-wrap: nowrap; }
-  html:root body .h5-rechts .skk-vis { zoom: var(--z, .84); margin: -8px 58px 26px 0; }
-  html:root body .h5-rechts .tdk.hoch .tdk-h, html:root body .h5-rechts .skk.hoch .skk-h { font-size: 20px; }
-  html:root body .h5-rechts .tdk.hoch .tdk-go, html:root body .h5-rechts .tdk.hoch .tdk-fr, html:root body .h5-rechts .skk.hoch .skk-go { height: 42px; }
-}
 /* Ben 12.12.: Branding der drei Heute-Karten oben, größer und prominenter (Icon + Titel gleich groß) */
 html:root body .h5 .hp-mini .hp-sq, html:root body .h5-rechts .tdk-sq, html:root body .h5-rechts .skk-sq { width: 50px; height: 50px; border-radius: 15px; }
 html:root body .h5 .hp-mini .hp-sq svg, html:root body .h5 .hp-mini .hp-sq .ico, html:root body .h5-rechts .tdk-sq svg, html:root body .h5-rechts .skk-sq svg { width: 25px; height: 25px; }
@@ -13118,7 +13079,28 @@ html:root body .h5-rechts .tdk-top, html:root body .h5-rechts .skk-top { gap: 13
 @media (min-width: 1001px) {
   html:root body .h5-rechts .skk { align-items: stretch; }
   html:root body .h5-rechts .skk-l { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  html:root body .h5-rechts .skk-top { margin-bottom: auto; padding-bottom: 6px; }
+  html:root body .h5-rechts .skk-l { justify-content: flex-start; gap: 12px; }
+  html:root body .h5-rechts .skk-top { margin-bottom: 6px; }
   html:root body .h5-rechts .skk-vis { align-self: center; }
-  html:root body .h5-rechts .tdk-h, html:root body .h5-rechts .skk-h { font-size: 17px; }
 }
+/* Level-Leiste größer und mit Luft zur Überschrift (Ben 12.12.) */
+html:root body .h5 .hp-hello .hp-tx0 { gap: 20px; }
+html:root body .h5 .hp-hello { margin-bottom: 26px !important; }
+html:root body .h5 .lvl { gap: 16px; padding: 12px 14px 12px 12px; border-radius: 24px; }
+html:root body .h5 .lvl-ring { width: 64px; height: 64px; }
+html:root body .h5 .lvl-ring::before { inset: 6px; }
+html:root body .h5 .lvl-ring b { font-size: 26px; }
+html:root body .h5 .lvl-tx { width: 280px; gap: 7px; }
+html:root body .h5 .lvl-tx b { font-size: 17px; }
+html:root body .h5 .lvl-tx small { font-size: 13px; }
+html:root body .h5 .lvl-bar { height: 9px; border-radius: 9px; }
+html:root body .h5 .lvl-b { height: 52px; padding: 0 16px 0 8px; gap: 10px; border-radius: 16px; font-size: 15px; }
+html:root body .h5 .lvl-b svg { width: 36px; height: 36px; }
+html:root body .h5 .lvl-hg { width: 36px; height: 36px; border-radius: 12px; }
+html:root body .h5 .lvl-hg svg { width: 20px; height: 20px; }
+html:root body .h5 .lvl-n { min-width: 24px; height: 24px; border-radius: 12px; font-size: 12.5px; }
+html:root body .h5 .lvl-sw { padding: 4px; border-radius: 16px; }
+html:root body .h5 .lvl-sw button { height: 44px; padding: 0 13px 0 4px; font-size: 14px; border-radius: 12px; }
+html:root body .h5 .lvl-sw img { width: 36px; height: 36px; }
+@media (max-width: 1250px) { html:root body .h5 .lvl-tx { width: 210px; } html:root body .h5 .lvl-sw button span { display: none; } html:root body .h5 .lvl-sw button { padding: 0 4px; } }
+html:root body .h5 .lvl .cfg-btn { position: static; margin: 0; flex: none; }

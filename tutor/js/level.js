@@ -90,9 +90,12 @@ const CSS = `
 .lvl-n{display:grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;box-sizing:border-box;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute);font:850 11px/1 var(--sans)}
 .lvl-n.an{background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;box-shadow:0 4px 10px -5px #1d4ed8}
 .lvl-hg{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:color-mix(in srgb,#3b82f6 12%,var(--panel));color:#1d4ed8}.lvl-hg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lvl-sw{display:inline-flex;padding:3px;gap:2px;border-radius:13px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.lvl-sw{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:3px;gap:2px;border-radius:13px;background:color-mix(in srgb,var(--ink) 5%,transparent);isolation:isolate}
+.lvl-th{position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 4px);border-radius:10px;background:var(--panel);box-shadow:0 2px 8px -2px rgba(15,23,42,.3);transition:transform .38s cubic-bezier(.3,1.35,.5,1)}
+.lvl-sw.marie .lvl-th{transform:translateX(calc(100% + 2px))}
+.lvl-sw button{transition:color .25s}.lvl-sw button img{transition:transform .38s cubic-bezier(.3,1.35,.5,1)}.lvl-sw button.on img{transform:scale(1.08)}
 .lvl-sw button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 3px;border-radius:10px;font:750 12.5px/1 var(--sans);color:var(--mute)}
-.lvl-sw button.on{background:var(--panel);color:var(--ink);box-shadow:0 2px 6px -2px rgba(15,23,42,.25)}
+.lvl-sw button.on{color:var(--ink)}
 .lvl-sw img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#fff}
 .lvl-plus{position:fixed;z-index:9990;pointer-events:none;padding:6px 11px;border-radius:999px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font:850 13px/1 var(--sans);box-shadow:0 10px 20px -10px #1d4ed8;animation:lvlPlus 1.4s ease forwards}
 @keyframes lvlPlus{0%{opacity:0;transform:translateY(6px) scale(.8)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
@@ -154,11 +157,25 @@ export function levelLeiste() {
       h('button', { class: 'lvl-b', type: 'button', title: n ? L('Am Automaten drehen', 'Spin the machine') : L('Drehs gibt’s für gewonnene Tagesduelle, Schachpartien und jeden Level-Aufstieg', 'Win duels, chess games or level up to get spins'), onclick: () => import('./los.js').then(m => m.openAutomat()) },
         h('span', { html: SLOT }), h('span', { class: 'lvl-t' }, L('Automat', 'Slot machine')), h('span', { class: 'lvl-n' + (n ? ' an' : '') }, String(n))),
       h('button', { class: 'lvl-b', type: 'button', onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) }, h('span', { class: 'lvl-hg', html: HANGER }), h('span', { class: 'lvl-t' }, L('Umkleide', 'Wardrobe'))),
-      h('span', { class: 'lvl-sw', role: 'group', 'aria-label': L('Wer lernt mit dir?', 'Who studies with you?') },
+      h('span', { class: 'lvl-sw' + (marie ? ' marie' : ''), role: 'group', 'aria-label': L('Wer lernt mit dir?', 'Who studies with you?') }, h('i', { class: 'lvl-th', 'aria-hidden': 'true' }),
         h('button', { type: 'button', class: marie ? '' : 'on', 'aria-pressed': String(!marie), onclick: () => wechsel('max') }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '' }), h('span', {}, 'Max')),
         h('button', { type: 'button', class: marie ? 'on' : '', 'aria-pressed': String(marie), onclick: () => wechsel('marie') }, h('img', { src: '/tutor/img/marie-face2-164.png', alt: '' }), h('span', {}, 'Marie'))));
+    if (el._extra) el.append(h('span', { class: 'lvl-sep' }), el._extra);   // z. B. das Menü (mission.js)
   };
-  const wechsel = p => import('./face.js').then(f => { if (f.PERSONA() !== p) f.setPersona(p); malen(); }).catch(() => {});
+  // Wechsel Max ↔ Marie (Ben 12.12.: weicher Übergang): Schalter gleitet, Köpfe drehen sich weg und kommen als die andere Figur zurück
+  let wechselt = false;
+  const wechsel = p => import('./face.js').then(async f => {
+    if (f.PERSONA() === p || wechselt) return; wechselt = true;
+    const sw = el.querySelector('.lvl-sw'); if (sw) { sw.classList.toggle('marie', p === 'marie'); sw.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', (i === 1) === (p === 'marie'))); }
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const koepfe = () => [...document.querySelectorAll('.h5-maxf, .asst-bub, .tdk-f:not(.op)')].filter(k => k.getBoundingClientRect().width > 20);
+    const vorher = koepfe();
+    if (!ruhig) await Promise.all(vorher.map(k => k.animate([{ transform: 'none', opacity: 1 }, { transform: 'rotateY(90deg) scale(.85)', opacity: .2 }], { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished.catch(() => {})));
+    f.setPersona(p);
+    await new Promise(r => setTimeout(r, 60));
+    [...new Set([...vorher, ...koepfe()])].forEach(k => { k.getAnimations().forEach(a => a.cancel()); if (!ruhig) k.animate([{ transform: 'rotateY(-90deg) scale(.85)', opacity: .2 }, { transform: 'rotateY(0) scale(1.06)', opacity: 1, offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,.9,.3,1)' }); });
+    wechselt = false; malen();
+  }).catch(() => { wechselt = false; });
   const neu = () => { if (!el.isConnected) { removeEventListener('bm:xp', auf); removeEventListener('bm:los', neu); removeEventListener('bm:persona', neu); return; } malen(); };
   const auf = e => { neu(); const p = e && e.detail && e.detail.plus; if (p && el.isConnected && e.detail.art !== 'akt') { const r = el.querySelector('.lvl-ring').getBoundingClientRect(); if (r.width) { const b = h('span', { class: 'lvl-plus', style: { left: r.left + 'px', top: (r.top - 8) + 'px' } }, `+${p} XP`); document.body.appendChild(b); setTimeout(() => b.remove(), 1500); } } };
   addEventListener('bm:xp', auf); addEventListener('bm:los', neu); addEventListener('bm:persona', neu);

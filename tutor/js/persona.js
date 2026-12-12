@@ -1,7 +1,7 @@
 // BWL Marie: ist die weibliche Persona gewählt, heißt Max in der Oberfläche überall Marie (Max-Sprüche, Chat, Kopfzeile, Fenster).
 // Ersetzt nur in den Bereichen, in denen Max selbst spricht oder genannt wird – nie in Lernzetteln oder hochgeladenen Inhalten.
 const SCOPE = '.asst, .h5, .hs, .topnav, .side, .modal, .modal-bg, .wd, .xm-card, .asst-quip, .mx-say, .dk, .uv-menu, .toast, .stw, .lmx, .nb, #view button, #view .vh, #view .tile, #view .qactions, #view .ld, #view .loading, .h5-mod .fdt-h, .ks-modal, .bms-mk-c, .bms-whead, .gf-head, .wd-fab, .xm-fab';
-const SKIP = 'script, style, textarea, input, [contenteditable], .ai-src, .doc, .zt, .md-body, .wd-pers, .lpt, .q, .opt, .sol, .pod, .ps-line';
+const SKIP = 'script, style, textarea, input, [contenteditable], .lvl-sw, .ai-src, .doc, .zt, .md-body, .wd-pers, .lpt, .q, .opt, .sol, .pod, .ps-line';
 const on = () => document.documentElement.dataset.persona === 'marie';
 const swap = t => t.replace(/BWL[ -]Max\b/g, 'BWL Marie').replace(/\bMax\b(?!\.)/g, 'Marie').replace(/\bMax’/g, 'Maries').replace(/\bMax'/g, "Marie'");
 // Gemerkte Originale: beim Zurückwechseln zu Max wird alles wiederhergestellt (ohne Neuladen)
