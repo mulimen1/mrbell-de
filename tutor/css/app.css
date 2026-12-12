@@ -13826,3 +13826,44 @@ html:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, ht
 html:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:not(.on) { box-shadow: 0 5px 0 #111318 !important; }
 html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst i { background: #3a3e48 !important; border-color: #000 !important; }
 html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst img { opacity: .8 !important; filter: grayscale(1) brightness(1.6) contrast(.8) !important; }
+/* Schach-Karte: Prof. Bilanz groß links neben dem Brett (wie der Gegner beim Tagesduell) */
+html:root:root body .h5 .skk-vis .scv-prof { width: 96px !important; left: -84px !important; top: 34px !important; z-index: 3 !important; filter: drop-shadow(0 8px 10px rgba(0,0,0,.18)); }
+html:root:root body .h5 .skk-vis { margin-left: 90px !important; }
+/* beide Spiele gleich hoch: Karten gleiche Höhe, Infoblöcke Zeile für Zeile auf gleicher Höhe */
+html:root:root:root:root:root:root:root body .room .h5[data-ber="ch"] .h5-gm > :is(.h5-arena, .h5-du) > * { height: 340px !important; min-height: 340px !important; box-sizing: border-box; }
+html:root:root body .room .h5 .h5-reg li { min-height: 46px; }
+html:root:root body .room .h5 :is(.h5-crew .h5-cm, .h5-abz .h5-ab) { min-height: 124px; box-sizing: border-box; align-content: center; }
+html:root:root body .room .h5 .h5-kom { min-height: 76px; box-sizing: border-box; }
+html:root:root body .room .h5 .h5-ih { min-height: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Level-Karte schwarz-weiß statt voll schwarz */
+html:root:root:root:root:root:root:root:root body .room .h5 > .h5-plan { background: #fff !important; border: 2px solid #111318 !important; box-shadow: 0 6px 0 #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-tx b { color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-tx small { color: #6b7079 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-bar { background: #fff !important; box-shadow: inset 0 0 0 1.5px #111318 !important; height: 14px !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-bar i { background: #111318 !important; box-shadow: none !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-ring { background: conic-gradient(#111318 calc(var(--p) * 1%), #e6e8ec 0) !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-ring::before { background: #fff !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-ring b { color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-rw { background: #fff !important; border: 2px dashed #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-rwt small { color: #6b7079 !important; } html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-rwt b { color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sep { background: #e3e5e9 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw { background: #f1f2f4 !important; box-shadow: inset 0 0 0 1.5px #111318; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-th { background: #fff !important; box-shadow: 0 0 0 1.5px #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-sw button span { color: #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-b { border: 2px solid #111318 !important; box-shadow: 0 4px 0 #111318 !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .cfg-btn { background: #fff !important; border: 2px solid #111318 !important; box-shadow: 0 3px 0 #111318 !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .cfg-btn .cfg-bars i { background: #111318 !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst i { background: #eef1f6 !important; border-color: #111318 !important; }
+html:root:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst img { opacity: .55 !important; filter: grayscale(1) brightness(1.15) contrast(.7) !important; }
+html:root:root:root:root:root body .room .h5 > .h5-plan .lvl-myst b { color: #111318 !important; text-shadow: 0 0 4px #fff, 0 0 2px #fff !important; }
+html:root:root:root:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-plan { background: #17181d !important; border-color: #3a3d46 !important; box-shadow: 0 6px 0 #000 !important; }
+html:root:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-plan :is(.lvl-tx b, .lvl-ring b, .lvl-rwt b, .lvl-sw button span) { color: #fff !important; }
+html:root:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-plan :is(.lvl-ring::before, .lvl-rw, .cfg-btn) { background: #1f2128 !important; }
+html:root:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-plan .lvl-bar i, html:root:root:root:root:root:root[data-theme="dark"] body .room .h5 > .h5-plan .cfg-btn .cfg-bars i { background: #fff !important; }
+html:root:root:root body .h5 .skk-vis { margin-left: 0 !important; }
+html:root:root:root body .h5 .skk-vis .scv-prof { width: 88px !important; left: -66px !important; top: 46px !important; }
+/* Ben 12.12.: Heute-Reiter immer glänzend schwarz (Stil wie die anderen Farben); aktiv mit weißem Rahmen wie die anderen */
+html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor, html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:hover { background: linear-gradient(110deg, #08090c 0%, #1a1d24 40%, #2c313b 72%, #4a505c 100%) !important; background-image: linear-gradient(110deg, #08090c 0%, #1a1d24 40%, #2c313b 72%, #4a505c 100%) !important; color: #fff !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.35), 0 12px 26px -12px rgba(0,0,0,.7) !important; }
+html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor :is(.ico, svg, .tn-kal) { color: #fff !important; }
+html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor:hover { filter: brightness(1.12) !important; transform: translateY(-1px); }
+html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on, html:root:root:root:root:root:root[data-nv][data-nv] body .topnav .tn.tn-tutor.on:hover { box-shadow: inset 0 0 0 2px rgba(255,255,255,.9), 0 0 0 2.5px #fff, 0 0 0 4.5px #111318, 0 12px 26px -12px rgba(0,0,0,.7) !important; }
