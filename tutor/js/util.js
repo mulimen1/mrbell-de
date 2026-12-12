@@ -165,7 +165,7 @@ const I = {
   klausur: '<path d="M13.5 3H6.6A1.6 1.6 0 0 0 5 4.6v14.8A1.6 1.6 0 0 0 6.6 21H11"/><path d="M13.5 3 18 7.5V10"/><path d="M13.5 3v4.5H18"/><path d="m8 10.5 1.3 1.3 2.4-2.6"/><path d="M8 15.5h3"/><circle cx="17" cy="16.5" r="4"/><path d="M17 14.6v2l1.3 1.2"/>',
   calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/>',
   // Pfeife: Lucide „whistle“ (ISC-Lizenz)
-  trophy: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+  trophy: '<path d="M8 21h8M12 14v7M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
   whistle: '<path d="M10 6v4"/><path d="M21 6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.675A7 7 0 1 1 9 6z"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
 };

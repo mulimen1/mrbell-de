@@ -214,7 +214,7 @@ export async function openPfad() {
       h('button', { class: 'lvp-x', type: 'button', 'aria-label': L('Schließen', 'Close'), html: ico('x'), onclick: () => zu() })),
     h('div', { class: 'lvp-path', style: { '--fill': fill } }, lv.map(n => h('div', { class: 'lvp-n' + (n < s.lv ? ' done' : n === s.lv ? ' now' : n === s.lv + 1 ? ' next' : '') },
       h('span', { class: 'lvp-d', html: n < s.lv ? ico('check') : '' }, n < s.lv ? null : String(n)), h('b', {}, L(`Level ${n}`, `Level ${n}`)), h('small', {}, titel(n)), h('em', {}, belohnTxt(n)), h('i', {}, n > 1 ? L(`${need(n - 1)} XP`, `${need(n - 1)} XP`) : '—')))),
-    h('div', { class: 'lvp-xp' }, h('b', {}, L('So sammelst du XP', 'How to earn XP')), XPQ.map(([t, n, sub]) => h('div', {}, h('span', {}, t, h('small', {}, sub)), h('strong', {}, n)))));
+    h('div', { class: 'lvp-xp' }, h('b', {}, L('So sammelst du XP', 'How to earn XP')), XPQ.map(([t, n, sub], i) => h('div', {}, h('i', { class: 'lvp-ic', html: ico(['check', 'spark', 'clock', 'trophy', 'exam'][i] || 'star') }), h('span', {}, t, h('small', {}, sub)), h('strong', {}, n)))));
   zu = overlay(box);
 }
 

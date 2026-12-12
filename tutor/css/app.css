@@ -13951,3 +13951,93 @@ html:root:root:root:root:root:root body #view :is(.xl-top, .x3, .kl-one, .me-bod
 /* Ben 12.12.: Seitenleiste – kleines Max-Logo vor „BWL Max“ weg */
 html:root:root:root:root body .side > .top .brand .mini, html:root:root:root:root body .side > .top .brand .face { display: none !important; }
 html:root:root:root:root:root body .h5 .skk-vis .scv-prof { width: 124px !important; left: -84px !important; top: 66px !important; }
+/* Ben 12.12.: Kommilitonen-Duell = EINE Karte – Ablauf oben mit Icons, Modi, Preis, „Deine Duelle“ als Zeilen */
+html:root:root body .dx-arena.lobby.one { padding: 30px 30px 26px; border-radius: 30px; box-shadow: 0 1px 0 rgba(255,255,255,.7) inset, 0 24px 48px -34px rgba(15,23,42,.35); }
+.dx-flowbox { position: relative; z-index: 1; width: 100%; margin: 4px 0 18px; padding: 18px 20px 20px; border-radius: 22px; box-sizing: border-box; background: color-mix(in srgb, var(--ink) 3%, var(--panel)); border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+.dx-flowt { display: block; margin: 0 0 14px; text-align: center; font: 800 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.dx-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.dx-fl { position: relative; display: grid; justify-items: center; align-content: start; gap: 6px; text-align: center; }
+.dx-fl > i { position: relative; z-index: 1; display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 4px; border-radius: 50%; color: #a86f04; background: var(--panel); border: 1px solid color-mix(in srgb, var(--ink) 9%, transparent); box-shadow: 0 12px 22px -16px rgba(15,23,42,.45); }
+.dx-fl > i .ico { width: 25px; height: 25px; }
+.dx-fl > i em { position: absolute; top: -3px; right: -5px; display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; font: 800 11.5px/1 var(--sans); font-style: normal; color: #fff; background: #111318; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 3%, var(--panel)); }
+.dx-fl:last-child > i { color: #fff; border-color: transparent; background: linear-gradient(140deg, #f2b733, #c98a06); box-shadow: 0 14px 24px -14px #c98a06; }
+.dx-fl:not(:last-child)::after { content: ""; position: absolute; top: 30px; left: calc(50% + 40px); width: calc(100% + 16px - 80px); border-top: 2px dashed color-mix(in srgb, #c98a06 45%, transparent); }
+.dx-fl b { font: 800 15.5px/1.2 var(--sans); color: var(--ink); letter-spacing: -.01em; }
+.dx-fl span { max-width: 26ch; font: 550 13.5px/1.4 var(--sans); color: var(--mute); }
+html:root:root body .dx-arena.lobby.one .dx-fsub { margin: -2px auto 12px; }
+.dx-mine { position: relative; z-index: 1; width: 100%; margin-top: 24px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); text-align: left; }
+.dx-mine .dx-h2 { margin: 0 4px 10px; }
+.dx-mine .dx-list { gap: 0; }
+html:root:root body .dx-mine .dx-li { border: 0; border-radius: 16px; background: transparent; padding: 12px; transform: none; }
+html:root:root body .dx-mine .dx-li + .dx-li { box-shadow: 0 -1px 0 color-mix(in srgb, var(--ink) 7%, transparent); }
+html:root:root body .dx-mine .dx-li:hover { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+html:root:root body .dx-li .dx-mini { background: color-mix(in srgb, var(--ink) 5%, var(--panel)); display: grid; place-items: center; }
+html:root:root body .dx-li .dx-mini:empty::before { content: "?"; font: 850 22px/1 var(--sans); color: color-mix(in srgb, var(--ink) 30%, transparent); }
+@media (max-width: 760px) {
+  html:root:root body .dx-arena.lobby.one { padding: 22px 14px 18px; border-radius: 24px; }
+  .dx-flow { grid-template-columns: 1fr 1fr; gap: 18px 12px; }
+  .dx-fl:not(:last-child)::after { content: none; }
+  .dx-flowbox { padding: 16px 12px; }
+}
+/* Ben 12.12.: Spiel-Knöpfe auf Heute noch stärker als Hero-Knöpfe */
+html:root:root:root:root:root body .h5 :is(.tdk-go, .tdk-fr, .skk-go) { height: 64px !important; min-height: 64px !important; border-radius: 20px !important; font: 850 18.5px/1 var(--sans) !important; letter-spacing: -.01em; }
+html:root:root:root:root:root body .h5 :is(.tdk-bt, .skk-btns) { width: min(100%, 300px) !important; gap: 12px !important; }
+html:root:root:root:root:root body .h5 :is(.tdk-go, .skk-go:not(.gr)) { box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 30px -16px rgba(15,23,42,.55) !important; }
+html:root:root:root:root:root body .h5 :is(.tdk-go, .tdk-fr, .skk-go):hover { transform: translateY(-2px); }
+html:root:root body .dx.view-in:has(> .dx-arena.one) { max-width: 1180px !important; }
+html:root:root body .dx-arena.lobby.one .dx-starts { gap: 18px; }
+/* Ben 12.12.: Lernen-Studio größer – mehr Luft, große Werkzeug-Kacheln, große Ablagefläche, Bibliothek als echte Auswahl */
+html:root:root body #view .lx-st { padding: 36px !important; gap: 40px !important; border-radius: 32px !important; }
+html:root:root body #view .lx-st .lxs-l { gap: 20px; }
+html:root:root body #view .lx-st .lxs-r { gap: 16px; }
+html:root:root body #view .lx-st .lx-drop { min-height: 300px; gap: 8px; border-radius: 24px; }
+html:root:root body #view .lx-st .lx-di { width: 72px; height: 72px; margin-bottom: 8px; }
+html:root:root body #view .lx-st .lx-di .ico { width: 30px; height: 30px; }
+html:root:root body #view .lx-st .lx-drop b { font: 800 20px/1.2 var(--sans); }
+html:root:root body #view .lx-st .lx-drop small { font: 550 14.5px/1.4 var(--sans); }
+html:root:root body #view .lx-st .lx-rh b { font: 850 22px/1.2 var(--sans); letter-spacing: -.02em; }
+html:root:root body #view .lx-st .lx-rh small { font: 550 14.5px/1.35 var(--sans); margin-top: 5px; }
+html:root:root body #view .lx-st .lx-tg { gap: 14px; }
+html:root:root body #view .lx-st .lx-t { min-height: 108px; padding: 20px 20px; gap: 16px; border-radius: 22px; box-sizing: border-box; background: radial-gradient(56px at calc(100% - 16px) calc(100% + 4px), color-mix(in srgb, var(--c1) 26%, var(--panel)) 98%, transparent 100%) no-repeat, var(--panel); }
+html:root:root body #view .lx-st .lx-ti { width: 58px; height: 58px; border-radius: 18px; }
+html:root:root body #view .lx-st .lx-ti .ico { width: 26px; height: 26px; }
+html:root:root body #view .lx-st .lx-tt b { font: 850 18px/1.2 var(--sans); letter-spacing: -.01em; }
+html:root:root body #view .lx-st .lx-tt small { font: 550 14px/1.35 var(--sans); margin-top: 4px; }
+html:root:root body #view .lx-st .lx-tg2 { width: 40px; height: 40px; }
+html:root:root body #view .lx-st .lx-bib { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 18px; border-radius: 22px; background: color-mix(in srgb, var(--ink) 3%, var(--panel)); border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+html:root:root body #view .lx-st .lx-bib > small { grid-column: 1 / -1; width: auto; margin: 0 2px 2px; font: 800 15px/1.2 var(--sans); color: var(--ink); }
+html:root:root body #view .lx-st .lx-doc { display: flex; min-height: 60px; width: 100%; padding: 10px 14px 10px 10px; gap: 12px; border-radius: 16px; font: 700 15px/1.25 var(--sans); background: var(--panel); border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent); box-shadow: 0 8px 18px -16px rgba(20,40,110,.5); overflow: hidden; }
+html:root:root body #view .lx-st .lx-doc > span { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: color-mix(in srgb, #9b7cf0 14%, var(--panel)); }
+html:root:root body #view .lx-st .lx-doc .ico { width: 19px; height: 19px; color: #5b3fc4; }
+html:root:root body #view .lx-st .lx-doc:hover { border-color: #5b3fc4; transform: translateY(-1px); }
+html:root:root body #view .lx-st .lx-doc.on { border-color: #22c55e; background: color-mix(in srgb, #22c55e 8%, var(--panel)); }
+html:root:root body #view .lx-st .lx-alle { grid-column: 1 / -1; justify-self: end; font: 750 14px/1 var(--sans); }
+@media (max-width: 860px) { html:root:root body #view .lx-st { padding: 22px 16px !important; gap: 24px !important; } html:root:root body #view .lx-st .lx-drop { min-height: 200px; } }
+@media (max-width: 520px) { html:root:root body #view .lx-st .lx-bib { grid-template-columns: 1fr; } html:root:root body #view .lx-st .lx-t { min-height: 84px; } }
+/* Ben 12.12.: Level-Pfad im neuen Stil – schwarz-weiß wie die Level-Karte, weiche Schatten, Icons */
+html body .lvp { padding: 32px 34px !important; border-radius: 32px !important; }
+html body .lvp .lvp-h .lvl-ring { background: conic-gradient(#111318 calc(var(--p) * 1%), color-mix(in srgb, var(--ink) 9%, var(--panel)) 0) !important; }
+html body .lvp .lvp-h .lvl-bar { height: 8px; background: color-mix(in srgb, var(--ink) 8%, var(--panel)) !important; }
+html body .lvp .lvp-h .lvl-bar i { background: linear-gradient(90deg, #4b5160, #0b0c10) !important; }
+html body .lvp .lvp-h h2 { font-size: 26px !important; }
+html body .lvp .lvp-path { padding: 22px 10px 20px; margin-bottom: 26px; border-radius: 24px; background: color-mix(in srgb, var(--ink) 3%, var(--panel)); border: 1px solid color-mix(in srgb, var(--ink) 7%, transparent); }
+html body .lvp .lvp-path::before { top: 43px !important; background: linear-gradient(90deg, #111318 0 var(--fill), color-mix(in srgb, var(--ink) 10%, transparent) var(--fill)) !important; }
+html body .lvp .lvp-d { background: var(--panel); border-color: color-mix(in srgb, var(--ink) 12%, transparent); box-shadow: 0 8px 16px -12px rgba(15,23,42,.4); }
+html body .lvp .lvp-n.done .lvp-d { background: #111318 !important; border-color: #111318 !important; color: #fff !important; }
+html body .lvp .lvp-n.now .lvp-d { border-color: #111318 !important; color: #111318 !important; box-shadow: 0 0 0 6px color-mix(in srgb, var(--ink) 9%, transparent) !important; }
+html body .lvp .lvp-n em { background: var(--panel) !important; border: 1px solid color-mix(in srgb, var(--ink) 10%, transparent) !important; color: var(--ink) !important; border-radius: 12px; padding: 7px 10px; box-shadow: 0 8px 16px -14px rgba(15,23,42,.45); }
+html body .lvp .lvp-n.next em { background: linear-gradient(160deg, #3a3f4a, #0b0c10) !important; border-color: #0b0c10 !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 20px -12px rgba(0,0,0,.6) !important; }
+html body .lvp .lvp-n.done em, html body .lvp .lvp-n.now em { background: transparent !important; border-color: transparent !important; box-shadow: none; color: var(--mute) !important; }
+html body .lvp .lvp-xp > b { font-size: 18px !important; margin-bottom: 4px; }
+html body .lvp .lvp-xp div { display: grid !important; grid-template-rows: auto 1fr auto; gap: 10px !important; padding: 16px !important; border-radius: 20px !important; background: var(--panel) !important; border: 1px solid color-mix(in srgb, var(--ink) 8%, transparent) !important; box-shadow: 0 14px 26px -22px rgba(15,23,42,.5); }
+html body .lvp .lvp-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: #fff; background: linear-gradient(160deg, #3a3f4a, #0b0c10); box-shadow: 0 8px 16px -10px rgba(0,0,0,.55); }
+html body .lvp .lvp-ic .ico { width: 19px; height: 19px; }
+html body .lvp .lvp-xp strong { color: var(--ink) !important; font-size: 22px !important; letter-spacing: -.02em; }
+html[data-theme="dark"] body .lvp :is(.lvp-n.done .lvp-d, .lvp-ic, .lvp-n.next em) { background: #f4f5f7 !important; color: #0b0c10 !important; border-color: #f4f5f7 !important; }
+html[data-theme="dark"] body .lvp .lvp-ic .ico { color: #0b0c10; }
+html[data-theme="dark"] body .lvp .lvp-n.now .lvp-d { border-color: #f4f5f7 !important; color: #f4f5f7 !important; }
+/* Max und Marie in der Level-Karte gleich groß, Marie nicht unten abgeschnitten */
+html:root body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { scale: 1.16; translate: 0 3px; }
+html:root[data-persona="marie"] body .h5 .hp-hello.hp-hello-lv .lvl > .hp-maxb .h5-maxf { scale: 1; translate: 0 -9px; }
+/* Lernen-Studio: rechte Seite etwas breiter, damit die Kachel-Texte nicht umbrechen */
+@media (min-width: 861px) { html:root:root body #view .lx-st { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important; } html:root:root body #view .lx-st .lx-tg2 { width: 36px; height: 36px; } }

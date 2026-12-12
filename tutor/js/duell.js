@@ -467,25 +467,27 @@ async function lobby(ctx, { freund = false } = {}) {
   const tages = h('div', { class: 'dx-tdu' });
   import('./duellteaser.js').then(m => tages.replaceChildren(m.duellTeaser({ wo: 'duell' }), m.schachTeaser())).catch(() => {});
   // #/app/duell/freund (Ben 12.12.): direkt hier landen – oben klar, wie es läuft: erst selbst spielen, dann Link schicken
-  const ablauf = h('div', { class: 'dx-steps oben' }, [
-      [L('Du spielst vor', 'You go first'), L('Thema wählen, drei Fragen spielen.', 'Pick a topic, play three questions.')],
-      [L('Link schicken', 'Send the link'), L('Danach forderst du deine Kommilitonen per Link heraus – WhatsApp, AirDrop oder kopiert.', 'Then challenge your classmates via link – WhatsApp, AirDrop or copied.')],
-      [L('Abwechselnd', 'Take turns'), L('Dein Gegner spielt nach und legt vor.', 'Your opponent replays and goes next.')],
-      [L('Sieger dreht', 'Winner spins'), L('Ein Dreh am Automaten (1× pro Tag).', 'One spin on the machine (once a day).')]
-    ].map(([t, s], i) => h('div', { class: 'dx-step' }, h('b', {}, h('span', {}, String(i + 1)), t), s)));
+  // Ben 12.12.: alles in EINER Karte, die Schritte oben als Ablauf mit Icons (dx-flow)
+  const ablauf = h('div', { class: 'dx-flow' }, [
+      ['quiz', L('Du spielst vor', 'You go first'), L('Modus wählen, deine erste Runde mit drei Fragen spielen.', 'Pick a mode, play your first round of three questions.')],
+      ['send', L('Link schicken', 'Send the link'), L('Per WhatsApp, AirDrop oder kopiert an deine Kommilitonen.', 'Via WhatsApp, AirDrop or copied to your classmates.')],
+      ['refresh', L('Abwechselnd spielen', 'Take turns'), L('Dein Gegner spielt nach und legt die nächste Runde vor.', 'Your opponent replays and sets the next round.')],
+      ['trophy', L('Sieger dreht', 'Winner spins'), L('Nach 3 Runden: ein Dreh am Automaten (1× pro Tag).', 'After 3 rounds: one spin on the machine (once a day).')]
+    ].map(([ic, t, s], i) => h('div', { class: 'dx-fl' }, h('i', { html: ico(ic) }, h('em', {}, String(i + 1))), h('b', {}, t), h('span', {}, s))));
+  const flowBox = h('div', { class: 'dx-flowbox' }, h('span', { class: 'dx-flowt' }, L('So läuft ein Duell', 'How a duel works')), ablauf);
   wrap.replaceChildren(
     freund ? null : tages,
     arena({ left: me.el, right: opp.el,
       head: h('div', { class: 'dx-head' }, h('span', { class: 'dx-eb' }, h('span', { html: ico('spark') }), L('BWL-Duell · 1 gegen 1', 'Business duel · 1 vs 1')), h('h1', {}, L('Fordere deine Kommilitonen heraus', 'Challenge your classmates')),
         inp ? h('div', { class: 'dx-name-in' }, inp) : null,
-        freund ? h('p', { class: 'dx-fsub' }, L('Erst spielst du deine Runde – danach forderst du deine Kommilitonen per Link heraus.', 'You play your round first – then challenge your classmates via link.')) : null,
+        h('p', { class: 'dx-fsub' }, L('Erst spielst du deine Runde – danach forderst du deine Kommilitonen per Link heraus.', 'You play your round first – then challenge your classmates via link.')),
+        flowBox,
         h('div', { class: 'dx-starts' },
           sb('bwl', '#c98a06', '#f2b733', 'trophy', L('Klassik-Duell', 'Classic duel'), L('Fertige Klausurfragen aus 8 BWL-Fächern. Abwechselnd wählt ihr das Thema.', 'Ready-made exam questions from 8 business subjects. You take turns picking the topic.'), [[L('3 Runden', '3 rounds'), true], [L('9 Fragen', '9 questions')], [L('8 Fächer', '8 subjects')]], L('Duell starten', 'Start duel')),
           sb('eigen', '#e8772e', '#ffb37a', 'file', L('Mein-Stoff-Duell', 'My-material duel'), L('Max baut die Fragen aus deinem Skript. Perfekt für die Lerngruppe vor der Klausur.', 'Max builds the questions from your slides. Perfect for your study group before the exam.'), [[L('3 Runden', '3 rounds'), true], [pro() ? L('Unbegrenzt mit Ticket', 'Unlimited with ticket') : eigenUsed() ? L('Heute schon genutzt', 'Used today') : L('1× pro Tag gratis', '1× per day free')]], L('Skript wählen', 'Pick slides'))),
         err),
-      prize: prizeTeaser(), cls: 'lobby' }),
-    ablauf,
-    list);
+      prize: prizeTeaser(), cls: 'lobby one' }));
+  const one = wrap.querySelector('.dx-arena.one');
   if (freund) setTimeout(() => { const z = wrap.querySelector('.dx-arena'); if (z && ctx.alive) z.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 300);
   // Von der Werbekarte (Heute / Lernen) direkt gestartet
   { let st = ''; try { st = sessionStorage.getItem('tutor.duellStart') || ''; sessionStorage.removeItem('tutor.duellStart'); } catch (e) {} if (st) { const b = wrap.querySelectorAll('.dx-start')[st === 'eigen' ? 1 : 0]; if (b) setTimeout(() => b.click(), 60); } }
@@ -493,7 +495,7 @@ async function lobby(ctx, { freund = false } = {}) {
   if (!ctx.alive) return;
   const mine = Object.entries(store()).filter(([, x]) => x.tok).slice(0, 12);
   if (!mine.length || !ctx.alive) return;
-  list.append(h('h2', { class: 'dx-h2' }, L('Deine Duelle', 'Your duels')));
+  one && one.append(h('div', { class: 'dx-mine' }, h('h2', { class: 'dx-h2' }, L('Deine Duelle', 'Your duels')), list));
   mine.forEach(([c, x]) => {
     const mini = h('div', { class: 'dx-mini' }), st = h('span', { class: 'dx-pill' }, '…'), sc = h('b', { class: 'dx-sc' }), sub = h('small', {}, x.m === 'eigen' ? L('Mein-Stoff-Duell', 'My-material duel') : L('Klassik-Duell', 'Classic duel'));
     const nm = h('b', {}, x.gegen ? L('gegen ', 'vs ') + x.gegen : L('Wartet auf Gegner', 'Waiting for opponent'));

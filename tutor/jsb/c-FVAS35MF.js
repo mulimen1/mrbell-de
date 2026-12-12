@@ -1,0 +1,1 @@
+import{a,b,c,d,e}from"./c-QVXM4I3Z.js";import"./c-36DAOYTG.js";import"./c-BKABNECR.js";import"./c-D4TVIQ7V.js";import"./c-VHNSBD2M.js";export{e as countdownSatz,c as ergebnis,b as falsch,a as richtig,d as zieleSatz};
