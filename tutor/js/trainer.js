@@ -1818,12 +1818,16 @@ function trainerHits(q) {
     return { T, score, snip };
   }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
 }
+// Ben 12.12.: Trainer im BWL-Max-Kartenstil – Farbe je Bereich (Icon-Quadrat, Halbkreis, Pfeil)
+const TR_FARBE = [[/Rechnungswesen|Accounting|Buchf/i, '#5aa2f7', '#1a5fc4'], [/Kosten|Cost/i, '#fb923c', '#ea580c'], [/Controlling/i, '#f7c948', '#d18e06'], [/Invest|Finan/i, '#34d399', '#15803d'], [/VWL|Econom/i, '#3fc1c9', '#0e7f8e'], [/Logistik|Logistics/i, '#f47ba0', '#c8336f'], [/Produktion|Production|Personal|HR/i, '#fb7185', '#be123c']];
+const trFarbe = area => { const f = TR_FARBE.find(([re]) => re.test(area || '')); return f ? [f[1], f[2]] : ['#7a8cf7', '#3f4fd6']; };
+const trVars = area => { const [a, b] = trFarbe(area); return `--c1:${a};--c2:${b}`; };
 function pickerView(ctx, q0 = '') {
   const grid = h('div', { class: 'tr-grid' });
   const card = (T, i, snip) => {
     const s = getStats(T.id);
     const lk = trLocked(T.id);
-    const c = h('button', { type: 'button', class: 'tr-card' + (lk ? ' tr-lock' : T.id === FREE_TRAINER && !(getAccount() && getAccount().pro) ? ' tr-free' : ''), style: `animation-delay:${i * 30}ms` },
+    const c = h('button', { type: 'button', class: 'tr-card' + (lk ? ' tr-lock' : T.id === FREE_TRAINER && !(getAccount() && getAccount().pro) ? ' tr-free' : ''), style: `animation-delay:${i * 30}ms;${trVars(T.area)}` },
       lk ? h('span', { class: 'tr-tkt' }, svgIcon('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 'ico'), LL('Ticket', 'Ticket')) : T.id === FREE_TRAINER && !(getAccount() && getAccount().pro) ? h('span', { class: 'tr-tkt free' }, LL('Gratis', 'Free')) : null,
       h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'eyebrow' }, T.area), h('h3', null, T.title), h('p', null, snip ? h('span', { class: 'tr-snip' }, snip) : T.desc),
       h('div', { class: 'tr-card-f' }, s.attempts ? [h('span', null, LL(`${s.correct} gelöst`, `${s.correct} solved`)), h('span', null, LL(`Serie ${s.streak}`, `Streak ${s.streak}`))] : h('span', null, LL('Noch nicht geübt', 'Not practised yet')), svgIcon(I.next, 'ico tr-go')));
@@ -1840,21 +1844,22 @@ function pickerView(ctx, q0 = '') {
   q.addEventListener('input', () => { clearTimeout(q.t); q.t = setTimeout(draw, 80); });
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { const f = grid.querySelector('.tr-card'); if (f) f.click(); } if (e.key === 'Escape') { q.value = ''; draw(); } });
   draw();
-  ctx.root.replaceChildren(h('div', { class: 'tr tr-picker' }, h('header', { class: 'tr-phead' }, h('div', { class: 'tr-pht' }, h('div', { class: 'eyebrow' }, 'Trainer'), h('h2', null, LL('Üben, bis es sitzt', 'Practise until it sticks')), h('p', null, LL('Unendlich viele Aufgaben, sofort geprüft. Jede Lösung wird berechnet – und bei Fehlern sagt dir der Trainer genau, wo es hakt.', 'Endless exercises, checked instantly. Every solution is calculated – and when you slip up, the trainer tells you exactly where.'))),
+  ctx.root.replaceChildren(h('div', { class: 'tr tr-picker' }, h('section', { class: 'tr-one' }, h('header', { class: 'tr-phead' }, h('div', { class: 'tr-pht' }, h('span', { class: 'tr-psq', 'aria-hidden': 'true' }, svgIcon('<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>', 'ico')), h('div', { class: 'eyebrow' }, 'Trainer'), h('h2', null, LL('Üben, bis es sitzt', 'Practise until it sticks')), h('p', null, LL('Unendlich viele Aufgaben, sofort geprüft. Jede Lösung wird berechnet – und bei Fehlern sagt dir der Trainer genau, wo es hakt.', 'Endless exercises, checked instantly. Every solution is calculated – and when you slip up, the trainer tells you exactly where.'))),
     h('label', { class: 'tr-qw' }, svgIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 'ico'), q)),
     getAccount() && getAccount().pro ? null : h('div', { class: 'tr-tkbar' }, h('span', { class: 'tr-tkbar-t' }, h('b', {}, LL(`${TRAINERS.length - 1} Trainer warten auf dich`, `${TRAINERS.length - 1} trainers are waiting for you`)), h('small', {}, LL('Buchungssätze übst du gratis – alle anderen sind im Semesterticket.', 'Booking entries are free – all others come with the semester ticket.'))), h('button', { class: 'btn primary sm tr-tkbar-b', type: 'button', onclick: () => import('./abo.js').then(m => m.openAbo()) }, LL('Alle freischalten', 'Unlock all'))),
-    grid));
+    grid)));
   if (q0 || (typeof matchMedia === 'function' && matchMedia('(pointer: fine)').matches)) setTimeout(() => { q.focus(); if (q0) q.select(); }, 40);
 }
 // Gesperrter Trainer: Kopf und „Kurz erklärt“ sind frei (Vorgeschmack), die Übung liegt verschwommen hinter der Ticket-Karte
 function lockedTrainer(ctx, T, B, fromPicker, q) {
   const wrap = h('div', { class: 'tr tr-page tr-locked' });
   if (fromPicker) wrap.append(h('button', { class: 'btn ghost sm tr-back', type: 'button', onclick: () => pickerView(ctx, q) }, svgIcon(I.back), LL('Alle Trainer', 'All trainers')));
-  wrap.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));
+  const one = h('section', { class: 'tr-one', style: trVars(T.area) }); wrap.append(one);
+  one.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));
   const ex = h('details', { class: 'tr-explain', open: true }, h('summary', null, LL('Kurz erklärt', 'Quick explanation')));
-  const exb = h('div', { class: 'tr-explain-b' }); exb.innerHTML = B.explain; ex.append(exb); wrap.append(ex);
+  const exb = h('div', { class: 'tr-explain-b' }); exb.innerHTML = B.explain; ex.append(exb); one.append(ex);
   const stage = h('div', { class: 'tr-stage' });
-  wrap.append(stage);
+  one.append(stage);
   ctx.root.replaceChildren(wrap);
   import('./ui.js').then(m => m.ticketPreview(stage, {
     title: LL(`${T.title}: unbegrenzt üben`, `${T.title}: unlimited practice`),
@@ -1868,22 +1873,23 @@ function openTrainer(ctx, id, fromPicker, q = '') {
   if (trLocked(id)) return lockedTrainer(ctx, T, B, fromPicker, q);
   const wrap = h('div', { class: 'tr tr-page' });
   if (fromPicker) wrap.append(h('button', { class: 'btn ghost sm tr-back', type: 'button', onclick: () => pickerView(ctx, q) }, svgIcon(I.back), q ? LL(`Zurück zur Suche „${q}“`, `Back to “${q}”`) : LL('Alle Trainer', 'All trainers')));
-  wrap.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));
+  const one = h('section', { class: 'tr-one', style: trVars(T.area) }); wrap.append(one);
+  one.append(h('header', { class: 'tr-head' }, h('div', { class: 'tr-ico' }, svgIcon(T.icon)), h('div', { class: 'tr-head-t' }, h('div', { class: 'eyebrow' }, 'Trainer · ' + T.area), h('h2', null, T.title), h('p', null, T.desc))));
   const ex = h('details', { class: 'tr-explain' }, h('summary', null, LL('Kurz erklärt', 'Quick explanation')));
   const exb = h('div', { class: 'tr-explain-b' }); exb.innerHTML = B.explain; ex.append(exb);
   if (typeof matchMedia !== 'function' || matchMedia('(min-width: 760px)').matches) ex.open = true;
-  wrap.append(ex);
+  one.append(ex);
   const stage = h('div', { class: 'tr-stage' });
   if (B.explore) {
     const modes = [['explore', LL('Entdecken', 'Explore')], ['practice', LL('Übung', 'Practice')]];
     const btns = modes.map(([k, l]) => h('button', { type: 'button', class: 'tr-mode', role: 'tab', 'data-k': k }, l));
     const show = k => { btns.forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); stage.replaceChildren(); (k === 'explore' ? B.explore(stage, ctx, T) : B.practice(stage, ctx, T)); };
     btns.forEach(b => b.addEventListener('click', () => show(b.dataset.k)));
-    wrap.append(h('div', { class: 'tr-modes', role: 'tablist', 'aria-label': LL('Modus', 'Mode') }, btns), stage);
+    one.append(h('div', { class: 'tr-modes', role: 'tablist', 'aria-label': LL('Modus', 'Mode') }, btns), stage);
     ctx.root.replaceChildren(wrap);
     show('explore');
   } else {
-    wrap.append(stage);
+    one.append(stage);
     ctx.root.replaceChildren(wrap);
     B.practice(stage, ctx, T);
   }

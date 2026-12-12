@@ -425,8 +425,23 @@ function notenCard() {
   }
   const lever = open.slice().sort((a, c) => (+c.ects) - (+a.ects)).slice(0, 3).map(f => h('li', {}, h('b', {}, f.name), L(` (${f.ects} ECTS): eine Notenstufe besser = `, ` (${f.ects} ECTS): one grade step better = `), h('b', {}, N.fmtHebel(N.hebel(p, +f.ects))), L(' besserer Endschnitt', ' better final grade')));
   if (p.thesis || p.aThesis) lever.push(h('li', {}, h('b', {}, L('Abschlussarbeit', 'Thesis')), L(': eine Notenstufe besser = ', ': one grade step better = '), h('b', {}, N.fmtHebel(N.hebelThesis(p))), L(' besserer Endschnitt', ' better final grade')));
-  const list = h('details', { class: 'me-nlist' }, h('summary', {}, L(`${st.n} ${st.n === 1 ? 'Note' : 'Noten'} · ${st.E} ECTS`, `${st.n} ${st.n === 1 ? 'grade' : 'grades'} · ${st.E} ECTS`)),
-    h('div', { class: 'me-nrows' }, mods.slice().sort((a, c) => (c.ts || 0) - (a.ts || 0)).map(m => h('button', { class: 'me-nrow', type: 'button', onclick: () => editNote(m) }, h('span', {}, m.name), h('small', {}, (m.ects || '–') + ' ECTS'), h('b', {}, +m.note > 4 ? L('n. b.', 'fail') : N.fmt(+m.note))))));
+  // Ben 12.12.: Fächer mit ihren Ergebnissen deutlich als Kacheln (nicht mehr eingeklappt) – benotete zuerst, offene Fächer gestrichelt mit „Note eintragen“
+  const FAE = M.getMe().faecher || [];
+  const nTon = n => n > 4 ? ['#ff7b7b', '#d63031'] : n <= 1.5 ? ['#4cc38a', '#1c7a47'] : n <= 2.5 ? ['#5aa2f7', '#1a5fc4'] : n <= 3.5 ? ['#f39b52', '#d9601c'] : ['#ff7b7b', '#d63031'];
+  const nKachel = m => { const f = FAE.find(x => x.id === m.fach) || FAE.find(x => x.name === m.name); const fc = (f && PAL[f.farbe]) || ['#94a3b8', '#475569']; const t = nTon(+m.note);
+    return h('button', { class: 'me-nk', type: 'button', style: { '--c1': fc[0], '--c2': fc[1], '--n1': t[0], '--n2': t[1] }, onclick: () => editNote(m) },
+      f && f.icon ? h('span', { class: 'me-nkb', html: ico(f.icon) }) : h('span', { class: 'me-nkb' }, ((f && f.kurz) || m.name).slice(0, 3).toUpperCase()),
+      h('span', { class: 'me-nkt' }, h('b', {}, m.name), h('small', {}, (m.ects || '–') + ' ECTS' + (+m.note <= 4 ? ' · ' + N.praedikat(+m.note) : ''))),
+      h('span', { class: 'me-nkn' }, +m.note > 4 ? '5,0' : N.fmt(+m.note)),
+      h('i', { class: 'me-nkbar' }, h('i', { style: { width: Math.round(Math.max(6, Math.min(100, (4.3 - Math.min(+m.note, 4.3)) / 3.3 * 100))) + '%' } }))); };
+  const offen = open.map(f => { const fc = PAL[f.farbe] || ['#94a3b8', '#475569'];
+    return h('button', { class: 'me-nk offen', type: 'button', style: { '--c1': fc[0], '--c2': fc[1] }, onclick: () => editNote({ name: f.name, ects: f.ects || '', fach: f.id }) },
+      f.icon ? h('span', { class: 'me-nkb', html: ico(f.icon) }) : h('span', { class: 'me-nkb' }, (f.kurz || f.name).slice(0, 3).toUpperCase()),
+      h('span', { class: 'me-nkt' }, h('b', {}, f.name), h('small', {}, (f.ects || '–') + ' ECTS · ' + L('noch offen', 'still open'))),
+      h('span', { class: 'me-nkadd', html: ico('plus') })); });
+  const list = h('div', { class: 'me-nlist2' },
+    h('div', { class: 'me-nlh' }, h('b', {}, L('Deine Fächer & Ergebnisse', 'Your subjects & results')), h('small', {}, L(`${st.n} ${st.n === 1 ? 'Note' : 'Noten'} · ${st.E} ECTS benotet`, `${st.n} ${st.n === 1 ? 'grade' : 'grades'} · ${st.E} ECTS graded`))),
+    h('div', { class: 'me-nks' }, mods.slice().sort((a, c) => (c.ts || 0) - (a.ts || 0)).map(nKachel), offen));
   return card(L('Notenziel', 'Grade goal'),
     h('div', { class: 'me-ng' },
       h('div', { class: 'me-nbig' }, h('small', {}, L('Dein Schnitt', 'Your average')), h('b', {}, N.fmt(cur)), h('span', { class: 'me-muted' }, L(`exakt ${N.fmt(st.exakt, 2)} · ${N.praedikat(cur)}`, `exact ${N.fmt(st.exakt, 2)} · ${N.praedikat(cur)}`)),

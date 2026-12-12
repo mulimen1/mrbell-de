@@ -251,8 +251,8 @@ function lernStudio() {
     bib && bib.querySelectorAll('.lx-doc').forEach(b => b.classList.toggle('on', !!doc && b.dataset.id === doc.id));
     tools.classList.toggle('bereit', !!q);
     tools.replaceChildren(...LX_TOOLS().map(t => h('button', { class: 'lx-t', type: 'button', style: { '--c1': t[4][0], '--c2': t[4][1] }, onclick: () => bauen(t) }, h('span', { class: 'lx-ti', html: ico(t[1]) }), h('span', { class: 'lx-tt' }, h('b', {}, t[2]), h('small', {}, t[3])), h('span', { class: 'lx-tg2', html: ico('right') }))))
-    // Ben 12.12.: die besten Lerntools auch hier (Lösung prüfen nimmt den gewählten Stoff direkt)
-    tools.append(...MEHR.filter(m => ['check', 'exam', 'pen', 'video'].includes(m[0])).map(m => { const el = mTile(m[0] === 'check' && dateien ? [...m.slice(0, 4), () => { ls.set('tutor.target', 'check'); import('../app.js').then(A => A.startUpload(dateien)); }] : m); el.classList.remove('lx-m'); el.classList.add('lx-tx'); return el; }));
+    // Ben 12.12.: die besten Lerntools auch hier (Mitschrift, Video, Trainer, Probeklausuren)
+    tools.append(...['pen', 'video', 'school', 'exam'].map(k => MEHR.find(m => m[0] === k)).map(m => { const el = mTile(m); el.classList.remove('lx-m'); el.classList.add('lx-tx'); return el; }));
   };
   const nehmen = fs => { fs = [...(fs || [])]; if (!fs.length) return; dateien = fs; doc = null; malen(); };
   fin.addEventListener('change', () => { nehmen(fin.files); fin.value = ''; });
@@ -264,27 +264,13 @@ function lernStudio() {
       h('div', { class: 'lx-h' }, h('span', { class: 'lx-sq', style: { '--c1': '#9b7cf0', '--c2': '#5b3fc4' }, html: ico('brain') }), h('div', {}, h('h2', { class: 'lx-big' }, L('Lade deinen Stoff hoch ', 'Upload your material '), h('em', {}, L('und lege los.', 'and get going.'))), h('p', {}, L('Skript rein, aussuchen, fertig – Max baut es in Sekunden.', 'Add your slides, pick, done – Max builds it in seconds.')))),
       drop, wahl, bib),
     h('div', { class: 'lxs-r' }, h('div', { class: 'lx-rh' }, h('b', {}, L('Was soll Max daraus machen?', 'What should Max make?')), h('small', {}, L('Ohne Stoff fragt Max nach Thema oder Datei.', 'Without material, Max asks for a topic or file.'))), tools));
-  // Ben 12.12.: ALLE Lerntools in der Karte – unter dem Studio, volle Breite
-  const chk = h('input', { type: 'file', hidden: true, multiple: true, accept: 'image/*,application/pdf,.pdf,.doc,.docx,.ppt,.pptx,.txt' });
-  chk.addEventListener('change', () => { const fs = [...(chk.files || [])]; chk.value = ''; if (!fs.length) return; try { sessionStorage.setItem('tutor.backTo', 'ueben'); } catch (e) {} ls.set('tutor.target', 'check'); import('../app.js').then(A => A.startUpload(fs)); });
+  // Zusatz-Kacheln bei „Was soll Max daraus machen?“ (Ben 12.12.; der Bereich „Alle Lerntools“ darunter ist wieder raus – Overload)
   const MEHR = [
     ['pen', L('Mitschrift', 'Lecture notes'), L('Vorlesung live mitschreiben', 'Take notes live in class'), ['#60a5fa', '#2563eb'], '#/app/mitschrift'],
     ['video', L('Video zu Text', 'Video to text'), L('Vorlesungsvideo als Transkript', 'Lecture video as transcript'), ['#f87171', '#dc2626'], '#/app/video'],
-    ['check', L('Lösung prüfen', 'Check my answer'), L('Foto oder PDF – Max korrigiert', 'Photo or PDF – Max corrects'), ['#4ade80', '#16a34a'], () => chk.click()],
-    ['camera', L('Buchungssätze', 'Booking entries'), L('Auf Papier lösen, Foto machen', 'Solve on paper, snap it'), ['#fbbf24', '#d97706'], '#/app/trainer/buchung'],
     ['school', 'Trainer', L('BWL-Aufgaben, sofort korrigiert', 'Business tasks, checked instantly'), ['#818cf8', '#4f46e5'], '#/app/trainer'],
-    ['sheet', L('Excel-Trainer', 'Excel trainer'), L('Echte Tastenkürzel, echte Aufgaben', 'Real shortcuts, real tasks'), ['#34d399', '#15803d'], '#/app/excel/trainer'],
     ['exam', L('Probeklausuren', 'Practice exams'), L('Mit Timer, Note und Lösung', 'With timer, grade and solution'), ['#fb923c', '#ea580c'], '#/app/klausuren/probe'],
-    ['calc', L('Rechner', 'Calculators'), L('Exakt gerechnet, mit Rechenweg', 'Exact, with the workings'), ['#94a3b8', '#475569'], '#/app/rechner'],
-    ['book', L('BWL-Lexikon', 'Glossary'), L('Über 1.000 Fachbegriffe', 'Over 1,000 terms'), ['#a78bfa', '#6d28d9'], '#/app/tools/lexikon'],
-    ['spark', L('BWL-Duell', 'Business duel'), L('1 gegen 1 mit Kommilitonen', '1 vs 1 with classmates'), ['#f2b733', '#c98a06'], '#/app/duell'],
-    ['schach', L('BWL-Schach', 'Business chess'), L('Schlagen nur mit richtiger Antwort', 'Capture only if you know it'), ['#5c8f74', '#2f5e47'], '#/app/schach'],
-    ['trophy', L('Wochen-Challenge', 'Weekly challenge'), L('Jede Woche neu, mit Rangliste', 'New every week, with leaderboard'), ['#f472b6', '#be185d'], '#/app/challenge'],
   ];
-  const mehr = h('div', { class: 'lx-mehr' },
-    h('div', { class: 'lx-rh' }, h('b', {}, L('Alle Lerntools', 'All study tools')), h('small', {}, L('Mitschreiben, prüfen, trainieren, gegeneinander spielen.', 'Take notes, check, train, play against each other.'))),
-    h('div', { class: 'lx-mg' }, MEHR.map(m => mTile(m))), chk);
-  card.append(mehr);
   function mTile([ic, t, sub, c, ziel]) {
       const sq = h('span', { class: 'lx-ti', html: ic === 'schach' ? '' : ico(ic) });
       if (ic === 'schach') import('../schachfig.js').then(F => { F.figurenBereit(); sq.innerHTML = F.figSvg(2); }).catch(() => { sq.innerHTML = ico('flag'); });
