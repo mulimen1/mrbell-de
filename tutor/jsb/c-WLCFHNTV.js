@@ -1,0 +1,1 @@
+import{a,b,c,d,e,f,g}from"./c-WCWQKTS4.js";import"./c-PGB3H6HP.js";import"./c-WZO4CX76.js";import"./c-VHNSBD2M.js";export{a as LANGS,g as askLang,c as detectLang,d as docOut,b as langName,f as langPicker,e as setDocOut};

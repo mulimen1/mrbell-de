@@ -417,6 +417,7 @@ class Face {
     this._dc = 0;
     // nicht sichtbar oder Tab im Hintergrund: nur selten nachsehen, nichts zeichnen
     if (!this.vis || document.hidden) { setTimeout(() => requestAnimationFrame(this.loop), 400); return; }
+    if (document.documentElement.classList.contains('is-scr')) { setTimeout(() => requestAnimationFrame(this.loop), 200); return; }   // beim Scrollen nicht rechnen
     let r = null;
     if (this.state === 'sleep') { this.tx = 0; this.ty = 14; }
     else if (this.forced && t < this.forced.until) { this.tx = this.forced.x; this.ty = this.forced.y; }

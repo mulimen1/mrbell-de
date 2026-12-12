@@ -140,8 +140,14 @@ function buildShell() {
   const tnFi = h('span', { class: 'tn-fi' }); face(tnFi, { follow: true });
   { let t = 0; tnFi.addEventListener('pointerenter', () => { if (Date.now() - t < 900) return; t = Date.now(); try { tnFi.__face.pulse('happy', 1300); } catch (x) {} }); }
   const tnFace = h('span', { class: 'tn-face tn-face-anim' }, tnFi);
+  // „Heute“ (angemeldet, neues Design): Kalenderblatt mit heutigem Datum statt Max-Gesicht (Ben 12.12.)
+  const tnKal = h('span', { class: 'tn-kal', 'aria-hidden': 'true' }, h('i'), h('b', {}, String(new Date().getDate())));
+  const tnPunkt = h('span', { class: 'tn-punkt', 'aria-hidden': 'true' });
+  const tnIcon = h('span', { class: 'tn-ic' }, tnFace, tnKal, tnPunkt);
+  const tnSet = () => { const heute = !!(getAccount() && document.documentElement.dataset.nv); tnFace.hidden = heute; tnKal.hidden = !heute; tnPunkt.hidden = !!getAccount() || !!ls.get('bm.heuteKlick', 0); };
+  tnSet(); onAccount(tnSet);
   const topnav = h('nav', { class: 'topnav', 'aria-label': L('Bereiche', 'Sections') },
-    h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: tutorFromAd }, tnFace, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),
+    h('a', { class: 'tn tn-tutor', href: '#/app/tutor', 'data-tn': 'tutor', onclick: e => { ls.set('bm.heuteKlick', 1); tnPunkt.hidden = true; tutorFromAd(e); } }, tnIcon, tutorLabel()), h('span', { class: 'tn-sep', 'aria-hidden': 'true' }),
     homeBeta() ? navA('ueben', '#/app/ueben', document.documentElement.dataset.nv ? 'brain' : 'whistle', document.documentElement.dataset.nv ? L('Lernen & Bibliothek', 'Learn & library') : L('Training', 'Training')) : navA('lernen', '#/app/lernen', 'spark', L('Lernen', 'Learn')),
     navA('mitschrift', '#/app/mitschrift', 'pen', L('Mitschrift', 'Notes')),
     document.documentElement.dataset.nv ? klNav() : navA('faecher', '#/app/faecher', 'brain', L('Fächer', 'Subjects')),
@@ -199,7 +205,9 @@ function buildShell() {
   const tbBtn = h('button', { class: 'iconbtn tb-fold', type: 'button', title: L('Leiste einklappen – mehr Platz', 'Collapse bar – more space'), 'aria-label': L('Leiste einklappen', 'Collapse bar'), html: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg>', onclick: () => tbSet(true) });
   // Leiste einklappen gibt's nicht mehr – oben bleibt immer alles sichtbar
   document.documentElement.classList.remove('tb-hide'); ls.set('tutor.tbHide', 0);
-  const main = h('div', { class: 'main' }, h('div', { class: 'topbar' }, sideBtn, topnav, fsBtn, palBtn, mActs, topset, tcorner), docbar, view);
+  // Gäste: oben rechts immer „Kostenlos anmelden“ (html.bm-guest)
+  const tbLogin = h('button', { class: 'tb-login', type: 'button', onclick: () => { try { window.BM && window.BM.track('Anmelden oben', ''); } catch (x) {} openAuth({ why: 'Kopfleiste', strong: true }); } }, h('span', { html: ico('user') }), h('span', { class: 'tb-lt' }, L('Kostenlos anmelden', 'Sign up free')), h('span', { class: 'tb-lm' }, L('Anmelden', 'Sign up')));
+  const main = h('div', { class: 'main' }, h('div', { class: 'topbar' }, sideBtn, topnav, fsBtn, palBtn, mActs, topset, tbLogin, tcorner), docbar, view);
   const bbar = bottomBar(() => app);
   // Linke Leiste: standardmäßig zu – sie öffnet sich nur, wenn man sie selbst aufmacht (dann bleibt sie offen, bis man sie schließt)
   const app = h('div', { class: 'app' + (ls.get('tutor.sideOpenManual', false) === true ? '' : ' side-closed') }, side, main, bbar);
@@ -300,6 +308,7 @@ function renderList() {
   const hs = location.hash;
   const inDoc = !!(S.doc && hs.includes(S.doc.id));
   const tn = { ueben: hs.startsWith('#/app/ueben') || (backTarget()?.key === 'ueben' && /^#\/app\/(trainer|excel\/trainer|challenge|duell|schach|rechner)/.test(hs)), tutor: hs.startsWith('#/app/tutor'), lernen: hs.startsWith('#/app/lernen') || backToLearn(), faecher: hs.startsWith('#/app/faecher') || hs.startsWith('#/app/stundenplan'), mitschrift: hs.startsWith('#/app/mitschrift'), bibliothek: hs.startsWith('#/app/bibliothek') || (inDoc && !backToLearn() && backTarget()?.key !== 'video'), gemerkt: hs.startsWith('#/app/gemerkt'), fortschritt: hs.startsWith('#/app/fortschritt'), zahlen: hs.startsWith('#/app/zahlen') , video: hs.startsWith('#/app/video') || (inDoc && backTarget()?.key === 'video'), excel: (hs.startsWith('#/app/excel') || hs.startsWith('#/app/tools')) && !/^#\/app\/tools\/(plan|lexikon|simulator)/.test(hs)};
+  if (window.BM_LP && tn.tutor) { tn.tutor = false; tn.ueben = true; tn.lernen = true; }   // Lern-/Anzeigenseiten gehören zu „Lernen“, nicht zu „Heute“ (Ben 12.12.)
   if (document.documentElement.dataset.nv) { tn.faecher = tn.faecher || hs.startsWith('#/app/klausuren') || hs.startsWith('#/app/tools/plan'); tn.ueben = (tn.ueben || !!tn.bibliothek || hs.startsWith('#/app/bibliothek') || /^#\/app\/(trainer|challenge|duell|schach|mitschrift|rechner|tools\/lexikon|tools\/simulator)/.test(hs)) && !tn.faecher; }   // Test: vier Bereiche
   document.documentElement.dataset.area = ['tutor', 'faecher', 'ueben', 'excel'].find(k => tn[k]) || '';   // Bereichsfarbe für Punkt-Überschriften
   $$('[data-tn]', shell.topnav).forEach(a => { const on = !!tn[a.dataset.tn]; a.classList.toggle('on', on); a.setAttribute('aria-current', on ? 'page' : 'false'); });
@@ -376,7 +385,7 @@ export async function mountApp(parts) {
   });
   if (a === 'rechner') return page('rechner:' + (b || ''), L('Rechner', 'Calculators'), async root => { const { render } = await import('./views/rechner.js'); return render(root, { arg: b || '', onAsk: t => viaMax(m => m.ask(t)).then(ok => { if (!ok) askTutorAbout(t, { confirm: false }); }) }); });
   if (a === 'challenge') return page('challenge', L('Wochen-Challenge', 'Weekly challenge'), async root => { const { renderChallenge } = await import('./challenge.js'); renderChallenge(root, { onLogin: () => openAuth({ title: L('Anmelden für die Challenge', 'Sign in for the challenge'), registerTitle: L('Kostenloses Konto für die Challenge', 'Free account for the challenge') }) }); });
-  if (a === 'schach') return page('schach', L('BWL-Schach', 'Business chess'), async root => { const { renderSchach } = await import('./schach.js'); return renderSchach(root); });
+  if (a === 'schach') return page('schach:' + (b || ''), L('BWL-Schach', 'Business chess'), async root => { const { renderSchach } = await import('./schach.js'); return renderSchach(root, { code: b || '' }); });
   if (a === 'duell') return page('duell:' + (b || ''), L('BWL-Duell', 'Business duel'), async root => { const { renderDuell } = await import('./duell.js'); return renderDuell(root, { code: b || '' }); });
   // Zahlen ist Bens internes Dashboard – alle anderen landen im Tutor
   if (a === 'zahlen') { const z = await import('./views/zahlen.js'); if (!z.isAdmin(getAccount())) { location.replace('#/app/tutor'); return; } }
@@ -1086,3 +1095,9 @@ document.addEventListener('click', e => {
   const go = () => (window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 2500 }) : setTimeout(warm, 1200));
   if (document.readyState === 'complete') setTimeout(go, 800); else addEventListener('load', () => setTimeout(go, 800), { once: true });
 }
+
+// Flüssiges Scrollen: während gescrollt wird, laufen Zier-Animationen nicht weiter und Hover-Effekte ruhen (Klasse is-scr)
+{ let t = 0; const H = document.documentElement; addEventListener('scroll', () => { if (!H.classList.contains('is-scr')) H.classList.add('is-scr'); clearTimeout(t); t = setTimeout(() => H.classList.remove('is-scr'), 180); }, { passive: true, capture: true }); }
+
+// Weihnachts- und Kleiderbügel-Knopf neben Max nur beim Darüberfahren (Laptop, Ben 12.12.) – Klasse fab-zeig
+if (matchMedia('(hover: hover)').matches) { let t = 0; const H = document.documentElement; document.addEventListener('mouseover', e => { const an = !!(e.target.closest && e.target.closest('.asst-bub, .asst-bf, .xm-fab, .wd-fab, .xm-panel')); if (an) { clearTimeout(t); t = 0; if (!H.classList.contains('fab-zeig')) H.classList.add('fab-zeig'); } else if (H.classList.contains('fab-zeig') && !t) t = setTimeout(() => { t = 0; H.classList.remove('fab-zeig'); }, 600); }, { passive: true }); }

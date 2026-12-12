@@ -12910,3 +12910,28 @@ html:root .lo-tile.big .lo-sw { width: 120px; height: 68px; }
 .fdt-q, .fdt-o { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 /* Heute: große Karten als eigene Ebene – beim Hoch- und Runterscrollen nicht jedes Mal neu zeichnen */
 .h5 .h5-hero, .h5 .h5-ch2, .h5 .dt, .h5 .hl-t { will-change: transform; }
+/* Flüssiges Scrollen (app.js setzt html.is-scr während des Scrollens) */
+html.is-scr .view *, html.is-scr .view *::before, html.is-scr .view *::after { animation-play-state: paused !important; }
+html.is-scr .view { pointer-events: none; }
+/* Weihnachts- und Kleiderbügel-Knopf nur beim Darüberfahren über Max (Laptop) */
+@media (hover: hover) { .xm-fab, .wd-fab { transition: opacity .2s, transform .2s cubic-bezier(.3,1.4,.5,1) !important; } html:not(.fab-zeig) .xm-fab, html:not(.fab-zeig) .wd-fab { opacity: 0 !important; transform: scale(.6) !important; pointer-events: none !important; } }
+/* Heute-Tab: Kalenderblatt + grüner Punkt für Gäste (bis zum ersten Klick) */
+.tn-ic { position: relative; display: inline-grid; place-items: center; flex: none; }
+.tn-kal { display: grid; grid-template-rows: 7px 1fr; width: 26px; height: 27px; border-radius: 7px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.18), 0 2px 4px rgba(0,0,0,.18); }
+.tn-kal[hidden], .tn-punkt[hidden], .tn-face[hidden] { display: none !important; }
+.tn-kal i { background: #ef4444; }
+.tn-kal b { display: grid; place-items: center; font: 900 13px/1 var(--sans); color: #1a181c; font-variant-numeric: tabular-nums; }
+.tn-punkt { position: absolute; right: -3px; top: -3px; width: 11px; height: 11px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 2px #fff; }
+.tn-punkt::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #22c55e; animation: tnpuls 1.8s ease-out infinite; }
+@keyframes tnpuls { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tn-punkt::after { animation: none; } }
+/* Max/Marie füllen den weißen Kreis unten rechts (Ben 12.12.): groß, Kopf nicht abgeschnitten */
+html:root body .asst .asst-bub .asst-bf { width: 92% !important; height: 92% !important; margin-top: 12% !important; }
+html:root body .asst .asst-bub .face.asst-bf > svg { transform: scale(1) !important; transform-origin: 50% 50% !important; }
+/* Gäste: fester Knopf „Kostenlos anmelden“ oben rechts */
+.tb-login { display: none; }
+html.bm-guest .tb-login { display: inline-flex; align-items: center; gap: 8px; flex: none; height: 42px; padding: 0 16px 0 12px; margin-left: 6px; border: 0; border-radius: 999px; cursor: pointer; color: #fff; background: linear-gradient(110deg, #3e8a63, #2f6b4f); font: 800 14px/1 var(--sans); white-space: nowrap; box-shadow: 0 10px 20px -12px rgba(47,107,79,.9), inset 0 -2px 0 rgba(0,0,0,.12); transition: transform .15s; }
+html.bm-guest .tb-login:hover { transform: translateY(-1px); }
+.tb-login .ico { width: 17px; height: 17px; }
+.tb-login .tb-lm { display: none; }
+@media (max-width: 760px) { html.bm-guest .tb-login { height: 34px; padding: 0 11px 0 9px; font-size: 12.5px; gap: 5px; } .tb-login .tb-lt { display: none; } .tb-login .tb-lm { display: inline; } html.bm-guest .m-acc { display: none; } }

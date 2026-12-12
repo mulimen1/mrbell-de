@@ -88,7 +88,7 @@ export function heuteSeite() {
   const kopf = h('header', { class: 'h5-kopf' }), oben = h('div', { class: 'h5-oben' }), faecher = h('section', { class: 'h5-sec' });
   // Unter Hero + Tagesduell: BWL-Duell gegen Kommilitonen (große Karte)
   const duell = h('div', { class: 'h5-du' });
-  import('./duellteaser.js').then(m => duell.replaceChildren(m.duellTeaser({ wo: 'heute', modus: 'freunde' }))).catch(() => {});
+  import('./duellteaser.js').then(m => duell.replaceChildren(m.schachTeaser())).catch(() => {});   // Ben 12.12.: Schach-Karte ersetzt die BWL-Duell-Karte auf Heute
   box.append(kopf, oben, duell, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },

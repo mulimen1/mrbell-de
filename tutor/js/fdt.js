@@ -351,11 +351,16 @@ const CSS = `
 .tk-st i.on{background:#ffd23f}
 .tk{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z'/%3E%3C/svg%3E")}
 .tk-stage{position:relative;display:grid;place-items:center;margin:-4px 0 -6px}
-.tk-f{width:150px}
+.tk-f{position:relative;z-index:1;width:150px}
+.tk-tro{position:absolute;left:50%;top:50%;width:210px;height:210px;transform:translate(-50%,-50%);color:#fff;opacity:.13;pointer-events:none}
+.tk-tro svg{width:100%;height:100%}
+.tk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tk-stats span{display:grid;justify-items:center;gap:2px;padding:7px 4px;border-radius:12px;background:rgba(0,0,0,.18);font:650 10.5px/1.15 var(--sans);color:rgba(255,255,255,.8);text-align:center}
+.tk-stats b{font:900 17px/1 var(--sans);color:#fff}
 .tk-bub{position:absolute;left:-4px;top:6px;max-width:58%;padding:7px 10px;border-radius:12px 12px 12px 3px;background:#fff;color:#1a181c;border:2px solid #1a181c;font:700 11.5px/1.3 var(--sans);transform:rotate(-3deg);box-shadow:0 8px 16px -10px rgba(0,0,0,.6);animation:tkbub 4s ease-in-out infinite}
 @keyframes tkbub{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-3px)}}
 .tk-n{display:grid;gap:3px;text-align:center}
-.tk-n b{font:900 22px/1.1 var(--sans);letter-spacing:-.02em}
+.tk-n b{font:900 22px/1.1 var(--sans);letter-spacing:-.02em;text-wrap:balance}
 .tk-n small{font:600 12.5px/1.3 var(--sans);color:rgba(255,255,255,.82)}
 .tk-pz{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);font:750 12.5px/1.25 var(--sans)}
 .tk-pz svg{width:34px;height:34px;flex:none}
@@ -615,6 +620,7 @@ export function frageDesTages() {
 }
 
 // ---------- Karte oben rechts auf „Heute“: der Herausforderer des Tages ----------
+const TROPHY = '<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M18 6h28v6h10v6c0 9-6 16-14 17-2 5-5 8-8 9v8h9v7H21v-7h9v-8c-3-1-6-4-8-9-8-1-14-8-14-17v-6h10zm-4 12c0 5 3 9 6 10-1-3-2-7-2-10zm32 0c0 3-1 7-2 10 3-1 6-5 6-10z"/></svg>';
 export function tagesKarte() {
   css();
   const g = tagesGegner();
@@ -628,10 +634,11 @@ export function tagesKarte() {
     card.classList.toggle('done', done);
     card.replaceChildren(
       h('div', { class: 'tk-top' }, h('span', { class: 'tk-eye' }, h('i'), L('Tagesduell', 'Daily duel')), h('span', { class: 'tk-st' }, sterne(g.st))),
-      h('div', { class: 'tk-stage' }, fEl, sp.length && !done ? h('span', { class: 'tk-bub' }, '„' + sp[tagNr(dkey()) % sp.length] + '“') : null),
-      h('div', { class: 'tk-n' }, h('b', {}, g.n), h('small', {}, done ? st : g.r)),
+      h('div', { class: 'tk-stage' }, h('span', { class: 'tk-tro', html: TROPHY }), fEl, sp.length && !done ? h('span', { class: 'tk-bub' }, '„' + sp[tagNr(dkey()) % sp.length] + '“') : null),
+      h('div', { class: 'tk-n' }, h('b', {}, done ? g.n : L(`${g.n} fordert dich heraus!`, `${g.n} challenges you!`)), h('small', {}, done ? st : g.r + ' · ' + L('3 Runden à 3 Klausurfragen', '3 rounds of 3 exam questions'))),
+      h('div', { class: 'tk-stats' }, h('span', {}, h('b', {}, String(serie())), L('Tage in Folge', 'day streak')), h('span', {}, h('b', {}, String(ls.get('bm.tduSiege', 0) || 0)), L('Siege', 'wins')), h('span', {}, h('b', {}, String((ls.get('bm.fdtTage', []) || []).length)), L('Duelle', 'duels'))),
       h('div', { class: 'tk-pz', html: SLOT_SVG + `<span>${done ? (win ? (drehs ? L('Dein Dreh wartet!', 'Your spin is ready!') : L('Gewonnen – Dreh genutzt', 'Won – spin used')) : L('Morgen neuer Herausforderer', 'New challenger tomorrow')) : L('Sieg = 1 Dreh am Automaten', 'Win = 1 spin')}</span>` }),
-      h('span', { class: 'tk-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Duell annehmen', 'Accept'), h('span', { html: ico('right') })));
+      h('span', { class: 'tk-go' + (done && !(win && drehs) ? ' ghost' : '') }, done ? (win && drehs ? L('Am Automaten drehen', 'Spin the machine') : L('Ergebnis ansehen', 'View result')) : st ? L('Weiterspielen', 'Continue') : L('Herausforderung annehmen', 'Accept challenge'), h('span', { html: ico('right') })));
     fc && fc.set(done ? (lost ? 'happy' : win ? 'sad' : 'smug') : 'smug');
   };
   const oeffnen = () => { const sv = stand(); if (sv && sv.fertig && sv.erg === 's' && LO && LO.losCount()) return LO.openAutomat(); tr('Heute', 'Tagesduell-Karte'); openTagesquiz(); };
