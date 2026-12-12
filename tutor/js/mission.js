@@ -89,7 +89,7 @@ export function heuteSeite() {
   // Unter Hero + Tagesduell: BWL-Duell gegen Kommilitonen (große Karte)
   const duell = h('div', { class: 'h5-du' });
   import('./duellteaser.js').then(m => duell.replaceChildren(m.schachTeaser())).catch(() => {});   // Ben 12.12.: Schach-Karte ersetzt die BWL-Duell-Karte auf Heute
-  box.append(kopf, oben, duell, lerntools()); // Fächer stehen nicht mehr auf Heute (dafür gibt es „Meine Klausuren“)
+  box.append(kopf, oben, duell); // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
@@ -102,9 +102,7 @@ export function heuteSeite() {
   const draw = () => {
     const nx = naechstes(), e = nx.erste, np = nx.mitPlan, w = weiter(nx), se = serieZahl();
     kopf.replaceChildren(
-      h('div', { class: 'h5-mw' }, h('button', { class: 'h5-max', type: 'button', 'aria-label': L('Max – neuer Spruch', 'Max – new line'), onclick: e => { try { spruch = thoughtFor(); } catch (x) {} const b = kopf.querySelector('.h5-sp'); if (b) b.textContent = spruch; try { e.currentTarget.querySelector('.face').__face.pulse('happy', 1400); } catch (x) {} } }, heroFace()),
-        h('div', { class: 'h5-chips' }, xmasBtn(), h('button', { class: 'h5-wd', type: 'button', 'aria-label': L('Max umziehen', 'Dress up Max'), title: L('Max umziehen', 'Dress up Max'), html: ico('hanger'), onclick: () => import('./wardrobe.js').then(m => m.openWardrobe('heute')) }))),
-      h('div', { class: 'h5-kt' }, h('h1', {}, gruss()), spruch ? h('p', { class: 'h5-sp' }, spruch) : null), tkBtn);
+      h('div', { class: 'h5-kt' }, h('h1', {}, gruss())), tkBtn);   // Ben 12.12.: Max oben auf Heute raus – er spricht unten rechts
     // Laptop: der Ticket-Knopf sitzt direkt unter den Knöpfen oben rechts („Bereits erstellt“, „Fortschritt“) – gleich breit
     setTimeout(() => { const c = box.closest('.room')?.querySelector('.rm-corner') || document.querySelector('.rm-corner'); if (c && !matchMedia('(max-width: 760px)').matches && getComputedStyle(c).display !== 'none') { c.appendChild(tkBtn); c.classList.add('has-tk');
         let sc = box.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;

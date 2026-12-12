@@ -21,7 +21,25 @@ const CSS = `.scf{display:block;width:100%;height:100%;overflow:visible;stroke-w
 .scf .ln{fill:none;stroke:var(--ln);stroke-width:2.6}.scf .aug{fill:var(--aug);stroke:none}
 .scm{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #1e2b24}
 .scm i{position:relative;display:block;background:#f1f3ea}.scm i.d{background:#7da386}.scm i svg{position:absolute;inset:6%;width:88%;height:88%}
-.scm i.l{box-shadow:inset 0 0 0 99px rgba(246,214,90,.5)}`;
+.scm i.l{box-shadow:inset 0 0 0 99px rgba(246,214,90,.5)}
+.scv{position:relative;width:100%;aspect-ratio:1.05;min-width:220px}
+.scv-b{position:absolute;left:0;top:6%;width:68%;aspect-ratio:1;display:grid!important;grid-template-columns:repeat(3,1fr)!important;grid-template-rows:repeat(3,1fr)!important;border-radius:16px;overflow:hidden;box-shadow:0 0 0 6px #1e2b24,0 30px 50px -24px rgba(15,40,28,.7);transform:rotate(-5deg)}
+.scv-b>i{position:relative;display:block!important;background:#f1f3ea}.scv-b>i.d{background:#7da386}
+.scv-b>i>svg{position:absolute;inset:7%;width:86%;height:86%}
+.scv-b>i.z{box-shadow:inset 0 0 0 5px #f0b429}
+.scv-b>i.z::after{content:"";position:absolute;inset:0;background:rgba(246,214,90,.35)}
+.scv-pf{position:absolute;left:0;top:6%;width:68%;aspect-ratio:1;transform:rotate(-5deg);pointer-events:none}
+.scv-pf svg{width:100%;height:100%;overflow:visible}
+.scv-q{position:absolute;right:0;bottom:4%;width:58%;display:grid;gap:7px;padding:14px 14px 12px;border-radius:18px;background:#fff;border:2px solid #1e2b24;box-shadow:0 26px 44px -20px rgba(15,40,28,.55);transform:rotate(3deg);animation:scvq 3.2s ease-in-out infinite}
+@keyframes scvq{50%{transform:rotate(3deg) translateY(-6px)}}
+.scv-q .t{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:4px 9px 4px 4px;border-radius:999px;background:#fff3c4;color:#6b4300;font:800 11px/1 var(--sans,system-ui);letter-spacing:.04em;text-transform:uppercase}
+.scv-q .t b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffd23f;color:#3b1600;font:900 11px/1 var(--sans,system-ui);border:1.5px solid #1e2b24}
+.scv-q p{margin:0;font:800 clamp(12px,1.25vw,15px)/1.25 var(--sans,system-ui);color:#14261c}
+.scv-q span.o{display:flex;align-items:center;gap:7px;padding:6px 8px;border-radius:9px;border:1.5px solid #e3e8e4;font:650 clamp(10.5px,1vw,12.5px)/1.2 var(--sans,system-ui);color:#30403a;background:#fff}
+.scv-q span.o i{display:grid;place-items:center;flex:none;width:18px;height:18px;border-radius:6px;background:#e9f2ec;color:#2f6b4f;font:800 10px/1 var(--sans,system-ui);font-style:normal}
+.scv-q span.o.ok{border-color:#22c55e;background:#effdf4}.scv-q span.o.ok i{background:#22c55e;color:#fff}
+.scv-prof{position:absolute;left:-6%;bottom:-4%;width:30%;z-index:2}
+@media (prefers-reduced-motion:reduce){.scv-q{animation:none}}`;
 export function figurenBereit() {
   if (document.getElementById('scf-sprite')) return;
   const d = document.createElement('div'); d.innerHTML = SPRITE; document.body.appendChild(d.firstElementChild);
@@ -39,7 +57,19 @@ export function fenFelder(fen) {
 export function miniBrett(fen, { schwarzUnten = false, letzte = null } = {}) {
   figurenBereit();
   const f = fenFelder(fen); let h = '';
-  for (let v = 0; v < 64; v++) { const i = schwarzUnten ? 63 - v : v, r = i >> 3, c = i & 7; const p = f[i]; h += `<i class="${(r + c) % 2 ? 'd' : ''}${letzte && letzte.includes(i) ? ' l' : ''}">${p ? figSvg(p) : ''}</i>`; }
-  return `<div class="scm">${h}</div>`;
+  // Layout als Inline-Stil: das Mini-Brett darf nie von fremden Regeln zerlegt werden
+  for (let v = 0; v < 64; v++) { const i = schwarzUnten ? 63 - v : v, r = i >> 3, c = i & 7; const p = f[i]; const hl = letzte && letzte.includes(i); h += `<i class="${(r + c) % 2 ? 'd' : ''}${hl ? ' l' : ''}" style="position:relative;display:block;min-width:0;background:${(r + c) % 2 ? '#7da386' : '#f1f3ea'}${hl ? ';box-shadow:inset 0 0 0 99px rgba(246,214,90,.5)' : ''}">${p ? figSvg(p).replace('<svg ', '<svg style="position:absolute;left:6%;top:6%;width:88%;height:88%" ') : ''}</i>`; }
+  return `<div class="scm" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;overflow:hidden;width:100%">${h}</div>`;
 }
 export const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+
+// Bild „Schach + BWL-Quiz“: Springer will die Dame schlagen – dafür kommt eine Klausurfrage (Heute-Karte, Schach-Übersicht)
+export function schachBild(EN) {
+  figurenBereit();
+  const fel = [0, 0, Q | 8, 0, 0, 0, N, 0, 0];   // 3×3: Dame oben rechts, Springer unten links (Springer-Sprung)
+  let b = '';
+  for (let i = 0; i < 9; i++) { const r = Math.floor(i / 3), c = i % 3; b += `<i class="${(r + c) % 2 ? 'd' : ''}${i === 2 ? ' z' : ''}" style="position:relative;display:block;min-width:0;background:${(r + c) % 2 ? '#7da386' : '#f1f3ea'}">${fel[i] ? figSvg(fel[i]).replace('<svg ', '<svg style="position:absolute;left:7%;top:7%;width:86%;height:86%" ') : ''}</i>`; }
+  const pfeil = '<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M58 248 C 70 150, 150 140, 238 64" fill="none" stroke="#f0b429" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/><path d="M216 60 l26 2 -6 26" fill="none" stroke="#f0b429" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const q = EN ? ['Business question', 'What does a positive NPV mean?', ['The investment pays off', 'Costs rise', 'Revenue falls']] : ['BWL-Frage', 'Was bedeutet ein positiver Kapitalwert?', ['Die Investition lohnt sich', 'Die Kosten steigen', 'Der Umsatz sinkt']];
+  return `<div class="scv" aria-hidden="true" style="position:relative;width:100%;aspect-ratio:1.05"><div class="scv-b" style="position:absolute;left:0;top:6%;width:68%;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));overflow:hidden">${b}</div><div class="scv-pf" style="position:absolute;left:0;top:6%;width:68%;aspect-ratio:1">${pfeil}</div><div class="scv-q" style="position:absolute;right:0;bottom:4%;width:58%;display:grid"><span class="t"><b>?</b>${q[0]}</span><p>${q[1]}</p>${q[2].map((o, k) => `<span class="o${k === 0 ? ' ok' : ''}"><i>${'ABC'[k]}</i>${o}</span>`).join('')}</div><div class="scv-prof" style="position:absolute;left:-6%;bottom:-4%;width:30%;z-index:2"></div></div>`;
+}

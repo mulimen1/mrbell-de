@@ -542,7 +542,7 @@ function backPill(root) {
   let fixed = false;
   { const a0 = hs.split('/')[2];
     const LERN = { h: '#/app/ueben', l: L('Lernen', 'Learn'), c: '#5b3fc4' }, KT = { h: '#/app/tools', l: L('Excel-Tools', 'Excel tools'), c: '#1a8a4a' };
-    const P = { mitschrift: LERN, video: LERN, challenge: LERN, duell: LERN, schach: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
+    const P = { mitschrift: LERN, video: LERN, trainer: LERN, rechner: KT, excel: KT }[a0];
     if (P) { from = P; fixed = true; } }
   if (!from || from.h === hs) from = inDoc ? { h: '#/app/bibliothek', l: L('Bibliothek', 'Library'), c: '#d9601c' } : { h: '#/app/tutor', l: getAccount() && document.documentElement.dataset.nv ? L('Heute', 'Today') : L('Tutor', 'Tutor'), c: '#1a5fc4' };
   root.querySelectorAll(':scope > .ub-libback, :scope .view-back').forEach(e => e.remove());

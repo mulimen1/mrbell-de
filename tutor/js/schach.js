@@ -9,7 +9,7 @@ import { getAccount } from './api.js';
 import * as FP from './fahrplan.js';
 import { figFace, myFigNow, pro } from './duellkern.js';
 import { Brett, suche, STUFEN, mF, mT, mPr, istSchlag, P, N, B, R, Q, K, W, S } from './schachkern.js';
-import { figurenBereit, figSvg, miniBrett, START } from './schachfig.js';
+import { figurenBereit, figSvg, miniBrett, schachBild, START } from './schachfig.js';
 
 const API = window.TUTOR_SCHACH || 'https://hub.mrbell.de/api/bwlmax/schach';
 const SITE = 'https://www.bwlmax.de/#/app/schach/';
@@ -185,6 +185,17 @@ html.sc-page .main{background-image:linear-gradient(rgba(36,74,54,.055) 1px,tran
 .sc-name{height:46px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:650 15px/1 var(--sans);min-width:220px}
 .sc-name:focus{outline:none;border-color:var(--sg)}
 /* Themen */
+.sc-quelle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.sc-qu{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i b" "i s";gap:3px 14px;align-items:center;padding:16px 18px;border-radius:20px;border:2px solid var(--line);background:var(--panel);transition:border-color .15s,box-shadow .15s,transform .15s}
+.sc-qu:hover{transform:translateY(-2px)}
+.sc-qu .sc-qi{grid-area:i;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:linear-gradient(140deg,#3e8a63,#2f6b4f);box-shadow:0 10px 18px -10px #2f6b4f}
+.sc-qu .sc-qi .ico{width:24px;height:24px}
+.sc-qu b{grid-area:b;font:850 17px/1.2 var(--sans)}.sc-qu small{grid-area:s;font:600 13px/1.4 var(--sans);color:var(--mute)}
+.sc-qu.on{border-color:var(--sg);box-shadow:0 0 0 4px rgba(47,107,79,.14)}
+.sc-qu.eigen .sc-qi{background:linear-gradient(140deg,#ffb37a,#e8772e);box-shadow:0 10px 18px -10px #e8772e}
+.sc-qu.eigen.on{border-color:#e8772e;box-shadow:0 0 0 4px rgba(232,119,46,.16)}
+.sc-unb svg{width:100%;height:100%}
+.sc-vis .scv{transform:none}
 .sc-bereiche{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .sc-ber{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);font:750 13.5px/1 var(--sans);color:var(--ink2);background:var(--panel)}
 .sc-ber i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -386,7 +397,7 @@ html.sc-page .main{background-image:linear-gradient(rgba(36,74,54,.055) 1px,tran
   .sc-ov{position:fixed;z-index:1000;padding:12px;align-items:end}
   .sc-fk{max-height:calc(100dvh - 24px)}
 }
-@media (max-width:600px){.sc-k{padding:18px 16px;border-radius:22px}.sc-lead{font-size:15px}.sc-themen{grid-template-columns:1fr 1fr}.sc-th{min-height:100px;padding:12px}.sc-go{width:100%}.sc-stats{grid-template-columns:repeat(2,1fr)}.sc-teilen{grid-template-columns:1fr 1fr 1fr}.sc-name{width:100%}}
+@media (max-width:600px){.sc-quelle{grid-template-columns:1fr}.sc-k{padding:18px 16px;border-radius:22px}.sc-lead{font-size:15px}.sc-themen{grid-template-columns:1fr 1fr}.sc-th{min-height:100px;padding:12px}.sc-go{width:100%}.sc-stats{grid-template-columns:repeat(2,1fr)}.sc-teilen{grid-template-columns:1fr 1fr 1fr}.sc-name{width:100%}}
 @media (prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}}
 `;
 let cssOn = false;
@@ -419,8 +430,7 @@ async function lobby(ctx) {
   const abz = sp.get(ABZ, {}) || {};
 
   // Hero: worum es geht + Brett als Bild
-  const vis = h('div', { class: 'sc-vis', 'aria-hidden': 'true', html: miniBrett('r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', { letzte: [31, 39] }) },
-    h('span', { class: 'sc-vq', style: { left: '67%', top: '9%' } }, '?'), h('div', { class: 'sc-vf' }));
+  const vis = h('div', { class: 'sc-vis', 'aria-hidden': 'true', html: schachBild(EN) });
   const hero = h('section', { class: 'sc-k sc-hero' },
     h('div', {},
       h('span', { class: 'sc-eye' }, h('span', { html: ico('trophy') }), L('BWL-Schach', 'Business chess'), h('span', { class: 'sc-neu' }, L('Neu', 'New'))),
@@ -428,7 +438,7 @@ async function lobby(ctx) {
       h('p', { class: 'sc-lead' }, L('Echtes Schach mit BWL-Fragen: Willst du eine Figur schlagen, kommt eine Klausurfrage. Richtig – die Figur fällt. Falsch – dein Zug verfällt. Gegen Prof. Bilanz oder gegen deine Kommilitonen.', 'Real chess with business questions: to capture a piece, answer an exam question. Right – the piece falls. Wrong – your move is lost. Against Prof. Bilanz or your classmates.')),
       h('div', { class: 'sc-regel' }, h('span', {}, h('b', {}, '1'), L('Schlagen = Frage', 'Capture = question')), h('span', {}, h('b', {}, '2'), L('Falsch = Zug verfällt', 'Wrong = move lost')), h('span', {}, h('b', {}, '3'), L('Sieg = Abzeichen + Dreh', 'Win = badge + spin')))),
     vis);
-  import('./crewfig.js').then(m => m.crewFace(vis.querySelector('.sc-vf'), 'bilanz', { sofort: true })).catch(() => {});
+  import('./crewfig.js').then(m => m.crewFace(vis.querySelector('.scv-prof'), 'bilanz', { sofort: true })).catch(() => {});
 
   // Laufende Partien
   const laufBox = h('div', { class: 'sc-lauf' });
@@ -440,8 +450,8 @@ async function lobby(ctx) {
   for (const [c, x] of Object.entries(fr).slice(0, 8)) {
     if (x.ende) continue;
     const chip = h('span', { class: 'sc-chip w' }, '…'), brett = h('div', { html: miniBrett(x.fen || START, { schwarzUnten: x.me === 'b' }) });
-    laufen.push(h('a', { class: 'sc-lk', href: '#/app/schach/' + c }, brett, h('div', {}, h('b', {}, L('gegen ', 'vs ') + (x.geg || L('Kommilitone', 'classmate'))), h('small', {}, (TEMPO[x.tempo] || TEMPO.zug).n + (x.tn ? ' · ' + x.tn : '')), chip)));
-    rufe('sehen', { code: c, tok: x.tok }).then(v => { if (!ctx.alive) return; const b0 = new Brett(); v.zuege.forEach(m => m ? b0.make(m) : b0.makeNull()); brett.innerHTML = miniBrett(b0.fen(), { schwarzUnten: v.farbe === 'b' }); const g2 = v.spieler[1 - v.ich]; merkFreund(c, { fen: b0.fen(), geg: g2 && g2.n, ende: !!v.ende }); chip.className = 'sc-chip ' + (v.ende ? 'u' : !g2 ? 'w' : v.dran === v.farbe ? 'dran' : 'w'); chip.textContent = v.ende ? L('Beendet', 'Finished') : !g2 ? L('Wartet auf Gegner', 'Waiting for opponent') : v.dran === v.farbe ? L('Du bist dran', 'Your move') : L('Gegner ist dran', 'Opponent’s move'); }).catch(e => { if (e.code === 'weg') { const a = freunde(); delete a[c]; sp.set(FR, a); } chip.textContent = L('nicht erreichbar', 'unavailable'); });
+    laufen.push(h('a', { class: 'sc-lk', href: '#/app/schach/' + c }, brett, h('div', {}, h('b', { class: 'sc-lkn' }, x.geg ? L('gegen ', 'vs ') + x.geg : L('Offene Herausforderung', 'Open challenge')), h('small', {}, (TEMPO[x.tempo] || TEMPO.zug).n + (x.tn ? ' · ' + x.tn : '')), chip)));
+    rufe('sehen', { code: c, tok: x.tok }).then(v => { if (!ctx.alive) return; const b0 = new Brett(); v.zuege.forEach(m => m ? b0.make(m) : b0.makeNull()); brett.innerHTML = miniBrett(b0.fen(), { schwarzUnten: v.farbe === 'b' }); const g2 = v.spieler[1 - v.ich]; merkFreund(c, { fen: b0.fen(), geg: g2 && g2.n, ende: !!v.ende }); const nm = brett.parentElement && brett.parentElement.querySelector('.sc-lkn'); if (nm) nm.textContent = g2 ? L('gegen ', 'vs ') + g2.n : L('Offene Herausforderung', 'Open challenge'); chip.className = 'sc-chip ' + (v.ende ? 'u' : !g2 ? 'w' : v.dran === v.farbe ? 'dran' : 'w'); chip.textContent = v.ende ? L('Beendet', 'Finished') : !g2 ? L('Wartet auf Gegner', 'Waiting for opponent') : v.dran === v.farbe ? L('Du bist dran', 'Your move') : L('Gegner ist dran', 'Opponent’s move'); }).catch(e => { if (e.code === 'weg') { const a = freunde(); delete a[c]; sp.set(FR, a); } chip.textContent = L('nicht erreichbar', 'unavailable'); });
   }
   if (laufen.length) { laufBox.append(...laufen); lauf.hidden = false; }
 
@@ -451,10 +461,10 @@ async function lobby(ctx) {
   const modi = h('div', { class: 'sc-modi' });
   const malModi = () => modi.replaceChildren(
     h('button', { class: 'sc-modus' + (modus === 'prof' ? ' on' : ''), type: 'button', onclick: () => { modus = 'prof'; merk(); malModi(); malOpt(); malStart(); } }, mProf, h('b', {}, L('Gegen Prof. Bilanz', 'Against Prof. Bilanz')), h('small', {}, L('Sofort los. 3 Stufen, Abzeichen von Bronze bis Gold.', 'Start right away. 3 levels, badges from bronze to gold.')), h('span', { class: 'sc-hak', html: ico('check') })),
-    h('button', { class: 'sc-modus' + (modus === 'freund' ? ' on' : ''), type: 'button', onclick: () => { modus = 'freund'; merk(); malModi(); malOpt(); malStart(); } }, mFr, h('b', {}, L('Gegen Kommilitonen', 'Against classmates')), h('small', {}, L('Per Link, WhatsApp oder AirDrop herausfordern. Ohne Konto.', 'Challenge via link, WhatsApp or AirDrop. No account needed.')), h('span', { class: 'sc-hak', html: ico('check') })));
+    h('button', { class: 'sc-modus' + (modus === 'freund' ? ' on' : ''), type: 'button', onclick: () => { modus = 'freund'; merk(); malModi(); malOpt(); malStart(); } }, mFr, h('b', {}, L('Gegen deine Kommilitonen', 'Against your classmates')), h('small', {}, L('Per Link, WhatsApp oder AirDrop herausfordern. Ohne Konto.', 'Challenge via link, WhatsApp or AirDrop. No account needed.')), h('span', { class: 'sc-hak', html: ico('check') })));
   malModi();
   import('./crewfig.js').then(m => m.crewFace(mProf, 'bilanz', { klein: true })).catch(() => {});
-  figFace(mFr, fig, {});
+  mFr.classList.add('sc-unb'); mFr.innerHTML = UNBEKANNT;
   const nameIn = h('input', { class: 'sc-name', placeholder: L('Dein Name (sieht dein Gegner)', 'Your name (shown to your opponent)'), maxlength: '20', value: ls.get(NAME, '') || (getAccount() && (getAccount().nick || getAccount().name) || '') });
   const tempoWahl = (liste, cur, set) => h('div', { class: 'sc-tempi' }, liste.map(k => h('button', { class: 'sc-tempo' + (cur === k ? ' on' : ''), type: 'button', onclick: () => { set(k); merk(); malOpt(); } }, h('b', {}, TEMPO[k].n), h('small', {}, TEMPO[k].s))));
   const farbWahl = () => h('div', { class: 'sc-farbe' }, [['w', L('Weiß', 'White')], ['b', L('Schwarz', 'Black')], ['z', L('Zufall', 'Random')]].map(([k, n]) => h('button', { type: 'button', class: farbe === k ? 'on' : '', onclick: () => { farbe = k; merk(); malOpt(); } }, h('i', { class: k }), n)));
@@ -474,12 +484,16 @@ async function lobby(ctx) {
   const setup = h('section', { class: 'sc-k' }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Gegen wen spielst du?', 'Who are you playing?')))), modi, opt);
 
   // Themen
-  const berBox = h('div', { class: 'sc-bereiche' }), themenBox = h('div', { class: 'sc-themen' }, h('p', { class: 'sc-sub' }, L('Themen werden geladen …', 'Loading topics …')));
+  const quelle = h('div', { class: 'sc-quelle' }), berBox = h('div', { class: 'sc-bereiche' }), themenBox = h('div', { class: 'sc-themen' }, h('p', { class: 'sc-sub' }, L('Themen werden geladen …', 'Loading topics …')));
   let gruppen = [];
   const bereiche = () => [...new Map(gruppen.map(g => [g.b, g.bn])).entries()];
   function malThemen() {
+    quelle.replaceChildren(
+      h('button', { class: 'sc-qu' + (ber !== 'eigen' ? ' on' : ''), type: 'button', onclick: () => { if (ber === 'eigen') { ber = (gruppen[0] || {}).b || ''; thema = (gruppen.find(g => g.b === ber) || {}).id || ''; merk(); malThemen(); malStart(); } } }, h('span', { class: 'sc-qi', html: ico('library') }), h('b', {}, L('Fertige BWL-Themen', 'Ready-made topics')), h('small', {}, L(`${gruppen.length} Themenpakete aus 8 Fächern – sofort los, ohne Konto`, `${gruppen.length} topic packs from 8 subjects – start now, no account`))),
+      h('button', { class: 'sc-qu eigen' + (ber === 'eigen' ? ' on' : ''), type: 'button', onclick: () => { ber = 'eigen'; thema = 'eigen'; malThemen(); malStart(); } }, h('span', { class: 'sc-qi', html: ico('upload') }), h('b', {}, L('Dein eigener Stoff', 'Your own material')), h('small', {}, L('Skript hochladen oder aus der Bibliothek – Max baut die Fragen', 'Upload slides or pick from your library – Max builds the questions'))));
+    berBox.hidden = ber === 'eigen';
     berBox.replaceChildren(...bereiche().map(([k, n]) => h('button', { class: 'sc-ber' + (ber === k ? ' on' : ''), type: 'button', style: { '--c': BFARBE[k] || '#2f6b4f' }, onclick: () => { ber = k; if (!gruppen.some(g => g.id === thema && g.b === k)) thema = (gruppen.find(g => g.b === k) || {}).id || ''; merk(); malThemen(); malStart(); } }, h('i'), n)),
-      h('button', { class: 'sc-ber eigen' + (ber === 'eigen' ? ' on' : ''), type: 'button', onclick: () => { ber = 'eigen'; thema = 'eigen'; malThemen(); malStart(); } }, h('i'), L('Dein Stoff', 'Your material')));
+      );
     if (ber === 'eigen') return themenBox.replaceChildren(eigenFeld());
     themenBox.replaceChildren(...gruppen.filter(g => g.b === ber).map(g => h('button', { class: 'sc-th' + (thema === g.id ? ' on' : ''), type: 'button', style: { '--c': BFARBE[g.b] || '#2f6b4f' }, onclick: () => { thema = g.id; merk(); malThemen(); malStart(); } },
       h('b', {}, g.n), h('small', {}, g.sub), h('em', {}, L(`${g.anz} Themen`, `${g.anz} topics`)), h('span', { class: 'sc-hak2', html: ico('check') }))));
@@ -518,7 +532,7 @@ async function lobby(ctx) {
     startBox.replaceChildren(knopf(modus === 'prof' ? '' : 'gruen', modus === 'prof' ? L('Partie starten', 'Start game') : L('Herausforderung erstellen', 'Create challenge'), modus === 'prof' ? 'right' : 'share', los),
       h('span', { class: 'sc-sub', style: { margin: 0 } }, was ? L('Fragen aus: ', 'Questions from: ') + was : L('Wähle oben ein Thema.', 'Pick a topic above.')));
   }
-  const themaK = h('section', { class: 'sc-k' }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Woraus kommen die Fragen?', 'Where do the questions come from?')), h('p', { class: 'sc-sub' }, L('Jedes Schlagen bringt eine Frage aus diesem Thema – für dich und deinen Gegner.', 'Every capture brings a question from this topic – for you and your opponent.')))), berBox, themenBox,
+  const themaK = h('section', { class: 'sc-k' }, h('div', { class: 'sc-kopf' }, h('div', {}, h('h2', { class: 'sc-h2' }, L('Woraus kommen die Fragen?', 'Where do the questions come from?')), h('p', { class: 'sc-sub' }, L('Jedes Schlagen bringt eine Frage aus diesem Thema – für dich und deinen Gegner.', 'Every capture brings a question from this topic – for you and your opponent.')))), quelle, berBox, themenBox,
     h('div', { style: { marginTop: '20px', display: 'grid', gap: '10px' } }, startBox, err));
   malStart();
 
@@ -934,6 +948,7 @@ async function profSpiel(ctx, g) {
 }
 
 // ---------- Partie gegen Kommilitonen (Server) ----------
+const UNBEKANNT = '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#eef1ee" stroke="#cfd8d2" stroke-width="2" stroke-dasharray="5 5"/><circle cx="40" cy="31" r="13" fill="#c4ccc7"/><path d="M16 68c3-13 13-20 24-20s21 7 24 20" fill="#c4ccc7"/><circle cx="58" cy="22" r="11" fill="#ffd23f" stroke="#1e2b24" stroke-width="2"/><text x="58" y="27" text-anchor="middle" font-size="14" font-weight="900" font-family="system-ui" fill="#3b1600">?</text></svg>';
 const WA = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 function teilenFeld(code, name, tn) {
   const url = SITE + code;
@@ -1043,7 +1058,7 @@ async function freundPartie(ctx, code, v) {
       logN = nv.log.length;
       V.reset(); V.malen(); statusMalen(); warten();
       const b0 = new Brett(); nv.zuege.forEach(m => m ? b0.make(m) : b0.makeNull());
-      merkFreund(code, { fen: b0.fen(), geg: gName(), ende: !!nv.ende });
+      merkFreund(code, { fen: b0.fen(), geg: (nv.spieler[1 - nv.ich] || {}).n || '', ende: !!nv.ende });
       if (nv.ende && !endeGezeigt) zeigeEnde();
     };
     const letzter = neuZ.length && neuZ[neuZ.length - 1];

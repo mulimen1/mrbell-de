@@ -66,17 +66,31 @@ function gallery(body) {
   const cats = CATS.filter(([k]) => n(k));
   let cat = (() => { let s = ''; try { s = sessionStorage.getItem('tutor.xlcat') || ''; } catch (e) {} return cats.some(([k]) => k === s) ? s : (cats[0] ? cats[0][0] : ''); })(), q = '', first = true;
   const grid = h('div', { class: 'xl-grid' });
-  const chips = h('div', { class: 'xl-cats xl-catbig', role: 'tablist' }, cats.map(([k, t]) => h('button', { type: 'button', role: 'tab', 'data-cat': k, class: 'chip' + (k === cat ? ' on' : ''), 'aria-selected': String(k === cat), onclick: e => { cat = k; try { sessionStorage.setItem('tutor.xlcat', k); } catch (x) {} if (q) { q = ''; search.value = ''; } chips.querySelectorAll('.chip').forEach(c => { const on = c === e.currentTarget; c.classList.toggle('on', on); c.setAttribute('aria-selected', String(on)); }); draw(); } }, h('span', { class: 'xl-cdot', 'aria-hidden': 'true' }), t, h('small', { class: 'xl-cn' }, String(n(k))))));
-  const total = h('div', { class: 'xl-total' }, h('b', {}, String(TEMPLATES.length)), h('span', {}, L('geprüfte Excel-Vorlagen', 'checked Excel templates'), h('small', {}, L('in ' + cats.length + ' Bereichen – wähl einen Bereich oder such direkt', 'in ' + cats.length + ' areas – pick one or search'))));
-  const hits = h('p', { class: 'xl-hits', hidden: true });
-  const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const search = h('input', { class: 'xl-search', type: 'search', placeholder: L('Vorlage suchen – z. B. Kapitalwert, BAB, Skonto …', 'Search templates – e.g. NPV, cost centre …'), 'aria-label': L('Vorlage suchen', 'Search templates'), oninput: () => { q = norm(search.value.trim()); draw(); } });
+  // Bereiche als Karten (Ben 12.12.: wenige große, hochwertige Karten statt kleiner Chips)
+  const XC = { invest: ['#5aa2f7', '#1a5fc4'], finanz: ['#9b7cf0', '#5b3fc4'], kosten: ['#f39b52', '#d9601c'], controlling: ['#3fc1c9', '#0e7f8e'], rewe: ['#e0b04c', '#a1721b'], logistik: ['#7c8cf5', '#3a48c4'], marketing: ['#ef6fa6', '#c2417a'] };
+  const XI = { invest: 'chart', finanz: 'calc', kosten: 'sheet', controlling: 'tune', rewe: 'file', logistik: 'path', marketing: 'spark' };
+  const norm = x => String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const search = h('input', { class: 'xa-in', type: 'search', placeholder: L('Vorlage suchen – z. B. Kapitalwert, BAB, Skonto …', 'Search templates – e.g. NPV, cost centre …'), 'aria-label': L('Vorlage suchen', 'Search templates'), oninput: () => { q = norm(search.value.trim()); malAreas(); draw(); } });
+  const stat = (b, t) => h('span', {}, h('b', {}, String(b)), t);
+  const hero = h('section', { class: 'xa-hero' },
+    h('div', { class: 'xa-hl' }, h('span', { class: 'xa-badge' }, icoXL('big')),
+      h('div', {}, h('h2', {}, L(`${TEMPLATES.length} geprüfte Excel-Vorlagen`, `${TEMPLATES.length} checked Excel templates`)),
+        h('p', {}, L('Bereich wählen, Vorlage öffnen, nur die blauen Felder ausfüllen – Excel rechnet den Rest.', 'Pick an area, open a template, fill in the blue cells – Excel does the rest.')))),
+    h('label', { class: 'xa-such' }, h('span', { html: ico('search') }), search),
+    h('div', { class: 'xa-stats' }, stat(TEMPLATES.length, L('Vorlagen', 'templates')), stat(cats.length, L('Bereiche', 'areas')), stat('100 %', L('Formeln geprüft', 'formulas checked'))));
+  const areas = h('div', { class: 'xa-areas' });
+  const kopf = h('div', { class: 'xa-kopf' });
+  const malAreas = () => areas.replaceChildren(...cats.map(([k, t]) => { const ts = TEMPLATES.filter(x => x.cat === k); const [c1, c2] = XC[k] || ['#2b8a57', '#1D6F42'];
+    return h('button', { class: 'xa-a' + (k === cat && !q ? ' on' : ''), type: 'button', 'data-xa': k, style: { '--c1': c1, '--c2': c2 }, onclick: () => { cat = k; try { sessionStorage.setItem('tutor.xlcat', k); } catch (x) {} if (q) { q = ''; search.value = ''; } malAreas(); draw(); kopf.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+      h('span', { class: 'xa-i', html: ico(XI[k] || 'sheet') }), h('span', { class: 'xa-n' }, String(ts.length)), h('b', {}, t), h('small', {}, ts.slice(0, 3).map(x => x.title).join(' · ')),
+      h('span', { class: 'xa-go' }, k === cat && !q ? L('Ausgewählt', 'Selected') : L('Vorlagen ansehen', 'View templates'), h('span', { html: ico(k === cat && !q ? 'check' : 'right') }))); }));
+  malAreas();
   const empty = h('p', { class: 'xl-empty', hidden: true }, L('Keine Vorlage gefunden – frag Max, welche Vorlage zu deiner Aufgabe passt.', 'No template found – ask Max which template fits your task.'));
   const draw = () => {
     const list = TEMPLATES.filter(t => q ? norm(t.title + ' ' + t.desc + ' ' + t.id).includes(q) : t.cat === cat);
     empty.hidden = !!list.length;
-    chips.classList.toggle('xl-searching', !!q);
-    hits.hidden = !q || !list.length; hits.textContent = L(`${list.length} ${list.length === 1 ? 'Treffer' : 'Treffer'} in allen Bereichen`, `${list.length} result${list.length === 1 ? '' : 's'} across all areas`);
+    { const ck = CATS.find(c => c[0] === cat) || ['', '']; const [c1, c2] = XC[cat] || ['#2b8a57', '#1D6F42']; kopf.style.setProperty('--c1', c1); kopf.style.setProperty('--c2', c2);
+      kopf.replaceChildren(h('i'), h('b', {}, q ? L(`${list.length} Treffer in allen Bereichen`, `${list.length} result${list.length === 1 ? '' : 's'} across all areas`) : ck[1]), q ? null : h('small', {}, L(`${list.length} Vorlagen`, `${list.length} templates`))); }
     // Vorschaubilder erst nach Max' Flug und in kleinen Häppchen rechnen – sonst ruckelt der Wechsel aus dem Tutor
     const slots = [];
     const lockAll = !!getAccount() && !isPro(), freeLeft = Math.max(0, XL_FREE - xlMine().length);
@@ -94,7 +108,7 @@ function gallery(body) {
     if (io) slots.forEach(([ph]) => io.observe(ph)); else slots.forEach(([ph, t]) => ph.replaceWith(thumb(t)));
   };
   draw();
-  body.append(total, getAccount() && !isPro() ? xlSlots() : null, h('div', { class: 'xl-filter' }, search, chips), hits, grid, empty);
+  body.append(hero, getAccount() && !isPro() ? xlSlots() : null, areas, kopf, grid, empty);
 }
 // Mini-Tabellenbild für die Karte (aus der echten Vorlage)
 const THUMBS = new Map();

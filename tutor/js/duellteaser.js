@@ -110,8 +110,8 @@ const CSS = `
 .sck-go .ico{width:17px;height:17px}
 .sck-med{display:flex;align-items:center;gap:6px;margin-top:16px;font:700 12.5px/1 var(--sans);color:var(--mute)}
 .sck-med svg{width:30px;height:30px}.sck-med svg.aus{opacity:.25;filter:grayscale(1)}
-.sck-vis{position:relative;justify-self:center;width:min(100%,280px);transform:rotate(4deg);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
-.sck:hover .sck-vis{transform:rotate(2deg) scale(1.03)}
+.sck-vis{position:relative;justify-self:center;width:min(100%,330px);transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+.sck:hover .sck-vis{transform:scale(1.03)}
 .sck-vis .scm{box-shadow:0 0 0 6px #1e2b24,0 30px 50px -24px rgba(15,40,28,.7);border-radius:10px}
 .sck-q{position:absolute;left:58%;top:30%;display:grid;place-items:center;width:17%;aspect-ratio:1;border-radius:50%;background:#ffd23f;color:#3b1600;border:3px solid #1e2b24;font:900 20px/1 var(--sans);animation:sckq 2.4s ease-in-out infinite}
 @keyframes sckq{50%{transform:translateY(-6px) rotate(8deg)}}
@@ -238,9 +238,8 @@ export function schachTeaser() {
   css();
   const a = lies('bm.schachAbz') || {}, lauf = lies('bm.schach') || {}, fr = lies('bm.schachFr') || {};
   const offen = lauf.zuege && !lauf.ende, offenF = Object.values(fr).filter(x => x && !x.ende).length;
-  const vis = h('span', { class: 'sck-vis', 'aria-hidden': 'true' }, h('span', { class: 'sck-q' }, '?'), h('span', { class: 'sck-prof' }));
-  import('./schachfig.js').then(F => { vis.insertAdjacentHTML('afterbegin', F.miniBrett('r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4')); }).catch(() => {});
-  import('./crewfig.js').then(m => m.crewFace(vis.querySelector('.sck-prof'), 'bilanz', { klein: true })).catch(() => {});
+  const vis = h('span', { class: 'sck-vis', 'aria-hidden': 'true' });
+  import('./schachfig.js').then(F => { vis.innerHTML = F.schachBild(document.documentElement.lang === 'en'); return import('./crewfig.js'); }).then(m => m.crewFace(vis.querySelector('.scv-prof'), 'bilanz', { klein: true })).catch(() => {});
   const freund = e => { e.preventDefault(); e.stopPropagation(); try { const w = JSON.parse(localStorage.getItem('bm.schachWahl') || '{}') || {}; w.modus = 'freund'; localStorage.setItem('bm.schachWahl', JSON.stringify(w)); } catch (x) {} location.hash = '#/app/schach'; };
   return h('a', { class: 'sck', href: '#/app/schach' },
     offen || offenF ? h('span', { class: 'sck-lauf' }, h('i'), offen ? L('Deine Partie läuft', 'Your game is on') : L(`${offenF} Partie${offenF > 1 ? 'n' : ''} gegen Kommilitonen`, `${offenF} game${offenF > 1 ? 's' : ''} vs classmates`)) : null,
