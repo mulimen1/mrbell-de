@@ -384,8 +384,17 @@ function subjects(body) {
       h('h2', {}, L('Leg dein erstes Fach an', 'Add your first subject')),
       h('p', {}, L('Name und Klausurtermin reichen. Dann zählt Max runter, zeigt dir die Prüfungsreife und plant mit, was bis wann sitzen muss.', 'A name and exam date are enough. Max then counts down, shows your readiness and plans what has to stick by when.')),
       h('div', { class: 'kt-btns' }, h('button', { class: 'kt-go nvp-go', type: 'button', onclick: () => editFach(null) }, h('span', { html: ico('plus') }), L('Fach anlegen', 'Add subject')))),
-    h('div', { class: 'nvp-facts' }, [['calendar', 'orange', L('Klausur-Countdown', 'Exam countdown'), L('Tage bis zur Klausur, immer im Blick', 'Days to the exam, always in sight')], ['check', 'purple', L('Prüfungsreife', 'Exam readiness'), L('Wie viel vom Stoff schon sicher sitzt', 'How much of the material already sticks')], ['trophy', 'cyan', L('Notenziel', 'Grade goal'), L('Was du für deine Wunschnote brauchst', 'What you need for your target grade')]].map(([ic, tone, t, sub]) =>
-      h('div', { class: 'nvp-kind', 'data-tone': tone, 'data-lt': ic }, h('span', { class: 'nvp-ki', html: ico(ic) }), h('b', {}, t), h('small', {}, sub))))) : null;
+    // Ben 12.12.: statt Liste rechts ein Bild „So sieht das danach aus“ (Beispiel, klar beschriftet)
+    h('div', { class: 'fv', 'aria-hidden': 'true' },
+      h('span', { class: 'fv-l' }, L('So sieht das danach aus', 'This is what you’ll get')),
+      h('div', { class: 'fv-c' },
+        h('div', { class: 'fv-h' }, h('b', {}, L('Deine Fächer', 'Your subjects')), h('span', {}, L('Beispiel', 'Example'))),
+        ...[['KLR', 'Kostenrechnung', 23, 64, '1,7', ['#f39b52', '#d9601c']], ['INV', L('Investition', 'Investment'), 34, 41, '2,0', ['#5aa2f7', '#1a5fc4']], ['STA', L('Statistik', 'Statistics'), 51, 22, '–', ['#9b7cf0', '#5b3fc4']]].map(([k, n, t, r, note, c]) =>
+          h('div', { class: 'fv-r', style: { '--c1': c[0], '--c2': c[1] } }, h('span', { class: 'fv-b' }, k),
+            h('span', { class: 'fv-n' }, h('b', {}, n), h('span', { class: 'fv-bar' }, h('i', { style: { width: r + '%' } })), h('small', {}, L(`${r} % bereit`, `${r} % ready`))),
+            h('span', { class: 'fv-t' }, h('b', {}, String(t)), h('small', {}, L('Tage', 'days'))),
+            h('span', { class: 'fv-g' + (note === '–' ? ' leer' : '') }, note))),
+        h('div', { class: 'fv-f' }, h('span', { class: 'fv-ring', style: { '--p': '72' } }, h('b', {}, '1,9')), h('span', {}, h('b', {}, L('Notenschnitt 1,9', 'Grade average 1.9')), h('small', {}, L('Ziel 1,7 – noch 0,2 bis zur Wunschnote', 'Target 1.7 – 0.2 to go'))))))) : null;
   if (!benEmpty) grid.append(h('button', { class: 'me-sc me-scadd', type: 'button', onclick: () => editFach(null) }, h('span', { html: ico('plus') }), h('b', {}, L('Fach anlegen', 'Add subject')), h('small', {}, L('z. B. Kostenrechnung, Klausur am 12.02.', 'e.g. Cost accounting, exam on 12 Feb'))));
   const loose = S.list.filter(d => !d.sample && !M.fachOf(d.id));
   body.append(...[benEmpty || grid, loose.length && me.faecher.length ? h('div', { class: 'me-note' }, L(`${loose.length} ${loose.length === 1 ? 'Skript ist' : 'Skripte sind'} noch keinem Fach zugeordnet.`, `${loose.length} ${loose.length === 1 ? 'set of slides isn’t' : 'sets of slides aren’t'} assigned to a subject yet.`)) : null, notenCard(), ttHero()].filter(Boolean));

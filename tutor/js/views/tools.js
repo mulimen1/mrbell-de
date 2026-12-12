@@ -57,16 +57,26 @@ export function render(root, { sub = '' } = {}) {
         h('div', { class: 'x3-prog' }, h('span', { class: 'kx-ring x2-ring', style: { '--p': String(pct) } }, h('b', {}, pct + ' %')), h('span', {}, h('b', {}, tof ? L(`${tn} von ${tof} Lektionen`, `${tn} of ${tof} lessons`) : ''), h('small', {}, tn ? L('Weiter so – die nächste wartet.', 'Keep going – the next one is waiting.') : L('Lektion 1 dauert 3 Minuten.', 'Lesson 1 takes 3 minutes.')))),
         h('ol', { class: 'x3-lek' }, ...lek.map((x, i) => h('li', { class: done[x.id] ? 'ok' : '' }, h('span', {}, done[x.id] ? '' : String(i + 1)), h('b', {}, x.title), h('small', {}, x.desc || '')))),
         h('div', { class: 'x3-ft' }, h('a', { class: 'x3-go', href: '#/app/excel/trainer' }, tn ? L('Weiter üben', 'Keep practising') : L('Erste Lektion starten', 'Start lesson one'), h('span', { html: ico('right') })))),
-      h('div', { class: 'x3-r' }, h('span', { class: 'x3-vis x3-keys', 'aria-hidden': 'true' },
-        h('span', { class: 'x3-kr' }, keyc(L('Strg', 'Ctrl')), h('i', {}, '+'), keyc('C')), h('span', { class: 'x3-kr' }, keyc('F2')), h('span', { class: 'x3-kr' }, keyc(L('Strg', 'Ctrl')), h('i', {}, '+'), keyc('Enter')),
-        h('span', { class: 'x3-ks' }, h('i', {}, 'fx'), '=SUMME(B2:B6)'))));
+      h('div', { class: 'x3-r' }, trVis()));
+    // Ausschnitt aus dem Trainer (Ben 12.12.): Fenster mit Lektion, Formelleiste, Tabelle, markierte Zelle und Max mit Tipp
+    function trVis() {
+      const Z = [['', 'A', 'B'], ['1', L('Quartal', 'Quarter'), L('Umsatz', 'Revenue')], ['2', 'Q1', '12.400 €'], ['3', 'Q2', '15.900 €'], ['4', 'Q3', '11.250 €'], ['5', 'Q4', '18.700 €'], ['6', L('Summe', 'Total'), '58.250 €']];
+      return h('div', { class: 'xtv', 'aria-hidden': 'true' },
+        h('div', { class: 'xtv-top' }, h('span', { class: 'xtv-dots' }, h('i'), h('i'), h('i')), h('b', {}, L('Lektion 3 · SUMME und AutoSumme', 'Lesson 3 · SUM and AutoSum')), h('span', { class: 'xtv-st' }, h('i', { class: 'ok' }), h('i', { class: 'ok' }), h('i', { class: 'an' }), h('i'))),
+        h('div', { class: 'xtv-rib' }, ...[L('Start', 'Home'), L('Einfügen', 'Insert'), L('Formeln', 'Formulas'), L('Daten', 'Data')].map((t, k) => h('span', { class: k === 2 ? 'on' : '' }, t))),
+        h('div', { class: 'xtv-fx' }, h('span', {}, 'B6'), h('i', {}, 'fx'), h('b', {}, '=SUMME(B2:B5)')),
+        h('div', { class: 'xtv-g' }, ...Z.flatMap((r, i) => r.map((c, j) => h('span', { class: (i === 0 || j === 0 ? 'hd' : '') + (i === 1 && j ? ' th' : '') + (j === 2 && i >= 2 && i <= 5 ? ' rng' : '') + (i === 6 && j === 2 ? ' hit' : '') + (i === 6 && j === 1 ? ' th' : '') }, c)))),
+        h('div', { class: 'xtv-max' }, h('img', { src: '/tutor/img/max-face-logo.png', alt: '' }), h('span', {}, L('Markiere B6 und drücke ', 'Select B6 and press '), h('kbd', {}, 'Alt'), ' + ', h('kbd', {}, '='), L(' – fertig.', ' – done.'))),
+        h('span', { class: 'xtv-ok' }, h('span', { html: ico('check') }), L('Richtig!', 'Correct!')));
+    }
     const sw = h('nav', { class: 'ms-sw', 'data-area': 'gruen', 'aria-label': L('Excel-Tools', 'Excel tools') });
     const malSw = () => sw.replaceChildren(
       h('a', { href: '#/app/tools', class: 'ms-sw-i' + (art === 'tpl' ? ' on' : ''), onclick: e => { e.preventDefault(); wahl('tpl'); } }, h('span', { html: ico('sheet') }), h('span', {}, L('Excel-Vorlagen', 'Excel templates'))),
       h('a', { href: '#/app/tools', class: 'ms-sw-i' + (art === 'trn' ? ' on' : ''), onclick: e => { e.preventDefault(); wahl('trn'); } }, h('span', { html: ico('play') }), h('span', {}, L('Excel-Trainer', 'Excel trainer'))));
     const wahl = a => { art = a; try { sessionStorage.setItem('tutor.xtArt', a); } catch (e) {} malSw(); wege.replaceChildren(a === 'trn' ? trnKarte() : tplKarte()); };
     malSw();
-    wrap.before(h('div', { class: 'view-in ms-swrow x3-sw' }, sw));
+    const swG = h('span', { class: 'x3-swg' }, sw); const swRow = h('div', { class: 'view-in ms-swrow x3-sw' }, swG); wrap.before(swRow);
+    import('./excel.js').then(E => swG.append(E.tmInfo(E.TM))).catch(() => {});   // i: Microsoft/Excel-Markenhinweis beim Darüberfahren
     wahl(art);
     const IC = { invest: ['chart', 'blau'], finanz: ['euro', 'lila'], kosten: ['calc', 'orange'], controlling: ['briefcase', 'petrol'], rewe: ['books', 'gelb'], logistik: ['path', 'indigo'], marketing: ['spark', 'pink'] };
     import('./me.js').then(({ PAL }) => {

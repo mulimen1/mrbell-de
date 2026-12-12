@@ -96,7 +96,35 @@ export function heuteSeite() {
   const arena = h('div', { class: 'h5-arena' });
   import('./fdt.js').then(m => arena.replaceChildren(m.tagesKompakt())).catch(() => {});
   // Ben 12.12.: oben Max + Frage, darunter links der kleine Tageskalender (Klick = groß), rechts das Tagesduell, darunter Schach – alles beim Landen sichtbar
-  oben.replaceChildren(calSlot, h('div', { class: 'h5-rechts' }, arena, duell));   // rechts: oben Tagesduell, unten Schach – darunter kommt nichts mehr
+  // Ben 12.12.: unter beiden Spielen mehr Infos – kurze Regeln, Belohnungen, Kommilitonen, Bilder (nur im Bereich „Challenges“ sichtbar)
+  const info = (kl, ...kids) => h('div', { class: 'h5-info ' + kl }, ...kids);
+  const regel = (ic, t, s2) => h('li', {}, h('span', { html: ico(ic) }), h('span', {}, h('b', {}, t), h('small', {}, s2)));
+  const lohn = (b, t) => h('span', { class: 'h5-lohn' }, h('b', {}, b), h('small', {}, t));
+  const duInfo = info('i-du',
+    h('div', { class: 'h5-ih' }, L('So geht’s', 'How it works')),
+    h('ul', { class: 'h5-reg' },
+      regel('trophy', L('Jeden Tag ein neuer Gegner', 'A new opponent every day'), L('Max’ Crew – für alle gleich, Stärke wechselt täglich', 'Max’s crew – the same for everyone, strength changes daily')),
+      regel('quiz', L('3 Runden à 3 BWL-Fragen', '3 rounds of 3 questions'), L('15–35 Sekunden pro Frage, Fragen aus deinem Lernplan', '15–35 seconds per question, from your study plan')),
+      regel('check', L('Mehr richtig = Sieg', 'More correct = win'), L('Fair Play: Seite verlassen gibt eine Verwarnung', 'Fair play: leaving the page gives a warning'))),
+    h('div', { class: 'h5-ih' }, L('Belohnung', 'Rewards')),
+    h('div', { class: 'h5-lohns' }, lohn(L('1 Dreh', '1 spin'), L('am Automaten bei Sieg', 'on the machine if you win')), lohn('+30 XP', L('fürs Spielen', 'for playing')), lohn('+50 XP', L('bei Sieg', 'if you win'))),
+    h('div', { class: 'h5-ih' }, L('Die nächsten Gegner', 'Next opponents')),
+    h('div', { class: 'h5-crew' }),
+    h('a', { class: 'h5-kom', href: '#/app/duell/freund' }, h('span', { html: ico('people') }), h('span', {}, h('b', {}, L('Kommilitonen herausfordern', 'Challenge classmates')), h('small', {}, L('Erst selbst spielen, dann Link schicken – wer schafft mehr?', 'Play first, then send the link – who scores more?'))), h('span', { class: 'h5-komg', html: ico('right') })));
+  import('./fdt.js').then(F => { const c = duInfo.querySelector('.h5-crew'); const t = new Date(); c.replaceChildren(...[1, 2, 3, 4].map(k => { const d = new Date(t); d.setDate(t.getDate() + k); const g = F.tagesGegner(d.toLocaleDateString('sv-SE'));
+    return h('span', { class: 'h5-cm' }, h('img', { src: `/tutor/img/crew/${g.id}.webp`, alt: '' }), h('b', {}, g.n), h('small', {}, d.toLocaleDateString(LOCALE, { weekday: 'short' }).replace('.', '') + ' · ' + '★'.repeat(g.st))); })); }).catch(() => {});
+  const schInfo = info('i-sch',
+    h('div', { class: 'h5-ih' }, L('So geht’s', 'How it works')),
+    h('ul', { class: 'h5-reg' },
+      regel('flag', L('Echtes Schach', 'Real chess'), L('Ganz normale Regeln – nur Schlagen ist besonders', 'Normal rules – only capturing is special')),
+      regel('quiz', L('Schlagen kostet eine BWL-Frage', 'Capturing costs a question'), L('Richtig = Figur fällt, falsch = Zug verfällt', 'Correct = piece falls, wrong = move is lost')),
+      regel('people', L('Gegen Prof. Bilanz oder Kommilitonen', 'vs Prof. Bilanz or classmates'), L('Zug um Zug oder Blitz 3+2 / 5+3', 'Turn by turn or blitz 3+2 / 5+3'))),
+    h('div', { class: 'h5-ih' }, L('Belohnung', 'Rewards')),
+    h('div', { class: 'h5-lohns' }, lohn(L('1 Dreh', '1 spin'), L('am Automaten bei Sieg', 'on the machine if you win')), lohn('+30 XP', L('fürs Spielen', 'for playing')), lohn('+50 XP', L('bei Sieg', 'if you win'))),
+    h('div', { class: 'h5-ih' }, L('Prof. Bilanz besiegen – Abzeichen sammeln', 'Beat Prof. Bilanz – collect badges')),
+    h('div', { class: 'h5-abz' }, ...[['b', L('Assistent', 'Assistant'), 'Bronze'], ['s', L('Professor', 'Professor'), L('Silber', 'Silver')], ['g', L('Dekan', 'Dean'), 'Gold']].map(([k, t, m]) => h('span', { class: 'h5-ab ' + k }, h('i', { html: ico('trophy') }), h('b', {}, t), h('small', {}, m)))),
+    h('a', { class: 'h5-kom', href: '#/app/schach/freund' }, h('span', { html: ico('people') }), h('span', {}, h('b', {}, L('Kommilitonen herausfordern', 'Challenge classmates')), h('small', {}, L('Link per WhatsApp oder AirDrop – ohne Konto spielbar', 'Link via WhatsApp or AirDrop – playable without an account'))), h('span', { class: 'h5-komg', html: ico('right') })));
+  oben.replaceChildren(calSlot, h('div', { class: 'h5-rechts' }, h('div', { class: 'h5-gm gm-du' }, arena, duInfo), h('div', { class: 'h5-gm gm-sch' }, duell, schInfo)));   // rechts: oben Tagesduell, unten Schach – darunter kommt nichts mehr
   oben.addEventListener('hp:groesse', e => oben.classList.toggle('cal-gross', !!e.detail));
   try { oben.classList.toggle('cal-gross', sessionStorage.getItem('bm.hpGross') === '1'); } catch (e) {}
   // Ben 12.12.: Heute in zwei Bereiche – Umschalter mittig über der Level-Leiste (wie überall): To-dos | Challenges.
@@ -109,22 +137,29 @@ export function heuteSeite() {
       h('span', { html: ico(ic) }), h('span', {}, t), ber !== k && !besucht(k) ? h('i', { class: 'h5-dot', 'aria-label': L('Neu', 'New') }) : null)));
   // Hinweis über der To-do-Liste: was bei den Challenges offen ist
   const chHint = h('div', { class: 'h5-chh' });
-  const malHint = () => import('./fdt.js').then(F => {
-    let du = ''; try { const st = F.tagesStatus(); du = !st ? L('1 Tagesduell offen', '1 daily duel open') : /^Läuft|^In progress/.test(st) ? L('Tagesduell läuft', 'Daily duel in progress') : L('Tagesduell gespielt', 'Daily duel played'); } catch (e) { du = L('1 Tagesduell offen', '1 daily duel open'); }
-    let sch = L('BWL-Schach wartet auf dich', 'Business chess is waiting'); try { const l = JSON.parse(localStorage.getItem('bm.schach') || 'null'); if (l && l.zuege && !l.ende) sch = L('Deine Schachpartie läuft', 'Your chess game is on'); } catch (e) {}
-    chHint.replaceChildren(h('span', { class: 'h5-chi', html: ico('trophy') }), h('span', { class: 'h5-cht' }, h('b', {}, du), h('small', {}, sch)),
-      h('button', { class: 'h5-chgo', type: 'button', onclick: () => { setBer('ch'); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, L('Jetzt loslegen', 'Let’s go'), h('span', { html: ico('right') })));
+  // Ben 12.12.: Hinweis mit Bildern – Tagesgegner + BWL-Frage, Prof. Bilanz + Mini-Schachbrett
+  const malHint = () => Promise.all([import('./fdt.js'), import('./schachfig.js')]).then(([F, SF]) => {
+    let g = null; try { g = F.tagesGegner(); } catch (e) {}
+    let st = ''; try { st = F.tagesStatus(); } catch (e) {}
+    const du = !st ? L('Fordert dich heute heraus', 'Challenges you today') : /^Läuft|^In progress/.test(st) ? L('Duell läuft – weiterspielen', 'Duel in progress – continue') : st;
+    let lauf = false; try { const l = JSON.parse(localStorage.getItem('bm.schach') || 'null'); lauf = !!(l && l.zuege && !l.ende); } catch (e) {}
+    const offen = !st;
+    // Ben 12.12.: kompakt oben rechts – Herausforderer + Prof. Bilanz, ein Satz, ein Knopf
+    chHint.replaceChildren(
+      h('span', { class: 'h5-chav' }, g ? h('img', { src: `/tutor/img/crew/${g.id}.webp`, alt: '' }) : null, h('img', { src: '/tutor/img/crew/bilanz.webp', alt: '' })),
+      h('span', { class: 'h5-chtx' }, h('b', {}, offen ? L('Tägliche Challenge offen', 'Daily challenge open') : du), h('small', {}, lauf ? L('und deine Schachpartie läuft', 'and your chess game is on') : L('und BWL-Schach wartet auf dich', 'and business chess is waiting'))),
+      h('button', { class: 'h5-chgo', type: 'button', onclick: () => { setBer('ch'); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, L('Los geht’s', 'Let’s go'), h('span', { html: ico('right') })));
   }).catch(() => {});
   const setBer = k => { ber = k; try { sessionStorage.setItem('bm.heuteBer', k); localStorage.setItem('bm.heuteBes.' + k, '1'); } catch (e) {} box.dataset.ber = k; malSw(); if (k === 'todo') malHint(); };
   setBer(ber);
-  const inner = h('div', { class: 'h5-in' }, chHint, oben);   // Ben 12.12.: Level-Leiste als eigene Karte darüber (in beiden Bereichen)
-  box.append(kopf, h('div', { class: 'h5-swrow ms-swrow' }, swNav), planSlot, inner);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
+  const inner = h('div', { class: 'h5-in' }, oben);   // Challenge-Hinweis sitzt in der Level-Karte (planSlot)   // Ben 12.12.: Level-Leiste als eigene Karte darüber (in beiden Bereichen)
+  box.append(kopf, h('div', { class: 'h5-swrow ms-swrow' }, swNav, chHint), planSlot, inner);   // Ben 12.12.: „Weiter lernen“-Karte raus – das Lernthema steht in der Tageskarte (mit „Los“), die Serie dort als Chip // Fächer und Lerntools stehen nicht mehr auf Heute (Ben 12.12.: Lerntools liegen in „Lernen“)
   // Ohne Ticket: glänzender Knopf oben rechts – öffnet den Vergleich Free ↔ Ticket
   let istGast = true;
   const tkBtn = h('button', { class: 'h5-tk', type: 'button', onclick: () => { if (istGast) { try { window.BM && window.BM.track('Heute: Konto erstellen'); } catch (x) {} return import('./account.js').then(m => m.openAuth({ registerTitle: L('Kostenloses Konto erstellen', 'Create a free account'), registerSub: L('Mit Google in zwei Klicks. Level, Drehs, To-dos und Fortschritt bleiben gespeichert – auf jedem Gerät.', 'Two clicks with Google. Level, spins, to-dos and progress stay saved – on every device.'), why: 'Heute-Ecke' })); } try { window.BM && window.BM.track('Heute: Vorteile Ticket'); } catch (x) {} import('./abo.js').then(m => m.openAbo({ ticket: 'semester' })); } },
     h('span', { class: 'h5-tki', html: ico('star') }), h('span', { class: 'h5-tkt' }, h('b', {}), h('small', {})), h('span', { class: 'h5-tka', html: ico('right') }));
   // Ohne Ticket: „Semesterticket jetzt sichern“ – mit Ticket: dieselbe glänzende Karte als „Deine Ticket-Vorteile“
-  onAccount(a => { const pro = !!(a && a.pro); istGast = !a; tkBtn.classList.toggle('pro', pro); tkBtn.classList.toggle('gast', istGast); tkBtn.hidden = pro;   // mit Ticket nicht nochmal bewerben – oben rechts sonst zu voll
+  onAccount(a => { const pro = !!(a && a.pro); istGast = !a; tkBtn.classList.toggle('pro', pro); tkBtn.classList.toggle('gast', istGast); tkBtn.hidden = pro; box.classList.toggle('mit-tk', !pro);   // mit Ticket nicht nochmal bewerben – oben rechts sonst zu voll
     tkBtn.querySelector('.h5-tki').innerHTML = ico(istGast ? 'user' : 'star');
     // Gäste (Ben 12.12.): kein Ticket-Angebot, sondern „Kostenloses Konto erstellen“
     tkBtn.querySelector('.h5-tkt b').textContent = istGast ? L('Kostenloses Konto erstellen', 'Create a free account') : pro ? L('Deine Ticket-Vorteile', 'Your ticket perks') : L('Semesterticket jetzt sichern', 'Get the semester ticket');
