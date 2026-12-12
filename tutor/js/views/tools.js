@@ -36,14 +36,38 @@ export function render(root, { sub = '' } = {}) {
     const { TEMPLATES, CATS } = T, n = k => TEMPLATES.filter(t => t.cat === k).length;
     let tn = 0, tof = 0; try { const x = ls.get('tutor.xltrain', null); tn = Object.keys((x && x.done) || {}).length; tof = Ls ? Ls.LESSONS.length : 0; } catch (e) {}
     const pct = tof ? Math.round(100 * tn / tof) : 0, pro = !!(A.getAccount() && A.getAccount().pro);
-    wege.replaceChildren(
-      way('#/app/excel', 'x2-tpl', ico('sheet'), L('Ich brauche eine fertige Datei', 'I need a ready-made file'), L(`${TEMPLATES.length} geprüfte Excel-Vorlagen`, `${TEMPLATES.length} checked Excel templates`),
-        L('Nur die blauen Felder ausfüllen – Excel rechnet den Rest. Jede Formel nachgerechnet.', 'Just fill in the blue cells – Excel does the rest. Every formula double-checked.'),
-        L('Vorlage auswählen', 'Pick a template'), h('span', { class: 'x2-prev' }, xlPrev, h('span', { class: 'x2-badge' }, pro ? L('Alle 60 freigeschaltet', 'All 60 unlocked') : L('3 Vorlagen kostenlos', '3 templates free')))),
-      way('#/app/excel/trainer', 'x2-trn', ico('play'), L('Ich will Excel selbst können', 'I want to master Excel'), tn ? L('Weiter im Excel-Trainer', 'Continue the Excel trainer') : L('Excel-Trainer', 'Excel trainer'),
-        L('Echter Excel-Nachbau, echte Tastenkürzel, echte BWL-Aufgaben – Max führt dich Schritt für Schritt.', 'A real Excel replica, real shortcuts, real business tasks – Max guides you step by step.'),
-        tn ? L('Weiter üben', 'Keep practising') : L('Erste Lektion starten', 'Start lesson one'),
-        h('span', { class: 'x2-prog' }, h('span', { class: 'kx-ring x2-ring', style: { '--p': String(pct) } }, h('b', {}, pct + ' %')), h('span', {}, h('b', {}, tof ? L(`${tn} von ${tof} Lektionen`, `${tn} of ${tof} lessons`) : ''), h('small', {}, tn ? L('Du bist dran – weiter so.', 'You’re on it – keep going.') : L('Lektion 1 dauert 3 Minuten.', 'Lesson 1 takes 3 minutes.'))))));
+    // Ben 12.12.: zwei Bereiche wie überall – Umschalter mittig (Vorlagen | Trainer), darunter EINE große Karte mit Details und Bild
+    let art = 'tpl'; try { if (sessionStorage.getItem('tutor.xtArt') === 'trn') art = 'trn'; } catch (e) {}
+    const XC = { invest: ['#5aa2f7', '#1a5fc4'], finanz: ['#9b7cf0', '#5b3fc4'], kosten: ['#f39b52', '#d9601c'], controlling: ['#3fc1c9', '#0e7f8e'], rewe: ['#e0b04c', '#a1721b'], logistik: ['#7c8cf5', '#3a48c4'], marketing: ['#ef6fa6', '#c2417a'] };
+    const punkt = t => h('li', {}, h('span', { html: ico('check') }), t);
+    const tplKarte = () => h('section', { class: 'x3 x3-tpl' },
+      h('div', { class: 'x3-l' },
+        h('div', { class: 'x3-h' }, h('span', { class: 'x3-i', html: ico('sheet') }), h('div', {}, h('span', { class: 'x3-eye' }, L('Ich brauche eine fertige Datei', 'I need a ready-made file')), h('h2', {}, L(`${TEMPLATES.length} geprüfte Excel-Vorlagen`, `${TEMPLATES.length} checked Excel templates`)))),
+        h('ul', { class: 'x3-pk' }, punkt(L('Nur die blauen Felder ausfüllen – Excel rechnet den Rest', 'Fill in the blue cells – Excel does the rest')), punkt(L('Jede Formel nachgerechnet, echte Excel-Formeln', 'Every formula double-checked, real Excel formulas')), punkt(L(`${CATS.filter(([k]) => n(k)).length} Bereiche – von Investition bis Marketing`, `${CATS.filter(([k]) => n(k)).length} areas – from investment to marketing`))),
+        h('div', { class: 'x3-cats' }, ...CATS.filter(([k]) => n(k)).map(([k, t]) => { const c = XC[k] || ['#2b8a57', '#1D6F42']; return h('a', { class: 'x3-cat', href: '#/app/excel', style: { '--c1': c[0], '--c2': c[1] }, onclick: () => { try { sessionStorage.setItem('tutor.xlcat', k); } catch (e) {} } }, h('i'), h('span', {}, t), h('b', {}, String(n(k)))); })),
+        h('div', { class: 'x3-ft' }, h('a', { class: 'x3-go', href: '#/app/excel' }, L('Vorlage auswählen', 'Pick a template'), h('span', { html: ico('right') })), h('span', { class: 'x3-badge' }, pro ? L(`Alle ${TEMPLATES.length} freigeschaltet`, `All ${TEMPLATES.length} unlocked`) : L('3 Vorlagen kostenlos', '3 templates free')))),
+      h('div', { class: 'x3-r' }, h('span', { class: 'x3-vis' }, xlPrev)));
+    const lek = Ls ? Ls.LESSONS.slice(0, 4) : [];
+    const done = (() => { try { return (ls.get('tutor.xltrain', null) || {}).done || {}; } catch (e) { return {}; } })();
+    const keyc = k => h('kbd', {}, k);
+    const trnKarte = () => h('section', { class: 'x3 x3-trn' },
+      h('div', { class: 'x3-l' },
+        h('div', { class: 'x3-h' }, h('span', { class: 'x3-i', html: ico('play') }), h('div', {}, h('span', { class: 'x3-eye' }, L('Ich will Excel selbst können', 'I want to master Excel')), h('h2', {}, L('Excel-Trainer', 'Excel trainer')))),
+        h('ul', { class: 'x3-pk' }, punkt(L('Echter Excel-Nachbau direkt im Browser', 'A real Excel replica right in your browser')), punkt(L('Echte Tastenkürzel – Max sagt dir jeden Schritt', 'Real shortcuts – Max guides every step')), punkt(L('Echte BWL-Aufgaben, sofort korrigiert', 'Real business tasks, checked instantly'))),
+        h('div', { class: 'x3-prog' }, h('span', { class: 'kx-ring x2-ring', style: { '--p': String(pct) } }, h('b', {}, pct + ' %')), h('span', {}, h('b', {}, tof ? L(`${tn} von ${tof} Lektionen`, `${tn} of ${tof} lessons`) : ''), h('small', {}, tn ? L('Weiter so – die nächste wartet.', 'Keep going – the next one is waiting.') : L('Lektion 1 dauert 3 Minuten.', 'Lesson 1 takes 3 minutes.')))),
+        h('ol', { class: 'x3-lek' }, ...lek.map((x, i) => h('li', { class: done[x.id] ? 'ok' : '' }, h('span', {}, done[x.id] ? '' : String(i + 1)), h('b', {}, x.title), h('small', {}, x.desc || '')))),
+        h('div', { class: 'x3-ft' }, h('a', { class: 'x3-go', href: '#/app/excel/trainer' }, tn ? L('Weiter üben', 'Keep practising') : L('Erste Lektion starten', 'Start lesson one'), h('span', { html: ico('right') })))),
+      h('div', { class: 'x3-r' }, h('span', { class: 'x3-vis x3-keys', 'aria-hidden': 'true' },
+        h('span', { class: 'x3-kr' }, keyc(L('Strg', 'Ctrl')), h('i', {}, '+'), keyc('C')), h('span', { class: 'x3-kr' }, keyc('F2')), h('span', { class: 'x3-kr' }, keyc(L('Strg', 'Ctrl')), h('i', {}, '+'), keyc('Enter')),
+        h('span', { class: 'x3-ks' }, h('i', {}, 'fx'), '=SUMME(B2:B6)'))));
+    const sw = h('nav', { class: 'ms-sw', 'data-area': 'gruen', 'aria-label': L('Excel-Tools', 'Excel tools') });
+    const malSw = () => sw.replaceChildren(
+      h('a', { href: '#/app/tools', class: 'ms-sw-i' + (art === 'tpl' ? ' on' : ''), onclick: e => { e.preventDefault(); wahl('tpl'); } }, h('span', { html: ico('sheet') }), h('span', {}, L('Excel-Vorlagen', 'Excel templates'))),
+      h('a', { href: '#/app/tools', class: 'ms-sw-i' + (art === 'trn' ? ' on' : ''), onclick: e => { e.preventDefault(); wahl('trn'); } }, h('span', { html: ico('play') }), h('span', {}, L('Excel-Trainer', 'Excel trainer'))));
+    const wahl = a => { art = a; try { sessionStorage.setItem('tutor.xtArt', a); } catch (e) {} malSw(); wege.replaceChildren(a === 'trn' ? trnKarte() : tplKarte()); };
+    malSw();
+    wrap.before(h('div', { class: 'view-in ms-swrow x3-sw' }, sw));
+    wahl(art);
     const IC = { invest: ['chart', 'blau'], finanz: ['euro', 'lila'], kosten: ['calc', 'orange'], controlling: ['briefcase', 'petrol'], rewe: ['books', 'gelb'], logistik: ['path', 'indigo'], marketing: ['spark', 'pink'] };
     import('./me.js').then(({ PAL }) => {
       bereiche.replaceChildren(h('div', { class: 'x2-sh' }, h('h2', {}, L('Alle Vorlagen nach Bereich', 'All templates by area')), h('small', {}, L('Tipp einen Bereich an – die passenden Vorlagen stehen dann direkt oben.', 'Tap an area – the matching templates are shown right away.'))),

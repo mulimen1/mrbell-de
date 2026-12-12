@@ -199,7 +199,7 @@ function head(list, isDemo) {
     : n ? L(`${n} ${n === 1 ? 'Klausur' : 'Klausuren'} · die nächste ${list[0].days === 0 ? 'heute' : list[0].days === 1 ? 'morgen' : 'in ' + list[0].days + ' Tagen'}`, `${n} ${n === 1 ? 'exam' : 'exams'} · next one ${list[0].days === 0 ? 'today' : list[0].days === 1 ? 'tomorrow' : 'in ' + list[0].days + ' days'}`)
     : L('Leg deine Klausuren an – Max plant rückwärts bis zum Termin.', 'Add your exams – Max plans backwards to the date.');
   // Ben 12.12.: keine Überschrift mehr auf dem Hintergrund – nur noch der Knopf „Klausur anlegen“
-  if (isDemo || document.documentElement.dataset.nv) return isDemo ? null : h('header', { class: 'kl-head kl-head-k' }, h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
+  if (isDemo || document.documentElement.dataset.nv) return null;   // Ben 12.12.: auch kein Knopf mehr auf dem Hintergrund – Anlegen geht in der Karte
   return h('header', { class: 'kl-head' },
     h('div', { class: 'kl-ht' }, h('div', { class: 'kl-eyebrow' }, semester()), h('h1', {}, isDemo ? L('Beispiel-Semester', 'Example term') : L('Meine Klausuren', 'My exams')), h('p', {}, sub)),
     isDemo ? null : h('button', { class: 'kl-new', type: 'button', onclick: () => anlegen() }, h('span', { html: ico('plus') }), L('Klausur anlegen', 'Add exam')));
